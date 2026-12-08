@@ -1,0 +1,428 @@
+{
+  "schema": 1,
+  "research_date": "2026-12-08",
+  "scope": "Compact public provenance for host-features.md; no binaries, private packet contents, personal identifiers or device addresses.",
+  "sources": [
+    {
+      "id": "T241",
+      "artifact": "bluetoothd",
+      "version": "Tahoe 25G241, universal",
+      "sha256": "93f3afbf2bb7d84855ae1f2b24c9a222250f33c2808a7b80094bae15c0f62f65",
+      "address_space": "Mach-O preferred/unslid VM addresses"
+    },
+    {
+      "id": "T241-X",
+      "artifact": "bluetoothd x86_64 slice",
+      "version": "Tahoe 25G241",
+      "sha256": "d17d60c373e2ab1d52f400bce94ab4f8e4f43b376fd9cb7f3e227cf40191ffda",
+      "address_space": "Mach-O preferred/unslid VM addresses"
+    },
+    {
+      "id": "T241-A",
+      "artifact": "bluetoothd arm64 slice",
+      "version": "Tahoe 25G241; universal container offset 0xb6c000",
+      "sha256": "5bb3c156913a45425c005d7d7b16e236ca28779fb918935a31dbefc2cb195839",
+      "address_space": "Mach-O preferred/unslid VM addresses"
+    },
+    {
+      "id": "I-D",
+      "artifact": "bluetoothd",
+      "version": "iOS 27.0.1 / 24A446",
+      "sha256": "5b90a9cb1f1b79cbc195476f0eeaecf2c9ffb47a7591465d8952693767cbf377",
+      "address_space": "Mach-O preferred/unslid VM addresses"
+    },
+    {
+      "id": "I-A",
+      "artifact": "bluetoothaudiod",
+      "version": "iOS 27.0.1 / 24A446",
+      "sha256": "998c486f16e4cd02563e91c988dd069cca9945f9096662c15e5582604580f22a",
+      "address_space": "Mach-O preferred/unslid VM addresses"
+    },
+    {
+      "id": "V-D",
+      "artifact": "bluetoothd",
+      "version": "visionOS 27.0.1 / 24M372",
+      "sha256": "0e4efacb527735b59daf98812b1a7f37c6041ab6c8760ecd915bf40c68559111",
+      "address_space": "Mach-O preferred/unslid VM addresses"
+    },
+    {
+      "id": "V-A",
+      "artifact": "bluetoothaudiod",
+      "version": "visionOS 27.0.1 / 24M372",
+      "sha256": "2f5f8b1f9e4e4efe79ce63d0293c6979f3493a7221564a60b174ff0cf9a50d7a",
+      "address_space": "Mach-O preferred/unslid VM addresses"
+    },
+    {
+      "id": "V-HAL",
+      "artifact": "VirtualAudio",
+      "version": "visionOS 27.0.1 / 24M372",
+      "sha256": "cc2fbfadffd5928974259ae39815723cc6994a529ca8f8ea10e5f235ab20b74d",
+      "address_space": "Mach-O VM addresses, text base 0"
+    },
+    {
+      "id": "V-U",
+      "artifact": "libULLAConcierge.dylib",
+      "version": "visionOS 27.0.1 / 24M372, transformed cache extraction",
+      "sha256": "0fb17b4ac5095da308792ca2b522a21d00cdf05a175dcabb77448c9227a929ae",
+      "address_space": "Mach-O VM addresses, text base 0x2b64d7000"
+    },
+    {
+      "id": "P-FTAB",
+      "artifact": "t2026phoneG2 FTAB",
+      "version": "supplied iPhone wireless firmware",
+      "sha256": "4a5ee9a18419eb124bce621270cfca3702dd45753888bd6e166a3155369cad49",
+      "address_space": "Container offsets, or named component-relative offsets"
+    },
+    {
+      "id": "RKOF",
+      "artifact": "rkof.bin",
+      "version": "AirPods Pro 3 / 9B47;2546848 bytes",
+      "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+      "address_space": "Zero-relative image/file offsets; Thumb code"
+    },
+    {
+      "id": "RTPF",
+      "artifact": "rtpf.bin",
+      "version": "AirPods Pro 3 / 9B47;238176 bytes",
+      "sha256": "5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb",
+      "address_space": "Zero-relative image/file offsets; Thumb code"
+    },
+    {
+      "id": "SBD1",
+      "artifact": "sbd1.bin",
+      "version": "AirPods Pro 3 / 9B47;1582080 bytes",
+      "sha256": "c8db94988a85b38004b9700ecd1c1e4042c05d25fcf9722ce34ead9727fd55bf",
+      "address_space": "Zero-relative image/file offsets; AArch64 code"
+    },
+    {
+      "id": "NERF",
+      "artifact": "NERF.bin",
+      "version": "supplied AirPods Pro 3 / 9B47 case component;402712 bytes",
+      "sha256": "f0b305ad7c5f67104217a2a1165411b01af7f09f2df0f6868002741b72e8ae4b",
+      "address_space": "Zero-relative image/file offsets"
+    },
+    {
+      "id": "STFW",
+      "artifact": "STFW.bin",
+      "version": "supplied AirPods Pro 3 / 9B47 case component;624192 bytes",
+      "sha256": "f00db358e4d029b204b764b192a9b59f5efc1c962467eac2b74e8223bad0af42",
+      "address_space": "File offsets stated explicitly; virtual base 0x08005000"
+    }
+  ],
+  "claims": [
+    {
+      "id": "camera-capability",
+      "level": "static_mapping_and_observed_packet",
+      "sources": [
+        "T241-X"
+      ],
+      "anchors": [
+        "0x1000c29fa compact parser",
+        "0x1000c499c width table",
+        "0x1000c30ef capability 0x23 case",
+        "0x1000c3145 one-byte reader",
+        "0x10029b780 normalized handler",
+        "0x1004b9914 vector setter",
+        "0x1004ba660 getter",
+        "0x100099b53 property update"
+      ],
+      "values": {
+        "wire_value": 1,
+        "host_zero_property_value": 1,
+        "host_nonzero_property_value": 2,
+        "packet_bytes": 104,
+        "whole_packet_offset": 80,
+        "zero_based_entry": 29,
+        "packet_sha256": "297f5dc181274d7f761177e8674e84a0449cf4d1978d48a3183f81b2c54704d6",
+        "aacp_capability_id": "0x23"
+      },
+      "limits": [
+        "Camera activation sequence and requested gesture mask unknown.",
+        "Pinned compact parser stops at capability 0x37 after 40 recognized entries; no tail width inferred."
+      ]
+    },
+    {
+      "id": "raw-gestures-host-api",
+      "level": "static_native_send_path",
+      "sources": [
+        "T241-X",
+        "T241-A",
+        "I-D",
+        "V-D"
+      ],
+      "anchors": [
+        "T241-X 0x100093f37 mask;0x100093fa5 control ID",
+        "T241-A 0x10008d030 mask;0x10008d098 control ID",
+        "I-D 0x10022c120 mask;0x10022c188 control ID",
+        "V-D 0x100096d0c mask;0x100096d74 control ID"
+      ],
+      "values": {
+        "api_name": "rawGesturesConfiguration",
+        "skip_if_api_value_zero": true,
+        "clear_api_bit": "0x8000",
+        "control_identifier": "0x39"
+      },
+      "limits": [
+        "API bit handling does not establish a wire bit or analog telemetry."
+      ]
+    },
+    {
+      "id": "button-forwarding",
+      "level": "static_branch_and_observed_actions",
+      "sources": [
+        "RKOF"
+      ],
+      "anchors": [
+        "0x967e8/0x967fa store full control 05 word",
+        "0x9464e-0x94654 Boolean normalization",
+        "0x16bb44 swipe-family consumer"
+      ],
+      "values": {
+        "false": 0,
+        "true": "nonzero",
+        "tested_enable_value": 1
+      },
+      "limits": [
+        "Do not use value 2 as false.",
+        "Classified forwarding differs from physical sensor reports."
+      ]
+    },
+    {
+      "id": "fast-connect-publication",
+      "level": "static_path_and_observed_sequence",
+      "sources": [
+        "RKOF"
+      ],
+      "anchors": [
+        "0x79228 parser",
+        "0x792c2 opcode table",
+        "0x79840 opcode 45 handler",
+        "0x7a094-0x7a0ae scalar calculation",
+        "0x7a31c connection-size getter",
+        "0xe34fc/0xe3960/0xa7e64 queued scalar update",
+        "0xf5b30-0xf5b7c fresh snapshot/category choice",
+        "0x31240 controller command wrapper",
+        "0x18c200-0x18c206 descriptor suppression"
+      ],
+      "values": {
+        "minimal_observed_frame": "040004004500",
+        "derived_scalar_small": 1009,
+        "derived_scalar_large": 2576,
+        "small_input_range_inclusive": [
+          2,
+          2577
+        ],
+        "large_input_values": "0, 1, 2578..65535",
+        "category_threshold": 1010,
+        "category_masks": [
+          3,
+          7
+        ],
+        "internal_connection_command": "0x391"
+      },
+      "limits": [
+        "No opcode-specific extra host fields consumed by traced handler; sole legal length not proved.",
+        "No established inverse or guarantee that AACP close refreshes sensor snapshot.",
+        "No Android socket-MTU equivalence established."
+      ]
+    },
+    {
+      "id": "logical-disconnect",
+      "level": "static_receiver_and_observed_frame",
+      "sources": [
+        "RKOF"
+      ],
+      "anchors": [
+        "0x4b818 client receiver",
+        "0x4b944 type2 branch",
+        "0x4b974 zero response word",
+        "0x4b986-0x4b996 serialization",
+        "0x4b9d0-0x4b9e2 teardown",
+        "0x4c9b6 server branch",
+        "0x4ccc0 response builder"
+      ],
+      "values": {
+        "request_type": 2,
+        "response_type": 3,
+        "message_type": 4,
+        "service": 4,
+        "observed_request": "020004000000",
+        "success_response": "030004000000"
+      },
+      "limits": [
+        "Request trailing word is uninterpreted.",
+        "No cause, lease duration or physical ACL loss inferred."
+      ]
+    },
+    {
+      "id": "drvcomm-input-gate",
+      "level": "static_gate_and_live_get_set_input",
+      "sources": [
+        "RKOF"
+      ],
+      "anchors": [
+        "0x11a8f0 input callback gate",
+        "0x118b84 SET dispatcher",
+        "0x118c50 exact 2-byte report 82 setter",
+        "0x118d86 GET 82 handler",
+        "RAM 0x2011417c bit 0"
+      ],
+      "values": {
+        "feature_id": "0x82",
+        "baseline": 0,
+        "enabled": 1,
+        "first_input_after_enable_ms": [
+          54.39513,
+          50.533125
+        ]
+      },
+      "limits": [
+        "Publication is a separate gate; host-daemon negotiation not located in bounded searches."
+      ]
+    },
+    {
+      "id": "standard-le-audio",
+      "level": "static_host_implementation",
+      "sources": [
+        "I-A",
+        "V-A"
+      ],
+      "anchors": [
+        "I-A 0x100055838/0x10005583c codec6 argument/call",
+        "I-A 0x1000640c0/0x1000640c4 PAC codec6 argument/call",
+        "I-A 0x100051ea8 setupCIG:completion:",
+        "I-A 0x1000522b4 connectCIS:",
+        "I-A 0x100018474 createISODataPathWithOptions:",
+        "I-A 0x10005882c-0x10005899c startup",
+        "V-A 0x10005c464 startup"
+      ],
+      "values": {
+        "codec_id": 6,
+        "startup": "Accessibility/LeAudio OR (enableHALEAudio AND successful developer-mode sysctl AND returned value 1)"
+      },
+      "limits": [
+        "No matching AirPods PACS/ASCS inventory, accepted LC3 configuration or CIS/ISO stream."
+      ]
+    },
+    {
+      "id": "hfp-codec-names",
+      "level": "static_host_sco_path",
+      "sources": [
+        "V-D"
+      ],
+      "anchors": [
+        "0x1005f5e1c codec-name switch",
+        "0x1006080d8 RegisterScoChannel"
+      ],
+      "values": {
+        "0x7f": "LC3",
+        "0xff": "LC3-Stereo",
+        "0x80": "AAC-ELD-Stereo",
+        "0x81": "AAC-ELD-Stereo48K",
+        "0x82": "AAC-ELD-Stereo48K-10ms",
+        "0x100": "AAC-ELD"
+      },
+      "limits": [
+        "Internal host IDs are not standard LE Codec_IDs or AVDTP sender values."
+      ]
+    },
+    {
+      "id": "ulla-route",
+      "level": "static_host_and_hal_path",
+      "sources": [
+        "V-D",
+        "V-HAL",
+        "V-U"
+      ],
+      "anchors": [
+        "V-D 0x1004cd5ac publication",
+        "V-D 0x1005e5f6c policy",
+        "V-D 0x1004ed62c constructor",
+        "V-HAL 0x3c9554 profile search",
+        "V-HAL 0x3c9740-0x3c974c preference",
+        "V-HAL 0x3bf9a4 AudioObjectSetPropertyData",
+        "V-D 0x1005efd64-0x1005efd78 latency constants",
+        "V-D 0x1003523f0 latency setter",
+        "V-D 0x1004ed8d0 readHandler"
+      ],
+      "values": {
+        "device_kind": "0x746c6c61",
+        "CoreAudio_selector": "0x61766370",
+        "latency_property": "kBTAudioMsgPropertyLatency",
+        "latency_property_values": [
+          11500,
+          44000
+        ],
+        "driver_service": "durant"
+      },
+      "limits": [
+        "Latency units and acoustic latency unknown.",
+        "No PCM submission/codec/lossless format established.",
+        "Internal selector 0x23 is not AACP camera capability 0x23."
+      ]
+    },
+    {
+      "id": "phone-ulla-diagnostics",
+      "level": "string_data_only",
+      "sources": [
+        "P-FTAB"
+      ],
+      "anchors": [
+        "acib container 0x58ccb0;bytes 2071072",
+        "lpbt container 0x1104070;bytes 1398784",
+        "acib relative 0x124a20,0x124f07,0x125068,0x12761d,0x127a11,0x127a50,0x127a93"
+      ],
+      "values": {
+        "container_bytes": 29879676,
+        "bounded_components": 82
+      },
+      "limits": [
+        "No executable callsite/transaction layout traced; tags do not establish active 5 GHz audio."
+      ]
+    },
+    {
+      "id": "earbud-diagnostic-ledger",
+      "level": "static_firmware_paths",
+      "sources": [
+        "RKOF",
+        "RTPF",
+        "SBD1",
+        "NERF",
+        "STFW"
+      ],
+      "anchors": [
+        "SBD1 PLC0x9b0f0-0x9b100;gap0x9b9f8-0x9ba18;histogram0x9acbc-0x9acfc,0x9bbb0;reset0x9a394",
+        "RKOF LC3 descriptor 0x10bf5c/0x10bfba;HFP advertisement 0x54f80;confirmation 0x54e6c",
+        "RKOF Opus descriptor 0x10c0d0",
+        "SBD1 AudioVoiceIONode setter 0x87a80;UplinkCfg 0x87b3c;activation 0x87ff4-0x88230",
+        "SBD1 EQsetter 0x78a50;application 0x79c88-0x79d4c;reapplication 0x7952c-0x79538",
+        "RKOF ULLA dispatch 0x32324;state table 0x22b2bc;start 0x33904",
+        "RKOF RF diagnostics 0x72916-0x72cfc;sender 0x2fbbc-0x2fbce",
+        "RTPF wear states 0x30e10-0x30e34;baseline 0x3004/0x3034;DWR 0x2cb8",
+        "NERF ranging 0x24058",
+        "STFW low power file0x23f20-0x24234"
+      ],
+      "limits": [
+        "Graph properties / internal controller commands are not over-air AACP commands.",
+        "Static features do not prove accessible host controls."
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "label": "Probe 0.1.4 18:30",
+      "sha256": "bcd2c6476dbba3896e1176602e8ffb1c92fbe5b420f81c2f2aa6a0865e399294",
+      "camera_packet_log": 66
+    },
+    {
+      "label": "Probe 0.1.5 19:03",
+      "sha256": "d9356bbb031ac1b28e257194d80de7071ee1db06a7aca6e6b751e3795b5c5a6b",
+      "camera_packet_log": 66
+    }
+  ],
+  "provenance_limits": [
+    "Supplied build labels retained; original IPSW/BuildManifest/cache-extraction receipts incomplete.",
+    "Hash consistency is not independent Apple signature verification.",
+    "Case component inclusion does not establish its runtime version during the capture."
+  ]
+}

@@ -71,8 +71,19 @@ Format: Single value (1 byte)
 Values: `0x00` = Automatic, `0x01` = Right, `0x02` = Left.
 
 ### 0x05 - Button Send Mode
-Format: Single value (1 byte)
-Additional notes: Logged as "Set Button Send Mode: %d". May involve context updates for button handling.
+
+The tested command uses `01 00 00 00` to enable forwarding and `00 00 00 00`
+to clear the request. In the pinned Pro 3 / 9B47 firmware, the complete control
+word is stored and then normalized as **zero = false, nonzero = true**. Value
+`2` therefore remains enabled; do not use another control's `1/2` Boolean
+convention for this identifier.
+
+RKOF `0x967e8` / `0x967fa` store the value, `0x9464e`–`0x94654` normalize it,
+and `0x16bb44` checks it in the swipe-family forwarding path. See the pinned
+[image identities and host-path evidence](airpods-pro3-9b47/host-features.md#classified-gestures-and-physical-telemetry-are-separate).
+Controlled captures cleared `0x39`, then enabled `0x05`, and received classified
+`0x0019` actions, including swipes. This is separate from raw numeric stem
+telemetry; see [stem input](airpods-pro3-9b47/stem-input.md).
 
 ### 0x06 - Owns connection
 Format: Single value (1 byte)
@@ -233,8 +244,23 @@ Format: Single value (1 byte)
 Format: Single value (1 byte)
 
 ### 0x39 - Raw Gestures config
-Format: Single value (1 byte)
-Values: Bitmask, single press = `0x01`, double press = `0x02`, triple press = `0x04`, long press = `0x08`.  
+
+This control requests delegated/classified gesture handling. The existing mapped
+low-byte mask bits are single press `0x01`, double press `0x02`, triple press
+`0x04` and long press `0x08`; these mappings do not decode every possible bit in
+the four-byte control-value slot. The `Raw Gestures` name does not mean analog
+force or capacitive-touch samples.
+
+The pinned Tahoe x86_64/arm64, iOS and visionOS `rawGesturesConfiguration` API
+paths skip this setting when the incoming API value is zero. For a nonzero
+value, they clear bit `0x8000` and send the resulting value through control
+`0x39`. An API value of exactly `0x8000` can therefore request wire value zero.
+That bit is host-API handling, not an extra wire-mask bit; no public sentinel
+enum name is established. This does not prohibit explicit wire-zero cleanup
+through another caller.
+
+See [native host anchors](airpods-pro3-9b47/host-features.md#apples-rawgesturesconfiguration-control-0x39)
+and the separately configured [physical stem reports](airpods-pro3-9b47/stem-input.md).
 
 ### 0x3A - Temporary Pairing Config
 Format: Single value (1 byte)

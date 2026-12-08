@@ -2,7 +2,29 @@
 
 AACP messages on service `0x04` normally start with `04 00 04 00`, followed by
 a little-endian 16-bit opcode and its payload. The [Android opcode enum](../android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/types/Opcodes.kt)
-also names messages for which LibrePods has no implemented feature.
+also names messages for which LibrePods has no implemented feature. Opcode,
+control-identifier, capability-entry and HID-report numbers are separate
+namespaces even when their numeric values coincide.
+
+## Outer packet types
+
+The opcode table below applies to **type 4** messages. Outer types `0x00` and
+`0x01` are connect request and response, while `0x02` and `0x03` are logical
+service disconnect request and response. In the observed service-4 shape:
+
+```text
+02 00 04 00 00 00    disconnect request
+03 00 04 00 00 00    successful disconnect response
+```
+
+This is not opcode zero, and it does not by itself establish physical Bluetooth
+ACL loss. The request's trailing word is uninterpreted; do not label it a reason
+code or derive a lease from the disconnect's timing. The pinned 9B47 client and
+server receivers retire the logical service, so later type-4 restoration writes
+would target a retired service. See the
+[firmware locators and lifecycle boundary](airpods-pro3-9b47/host-features.md#logical-service-disconnect-is-terminal).
+
+## Type-4 service-4 opcodes
 
 | Opcode | Message | Reference |
 | --- | --- | --- |
@@ -15,8 +37,8 @@ also names messages for which LibrePods has no implemented feature.
 | `0x000F` | Request notifications | [Captured subscription packets](AAP%20Definitions.md#requesting-notifications) |
 | `0x0010`, `0x0011` | Smart-routing relay and response | [Relay validation](../android/PROTOCOL.md#connection-state-and-parsing) |
 | `0x0014` | Connection-priority list | Android opcode enum |
-| `0x0017` | RTBuddy messages | [Sensor framing and report formats](../android/SENSOR-PROTOCOL.md) |
-| `0x0019` | Stem press | [Press and Hold](../android/PROTOCOL.md#press-and-hold) |
+| `0x0017` | RTBuddy sensor messages (WX/RemoteHID) | [Sensor framing](../android/SENSOR-PROTOCOL.md), [9B47 stem input and feature reports](airpods-pro3-9b47/stem-input.md) |
+| `0x0019` | Classified stem action: press, hold or swipe | [Press and Hold](../android/PROTOCOL.md#press-and-hold), [captured action mapping](airpods-pro3-9b47/stem-input.md) |
 | `0x001A` | Rename device | [Device name](../android/PROTOCOL.md#device-name) |
 | `0x001B` | Host timestamp | [Host clock and sensors](../android/PROTOCOL.md#host-clock-and-sensors) |
 | `0x001D` | Accessory information | [Device information](device-info.md) |
@@ -26,9 +48,15 @@ also names messages for which LibrePods has no implemented feature.
 | `0x002B` | Stream-state information | Android opcode enum |
 | `0x002D`, `0x002E` | Connected-host list request and report | [Host-list validation](../android/PROTOCOL.md#connection-state-and-parsing) |
 | `0x0030`, `0x0031` | Proximity key request and response | [Android parser](../android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/packet/MagicKeysResponsePacket.kt) |
+| `0x0045` | Fast Connect Complete (`FAST_CONNECT_COMPLETE`) | [Minimal observed frame, connection side effect and limits](airpods-pro3-9b47/host-features.md#opcode-0x45-minimal-frame-and-measured-boundaries) |
 | `0x004B` | Conversation Awareness state | [Conversation Awareness](../android/PROTOCOL.md#conversation-awareness) |
 | `0x004D` | Source feature capabilities | [Host identity experiments](../android/PROTOCOL.md#host-identity-experiments) |
 | `0x004F` | UARP data | Android opcode enum |
 | `0x0053` | Headphone Accommodations | [Preset and readback behavior](../android/PROTOCOL.md#headphone-accommodations) |
 | `0x0058` | Microphone stream | [Call audio and microphone routing](../android/HQ-COMMUNICATION.md) |
 | `0x0063` | Custom EQ | Android opcode enum |
+
+AACP capability entry `0x23` inside the `0x0002` response maps to Apple's
+`cameraControlCapability` in the pinned host image. It is not opcode `0x0023`,
+control `0x23`, or a camera activation command. See the
+[camera mapping and unresolved activation](airpods-pro3-9b47/host-features.md#camera-capability-advertised-activation-unresolved).

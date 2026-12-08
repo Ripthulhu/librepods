@@ -1,0 +1,105 @@
+# AirPods Pro 3 / 9B47 protocol research
+
+This reference records the firmware and host analysis, standalone Android Probe
+experiments, and marked AirPods Pro 3 captures completed through **8 December
+2026**. It describes the evidence needed to implement and investigate these
+protocols. Probe behavior is separate from LibrePods runtime support: adding this
+documentation does not add a raw-stem feature to the LibrePods application.
+
+## Reading guide
+
+| Reference | Contents |
+| --- | --- |
+| [Stem input](stem-input.md) | Classified gestures versus numeric telemetry, control-channel experiments, exact provider binding, feature GET/SET sequence, report layouts, signed fields and cleanup |
+| [Capture findings](capture-findings.md) | Progress from service discovery to raw delivery, both physical stems in separate sessions, swipe direction, marker corrections, duplicate routes, analytics and validation boundaries |
+| [Host features](host-features.md) | Camera capability and unresolved activation, Intel/ARM host findings, raw-gesture API behavior, audio-route distinctions and pinned binary evidence |
+| [Evidence files](evidence/README.md) | Redacted machine-readable summaries, trace data, reproducible figure and provenance |
+
+The repository's [AACP opcode index](../opcodes.md) and
+[control-command reference](../control_commands.md) link the relevant message
+names to these details. Existing [Android protocol contracts](../../android/PROTOCOL.md)
+and the shared [motion sensor contract](../../android/SENSOR-PROTOCOL.md) describe
+implemented application behavior. Their motion schemas and subscription rules
+must not be silently replaced with the separate stem layouts documented here.
+
+## Established results
+
+| Finding | Evidence boundary |
+| --- | --- |
+| Button Send Mode can forward classified swipes on Android | Marked left/right events using control `0x05`; this is separate from continuous sensor data |
+| A twenty-service catalog is exposed in the tested prime/reconnect sessions | Exact captured descriptors and dynamic IDs; opcode `0x45` is not established as the sole cause or a universally sufficient unlock |
+| Raw stem input needs a separate driver-forwarding gate in the tested setup | Baseline `drvcomm` feature `0x82 = 0`; enabling forwarding produced actual input, and subsequent GET readback confirmed `1` in two successful sessions |
+| Touch, squeeze, hold and swipe telemetry works on both stems separately | Right-responsive A3063 / location 1 session, then left-responsive A3064 / location 2 session; physical side is grounded in marked actions |
+| Swipe trajectory orientation agrees across the two stems | All six right and 21 left classified swipes agree; the scale is an uncalibrated internal value, not distance |
+| Native Neo and neorelay are duplicate delivery routes in these captures | Byte-equivalent report payloads after their ID byte; two services do not establish two simultaneous physical streams |
+| Processed force and baseline are signed 16-bit fields | Firmware producers, sign-extending loads, serializers and literal capture bytes |
+| Analytics carries event-associated diagnostics | All 39 reports correlate with the active provider's classifications across both sessions; hold analytics arrives with release |
+| Camera capability was already advertised | Width-aware capabilities parsing plus named host consumer; activation and Android camera operation remain unresolved |
+
+The new stream averages about 60 reports per second in each continuous category.
+It includes both sensor readings and internal algorithm state. Calling it raw
+input does not imply every field is an ADC value, that the physical units are
+known, or that these observations apply to every firmware/model.
+
+## Evidence levels
+
+The individual references distinguish:
+
+1. **Firmware or host-code proof:** a pinned image, exact field serializer,
+   consumer, producer, or bounded instruction range establishes an encoding or
+   control path. This alone does not establish a successful hardware session.
+2. **Literal wire observation:** a captured packet establishes actual transmitted
+   bytes, returned values, reports and ordering. A successful write or SET status
+   is separate from readback and from observed report delivery.
+3. **Marked interaction correlation:** user-labelled physical actions and their
+   associated signals establish empirical meanings such as side or direction.
+   Marker time is not the exact instant of contact; one marker may contain several
+   actions or a later correction.
+4. **Open inference:** a plausible explanation still needing a controlled capture
+   or a more complete code trace. Such conclusions remain labelled as unresolved.
+
+Public documentation retains input hashes, firmware identities, report offsets,
+capture record references and redacted derived evidence. The original private
+captures and complete Apple firmware/host binaries are not included. Field offsets
+include the report-ID byte unless explicitly stated otherwise. Ordinary AACP
+opcodes, control identifiers, capability IDs, service IDs and HID report IDs are
+different namespaces even when their numeric values coincide.
+
+## Implementation boundaries
+
+Use the discovered provider identities and exact reviewed descriptors. Bind work
+to the current connection and descriptor generation, preserve unknown payloads,
+and cancel on service retirement. Read previous feature values before changing
+them; verify selector state before accessing a selected parameter. Readbacks
+confirm configuration, while actual current-provider input establishes delivery.
+Stop requests restoration of recorded baselines; the successful captures do not
+contain final cleanup GETs proving restored state.
+
+Report IDs and lengths must select a layout together with the provider. In
+particular, relay ID `0x02` can carry Mando samples while native Neo ID `0x02`
+carries force. The 35-, 70- and 94-byte touch formats have different offsets.
+Preserve signed values and original bytes; do not merge independent gesture
+code namespaces or count duplicate service routes as extra physical actions.
+
+## Open questions
+
+- Simultaneous raw access to both buds, and safe continuity across an active-bud
+  handover within one capture.
+- Physical units, calibration and absolute meaning of the touch trajectory;
+  applicability to other firmware versions and models.
+- The unobserved internal gesture codes and remaining analytics fields.
+- The complete camera activation/ownership sequence and a demonstrated Android
+  camera action. Advertising a capability is not activation.
+- A distinct Apple-silicon host profile. The retained Intel profile and available
+  ARM code do not establish one by themselves.
+- Standard LE Audio/LC3 or Vision ULLA interoperability with a non-Apple host;
+  static Apple-host code is not an end-to-end implementation.
+
+## Related audio work
+
+The fork's [AAC-ELD integration](../../android/AAC-ELD-XPOSED.md) and
+[Game Mode reference](../../android/GAME-MODE.md) document the separate audio
+path. Stem report cadence, host receive gaps, and setup-to-first-report intervals
+do not measure acoustic latency or establish audio stability. The host-feature
+reference keeps standard LE Audio, HFP/eSCO codec extensions, A2DP and ULLA
+observations separate.

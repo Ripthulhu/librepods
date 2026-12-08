@@ -37,6 +37,8 @@ For the inherited desktop app, see the [Linux guide](linux/README.md).
 - [GitHub Actions and check reports](https://github.com/Ripthulhu/librepods/actions/workflows/ci-android.yml)
 - [Fork history and known limitations](android/PIXEL-REWRITE.md)
 - [Android protocol contracts](android/PROTOCOL.md) and [AACP opcode index](docs/opcodes.md)
+- [AirPods Pro 3 / 9B47 protocol research](docs/airpods-pro3-9b47/README.md):
+  raw stem negotiation, touch/force/swipe layouts, capture evidence and host-feature findings
 
 Normal Android builds compile the AAC-ELD/PCM32 encoder from pinned source.
 Trusted GitHub builds use the established fork signing key. Releases include

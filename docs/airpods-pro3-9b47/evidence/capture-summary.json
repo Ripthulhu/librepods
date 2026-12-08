@@ -1,0 +1,1165 @@
+{
+  "schema_version": 1,
+  "scope": "AirPods Pro 3 / firmware 9B47; Android D7/WX diagnostics on 2026-12-08. Public derived evidence; original captures and firmware not included.",
+  "firmware_images": {
+    "rtpf.bin": {
+      "sha256": "5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb",
+      "bytes": 238176
+    },
+    "rkof.bin": {
+      "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+      "bytes": 2546848
+    }
+  },
+  "captures": [
+    {
+      "id": "B010",
+      "sha256": "15c7916136cb4f5d3019f4347f1a164fea9e084cd5f92916cd4b5036b0458f3c",
+      "probe_version": "0.1.0",
+      "model": "A3063",
+      "firmware": "9B47",
+      "distinct_services": 5,
+      "service_ids": [
+        16,
+        14,
+        18,
+        19,
+        20
+      ],
+      "ordinary_gestures": 9,
+      "observations": [
+        "D7/WX with delegated control 0x39 mask 0x3f; no ordinary 03/04 swipe packets observed.",
+        "Same five service descriptors advertised twice."
+      ],
+      "evidence_basis": "Retained redacted PIXEL-CAPTURE-2026-12-08.md; original capture filename not asserted.",
+      "literal_raw_stem_inputs": 0
+    },
+    {
+      "id": "C011",
+      "filename": "AirPodsProbe-20261208-123055-8adee979-55cae07e.zip",
+      "sha256": "624f3214a1b0a1317f2286489f969d62c49b389b70688485aa16245bd8535429",
+      "probe_version": "0.1.1",
+      "model": "A3064",
+      "firmware": "9B47",
+      "duration_s": 105.741,
+      "log_records": 140,
+      "distinct_services": 5,
+      "ordinary_gestures": 4,
+      "observations": [
+        "Control 0x39 cleared, control 0x05 set to 1.",
+        "One marked up/down action per side maps ordinary 03=up, 04=down; bud 01=left, 02=right."
+      ],
+      "evidence_basis": "Retained redacted CALIBRATED-SWIPES-2026-12-08.md.",
+      "literal_raw_stem_inputs": 0
+    },
+    {
+      "id": "D012",
+      "filename": "AirPodsProbe-20261208-134922-9a63895b-add73dc1.zip",
+      "sha256": "e14b4cb7bb4dab788658569be66b7f2552aa4988f27c5536db041f3244ce15c2",
+      "probe_version": "0.1.2",
+      "firmware": "9B47",
+      "duration_s": 445.026,
+      "log_records": 189,
+      "setup_mode": "RECONNECT_CONTROL",
+      "distinct_services": 5,
+      "ordinary_gestures": 0,
+      "observations": [
+        "Logical service 4 disconnected at 300.137 s; all 21 markers came after the last RX.",
+        "This run cannot establish gesture behavior in a live marker window; one reported mislabeled marker remains unresolved."
+      ],
+      "evidence_basis": "Retained redacted RECONNECT-CAPTURE-2026-12-08.md.",
+      "literal_raw_stem_inputs": 0
+    },
+    {
+      "id": "N013",
+      "filename": "AirPodsProbe-20261208-160153-2a3eaa99-50b19279.zip",
+      "sha256": "cf852398dbaff6afe465e55d3e527f829c541fa945af2f58086f41c89cec235e",
+      "probe_version": "0.1.3",
+      "model": "A3064",
+      "firmware": "9B47",
+      "duration_s": 122.257,
+      "log_records": 260,
+      "setup_mode": "RECONNECT_CONTROL",
+      "distinct_services": 5,
+      "ordinary_gestures": 18,
+      "marker_count": 19,
+      "observations": [
+        "No Fast Connect opcode 0x45 transmitted.",
+        "Capture-connection setup contains nine packets, matching the following prime experiment."
+      ],
+      "evidence_basis": "Direct sanitized metadata recheck and retained Prime-Service-Discovery report.",
+      "literal_raw_stem_inputs": 0
+    },
+    {
+      "id": "P013",
+      "filename": "AirPodsProbe-20261208-164613-f11001c8-c96c9da0.zip",
+      "sha256": "8ecdb41d4d70811bcd17998b311fdfc3852d27fc5c81081a11987432ae1986e5",
+      "probe_version": "0.1.3",
+      "model": "A3063",
+      "firmware": "9B47",
+      "duration_s": 144.795,
+      "log_records": 267,
+      "setup_mode": "PRIME_RECONNECT",
+      "distinct_services": 20,
+      "ordinary_gestures": 18,
+      "marker_count": 18,
+      "raw_enable_transmitted": false,
+      "observations": [
+        "One minimal opcode 0x45 on connection 1, then control-channel reopen.",
+        "Twenty descriptors at 37.649123\u201337.734536 s; raw eligibility is not raw input delivery.",
+        "Model/peer-state differences prevent claiming opcode 0x45 as the exclusive cause."
+      ],
+      "source_log_refs": {
+        "fast_connect_tx": 17,
+        "target_catalog_rx": 172,
+        "matching_relay_service": 180,
+        "raw_available": 181
+      },
+      "evidence_basis": "Direct sanitized metadata recheck and retained Prime-Service-Discovery report.",
+      "literal_raw_stem_inputs": 0
+    },
+    {
+      "id": "F013",
+      "filename": "AirPodsProbe-20261208-172306-8267bec9-dfd1c291.zip",
+      "sha256": "404bcae51e13f7e3b9d1cb72d272bb184d3034291077d32463afe093177e1cf3",
+      "probe_version": "0.1.3",
+      "model": "A3064",
+      "firmware": "9B47",
+      "duration_s": 214.311,
+      "log_records": 301,
+      "setup_mode": "PRIME_RECONNECT",
+      "distinct_services": 20,
+      "ordinary_gestures": 18,
+      "marker_count": 26,
+      "reported_driver_relay_location": 2,
+      "raw_feature_set_payloads": [
+        "d101",
+        "d20100000000000000",
+        "fafd"
+      ],
+      "driver_feature82_read_or_set": false,
+      "observations": [
+        "All three provider SET operations succeeded; no WX field 3/7 input appears.",
+        "No raw input for approximately 170.2 s after configuration.",
+        "Driver flag was not read; do not retrospectively assert its live value was zero."
+      ],
+      "source_log_refs": {
+        "raw_feature_tx": [
+          208,
+          212,
+          216
+        ],
+        "raw_feature_rx": [
+          209,
+          213,
+          218
+        ]
+      },
+      "evidence_basis": "Direct sanitized metadata recheck and retained RAW-REQUEST-CAPTURE-2026-12-08.md.",
+      "literal_raw_stem_inputs": 0
+    },
+    {
+      "id": "R014",
+      "filename": "AirPodsProbe-20261208-183008-4fcee5ef-596b0af0.zip",
+      "sha256": "bcd2c6476dbba3896e1176602e8ffb1c92fbe5b420f81c2f2aa6a0865e399294",
+      "probe_version": "0.1.4",
+      "model": "A3063",
+      "firmware": "9B47",
+      "duration_s": 447.828,
+      "log_records": 213675,
+      "setup_mode": "PRIME_RECONNECT",
+      "distinct_services": 20,
+      "physical_raw_side_inferred": "right",
+      "reported_location_ids": {
+        "services_1_through_17_and_20": 1,
+        "services_18_and_19": null
+      },
+      "literal_inputs_all_providers": 119188,
+      "literal_relay_inputs": 71502,
+      "app_decoded_relay_inputs": 71494,
+      "relay_report_counts_id_and_bytes": {
+        "0x2/17": 22562,
+        "0x7/27": 1266,
+        "0xd1/20": 18,
+        "0xd2/28": 23828,
+        "0xd4/94": 882,
+        "0xd5/35": 22562,
+        "0xd6/70": 384
+      },
+      "duplicate_provider_pairs": [
+        {
+          "native_report": "0x1",
+          "relay_report": "0xd1",
+          "native_count": 18,
+          "relay_count": 18,
+          "byte_identical_after_id_pairs": 18,
+          "pairs_in_same_packet": 18,
+          "native_unpaired": 0,
+          "relay_unpaired": 0
+        },
+        {
+          "native_report": "0x2",
+          "relay_report": "0xd2",
+          "native_count": 23829,
+          "relay_count": 23828,
+          "byte_identical_after_id_pairs": 23828,
+          "pairs_in_same_packet": 23827,
+          "native_unpaired": 1,
+          "relay_unpaired": 0
+        },
+        {
+          "native_report": "0x4",
+          "relay_report": "0xd4",
+          "native_count": 882,
+          "relay_count": 882,
+          "byte_identical_after_id_pairs": 882,
+          "pairs_in_same_packet": 882,
+          "native_unpaired": 0,
+          "relay_unpaired": 0
+        },
+        {
+          "native_report": "0x5",
+          "relay_report": "0xd5",
+          "native_count": 22563,
+          "relay_count": 22562,
+          "byte_identical_after_id_pairs": 22562,
+          "pairs_in_same_packet": 22561,
+          "native_unpaired": 1,
+          "relay_unpaired": 0
+        },
+        {
+          "native_report": "0x6",
+          "relay_report": "0xd6",
+          "native_count": 384,
+          "relay_count": 384,
+          "byte_identical_after_id_pairs": 384,
+          "pairs_in_same_packet": 384,
+          "native_unpaired": 0,
+          "relay_unpaired": 0
+        }
+      ],
+      "ordinary_gesture_counts_by_bud": {
+        "1": 12,
+        "2": 10
+      },
+      "analytics_reports": 10,
+      "driver_enable_tx_log": 261,
+      "first_literal_input": {
+        "log_seq": 265,
+        "time": 48.915705167,
+        "service": 9,
+        "report_id": "0x2",
+        "ms_after_enable": 54.39512999999607
+      },
+      "driver_disable_tx_log": 213658,
+      "last_literal_input": {
+        "log_seq": 213674,
+        "time": 446.034529975,
+        "service": 8,
+        "report_id": "0x5",
+        "ms_after_disable": 53.06546799999978
+      },
+      "stop": {
+        "log_seq": 213653,
+        "time": 445.980213829
+      },
+      "configuration_get_readbacks": [
+        {
+          "log_seq": 209,
+          "time": 46.183562196,
+          "direction": "rx",
+          "field": 11,
+          "service": 1,
+          "status": 0,
+          "report_type": null,
+          "report_hex": "8200"
+        },
+        {
+          "log_seq": 215,
+          "time": 46.48476803,
+          "direction": "rx",
+          "field": 11,
+          "service": 9,
+          "status": 0,
+          "report_type": null,
+          "report_hex": "fa00"
+        },
+        {
+          "log_seq": 221,
+          "time": 46.791633238,
+          "direction": "rx",
+          "field": 11,
+          "service": 9,
+          "status": 0,
+          "report_type": null,
+          "report_hex": "d100"
+        },
+        {
+          "log_seq": 231,
+          "time": 47.276995609,
+          "direction": "rx",
+          "field": 11,
+          "service": 9,
+          "status": 0,
+          "report_type": null,
+          "report_hex": "d101"
+        },
+        {
+          "log_seq": 237,
+          "time": 47.592664802,
+          "direction": "rx",
+          "field": 11,
+          "service": 9,
+          "status": 0,
+          "report_type": null,
+          "report_hex": "d20000000000000000"
+        },
+        {
+          "log_seq": 247,
+          "time": 48.097971521,
+          "direction": "rx",
+          "field": 11,
+          "service": 9,
+          "status": 0,
+          "report_type": null,
+          "report_hex": "d20100000000000000"
+        },
+        {
+          "log_seq": 257,
+          "time": 48.58393212,
+          "direction": "rx",
+          "field": 11,
+          "service": 9,
+          "status": 0,
+          "report_type": null,
+          "report_hex": "fafd"
+        },
+        {
+          "log_seq": 383,
+          "time": 49.101210167,
+          "direction": "rx",
+          "field": 11,
+          "service": 1,
+          "status": 0,
+          "report_type": null,
+          "report_hex": "8201"
+        }
+      ],
+      "non_wrap_wx_discontinuities": 0,
+      "evidence_basis": "Independent literal packet audit plus marker correlation; originals omitted.",
+      "app_decoded_continuous_relay_counts": {
+        "mando": 23826,
+        "force": 23825,
+        "touch": 23825
+      },
+      "classified_right_counts": {
+        "single": 1,
+        "hold": 3,
+        "up": 3,
+        "down": 3
+      },
+      "d1_physical_down": 4,
+      "d1_physical_up": 4,
+      "d1_classifications": 10,
+      "native_only_final_tail": {
+        "force": 1,
+        "touch": 1
+      }
+    },
+    {
+      "id": "L015",
+      "filename": "AirPodsProbe-20261208-190311-36e18445-d70be9f4.zip",
+      "sha256": "d9356bbb031ac1b28e257194d80de7071ee1db06a7aca6e6b751e3795b5c5a6b",
+      "probe_version": "0.1.5",
+      "model": "A3064",
+      "firmware": "9B47",
+      "duration_s": 285.787,
+      "log_records": 126111,
+      "setup_mode": "PRIME_RECONNECT",
+      "distinct_services": 20,
+      "physical_raw_side_inferred": "left",
+      "reported_location_ids": {
+        "services_1_through_17_and_20": 2,
+        "services_18_and_19": null
+      },
+      "literal_inputs_all_providers": 70229,
+      "literal_relay_inputs": 42111,
+      "app_decoded_relay_inputs": 42096,
+      "relay_report_counts_id_and_bytes": {
+        "0x2/17": 11398,
+        "0x7/27": 2624,
+        "0xd1/20": 45,
+        "0xd2/28": 14022,
+        "0xd4/94": 2412,
+        "0xd5/35": 11398,
+        "0xd6/70": 212
+      },
+      "duplicate_provider_pairs": [
+        {
+          "native_report": "0x1",
+          "relay_report": "0xd1",
+          "native_count": 45,
+          "relay_count": 45,
+          "byte_identical_after_id_pairs": 45,
+          "pairs_in_same_packet": 45,
+          "native_unpaired": 0,
+          "relay_unpaired": 0
+        },
+        {
+          "native_report": "0x2",
+          "relay_report": "0xd2",
+          "native_count": 14022,
+          "relay_count": 14022,
+          "byte_identical_after_id_pairs": 14022,
+          "pairs_in_same_packet": 14016,
+          "native_unpaired": 0,
+          "relay_unpaired": 0
+        },
+        {
+          "native_report": "0x4",
+          "relay_report": "0xd4",
+          "native_count": 2412,
+          "relay_count": 2412,
+          "byte_identical_after_id_pairs": 2412,
+          "pairs_in_same_packet": 2412,
+          "native_unpaired": 0,
+          "relay_unpaired": 0
+        },
+        {
+          "native_report": "0x5",
+          "relay_report": "0xd5",
+          "native_count": 11398,
+          "relay_count": 11398,
+          "byte_identical_after_id_pairs": 11398,
+          "pairs_in_same_packet": 11398,
+          "native_unpaired": 0,
+          "relay_unpaired": 0
+        },
+        {
+          "native_report": "0x6",
+          "relay_report": "0xd6",
+          "native_count": 212,
+          "relay_count": 212,
+          "byte_identical_after_id_pairs": 212,
+          "pairs_in_same_packet": 212,
+          "native_unpaired": 0,
+          "relay_unpaired": 0
+        }
+      ],
+      "ordinary_gesture_counts_by_bud": {
+        "1": 29
+      },
+      "analytics_reports": 29,
+      "driver_enable_tx_log": 261,
+      "first_literal_input": {
+        "log_seq": 265,
+        "time": 50.355867564,
+        "service": 9,
+        "report_id": "0x2",
+        "ms_after_enable": 50.53312500000118
+      },
+      "driver_disable_tx_log": 126089,
+      "last_literal_input": {
+        "log_seq": 126107,
+        "time": 284.026296363,
+        "service": 9,
+        "report_id": "0xd5",
+        "ms_after_disable": 50.64520899998115
+      },
+      "stop": {
+        "log_seq": 126084,
+        "time": 283.974839279
+      },
+      "configuration_get_readbacks": [
+        {
+          "log_seq": 209,
+          "time": 47.628772719,
+          "direction": "rx",
+          "field": 11,
+          "service": 1,
+          "status": 0,
+          "report_type": null,
+          "report_hex": "8200"
+        },
+        {
+          "log_seq": 215,
+          "time": 47.926042693,
+          "direction": "rx",
+          "field": 11,
+          "service": 9,
+          "status": 0,
+          "report_type": null,
+          "report_hex": "fa00"
+        },
+        {
+          "log_seq": 221,
+          "time": 48.224688891,
+          "direction": "rx",
+          "field": 11,
+          "service": 9,
+          "status": 0,
+          "report_type": null,
+          "report_hex": "d100"
+        },
+        {
+          "log_seq": 231,
+          "time": 48.741717016,
+          "direction": "rx",
+          "field": 11,
+          "service": 9,
+          "status": 0,
+          "report_type": null,
+          "report_hex": "d101"
+        },
+        {
+          "log_seq": 237,
+          "time": 49.018618709,
+          "direction": "rx",
+          "field": 11,
+          "service": 9,
+          "status": 0,
+          "report_type": null,
+          "report_hex": "d20000000000000000"
+        },
+        {
+          "log_seq": 247,
+          "time": 49.525727824,
+          "direction": "rx",
+          "field": 11,
+          "service": 9,
+          "status": 0,
+          "report_type": null,
+          "report_hex": "d20100000000000000"
+        },
+        {
+          "log_seq": 257,
+          "time": 50.048359127,
+          "direction": "rx",
+          "field": 11,
+          "service": 9,
+          "status": 0,
+          "report_type": null,
+          "report_hex": "fafd"
+        },
+        {
+          "log_seq": 376,
+          "time": 50.533358242,
+          "direction": "rx",
+          "field": 11,
+          "service": 1,
+          "status": 0,
+          "report_type": null,
+          "report_hex": "8201"
+        }
+      ],
+      "non_wrap_wx_discontinuities": 0,
+      "evidence_basis": "Independent literal packet audit plus marker correlation; originals omitted.",
+      "app_decoded_continuous_relay_counts": {
+        "mando": 14017,
+        "force": 14017,
+        "touch": 14017
+      },
+      "classified_left_counts": {
+        "single": 2,
+        "hold": 6,
+        "up": 11,
+        "down": 10
+      },
+      "d1_physical_down": 8,
+      "d1_physical_up": 8,
+      "d1_classifications": 29,
+      "literal_input_tail_after_stop_log": 25,
+      "relay_input_tail_not_app_decoded": 15
+    }
+  ],
+  "catalog": [
+    {
+      "service": 17,
+      "name": "motion_alarms",
+      "vendor_id": 1452,
+      "descriptor_bytes": 65,
+      "descriptor_sha256": "f1e3b9f0383fd0703172cee623f4eba0cb17744e7b0ca2e9324932b487302134"
+    },
+    {
+      "service": 16,
+      "name": "devmotion6",
+      "vendor_id": 1452,
+      "descriptor_bytes": 96,
+      "descriptor_sha256": "732e13269fbb399ff87ce3f183411b3fc03b9e7d6196dd9a99e3e77d51eb081c"
+    },
+    {
+      "service": 15,
+      "name": "cma",
+      "vendor_id": 1452,
+      "descriptor_bytes": 62,
+      "descriptor_sha256": "14161b3ace5e097a3a746092b85ed7aec98eb42a4efc0f8abfcb1338df676af0"
+    },
+    {
+      "service": 14,
+      "name": "activity",
+      "vendor_id": 1452,
+      "descriptor_bytes": 65,
+      "descriptor_sha256": "c01ea13d896109d66e7326fc2e250634100ec474505ac9d2d7831fe2f3fba3d6"
+    },
+    {
+      "service": 13,
+      "name": "pdr",
+      "vendor_id": 1452,
+      "descriptor_bytes": 65,
+      "descriptor_sha256": "70c927bad5e9d0dfc95f02a42201a31eb8aefd1e65303e88039b6347c0c65868"
+    },
+    {
+      "service": 1,
+      "name": "drvcomm",
+      "vendor_id": 1452,
+      "descriptor_bytes": 15,
+      "descriptor_sha256": "0e6ad4fb956d68bc2daab261359a41f6b0f8a0e1cbb888098273333ccdfa5afc"
+    },
+    {
+      "service": 2,
+      "name": "ttr",
+      "vendor_id": 1452,
+      "descriptor_bytes": 26,
+      "descriptor_sha256": "6a8d195e43c1bf00a23296856d5ce95276b506df7e20e00103ba91e43dbe6784"
+    },
+    {
+      "service": 3,
+      "name": "analytics",
+      "vendor_id": 1452,
+      "descriptor_bytes": 34,
+      "descriptor_sha256": "a94deda9e75f623d47c81e3dd1628c98233c5391406b66088fa0fe115724c821"
+    },
+    {
+      "service": 4,
+      "name": "actin",
+      "vendor_id": 1452,
+      "descriptor_bytes": 86,
+      "descriptor_sha256": "0b8b3ced70497773a04406782ef283d0597695393e1f8296131d0a37d50d2d07"
+    },
+    {
+      "service": 5,
+      "name": "kadabra",
+      "vendor_id": 1452,
+      "descriptor_bytes": 298,
+      "descriptor_sha256": "a314aacb1385eba43131e1e21ec74f078b54ced17dcf2586be23d3509610d060"
+    },
+    {
+      "service": 6,
+      "name": "mando",
+      "vendor_id": 1452,
+      "descriptor_bytes": 106,
+      "descriptor_sha256": "b02050cdef1b07cdc05cabc604d6c5ea64251c59aa86d171173b6f6d8419d16d"
+    },
+    {
+      "service": 7,
+      "name": "ied",
+      "vendor_id": 1452,
+      "descriptor_bytes": 41,
+      "descriptor_sha256": "47121bd57a15da27cd92be6dd17403cdb672eaf830ea43c2b75efdac67f4a74e"
+    },
+    {
+      "service": 8,
+      "name": "neo",
+      "vendor_id": 1452,
+      "descriptor_bytes": 86,
+      "descriptor_sha256": "af745453cc088783cfcae04eb404681f099fd2eea8092cc21ae16a16d075760c"
+    },
+    {
+      "service": 9,
+      "name": "neorelay",
+      "vendor_id": 1452,
+      "descriptor_bytes": 226,
+      "descriptor_sha256": "798e8466ebb3aa66435042157e311675e86474bc73d8bd1d363cd59b7fd126b7"
+    },
+    {
+      "service": 10,
+      "name": "comm",
+      "vendor_id": 1452,
+      "descriptor_bytes": 76,
+      "descriptor_sha256": "629fc4602efd08c58357315c1857640e1adc6b91269e4071beed5e6ab8bdff4a"
+    },
+    {
+      "service": 11,
+      "name": "accel",
+      "vendor_id": 1452,
+      "descriptor_bytes": 133,
+      "descriptor_sha256": "1556c66fc03d05b62d896ad2b51765c086a83ea71af9eff17fa2f21204ebcfcc"
+    },
+    {
+      "service": 12,
+      "name": "gyro",
+      "vendor_id": 1452,
+      "descriptor_bytes": 133,
+      "descriptor_sha256": "6d72c921deab1f6076394ff84393996e2c64def31d18691525d1950d6d994126"
+    },
+    {
+      "service": 18,
+      "name": "SPL0",
+      "vendor_id": 1452,
+      "descriptor_bytes": 33,
+      "descriptor_sha256": "9fb0def71845b99c6bf1d762b8ff90c8fad049b3d5507c0256aaa757e0fbcdb9"
+    },
+    {
+      "service": 19,
+      "name": "HostLibHID",
+      "vendor_id": 1452,
+      "descriptor_bytes": 313,
+      "descriptor_sha256": "9abbabe42f5984d7852f7d4ea792d723b735163b3e59197126c79c4b93bb4052"
+    },
+    {
+      "service": 20,
+      "name": "HeartRate",
+      "vendor_id": 1452,
+      "descriptor_bytes": 126,
+      "descriptor_sha256": "a73c1e539edbd2e2ebfe97ab9f6559189fd179aa9f2be7407e7c2fa0429c305f"
+    }
+  ],
+  "cross_capture": {
+    "R014_L015_names_and_hid_descriptors_identical": true,
+    "R014_L015_ordered_outbound_packets_identical": true,
+    "outbound_packet_counts": {
+      "previous": 28,
+      "current": 28
+    },
+    "catalog_expansion_claim": "Five to twenty observed services after prime/reconnect; no exclusive causal attribution to opcode 0x45."
+  },
+  "L015_decoder_audit": {
+    "literal_inputs": 70229,
+    "decoded_inputs": 70204,
+    "field_values_checked": 1078859,
+    "mismatched_records": 0,
+    "newly_observed_internal_codes": [],
+    "unmatched_all_logged_after_stop": true,
+    "unmatched_received_before_stop": 1
+  },
+  "swipe_trace_csv": {
+    "file": "swipe-traces.csv",
+    "sha256": "e4545e86c5367eedcff829a91da91800acf2ff1e19a8e65f4a098e25bd7921e4",
+    "sample_rows": 383,
+    "trace_count": 27,
+    "traces": [
+      {
+        "trace_id": "L015-up-01",
+        "capture": "L015",
+        "side_inferred_from_markers": "left",
+        "direction": "up",
+        "marker_index": 17,
+        "classifier_internal_observed": 5,
+        "sample_count": 23,
+        "first_app_log_seq": 72351,
+        "last_app_log_seq": 72551,
+        "first_value": -323,
+        "last_value": 299
+      },
+      {
+        "trace_id": "L015-up-02",
+        "capture": "L015",
+        "side_inferred_from_markers": "left",
+        "direction": "up",
+        "marker_index": 18,
+        "classifier_internal_observed": 5,
+        "sample_count": 18,
+        "first_app_log_seq": 73296,
+        "last_app_log_seq": 73453,
+        "first_value": -320,
+        "last_value": 304
+      },
+      {
+        "trace_id": "L015-up-03",
+        "capture": "L015",
+        "side_inferred_from_markers": "left",
+        "direction": "up",
+        "marker_index": 19,
+        "classifier_internal_observed": 5,
+        "sample_count": 21,
+        "first_app_log_seq": 73946,
+        "last_app_log_seq": 74128,
+        "first_value": -299,
+        "last_value": 298
+      },
+      {
+        "trace_id": "L015-up-04",
+        "capture": "L015",
+        "side_inferred_from_markers": "left",
+        "direction": "up",
+        "marker_index": 20,
+        "classifier_internal_observed": 5,
+        "sample_count": 19,
+        "first_app_log_seq": 74747,
+        "last_app_log_seq": 74911,
+        "first_value": -203,
+        "last_value": 251
+      },
+      {
+        "trace_id": "L015-up-05",
+        "capture": "L015",
+        "side_inferred_from_markers": "left",
+        "direction": "up",
+        "marker_index": 21,
+        "classifier_internal_observed": 5,
+        "sample_count": 13,
+        "first_app_log_seq": 75976,
+        "last_app_log_seq": 76088,
+        "first_value": -276,
+        "last_value": 189
+      },
+      {
+        "trace_id": "L015-up-06",
+        "capture": "L015",
+        "side_inferred_from_markers": "left",
+        "direction": "up",
+        "marker_index": 22,
+        "classifier_internal_observed": 5,
+        "sample_count": 17,
+        "first_app_log_seq": 76705,
+        "last_app_log_seq": 76853,
+        "first_value": -277,
+        "last_value": 268
+      },
+      {
+        "trace_id": "L015-up-07",
+        "capture": "L015",
+        "side_inferred_from_markers": "left",
+        "direction": "up",
+        "marker_index": 23,
+        "classifier_internal_observed": 5,
+        "sample_count": 18,
+        "first_app_log_seq": 77330,
+        "last_app_log_seq": 77487,
+        "first_value": -297,
+        "last_value": 277
+      },
+      {
+        "trace_id": "L015-up-08",
+        "capture": "L015",
+        "side_inferred_from_markers": "left",
+        "direction": "up",
+        "marker_index": 24,
+        "classifier_internal_observed": 5,
+        "sample_count": 14,
+        "first_app_log_seq": 77892,
+        "last_app_log_seq": 78013,
+        "first_value": -163,
+        "last_value": 309
+      },
+      {
+        "trace_id": "L015-up-09",
+        "capture": "L015",
+        "side_inferred_from_markers": "left",
+        "direction": "up",
+        "marker_index": 24,
+        "classifier_internal_observed": 5,
+        "sample_count": 10,
+        "first_app_log_seq": 78253,
+        "last_app_log_seq": 78336,
+        "first_value": -284,
+        "last_value": 260
+      },
+      {
+        "trace_id": "L015-up-10",
+        "capture": "L015",
+        "side_inferred_from_markers": "left",
+        "direction": "up",
+        "marker_index": 25,
+        "classifier_internal_observed": 5,
+        "sample_count": 14,
+        "first_app_log_seq": 79342,
+        "last_app_log_seq": 79459,
+        "first_value": -262,
+        "last_value": 271
+      },
+      {
+        "trace_id": "L015-up-11",
+        "capture": "L015",
+        "side_inferred_from_markers": "left",
+        "direction": "up",
+        "marker_index": 26,
+        "classifier_internal_observed": 5,
+        "sample_count": 12,
+        "first_app_log_seq": 79843,
+        "last_app_log_seq": 79946,
+        "first_value": -296,
+        "last_value": 279
+      },
+      {
+        "trace_id": "L015-down-01",
+        "capture": "L015",
+        "side_inferred_from_markers": "left",
+        "direction": "down",
+        "marker_index": 27,
+        "classifier_internal_observed": 6,
+        "sample_count": 18,
+        "first_app_log_seq": 85287,
+        "last_app_log_seq": 85444,
+        "first_value": 196,
+        "last_value": -271
+      },
+      {
+        "trace_id": "L015-down-02",
+        "capture": "L015",
+        "side_inferred_from_markers": "left",
+        "direction": "down",
+        "marker_index": 28,
+        "classifier_internal_observed": 6,
+        "sample_count": 12,
+        "first_app_log_seq": 85939,
+        "last_app_log_seq": 86042,
+        "first_value": 272,
+        "last_value": -282
+      },
+      {
+        "trace_id": "L015-down-03",
+        "capture": "L015",
+        "side_inferred_from_markers": "left",
+        "direction": "down",
+        "marker_index": 29,
+        "classifier_internal_observed": 6,
+        "sample_count": 7,
+        "first_app_log_seq": 86486,
+        "last_app_log_seq": 86540,
+        "first_value": 267,
+        "last_value": -202
+      },
+      {
+        "trace_id": "L015-down-04",
+        "capture": "L015",
+        "side_inferred_from_markers": "left",
+        "direction": "down",
+        "marker_index": 30,
+        "classifier_internal_observed": 6,
+        "sample_count": 10,
+        "first_app_log_seq": 86979,
+        "last_app_log_seq": 87064,
+        "first_value": 287,
+        "last_value": -257
+      },
+      {
+        "trace_id": "L015-down-05",
+        "capture": "L015",
+        "side_inferred_from_markers": "left",
+        "direction": "down",
+        "marker_index": 31,
+        "classifier_internal_observed": 6,
+        "sample_count": 13,
+        "first_app_log_seq": 87433,
+        "last_app_log_seq": 87545,
+        "first_value": 285,
+        "last_value": -208
+      },
+      {
+        "trace_id": "L015-down-06",
+        "capture": "L015",
+        "side_inferred_from_markers": "left",
+        "direction": "down",
+        "marker_index": 32,
+        "classifier_internal_observed": 6,
+        "sample_count": 14,
+        "first_app_log_seq": 87881,
+        "last_app_log_seq": 88002,
+        "first_value": 258,
+        "last_value": -160
+      },
+      {
+        "trace_id": "L015-down-07",
+        "capture": "L015",
+        "side_inferred_from_markers": "left",
+        "direction": "down",
+        "marker_index": 33,
+        "classifier_internal_observed": 6,
+        "sample_count": 16,
+        "first_app_log_seq": 88333,
+        "last_app_log_seq": 88472,
+        "first_value": 296,
+        "last_value": -152
+      },
+      {
+        "trace_id": "L015-down-08",
+        "capture": "L015",
+        "side_inferred_from_markers": "left",
+        "direction": "down",
+        "marker_index": 33,
+        "classifier_internal_observed": 6,
+        "sample_count": 13,
+        "first_app_log_seq": 88845,
+        "last_app_log_seq": 88957,
+        "first_value": 301,
+        "last_value": -246
+      },
+      {
+        "trace_id": "L015-down-09",
+        "capture": "L015",
+        "side_inferred_from_markers": "left",
+        "direction": "down",
+        "marker_index": 34,
+        "classifier_internal_observed": 6,
+        "sample_count": 9,
+        "first_app_log_seq": 89385,
+        "last_app_log_seq": 89461,
+        "first_value": 213,
+        "last_value": -251
+      },
+      {
+        "trace_id": "L015-down-10",
+        "capture": "L015",
+        "side_inferred_from_markers": "left",
+        "direction": "down",
+        "marker_index": 35,
+        "classifier_internal_observed": 6,
+        "sample_count": 6,
+        "first_app_log_seq": 89893,
+        "last_app_log_seq": 89942,
+        "first_value": 191,
+        "last_value": -318
+      },
+      {
+        "trace_id": "R014-up-01",
+        "capture": "R014",
+        "side_inferred_from_markers": "right",
+        "direction": "up",
+        "marker_index": 25,
+        "classifier_internal_observed": 5,
+        "sample_count": 21,
+        "first_app_log_seq": 100130,
+        "last_app_log_seq": 100314,
+        "first_value": -249,
+        "last_value": 257
+      },
+      {
+        "trace_id": "R014-up-02",
+        "capture": "R014",
+        "side_inferred_from_markers": "right",
+        "direction": "up",
+        "marker_index": 26,
+        "classifier_internal_observed": 5,
+        "sample_count": 16,
+        "first_app_log_seq": 101015,
+        "last_app_log_seq": 101154,
+        "first_value": -323,
+        "last_value": 201
+      },
+      {
+        "trace_id": "R014-up-03",
+        "capture": "R014",
+        "side_inferred_from_markers": "right",
+        "direction": "up",
+        "marker_index": 27,
+        "classifier_internal_observed": 5,
+        "sample_count": 18,
+        "first_app_log_seq": 101915,
+        "last_app_log_seq": 102072,
+        "first_value": -277,
+        "last_value": 281
+      },
+      {
+        "trace_id": "R014-down-01",
+        "capture": "R014",
+        "side_inferred_from_markers": "right",
+        "direction": "down",
+        "marker_index": 28,
+        "classifier_internal_observed": 6,
+        "sample_count": 13,
+        "first_app_log_seq": 103906,
+        "last_app_log_seq": 104018,
+        "first_value": 253,
+        "last_value": -283
+      },
+      {
+        "trace_id": "R014-down-02",
+        "capture": "R014",
+        "side_inferred_from_markers": "right",
+        "direction": "down",
+        "marker_index": 29,
+        "classifier_internal_observed": 6,
+        "sample_count": 9,
+        "first_app_log_seq": 104754,
+        "last_app_log_seq": 104830,
+        "first_value": 335,
+        "last_value": -238
+      },
+      {
+        "trace_id": "R014-down-03",
+        "capture": "R014",
+        "side_inferred_from_markers": "right",
+        "direction": "down",
+        "marker_index": 30,
+        "classifier_internal_observed": 6,
+        "sample_count": 9,
+        "first_app_log_seq": 105557,
+        "last_app_log_seq": 105633,
+        "first_value": 343,
+        "last_value": -310
+      }
+    ],
+    "segmentation": "L015 uses nonzero field runs with unique classifier/ordinary matches; R014 includes each of six isolated marked swipes through its final nonzero sample. Terminal zero tails omitted; interior points retained.",
+    "time": "Phone receive/app-event time relative to first retained sample; not an end-to-end latency measure.",
+    "field": "Full HID report D4 byte 51: signed 16-bit, internal float serialized at scale 100; physical units not established."
+  },
+  "analytics": {
+    "file": "analytics-correlations.json",
+    "sha256": "8db50e6562f3450d89220ac01fac64d4eb22aa050cae658f531377f0284daa94",
+    "source_capture_ids": [
+      "R014",
+      "L015"
+    ],
+    "ordered_associations": 39,
+    "hold_records_at_release": 9,
+    "field_offsets_include_report_id": true,
+    "candidate_word19_families": [
+      8,
+      13
+    ],
+    "candidate_word21_codes": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "classification_basis": "Observed ordered D1 and ordinary-event correlation, not firmware field declarations."
+  },
+  "source_analysis_receipts": {
+    "R014-wire-audit.json": "a6fb53887d998c24211428a89bd09efa96efcea82162b7801605d611abd0a21d",
+    "L015-wire-audit.json": "630997f958e8cdc187bc98497deab9c2b5d34b814d7b84064797ae8d680a2245",
+    "L015-decoder-audit.json": "f200eed69515e04994a2c29247dc28c4f7fa417dea3b67de34124964b2ef1c3c",
+    "R014-swipe-trajectory-summary.json": "13b59f7559a439e76c8671a46424340bd865aa69de75c8cd7124da9a5953f87f",
+    "L015-marker-analysis.json": "8ee5ca061fc8c5a34b8d09c308a3eb0a26df47e1e7fdf21f45bdee15e4250523"
+  },
+  "limitations": [
+    "Service IDs and reported locations are capture-specific, not universal physical-side assignments.",
+    "Native and relay copies are duplicate provider deliveries, not simultaneous two-bud evidence.",
+    "Raw physical units and absolute coordinate semantics remain unproven.",
+    "D1 code names 1/3/5/6 are observed mappings; absence of 2/4 supplies no enum meaning.",
+    "The gate was unread in F013; later baseline readings cannot reconstruct its earlier live value.",
+    "Cleanup SET success is not a final GET readback.",
+    "A full audited capture is not a general guarantee of zero radio retries or indefinite operation."
+  ],
+  "marker_caveats": [
+    {
+      "capture": "D012",
+      "observation": "One reported mislabeled single-press marker is unresolved; all markers follow logical service closure."
+    },
+    {
+      "capture": "R014",
+      "observation": "Correction note previous one was too hard follows an accidental single press during a light-touch-labelled window.",
+      "correction_marker_app_log_seq": 84430
+    },
+    {
+      "capture": "R014",
+      "observation": "Extra left-up marker and a left-down event approximately 14.1 s later do not establish firmware misclassification.",
+      "marker_app_log_seq": 59731
+    },
+    {
+      "capture": "L015",
+      "observation": "Note double pressed last time. follows a hold plus a separate single press; no internal double code appears.",
+      "marker_app_log_seq": 54345
+    },
+    {
+      "capture": "L015",
+      "observation": "Note single.pressed.last time follows a single press, then a later hold succeeds.",
+      "marker_app_log_seq": 63047
+    },
+    {
+      "capture": "L015",
+      "observation": "A positive-only run at 190.142\u2013190.307 s is unclassified and excluded from the 21 classified swipe traces."
+    }
+  ]
+}

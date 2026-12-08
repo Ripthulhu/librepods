@@ -1,0 +1,58 @@
+# Public evidence receipts
+
+This directory contains a compact, redacted reference for the [capture findings](../capture-findings.md) and related 9B47 protocol documentation. Original capture ZIPs, complete packet logs, full firmware, personal device identifiers, credentials, signing material, test-app sources, and APKs are not included.
+
+| File | Purpose |
+|---|---|
+| [capture-summary.json](capture-summary.json) | Eight capture identities and their evidence boundaries; firmware hashes; the twenty-service catalog; separate app-decoded/literal counts; duplicate-route pairs; trace provenance. |
+| [analytics-correlations.json](analytics-correlations.json) | All 39 ordered analytics/D1/ordinary-event associations across R014 and L015, with payload hashes, log references, observed words, and hold-release correspondence. |
+| [host-source-summary.json](host-source-summary.json) | Allowlisted host/firmware image hashes, bounded offsets, claim levels, and limits supporting [host-features.md](../host-features.md). |
+| [swipe-traces.csv](swipe-traces.csv) | 383 derived samples across all 27 selected classified swipe trajectories: 21 left, six right. |
+| [swipe-trajectories.svg](swipe-trajectories.svg) | Text/vector figure comparing the two separately captured sides. |
+| [plot-swipe-trajectories.py](plot-swipe-trajectories.py) | Portable figure reproducer using only the CSV and Matplotlib. |
+
+## Capture IDs and source boundaries
+
+`B010`, `C011`, `D012`, `N013`, `P013`, and `F013` identify the earlier baseline, forwarding, reconnect, service-discovery, and no-raw-input experiments. Their exact source ZIP hashes are in the summary; B010's original filename is not asserted because its retained redacted report records only the hash. Early-stage facts are transcribed from the retained analysis reports, with a direct sanitized metadata recheck for N013/P013/F013.
+
+`R014` identifies the 18:30:08 Probe 0.1.4 capture, whose raw stream correlates with the right stem. `L015` identifies the 19:03:11 Probe 0.1.5 capture, whose raw stream correlates with the left stem. Times in those labels are capture-filename identifiers. The original inputs are not publicly linked by this directory; hashes identify the exact source material for holders of those files.
+
+The two later captures have independent literal-wire, marker, and decoder audits. The summary retains SHA-256 receipts for their source analysis outputs. It provides reviewable numeric claims and sample provenance, not a replacement for the complete original recording or a promise that private inputs can be downloaded.
+
+The host-source receipt separately identifies static host/firmware evidence and its address spaces. Supplied build labels are retained, but original extraction/signature provenance is incomplete; hash consistency is not independent Apple signature verification. Static host support is not presented as live AirPods negotiation.
+
+Only canonical relay service 9 is used for the swipe data. Native Neo duplicates are excluded. Physical side comes from action labels and correlated ordinary gesture notifications, not a universal interpretation of a service ID, model number, or `LocationID`.
+
+## CSV fields and selection
+
+| Column | Meaning |
+|---|---|
+| `trace_id` | Capture, direction, and ordinal identifying one plotted trajectory. |
+| `capture` | `R014` or `L015`; resolves to an exact ZIP hash in the summary. |
+| `side` | Physical side inferred from the marked experiment. |
+| `direction` | Observed marked/classified swipe direction. |
+| `sample_index` | Zero-based sample ordinal within the selected trace. |
+| `receive_offset_s` | Phone receive/app-event time relative to that trace's first retained sample. |
+| `session_time_s` | The same event's time relative to `session.json.started_elapsed_ns`. |
+| `trajectory_x100_s16` | Literal D4 bytes 51–52 interpreted as signed little-endian 16-bit. |
+| `app_log_seq` | Source app-decoded touch-event sequence; this is not the enclosing raw packet sequence. |
+
+L015 trajectories are segmented at raw-field resets/report gaps and each has a unique D1/ordinary classifier match. R014's six isolated marked swipes are retained through their final nonzero value. Terminal zero tails are omitted; interior points are retained. The trace index in `capture-summary.json` gives sample counts, marker indices, endpoint values, and source log ranges. One additional unclassified positive-only L015 run is described in the findings and is not included among successful classified swipes.
+
+The signed encoding and internal scale ×100 have firmware support in [stem-input.md](../stem-input.md#trajectory-and-vector-touch-neo-04--relay-d4). The CSV supplies no calibrated physical distance unit, universal coordinate origin, simultaneous two-bud trace, or end-to-end latency measurement.
+
+## Regenerate the figure
+
+From this directory, with Matplotlib installed:
+
+```bash
+python3 plot-swipe-trajectories.py swipe-traces.csv --output swipe-trajectories.svg
+```
+
+Matplotlib 3.10.8 produced the committed SVG. The script uses a fixed SVG ID salt, omits the generated date, preserves text as text, and checks the expected 11/10 left and 3/3 right trace counts and directions. An optional `--png PATH` writes a raster preview. The CSV and figure can be used without the original captures or firmware. Other library/font versions may change rendering while preserving the numeric data.
+
+## Analytics field provenance
+
+The analytics receipt uses full-report offsets including the report-ID byte. Its word-19 family and word-21 classifier interpretations are measured across the 39 ordered associations; they have not been independently declared by a traced firmware struct. Individual payload hashes and source log references permit correlation without publishing the 163-byte payloads.
+
+Hold-associated analytics shares the physical release envelope and may arrive well after its hold classifier. These records should not be treated as independent user gestures or matched blindly to the nearest gesture in time. No meaning is assigned to the remaining variable fields.

@@ -10,6 +10,12 @@ Supported rooted Pixel builds can try [native AAC-ELD](AAC-ELD-XPOSED.md) and
 native route and a fresh timing report after the target write. The
 [Pico dongle](DONGLE.md) owns its own Game Mode transition.
 
+The separate [AirPods Pro 3 / 9B47 research reference](../docs/airpods-pro3-9b47/README.md)
+documents marked standalone Probe captures, raw stem feature negotiation,
+signed force/touch layouts, analytics and host-feature findings. Its live Probe
+results and static firmware evidence are identified separately; they do not
+imply that every research path is implemented by LibrePods.
+
 ## Dongle settings
 
 Dongle hearing actions require report-2 capability `0x20`. A client/session-bound
@@ -31,12 +37,19 @@ identifier's mapping rather than treating `value == 1` as universally enabled.
 The Ear Detection mapping agrees with Apple's consumer setter and NTPods;
 this is static source evidence, not a new controlled Android wire capture.
 
-Known boolean reports require a value of `1` or `2` and zero padding. Invalid
+For the implemented ordinary boolean controls, reports require a value of `1`
+or `2` and zero padding. Invalid
 reports preserve the previous confirmed value and pending request. Ear Detection
 retires a pending choice only on a matching report; a contradictory valid report
 does not confirm it. Pending choices expire through the existing request lifetime.
 Persisted raw reports keep their wire values across upgrades; changing the host
 decoder does not authorize another device write.
+
+Diagnostic Button Send Mode `0x05` has a different firmware mapping: zero is
+off and every nonzero value is on. In particular, `2` does not disable it.
+The standalone Probe uses `1` to enable it and `0` to release its request.
+See [classified stem forwarding](../docs/airpods-pro3-9b47/stem-input.md) for
+the captured setup and its distinction from raw sensor telemetry.
 
 ## Connection state and parsing
 
