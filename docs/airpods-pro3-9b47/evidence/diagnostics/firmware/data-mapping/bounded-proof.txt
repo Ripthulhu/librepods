@@ -1,0 +1,117 @@
+Capstone 5.0.7; Thumb/M-class; source SHA256 5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb
+
+Reset handler setup and branch [0x108, 0x174), SHA256 a2c016100bba745610625f2b17967726f5714de9a587749ea87f0ec867e9af10
+00000108: 1a49       ldr      r1, [pc, #0x68]
+0000010a: 0868       ldr      r0, [r1]
+0000010c: 1a4a       ldr      r2, [pc, #0x68]
+0000010e: 9042       cmp      r0, r2
+00000110: 08bf       it       eq
+00000112: 00f043b8   beq.w    #0x19c
+00000116: 194b       ldr      r3, [pc, #0x64]
+00000118: 9842       cmp      r0, r3
+0000011a: 02bf       ittt     eq
+0000011c: 1848       ldreq    r0, [pc, #0x60]
+0000011e: 0068       ldreq    r0, [r0]
+00000120: 0047       bxeq     r0
+00000122: 0a60       str      r2, [r1]
+00000124: 4ff00005   mov.w    r5, #0
+00000128: 164f       ldr      r7, [pc, #0x58]
+0000012a: 1748       ldr      r0, [pc, #0x5c]
+0000012c: 0068       ldr      r0, [r0]
+0000012e: 00eb0506   add.w    r6, r0, r5
+00000132: 86f30888   msr      msp, r6
+00000136: 1549       ldr      r1, [pc, #0x54]
+00000138: 0968       ldr      r1, [r1]
+0000013a: 01eb0506   add.w    r6, r1, r5
+0000013e: 86f30988   msr      psp, r6
+00000142: 134a       ldr      r2, [pc, #0x4c]
+00000144: d2e90023   ldrd     r2, r3, [r2]
+00000148: 124c       ldr      r4, [pc, #0x48]
+0000014a: 2468       ldr      r4, [r4]
+0000014c: 60e90223   strd     r2, r3, [r0, #-0x8]!
+00000150: 083c       subs     r4, #8
+00000152: fbd8       bhi      #0x14c
+00000154: 104c       ldr      r4, [pc, #0x40]
+00000156: 2468       ldr      r4, [r4]
+00000158: 61e90223   strd     r2, r3, [r1, #-0x8]!
+0000015c: 083c       subs     r4, #8
+0000015e: fbd8       bhi      #0x158
+00000160: eff31480   mrs      r0, control
+00000164: 40f00200   orr      r0, r0, #2
+00000168: 80f31488   msr      control, r0
+0000016c: 2846       mov      r0, r5
+0000016e: 08b9       cbnz     r0, #0x174
+00000170: 08f0e2b8   b.w      #0x8338
+
+Startup clear bounds [0x8338, 0x838a), SHA256 5e395cb6b633d3f0c0af8a318151ee5be9458b7a871cd0ab7e70dd1a36fa06e0
+00008338: e0b5       push     {r5, r6, r7, lr}
+0000833a: 02af       add      r7, sp, #8
+0000833c: 594c       ldr      r4, [pc, #0x164]
+0000833e: 5a48       ldr      r0, [pc, #0x168]
+00008340: 8246       mov      sl, r0
+00008342: a042       cmp      r0, r4
+00008344: 21d9       bls      #0x838a
+00008346: 5948       ldr      r0, [pc, #0x164]
+00008348: 5949       ldr      r1, [pc, #0x164]
+0000834a: a146       mov      sb, r4
+0000834c: 01f58052   add.w    r2, r1, #0x1000
+00008350: 00f58055   add.w    r5, r0, #0x1000
+00008354: 8842       cmp      r0, r1
+00008356: 0b46       mov      r3, r1
+00008358: 1646       mov      r6, r2
+0000835a: 38bf       it       lo
+0000835c: 2e46       movlo    r6, r5
+0000835e: 88bf       it       hi
+00008360: 0346       movhi    r3, r0
+00008362: 3cbf       itt      lo
+00008364: 1546       movlo    r5, r2
+00008366: 0146       movlo    r1, r0
+00008368: 0a1b       subs     r2, r1, r4
+0000836a: 524c       ldr      r4, [pc, #0x148]
+0000836c: 4846       mov      r0, sb
+0000836e: a3eb0608   sub.w    r8, r3, r6
+00008372: 0021       movs     r1, #0
+00008374: a047       blx      r4
+00008376: 3046       mov      r0, r6
+00008378: 0021       movs     r1, #0
+0000837a: 4246       mov      r2, r8
+0000837c: a047       blx      r4
+0000837e: aaeb0502   sub.w    r2, sl, r5
+00008382: 2846       mov      r0, r5
+00008384: 0021       movs     r1, #0
+00008386: a047       blx      r4
+00008388: 4c46       mov      r4, sb
+
+Startup text/data address use [0x83a0, 0x83be), SHA256 83e4e8b965b7042e660487a2a4781d95692c78d50615dde41f9a2c018f020a30
+000083a0: 4649       ldr      r1, [pc, #0x118]
+000083a2: 4748       ldr      r0, [pc, #0x11c]
+000083a4: 8842       cmp      r0, r1
+000083a6: 0ad9       bls      #0x83be
+000083a8: 17f8011c   ldrb     r1, [r7, #-0x1]
+000083ac: 39b1       cbz      r1, #0x83be
+000083ae: 454a       ldr      r2, [pc, #0x114]
+000083b0: a4eb0a01   sub.w    r1, r4, sl
+000083b4: 121a       subs     r2, r2, r0
+000083b6: 0a44       add      r2, r1
+000083b8: 4049       ldr      r1, [pc, #0x100]
+000083ba: f8f791f8   bl       #0x4e0
+
+Startup literal pool [0x84a0, 0x84e4), SHA256 81c390f1bcd224f0a078bef128e697c38512916424be142b4c9a416168a95274
+000084a0: 14 ed 00 e0 00 22 a0 20 f0 6b a5 20 e8 e6 a1 20
+000084b0: 78 5b a5 20 f1 05 00 00 d4 3c 03 00 06 6b 03 00
+000084c0: 00 00 a0 20 f0 6b a5 20 00 58 a5 20 78 6b a5 20
+000084d0: 7c 6b a5 20 e8 6a 03 00 00 6b 03 00 ec 21 a0 20
+000084e0: ec 21 a0 20
+
+IED registration literal load [0x2e100, 0x2e108), SHA256 b59f1bcb8d6741a1a7de7f06be756508ac4a48a8569d72580e318f0075c58620
+0002e100: 2649       ldr      r1, [pc, #0x98]
+0002e102: 0120       movs     r0, #1
+0002e104: e7f7b4fb   bl       #0x15870
+
+fwsg segment table and footer [0x3a200, 0x3a260), SHA256 252fbcacbd03d8f477a8f1dd0edeb4373fd27e2c7b5cdbf98aa1a8262667b466
+0003a200: 00 00 00 00 00 00 00 00 00 00 00 00 06 6b 03 00
+0003a210: 06 6b 03 00 04 00 00 00 5f 5f 54 45 58 54 00 00
+0003a220: 00 00 a0 20 00 00 00 00 00 80 03 00 ec 21 00 00
+0003a230: f0 6b 05 00 00 00 00 00 5f 5f 44 41 54 41 00 00
+0003a240: 66 77 73 67 01 00 00 00 00 a2 03 00 02 00 00 00
+0003a250: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00

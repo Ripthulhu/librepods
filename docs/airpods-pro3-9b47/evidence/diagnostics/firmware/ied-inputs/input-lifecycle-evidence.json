@@ -1,0 +1,464 @@
+{
+  "scope": "Second bounded static RE pass; no app/device/repository changes; no new native HID13 capture",
+  "firmware": {
+    "filename": "rtpf.bin",
+    "bytes": 238176,
+    "sha256": "5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb",
+    "model_family": "AirPods Pro 3 / 9B47",
+    "offset_basis": "raw image file offsets, code in Thumb mode"
+  },
+  "prior_evidence": {
+    "filename": "diagnostic-schemas.json",
+    "sha256": "b684c2a3b393a76994987a35f3128e6b883a7497e413b74dac050934facd1eae",
+    "role": "Frozen preceding pass; report13 layout and previously unknown A/B labels"
+  },
+  "kadabra": {
+    "service_name": "kadabra",
+    "native_subscription_function": 20112,
+    "native_callback": 20512,
+    "initial_native_control": {
+      "selector": 81,
+      "bytes_hex": "5104",
+      "meaning": "Firmware chooses its raw-and-calibrated mode; this is static internal traffic, not a proposed host request"
+    },
+    "descriptor": {
+      "offset": 200452,
+      "bytes": 298,
+      "sha256": "a314aacb1385eba43131e1e21ec74f078b54ced17dcf2586be23d3509610d060"
+    },
+    "accepted_reports": {
+      "2": {
+        "native_bytes": 37,
+        "channel_a_offset": 16,
+        "channel_b_offset": 24,
+        "format": "calibrated source floats"
+      },
+      "4": {
+        "native_bytes": 53,
+        "channel_a_offset": 32,
+        "channel_b_offset": 40,
+        "format": "combined raw and calibrated source floats"
+      }
+    },
+    "internal_ied_packet": {
+      "type": 7,
+      "version": 1,
+      "payload_bytes": 44,
+      "body_start_offset": 11,
+      "packet_base_within_adapter": 129,
+      "channel_a_float_offset": 38,
+      "channel_b_float_offset": 42
+    },
+    "ied_algorithm_copy": {
+      "body_destination_offset": 2040,
+      "channel_a_offset": 2067,
+      "channel_b_offset": 2071
+    },
+    "channel_a": {
+      "firmware_name": "LoWavelengthLED",
+      "physical_interpretation": "calibrated channel associated with the lower-wavelength LED path",
+      "baseline_object_offset": 468,
+      "stats_m2_offset": 2252,
+      "stats_mean_offset": 2256,
+      "stats_count_offset": 2260,
+      "report13_wire_offsets": {
+        "minimum": 3,
+        "maximum": 7,
+        "mean": 11,
+        "population_sd": 15
+      }
+    },
+    "channel_b": {
+      "firmware_name": "HiWavelengthLED",
+      "physical_interpretation": "calibrated channel associated with the higher-wavelength LED path",
+      "baseline_object_offset": 472,
+      "stats_m2_offset": 2264,
+      "stats_mean_offset": 2268,
+      "stats_count_offset": 2272,
+      "report13_wire_offsets": {
+        "minimum": 19,
+        "maximum": 23,
+        "mean": 27,
+        "population_sd": 31
+      }
+    },
+    "sample_stage": "Statistics consume the calibrated input before the IED-specific baseline subtraction used in its classifier path; firmware validity bounds still apply",
+    "unresolved": [
+      "Numerical LED wavelengths",
+      "Physical unit of the calibrated readings",
+      "Emitter/receiver hardware model",
+      "Clinical interpretation",
+      "Whether either native Kadabra report is available to the host without further configuration"
+    ]
+  },
+  "acceleration": {
+    "service_name": "accel",
+    "native_callback": 23280,
+    "discriminator_u32": 22,
+    "discriminator_offset": 0,
+    "native_axis_s32_offsets": [
+      30,
+      34,
+      38
+    ],
+    "scale": 1.52587890625e-05,
+    "scale_encoding": "signed Q16.16 to IEEE754 float32",
+    "scale_literal_offset": 23876,
+    "internal_ied_packet_type": 0,
+    "internal_axis_float_offsets": [
+      11,
+      15,
+      19
+    ],
+    "ied_interval_wire_offsets": [
+      {
+        "mean": 35,
+        "population_sd": 39
+      },
+      {
+        "mean": 43,
+        "population_sd": 47
+      },
+      {
+        "mean": 51,
+        "population_sd": 55
+      }
+    ],
+    "gates": [
+      "Configured minimum interval at adapter+0xb0 must be nonzero",
+      "Native discriminator must be 0x16",
+      "Timestamp spacing must pass the configured minimum interval"
+    ],
+    "unresolved": [
+      "Physical unit (including whether it is g)",
+      "Physical axis orientation",
+      "Whether acceleration includes gravity",
+      "Relationship to host-visible accel HID reports"
+    ]
+  },
+  "lifecycle": {
+    "object_allocation_bytes": 2344,
+    "new_allocation_function": 14468,
+    "new_object_install_instruction": 14958,
+    "b_zero_on_new_allocation": {
+      "m2_instruction": 14806,
+      "mean_instruction": 14802,
+      "count_instruction": 14810
+    },
+    "start_method": 10770,
+    "stop_method": 10952,
+    "worker": 16528,
+    "starts_reset": [
+      "Output staging buffer 0x824..0x875",
+      "A mean/M2/count",
+      "Three acceleration means/M2/counts",
+      "A/B ratio mean/M2/count",
+      "A and B min/max",
+      "Ratio min/max"
+    ],
+    "starts_preserve": [
+      "B mean at object+0x8dc",
+      "B M2 at object+0x8d8",
+      "B count at object+0x8e0"
+    ],
+    "stop_effect": "Flush current 82-byte interval payload and clear collection-active flag at object+0x920; no B moment reset",
+    "normal_reset_paths_reviewed": [
+      {
+        "function": 6806,
+        "role": "Algorithm reset; subordinate filter/history resets do not cover B moments"
+      },
+      {
+        "function": 6912,
+        "role": "Configuration/state reset then normal reset via vtable"
+      },
+      {
+        "function": 21960,
+        "role": "Enable toggles on same object; re-enable calls normal reset"
+      },
+      {
+        "function": 16212,
+        "role": "IED core enable wrapper loads existing algorithm pointer"
+      }
+    ],
+    "conclusion": "Successive E9/EA collection windows on the same algorithm object accumulate B mean/M2/count across enabled collection periods, while B min/max restart each E9. New algorithm allocation zeroes B. No normal surrounding start/stop or reviewed ordinary reset repairs the asymmetry.",
+    "boundaries": [
+      "Static call-path result; no HID13 device capture confirms it",
+      "No claim that reconnect or Bluetooth toggle re-allocates the algorithm",
+      "No proof that all unreviewed debug/boot/memory-reset paths preserve B",
+      "Do not mix B mean/SD with B interval min/max as one statistically consistent window"
+    ]
+  },
+  "instruction_receipts": [
+    {
+      "label": "kadabra_native_raw_calibrated_mode",
+      "offset": 20140,
+      "hex": "40f25140"
+    },
+    {
+      "label": "kadabra_internal_input_type7",
+      "offset": 20660,
+      "hex": "072005f8070d"
+    },
+    {
+      "label": "kadabra_internal_payload_length44",
+      "offset": 20670,
+      "hex": "2c20"
+    },
+    {
+      "label": "report2_source_b_24",
+      "offset": 20932,
+      "hex": "4ff0180b"
+    },
+    {
+      "label": "report2_source_a_16",
+      "offset": 20936,
+      "hex": "4ff01009"
+    },
+    {
+      "label": "a_destination_adapter_plus_a7",
+      "offset": 20968,
+      "hex": "06f1a70e"
+    },
+    {
+      "label": "b_destination_adapter_plus_ab",
+      "offset": 21164,
+      "hex": "0ef8044f"
+    },
+    {
+      "label": "type7_algorithm_body_copy_dest",
+      "offset": 7664,
+      "hex": "0af5ff60"
+    },
+    {
+      "label": "type7_algorithm_body_copy_len44",
+      "offset": 7672,
+      "hex": "2c22"
+    },
+    {
+      "label": "type7_collection_gate",
+      "offset": 7678,
+      "hex": "9af82009012840f07782"
+    },
+    {
+      "label": "type7_a_welford_address",
+      "offset": 7806,
+      "hex": "0af6cc00"
+    },
+    {
+      "label": "type7_b_welford_address",
+      "offset": 7878,
+      "hex": "0af6d800"
+    },
+    {
+      "label": "accel_native_discriminator22",
+      "offset": 23342,
+      "hex": "1628"
+    },
+    {
+      "label": "accel_axis0_signed_conversion",
+      "offset": 23570,
+      "hex": "b8eec00a"
+    },
+    {
+      "label": "accel_axis1_signed_conversion",
+      "offset": 23624,
+      "hex": "b8eec00a"
+    },
+    {
+      "label": "accel_axis2_signed_conversion",
+      "offset": 23682,
+      "hex": "b8eec00a"
+    },
+    {
+      "label": "e9_output_buffer_address",
+      "offset": 10776,
+      "hex": "00f62400"
+    },
+    {
+      "label": "e9_output_buffer_clear_size82",
+      "offset": 10782,
+      "hex": "5222"
+    },
+    {
+      "label": "e9_collect_enable",
+      "offset": 10936,
+      "hex": "012084f82009"
+    },
+    {
+      "label": "ea_collect_disable",
+      "offset": 11232,
+      "hex": "002084f82009"
+    },
+    {
+      "label": "new_algorithm_allocation_size",
+      "offset": 14498,
+      "hex": "40f62810"
+    },
+    {
+      "label": "constructor_bias_register_r6",
+      "offset": 14628,
+      "hex": "04f22456"
+    },
+    {
+      "label": "constructor_zero_register_r8",
+      "offset": 14676,
+      "hex": "4ff00008"
+    },
+    {
+      "label": "constructor_b_mean_zero",
+      "offset": 14802,
+      "hex": "c6f8b883"
+    },
+    {
+      "label": "constructor_b_m2_zero",
+      "offset": 14806,
+      "hex": "c6f8b483"
+    },
+    {
+      "label": "constructor_b_count_zero",
+      "offset": 14810,
+      "hex": "c4f8e088"
+    },
+    {
+      "label": "existing_algorithm_loaded_by_worker",
+      "offset": 16550,
+      "hex": "2069"
+    },
+    {
+      "label": "worker_start_stop_vtable_slots",
+      "offset": 16560,
+      "hex": "096bc96a"
+    },
+    {
+      "label": "reset_sensor_history_size",
+      "offset": 21904,
+      "hex": "b2f5f07f"
+    },
+    {
+      "label": "reset_sensor_last_halfword",
+      "offset": 21946,
+      "hex": "a0f81212"
+    },
+    {
+      "label": "e9_helper_sets_r5_zero",
+      "offset": 195194,
+      "hex": "0025"
+    }
+  ],
+  "literal_receipts": [
+    {
+      "label": "kadabra_name_pointer",
+      "offset": 20244,
+      "value": 223031
+    },
+    {
+      "label": "kadabra_callback_pointer",
+      "offset": 20248,
+      "value": 20513
+    },
+    {
+      "label": "kadabra_raw_calibrated_log_pointer",
+      "offset": 20256,
+      "value": 215681
+    },
+    {
+      "label": "low_wavelength_baseline_log_pointer",
+      "offset": 9588,
+      "value": 213560
+    },
+    {
+      "label": "high_wavelength_baseline_log_pointer",
+      "offset": 9596,
+      "value": 213977
+    },
+    {
+      "label": "accel_name_pointer",
+      "offset": 23140,
+      "value": 219220
+    },
+    {
+      "label": "accel_callback_pointer",
+      "offset": 23144,
+      "value": 23281
+    },
+    {
+      "label": "accel_scale_float_bits",
+      "offset": 23876,
+      "value": 931135488
+    },
+    {
+      "label": "kadabra_descriptor_pointer",
+      "offset": 32440,
+      "value": 200452
+    },
+    {
+      "label": "normal_reset_vtable",
+      "offset": 200088,
+      "value": 6807
+    },
+    {
+      "label": "configuration_reset_vtable",
+      "offset": 200092,
+      "value": 6913
+    },
+    {
+      "label": "enable_method_vtable",
+      "offset": 200096,
+      "value": 21961
+    },
+    {
+      "label": "input_method_vtable",
+      "offset": 200108,
+      "value": 7597
+    },
+    {
+      "label": "collect_start_vtable",
+      "offset": 200132,
+      "value": 10771
+    },
+    {
+      "label": "collect_stop_vtable",
+      "offset": 200136,
+      "value": 10953
+    }
+  ],
+  "string_receipts": [
+    {
+      "label": "kadabra_service",
+      "offset": 223031,
+      "text": "kadabra"
+    },
+    {
+      "label": "accel_service",
+      "offset": 219220,
+      "text": "accel"
+    },
+    {
+      "label": "kadabra_raw_calibrated_mode",
+      "offset": 215681,
+      "text": "[IED] KadabraIEDRTP::init %s raw and calibrated NOT set"
+    },
+    {
+      "label": "low_wavelength_baseline",
+      "offset": 213560,
+      "text": "[IED] LoWavelengthLED baseline updated to %s"
+    },
+    {
+      "label": "high_wavelength_baseline",
+      "offset": 213977,
+      "text": "[IED] HiWavelengthLED baseline updated to %s"
+    }
+  ],
+  "capture_boundary": {
+    "available_capture_count": 5,
+    "analytics_hid13_count": 0,
+    "new_native_messages_in_this_pass": 0,
+    "prior_inventory_sha256": "961ff676ab833626e4964c0a6a8a39e903784558c1b7cb60989a140f5f27868e"
+  },
+  "implementation_scope": [
+    "Keep raw A/B fields; add proven LoWavelengthLED/HiWavelengthLED labels and source-unit caveat",
+    "Mark B mean/SD as accumulated collection lifetime on same object; leave B min/max as current interval",
+    "Name acceleration conversion Q16.16; do not label g or x/y/z without more source evidence",
+    "No automatic E9/EA requests or reset workaround implied"
+  ]
+}

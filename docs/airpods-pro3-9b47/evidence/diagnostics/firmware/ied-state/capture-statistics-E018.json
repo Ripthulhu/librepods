@@ -1,0 +1,779 @@
+{
+  "analysis": "frozen-capture-diagnostics-v1",
+  "sources": {
+    "capture_sha256": "a701ba8c337b001a295e57f1a32d9629779d56618bdbe79fdee73b7169a89dbb",
+    "capture_bytes": 8144339,
+    "firmware_sha256": "5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb",
+    "schema_sha256": "b684c2a3b393a76994987a35f3128e6b883a7497e413b74dac050934facd1eae"
+  },
+  "session": {
+    "app": "AirPods Probe",
+    "version": "0.1.8",
+    "version_code": 9,
+    "android_release": "17",
+    "android_sdk": 37,
+    "host_profile": "LIBREPODS",
+    "sensor_transport": "WX",
+    "gesture_route": "BUTTON_FORWARD_05",
+    "setup_mode": "PRIME_RECONNECT",
+    "duration_ms": 486040,
+    "records": 228328,
+    "dropped_records": 2,
+    "bytes": 134217703,
+    "state": "128 MiB capture limit reached",
+    "max_log_bytes": 134217728,
+    "log_error": "128 MiB capture limit reached"
+  },
+  "user_reported_physical_context": {
+    "source": "user clarification after submitting this capture",
+    "active_bud": "left, in ear",
+    "other_bud": "right, on table",
+    "not_inferred_from_location_id_or_flags": true,
+    "exact_phase_timing_not_supplied": true
+  },
+  "event_counts": {
+    "aacp": 58,
+    "bluetooth_observation": 1,
+    "connected": 2,
+    "connection_closed": 1,
+    "connection_open_requested": 2,
+    "connection_reopen_begin": 1,
+    "connection_reopen_requested": 1,
+    "connection_reopen_scheduled": 1,
+    "control": 45,
+    "device": 1,
+    "device_info": 1,
+    "diagnostic_ied": 5,
+    "diagnostic_snapshot": 4,
+    "diagnostic_state": 42,
+    "fast_connect_request": 1,
+    "gesture": 30,
+    "gesture_capture": 2,
+    "handshake": 2,
+    "log_loss": 2,
+    "packet": 50413,
+    "phone_audio_state": 1,
+    "raw_available": 27,
+    "raw_probe_requested": 1,
+    "raw_readback": 4,
+    "raw_snapshot": 4,
+    "raw_state": 11,
+    "sensor_ack": 36,
+    "sensor_report": 45,
+    "service": 20,
+    "session_profile": 2,
+    "session_start": 1,
+    "status": 7,
+    "stem_edge": 100,
+    "stem_force": 50882,
+    "stem_samples": 25441,
+    "stem_touch": 50882,
+    "wx_envelope": 50251
+  },
+  "marker_count": 0,
+  "sensor_report_inventory": [
+    {
+      "service_name": "analytics",
+      "report_id": 13,
+      "analytics_family_field": null,
+      "count": 1
+    },
+    {
+      "service_name": "analytics",
+      "report_id": 2,
+      "analytics_family_field": 13,
+      "count": 20
+    },
+    {
+      "service_name": "analytics",
+      "report_id": 2,
+      "analytics_family_field": 8,
+      "count": 10
+    },
+    {
+      "service_name": "ied",
+      "report_id": 2,
+      "analytics_family_field": null,
+      "count": 14
+    }
+  ],
+  "service_bindings": [
+    {
+      "seq": 148,
+      "elapsed_ns": 88424515981383,
+      "session_seconds": 37.669828544,
+      "service": 1,
+      "name": "drvcomm",
+      "connection_id": 2,
+      "provider_generation": 6,
+      "location_id": 2,
+      "descriptor_sha256": "0e6ad4fb956d68bc2daab261359a41f6b0f8a0e1cbb888098273333ccdfa5afc",
+      "descriptor_hex": "06e0ff09ffa10176080095018101c0",
+      "report_layouts": [
+        {
+          "kind": "input",
+          "report_id": 0,
+          "bytes_including_id": 1
+        }
+      ]
+    },
+    {
+      "seq": 161,
+      "elapsed_ns": 88424529705081,
+      "session_seconds": 37.683552242,
+      "service": 3,
+      "name": "analytics",
+      "connection_id": 2,
+      "provider_generation": 8,
+      "location_id": 2,
+      "descriptor_sha256": "a94deda9e75f623d47c81e3dd1628c98233c5391406b66088fa0fe115724c821",
+      "descriptor_hex": "06f0ff9501150026ff000aff00a101090285027610058102090d850d76a0028102c0",
+      "report_layouts": [
+        {
+          "kind": "input",
+          "report_id": 2,
+          "bytes_including_id": 163
+        },
+        {
+          "kind": "input",
+          "report_id": 13,
+          "bytes_including_id": 85
+        }
+      ]
+    },
+    {
+      "seq": 175,
+      "elapsed_ns": 88424534657555,
+      "session_seconds": 37.688504716,
+      "service": 7,
+      "name": "ied",
+      "connection_id": 2,
+      "provider_generation": 12,
+      "location_id": 2,
+      "descriptor_sha256": "47121bd57a15da27cd92be6dd17403cdb672eaf830ea43c2b75efdac67f4a74e",
+      "descriptor_hex": "0600ff0937a101850105200a0e0395017520b1020600ff0925a1010600ff092585027630058102c0c0",
+      "report_layouts": [
+        {
+          "kind": "feature",
+          "report_id": 1,
+          "bytes_including_id": 5
+        },
+        {
+          "kind": "input",
+          "report_id": 2,
+          "bytes_including_id": 167
+        }
+      ]
+    }
+  ],
+  "ied_collection_controller": [
+    {
+      "seq": 147877,
+      "elapsed_ns": 88718078157154,
+      "session_seconds": 331.232004315,
+      "state": "start_requested",
+      "status": null,
+      "set_acknowledgement_association": "candidate_service_only",
+      "report_candidate_seen": false,
+      "peer_application_confirmed": false,
+      "collection_baseline_known": false
+    },
+    {
+      "seq": 147909,
+      "elapsed_ns": 88718105998925,
+      "session_seconds": 331.259846086,
+      "state": "start_reply_observed",
+      "status": 0,
+      "set_acknowledgement_association": "candidate_service_only",
+      "report_candidate_seen": false,
+      "peer_application_confirmed": false,
+      "collection_baseline_known": false
+    },
+    {
+      "seq": 164029,
+      "elapsed_ns": 88748164842620,
+      "session_seconds": 361.318689781,
+      "state": "stop_requested",
+      "status": null,
+      "set_acknowledgement_association": "candidate_service_only",
+      "report_candidate_seen": false,
+      "peer_application_confirmed": false,
+      "collection_baseline_known": false
+    },
+    {
+      "seq": 164058,
+      "elapsed_ns": 88748210450536,
+      "session_seconds": 361.364297697,
+      "state": "report_candidate",
+      "status": null,
+      "set_acknowledgement_association": "candidate_service_only",
+      "report_candidate_seen": true,
+      "peer_application_confirmed": false,
+      "collection_baseline_known": false
+    },
+    {
+      "seq": 164061,
+      "elapsed_ns": 88748210655198,
+      "session_seconds": 361.364502359,
+      "state": "stop_reply_observed",
+      "status": 0,
+      "set_acknowledgement_association": "candidate_service_only",
+      "report_candidate_seen": true,
+      "peer_application_confirmed": false,
+      "collection_baseline_known": false
+    }
+  ],
+  "ied_intervals": [
+    {
+      "seq": 164057,
+      "elapsed_ns": 88748209977151,
+      "session_seconds": 361.363824312,
+      "raw_packet": {
+        "seq": 164055,
+        "elapsed_ns": 88748208514417,
+        "session_seconds": 361.362361578
+      },
+      "raw_packet_hex": "04000400170000001000640008ed1910033a5908031a550d520036ad9542d32d9742b49296422747263e1a5146c04e6270bfcbf300bf775f16412a9c3c3ff30ac23a5557f63e9a10a53a4a80f8be5fa1c73acdcca0c27cf0c1c123c621c21ee9fe40000000000000000000004a020807",
+      "service": 3,
+      "provider_generation": 8,
+      "connection_id": 2,
+      "location_id": 2,
+      "report_hex": "0d520036ad9542d32d9742b49296422747263e1a5146c04e6270bfcbf300bf775f16412a9c3c3ff30ac23a5557f63e9a10a53a4a80f8be5fa1c73acdcca0c27cf0c1c123c621c21ee9fe4000000000000000000000",
+      "fields": [
+        {
+          "name": "channel_a_minimum",
+          "offset": 3,
+          "value": 74.83830261230469,
+          "bits_hex": "4295ad36"
+        },
+        {
+          "name": "channel_a_maximum",
+          "offset": 7,
+          "value": 75.5895004272461,
+          "bits_hex": "42972dd3"
+        },
+        {
+          "name": "channel_a_mean",
+          "offset": 11,
+          "value": 75.28652954101562,
+          "bits_hex": "429692b4"
+        },
+        {
+          "name": "channel_a_population_sd",
+          "offset": 15,
+          "value": 0.16238079965114594,
+          "bits_hex": "3e264727"
+        },
+        {
+          "name": "channel_b_minimum",
+          "offset": 19,
+          "value": -3.0987000465393066,
+          "bits_hex": "c046511a"
+        },
+        {
+          "name": "channel_b_maximum",
+          "offset": 23,
+          "value": -0.9390000104904175,
+          "bits_hex": "bf70624e"
+        },
+        {
+          "name": "channel_b_mean",
+          "offset": 27,
+          "value": -0.5037199854850769,
+          "bits_hex": "bf00f3cb"
+        },
+        {
+          "name": "channel_b_population_sd",
+          "offset": 31,
+          "value": 9.398306846618652,
+          "bits_hex": "41165f77"
+        },
+        {
+          "name": "accel_axis_0_mean",
+          "offset": 35,
+          "value": 0.7367578744888306,
+          "bits_hex": "3f3c9c2a"
+        },
+        {
+          "name": "accel_axis_0_population_sd",
+          "offset": 39,
+          "value": 0.001480428851209581,
+          "bits_hex": "3ac20af3"
+        },
+        {
+          "name": "accel_axis_1_mean",
+          "offset": 43,
+          "value": 0.4811350405216217,
+          "bits_hex": "3ef65755"
+        },
+        {
+          "name": "accel_axis_1_population_sd",
+          "offset": 47,
+          "value": 0.0012593448627740145,
+          "bits_hex": "3aa5109a"
+        },
+        {
+          "name": "accel_axis_2_mean",
+          "offset": 51,
+          "value": -0.4853537678718567,
+          "bits_hex": "bef8804a"
+        },
+        {
+          "name": "accel_axis_2_population_sd",
+          "offset": 55,
+          "value": 0.0015230587450787425,
+          "bits_hex": "3ac7a15f"
+        },
+        {
+          "name": "ratio_a_over_b_minimum",
+          "offset": 59,
+          "value": -80.4000015258789,
+          "bits_hex": "c2a0cccd"
+        },
+        {
+          "name": "ratio_a_over_b_maximum",
+          "offset": 63,
+          "value": -24.24242401123047,
+          "bits_hex": "c1c1f07c"
+        },
+        {
+          "name": "ratio_a_over_b_mean",
+          "offset": 67,
+          "value": -40.4434928894043,
+          "bits_hex": "c221c623"
+        },
+        {
+          "name": "ratio_a_over_b_population_sd",
+          "offset": 71,
+          "value": 7.965956687927246,
+          "bits_hex": "40fee91e"
+        }
+      ],
+      "trailing_bytes_75_84_hex": "00000000000000000000",
+      "all_finite": true,
+      "all_app_fields_and_float_bits_match": true,
+      "same_packet_contains_later_service_only_stop_ack": true,
+      "sample_count_transmitted": false,
+      "interval_duration_transmitted": false,
+      "b_mean_outside_current_extrema": true,
+      "b_sd_exceeds_current_range": true,
+      "start_request": {
+        "seq": 147876,
+        "elapsed_ns": 88718078008534,
+        "session_seconds": 331.231855695
+      },
+      "stop_request": {
+        "seq": 164028,
+        "elapsed_ns": 88748164382620,
+        "session_seconds": 361.318229781
+      },
+      "start_to_stop_request_ms": 30086.374086,
+      "stop_request_to_raw_rx_ms": 44.131797
+    }
+  ],
+  "snapshots": [
+    {
+      "seq": 182439,
+      "elapsed_ns": 88782369673531,
+      "session_seconds": 395.523520692,
+      "raw_packet": {
+        "seq": 182436,
+        "elapsed_ns": 88782368953141,
+        "session_seconds": 395.522800302
+      },
+      "raw_packet_hex": "040004001700000010000d0008c73910035a0608071a02d901",
+      "report_hex": "d901",
+      "service": 7,
+      "provider_generation": 12,
+      "connection_id": 2,
+      "location_id": 2,
+      "kind": "ied_state",
+      "status": 0,
+      "state_code": 1,
+      "state_name": "IN_EAR",
+      "physical_side_inferred_from_wire": false,
+      "request": {
+        "seq": 182415,
+        "elapsed_ns": 88782345190849,
+        "session_seconds": 395.49903801
+      },
+      "request_to_raw_rx_ms": 23.762292
+    },
+    {
+      "seq": 188498,
+      "elapsed_ns": 88793637755024,
+      "session_seconds": 406.791602185,
+      "raw_packet": {
+        "seq": 188495,
+        "elapsed_ns": 88793636776639,
+        "session_seconds": 406.7906238
+      },
+      "raw_packet_hex": "040004001700000010002c0008fe4310035a2508011a21838c5400008c540000e47f00009c070000b4010000b4010000e00500006c010000",
+      "report_hex": "838c5400008c540000e47f00009c070000b4010000b4010000e00500006c010000",
+      "service": 1,
+      "provider_generation": 6,
+      "connection_id": 2,
+      "location_id": 2,
+      "kind": "driver_rings",
+      "status": 0,
+      "words_u32": [
+        21644,
+        21644,
+        32740,
+        1948,
+        436,
+        436,
+        1504,
+        364
+      ],
+      "unit": "bytes",
+      "atomic": false,
+      "request": {
+        "seq": 188477,
+        "elapsed_ns": 88793609933722,
+        "session_seconds": 406.763780883
+      },
+      "request_to_raw_rx_ms": 26.842917
+    }
+  ],
+  "ied_input2_reports": [
+    {
+      "seq": 100314,
+      "elapsed_ns": 88615308439497,
+      "session_seconds": 228.462286658,
+      "raw_packet": {
+        "seq": 100312,
+        "elapsed_ns": 88615307835070,
+        "session_seconds": 228.461682231
+      },
+      "service": 7,
+      "provider_generation": 12,
+      "connection_id": 2,
+      "location_id": 2,
+      "report_hex": "02040110c446830e00000000c446830e000000000202000000000000",
+      "prefix_0_3_hex": "02040110",
+      "u64_le_at_4": 243484356,
+      "u64_le_at_12": 243484356,
+      "duplicate_u64_words_equal": true,
+      "byte20": 2,
+      "byte21": 2,
+      "suffix22_27_hex": "000000000000",
+      "semantic_interpretation": "separate firmware state-events analysis"
+    },
+    {
+      "seq": 100397,
+      "elapsed_ns": 88620871609085,
+      "session_seconds": 234.025456246,
+      "raw_packet": {
+        "seq": 100395,
+        "elapsed_ns": 88620870711090,
+        "session_seconds": 234.024558251
+      },
+      "service": 7,
+      "provider_generation": 12,
+      "connection_id": 2,
+      "location_id": 2,
+      "report_hex": "02040110af27d80e00000000af27d80e000000000108000000000000",
+      "prefix_0_3_hex": "02040110",
+      "u64_le_at_4": 249046959,
+      "u64_le_at_12": 249046959,
+      "duplicate_u64_words_equal": true,
+      "byte20": 1,
+      "byte21": 8,
+      "suffix22_27_hex": "000000000000",
+      "semantic_interpretation": "separate firmware state-events analysis"
+    },
+    {
+      "seq": 100614,
+      "elapsed_ns": 88621291933096,
+      "session_seconds": 234.445780257,
+      "raw_packet": {
+        "seq": 100612,
+        "elapsed_ns": 88621291534007,
+        "session_seconds": 234.445381168
+      },
+      "service": 7,
+      "provider_generation": 12,
+      "connection_id": 2,
+      "location_id": 2,
+      "report_hex": "020401105dd4de0e000000005dd4de0e000000000202000000000000",
+      "prefix_0_3_hex": "02040110",
+      "u64_le_at_4": 249484381,
+      "u64_le_at_12": 249484381,
+      "duplicate_u64_words_equal": true,
+      "byte20": 2,
+      "byte21": 2,
+      "suffix22_27_hex": "000000000000",
+      "semantic_interpretation": "separate firmware state-events analysis"
+    },
+    {
+      "seq": 100649,
+      "elapsed_ns": 88621887553851,
+      "session_seconds": 235.041401012,
+      "raw_packet": {
+        "seq": 100647,
+        "elapsed_ns": 88621886826482,
+        "session_seconds": 235.040673643
+      },
+      "service": 7,
+      "provider_generation": 12,
+      "connection_id": 2,
+      "location_id": 2,
+      "report_hex": "020401100be4e70e000000000be4e70e000000000108000000000000",
+      "prefix_0_3_hex": "02040110",
+      "u64_le_at_4": 250078219,
+      "u64_le_at_12": 250078219,
+      "duplicate_u64_words_equal": true,
+      "byte20": 1,
+      "byte21": 8,
+      "suffix22_27_hex": "000000000000",
+      "semantic_interpretation": "separate firmware state-events analysis"
+    },
+    {
+      "seq": 102262,
+      "elapsed_ns": 88624920059531,
+      "session_seconds": 238.073906692,
+      "raw_packet": {
+        "seq": 102260,
+        "elapsed_ns": 88624915757708,
+        "session_seconds": 238.069604869
+      },
+      "service": 7,
+      "provider_generation": 12,
+      "connection_id": 2,
+      "location_id": 2,
+      "report_hex": "02040110c324160f00000000c324160f000000000101000000000000",
+      "prefix_0_3_hex": "02040110",
+      "u64_le_at_4": 253109443,
+      "u64_le_at_12": 253109443,
+      "duplicate_u64_words_equal": true,
+      "byte20": 1,
+      "byte21": 1,
+      "suffix22_27_hex": "000000000000",
+      "semantic_interpretation": "separate firmware state-events analysis"
+    },
+    {
+      "seq": 112272,
+      "elapsed_ns": 88643551627956,
+      "session_seconds": 256.705475117,
+      "raw_packet": {
+        "seq": 112270,
+        "elapsed_ns": 88643548165925,
+        "session_seconds": 256.702013086
+      },
+      "service": 7,
+      "provider_generation": 12,
+      "connection_id": 2,
+      "location_id": 2,
+      "report_hex": "02040110886231100000000088623110000000000202000000000000",
+      "prefix_0_3_hex": "02040110",
+      "u64_le_at_4": 271671944,
+      "u64_le_at_12": 271671944,
+      "duplicate_u64_words_equal": true,
+      "byte20": 2,
+      "byte21": 2,
+      "suffix22_27_hex": "000000000000",
+      "semantic_interpretation": "separate firmware state-events analysis"
+    },
+    {
+      "seq": 112346,
+      "elapsed_ns": 88650517382806,
+      "session_seconds": 263.671229967,
+      "raw_packet": {
+        "seq": 112344,
+        "elapsed_ns": 88650516129212,
+        "session_seconds": 263.669976373
+      },
+      "service": 7,
+      "provider_generation": 12,
+      "connection_id": 2,
+      "location_id": 2,
+      "report_hex": "0204011064ac9c100000000064ac9c10000000000108000000000000",
+      "prefix_0_3_hex": "02040110",
+      "u64_le_at_4": 278703204,
+      "u64_le_at_12": 278703204,
+      "duplicate_u64_words_equal": true,
+      "byte20": 1,
+      "byte21": 8,
+      "suffix22_27_hex": "000000000000",
+      "semantic_interpretation": "separate firmware state-events analysis"
+    },
+    {
+      "seq": 113966,
+      "elapsed_ns": 88653566848146,
+      "session_seconds": 266.720695307,
+      "raw_packet": {
+        "seq": 113960,
+        "elapsed_ns": 88653565078172,
+        "session_seconds": 266.718925333
+      },
+      "service": 7,
+      "provider_generation": 12,
+      "connection_id": 2,
+      "location_id": 2,
+      "report_hex": "020401101bedca10000000001bedca10000000000101000000000000",
+      "prefix_0_3_hex": "02040110",
+      "u64_le_at_4": 281734427,
+      "u64_le_at_12": 281734427,
+      "duplicate_u64_words_equal": true,
+      "byte20": 1,
+      "byte21": 1,
+      "suffix22_27_hex": "000000000000",
+      "semantic_interpretation": "separate firmware state-events analysis"
+    },
+    {
+      "seq": 131845,
+      "elapsed_ns": 88686827119292,
+      "session_seconds": 299.980966453,
+      "raw_packet": {
+        "seq": 131843,
+        "elapsed_ns": 88686824366115,
+        "session_seconds": 299.978213276
+      },
+      "service": 7,
+      "provider_generation": 12,
+      "connection_id": 2,
+      "location_id": 2,
+      "report_hex": "02040110ea53c51200000000ea53c512000000000202000000000000",
+      "prefix_0_3_hex": "02040110",
+      "u64_le_at_4": 314921962,
+      "u64_le_at_12": 314921962,
+      "duplicate_u64_words_equal": true,
+      "byte20": 2,
+      "byte21": 2,
+      "suffix22_27_hex": "000000000000",
+      "semantic_interpretation": "separate firmware state-events analysis"
+    },
+    {
+      "seq": 131874,
+      "elapsed_ns": 88688261735334,
+      "session_seconds": 301.415582495,
+      "raw_packet": {
+        "seq": 131872,
+        "elapsed_ns": 88688260798121,
+        "session_seconds": 301.414645282
+      },
+      "service": 7,
+      "provider_generation": 12,
+      "connection_id": 2,
+      "location_id": 2,
+      "report_hex": "020401105db1dc12000000005db1dc12000000000108000000000000",
+      "prefix_0_3_hex": "02040110",
+      "u64_le_at_4": 316453213,
+      "u64_le_at_12": 316453213,
+      "duplicate_u64_words_equal": true,
+      "byte20": 1,
+      "byte21": 8,
+      "suffix22_27_hex": "000000000000",
+      "semantic_interpretation": "separate firmware state-events analysis"
+    },
+    {
+      "seq": 133497,
+      "elapsed_ns": 88691323716925,
+      "session_seconds": 304.477564086,
+      "raw_packet": {
+        "seq": 133495,
+        "elapsed_ns": 88691321073566,
+        "session_seconds": 304.474920727
+      },
+      "service": 7,
+      "provider_generation": 12,
+      "connection_id": 2,
+      "location_id": 2,
+      "report_hex": "0204011020f20a130000000020f20a13000000000101000000000000",
+      "prefix_0_3_hex": "02040110",
+      "u64_le_at_4": 319484448,
+      "u64_le_at_12": 319484448,
+      "duplicate_u64_words_equal": true,
+      "byte20": 1,
+      "byte21": 1,
+      "suffix22_27_hex": "000000000000",
+      "semantic_interpretation": "separate firmware state-events analysis"
+    },
+    {
+      "seq": 203264,
+      "elapsed_ns": 88821242880201,
+      "session_seconds": 434.396727362,
+      "raw_packet": {
+        "seq": 203258,
+        "elapsed_ns": 88821240759889,
+        "session_seconds": 434.39460705
+      },
+      "service": 7,
+      "provider_generation": 12,
+      "connection_id": 2,
+      "location_id": 2,
+      "report_hex": "0204011043aec81a0000000043aec81a000000000202000000000000",
+      "prefix_0_3_hex": "02040110",
+      "u64_le_at_4": 449359427,
+      "u64_le_at_12": 449359427,
+      "duplicate_u64_words_equal": true,
+      "byte20": 2,
+      "byte21": 2,
+      "suffix22_27_hex": "000000000000",
+      "semantic_interpretation": "separate firmware state-events analysis"
+    },
+    {
+      "seq": 203304,
+      "elapsed_ns": 88823969876037,
+      "session_seconds": 437.123723198,
+      "raw_packet": {
+        "seq": 203302,
+        "elapsed_ns": 88823969167391,
+        "session_seconds": 437.123014552
+      },
+      "service": 7,
+      "provider_generation": 12,
+      "connection_id": 2,
+      "location_id": 2,
+      "report_hex": "02040110a01ef31a00000000a01ef31a000000000108000000000000",
+      "prefix_0_3_hex": "02040110",
+      "u64_le_at_4": 452140704,
+      "u64_le_at_12": 452140704,
+      "duplicate_u64_words_equal": true,
+      "byte20": 1,
+      "byte21": 8,
+      "suffix22_27_hex": "000000000000",
+      "semantic_interpretation": "separate firmware state-events analysis"
+    },
+    {
+      "seq": 204905,
+      "elapsed_ns": 88826970414763,
+      "session_seconds": 440.124261924,
+      "raw_packet": {
+        "seq": 204903,
+        "elapsed_ns": 88826969704216,
+        "session_seconds": 440.123551377
+      },
+      "service": 7,
+      "provider_generation": 12,
+      "connection_id": 2,
+      "location_id": 2,
+      "report_hex": "0204011057e5201b0000000057e5201b000000000101000000000000",
+      "prefix_0_3_hex": "02040110",
+      "u64_le_at_4": 455140695,
+      "u64_le_at_12": 455140695,
+      "duplicate_u64_words_equal": true,
+      "byte20": 1,
+      "byte21": 1,
+      "suffix22_27_hex": "000000000000",
+      "semantic_interpretation": "separate firmware state-events analysis"
+    }
+  ],
+  "limitations": [
+    "No marker events; no phase segmentation or attribution to individual actions.",
+    "One 30-second requested IED interval; report is an aggregate, not a sensor sample stream.",
+    "Sample counts and interval duration are absent from the firmware payload.",
+    "Native optical and accelerometer physical units and axis directions are uncalibrated.",
+    "Prior static analysis finds B moments retained across collection starts; current extrema reset.",
+    "Service-only SET acknowledgements do not establish exclusive collection ownership.",
+    "Ring snapshot is not atomic; equal cursors do not establish a continuous empty queue.",
+    "Capture hit the 128 MiB cap; these complete diagnostics precede the cap.",
+    "Session dropped-record count concerns app logging, not measured Bluetooth packet loss."
+  ],
+  "validation": {
+    "contiguous_numbered_events": true,
+    "literal_wx_diagnostic_payloads_match": true,
+    "ied_and_analytics_descriptors_match_firmware": true
+  }
+}

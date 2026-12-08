@@ -1,0 +1,26 @@
+{
+  "origin": "All bytes are synthetic mapping fixtures. They are not received device messages and are not commands. Unspecified fields are zero for arithmetic demonstration only.",
+  "kadabra": [
+    {
+      "id": "synthetic_kadabra_report_2",
+      "hex": "0200000000000000000000000020c843000048410030164400807a43000000000000000000",
+      "expected_a": 12.5,
+      "expected_b": 250.5
+    },
+    {
+      "id": "synthetic_kadabra_report_4",
+      "hex": "040000000000000000000000000000000000000000000000000000000020c843000048410030164400807a43000000000000000000",
+      "expected_a": 12.5,
+      "expected_b": 250.5
+    }
+  ],
+  "acceleration": {
+    "id": "synthetic_signed_q16_16",
+    "hex": "1600000000000000000000000000000000000000000000000000000000000000ffff0080000000000200",
+    "expected_float_axes": [
+      -1.0,
+      0.5,
+      2.0
+    ]
+  }
+}

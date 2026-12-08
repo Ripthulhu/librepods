@@ -1,0 +1,337 @@
+{
+  "scope": "Pinned static firmware trace; EB requests were not sent to hardware. No nonzero hint is claimed wire-observed.",
+  "source": {
+    "image": "9B47 RTPF",
+    "bytes": 238176,
+    "sha256": "5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb"
+  },
+  "dispatch": {
+    "SET_EB": {
+      "selector": 235,
+      "entry_file_offset": "0x4692",
+      "entry_u16": 416,
+      "target_file_offset": "0x499c"
+    },
+    "GET_EB": {
+      "selector": 235,
+      "entry_file_offset": "0x4b10",
+      "entry_u16": 47,
+      "target_file_offset": "0x4b38"
+    },
+    "GET_D9": {
+      "selector": 217,
+      "entry_file_offset": "0x4aec",
+      "entry_u16": 343,
+      "target_file_offset": "0x4d88"
+    }
+  },
+  "hint_storage": {
+    "algorithm_object_offset": 10,
+    "native_state_event_offset": 22,
+    "initialized_value": 0,
+    "accepted_set_values": [
+      0,
+      1
+    ]
+  },
+  "set_eb": {
+    "full_report_bytes_including_selector": 2,
+    "payload_bytes_after_selector": 1,
+    "valid_reports_hex": [
+      "eb00",
+      "eb01"
+    ],
+    "native_handler_success_return": 0,
+    "native_handler_invalid_length_or_value_return": 706,
+    "status_scope": "Native handler returns only; no new wire-status mapping is asserted.",
+    "effects": [
+      "Writes payload byte to algorithm+0x0a.",
+      "Obtains the core clock value.",
+      "Immediately calls the existing state producer for BOTH accepted values.",
+      "Does not clear the hint before returning."
+    ],
+    "same_state_event_with_zero_hint_possible": true
+  },
+  "get_eb": {
+    "supported": false,
+    "native_handler_return": 711,
+    "hint_value_serialized": false,
+    "limitation": "No non-mutating hint baseline getter is established. This is not a claim that every possible aggregate or indirect interface has been exhaustively excluded."
+  },
+  "proven_hint_writes": [
+    {
+      "file_offset": "0x38b6",
+      "operation": "zero u16 at allocated algorithm+0x0a during construction",
+      "value": 0
+    },
+    {
+      "file_offset": "0x49ae",
+      "operation": "SET EB payload u8 at algorithm+0x0a",
+      "values": [
+        0,
+        1
+      ]
+    },
+    {
+      "file_offset": "0x3ed4",
+      "operation": "clear nonzero algorithm+0x0a after worker input processing",
+      "value": 0
+    }
+  ],
+  "ordinary_input_path": {
+    "emits_state_report_if": "algorithm input return != 0 OR hint != 0",
+    "normal_optical_input_return": "current state+8 differs from previous state+9",
+    "hint_serialized_before_clear": true,
+    "clear_after_processing": true,
+    "qualifier": "A pending hint can cause a later same-state report on a subsequent processed input; timing, concurrency and intervening writes are not established."
+  },
+  "event_interpretation": [
+    "hint1 can be supplied by a host command; no intrinsic physical gesture meaning is established.",
+    "hint0 is not proof of an autonomous state transition: EB00 explicitly emits the same report form.",
+    "Known selector accepts a scalar 0/1 value; treating this as a multi-bit gesture mask or larger enum is unsupported.",
+    "Store the wire field as u8 and preserve unknown values rather than rejecting future firmware reports.",
+    "SET EB overwrites a transient flag; unsupported GET EB means a save-and-restore transaction is not established."
+  ],
+  "publication": {
+    "producer": "0x428c",
+    "report_bytes": 28,
+    "prefix_hex": "02040110",
+    "first_adapter": "0x222d0",
+    "second_adapter": "0x22324",
+    "native_internal_service_id": 1,
+    "wx_service_id": "dynamic; bind the IED descriptor, never hard-code a capture number"
+  },
+  "secondary_passive_candidate": {
+    "report_id": 2,
+    "internal_type": 12,
+    "version": 1,
+    "body_bytes": 17,
+    "total_bytes": 29,
+    "prefix_hex": "020c0111",
+    "producer": "0x3ee4..0x3f1c",
+    "payload_serializer": "0x2bfa..0x2c7e",
+    "publication_adapter": "0x222d0",
+    "known_payload_shape": "17 bytes from the concrete algorithm: either copies algorithm+0x7d9..+0x7e9, or serializes one byte at+0x7be and four u32 at+0x7c0..+0x7cc.",
+    "wire_observed_here": false,
+    "limits": [
+      "No physical meanings are assigned to those payload fields.",
+      "No enable command or reachable device delivery is claimed from this static candidate."
+    ]
+  },
+  "limits": [
+    "The write list is a concrete object-relative trace, not an exhaustive proof excluding every possible aliased write in the image.",
+    "Known setter and clear paths do not establish atomicity, delivery order or number of reports under concurrency.",
+    "Native return numbers are not claimed as observed WX error statuses.",
+    "No EB traffic, state forcing, device activation, app modifications or builds were performed."
+  ],
+  "regions": [
+    {
+      "id": "H1",
+      "label": "Algorithm allocation and hint initialization",
+      "start": "0x3884",
+      "end_exclusive": "0x38c2",
+      "bytes": 62,
+      "sha256": "89b3242fb6815a33294be6006bed4fe138bdf1d95eb8d87f7b815b40317179c3"
+    },
+    {
+      "id": "H2",
+      "label": "Install allocated algorithm at core+0x10",
+      "start": "0x3a56",
+      "end_exclusive": "0x3a78",
+      "bytes": 34,
+      "sha256": "7ec8d9eb9c4c94720343ab430c288347c1b798fb289edc542b0189503ba6a82d"
+    },
+    {
+      "id": "H3",
+      "label": "SET prologue and selector dispatch",
+      "start": "0x4624",
+      "end_exclusive": "0x465c",
+      "bytes": 56,
+      "sha256": "c45bd42ba9e1546121b1f374957142cd45dacede627ba647fcf63c4995f4a59a"
+    },
+    {
+      "id": "H4",
+      "label": "EB admission, hint write and immediate event",
+      "start": "0x499c",
+      "end_exclusive": "0x49d0",
+      "bytes": 52,
+      "sha256": "a47aa043d88c769bd098893525514437065523fb5b450c3913b58806f2a95e27"
+    },
+    {
+      "id": "H5",
+      "label": "SET success result",
+      "start": "0x498a",
+      "end_exclusive": "0x498e",
+      "bytes": 4,
+      "sha256": "b2da6765ec2ce61202a27d58648a8e13f66006a878ef76e7460a11dc8fc1ed5b"
+    },
+    {
+      "id": "H6",
+      "label": "SET error and common native return",
+      "start": "0x4a30",
+      "end_exclusive": "0x4a46",
+      "bytes": 22,
+      "sha256": "0db0bb6287cc6d289a3c65ab04dbba4ba2c92fd9205e12ed3fc427e485505aea"
+    },
+    {
+      "id": "H7",
+      "label": "Input callback and event emission guard",
+      "start": "0x3d62",
+      "end_exclusive": "0x3da6",
+      "bytes": 68,
+      "sha256": "6170a644d637061c65d65a212c280b4566b9693674d81c42bab5b822805735a0"
+    },
+    {
+      "id": "H8",
+      "label": "Normal worker event invocation",
+      "start": "0x3dee",
+      "end_exclusive": "0x3df8",
+      "bytes": 10,
+      "sha256": "2ee800eaa170a1756c36535a3adacb353c79490c10742caa8764884363be45b5"
+    },
+    {
+      "id": "H9",
+      "label": "Clear pending hint after input processing",
+      "start": "0x3ecc",
+      "end_exclusive": "0x3ee4",
+      "bytes": 24,
+      "sha256": "3b62989f83fb70d2d005ca68bbb145c217b1b48780d1a557a0484889b7752d9d"
+    },
+    {
+      "id": "H10",
+      "label": "State and hint reads and debug argument binding",
+      "start": "0x428c",
+      "end_exclusive": "0x42c4",
+      "bytes": 56,
+      "sha256": "710bf8893ccdd1a12e30bd2a6e3c0902d57a2f7d2e5a992cd4cd2c41ab983701"
+    },
+    {
+      "id": "H11",
+      "label": "Group mapping, serialization and publication",
+      "start": "0x42c4",
+      "end_exclusive": "0x4392",
+      "bytes": 206,
+      "sha256": "0f4daffce95cf460f25ba4090e7485f674ac7d08465ca90b1a45a0cdd807d36f"
+    },
+    {
+      "id": "H12",
+      "label": "GET prologue and selector dispatch",
+      "start": "0x4a9c",
+      "end_exclusive": "0x4ada",
+      "bytes": 62,
+      "sha256": "52c0df5acf0e9df3fe95a3be7c4ada0d7ae077e61b3e5399492295f42c661b00"
+    },
+    {
+      "id": "H13",
+      "label": "Unsupported GET native result",
+      "start": "0x4b38",
+      "end_exclusive": "0x4b50",
+      "bytes": 24,
+      "sha256": "7cdc58b291603c96fd42585becfe3e107e2512c01fd0f867aa80e85ec9a74418"
+    },
+    {
+      "id": "H14",
+      "label": "GET D9 reads state rather than hint",
+      "start": "0x4d88",
+      "end_exclusive": "0x4d9e",
+      "bytes": 22,
+      "sha256": "e85a8789fae26400bfbb1c32761a37222653b7bc2981098daa5f07162b667c93"
+    },
+    {
+      "id": "H15",
+      "label": "GET native return-length accounting",
+      "start": "0x4e00",
+      "end_exclusive": "0x4e0c",
+      "bytes": 12,
+      "sha256": "062df04245b8422c73428e3bbb1115daf2fb82bbad10c7f206063aed7bceb938"
+    },
+    {
+      "id": "H16",
+      "label": "Normal optical input state-change comparison",
+      "start": "0x2744",
+      "end_exclusive": "0x2764",
+      "bytes": 32,
+      "sha256": "d739ae39f0c132a2176f1c70344a7e2836dbc315a51a384480d27e9135fd4316"
+    },
+    {
+      "id": "H17",
+      "label": "Normal optical input comparison result",
+      "start": "0x2918",
+      "end_exclusive": "0x2922",
+      "bytes": 10,
+      "sha256": "31aa9c7cfda016b04430a1edc3f28e2f6f4064a97280c67086da42967cc71982"
+    },
+    {
+      "id": "H18",
+      "label": "Provider header-length publication adapter",
+      "start": "0x222d0",
+      "end_exclusive": "0x22304",
+      "bytes": 52,
+      "sha256": "bd66a1a7c9395346d65ce82cf41ed3c16b12faed0c645cad60d9d74f0e84b084"
+    },
+    {
+      "id": "H19",
+      "label": "Second provider publication adapter",
+      "start": "0x22324",
+      "end_exclusive": "0x22340",
+      "bytes": 28,
+      "sha256": "cc16d227c348f0d430308bf8a0d4ba1729b8239eff5391fe1043a67d23da5a74"
+    },
+    {
+      "id": "H20",
+      "label": "Type-gated native publication",
+      "start": "0x223b8",
+      "end_exclusive": "0x223d0",
+      "bytes": 24,
+      "sha256": "4e07c300e0af064a2d63d7108580aafb37a033f990b26ee89ade45db8aa215b8"
+    },
+    {
+      "id": "H21",
+      "label": "First producer virtual-call helper",
+      "start": "0x2f5ae",
+      "end_exclusive": "0x2f5b6",
+      "bytes": 8,
+      "sha256": "3d596c4369fa1855d3ecb178389af3b9834e3f9928c7d17758e1c2211b1b0770"
+    },
+    {
+      "id": "H22",
+      "label": "Type-gated native-send helper",
+      "start": "0x2f4d8",
+      "end_exclusive": "0x2f4e0",
+      "bytes": 8,
+      "sha256": "bf1157606e3f4a5d57dbbccc79fb0f30120944961b8c06fe300d0d6dabb9cb41"
+    },
+    {
+      "id": "H23",
+      "label": "Native input publisher",
+      "start": "0x158ec",
+      "end_exclusive": "0x158fe",
+      "bytes": 18,
+      "sha256": "4ccf3406a63f2c9d0b47de6b91e989be3a3e3ffa241f192d451266e4bfedc2e7"
+    },
+    {
+      "id": "S1",
+      "label": "Optional Input2 type12 producer",
+      "start": "0x3ee4",
+      "end_exclusive": "0x3f1c",
+      "bytes": 56,
+      "sha256": "e914e8fbfa8941e2f244d8d769573a18555d6956ff570ecd165344b0f800a20c"
+    },
+    {
+      "id": "S2",
+      "label": "Type12 concrete payload serializer",
+      "start": "0x2bfa",
+      "end_exclusive": "0x2c7e",
+      "bytes": 132,
+      "sha256": "d56443a3d78db3413609a6ceca4c221e7bbbbe2da73c54d3a30fac808c7d32d3"
+    },
+    {
+      "id": "S3",
+      "label": "Type12 serializer register-binding helper",
+      "start": "0x2f798",
+      "end_exclusive": "0x2f7a0",
+      "bytes": 8,
+      "sha256": "7757a26617890a560b07bcf8fb2df34706fef9c50c4816039196465a235111cd"
+    }
+  ]
+}

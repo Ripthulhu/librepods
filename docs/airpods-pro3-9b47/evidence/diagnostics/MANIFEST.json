@@ -1,0 +1,320 @@
+{
+  "scope": "Public selected native diagnostic fixtures and bounded firmware evidence; source images and full captures omitted",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 6326,
+      "sha256": "aed92089db2b250cd3e66c0060b83da295dce1a5ce653c0b1c47f859a17cf7c8"
+    },
+    {
+      "path": "capture-index.json",
+      "bytes": 2717,
+      "sha256": "a5adfaeb261d9e9f771cd7dac4f73cabd16c5ab1d9fe19a59dfc40f3ccdcd88c"
+    },
+    {
+      "path": "captures/E018.json",
+      "bytes": 17681,
+      "sha256": "090dbaa5e8796f0370f7d0af39e301c7016428c30fb29274d190498c6860190e"
+    },
+    {
+      "path": "captures/T018.json",
+      "bytes": 39759,
+      "sha256": "7e2d7ee6808b53e1dd931717171d656b4a99c635f1548c7ee55d817fb6eeddb8"
+    },
+    {
+      "path": "firmware/analytics-layout/ANALYTICS-DECODER-REVIEW.md",
+      "bytes": 3882,
+      "sha256": "24d1a97cbcb8d3666c44dd9f66044314cb29d5c30c9c6c8db81237345fff44be"
+    },
+    {
+      "path": "firmware/analytics-layout/FINDINGS.md",
+      "bytes": 18341,
+      "sha256": "b16949572226e2635a61e4375e5dc8e2bd0b21c88b575717d33d3ae615ca27d8"
+    },
+    {
+      "path": "firmware/analytics-layout/MANIFEST.json",
+      "bytes": 1733,
+      "sha256": "ff9c4a5c5733d19f87743b2d161971a6000fb79f6132278afaf89ccf8d068f7c"
+    },
+    {
+      "path": "firmware/analytics-layout/capture-presence.json",
+      "bytes": 1918,
+      "sha256": "51f0b593a7f4ce4f9112c97ba022e3b90b16bc1ae773359b6a8c6d3787de635f"
+    },
+    {
+      "path": "firmware/analytics-layout/diagnostic-schemas.json",
+      "bytes": 14272,
+      "sha256": "b684c2a3b393a76994987a35f3128e6b883a7497e413b74dac050934facd1eae"
+    },
+    {
+      "path": "firmware/analytics-layout/diagnostic-verification.json",
+      "bytes": 12804,
+      "sha256": "ff60dc9007b06dd8b98314b4ea33244c82a36e763aa46bf8bb7bdbfb7f3808aa"
+    },
+    {
+      "path": "firmware/analytics-layout/firmware-proof.txt",
+      "bytes": 61418,
+      "sha256": "a3a2358ddce2b0263337bb31f593e96e29dd7f636d33b17db54463cd88f0366a"
+    },
+    {
+      "path": "firmware/analytics-layout/proof-regions.json",
+      "bytes": 7966,
+      "sha256": "e606e4cbc36cdf6818dce8132317c5d28de62907518794107a3643a5328407ad"
+    },
+    {
+      "path": "firmware/analytics-layout/verify_analytics_diagnostics.py",
+      "bytes": 7230,
+      "sha256": "7d6f48d28dec43ab6f73862e100a38990e078fa6cb05de99c8cc65bcb16ee7a0"
+    },
+    {
+      "path": "firmware/data-mapping/FINDINGS.md",
+      "bytes": 4609,
+      "sha256": "cb403096f336eef9ad561f102f2b7c3cbfba85bc1f74067bedc48fc70882423f"
+    },
+    {
+      "path": "firmware/data-mapping/MANIFEST.json",
+      "bytes": 1078,
+      "sha256": "6c8858c615b2d4c4f25f758cf5224949b8d782ee3b16d5a8ecedfc61e7c6f91e"
+    },
+    {
+      "path": "firmware/data-mapping/bounded-proof.txt",
+      "bytes": 5164,
+      "sha256": "8459c94a15db046e3744c9b1a48dd84afe58c965c5f1e6440408ad086bdca52b"
+    },
+    {
+      "path": "firmware/data-mapping/mapping-evidence.json",
+      "bytes": 7534,
+      "sha256": "3b8b7c2b8149b20c569fe77e8c51a5fe4adac084c4d0e71d3c6a27178ff0cbb8"
+    },
+    {
+      "path": "firmware/data-mapping/verify_mapping.py",
+      "bytes": 10280,
+      "sha256": "5bdffdca0566e28bffb345cca29c14b5cfa8059daa65859658199816c6dc8fcb"
+    },
+    {
+      "path": "firmware/driver/FINAL_MANIFEST.json",
+      "bytes": 1583,
+      "sha256": "d107cac029e3fc0b7a0f6bad8f81090f75c44cf8f94a235aa1199a9b2f64d8cf"
+    },
+    {
+      "path": "firmware/driver/FINDINGS.md",
+      "bytes": 15898,
+      "sha256": "29f01473eeeb36d366d0c1ef6684be3516a801be5be9c30eb08d85c714ed28a8"
+    },
+    {
+      "path": "firmware/driver/bounded-proof.txt",
+      "bytes": 76428,
+      "sha256": "5e49455c3938ec014a3ee655cef81bd44162c3a927704a7d9ce8a3a13a2bd0da"
+    },
+    {
+      "path": "firmware/driver/driver-evidence.json",
+      "bytes": 30362,
+      "sha256": "4eeda7647cc96e9aaf1f436e463a4c4c2a29b0446d5690ca9c39c919de20eac6"
+    },
+    {
+      "path": "firmware/driver/independent-review.md",
+      "bytes": 1215,
+      "sha256": "a2bb69eeabf9079ae19ac741889fb11eae1c304635f15abfdecbc252aadcf986"
+    },
+    {
+      "path": "firmware/driver/validation.json",
+      "bytes": 1118,
+      "sha256": "a60ca35a6827c8cfaf3b0b7b08a1a78f33e64c3b378c955637041fe9db0d6118"
+    },
+    {
+      "path": "firmware/driver/verify_driver.py",
+      "bytes": 5384,
+      "sha256": "d08378e5624b333f08c2d4b738a3c4ef60e6b06614092134224e1eef3569a7f7"
+    },
+    {
+      "path": "firmware/empty-window/bounded-empty-window-proof.txt",
+      "bytes": 11506,
+      "sha256": "86b92c637f74e70c58525e10ad7c8ae09e75d3129c4c72553bdc46d596732fe5"
+    },
+    {
+      "path": "firmware/empty-window/capture-statistics-T018.json",
+      "bytes": 17048,
+      "sha256": "9502340385158bc966b26e9214afabb507eb073fd717b2a724f164a2437c9d26"
+    },
+    {
+      "path": "firmware/empty-window/empty-window-proof.json",
+      "bytes": 4003,
+      "sha256": "f41077b4756c4657bb016fd86730aa3f85ac2ac178361f629fd5417a3d48b1e3"
+    },
+    {
+      "path": "firmware/empty-window/verify_empty_window.py",
+      "bytes": 5919,
+      "sha256": "afb695d8ee6c4f2b1591b9b4d15fe9f267220f701c1e72c77d5117f515bcfa59"
+    },
+    {
+      "path": "firmware/ied-hints/FINDINGS.md",
+      "bytes": 9764,
+      "sha256": "6c79b5da7a3c44beef176e131a1c5014ae038717e70a7ab691096382cc12bf28"
+    },
+    {
+      "path": "firmware/ied-hints/MANIFEST.json",
+      "bytes": 1024,
+      "sha256": "17a0e3a0959951d76fb90444e028b41d14cefbdc74a78e0c776b7b10f8c67409"
+    },
+    {
+      "path": "firmware/ied-hints/bounded-proof.txt",
+      "bytes": 20925,
+      "sha256": "fcf5b6b1fef4253f76de1c48b92c8439f41375282495fda83984765f3967d2b1"
+    },
+    {
+      "path": "firmware/ied-hints/hint-evidence.json",
+      "bytes": 11187,
+      "sha256": "bebabd8be01e3b3dcdd149546ed7846724d1d82cdc9f191d04f770f050b3c469"
+    },
+    {
+      "path": "firmware/ied-hints/verification.json",
+      "bytes": 239,
+      "sha256": "3d5d97f23656c1897c50e9d1040e3c592fd76579288b64c0a6559669120f26c0"
+    },
+    {
+      "path": "firmware/ied-hints/verify_ied_hints.py",
+      "bytes": 11386,
+      "sha256": "a632af01ab1b1695cffe04fe2219a8036cbb2d345f4d9604337383e75c92d908"
+    },
+    {
+      "path": "firmware/ied-inputs/FINDINGS.md",
+      "bytes": 14305,
+      "sha256": "9f84f9e693301fd39b72354bae7eb91aa201bd95d93a9fd76b206291ab3d5d62"
+    },
+    {
+      "path": "firmware/ied-inputs/MANIFEST.json",
+      "bytes": 1872,
+      "sha256": "d6f967e7c7b4a804fd938a956ddbcaeff123629a743821a64a0fb5afc79257a9"
+    },
+    {
+      "path": "firmware/ied-inputs/SHA256SUMS",
+      "bytes": 695,
+      "sha256": "b70d7583839ab38bb818c6f6d84b89b239723e370b85779e7bfb6ad652ab0309"
+    },
+    {
+      "path": "firmware/ied-inputs/firmware-proof.txt",
+      "bytes": 71706,
+      "sha256": "ca287905b9e81148172a264455feb5d3b485d91ed4e926541f9fb418a1a40ec1"
+    },
+    {
+      "path": "firmware/ied-inputs/input-lifecycle-evidence.json",
+      "bytes": 12410,
+      "sha256": "4f4f619d77786dce62513ad641fb4e2db964153d1b4faed1c50648d9f3dde6c9"
+    },
+    {
+      "path": "firmware/ied-inputs/proof-regions.json",
+      "bytes": 6248,
+      "sha256": "ec1708578e13143721606572c505c4debe0aa59d2e87a9eca3dd98e20ef8f965"
+    },
+    {
+      "path": "firmware/ied-inputs/synthetic-fixtures.json",
+      "bytes": 859,
+      "sha256": "d23dd8d41aeed06c98f0e10128bf9e658edd490e8cefde1c878bc48e2d62db82"
+    },
+    {
+      "path": "firmware/ied-inputs/verification.json",
+      "bytes": 6788,
+      "sha256": "5b51265979b1b38d4701cbbacd7145f95b7df28f16be097043a1cbf05e8ef6e0"
+    },
+    {
+      "path": "firmware/ied-inputs/verify_ied_inputs_lifecycle.py",
+      "bytes": 11134,
+      "sha256": "9f954bb81f9e6449eef635ba31101ba54bd52349261241c996aaecfe73139c40"
+    },
+    {
+      "path": "firmware/ied-route/FINDINGS.md",
+      "bytes": 12165,
+      "sha256": "5a30cf21e7635e921eec330c2a02e494ba6e3c49509f10d2b67cad3e6b462ee6"
+    },
+    {
+      "path": "firmware/ied-route/MANIFEST.json",
+      "bytes": 1202,
+      "sha256": "91112eaab737dcdee716d0f07ef4f6773eebd6142dc3246059007cce71ac4fe3"
+    },
+    {
+      "path": "firmware/ied-route/bounded-proof.txt",
+      "bytes": 52615,
+      "sha256": "12365114c9523893f19d5b847fb02e7d700f2abeaee6a754675e13e634fc6f67"
+    },
+    {
+      "path": "firmware/ied-route/route-evidence.json",
+      "bytes": 16867,
+      "sha256": "60f11fb0930c52335e22ff11e3928c5cf24a46a89c1dcb68cca88f71020d3ee4"
+    },
+    {
+      "path": "firmware/ied-route/verification.json",
+      "bytes": 189,
+      "sha256": "fd428a1c70cfcee38b7fdd6246c50c97d1bd808e2b6ff978234ac3d0d2de9971"
+    },
+    {
+      "path": "firmware/ied-route/verify_ied_route.py",
+      "bytes": 9318,
+      "sha256": "5bfbaf967230e2ac2843d1a50cb4027af0a225077d4e7c4a69808cff0ddac75e"
+    },
+    {
+      "path": "firmware/ied-sampling/FINDINGS.md",
+      "bytes": 11466,
+      "sha256": "753873b8276adb65aac76baf934dc2eee986bc394751825cebaca40b3c874d44"
+    },
+    {
+      "path": "firmware/ied-sampling/MANIFEST.json",
+      "bytes": 982,
+      "sha256": "b33dd36872c1bd61b6570570ffec79e781d5eb9dc29b45c2d7531573d92ffcbc"
+    },
+    {
+      "path": "firmware/ied-sampling/bounded-proof.txt",
+      "bytes": 28209,
+      "sha256": "4cfda5cb04ef9bf2148742904e69c14a3633e3ccd29b4792a2c08b8f954c3290"
+    },
+    {
+      "path": "firmware/ied-sampling/sampling-policy-evidence.json",
+      "bytes": 14490,
+      "sha256": "ca31584c011df2422d52e33d49bb02d97423199d732daea93764a488ba0adb13"
+    },
+    {
+      "path": "firmware/ied-sampling/verify_sampling_policy.py",
+      "bytes": 13500,
+      "sha256": "75023a16e6a6087a45f1f2a629a425ad2bfe76d147887a1ad80270a99a7f6009"
+    },
+    {
+      "path": "firmware/ied-state/FINDINGS.md",
+      "bytes": 8096,
+      "sha256": "1a324d39171c5fd2de115be003b4d1a71c0e794230bd31a8f09e52abdeec5597"
+    },
+    {
+      "path": "firmware/ied-state/bounded-proof.txt",
+      "bytes": 12412,
+      "sha256": "e0a3fe8a729d004a3d5167f31d3e30fb4e82f1580d905af858dd0326a35aae89"
+    },
+    {
+      "path": "firmware/ied-state/capture-statistics-E018.json",
+      "bytes": 23757,
+      "sha256": "662637b9e4ea378f930561dd36b24a1150d2f9d8f76eb5c6b511e55466dc89e3"
+    },
+    {
+      "path": "firmware/ied-state/state-event-evidence.json",
+      "bytes": 12742,
+      "sha256": "7bfa67f5c47fa5f9170688ddf4b7b5770ff690b136f611193dd2f3e9f8750822"
+    },
+    {
+      "path": "firmware/ied-state/verify_state_events.py",
+      "bytes": 11315,
+      "sha256": "51a703df5675bdb47a80be4b9485e1079af708b5e2650f33c10e42ca7a327613"
+    },
+    {
+      "path": "publication-normalization.json",
+      "bytes": 4163,
+      "sha256": "d7fda134c9cd0d268f88c0fd98018200a079769bb059b22d44f9c858d8f23bae"
+    },
+    {
+      "path": "verify-capture-receipts.py",
+      "bytes": 7959,
+      "sha256": "ac384c5ea8ccefe6a8b22bd64e7af32c85d4f1fcceeda9c2bf1c67c15c590542"
+    },
+    {
+      "path": "verify-evidence.py",
+      "bytes": 4086,
+      "sha256": "94f4fba30a58314c8aa4db1ce364991d2c65dea21c661d791c4e257afc905c4d"
+    }
+  ]
+}

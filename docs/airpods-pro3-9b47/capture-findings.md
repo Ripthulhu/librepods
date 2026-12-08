@@ -4,9 +4,13 @@ The diagnostic captures establish classified swipe forwarding, a twenty-service 
 
 These are observations from the standalone AirPods Probe experiments on 8 December 2026. Firmware-backed layouts and implementation constraints are documented in [stem-input.md](stem-input.md); host-side static findings are in [host-features.md](host-features.md). The [public evidence index](evidence/README.md) contains compact numeric receipts and a reproducible figure. Original captures and firmware are not distributed here.
 
+Later Probe 0.1.8 captures establish native IED state and collection responses,
+including a tabletop empty optical interval. Their packet formats, state/hint
+semantics and input policies are in [IED and diagnostics](ied-diagnostics.md).
+
 ## Progress from five services to raw input
 
-The IDs below identify exact capture hashes in [capture-summary.json](evidence/capture-summary.json). They distinguish service discovery, feature-operation success, and actual input delivery.
+The early IDs below identify exact capture hashes in [capture-summary.json](evidence/capture-summary.json); E018/T018 resolve through the [diagnostic capture index](evidence/diagnostics/capture-index.json). They distinguish service discovery, feature-operation success, and actual input delivery.
 
 | Capture | Probe / experiment | Observed result |
 |---|---|---|
@@ -18,6 +22,8 @@ The IDs below identify exact capture hashes in [capture-summary.json](evidence/c
 | **F013** | 0.1.3, prime/reconnect plus relay raw requests | All three relay SET operations succeed, but no raw input arrives during approximately 170.2 seconds after configuration. The separate driver-forwarding feature was neither read nor set. |
 | **R014** | 0.1.4, checked relay settings plus driver feature `82` | The driver baseline is read as zero; enabling it is followed by continuous raw input correlated with right-stem interactions. |
 | **L015** | 0.1.5, same outbound sequence, left-labelled capture | Raw input correlates with the left stem. Every decoded input dictionary matches its literal report, and all twenty service descriptors remain unchanged. |
+| **E018** | 0.1.8, IED interval/state and driver-ring diagnostics | Fourteen passive IED messages, D9 `IN_EAR`, populated analytics report 0x0d, complete GET83. User reports active left in ear/right on table; no markers. The log cap prevents final cleanup observation. |
+| **T018** | 0.1.8, tabletop comparison | Passive state 3/group 3 and D9 `TABLETOP` match the user's active-left/both-table setup. Report 0x0d contains untouched optical reset extrema. Normal export preserves five successful-status raw-cleanup replies, without final GET readback. |
 
 The ordinary five-service catalog is `devmotion6`, `activity`, `SPL0`, `HostLibHID`, and `HeartRate`. The expanded catalog additionally exposes `drvcomm`, `ttr`, `analytics`, `actin`, `kadabra`, `mando`, `ied`, `neo`, `neorelay`, `comm`, `accel`, `gyro`, `pdr`, `cma`, and `motion_alarms`. The original five HID descriptors are unchanged. Provider names alone do not establish which controls or measurements a service supports.
 
@@ -112,7 +118,7 @@ R014's eighteen D1 reports are **four down, four up, and ten classifier records*
 
 ## Analytics provides event-associated diagnostics
 
-Service 3 supplies ten analytics reports in R014 and twenty-nine in L015. All are HID report **2**, **163 bytes**. The analytics descriptor also declares report 13 at 85 bytes, but no report-13 input is observed.
+Service 3 supplies ten analytics reports in R014 and twenty-nine in L015. All are HID report **2**, **163 bytes**. Neither of these two early raw captures contains report 13. The later E018/T018 diagnostic captures each receive an 85-byte report **0x0d** after an IED collection; see its [separate schema](ied-diagnostics.md#native-summary-layout).
 
 The [analytics correlation receipt](evidence/analytics-correlations.json) retains all 39 ordered associations, capture hashes, individual payload hashes, log references, and receive-time differences. Every report corresponds to the active raw provider's D1 classification and the matching ordinary gesture. R014's other twelve ordinary left events have no local D1/analytics counterpart.
 
@@ -124,9 +130,9 @@ The [analytics correlation receipt](evidence/analytics-correlations.json) retain
 | 19–20 | Little-endian `8` for single/hold; `13` for up/down |
 | 21–22 | Little-endian value equal to the associated D1 classifier: `1`, `3`, `5`, or `6` |
 
-These offset meanings are **observed correlations**, not firmware-proven field declarations. Word 19's value `13` is an internal payload value, not HID report ID 13. The ordinary event correspondences are D1 `1→05`, `3→08`, `5→03`, and `6→04`.
+These 39 records establish the original **observed correlations**. Subsequent bounded producer analysis independently supports the family/classifier offsets and additional layouts in the [firmware-derived analytics schema](evidence/diagnostics/firmware/analytics-layout/diagnostic-schemas.json). Word 19's value `13` is an internal payload value, not HID report ID 13. The ordinary event correspondences are D1 `1→05`, `3→08`, `5→03`, and `6→04`.
 
-All **nine hold-associated analytics reports share the exact RX envelope with the physical release/up record**, after the earlier hold classifier. All three single-press analytics reports share their classification envelope. Swipe analytics follows classification by approximately 3.771–58.752 ms across these captures. Matching analytics blindly to the nearest classification in time would misassociate a hold diagnostic with a later single press in L015. Analytics arrival must not be counted as another independent user gesture, and no time, duration, calibration, or force meaning is assigned to its other variable bytes.
+All **nine hold-associated analytics reports share the exact RX envelope with the physical release/up record**, after the earlier hold classifier. All three single-press analytics reports share their classification envelope. Swipe analytics follows classification by approximately 3.771–58.752 ms across these captures. Matching analytics blindly to the nearest classification in time would misassociate a hold diagnostic with a later single press in L015. Analytics arrival must not be counted as another independent user gesture. This correlation receipt alone assigns no time, duration, calibration, or force meaning to the remaining variable bytes; later static field evidence is recorded separately in the schema above.
 
 ## Remaining boundaries
 

@@ -1,0 +1,257 @@
+RTPF SHA256 5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb
+Offsets are file offsets.
+
+Constructor establishes r6=algorithm+0x524: 0x3920..0x3928
+00003920 04f5a660   add.w        r0, r4, #0x530
+00003924 04f22456   addw         r6, r4, #0x524
+
+Constructor initializes A/B and ratio seed fields: 0x3a06..0x3a56
+00003a06 9d49       ldr          r1, [pc, #0x274]
+00003a08 c6f8a403   str.w        r0, [r6, #0x3a4]
+00003a0c c6f89c03   str.w        r0, [r6, #0x39c]
+00003a10 c6f89403   str.w        r0, [r6, #0x394]
+00003a14 c6f88c03   str.w        r0, [r6, #0x38c]
+00003a18 c6f88403   str.w        r0, [r6, #0x384]
+00003a1c c6f87c03   str.w        r0, [r6, #0x37c]
+00003a20 9548       ldr          r0, [pc, #0x254]
+00003a22 c6f8d813   str.w        r1, [r6, #0x3d8]
+00003a26 c6f8d013   str.w        r1, [r6, #0x3d0]
+00003a2a c6f8c813   str.w        r1, [r6, #0x3c8]
+00003a2e c6f8c013   str.w        r1, [r6, #0x3c0]
+00003a32 9449       ldr          r1, [pc, #0x250]
+00003a34 c6f8dc03   str.w        r0, [r6, #0x3dc]
+00003a38 c6f8d403   str.w        r0, [r6, #0x3d4]
+00003a3c c6f8cc03   str.w        r0, [r6, #0x3cc]
+00003a40 c6f8c403   str.w        r0, [r6, #0x3c4]
+00003a44 8e48       ldr          r0, [pc, #0x238]
+00003a46 c6f8f413   str.w        r1, [r6, #0x3f4]
+00003a4a c6f8ec13   str.w        r1, [r6, #0x3ec]
+00003a4e c6f8f803   str.w        r0, [r6, #0x3f8]
+00003a52 c6f8f003   str.w        r0, [r6, #0x3f0]
+
+Collection start zeros moments and resets extrema: 0x2a12..0x2ac8
+00002a12 b0b5       push         {r4, r5, r7, lr}
+00002a14 02af       add          r7, sp, #8
+00002a16 0446       mov          r4, r0
+00002a18 00f62400   addw         r0, r0, #0x824
+00002a1c 0021       movs         r1, #0
+00002a1e 5222       movs         r2, #0x52
+00002a20 2df02bf8   bl           #0x2fa7a
+00002a24 d4f89c08   ldr.w        r0, [r4, #0x89c]
+00002a28 d4f8a018   ldr.w        r1, [r4, #0x8a0]
+00002a2c d4f8bc28   ldr.w        r2, [r4, #0x8bc]
+00002a30 d4f8c038   ldr.w        r3, [r4, #0x8c0]
+00002a34 c4f87c58   str.w        r5, [r4, #0x87c]
+00002a38 c4f88858   str.w        r5, [r4, #0x888]
+00002a3c c4f88058   str.w        r5, [r4, #0x880]
+00002a40 c4f87858   str.w        r5, [r4, #0x878]
+00002a44 c4f89458   str.w        r5, [r4, #0x894]
+00002a48 c4f88c58   str.w        r5, [r4, #0x88c]
+00002a4c c4f88458   str.w        r5, [r4, #0x884]
+00002a50 c4f8d058   str.w        r5, [r4, #0x8d0]
+00002a54 c4f89858   str.w        r5, [r4, #0x898]
+00002a58 c4f89058   str.w        r5, [r4, #0x890]
+00002a5c c4f80859   str.w        r5, [r4, #0x908]
+00002a60 c4f8d458   str.w        r5, [r4, #0x8d4]
+00002a64 c4f8cc58   str.w        r5, [r4, #0x8cc]
+00002a68 c4f80c59   str.w        r5, [r4, #0x90c]
+00002a6c c4f80459   str.w        r5, [r4, #0x904]
+00002a70 c4f8a408   str.w        r0, [r4, #0x8a4]
+00002a74 d4f8ac08   ldr.w        r0, [r4, #0x8ac]
+00002a78 c4f8a818   str.w        r1, [r4, #0x8a8]
+00002a7c d4f8b018   ldr.w        r1, [r4, #0x8b0]
+00002a80 c4f8c428   str.w        r2, [r4, #0x8c4]
+00002a84 c4f8c838   str.w        r3, [r4, #0x8c8]
+00002a88 c4f8b408   str.w        r0, [r4, #0x8b4]
+00002a8c d4f8e408   ldr.w        r0, [r4, #0x8e4]
+00002a90 c4f8b818   str.w        r1, [r4, #0x8b8]
+00002a94 d4f81419   ldr.w        r1, [r4, #0x914]
+00002a98 c4f8ec08   str.w        r0, [r4, #0x8ec]
+00002a9c d4f8e808   ldr.w        r0, [r4, #0x8e8]
+00002aa0 c4f81c19   str.w        r1, [r4, #0x91c]
+00002aa4 c4f8f008   str.w        r0, [r4, #0x8f0]
+00002aa8 d4f8f408   ldr.w        r0, [r4, #0x8f4]
+00002aac c4f8fc08   str.w        r0, [r4, #0x8fc]
+00002ab0 d4f8f808   ldr.w        r0, [r4, #0x8f8]
+00002ab4 c4f80009   str.w        r0, [r4, #0x900]
+00002ab8 0120       movs         r0, #1
+00002aba 84f82009   strb.w       r0, [r4, #0x920]
+00002abe d4f81009   ldr.w        r0, [r4, #0x910]
+00002ac2 c4f81809   str.w        r0, [r4, #0x918]
+00002ac6 b0bd       pop          {r4, r5, r7, pc}
+
+Memset helper also sets r5=0: 0x2fa7a..0x2fa80
+0002fa7a 0025       movs         r5, #0
+0002fa7c d0f7b8bd   b.w          #0x5f0
+
+Optical collection gate, admission and min/max updates: 0x1dfe..0x1ece
+00001dfe 9af82009   ldrb.w       r0, [sl, #0x920]
+00001e02 0128       cmp          r0, #1
+00001e04 40f07782   bne.w        #0x22f6
+00001e08 95f8ae07   ldrb.w       r0, [r5, #0x7ae]
+00001e0c 95f8af17   ldrb.w       r1, [r5, #0x7af]
+00001e10 95f8b027   ldrb.w       r2, [r5, #0x7b0]
+00001e14 95f8b137   ldrb.w       r3, [r5, #0x7b1]
+00001e18 9fed988a   vldr         s16, [pc, #0x260]
+00001e1c 2cf022fe   bl           #0x2ea64
+00001e20 2df029f8   bl           #0x2ee76
+00001e24 00f16782   bmi.w        #0x22f6
+00001e28 95f8b507   ldrb.w       r0, [r5, #0x7b5]
+00001e2c 95f8b417   ldrb.w       r1, [r5, #0x7b4]
+00001e30 95f8b227   ldrb.w       r2, [r5, #0x7b2]
+00001e34 41ea0020   orr.w        r0, r1, r0, lsl #8
+00001e38 95f8b317   ldrb.w       r1, [r5, #0x7b3]
+00001e3c 2df0e0fd   bl           #0x2fa00
+00001e40 01ee100a   vmov         s2, r0
+00001e44 b4ee481a   vcmp.f32     s2, s16
+00001e48 f1ee10fa   vmrs         apsr_nzcv, fpscr
+00001e4c 00f15382   bmi.w        #0x22f6
+00001e50 9fed8b9a   vldr         s18, [pc, #0x22c]
+00001e54 05f68700   addw         r0, r5, #0x887
+00001e58 05f2b274   addw         r4, r5, #0x7b2
+00001e5c 2df006f8   bl           #0x2ee6c
+00001e60 c8bf       it           gt
+00001e62 b0ee490a   vmovgt.f32   s0, s18
+00001e66 2cf028fe   bl           #0x2eaba
+00001e6a 48bf       it           mi
+00001e6c 80ed000a   vstrmi       s0, [r0]
+00001e70 05f68b00   addw         r0, r5, #0x88b
+00001e74 2cf021fe   bl           #0x2eaba
+00001e78 c8bf       it           gt
+00001e7a 80ed000a   vstrgt       s0, [r0]
+00001e7e 0af6cc00   addw         r0, sl, #0x8cc
+00001e82 03f042fd   bl           #0x590a
+00001e86 2078       ldrb         r0, [r4]
+00001e88 6178       ldrb         r1, [r4, #1]
+00001e8a a278       ldrb         r2, [r4, #2]
+00001e8c e378       ldrb         r3, [r4, #3]
+00001e8e 2cf0e9fd   bl           #0x2ea64
+00001e92 05f69700   addw         r0, r5, #0x897
+00001e96 2cf0e9ff   bl           #0x2ee6c
+00001e9a b4ee480a   vcmp.f32     s0, s16
+00001e9e c8bf       it           gt
+00001ea0 b0ee490a   vmovgt.f32   s0, s18
+00001ea4 f1ee10fa   vmrs         apsr_nzcv, fpscr
+00001ea8 48bf       it           mi
+00001eaa b0ee480a   vmovmi.f32   s0, s16
+00001eae 2cf004fe   bl           #0x2eaba
+00001eb2 48bf       it           mi
+00001eb4 80ed000a   vstrmi       s0, [r0]
+00001eb8 05f69b00   addw         r0, r5, #0x89b
+00001ebc 2cf0fdfd   bl           #0x2eaba
+00001ec0 c8bf       it           gt
+00001ec2 80ed000a   vstrgt       s0, [r0]
+00001ec6 0af6d800   addw         r0, sl, #0x8d8
+00001eca 03f01efd   bl           #0x590a
+
+Ratio clamp and min/max updates: 0x2292..0x22f6
+00002292 05f2ae70   addw         r0, r5, #0x7ae
+00002296 9fedb12a   vldr         s4, [pc, #0x2c4]
+0000229a 0178       ldrb         r1, [r0]
+0000229c 4278       ldrb         r2, [r0, #1]
+0000229e 8378       ldrb         r3, [r0, #2]
+000022a0 c078       ldrb         r0, [r0, #3]
+000022a2 43ea0020   orr.w        r0, r3, r0, lsl #8
+000022a6 41ea0221   orr.w        r1, r1, r2, lsl #8
+000022aa 41ea0040   orr.w        r0, r1, r0, lsl #16
+000022ae 01ee100a   vmov         s2, r0
+000022b2 81ee000a   vdiv.f32     s0, s2, s0
+000022b6 9fedaa1a   vldr         s2, [pc, #0x2a8]
+000022ba 2cf024fc   bl           #0x2eb06
+000022be b4ee420a   vcmp.f32     s0, s4
+000022c2 c8bf       it           gt
+000022c4 b0ee410a   vmovgt.f32   s0, s2
+000022c8 f1ee10fa   vmrs         apsr_nzcv, fpscr
+000022cc 48bf       it           mi
+000022ce b0ee420a   vmovmi.f32   s0, s4
+000022d2 05f6b300   addw         r0, r5, #0x8b3
+000022d6 2cf0f0fb   bl           #0x2eaba
+000022da 48bf       it           mi
+000022dc 80ed000a   vstrmi       s0, [r0]
+000022e0 05f6b700   addw         r0, r5, #0x8b7
+000022e4 2cf0e9fb   bl           #0x2eaba
+000022e8 c8bf       it           gt
+000022ea 80ed000a   vstrgt       s0, [r0]
+000022ee 0af60410   addw         r0, sl, #0x904
+000022f2 03f00afb   bl           #0x590a
+
+Flush acceleration mean and n<2 SD path: 0x2ac8..0x2b56
+00002ac8 b0b5       push         {r4, r5, r7, lr}
+00002aca 02af       add          r7, sp, #8
+00002acc 2ded028b   vpush        {d8}
+00002ad0 0446       mov          r4, r0
+00002ad2 d0f87c18   ldr.w        r1, [r0, #0x87c]
+00002ad6 d0f88008   ldr.w        r0, [r0, #0x880]
+00002ada 9fed448a   vldr         s16, [pc, #0x110]
+00002ade d4f88828   ldr.w        r2, [r4, #0x888]
+00002ae2 d4f89438   ldr.w        r3, [r4, #0x894]
+00002ae6 04f62405   addw         r5, r4, #0x824
+00002aea 0228       cmp          r0, #2
+00002aec b0ee480a   vmov.f32     s0, s16
+00002af0 c4f84418   str.w        r1, [r4, #0x844]
+00002af4 c4f84c28   str.w        r2, [r4, #0x84c]
+00002af8 c4f85438   str.w        r3, [r4, #0x854]
+00002afc 05d3       blo          #0x2b0a
+00002afe 01ee100a   vmov         s2, r0
+00002b02 95ed150a   vldr         s0, [r5, #0x54]
+00002b06 2bf09eff   bl           #0x2ea46
+00002b0a d4f88c08   ldr.w        r0, [r4, #0x88c]
+00002b0e 85ed090a   vstr         s0, [r5, #0x24]
+00002b12 b0ee480a   vmov.f32     s0, s16
+00002b16 0228       cmp          r0, #2
+00002b18 05d3       blo          #0x2b26
+00002b1a 01ee100a   vmov         s2, r0
+00002b1e 95ed180a   vldr         s0, [r5, #0x60]
+00002b22 2bf090ff   bl           #0x2ea46
+00002b26 d4f89808   ldr.w        r0, [r4, #0x898]
+00002b2a 85ed0b0a   vstr         s0, [r5, #0x2c]
+00002b2e b0ee480a   vmov.f32     s0, s16
+00002b32 0228       cmp          r0, #2
+00002b34 05d3       blo          #0x2b42
+00002b36 01ee100a   vmov         s2, r0
+00002b3a 95ed1b0a   vldr         s0, [r5, #0x6c]
+00002b3e 2bf082ff   bl           #0x2ea46
+00002b42 d5f8c820   ldr.w        r2, [r5, #0xc8]
+00002b46 d5f8ac00   ldr.w        r0, [r5, #0xac]
+00002b4a d5f8b810   ldr.w        r1, [r5, #0xb8]
+00002b4e d5f8cc30   ldr.w        r3, [r5, #0xcc]
+00002b52 85ed0d0a   vstr         s0, [r5, #0x34]
+
+Flush optical extrema and retained B moments: 0x2b56..0x2bb8
+00002b56 b0ee480a   vmov.f32     s0, s16
+00002b5a 2a60       str          r2, [r5]
+00002b5c d5f8d820   ldr.w        r2, [r5, #0xd8]
+00002b60 a860       str          r0, [r5, #8]
+00002b62 d4f8d408   ldr.w        r0, [r4, #0x8d4]
+00002b66 6b60       str          r3, [r5, #4]
+00002b68 a961       str          r1, [r5, #0x18]
+00002b6a 2a61       str          r2, [r5, #0x10]
+00002b6c d5f8dc20   ldr.w        r2, [r5, #0xdc]
+00002b70 0228       cmp          r0, #2
+00002b72 6a61       str          r2, [r5, #0x14]
+00002b74 05d3       blo          #0x2b82
+00002b76 01ee100a   vmov         s2, r0
+00002b7a 95ed2a0a   vldr         s0, [r5, #0xa8]
+00002b7e 2bf062ff   bl           #0x2ea46
+00002b82 d4f8e008   ldr.w        r0, [r4, #0x8e0]
+00002b86 85ed030a   vstr         s0, [r5, #0xc]
+00002b8a b0ee480a   vmov.f32     s0, s16
+00002b8e 0228       cmp          r0, #2
+00002b90 05d3       blo          #0x2b9e
+00002b92 01ee100a   vmov         s2, r0
+00002b96 95ed2d0a   vldr         s0, [r5, #0xb4]
+00002b9a 2bf054ff   bl           #0x2ea46
+00002b9e d5f8e400   ldr.w        r0, [r5, #0xe4]
+00002ba2 d5f8f410   ldr.w        r1, [r5, #0xf4]
+00002ba6 d5f8f820   ldr.w        r2, [r5, #0xf8]
+00002baa 85ed070a   vstr         s0, [r5, #0x1c]
+00002bae 2864       str          r0, [r5, #0x40]
+00002bb0 d4f80c09   ldr.w        r0, [r4, #0x90c]
+00002bb4 a963       str          r1, [r5, #0x38]
+00002bb6 ea63       str          r2, [r5, #0x3c]
+
+Constructor seed literals (data):
+00003c78: 0000c8c2 float32 -100.0
+00003c7c: 00eabf46 float32 24565.0
+00003c80: 000048c3 float32 -200.0
+00003c84: 00004843 float32 200.0

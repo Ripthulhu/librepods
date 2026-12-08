@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "frozen": true,
+  "scope": "Only the files below are final deliverables; all other directory files are exploratory scratch",
+  "allowlist": [
+    {
+      "file": "FINDINGS.md",
+      "bytes": 15898,
+      "sha256": "29f01473eeeb36d366d0c1ef6684be3516a801be5be9c30eb08d85c714ed28a8"
+    },
+    {
+      "file": "driver-evidence.json",
+      "bytes": 30362,
+      "sha256": "4eeda7647cc96e9aaf1f436e463a4c4c2a29b0446d5690ca9c39c919de20eac6"
+    },
+    {
+      "file": "bounded-proof.txt",
+      "bytes": 76428,
+      "sha256": "5e49455c3938ec014a3ee655cef81bd44162c3a927704a7d9ce8a3a13a2bd0da",
+      "source_artifact_sha256": "720803979f32a0d056809a92ee92b1e01cab85751964acd4889acfbf5de8a37b",
+      "source_artifact_bytes": 76484
+    },
+    {
+      "file": "verify_driver.py",
+      "bytes": 5384,
+      "sha256": "d08378e5624b333f08c2d4b738a3c4ef60e6b06614092134224e1eef3569a7f7"
+    },
+    {
+      "file": "validation.json",
+      "bytes": 1118,
+      "sha256": "a60ca35a6827c8cfaf3b0b7b08a1a78f33e64c3b378c955637041fe9db0d6118"
+    },
+    {
+      "file": "independent-review.md",
+      "bytes": 1215,
+      "sha256": "a2bb69eeabf9079ae19ac741889fb11eae1c304635f15abfdecbc252aadcf986"
+    }
+  ],
+  "no_hardware_requests": true,
+  "no_application_or_repository_changes": true,
+  "independent_review": "passed bounded arithmetic and ring-direction review; details in independent-review.md",
+  "publication_note": "Disassembly whitespace normalized; changed entries retain the original artifact digest. Native byte sequences and proof code are unchanged."
+}

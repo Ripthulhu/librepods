@@ -1,0 +1,910 @@
+{
+  "schema_version": 1,
+  "scope": "Read-only second pass of supplied 9B47 images; no requests or product changes",
+  "sources": {
+    "rkof": {
+      "artifact": "rkof.bin",
+      "bytes": 2546848,
+      "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+      "text_addresses": "TEXT virtual address equals file offset",
+      "data_file_offset": "0x260000",
+      "data_virtual_address": "0x20000000"
+    },
+    "rtpf": {
+      "artifact": "rtpf.bin",
+      "bytes": 238176,
+      "sha256": "5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb",
+      "text_addresses": "TEXT virtual address equals file offset",
+      "data_file_offset": "0x38000",
+      "data_virtual_address": "0x20a00000"
+    }
+  },
+  "regions": [
+    {
+      "id": "C1",
+      "source": "rkof",
+      "title": "RemoteHID GET capacity, allocation, provider dispatch and completion",
+      "kind": "thumb",
+      "start_file_offset": "0x188550",
+      "end_file_offset_exclusive": "0x188614",
+      "sha256": "3fad9ba26ac546d2839bb2d2f3de5406df1680654dfc6cb442ed53943d453063",
+      "first_bytes_hex": "98f8401000f03f00884240f0"
+    },
+    {
+      "id": "C2",
+      "source": "rkof",
+      "title": "AFKHIDTransport dynamic cast and relay transport owner field",
+      "kind": "thumb",
+      "start_file_offset": "0x18ba1c",
+      "end_file_offset_exclusive": "0x18ba80",
+      "sha256": "2c09054513b2e16681ca3bc8238c65e2f170a626df7e1d96172919c01d5375ab",
+      "first_bytes_hex": "18b10168ca68024910470020"
+    },
+    {
+      "id": "C3",
+      "source": "rkof",
+      "title": "AFKHIDBTTransport vtable installation and base-type cast",
+      "kind": "thumb",
+      "start_file_offset": "0x1887e4",
+      "end_file_offset_exclusive": "0x188840",
+      "sha256": "286f28ea23d7b7f587fa3349411c6806d8144b4bebc1b6601c4a9f56f07e051a",
+      "first_bytes_hex": "b0b502af04460a4825460830"
+    },
+    {
+      "id": "C4",
+      "source": "rkof",
+      "title": "AFKHIDBTTransport vtable slots +78 and +94",
+      "kind": "data",
+      "start_file_offset": "0x243dbc",
+      "end_file_offset_exclusive": "0x243e60",
+      "sha256": "a4664ff20c35af10cc552749f23b292812a149ebc62e3db36859782e6fae6bb7",
+      "first_bytes_hex": "0000000000000000e5871800"
+    },
+    {
+      "id": "C5",
+      "source": "rkof",
+      "title": "Fixed selector1 budget entry",
+      "kind": "thumb",
+      "start_file_offset": "0x1890f8",
+      "end_file_offset_exclusive": "0x189102",
+      "sha256": "23144c93bdedfcd1d405d7a209a9cd70fcc2763e64aa2b95bf2a9cf363a491b6",
+      "first_bytes_hex": "0168d1f8942001211047"
+    },
+    {
+      "id": "C6",
+      "source": "rkof",
+      "title": "Fixed 1001-byte budget minus encoded WX header",
+      "kind": "thumb",
+      "start_file_offset": "0x189a34",
+      "end_file_offset_exclusive": "0x189afc",
+      "sha256": "af40dc5f15b83d9ba52b33c8205f9db01d8e4f5e2b9041e8d1a5c1d3fba21686",
+      "first_bytes_hex": "f0b503af4df804bd88b00446"
+    },
+    {
+      "id": "C7",
+      "source": "rkof",
+      "title": "WX header sizing and encoding",
+      "kind": "thumb",
+      "start_file_offset": "0x1860d4",
+      "end_file_offset_exclusive": "0x18613a",
+      "sha256": "1ffae032819266d0badf19b0e2d534fb561dbd2ebae2e63978f4426ce44190d2",
+      "first_bytes_hex": "f0b503af4df8048d9cb00546"
+    },
+    {
+      "id": "C8",
+      "source": "rkof",
+      "title": "Header sequence and flags to protobuf scalar storage",
+      "kind": "thumb",
+      "start_file_offset": "0x1d00a8",
+      "end_file_offset_exclusive": "0x1d00ba",
+      "sha256": "4601169dfd380535cb5146e43147cdfc554a40dd0dd5793d30dee577c2c9fc53",
+      "first_bytes_hex": "6878a978ea7840ea01208df8"
+    },
+    {
+      "id": "C9",
+      "source": "rkof",
+      "title": "First two WX scalar field descriptors",
+      "kind": "data",
+      "start_file_offset": "0x1da420",
+      "end_file_offset_exclusive": "0x1da428",
+      "sha256": "e7172eeb52d6113369ecb8e8c934fd6dcebd8e357c660572b486b268f0a71a7c",
+      "first_bytes_hex": "0412004008120440"
+    },
+    {
+      "id": "C10",
+      "source": "rkof",
+      "title": "Packet allocation wrapper",
+      "kind": "thumb",
+      "start_file_offset": "0x18c9c8",
+      "end_file_offset_exclusive": "0x18c9fc",
+      "sha256": "f7014c32bbd114b3149d7bd860cdc334f8319d6e88ebc5d8042608673d87df67",
+      "first_bytes_hex": "f0b503af4df8048d82b00546"
+    },
+    {
+      "id": "C11",
+      "source": "rkof",
+      "title": "Allocation argument forwarding",
+      "kind": "thumb",
+      "start_file_offset": "0x1d1c66",
+      "end_file_offset_exclusive": "0x1d1c6e",
+      "sha256": "96bc370cd0821284a1aad8d02fdeb1b1367feb45e1cade1e686d9beb6d73089c",
+      "first_bytes_hex": "2946324643467047"
+    },
+    {
+      "id": "C12",
+      "source": "rkof",
+      "title": "Packet initializer thunk",
+      "kind": "thumb",
+      "start_file_offset": "0x1cf85c",
+      "end_file_offset_exclusive": "0x1cf86a",
+      "sha256": "5e0628dd928c2b6e6f3624730445a4c8376468831b262141e76010a86af5652e",
+      "first_bytes_hex": "08302060002000902046bdf7"
+    },
+    {
+      "id": "C13",
+      "source": "rkof",
+      "title": "Exact allocation size and reserved headroom",
+      "kind": "thumb",
+      "start_file_offset": "0x18c8a4",
+      "end_file_offset_exclusive": "0x18c90e",
+      "sha256": "af07154416ec5da1fff8fc26faa274b3895d570c601cd91c6f46de0b4c6204f1",
+      "first_bytes_hex": "f0b503af2de9c007044671b3"
+    },
+    {
+      "id": "C14",
+      "source": "rkof",
+      "title": "GET81 unbounded per-node block copy",
+      "kind": "thumb",
+      "start_file_offset": "0x118e18",
+      "end_file_offset_exclusive": "0x118e48",
+      "sha256": "07bc743749c3742c180a50a4ad198a62c8c4bd972cb0010da7bd65c9e3faa85e",
+      "first_bytes_hex": "3648c46a81200af8010b0120"
+    },
+    {
+      "id": "C15",
+      "source": "rkof",
+      "title": "40-byte copy helper",
+      "kind": "thumb",
+      "start_file_offset": "0x1d1da4",
+      "end_file_offset_exclusive": "0x1d1daa",
+      "sha256": "8b048bb519bac69dcdb219e938d317b6a16a4fbc0660044fc147148470ffdecb",
+      "first_bytes_hex": "282247f6d5ba"
+    },
+    {
+      "id": "N1",
+      "source": "rkof",
+      "title": "Static comm list head then local driver node creation",
+      "kind": "thumb",
+      "start_file_offset": "0x1181c0",
+      "end_file_offset_exclusive": "0x118228",
+      "sha256": "a0019cf6c9aff9ed4956b8e11e14e1c866e7146d859710b05df1ac1c7463bfad",
+      "first_bytes_hex": "06f17800a5f012f87c4c2046"
+    },
+    {
+      "id": "N2",
+      "source": "rkof",
+      "title": "Static comm node: ID0, zeroed counters",
+      "kind": "data",
+      "start_file_offset": "0x265500",
+      "end_file_offset_exclusive": "0x265558",
+      "sha256": "94119a6eb1a233edad7613a9776e0e769bbd4ca9a2ce957b5e6580033accf513",
+      "first_bytes_hex": "931b25000000000000000000"
+    },
+    {
+      "id": "N3",
+      "source": "rkof",
+      "title": "Local drvcomm descriptor: ID0 and name",
+      "kind": "data",
+      "start_file_offset": "0x26b96c",
+      "end_file_offset_exclusive": "0x26b98c",
+      "sha256": "7e2a7f97aa1bbd266c1d2bcb2dc8cfabf99ec0dda4c1a98607735a78857ecf88",
+      "first_bytes_hex": "0000647276636f6d6d000000"
+    },
+    {
+      "id": "N4",
+      "source": "rkof",
+      "title": "Node construction, zeroed counters and stable ascending-ID insertion",
+      "kind": "thumb",
+      "start_file_offset": "0x11a4f8",
+      "end_file_offset_exclusive": "0x11a594",
+      "sha256": "fd51c66a2ad089a6c0ff26f5e544bb461b033a6efd9af59237f0fae980c5ceed",
+      "first_bytes_hex": "f0b503af4df8048d80465820"
+    },
+    {
+      "id": "N5",
+      "source": "rkof",
+      "title": "Descriptor F0 native ID extraction and ID0 special case",
+      "kind": "thumb",
+      "start_file_offset": "0x119d46",
+      "end_file_offset_exclusive": "0x119d64",
+      "sha256": "507bf4362c90c4d4ef963f941af6c2b942eb89781fa814052a20b9918a3d8b19",
+      "first_bytes_hex": "b9f1160fc0f00181a078e178"
+    },
+    {
+      "id": "N6",
+      "source": "rkof",
+      "title": "Descriptor F0 creates a new nonzero-ID node",
+      "kind": "thumb",
+      "start_file_offset": "0x119e00",
+      "end_file_offset_exclusive": "0x119e30",
+      "sha256": "800de127ee854ee635dc44cc5ccc58db6981384257bc443250bebf7064884fdd",
+      "first_bytes_hex": "00210b9010acb2f036feadf8"
+    },
+    {
+      "id": "N7",
+      "source": "rkof",
+      "title": "Descriptor F0 ID0 reuses static comm node",
+      "kind": "thumb",
+      "start_file_offset": "0x119f66",
+      "end_file_offset_exclusive": "0x119f70",
+      "sha256": "95935620623a49a05024cded8f2cdacc06b13fc58ae22c2ae33d4d2415e49b37",
+      "first_bytes_hex": "6748b9f024fd66488246"
+    },
+    {
+      "id": "N8",
+      "source": "rkof",
+      "title": "Provider creation occurs after node insertion",
+      "kind": "thumb",
+      "start_file_offset": "0x11a0ba",
+      "end_file_offset_exclusive": "0x11a0f0",
+      "sha256": "c90e8eb42929731ea8f967f5bf59283037b969f6cf759cea27133dd51fc3fe20",
+      "first_bytes_hex": "504600f02efccaf824000546"
+    },
+    {
+      "id": "N9",
+      "source": "rkof",
+      "title": "Provider carries native name, descriptor and node pointer",
+      "kind": "thumb",
+      "start_file_offset": "0x11a91c",
+      "end_file_offset_exclusive": "0x11a9b4",
+      "sha256": "eead8ebd8b1e475e39125cf1a20a0f5007e9bddf269d705e52b44fb65079a12a",
+      "first_bytes_hex": "f0b503af2de9c00b064682f0"
+    },
+    {
+      "id": "G1",
+      "source": "rkof",
+      "title": "GET handler local kind1/ID0 route",
+      "kind": "thumb",
+      "start_file_offset": "0x118c98",
+      "end_file_offset_exclusive": "0x118d24",
+      "sha256": "abb0116a2d87beca08130821ed610c8e3c0551f4ab35bc273b51e780082ea3e0",
+      "first_bytes_hex": "f0b503af2de9ff070d468f49"
+    },
+    {
+      "id": "G2",
+      "source": "rkof",
+      "title": "GET83 first ring words",
+      "kind": "thumb",
+      "start_file_offset": "0x118da2",
+      "end_file_offset_exclusive": "0x118e18",
+      "sha256": "96352e59ae6cc8fd96753d16ced4adc228f3d1da2289e24b6b772a2bf01104ed",
+      "first_bytes_hex": "83208af80000524ca0680028"
+    },
+    {
+      "id": "G3",
+      "source": "rkof",
+      "title": "GET83 second ring words, zero fallbacks, 33-byte result",
+      "kind": "thumb",
+      "start_file_offset": "0x118e4e",
+      "end_file_offset_exclusive": "0x118ee0",
+      "sha256": "39ca6310026f42dd3130b7134c4fcf0331c1451bec2aee90a9643d847cf81792",
+      "first_bytes_hex": "04a8b1f057fc606878b3baf0"
+    },
+    {
+      "id": "G4",
+      "source": "rkof",
+      "title": "Mailbox binds ring index1 to outgoing and index0 to incoming",
+      "kind": "thumb",
+      "start_file_offset": "0x11853c",
+      "end_file_offset_exclusive": "0x118550",
+      "sha256": "4562f9e645f57f52127914abe8841b6013330fc94f1d17bbc75e0ad0cf97a123",
+      "first_bytes_hex": "0820012908bf042001490b50"
+    },
+    {
+      "id": "G5",
+      "source": "rkof",
+      "title": "Incoming ring read and consumed packet counter",
+      "kind": "thumb",
+      "start_file_offset": "0x11857e",
+      "end_file_offset_exclusive": "0x1185e4",
+      "sha256": "4c0a5266c7dd2eb1c681c4368338755379988812dbb55ad08f3b6fb5b3dd3ce9",
+      "first_bytes_hex": "b0680246417c12f8103f43ea"
+    },
+    {
+      "id": "G6",
+      "source": "rkof",
+      "title": "Outgoing ring selection and provisional cursor/capacity reads",
+      "kind": "thumb",
+      "start_file_offset": "0x11888c",
+      "end_file_offset_exclusive": "0x1188dc",
+      "sha256": "d782396588a99b61b3e936ba6798405c4f744c6c10f80c0387e704d1cfdf4fae",
+      "first_bytes_hex": "b9484468a4b3214647f88c0c"
+    },
+    {
+      "id": "G7",
+      "source": "rkof",
+      "title": "Outgoing committed cursor, packet count and high-water update",
+      "kind": "thumb",
+      "start_file_offset": "0x118a6e",
+      "end_file_offset_exclusive": "0x118b1c",
+      "sha256": "fe4b8fd8a58ac2211cc4a5b62791d3385bd3c56921e7d86d4c9be0fbb9ccca88",
+      "first_bytes_hex": "6568697a6970294611f8082f"
+    },
+    {
+      "id": "G8",
+      "source": "rkof",
+      "title": "Byte writer: provisional cursor and modulo capacity",
+      "kind": "thumb",
+      "start_file_offset": "0x118f04",
+      "end_file_offset_exclusive": "0x118f9e",
+      "sha256": "972ca91dcbbc6e4f9c1af5a837b0eb285c67b731e2aaef3f5ceb617fa102a028",
+      "first_bytes_hex": "f0b503af2de9e00f002a0291"
+    },
+    {
+      "id": "G9",
+      "source": "rkof",
+      "title": "Byte reader: read cursor and modulo capacity",
+      "kind": "thumb",
+      "start_file_offset": "0x118f9e",
+      "end_file_offset_exclusive": "0x119080",
+      "sha256": "29fc1aca8590c974c723249a2084701605162f96240a5081d704ac191037bd55",
+      "first_bytes_hex": "f0b503af2de9800f05468246"
+    },
+    {
+      "id": "S1",
+      "source": "rkof",
+      "title": "Admission failure and SET/GET submitted counters",
+      "kind": "thumb",
+      "start_file_offset": "0x11891a",
+      "end_file_offset_exclusive": "0x1189f2",
+      "sha256": "7bfe87b3da345312cca01fdf05e0560089bba444889c2fa1ca594db71c070dea",
+      "first_bytes_hex": "254606f11401637915f8046f"
+    },
+    {
+      "id": "S2",
+      "source": "rkof",
+      "title": "SET submitted, wait timeout, completions and errors",
+      "kind": "thumb",
+      "start_file_offset": "0x118be0",
+      "end_file_offset_exclusive": "0x118c28",
+      "sha256": "bc6c04a3ec42d06361d5b26266fa6c52bc914da7891901e2e169707755cdf63d",
+      "first_bytes_hex": "304680214a462b46fff7d6fd"
+    },
+    {
+      "id": "S3",
+      "source": "rkof",
+      "title": "GET submission errors",
+      "kind": "thumb",
+      "start_file_offset": "0x118cee",
+      "end_file_offset_exclusive": "0x118d04",
+      "sha256": "61f9eb2186671865c649be9415c8fef85401e7e36077eea2229dcddd7cb7601b",
+      "first_bytes_hex": "204681210123fff750fdd8b1"
+    },
+    {
+      "id": "S4",
+      "source": "rkof",
+      "title": "GET wait timeout, completions and errors",
+      "kind": "thumb",
+      "start_file_offset": "0x118d32",
+      "end_file_offset_exclusive": "0x118d80",
+      "sha256": "d6fa910713df887b447f0762d821a4d3a1c23d7c4bc8103491d3009e8e4ba7d5",
+      "first_bytes_hex": "73496b4a284600230d46a0f0"
+    },
+    {
+      "id": "S5",
+      "source": "rkof",
+      "title": "Matching-node input counter before callback availability check",
+      "kind": "thumb",
+      "start_file_offset": "0x11863c",
+      "end_file_offset_exclusive": "0x118662",
+      "sha256": "326d77e5c9953a3d0b757d527c05d9c66a420f189fbe9f48c2e46d7e6ae3d63d",
+      "first_bytes_hex": "95f805903248a4f03dfe8046"
+    },
+    {
+      "id": "S6",
+      "source": "rkof",
+      "title": "Explicit SET81 clear branch, separate from GET",
+      "kind": "thumb",
+      "start_file_offset": "0x118c2a",
+      "end_file_offset_exclusive": "0x118c50",
+      "sha256": "4b5848bdded47005f5effdc0a080d1d5dbd4d6defe61c2ebc01eb05b41743451",
+      "first_bytes_hex": "062d1cd1174909f10100b9f0"
+    },
+    {
+      "id": "S7",
+      "source": "rkof",
+      "title": "Pending producer count unpack helper",
+      "kind": "thumb",
+      "start_file_offset": "0x1ccdb8",
+      "end_file_offset_exclusive": "0x1ccde4",
+      "sha256": "6036ff9ea20509a4ed867bd010cee7f15db0943fcfe843f6990b62b16044db4d",
+      "first_bytes_hex": "607b13f80c5f45ea00209d78"
+    },
+    {
+      "id": "P1",
+      "source": "rkof",
+      "title": "AFKHIDTransport and AFKHIDBTTransport type information",
+      "kind": "data",
+      "start_file_offset": "0x26d6b0",
+      "end_file_offset_exclusive": "0x26d6c8",
+      "sha256": "c5111b69dffd0a15cb81d1f9b38d8e23211738ab5dc81dfb3c5f9fc1babc0764",
+      "first_bytes_hex": "8c6d25000000000000000000"
+    },
+    {
+      "id": "R1",
+      "source": "rtpf",
+      "title": "Native descriptor producer sets ID and table-derived name",
+      "kind": "thumb",
+      "start_file_offset": "0x15698",
+      "end_file_offset_exclusive": "0x156ee",
+      "sha256": "928974c4eb63df5a253e6528851d108283551df9473c09b61dbfd39315ab7f33",
+      "first_bytes_hex": "f0b503af2de900079ab00c46"
+    },
+    {
+      "id": "R2",
+      "source": "rtpf",
+      "title": "Native ID/name table",
+      "kind": "data",
+      "start_file_offset": "0x312b0",
+      "end_file_offset_exclusive": "0x31300",
+      "sha256": "0f89c354983f5431ba54195e2f69028ef89e632f6b252ca7f382059504dc7d7e",
+      "first_bytes_hex": "00000000b26a030001000000"
+    },
+    {
+      "id": "R3",
+      "source": "rtpf",
+      "title": "Normal registration validates ID and rejects registration errors",
+      "kind": "thumb",
+      "start_file_offset": "0x15870",
+      "end_file_offset_exclusive": "0x158ec",
+      "sha256": "f656477a0d7154a6eff46614a4a889ee673195966e5cc7fa7909ad7d65b10f8a",
+      "first_bytes_hex": "f0b503af4df804bd0c460546"
+    },
+    {
+      "id": "R4",
+      "source": "rtpf",
+      "title": "Native dispatch registration refuses an already registered ID",
+      "kind": "thumb",
+      "start_file_offset": "0x18b6c",
+      "end_file_offset_exclusive": "0x18bb0",
+      "sha256": "888c28ddaa3fdc39062ad7d0d7dbc652679463644b33487820cb1c6548159761",
+      "first_bytes_hex": "10b50e4a6ff0af0414f11003"
+    },
+    {
+      "id": "R5",
+      "source": "rtpf",
+      "title": "Separate comm ID0 descriptor publication",
+      "kind": "thumb",
+      "start_file_offset": "0x2e2d0",
+      "end_file_offset_exclusive": "0x2e2de",
+      "sha256": "61e1ede2dd6cd21e9274cdfefe602306ecaaaa1786d89bd7cdf23e31e62f0efa",
+      "first_bytes_hex": "b3490020e7f7e0f9002840f0"
+    },
+    {
+      "id": "R6",
+      "source": "rtpf",
+      "title": "Shared-pointer mailbox packet uses channel index",
+      "kind": "thumb",
+      "start_file_offset": "0x185cc",
+      "end_file_offset_exclusive": "0x185d6",
+      "sha256": "34be3c0251c42c63be72078c6091a86ca52ce63edf9c12b7e0429bd6718df650",
+      "first_bytes_hex": "090413468a1cfef79ab8"
+    },
+    {
+      "id": "R7",
+      "source": "rtpf",
+      "title": "Publish RTP-to-RKOF ring as index0 and RKOF-to-RTP ring as index1",
+      "kind": "thumb",
+      "start_file_offset": "0x18654",
+      "end_file_offset_exclusive": "0x18690",
+      "sha256": "79014dc8d88536343fa090d97b7c017a66c8ebe082b87218494d39ba7da736dd",
+      "first_bytes_hex": "80b56f4688b04e48006806a9"
+    },
+    {
+      "id": "R8",
+      "source": "rtpf",
+      "title": "Default RKOF-to-RTP ring reset and 1504-byte capacity",
+      "kind": "thumb",
+      "start_file_offset": "0x2d2f4",
+      "end_file_offset_exclusive": "0x2d312",
+      "sha256": "e96ba76188f403f652525db6f95ebebc891fe2d3527a9d0cefd99e3d0aee8653",
+      "first_bytes_hex": "634801686348814209d10021"
+    },
+    {
+      "id": "R9",
+      "source": "rtpf",
+      "title": "RTP-to-RKOF ring reset and 32740-byte capacity",
+      "kind": "thumb",
+      "start_file_offset": "0x2d350",
+      "end_file_offset_exclusive": "0x2d384",
+      "sha256": "4f922780823befe4378bc9c31dc3f8d6aa9938619715f797f097ba7cf81b90e2",
+      "first_bytes_hex": "524cc4f804a0c4f800a0c4f8"
+    },
+    {
+      "id": "R10",
+      "source": "rtpf",
+      "title": "Assign RTP-to-RKOF shared-ring pointer",
+      "kind": "thumb",
+      "start_file_offset": "0x2d3a2",
+      "end_file_offset_exclusive": "0x2d3b2",
+      "sha256": "e109eb10f8c1f5429cbed36b4c7e2843dee5973d5a6489a813a080cfa95a2ce7",
+      "first_bytes_hex": "00224048cdf8048004604ff4"
+    },
+    {
+      "id": "R11",
+      "source": "rtpf",
+      "title": "RTP reader cursor wrap for RKOF-to-RTP ring",
+      "kind": "thumb",
+      "start_file_offset": "0x1881c",
+      "end_file_offset_exclusive": "0x18872",
+      "sha256": "f688a109e38128d079472079cb28297d5746692e57347ac7fa4665681cc8b51a",
+      "first_bytes_hex": "d5f800a0daf80400daf81410"
+    },
+    {
+      "id": "R12",
+      "source": "rtpf",
+      "title": "RTP committed writer and high-water update",
+      "kind": "thumb",
+      "start_file_offset": "0x18ae8",
+      "end_file_offset_exclusive": "0x18b1c",
+      "sha256": "d3588304a02223148f4fda2d5deeda4a3fe1b06d49ff691d0c3693238bdf16fa",
+      "first_bytes_hex": "57f8600c57f8581c002e08bf"
+    },
+    {
+      "id": "R13",
+      "source": "rtpf",
+      "title": "RTP provisional writer and occupancy getter",
+      "kind": "thumb",
+      "start_file_offset": "0x18bb0",
+      "end_file_offset_exclusive": "0x18c1c",
+      "sha256": "43c00bc1db77347c2fd5bdcef1bfb4757f0b44d101926719c52c240a7d67c30e",
+      "first_bytes_hex": "52b3f0b503af2de9800fd0f8"
+    },
+    {
+      "id": "R14",
+      "source": "rtpf",
+      "title": "Default pointer to RKOF-to-RTP ring",
+      "kind": "data",
+      "start_file_offset": "0x38d28",
+      "end_file_offset_exclusive": "0x38d2c",
+      "sha256": "183ad1ca8c902764166ff8b7185a0c163762befb933c6999650b3ebbee89e8f5",
+      "first_bytes_hex": "d897a020"
+    },
+    {
+      "id": "PUB8",
+      "source": "rtpf",
+      "title": "Normal native service 8 registration call",
+      "kind": "thumb",
+      "start_file_offset": "0x2d74c",
+      "end_file_offset_exclusive": "0x2d752",
+      "sha256": "30240d8cbe4b533591da665861d2c833d1923d9f963475b525299c595acf72a9",
+      "first_bytes_hex": "0820e8f78ff8"
+    },
+    {
+      "id": "PUB7",
+      "source": "rtpf",
+      "title": "Normal native service 7 registration call",
+      "kind": "thumb",
+      "start_file_offset": "0x2d834",
+      "end_file_offset_exclusive": "0x2d83a",
+      "sha256": "3e3c691dc0b26816db2715e0d2ebb3c43348e6b8edaa81b1a16d606dedbdb432",
+      "first_bytes_hex": "0720e8f71bf8"
+    },
+    {
+      "id": "PUB4",
+      "source": "rtpf",
+      "title": "Normal native service 4 registration call",
+      "kind": "thumb",
+      "start_file_offset": "0x2da32",
+      "end_file_offset_exclusive": "0x2da38",
+      "sha256": "13506619407a355abac957c324e622fb19f320d9bf244954d0904bf03973d226",
+      "first_bytes_hex": "0420e7f71cff"
+    },
+    {
+      "id": "PUB5",
+      "source": "rtpf",
+      "title": "Normal native service 5 registration call",
+      "kind": "thumb",
+      "start_file_offset": "0x2dc04",
+      "end_file_offset_exclusive": "0x2dc0c",
+      "sha256": "c63310553d82c794de1eaaa09a46f86a8551b5f3aa29619e15b166eed0e76ec7",
+      "first_bytes_hex": "0520ec66e7f732fe"
+    },
+    {
+      "id": "PUB1",
+      "source": "rtpf",
+      "title": "Normal native service 1 registration call",
+      "kind": "thumb",
+      "start_file_offset": "0x2e102",
+      "end_file_offset_exclusive": "0x2e108",
+      "sha256": "1eaf1f10b24885682eb162f8833162128c439befe019cc88479d6990f82c73d6",
+      "first_bytes_hex": "0120e7f7b4fb"
+    },
+    {
+      "id": "PUB2",
+      "source": "rtpf",
+      "title": "Normal native service 2 registration call",
+      "kind": "thumb",
+      "start_file_offset": "0x2e2a0",
+      "end_file_offset_exclusive": "0x2e2a8",
+      "sha256": "9cf9dbf241cfc6d093aedf0776a2db973f5d5ed5d0ad47cf88d36da2a92b838f",
+      "first_bytes_hex": "02202946e7f7e4fa"
+    },
+    {
+      "id": "PUB3",
+      "source": "rtpf",
+      "title": "Normal native service 3 registration call",
+      "kind": "thumb",
+      "start_file_offset": "0x2e374",
+      "end_file_offset_exclusive": "0x2e37a",
+      "sha256": "0e932187a7f9c99f8a7d9c39f19ad3c1166c0bdd016ab9f9834125b5c9a92b94",
+      "first_bytes_hex": "0320e7f77bfa"
+    },
+    {
+      "id": "PUB9",
+      "source": "rtpf",
+      "title": "Normal native service 9 registration call",
+      "kind": "thumb",
+      "start_file_offset": "0x2e696",
+      "end_file_offset_exclusive": "0x2e69c",
+      "sha256": "a5bc998b51debac40aed569da0241dd6628c3f195c574aa38507177941a31e8b",
+      "first_bytes_hex": "0920e7f7eaf8"
+    }
+  ],
+  "native_service_table": [
+    {
+      "internal_id": 0,
+      "name": "comm",
+      "name_file_offset": "0x36ab2",
+      "normal_publication_in_this_image": true
+    },
+    {
+      "internal_id": 1,
+      "name": "ied",
+      "name_file_offset": "0x365fa",
+      "normal_publication_in_this_image": true
+    },
+    {
+      "internal_id": 2,
+      "name": "neo",
+      "name_file_offset": "0x3686d",
+      "normal_publication_in_this_image": true
+    },
+    {
+      "internal_id": 3,
+      "name": "neorelay",
+      "name_file_offset": "0x3580c",
+      "normal_publication_in_this_image": true
+    },
+    {
+      "internal_id": 4,
+      "name": "kadabra",
+      "name_file_offset": "0x36737",
+      "normal_publication_in_this_image": true
+    },
+    {
+      "internal_id": 5,
+      "name": "mando",
+      "name_file_offset": "0x36871",
+      "normal_publication_in_this_image": true
+    },
+    {
+      "internal_id": 6,
+      "name": "antenna",
+      "name_file_offset": "0x3585a",
+      "normal_publication_in_this_image": false
+    },
+    {
+      "internal_id": 7,
+      "name": "analytics",
+      "name_file_offset": "0x36ac8",
+      "normal_publication_in_this_image": true
+    },
+    {
+      "internal_id": 8,
+      "name": "ttr",
+      "name_file_offset": "0x36ac4",
+      "normal_publication_in_this_image": true
+    },
+    {
+      "internal_id": 9,
+      "name": "actin",
+      "name_file_offset": "0x3662c",
+      "normal_publication_in_this_image": true
+    }
+  ],
+  "normal_registration_calls": [
+    {
+      "internal_id": 8,
+      "id_instruction_file_offset": "0x2d74c",
+      "call_file_offset": "0x2d74e"
+    },
+    {
+      "internal_id": 7,
+      "id_instruction_file_offset": "0x2d834",
+      "call_file_offset": "0x2d836"
+    },
+    {
+      "internal_id": 4,
+      "id_instruction_file_offset": "0x2da32",
+      "call_file_offset": "0x2da34"
+    },
+    {
+      "internal_id": 5,
+      "id_instruction_file_offset": "0x2dc04",
+      "call_file_offset": "0x2dc08"
+    },
+    {
+      "internal_id": 1,
+      "id_instruction_file_offset": "0x2e102",
+      "call_file_offset": "0x2e104"
+    },
+    {
+      "internal_id": 2,
+      "id_instruction_file_offset": "0x2e2a0",
+      "call_file_offset": "0x2e2a4"
+    },
+    {
+      "internal_id": 3,
+      "id_instruction_file_offset": "0x2e374",
+      "call_file_offset": "0x2e376"
+    },
+    {
+      "internal_id": 9,
+      "id_instruction_file_offset": "0x2e696",
+      "call_file_offset": "0x2e698"
+    }
+  ],
+  "conditional_clean_publication_order": [
+    {
+      "ordinal": 0,
+      "name": "comm",
+      "internal_id": 0,
+      "kind": 0,
+      "observed_wx_service": 10,
+      "observed_descriptor_sha256": "629fc4602efd08c58357315c1857640e1adc6b91269e4071beed5e6ab8bdff4a"
+    },
+    {
+      "ordinal": 1,
+      "name": "drvcomm",
+      "internal_id": 0,
+      "kind": 1,
+      "observed_wx_service": 1,
+      "observed_descriptor_sha256": "0e6ad4fb956d68bc2daab261359a41f6b0f8a0e1cbb888098273333ccdfa5afc"
+    },
+    {
+      "ordinal": 2,
+      "name": "ied",
+      "internal_id": 1,
+      "kind": 0,
+      "observed_wx_service": 7,
+      "observed_descriptor_sha256": "47121bd57a15da27cd92be6dd17403cdb672eaf830ea43c2b75efdac67f4a74e"
+    },
+    {
+      "ordinal": 3,
+      "name": "neo",
+      "internal_id": 2,
+      "kind": 0,
+      "observed_wx_service": 8,
+      "observed_descriptor_sha256": "af745453cc088783cfcae04eb404681f099fd2eea8092cc21ae16a16d075760c"
+    },
+    {
+      "ordinal": 4,
+      "name": "neorelay",
+      "internal_id": 3,
+      "kind": 0,
+      "observed_wx_service": 9,
+      "observed_descriptor_sha256": "798e8466ebb3aa66435042157e311675e86474bc73d8bd1d363cd59b7fd126b7"
+    },
+    {
+      "ordinal": 5,
+      "name": "kadabra",
+      "internal_id": 4,
+      "kind": 0,
+      "observed_wx_service": 5,
+      "observed_descriptor_sha256": "a314aacb1385eba43131e1e21ec74f078b54ced17dcf2586be23d3509610d060"
+    },
+    {
+      "ordinal": 6,
+      "name": "mando",
+      "internal_id": 5,
+      "kind": 0,
+      "observed_wx_service": 6,
+      "observed_descriptor_sha256": "b02050cdef1b07cdc05cabc604d6c5ea64251c59aa86d171173b6f6d8419d16d"
+    },
+    {
+      "ordinal": 7,
+      "name": "analytics",
+      "internal_id": 7,
+      "kind": 0,
+      "observed_wx_service": 3,
+      "observed_descriptor_sha256": "a94deda9e75f623d47c81e3dd1628c98233c5391406b66088fa0fe115724c821"
+    },
+    {
+      "ordinal": 8,
+      "name": "ttr",
+      "internal_id": 8,
+      "kind": 0,
+      "observed_wx_service": 2,
+      "observed_descriptor_sha256": "6a8d195e43c1bf00a23296856d5ce95276b506df7e20e00103ba91e43dbe6784"
+    },
+    {
+      "ordinal": 9,
+      "name": "actin",
+      "internal_id": 9,
+      "kind": 0,
+      "observed_wx_service": 4,
+      "observed_descriptor_sha256": "0b8b3ced70497773a04406782ef283d0597695393e1f8296131d0a37d50d2d07"
+    }
+  ],
+  "catalog_provenance": {
+    "artifact": "capture-comparison.json",
+    "sha256": "1c4b9dd30ab3f2237e11edf7c320e3ce44a4e79050eb698d34463d717ab7788e",
+    "capture_sha256": "d9356bbb031ac1b28e257194d80de7071ee1db06a7aca6e6b751e3795b5c5a6b"
+  },
+  "capacity": {
+    "base_bytes": 1001,
+    "maximum_header_bytes": 5,
+    "relay_subtraction_bytes": 5,
+    "reserved_headroom_bytes": 5,
+    "report_room_formula": "991 - h",
+    "minimum_successful_report_room_bytes": 986,
+    "record_size_bytes": 40,
+    "report_id_bytes": 1,
+    "maximum_complete_records": 24,
+    "runtime_node_count_verified": false,
+    "conditional_clean_publication_record_count": 10,
+    "conditional_clean_publication_report_bytes": 401
+  },
+  "get83": {
+    "full_report_bytes": 33,
+    "report_id": 131,
+    "group0": "incoming_RTP_to_RKOF",
+    "group1": "outgoing_RKOF_to_RTP",
+    "word_offsets_in_ring": [
+      0,
+      4,
+      20,
+      24
+    ],
+    "labels": [
+      "committed_write_cursor_bytes",
+      "read_cursor_bytes",
+      "capacity_bytes",
+      "high_water_occupancy_bytes"
+    ],
+    "reset": "ring initialization, not GET83",
+    "coherent_snapshot_guaranteed": false
+  },
+  "allowlist": {
+    "firmware_read_only_fixed_result_candidates": [
+      {
+        "service": "drvcomm",
+        "feature": 128,
+        "bytes": 2,
+        "meaning": "opaque state byte; unchanged from prior pass"
+      },
+      {
+        "service": "drvcomm",
+        "feature": 130,
+        "bytes": 2,
+        "meaning": "existing input-forwarding state"
+      },
+      {
+        "service": "drvcomm",
+        "feature": 131,
+        "bytes": 33,
+        "meaning": "ring snapshots; static code proved, no live response yet"
+      }
+    ],
+    "excluded_automatic_requests": [
+      {
+        "service": "drvcomm",
+        "feature": 129,
+        "reason": "runtime node count is not proved before an unchecked output-copy loop"
+      }
+    ],
+    "state_changing_requests_authorized": false,
+    "hardware_requests_performed": 0
+  }
+}

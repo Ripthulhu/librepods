@@ -1,0 +1,601 @@
+RTPF SHA256 5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb
+Offsets are file offsets. Literal/table bytes below are printed as data.
+
+Accel adapter policy/vtable installation: 0x37f0..0x3816
+000037f0 1848       ldr          r0, [pc, #0x60]
+000037f2 0021       movs         r1, #0
+000037f4 44f25062   movw         r2, #0x4650
+000037f8 c166       str          r1, [r0, #0x6c]
+000037fa 8266       str          r2, [r0, #0x68]
+000037fc 4166       str          r1, [r0, #0x64]
+000037fe 0166       str          r1, [r0, #0x60]
+00003800 8165       str          r1, [r0, #0x58]
+00003802 4165       str          r1, [r0, #0x54]
+00003804 144a       ldr          r2, [pc, #0x50]
+00003806 2cf065f8   bl           #0x2f8d4
+0000380a 80f85c10   strb.w       r1, [r0, #0x5c]
+0000380e 0265       str          r2, [r0, #0x50]
+00003810 1249       ldr          r1, [pc, #0x48]
+00003812 2bf0e8ff   bl           #0x2f7e6
+
+Kadabra adapter policy/vtable installation: 0x3826..0x3844
+00003826 0e48       ldr          r0, [pc, #0x38]
+00003828 0021       movs         r1, #0
+0000382a c165       str          r1, [r0, #0x5c]
+0000382c 8165       str          r1, [r0, #0x58]
+0000382e 80f85410   strb.w       r1, [r0, #0x54]
+00003832 0c4a       ldr          r2, [pc, #0x30]
+00003834 2cf04ef8   bl           #0x2f8d4
+00003838 80f88010   strb.w       r1, [r0, #0x80]
+0000383c 0265       str          r2, [r0, #0x50]
+0000383e 0a49       ldr          r1, [pc, #0x28]
+00003840 2bf0d1ff   bl           #0x2f7e6
+
+Raw-state to policy-row selector: 0x2938..0x295a
+00002938 d0b5       push         {r4, r6, r7, lr}
+0000293a 02af       add          r7, sp, #8
+0000293c 0446       mov          r4, r0
+0000293e 007a       ldrb         r0, [r0, #8]
+00002940 0828       cmp          r0, #8
+00002942 01d0       beq          #0x2948
+00002944 0128       cmp          r0, #1
+00002946 07d1       bne          #0x2958
+00002948 2068       ldr          r0, [r4]
+0000294a 816c       ldr          r1, [r0, #0x48]
+0000294c 2046       mov          r0, r4
+0000294e 8847       blx          r1
+00002950 08b1       cbz          r0, #0x2956
+00002952 0920       movs         r0, #9
+00002954 d0bd       pop          {r4, r6, r7, pc}
+00002956 207a       ldrb         r0, [r4, #8]
+00002958 d0bd       pop          {r4, r6, r7, pc}
+
+DWR-mask nonzero predicate: 0x2cae..0x2cb8
+00002cae c068       ldr          r0, [r0, #0xc]
+00002cb0 0028       cmp          r0, #0
+00002cb2 18bf       it           ne
+00002cb4 0120       movne        r0, #1
+00002cb6 7047       bx           lr
+
+State-change/hint guard and row selection: 0x3d88..0x3da6
+00003d88 2069       ldr          r0, [r4, #0x10]
+00003d8a ddf808a0   ldr.w        sl, [sp, #8]
+00003d8e b8f1000f   cmp.w        r8, #0
+00003d92 02d1       bne          #0x3d9a
+00003d94 817a       ldrb         r1, [r0, #0xa]
+00003d96 0029       cmp          r1, #0
+00003d98 52d0       beq          #0x3e40
+00003d9a 0168       ldr          r1, [r0]
+00003d9c 90f80890   ldrb.w       sb, [r0, #8]
+00003da0 096a       ldr          r1, [r1, #0x20]
+00003da2 8847       blx          r1
+00003da4 0546       mov          r5, r0
+
+Apply chosen row to each of two adapters: 0x3df8..0x3e10
+00003df8 0026       movs         r6, #0
+00003dfa 94f82400   ldrb.w       r0, [r4, #0x24]
+00003dfe 8642       cmp          r6, r0
+00003e00 06d2       bhs          #0x3e10
+00003e02 206a       ldr          r0, [r4, #0x20]
+00003e04 50f82600   ldr.w        r0, [r0, r6, lsl #2]
+00003e08 2af01fff   bl           #0x2ec4a
+00003e0c 0136       adds         r6, #1
+00003e0e f4e7       b            #0x3dfa
+
+Adapter state-method virtual helper: 0x2ec4a..0x2ec52
+0002ec4a 0168       ldr          r1, [r0]
+0002ec4c ca68       ldr          r2, [r1, #0xc]
+0002ec4e 2946       mov          r1, r5
+0002ec50 1047       bx           r2
+
+Kadabra twelve-byte row comparison/apply: 0x5468..0x54f8
+00005468 f0b5       push         {r4, r5, r6, r7, lr}
+0000546a 03af       add          r7, sp, #0xc
+0000546c 4df804bd   str          fp, [sp, #-0x4]!
+00005470 84b0       sub          sp, #0x10
+00005472 026d       ldr          r2, [r0, #0x50]
+00005474 01eb4101   add.w        r1, r1, r1, lsl #1
+00005478 01ac       add          r4, sp, #4
+0000547a 02eb8101   add.w        r1, r2, r1, lsl #2
+0000547e 2246       mov          r2, r4
+00005480 91e86800   ldm.w        r1, {r3, r5, r6}
+00005484 68c2       stm          r2!, {r3, r5, r6}
+00005486 0546       mov          r5, r0
+00005488 15f8542f   ldrb         r2, [r5, #0x54]!
+0000548c 9df80410   ldrb.w       r1, [sp, #4]
+00005490 8a42       cmp          r2, r1
+00005492 11d1       bne          #0x54b8
+00005494 836d       ldr          r3, [r0, #0x58]
+00005496 029a       ldr          r2, [sp, #8]
+00005498 9342       cmp          r3, r2
+0000549a 0ed1       bne          #0x54ba
+0000549c b0f85c20   ldrh.w       r2, [r0, #0x5c]
+000054a0 bdf80c60   ldrh.w       r6, [sp, #0xc]
+000054a4 b242       cmp          r2, r6
+000054a6 25d1       bne          #0x54f4
+000054a8 b0f85e20   ldrh.w       r2, [r0, #0x5e]
+000054ac bdf80e60   ldrh.w       r6, [sp, #0xe]
+000054b0 b242       cmp          r2, r6
+000054b2 1a46       mov          r2, r3
+000054b4 01d1       bne          #0x54ba
+000054b6 1ae0       b            #0x54ee
+000054b8 029a       ldr          r2, [sp, #8]
+000054ba c368       ldr          r3, [r0, #0xc]
+000054bc 9342       cmp          r3, r2
+000054be 1ebf       ittt         ne
+000054c0 0023       movne        r3, #0
+000054c2 80f82430   strbne.w     r3, [r0, #0x24]
+000054c6 c260       strne        r2, [r0, #0xc]
+000054c8 0a23       movs         r3, #0xa
+000054ca b2fbf3f2   udiv         r2, r2, r3
+000054ce 0261       str          r2, [r0, #0x10]
+000054d0 027a       ldrb         r2, [r0, #8]
+000054d2 8a42       cmp          r2, r1
+000054d4 04d0       beq          #0x54e0
+000054d6 11b1       cbz          r1, #0x54de
+000054d8 0022       movs         r2, #0
+000054da 80f82420   strb.w       r2, [r0, #0x24]
+000054de 0172       strb         r1, [r0, #8]
+000054e0 0168       ldr          r1, [r0]
+000054e2 4a6a       ldr          r2, [r1, #0x24]
+000054e4 2146       mov          r1, r4
+000054e6 9047       blx          r2
+000054e8 94e80700   ldm.w        r4, {r0, r1, r2}
+000054ec 07c5       stm          r5!, {r0, r1, r2}
+000054ee 04b0       add          sp, #0x10
+000054f0 29f055bd   b.w          #0x2ef9e
+000054f4 1a46       mov          r2, r3
+000054f6 e0e7       b            #0x54ba
+
+Kadabra non-mode1 skips current/interval configuration: 0x4f48..0x4f58
+00004f48 5020       movs         r0, #0x50
+00004f4a 07f80a0c   strb         r0, [r7, #-0xa]
+00004f4e 2878       ldrb         r0, [r5]
+00004f50 0128       cmp          r0, #1
+00004f52 07f8090c   strb         r0, [r7, #-0x9]
+00004f56 46d1       bne          #0x4fe6
+
+Kadabra mode1 current-limit submission: 0x4f58..0x4f88
+00004f58 2889       ldrh         r0, [r5, #8]
+00004f5a 6989       ldrh         r1, [r5, #0xa]
+00004f5c a7f10f02   sub.w        r2, r7, #0xf
+00004f60 0523       movs         r3, #5
+00004f62 07f80e0c   strb         r0, [r7, #-0xe]
+00004f66 000a       lsrs         r0, r0, #8
+00004f68 07f80c1c   strb         r1, [r7, #-0xc]
+00004f6c 07f80d0c   strb         r0, [r7, #-0xd]
+00004f70 080a       lsrs         r0, r1, #8
+00004f72 4821       movs         r1, #0x48
+00004f74 07f80b0c   strb         r0, [r7, #-0xb]
+00004f78 4820       movs         r0, #0x48
+00004f7a 07f80f0c   strb         r0, [r7, #-0xf]
+00004f7e d4f82801   ldr.w        r0, [r4, #0x128]
+00004f82 11f06dfb   bl           #0x16660
+00004f86 80b1       cbz          r0, #0x4faa
+
+Kadabra interval and unconditional report-mode submission: 0x4faa..0x5002
+00004faa 6868       ldr          r0, [r5, #4]
+00004fac a16d       ldr          r1, [r4, #0x58]
+00004fae 8842       cmp          r0, r1
+00004fb0 19d0       beq          #0x4fe6
+00004fb2 010e       lsrs         r1, r0, #0x18
+00004fb4 8df80500   strb.w       r0, [sp, #5]
+00004fb8 0523       movs         r3, #5
+00004fba 8df80810   strb.w       r1, [sp, #8]
+00004fbe 010c       lsrs         r1, r0, #0x10
+00004fc0 000a       lsrs         r0, r0, #8
+00004fc2 8df80600   strb.w       r0, [sp, #6]
+00004fc6 5220       movs         r0, #0x52
+00004fc8 8df80710   strb.w       r1, [sp, #7]
+00004fcc 5221       movs         r1, #0x52
+00004fce 8df80400   strb.w       r0, [sp, #4]
+00004fd2 d4f82801   ldr.w        r0, [r4, #0x128]
+00004fd6 01aa       add          r2, sp, #4
+00004fd8 11f042fb   bl           #0x16660
+00004fdc 18b1       cbz          r0, #0x4fe6
+00004fde 0e48       ldr          r0, [pc, #0x38]
+00004fe0 0b49       ldr          r1, [pc, #0x2c]
+00004fe2 1df04dfa   bl           #0x22480
+00004fe6 d4f82801   ldr.w        r0, [r4, #0x128]
+00004fea a7f10a02   sub.w        r2, r7, #0xa
+00004fee 5021       movs         r1, #0x50
+00004ff0 0223       movs         r3, #2
+00004ff2 11f035fb   bl           #0x16660
+00004ff6 18b1       cbz          r0, #0x5000
+00004ff8 0848       ldr          r0, [pc, #0x20]
+00004ffa 0549       ldr          r1, [pc, #0x14]
+00004ffc 1df040fa   bl           #0x22480
+00005000 bfbd       pop          {r0, r1, r2, r3, r4, r5, r7, pc}
+
+Accel eight-byte policy-row comparison/apply: 0x5804..0x586a
+00005804 dcb5       push         {r2, r3, r4, r6, r7, lr}
+00005806 04af       add          r7, sp, #0x10
+00005808 026d       ldr          r2, [r0, #0x50]
+0000580a 0446       mov          r4, r0
+0000580c 436d       ldr          r3, [r0, #0x54]
+0000580e 52f83100   ldr.w        r0, [r2, r1, lsl #3]
+00005812 02ebc101   add.w        r1, r2, r1, lsl #3
+00005816 4968       ldr          r1, [r1, #4]
+00005818 8342       cmp          r3, r0
+0000581a cde90001   strd         r0, r1, [sp]
+0000581e 02d1       bne          #0x5826
+00005820 a26d       ldr          r2, [r4, #0x58]
+00005822 8a42       cmp          r2, r1
+00005824 20d0       beq          #0x5868
+00005826 e268       ldr          r2, [r4, #0xc]
+00005828 8a42       cmp          r2, r1
+0000582a 1ebf       ittt         ne
+0000582c 0022       movne        r2, #0
+0000582e 84f82420   strbne.w     r2, [r4, #0x24]
+00005832 e160       strne        r1, [r4, #0xc]
+00005834 0a22       movs         r2, #0xa
+00005836 b1fbf2f1   udiv         r1, r1, r2
+0000583a 227a       ldrb         r2, [r4, #8]
+0000583c 2161       str          r1, [r4, #0x10]
+0000583e 811e       subs         r1, r0, #2
+00005840 b1fa81f1   clz          r1, r1
+00005844 4909       lsrs         r1, r1, #5
+00005846 8a42       cmp          r2, r1
+00005848 05d0       beq          #0x5856
+0000584a 0228       cmp          r0, #2
+0000584c 04bf       itt          eq
+0000584e 0020       moveq        r0, #0
+00005850 84f82400   strbeq.w     r0, [r4, #0x24]
+00005854 2172       strb         r1, [r4, #8]
+00005856 2068       ldr          r0, [r4]
+00005858 6946       mov          r1, sp
+0000585a 026a       ldr          r2, [r0, #0x20]
+0000585c 2046       mov          r0, r4
+0000585e 9047       blx          r2
+00005860 dde90001   ldrd         r0, r1, [sp]
+00005864 a165       str          r1, [r4, #0x58]
+00005866 6065       str          r0, [r4, #0x54]
+00005868 dcbd       pop          {r2, r3, r4, r6, r7, pc}
+
+Accel native interval selection and submission: 0x5a78..0x5adc
+00005a78 dcb5       push         {r2, r3, r4, r6, r7, lr}
+00005a7a 04af       add          r7, sp, #0x10
+00005a7c 0446       mov          r4, r0
+00005a7e 0868       ldr          r0, [r1]
+00005a80 4968       ldr          r1, [r1, #4]
+00005a82 0228       cmp          r0, #2
+00005a84 18bf       it           ne
+00005a86 0021       movne        r1, #0
+00005a88 d4f8b000   ldr.w        r0, [r4, #0xb0]
+00005a8c 8142       cmp          r1, r0
+00005a8e 25d0       beq          #0x5adc
+00005a90 c4f8b010   str.w        r1, [r4, #0xb0]
+00005a94 1248       ldr          r0, [pc, #0x48]
+00005a96 0078       ldrb         r0, [r0]
+00005a98 c007       lsls         r0, r0, #0x1f
+00005a9a 04d0       beq          #0x5aa6
+00005a9c 1148       ldr          r0, [pc, #0x44]
+00005a9e 1cf0bdfd   bl           #0x2261c
+00005aa2 d4f8b010   ldr.w        r1, [r4, #0xb0]
+00005aa6 080e       lsrs         r0, r1, #0x18
+00005aa8 07f80c1c   strb         r1, [r7, #-0xc]
+00005aac a7f10d02   sub.w        r2, r7, #0xd
+00005ab0 0523       movs         r3, #5
+00005ab2 07f8090c   strb         r0, [r7, #-0x9]
+00005ab6 080c       lsrs         r0, r1, #0x10
+00005ab8 07f80a0c   strb         r0, [r7, #-0xa]
+00005abc 080a       lsrs         r0, r1, #8
+00005abe 0021       movs         r1, #0
+00005ac0 07f80b0c   strb         r0, [r7, #-0xb]
+00005ac4 0020       movs         r0, #0
+00005ac6 07f80d0c   strb         r0, [r7, #-0xd]
+00005aca d4f8ac00   ldr.w        r0, [r4, #0xac]
+00005ace 10f0c7fd   bl           #0x16660
+00005ad2 18b1       cbz          r0, #0x5adc
+00005ad4 0448       ldr          r0, [pc, #0x10]
+00005ad6 0549       ldr          r1, [pc, #0x14]
+00005ad8 1cf0d2fc   bl           #0x22480
+
+Accel native callback zero-interval rejection: 0x5af0..0x5b06
+00005af0 f0b5       push         {r4, r5, r6, r7, lr}
+00005af2 03af       add          r7, sp, #0xc
+00005af4 2de9000f   push.w       {r8, sb, sl, fp}
+00005af8 b5b0       sub          sp, #0xd4
+00005afa 0c46       mov          r4, r1
+00005afc d1f8b010   ldr.w        r1, [r1, #0xb0]
+00005b00 0029       cmp          r1, #0
+00005b02 00f01c81   beq.w        #0x5d3e
+
+Accel generic mode1 conditional input gate: 0x586a..0x5884
+0000586a f0b5       push         {r4, r5, r6, r7, lr}
+0000586c 03af       add          r7, sp, #0xc
+0000586e 2de9c00b   push.w       {r6, r7, r8, sb, fp}
+00005872 0546       mov          r5, r0
+00005874 406d       ldr          r0, [r0, #0x54]
+00005876 78b3       cbz          r0, #0x58d8
+00005878 0c46       mov          r4, r1
+0000587a 0128       cmp          r0, #1
+0000587c 02d1       bne          #0x5884
+0000587e 607e       ldrb         r0, [r4, #0x19]
+00005880 0128       cmp          r0, #1
+00005882 29d1       bne          #0x58d8
+
+Named Kadabra native callback registration: 0x2da44..0x2da5a
+0002da44 ac48       ldr          r0, [pc, #0x2b0]
+0002da46 1ca9       add          r1, sp, #0x70
+0002da48 e8f754fd   bl           #0x164f4
+0002da4c 10b3       cbz          r0, #0x2da94
+0002da4e 1c98       ldr          r0, [sp, #0x70]
+0002da50 af4a       ldr          r2, [pc, #0x2bc]
+0002da52 b04b       ldr          r3, [pc, #0x2c0]
+0002da54 3521       movs         r1, #0x35
+0002da56 e8f76ffd   bl           #0x16538
+
+Registry stores native SET/GET callback pair: 0x1657a..0x1658e
+0001657a 0120       movs         r0, #1
+0001657c 0021       movs         r1, #0
+0001657e ec62       str          r4, [r5, #0x2c]
+00016580 c5f80490   str.w        sb, [r5, #4]
+00016584 c5f80080   str.w        r8, [r5]
+00016588 85f82800   strb.w       r0, [r5, #0x28]
+0001658c 2963       str          r1, [r5, #0x30]
+
+Native feature writer invokes registered SET callback: 0x16660..0x1669c
+00016660 70b5       push         {r4, r5, r6, lr}
+00016662 0446       mov          r4, r0
+00016664 0d48       ldr          r0, [pc, #0x34]
+00016666 072c       cmp          r4, #7
+00016668 17d8       bhi          #0x1669a
+0001666a 0d4e       ldr          r6, [pc, #0x34]
+0001666c c4ebc405   rsb          r5, r4, r4, lsl #3
+00016670 56f835c0   ldr.w        ip, [r6, r5, lsl #3]
+00016674 06ebc504   add.w        r4, r6, r5, lsl #3
+00016678 bcf1000f   cmp.w        ip, #0
+0001667c 07d0       beq          #0x1668e
+0001667e 246b       ldr          r4, [r4, #0x30]
+00016680 0846       mov          r0, r1
+00016682 1146       mov          r1, r2
+00016684 1a46       mov          r2, r3
+00016686 2346       mov          r3, r4
+00016688 bde87040   pop.w        {r4, r5, r6, lr}
+0001668c 6047       bx           ip
+0001668e 94f83410   ldrb.w       r1, [r4, #0x34]
+00016692 1730       adds         r0, #0x17
+00016694 0029       cmp          r1, #0
+00016696 18bf       it           ne
+00016698 0c20       movne        r0, #0xc
+0001669a 70bd       pop          {r4, r5, r6, pc}
+
+Kadabra callback forwards ordinary native feature writes: 0x239ac..0x239b4
+000239ac 1048       ldr          r0, [pc, #0x40]
+000239ae 006f       ldr          r0, [r0, #0x70]
+000239b0 e3f7dcbc   b.w          #0x736c
+
+Kadabra native selector dispatch: 0x736c..0x73aa
+0000736c f0b5       push         {r4, r5, r6, r7, lr}
+0000736e 03af       add          r7, sp, #0xc
+00007370 2de9800f   push.w       {r7, r8, sb, sl, fp}
+00007374 2ded0c3b   vpush        {d3, d4, d5, d6, d7, d8}
+00007378 0e46       mov          r6, r1
+0000737a 8146       mov          sb, r0
+0000737c 90f83300   ldrb.w       r0, [r0, #0x33]
+00007380 8846       mov          r8, r1
+00007382 a2f1010b   sub.w        fp, r2, #1
+00007386 16f8015b   ldrb         r5, [r6], #1
+0000738a 8007       lsls         r0, r0, #0x1e
+0000738c 07d5       bpl          #0x739e
+0000738e d9f80000   ldr.w        r0, [sb]
+00007392 2a46       mov          r2, r5
+00007394 5b46       mov          r3, fp
+00007396 0168       ldr          r1, [r0]
+00007398 8c6d       ldr          r4, [r1, #0x58]
+0000739a d249       ldr          r1, [pc, #0x348]
+0000739c a047       blx          r4
+0000739e a5f14000   sub.w        r0, r5, #0x40
+000073a2 40f2c72a   movw         sl, #0x2c7
+000073a6 1528       cmp          r0, #0x15
+000073a8 1fd9       bls          #0x73ea
+
+Kadabra native feature table dispatch instruction: 0x73ea..0x73ee
+000073ea dfe810f0   tbh          [pc, r0, lsl #1]
+
+Native SET50 requires one data byte and calls mode setter: 0x76e8..0x7706
+000076e8 bbf1010f   cmp.w        fp, #1
+000076ec 40f00682   bne.w        #0x7afc
+000076f0 3178       ldrb         r1, [r6]
+000076f2 4846       mov          r0, sb
+000076f4 bdec0c3b   vpop         {d3, d4, d5, d6, d7, d8}
+000076f8 01b0       add          sp, #4
+000076fa bde8000f   pop.w        {r8, sb, sl, fp}
+000076fe bde8f040   pop.w        {r4, r5, r6, r7, lr}
+00007702 fff705be   b.w          #0x7310
+
+Report-mode0 dispatches StopScan;1 dispatches StartScan: 0x7310..0x734e
+00007310 b0b5       push         {r4, r5, r7, lr}
+00007312 02af       add          r7, sp, #8
+00007314 28f040fa   bl           #0x2f798
+00007318 0168       ldr          r1, [r0]
+0000731a 096b       ldr          r1, [r1, #0x30]
+0000731c 8847       blx          r1
+0000731e 94f83000   ldrb.w       r0, [r4, #0x30]
+00007322 8542       cmp          r5, r0
+00007324 0cd0       beq          #0x7340
+00007326 2db1       cbz          r5, #0x7334
+00007328 012d       cmp          r5, #1
+0000732a 10d1       bne          #0x734e
+0000732c 606a       ldr          r0, [r4, #0x24]
+0000732e 88b1       cbz          r0, #0x7354
+00007330 0221       movs         r1, #2
+00007332 00e0       b            #0x7336
+00007334 0321       movs         r1, #3
+00007336 2046       mov          r0, r4
+00007338 fff740fa   bl           #0x67bc
+0000733c 84f83050   strb.w       r5, [r4, #0x30]
+00007340 0025       movs         r5, #0
+00007342 2068       ldr          r0, [r4]
+00007344 0168       ldr          r1, [r0]
+00007346 496b       ldr          r1, [r1, #0x34]
+00007348 8847       blx          r1
+0000734a 2846       mov          r0, r5
+0000734c b0bd       pop          {r4, r5, r7, pc}
+
+Kadabra FSM event logging and transition dispatch: 0x67ce..0x6816
+000067ce 94f84100   ldrb.w       r0, [r4, #0x41]
+000067d2 0428       cmp          r0, #4
+000067d4 1fd8       bhi          #0x6816
+000067d6 012d       cmp          r5, #1
+000067d8 10d0       beq          #0x67fc
+000067da 94f83310   ldrb.w       r1, [r4, #0x33]
+000067de 0907       lsls         r1, r1, #0x1c
+000067e0 0cd5       bpl          #0x67fc
+000067e2 1149       ldr          r1, [pc, #0x44]
+000067e4 51f82520   ldr.w        r2, [r1, r5, lsl #2]
+000067e8 1049       ldr          r1, [pc, #0x40]
+000067ea 51f82030   ldr.w        r3, [r1, r0, lsl #2]
+000067ee 2068       ldr          r0, [r4]
+000067f0 0168       ldr          r1, [r0]
+000067f2 8e6d       ldr          r6, [r1, #0x58]
+000067f4 0e49       ldr          r1, [pc, #0x38]
+000067f6 b047       blx          r6
+000067f8 94f84100   ldrb.w       r0, [r4, #0x41]
+000067fc 00eb4000   add.w        r0, r0, r0, lsl #1
+00006800 05eb4501   add.w        r1, r5, r5, lsl #1
+00006804 84f84250   strb.w       r5, [r4, #0x42]
+00006808 04eb8010   add.w        r0, r4, r0, lsl #6
+0000680c 00ebc100   add.w        r0, r0, r1, lsl #3
+00006810 806d       ldr          r0, [r0, #0x58]
+00006812 28f088ff   bl           #0x2f726
+
+Native SET52 rejects interval0: 0x7616..0x7648
+00007616 bbf1040f   cmp.w        fp, #4
+0000761a 40f06f82   bne.w        #0x7afc
+0000761e 3078       ldrb         r0, [r6]
+00007620 7178       ldrb         r1, [r6, #1]
+00007622 b278       ldrb         r2, [r6, #2]
+00007624 f378       ldrb         r3, [r6, #3]
+00007626 42ea0322   orr.w        r2, r2, r3, lsl #8
+0000762a 40ea0120   orr.w        r0, r0, r1, lsl #8
+0000762e 50ea0240   orrs.w       r0, r0, r2, lsl #16
+00007632 00f06382   beq.w        #0x7afc
+00007636 99f83410   ldrb.w       r1, [sb, #0x34]
+0000763a c9f82400   str.w        r0, [sb, #0x24]
+0000763e 0029       cmp          r1, #0
+00007640 18bf       it           ne
+00007642 0121       movne        r1, #1
+00007644 28f0acf8   bl           #0x2f7a0
+
+E9/EA worker chooses collection methods: 0x4090..0x40b8
+00004090 2068       ldr          r0, [r4]
+00004092 0168       ldr          r1, [r0]
+00004094 8a6c       ldr          r2, [r1, #0x48]
+00004096 3146       mov          r1, r6
+00004098 9047       blx          r2
+0000409a 98bb       cbnz         r0, #0x4104
+0000409c 2a98       ldr          r0, [sp, #0xa8]
+0000409e 0128       cmp          r0, #1
+000040a0 0ad0       beq          #0x40b8
+000040a2 0028       cmp          r0, #0
+000040a4 f4d1       bne          #0x4090
+000040a6 2069       ldr          r0, [r4, #0x10]
+000040a8 2b9a       ldr          r2, [sp, #0xac]
+000040aa 0168       ldr          r1, [r0]
+000040ac 002a       cmp          r2, #0
+000040ae 0cbf       ite          eq
+000040b0 096b       ldreq        r1, [r1, #0x30]
+000040b2 c96a       ldrne        r1, [r1, #0x2c]
+000040b4 8847       blx          r1
+000040b6 ebe7       b            #0x4090
+
+E9 statistics start/reset; no source-policy calls: 0x2a12..0x2ac8
+00002a12 b0b5       push         {r4, r5, r7, lr}
+00002a14 02af       add          r7, sp, #8
+00002a16 0446       mov          r4, r0
+00002a18 00f62400   addw         r0, r0, #0x824
+00002a1c 0021       movs         r1, #0
+00002a1e 5222       movs         r2, #0x52
+00002a20 2df02bf8   bl           #0x2fa7a
+00002a24 d4f89c08   ldr.w        r0, [r4, #0x89c]
+00002a28 d4f8a018   ldr.w        r1, [r4, #0x8a0]
+00002a2c d4f8bc28   ldr.w        r2, [r4, #0x8bc]
+00002a30 d4f8c038   ldr.w        r3, [r4, #0x8c0]
+00002a34 c4f87c58   str.w        r5, [r4, #0x87c]
+00002a38 c4f88858   str.w        r5, [r4, #0x888]
+00002a3c c4f88058   str.w        r5, [r4, #0x880]
+00002a40 c4f87858   str.w        r5, [r4, #0x878]
+00002a44 c4f89458   str.w        r5, [r4, #0x894]
+00002a48 c4f88c58   str.w        r5, [r4, #0x88c]
+00002a4c c4f88458   str.w        r5, [r4, #0x884]
+00002a50 c4f8d058   str.w        r5, [r4, #0x8d0]
+00002a54 c4f89858   str.w        r5, [r4, #0x898]
+00002a58 c4f89058   str.w        r5, [r4, #0x890]
+00002a5c c4f80859   str.w        r5, [r4, #0x908]
+00002a60 c4f8d458   str.w        r5, [r4, #0x8d4]
+00002a64 c4f8cc58   str.w        r5, [r4, #0x8cc]
+00002a68 c4f80c59   str.w        r5, [r4, #0x90c]
+00002a6c c4f80459   str.w        r5, [r4, #0x904]
+00002a70 c4f8a408   str.w        r0, [r4, #0x8a4]
+00002a74 d4f8ac08   ldr.w        r0, [r4, #0x8ac]
+00002a78 c4f8a818   str.w        r1, [r4, #0x8a8]
+00002a7c d4f8b018   ldr.w        r1, [r4, #0x8b0]
+00002a80 c4f8c428   str.w        r2, [r4, #0x8c4]
+00002a84 c4f8c838   str.w        r3, [r4, #0x8c8]
+00002a88 c4f8b408   str.w        r0, [r4, #0x8b4]
+00002a8c d4f8e408   ldr.w        r0, [r4, #0x8e4]
+00002a90 c4f8b818   str.w        r1, [r4, #0x8b8]
+00002a94 d4f81419   ldr.w        r1, [r4, #0x914]
+00002a98 c4f8ec08   str.w        r0, [r4, #0x8ec]
+00002a9c d4f8e808   ldr.w        r0, [r4, #0x8e8]
+00002aa0 c4f81c19   str.w        r1, [r4, #0x91c]
+00002aa4 c4f8f008   str.w        r0, [r4, #0x8f0]
+00002aa8 d4f8f408   ldr.w        r0, [r4, #0x8f4]
+00002aac c4f8fc08   str.w        r0, [r4, #0x8fc]
+00002ab0 d4f8f808   ldr.w        r0, [r4, #0x8f8]
+00002ab4 c4f80009   str.w        r0, [r4, #0x900]
+00002ab8 0120       movs         r0, #1
+00002aba 84f82009   strb.w       r0, [r4, #0x920]
+00002abe d4f81009   ldr.w        r0, [r4, #0x910]
+00002ac2 c4f81809   str.w        r0, [r4, #0x918]
+00002ac6 b0bd       pop          {r4, r5, r7, pc}
+
+Initialized policies (data):
+{"policy_index": 0, "firmware_name": "DISABLED", "accel_mode_u32": 0, "accel_interval_native_u32": 0, "optical_report_mode_u8": 0, "optical_interval_native_u32": 0, "optical_current_control_words_u16": [65535, 65535], "accel_row_file_offset": "0x381a0", "optical_row_file_offset": "0x381f0"}
+{"policy_index": 1, "firmware_name": "IN_EAR", "accel_mode_u32": 2, "accel_interval_native_u32": 20000, "optical_report_mode_u8": 1, "optical_interval_native_u32": 31250, "optical_current_control_words_u16": [65535, 0], "accel_row_file_offset": "0x381a8", "optical_row_file_offset": "0x381fc"}
+{"policy_index": 2, "firmware_name": "IN_EAR_DETECT", "accel_mode_u32": 2, "accel_interval_native_u32": 20000, "optical_report_mode_u8": 1, "optical_interval_native_u32": 31250, "optical_current_control_words_u16": [65535, 65535], "accel_row_file_offset": "0x381b0", "optical_row_file_offset": "0x38208"}
+{"policy_index": 3, "firmware_name": "TABLETOP", "accel_mode_u32": 1, "accel_interval_native_u32": 0, "optical_report_mode_u8": 0, "optical_interval_native_u32": 0, "optical_current_control_words_u16": [65535, 65535], "accel_row_file_offset": "0x381b8", "optical_row_file_offset": "0x38214"}
+{"policy_index": 4, "firmware_name": "IN_CASE_LID_CLOSED", "accel_mode_u32": 0, "accel_interval_native_u32": 0, "optical_report_mode_u8": 0, "optical_interval_native_u32": 0, "optical_current_control_words_u16": [65535, 65535], "accel_row_file_offset": "0x381c0", "optical_row_file_offset": "0x38220"}
+{"policy_index": 5, "firmware_name": "IN_CASE_LID_OPEN", "accel_mode_u32": 0, "accel_interval_native_u32": 0, "optical_report_mode_u8": 1, "optical_interval_native_u32": 31250, "optical_current_control_words_u16": [65535, 65535], "accel_row_file_offset": "0x381c8", "optical_row_file_offset": "0x3822c"}
+{"policy_index": 6, "firmware_name": "OFF_EAR", "accel_mode_u32": 2, "accel_interval_native_u32": 20000, "optical_report_mode_u8": 1, "optical_interval_native_u32": 31250, "optical_current_control_words_u16": [65535, 65535], "accel_row_file_offset": "0x381d0", "optical_row_file_offset": "0x38238"}
+{"policy_index": 7, "firmware_name": "POCKET", "accel_mode_u32": 2, "accel_interval_native_u32": 20000, "optical_report_mode_u8": 1, "optical_interval_native_u32": 31250, "optical_current_control_words_u16": [65535, 65535], "accel_row_file_offset": "0x381d8", "optical_row_file_offset": "0x38244"}
+{"policy_index": 8, "firmware_name": "IN_EAR_MAYBE", "accel_mode_u32": 2, "accel_interval_native_u32": 20000, "optical_report_mode_u8": 1, "optical_interval_native_u32": 31250, "optical_current_control_words_u16": [65535, 65535], "accel_row_file_offset": "0x381e0", "optical_row_file_offset": "0x38250"}
+{"policy_index": 9, "firmware_name": "IN_EAR_TWO_LEDS", "accel_mode_u32": 2, "accel_interval_native_u32": 20000, "optical_report_mode_u8": 1, "optical_interval_native_u32": 31250, "optical_current_control_words_u16": [65535, 65535], "accel_row_file_offset": "0x381e8", "optical_row_file_offset": "0x3825c"}
+
+Relevant pointer words (data):
+00003854: 20a02200
+00003858: 20a001a0
+0000385c: 00030ed4
+00003860: 20a022b8
+00003864: 20a001f0
+00003868: 00030ea4
+00030d30: 20a02200
+00030d34: 20a022b8
+00030db8: 00002939
+00030de0: 00002caf
+00030dc4: 00002a13
+00030dc8: 00002ac9
+00030eb8: 00005469
+00030ed0: 00004f31
+00030ee8: 00005805
+00030efc: 00005a79
+0002dcf8: 00036737
+0002dd10: 0002397d
+0002dd14: 000239f5
+00006828: 00031068
+00031070: 0003520e
+00031074: 00035228
+00004f14: 00036737
+00005a64: 00035854
+
+fwsg segment rows (data):
+000000000000000000000000066b0300066b0300040000005f5f5445585400000000a0200000000000800300ec210000f06b0500000000005f5f444154410000
+
+Native selector target data:
+{"50": {"entry_file_offset": "0x740e", "target_file_offset": "0x76e8"}, "52": {"entry_file_offset": "0x7412", "target_file_offset": "0x7616"}}
+
+Event strings:
+kkadabraFSMEventStartScan
+kKadabraFSMEventStopScan

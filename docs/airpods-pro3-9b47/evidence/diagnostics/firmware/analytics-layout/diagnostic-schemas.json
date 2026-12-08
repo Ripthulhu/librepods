@@ -1,0 +1,459 @@
+{
+  "schema_version": 1,
+  "scope": "Passive firmware-derived schema; no newly described family has a native capture fixture yet.",
+  "firmware": {
+    "name": "rtpf.bin",
+    "bytes": 238176,
+    "sha256": "5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb"
+  },
+  "service_binding": {
+    "analytics": {
+      "name": "analytics",
+      "vendor_id": 1452,
+      "descriptor_hex": "06f0ff9501150026ff000aff00a101090285027610058102090d850d76a0028102c0",
+      "descriptor_sha256": "a94deda9e75f623d47c81e3dd1628c98233c5391406b66088fa0fe115724c821",
+      "descriptor_file_offset": 201356
+    },
+    "ied": {
+      "name": "ied",
+      "vendor_id": 1452,
+      "descriptor_hex": "0600ff0937a101850105200a0e0395017520b1020600ff0925a1010600ff092585027630058102c0c0",
+      "descriptor_sha256": "47121bd57a15da27cd92be6dd17403cdb672eaf830ea43c2b75efdac67f4a74e",
+      "descriptor_file_offset": 203992
+    },
+    "service_id_warning": "Captured service IDs3 and7 are session routes, not universal constants; bind descriptor+name."
+  },
+  "report13": {
+    "id": 13,
+    "bytes": 85,
+    "header_hex": "0d5200",
+    "payload_bytes_u16_le_offset": 1,
+    "producer": 140572,
+    "source_builder": 10952,
+    "fields": [
+      {
+        "wire_offset": 3,
+        "bytes": 4,
+        "type": "f32_le",
+        "name": "channel_a_minimum",
+        "producer_source": "IED interval structure +0x00",
+        "note": "Native floating-point domain; physical units not established."
+      },
+      {
+        "wire_offset": 7,
+        "bytes": 4,
+        "type": "f32_le",
+        "name": "channel_a_maximum",
+        "producer_source": "IED interval structure +0x04",
+        "note": "Native floating-point domain; physical units not established."
+      },
+      {
+        "wire_offset": 11,
+        "bytes": 4,
+        "type": "f32_le",
+        "name": "channel_a_mean",
+        "producer_source": "IED interval structure +0x08",
+        "note": "Native floating-point domain; physical units not established."
+      },
+      {
+        "wire_offset": 15,
+        "bytes": 4,
+        "type": "f32_le",
+        "name": "channel_a_population_sd",
+        "producer_source": "IED interval structure +0x0c",
+        "note": "Native floating-point domain; physical units not established."
+      },
+      {
+        "wire_offset": 19,
+        "bytes": 4,
+        "type": "f32_le",
+        "name": "channel_b_minimum",
+        "producer_source": "IED interval structure +0x10",
+        "note": "Native floating-point domain; physical units not established."
+      },
+      {
+        "wire_offset": 23,
+        "bytes": 4,
+        "type": "f32_le",
+        "name": "channel_b_maximum",
+        "producer_source": "IED interval structure +0x14",
+        "note": "Native floating-point domain; physical units not established."
+      },
+      {
+        "wire_offset": 27,
+        "bytes": 4,
+        "type": "f32_le",
+        "name": "channel_b_mean",
+        "producer_source": "IED interval structure +0x18",
+        "note": "Native floating-point domain; physical units not established."
+      },
+      {
+        "wire_offset": 31,
+        "bytes": 4,
+        "type": "f32_le",
+        "name": "channel_b_population_sd",
+        "producer_source": "IED interval structure +0x1c",
+        "note": "Native floating-point domain; physical units not established."
+      },
+      {
+        "wire_offset": 35,
+        "bytes": 4,
+        "type": "f32_le",
+        "name": "accel_axis_0_mean",
+        "producer_source": "IED interval structure +0x20",
+        "note": "Axis order is firmware input order; g-units and physical orientation are not established."
+      },
+      {
+        "wire_offset": 39,
+        "bytes": 4,
+        "type": "f32_le",
+        "name": "accel_axis_0_population_sd",
+        "producer_source": "IED interval structure +0x24",
+        "note": "Axis order is firmware input order; g-units and physical orientation are not established."
+      },
+      {
+        "wire_offset": 43,
+        "bytes": 4,
+        "type": "f32_le",
+        "name": "accel_axis_1_mean",
+        "producer_source": "IED interval structure +0x28",
+        "note": "Axis order is firmware input order; g-units and physical orientation are not established."
+      },
+      {
+        "wire_offset": 47,
+        "bytes": 4,
+        "type": "f32_le",
+        "name": "accel_axis_1_population_sd",
+        "producer_source": "IED interval structure +0x2c",
+        "note": "Axis order is firmware input order; g-units and physical orientation are not established."
+      },
+      {
+        "wire_offset": 51,
+        "bytes": 4,
+        "type": "f32_le",
+        "name": "accel_axis_2_mean",
+        "producer_source": "IED interval structure +0x30",
+        "note": "Axis order is firmware input order; g-units and physical orientation are not established."
+      },
+      {
+        "wire_offset": 55,
+        "bytes": 4,
+        "type": "f32_le",
+        "name": "accel_axis_2_population_sd",
+        "producer_source": "IED interval structure +0x34",
+        "note": "Axis order is firmware input order; g-units and physical orientation are not established."
+      },
+      {
+        "wire_offset": 59,
+        "bytes": 4,
+        "type": "f32_le",
+        "name": "channel_ratio_a_over_b_minimum",
+        "producer_source": "IED interval structure +0x38",
+        "note": "Clamped ratio; default 10.0 for B==0; not an unbounded quotient."
+      },
+      {
+        "wire_offset": 63,
+        "bytes": 4,
+        "type": "f32_le",
+        "name": "channel_ratio_a_over_b_maximum",
+        "producer_source": "IED interval structure +0x3c",
+        "note": "Clamped ratio; default 10.0 for B==0; not an unbounded quotient."
+      },
+      {
+        "wire_offset": 67,
+        "bytes": 4,
+        "type": "f32_le",
+        "name": "channel_ratio_a_over_b_mean",
+        "producer_source": "IED interval structure +0x40",
+        "note": "Clamped ratio; default 10.0 for B==0; not an unbounded quotient."
+      },
+      {
+        "wire_offset": 71,
+        "bytes": 4,
+        "type": "f32_le",
+        "name": "channel_ratio_a_over_b_population_sd",
+        "producer_source": "IED interval structure +0x44",
+        "note": "Clamped ratio; default 10.0 for B==0; not an unbounded quotient."
+      }
+    ],
+    "uninterpreted_tail": {
+      "offset": 75,
+      "bytes": 10,
+      "expected_after_reset": "all zero",
+      "policy": "retain raw bytes; unexpected tail means unreviewed variant"
+    },
+    "sd_formula": "if n>=2: sqrt(M2/n); otherwise 0.0; M2 is the Welford accumulator",
+    "not_identified": [
+      "sample counts in the transmitted payload",
+      "interval duration",
+      "wall-clock timestamp",
+      "physical calibration"
+    ],
+    "minimum_maximum_note": "Min/max trackers are seeded from configured/current bound values on reset. Fields expose the producer values, not independently recomputed extrema.",
+    "collection_scope_limit": {
+      "reset_path": 10770,
+      "not_reset_offsets": [
+        2264,
+        2268,
+        2272
+      ],
+      "fields_affected": [
+        "channel_b_mean",
+        "channel_b_population_sd"
+      ],
+      "meaning": "E9 reset leaves B M2/mean/count unchanged in this path; B mean/SD may span earlier collection periods. Other paths may clear them; no live bug claim."
+    }
+  },
+  "report2": {
+    "id": 2,
+    "bytes": 163,
+    "header_hex": "02a000",
+    "family_u16_le_offset": 19,
+    "zero_header_range": [
+      3,
+      19
+    ],
+    "families": [
+      {
+        "family": 6,
+        "name": "ied_completed_state_statistics",
+        "producer": 140472,
+        "source_builder": 17524,
+        "entries": {
+          "count": 10,
+          "wire_offset": 49,
+          "stride": 4,
+          "fields": [
+            {
+              "offset": 0,
+              "type": "u16_le",
+              "name": "completed_state_interval_count"
+            },
+            {
+              "offset": 2,
+              "type": "u16_le",
+              "name": "duration_ticks_div_1e6_decimal_quantized"
+            }
+          ],
+          "states": [
+            {
+              "index": 0,
+              "firmware_name": "DISABLED"
+            },
+            {
+              "index": 1,
+              "firmware_name": "IN_EAR"
+            },
+            {
+              "index": 2,
+              "firmware_name": "IN_EAR_DETECT"
+            },
+            {
+              "index": 3,
+              "firmware_name": "TABLETOP"
+            },
+            {
+              "index": 4,
+              "firmware_name": "IN_CASE_LID_CLOSED"
+            },
+            {
+              "index": 5,
+              "firmware_name": "IN_CASE_LID_OPEN"
+            },
+            {
+              "index": 6,
+              "firmware_name": "OFF_EAR"
+            },
+            {
+              "index": 7,
+              "firmware_name": "POCKET"
+            },
+            {
+              "index": 8,
+              "firmware_name": "IN_EAR_MAYBE"
+            },
+            {
+              "index": 9,
+              "firmware_name": "IN_EAR_TWO_LEDS"
+            }
+          ]
+        },
+        "state_name_pointer_table": 200208,
+        "opaque_word": {
+          "wire_offset": 141,
+          "type": "u32_le",
+          "source": "IED core+0x40"
+        },
+        "zero_body_ranges": [
+          [
+            21,
+            49
+          ],
+          [
+            89,
+            141
+          ],
+          [
+            145,
+            163
+          ]
+        ],
+        "side_effect": "Source builder resets the ten accumulated counts/durations after serialization."
+      },
+      {
+        "family": 7,
+        "name": "neo_summary",
+        "producer": 157900,
+        "raw_u16_offsets": [
+          29,
+          31,
+          33,
+          35,
+          41,
+          43,
+          45,
+          47
+        ],
+        "known_signed_fields": [
+          {
+            "wire_offset": 37,
+            "type": "s16_le",
+            "name": "converted_baseline_minus_reference"
+          },
+          {
+            "wire_offset": 39,
+            "type": "s16_le",
+            "name": "converted_force_baseline"
+          },
+          {
+            "wire_offset": 49,
+            "type": "s32_le",
+            "name": "touch_runtime_2ae_sign_extended"
+          }
+        ],
+        "raw_u32_offsets": [
+          53,
+          57,
+          61
+        ],
+        "zero_body_ranges": [
+          [
+            21,
+            29
+          ],
+          [
+            65,
+            163
+          ]
+        ],
+        "emission": "Algorithm sets +0x16c flag; module samples via LFSR modulo config+0x190 then queries driver E3 statistics. Not an every-gesture report.",
+        "extension_guards": {
+          "wire49_signed32_range": [
+            -32768,
+            32767
+          ],
+          "wire53_57_61_unsigned32_range": [
+            0,
+            65535
+          ]
+        }
+      },
+      {
+        "family": 8,
+        "name": "force_classifier_summary",
+        "producer": 159012,
+        "status": "Previously implemented/reviewed; native classifiers1 and3. No new enum names2/4 are asserted."
+      },
+      {
+        "family": 13,
+        "name": "swipe_classifier_summary",
+        "producer": 159086,
+        "status": "Previously implemented/reviewed; native classifiers5 and6. Distinct from HID report ID13."
+      },
+      {
+        "family": 14,
+        "name": "water_ingress_lockout_algorithm_telemetry",
+        "producer": 159144,
+        "source_builder": 172432,
+        "fields": [
+          {
+            "wire_offset": 21,
+            "type": "u16_le",
+            "name": "water_algorithm_subtype",
+            "supported_values": [
+              1,
+              2
+            ]
+          },
+          {
+            "wire_offset": 29,
+            "type": "s16_le",
+            "name": "input_a_minus_reference"
+          },
+          {
+            "wire_offset": 31,
+            "type": "s16_le",
+            "name": "input_a"
+          },
+          {
+            "wire_offset": 33,
+            "type": "s16_le",
+            "name": "input_b_minus_reference"
+          },
+          {
+            "wire_offset": 35,
+            "type": "s16_le",
+            "name": "input_b"
+          },
+          {
+            "wire_offset": 37,
+            "type": "u16_le",
+            "name": "subtype_2_counter"
+          },
+          {
+            "wire_offset": 39,
+            "type": "u16_le",
+            "name": "subtype_1_counter"
+          }
+        ],
+        "zero_body_ranges": [
+          [
+            23,
+            29
+          ],
+          [
+            41,
+            163
+          ]
+        ],
+        "meaning_limit": "Algorithm event, not an independently validated physical water measurement or device damage status.",
+        "emission": "The force pipeline requires config+0x1c6==1; inputs are signed16 object+0x176 and+0x174. State logic queues telemetry when the lockout evaluation selects subtype1 or2; no guessed host enable is proposed."
+      }
+    ]
+  },
+  "control_evidence": {
+    "no_device_transmission_performed": true,
+    "native_ied_payloads": [
+      {
+        "hex": "e900",
+        "effect": "Reset interval accumulators and set collect flag; loses a previous interval if already active."
+      },
+      {
+        "hex": "ea00",
+        "effect": "Serialize/emit interval as analytics HID13, then clear collect flag."
+      }
+    ],
+    "dispatch_request_opcode": 128,
+    "get_request_opcode": 129,
+    "payload_offset_in_firmware_request_struct": 8,
+    "registration_handler": 139720,
+    "native_builder_range": [
+      139658,
+      139714
+    ],
+    "get_reports_e9_ea": "both dispatch to unsupported-report path, so prior collection flag cannot be restored by a demonstrated readback",
+    "daily_flush_e2": "Resets completed-state counters and duration accumulators; do not treat as a read request.",
+    "analytics_feature_80": "A hidden storage/readback handler exists, but no causal enable dependency was established; do not add a guessed enable write.",
+    "scope_limit": "These are firmware report payloads. Complete host/AACP request framing must come from the already-verified transport; descriptor does not advertise E9 orEA as Feature reports."
+  }
+}

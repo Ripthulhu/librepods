@@ -1,0 +1,50 @@
+{
+  "scope": "Frozen second-pass IED input and collection-lifetime evidence; no original captures, firmware binaries, app changes, or device writes",
+  "source_image_sha256": "5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb",
+  "verification_checks": 108,
+  "files": [
+    {
+      "path": "FINDINGS.md",
+      "bytes": 14305,
+      "sha256": "9f84f9e693301fd39b72354bae7eb91aa201bd95d93a9fd76b206291ab3d5d62"
+    },
+    {
+      "path": "input-lifecycle-evidence.json",
+      "bytes": 12410,
+      "sha256": "4f4f619d77786dce62513ad641fb4e2db964153d1b4faed1c50648d9f3dde6c9"
+    },
+    {
+      "path": "proof-regions.json",
+      "bytes": 6248,
+      "sha256": "ec1708578e13143721606572c505c4debe0aa59d2e87a9eca3dd98e20ef8f965"
+    },
+    {
+      "path": "synthetic-fixtures.json",
+      "bytes": 859,
+      "sha256": "d23dd8d41aeed06c98f0e10128bf9e658edd490e8cefde1c878bc48e2d62db82"
+    },
+    {
+      "path": "verify_ied_inputs_lifecycle.py",
+      "bytes": 11134,
+      "sha256": "9f954bb81f9e6449eef635ba31101ba54bd52349261241c996aaecfe73139c40"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 6788,
+      "sha256": "5b51265979b1b38d4701cbbacd7145f95b7df28f16be097043a1cbf05e8ef6e0"
+    },
+    {
+      "path": "firmware-proof.txt",
+      "bytes": 71706,
+      "sha256": "ca287905b9e81148172a264455feb5d3b485d91ed4e926541f9fb418a1a40ec1",
+      "source_artifact_sha256": "7b5c761f27ad7e426de90968f36cee4e936e1f0fd71b6d774f098fc4a0d705ac",
+      "source_artifact_bytes": 71746
+    }
+  ],
+  "metadata_files": [
+    "MANIFEST.json",
+    "SHA256SUMS"
+  ],
+  "not_included": "Exploratory scratch disassemblies in the same directory are intentionally outside this allowlist.",
+  "publication_note": "Disassembly whitespace normalized; changed entries retain the original artifact digest. Native byte sequences and proof code are unchanged."
+}

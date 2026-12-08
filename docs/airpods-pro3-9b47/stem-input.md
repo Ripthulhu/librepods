@@ -2,6 +2,11 @@
 
 This reference describes classified stem events and diagnostic touch/force telemetry established from the supplied 9B47 firmware and AirPods Probe captures. It documents a research protocol contract; it does **not** mean LibrePods already implements the Probe's raw-input negotiation or decoder. The diagnostic services below are separate from the production `devmotion6` motion path and from the audio codec, jitter buffer and game-mode configuration.
 
+The same established WX feature route also carries the later
+[IED state/collection and driver-ring diagnostics](ied-diagnostics.md). Those
+formats require their own provider identity; an IED report 2 is not a Neo force
+report or a neorelay sample merely because its numeric report ID matches.
+
 See the [research index](README.md) for scope and evidence, [capture findings](capture-findings.md) for the comparisons and marked interactions, and [host features](host-features.md) for host capabilities, provider publication and other firmware leads.
 
 Three evidence levels are used throughout:

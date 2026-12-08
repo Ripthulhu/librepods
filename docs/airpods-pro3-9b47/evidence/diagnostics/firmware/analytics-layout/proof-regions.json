@@ -1,0 +1,269 @@
+{
+  "rtpf_sha256": "5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb",
+  "regions": [
+    {
+      "label": "analytics_control_handler",
+      "start": 87432,
+      "end": 87492,
+      "sha256": "6a0632c09e4384e266bc61550f705663bff2937a8740bd598b417abd2f56ea55"
+    },
+    {
+      "label": "analytics_sender",
+      "start": 87500,
+      "end": 87518,
+      "sha256": "2e8d61ee06155aa74d8845b1fdde505a31f04df41de933eb02c776abccb142b4"
+    },
+    {
+      "label": "ied_native_start_stop_builder",
+      "start": 139658,
+      "end": 139714,
+      "sha256": "862251e3315e81fcb587708e9a6942304a422a05b0783ac229ec5870006cc55a"
+    },
+    {
+      "label": "ied_request_handler",
+      "start": 139720,
+      "end": 139768,
+      "sha256": "7f88fa180fb1f780f88b5854cd5b7ba16e64470ae7e9c0c2fc7f844487e51bbf"
+    },
+    {
+      "label": "request_opcode_helper",
+      "start": 191706,
+      "end": 191720,
+      "sha256": "5b4609ad0e1fdeffeb33e0f9fb932354d0037e54f9ffb447c71209c86b897d8e"
+    },
+    {
+      "label": "ied_set_dispatch",
+      "start": 17956,
+      "end": 18080,
+      "sha256": "0887ffe69e82e02f91736df9223b033cb6bc8dbd208374d074b868526b236641"
+    },
+    {
+      "label": "ied_stop_enqueue",
+      "start": 18516,
+      "end": 18536,
+      "sha256": "3b6e7cd0beda0dd2360c69397495b2f9d3c062528b606d0422f565b3803cfa80"
+    },
+    {
+      "label": "ied_start_enqueue",
+      "start": 18746,
+      "end": 18788,
+      "sha256": "c1543d16562c5ff1f0844cc9b9fe564fedaf228a56886f0434d54d80d8a7e71a"
+    },
+    {
+      "label": "ied_daily_flush_trigger",
+      "start": 18788,
+      "end": 18806,
+      "sha256": "8d8d8244f80ba6787dcee1ee85da2d74b0a80c6fd1234c617d08ed0cdc1cab09"
+    },
+    {
+      "label": "ied_metrics_queue_consumer",
+      "start": 16528,
+      "end": 16568,
+      "sha256": "8ccfb35644f6f4f394ffa19e2607bf6c811a9e98df083c43c39456b582093f51"
+    },
+    {
+      "label": "ied_metrics_reset",
+      "start": 10770,
+      "end": 10952,
+      "sha256": "6d3aec0062fd5694bb63a4b800bca47ef5fe9eb811e0c9fe99311bd5179748f7"
+    },
+    {
+      "label": "ied_metrics_flush",
+      "start": 10952,
+      "end": 11244,
+      "sha256": "f9dc701917945123ed619a92c1910d5e5e18ca63ea2efd53b55c2ae770ff10a8"
+    },
+    {
+      "label": "welford_update",
+      "start": 22794,
+      "end": 22846,
+      "sha256": "5141513e09c79ce1809f63445f16f30f261c36a21ed3eb4a694dee8286601f94"
+    },
+    {
+      "label": "population_sd_helper",
+      "start": 191046,
+      "end": 191058,
+      "sha256": "3e97f7938cf01f3fad180d7622f855063b9ab928ca5093972cd6ee7f8f9a0f8c"
+    },
+    {
+      "label": "sqrt_helper",
+      "start": 6120,
+      "end": 6126,
+      "sha256": "6824a378a989d47aa074a510273b772f52d7f9335632bb2b2592a5fa8db3d5ad"
+    },
+    {
+      "label": "report13_serializer",
+      "start": 140572,
+      "end": 140656,
+      "sha256": "d0a02c0bf9d533a60f7bd75303e7414f03724bb7d7450ee915d218cb9b130b1e"
+    },
+    {
+      "label": "spock_analytics_send_wrapper",
+      "start": 140664,
+      "end": 140822,
+      "sha256": "49964f25ebea4ff266d8c49c8775dcbe263ffebdff441acd1d14d6485bf283d1"
+    },
+    {
+      "label": "family6_serializer",
+      "start": 140472,
+      "end": 140572,
+      "sha256": "0e1bc12268641563f572e93a6f740286318aa7f556874404ca48143f977f9a28"
+    },
+    {
+      "label": "family6_state_accounting",
+      "start": 15770,
+      "end": 15854,
+      "sha256": "21d6d54c247d3a4f3391748e82481e593dea68e8483c2da34c248be7c93440c6"
+    },
+    {
+      "label": "family6_state_names_selection",
+      "start": 17036,
+      "end": 17092,
+      "sha256": "710bf8893ccdd1a12e30bd2a6e3c0902d57a2f7d2e5a992cd4cd2c41ab983701"
+    },
+    {
+      "label": "family6_source",
+      "start": 17524,
+      "end": 17694,
+      "sha256": "b1316a5320a700a405032c29fbdf857ead2975932fc5ed0c0b9061a8c850c6ae"
+    },
+    {
+      "label": "family6_stats_reset",
+      "start": 22846,
+      "end": 22876,
+      "sha256": "3f3ef8c98d989f47b6c38e3cc353caf4ba7e02f5bd831d7c844fad596974eec8"
+    },
+    {
+      "label": "neo_family7_builder",
+      "start": 157900,
+      "end": 158160,
+      "sha256": "28f6430a62434b6e217d53609959f969c1e440abc037f85dd928f2575167f1c7"
+    },
+    {
+      "label": "neo_family7_force_fields",
+      "start": 170068,
+      "end": 170142,
+      "sha256": "f84bec6448e81ac5d9f57fc83d91c816325c0d37cc298a9089e31183e60b98c4"
+    },
+    {
+      "label": "neo_family7_input_stats",
+      "start": 162968,
+      "end": 163038,
+      "sha256": "ce19426ece50b70f6ff8733975a2e8ec336cdd9985aa4b23a363e7f7d48cd8ec"
+    },
+    {
+      "label": "neo_family7_quantizer",
+      "start": 164336,
+      "end": 164418,
+      "sha256": "434e2b43444286a5a7c481b030ba2a108285d702f3db5b2efd6201ff508316da"
+    },
+    {
+      "label": "neo_analytics_dispatch",
+      "start": 158884,
+      "end": 158934,
+      "sha256": "b93df7991f7f32ef70bb66e880adeb4c5acd9f450fd9854056a1c3673a6bc178"
+    },
+    {
+      "label": "neo_family8_builder",
+      "start": 159012,
+      "end": 159038,
+      "sha256": "22bd38c4575ce310c5ab9075d2cd1091270d8df9aa48826278a8ead5f1793e6f"
+    },
+    {
+      "label": "neo_family13_builder",
+      "start": 159086,
+      "end": 159132,
+      "sha256": "284848dd781e437bddc5457a77e94ed6740a928854a7811ca75eb482dfa9198c"
+    },
+    {
+      "label": "neo_family14_builder",
+      "start": 159144,
+      "end": 159206,
+      "sha256": "324af7785f01606a58eb22e4e2a1deb90d563f6c934dbaddf2001d4efea9a9ac"
+    },
+    {
+      "label": "neo_family14_source",
+      "start": 172432,
+      "end": 172878,
+      "sha256": "e6e067c6a0f494d28676c41de83ecef49a64ae2d1572014929c18be6cc745813"
+    },
+    {
+      "label": "ied_vtable",
+      "start": 200088,
+      "end": 200140,
+      "sha256": "b44f0890d45789c7290688aa3ca4517bf812e16ccb74dba89db970e410d08247"
+    },
+    {
+      "label": "ied_state_names_table",
+      "start": 200208,
+      "end": 200248,
+      "sha256": "f05321ecd3486b3caedec48811e02c2a8f518879ba0ca3b4e5bc7b6f970f794c"
+    },
+    {
+      "label": "ied_adapter_vtable",
+      "start": 204080,
+      "end": 204168,
+      "sha256": "a81410143d7fb619f3382c9f9b4428e8a423a33598e7c98bf75cbeef18d773bc"
+    },
+    {
+      "label": "analytics_reporter_vtable",
+      "start": 204196,
+      "end": 204216,
+      "sha256": "00d73f5f9e8417350615c2958d775e9430c339f2266fd729aafd60904a1747a0"
+    },
+    {
+      "label": "analytics_descriptor_registry",
+      "start": 237364,
+      "end": 237376,
+      "sha256": "96f94adf858ab0d16cc3d6392c9885038cb7b402249f283da3ea6e95748dcfa1"
+    },
+    {
+      "label": "ied_descriptor_registry",
+      "start": 237524,
+      "end": 237536,
+      "sha256": "c803c6c737ec6af9d25a9e98362afc6363c37cd03f0ec56548131da0941335e9"
+    },
+    {
+      "label": "ied_get_dispatch",
+      "start": 19150,
+      "end": 19280,
+      "sha256": "6688c067c531f817136c1b8b862aacf33d3eeffff7cad178efa81f681ba180ef"
+    },
+    {
+      "label": "ied_type7_channel_statistics",
+      "start": 7678,
+      "end": 7912,
+      "sha256": "2b358d0b9dedaccec03e99b60fa666519e73408a04c6bfcb8a3b7461e7aae95a"
+    },
+    {
+      "label": "ied_accel_statistics",
+      "start": 7984,
+      "end": 8236,
+      "sha256": "00e334689809593fd12b2a38525bb68ea3cd0e6c108e712514cfea600c49fe65"
+    },
+    {
+      "label": "ied_accel_debug_names",
+      "start": 9186,
+      "end": 9204,
+      "sha256": "7039544bbb4296b2e6c7902b92335eb27b7e49c0c865ada641d64d1051ceaf70"
+    },
+    {
+      "label": "ied_ratio_statistics",
+      "start": 8850,
+      "end": 8950,
+      "sha256": "b57f18a9367aad44ce38451caec889c22d25572a3af91e9dcb6497b2f8f3827c"
+    },
+    {
+      "label": "neo_water_gate_and_signed_inputs",
+      "start": 165258,
+      "end": 165280,
+      "sha256": "abb5ef1570c54eaa3c0786de208e5253a1437b87b4e1324b555dc2073b070b65"
+    },
+    {
+      "label": "neo_water_two_evaluations",
+      "start": 170764,
+      "end": 170812,
+      "sha256": "eeb64e45785c1fdcd9fb578c36d79ddc007b5d7e9e5f1fa41d735c755c1bd36f"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "9b47-diagnostic-capture-index-v1",
+  "scope": "Selected native diagnostic payloads and numeric context; no complete private recording or device identifiers. Physical context is separate from wire evidence.",
+  "firmware": {
+    "rtpf_sha256": "5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb",
+    "rkof_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+  },
+  "captures": [
+    {
+      "id": "E018",
+      "source_zip_sha256": "a701ba8c337b001a295e57f1a32d9629779d56618bdbe79fdee73b7169a89dbb",
+      "source_events_sha256": "6ccd769de903be645c49f9c5ad5f2d996fdbad7b8318bc675149be077efc6d11",
+      "fixture": "captures/E018.json",
+      "fixture_sha256": "090dbaa5e8796f0370f7d0af39e301c7016428c30fb29274d190498c6860190e",
+      "probe_version": "0.1.8",
+      "user_reported_physical_context": {
+        "active_bud": "left",
+        "left": "in ear",
+        "right": "on table"
+      },
+      "physical_context_basis": "user clarification; no saved action markers",
+      "duration_ms": 486040,
+      "sequenced_records": 228328,
+      "logged_dropped_records": 2,
+      "final_state": "128 MiB capture limit reached",
+      "d9_state": 1,
+      "passive_state_counts": {
+        "1": 4,
+        "2": 5,
+        "8": 5
+      },
+      "current_optical_interval": "populated"
+    },
+    {
+      "id": "T018",
+      "source_zip_sha256": "2a4b8b1f1566686a54b99e5ca4fc64a8c8bccb469d8ae778b103dbc5d36f0503",
+      "source_events_sha256": "40c2aefb27b5455e782cf4272c219bc6bbcc37aba018298d6ae67d904dde0178",
+      "fixture": "captures/T018.json",
+      "fixture_sha256": "7e2d7ee6808b53e1dd931717171d656b4a99c635f1548c7ee55d817fb6eeddb8",
+      "probe_version": "0.1.8",
+      "user_reported_physical_context": {
+        "active_bud": "left",
+        "left": "on table",
+        "right": "on table"
+      },
+      "physical_context_basis": "user clarification; no saved action markers",
+      "duration_ms": 100757,
+      "sequenced_records": 11887,
+      "logged_dropped_records": 0,
+      "final_state": "Stopped for export",
+      "d9_state": 3,
+      "passive_state_counts": {
+        "2": 1,
+        "3": 1
+      },
+      "current_optical_interval": "unchanged inverted reset extrema"
+    }
+  ],
+  "interpretation_limits": [
+    "Service IDs and locations are scoped to the current connection/provider; no universal side encoding is claimed.",
+    "Native handler acknowledgement is distinct from feature readback and subsequent input delivery.",
+    "Counters describe retained app logging, not measured radio loss.",
+    "Interval fields have no physical units or transmitted sample counts.",
+    "Neither capture sends the EB state-hint selector."
+  ]
+}

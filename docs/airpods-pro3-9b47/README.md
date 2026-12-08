@@ -12,6 +12,7 @@ documentation does not add a raw-stem feature to the LibrePods application.
 | --- | --- |
 | [Stem input](stem-input.md) | Classified gestures versus numeric telemetry, control-channel experiments, exact provider binding, feature GET/SET sequence, report layouts, signed fields and cleanup |
 | [Capture findings](capture-findings.md) | Progress from service discovery to raw delivery, both physical stems in separate sessions, swipe direction, marker corrections, duplicate routes, analytics and validation boundaries |
+| [IED and diagnostics](ied-diagnostics.md) | Automatic wear-state events, D9 reads, E9/EA collection, report 0x0d, retained/empty statistics, state-dependent source policy, diagnostic hints and driver rings |
 | [Host features](host-features.md) | Camera capability and unresolved activation, Intel/ARM host findings, raw-gesture API behavior, audio-route distinctions and pinned binary evidence |
 | [Evidence files](evidence/README.md) | Redacted machine-readable summaries, trace data, reproducible figure and provenance |
 
@@ -34,9 +35,13 @@ must not be silently replaced with the separate stem layouts documented here.
 | Native Neo and neorelay are duplicate delivery routes in these captures | Byte-equivalent report payloads after their ID byte; two services do not establish two simultaneous physical streams |
 | Processed force and baseline are signed 16-bit fields | Firmware producers, sign-extending loads, serializers and literal capture bytes |
 | Analytics carries event-associated diagnostics | All 39 reports correlate with the active provider's classifications across both sessions; hold analytics arrives with release |
+| IED state is available through both passive events and a manual query | Probe 0.1.8 native events and D9 replies agree with user-reported in-ear and tabletop configurations; detailed state and hint are separate fields |
+| Native IED statistics can be populated or empty despite a valid response | Two successful E9/EA exchanges produce report 0x0d; tabletop extrema retain reset seeds, while B moments can retain earlier collection history |
+| IED collection does not force its input sources on | The pinned TABLETOP policy requests Kadabra StopScan and disables acceptance by the IED acceleration adapter; E9 does not override this policy |
+| Driver feature 83 exposes internal communication rings | Two complete native snapshots match firmware capacity initializers; these are non-atomic processor diagnostics, not audio-latency or RF counters |
 | Camera capability was already advertised | Width-aware capabilities parsing plus named host consumer; activation and Android camera operation remain unresolved |
 
-The new stream averages about 60 reports per second in each continuous category.
+The R014/L015 raw stream averages about 60 reports per second in each continuous category.
 It includes both sensor readings and internal algorithm state. Calling it raw
 input does not imply every field is an ADC value, that the physical units are
 known, or that these observations apply to every firmware/model.
@@ -54,7 +59,8 @@ The individual references distinguish:
 3. **Marked interaction correlation:** user-labelled physical actions and their
    associated signals establish empirical meanings such as side or direction.
    Marker time is not the exact instant of contact; one marker may contain several
-   actions or a later correction.
+   actions or a later correction. The later E018/T018 IED trials have user-reported
+   physical setups but no markers, so they cannot establish placement timestamps.
 4. **Open inference:** a plausible explanation still needing a controlled capture
    or a more complete code trace. Such conclusions remain labelled as unresolved.
 

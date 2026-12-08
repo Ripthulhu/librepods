@@ -1,0 +1,209 @@
+{
+  "firmware_sha256": "5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb",
+  "offset_basis": "raw rtpf.bin file offset; exclusive ends; Thumb code unless data",
+  "regions": [
+    {
+      "label": "kadabra_named_service_and_callback",
+      "start": 20112,
+      "end": 20272,
+      "kind": "code",
+      "sha256": "308d8b832a090a4ca7a9e6fb860da994b39612415375e0df42ea1c5e8470bd33"
+    },
+    {
+      "label": "kadabra_internal_header_and_dispatch",
+      "start": 20512,
+      "end": 20754,
+      "kind": "code",
+      "sha256": "033a36d7c0cfeec9fc8cae2fd7d49f80268fa337c9b4bc200f3dd8c8165369fe"
+    },
+    {
+      "label": "kadabra_report2_and_report4_source_offsets",
+      "start": 20754,
+      "end": 20966,
+      "kind": "code",
+      "sha256": "6e1b852808b1fe2d68b8b194520375c82950df8685d62f415ced33baaa5f936a"
+    },
+    {
+      "label": "kadabra_calibrated_channel_byte_copies",
+      "start": 20966,
+      "end": 21244,
+      "kind": "code",
+      "sha256": "c9ec2d3ada0d0bb22326781e85d75874dcfdd57b6394ceca77ef8aa27bdea841"
+    },
+    {
+      "label": "kadabra_delivery_to_ied_consumer",
+      "start": 21464,
+      "end": 21592,
+      "kind": "code",
+      "sha256": "f2fd392631f8183458be03941240e3190d4c7a93aeec66b1973a7fea5cdb3cb9"
+    },
+    {
+      "label": "ied_type7_copy_and_running_statistics",
+      "start": 7596,
+      "end": 7888,
+      "kind": "code",
+      "sha256": "8cecc00432397bd5f4c76ec3b62442076b76cce3c3a3680da4f2b02aeb628484"
+    },
+    {
+      "label": "ied_type7_float_load_and_baseline_subtraction",
+      "start": 8950,
+      "end": 9276,
+      "kind": "code",
+      "sha256": "6ebdb8d7c2f120f43bd841a6a430cf999371b7c982a151596d750e37289602f3"
+    },
+    {
+      "label": "ied_low_high_wavelength_baseline_calls",
+      "start": 9372,
+      "end": 9512,
+      "kind": "code",
+      "sha256": "644f8bae3d58f0295a2c26dae35cc52dec51ab72fe833087a29d074f95b3a6b0"
+    },
+    {
+      "label": "ied_wavelength_log_literals",
+      "start": 9588,
+      "end": 9604,
+      "kind": "data",
+      "sha256": "4a931c703aa8dc8936a2526ed664dfa3ff5587b94984af84389f6b66d3ccb867"
+    },
+    {
+      "label": "accel_named_service_and_callback",
+      "start": 23024,
+      "end": 23160,
+      "kind": "code",
+      "sha256": "24bd33d7ecfc7a10fee21c3506c2001f4a2ac78bd1426ebb4aff8583703cefd2"
+    },
+    {
+      "label": "accel_requested_interval_gate",
+      "start": 23160,
+      "end": 23260,
+      "kind": "code",
+      "sha256": "55191348a59b2b9375f0d2258449392c88dfbc716f23be545bc6b97222201d79"
+    },
+    {
+      "label": "accel_native_input_to_float_packet",
+      "start": 23280,
+      "end": 23876,
+      "kind": "code",
+      "sha256": "89b15a39919541e1b2fcef9247146a66a46564cf1d233e6b79e16db8fd53f4b1"
+    },
+    {
+      "label": "accel_q16_16_scale_literal",
+      "start": 23876,
+      "end": 23880,
+      "kind": "data",
+      "sha256": "54e347282ecf0fd46f002970fa012534725e0bf3b2ad2f4ca0efc0134d7e1d28"
+    },
+    {
+      "label": "e9_collection_start",
+      "start": 10770,
+      "end": 10952,
+      "kind": "code",
+      "sha256": "6d3aec0062fd5694bb63a4b800bca47ef5fe9eb811e0c9fe99311bd5179748f7"
+    },
+    {
+      "label": "ea_collection_flush_and_stop",
+      "start": 10952,
+      "end": 11244,
+      "kind": "code",
+      "sha256": "f9dc701917945123ed619a92c1910d5e5e18ca63ea2efd53b55c2ae770ff10a8"
+    },
+    {
+      "label": "algorithm_constructor_and_install",
+      "start": 14468,
+      "end": 14968,
+      "kind": "code",
+      "sha256": "3662002ce4b8f1f09851a9e9eeb2e21bdeaf85407f05429b097830d9ebe733f5"
+    },
+    {
+      "label": "ordinary_algorithm_reset",
+      "start": 6806,
+      "end": 6912,
+      "kind": "code",
+      "sha256": "5af318b762643e6f472f2fabbcfab00196d88df84106ffa3252f76d7eee0d420"
+    },
+    {
+      "label": "ordinary_filter_reset_helpers",
+      "start": 13428,
+      "end": 13616,
+      "kind": "code",
+      "sha256": "1fcffbaa79ff3f90bf3ec2855b769126da27a4bd7aef7c3a402e5b90fa5effcf"
+    },
+    {
+      "label": "ordinary_sensor_history_reset_helper",
+      "start": 21900,
+      "end": 21960,
+      "kind": "code",
+      "sha256": "803253d6b1fa74fff6cda90c321296588dc74a789acda8b7fb3d00bc1df69336"
+    },
+    {
+      "label": "ordinary_configuration_reset",
+      "start": 6912,
+      "end": 7008,
+      "kind": "code",
+      "sha256": "c6702428454d58c140091a3fa250fa3874e91ff0f1e90b05c7540e1fe7663dc2"
+    },
+    {
+      "label": "ordinary_reset_outlined_vtable_call",
+      "start": 193974,
+      "end": 193980,
+      "kind": "code",
+      "sha256": "cbf77a453afbcdba2c970d2ca318cf78797ee26006c580487c25285bbf2d0e2e"
+    },
+    {
+      "label": "enable_toggle_on_existing_algorithm",
+      "start": 16212,
+      "end": 16324,
+      "kind": "code",
+      "sha256": "7cb45520d6f129427865fbec53baa69793b99ac3adf20199317ed09a0bd8e1c0"
+    },
+    {
+      "label": "algorithm_enable_method",
+      "start": 21960,
+      "end": 22032,
+      "kind": "code",
+      "sha256": "964f0787bb134ccf41e3d1ccfed671732c7a63bb478e406317dd009469313ebd"
+    },
+    {
+      "label": "collection_worker_existing_algorithm",
+      "start": 16528,
+      "end": 16568,
+      "kind": "code",
+      "sha256": "8ccfb35644f6f4f394ffa19e2607bf6c811a9e98df083c43c39456b582093f51"
+    },
+    {
+      "label": "welford_update",
+      "start": 22794,
+      "end": 22846,
+      "kind": "code",
+      "sha256": "5141513e09c79ce1809f63445f16f30f261c36a21ed3eb4a694dee8286601f94"
+    },
+    {
+      "label": "startup_direct_calls",
+      "start": 188860,
+      "end": 188868,
+      "kind": "code",
+      "sha256": "c2e871b82122dc9bfc5b317f2ae8b9ba81112d9f39658c04231ae81cd074fbe7"
+    },
+    {
+      "label": "algorithm_vtable",
+      "start": 200080,
+      "end": 200196,
+      "kind": "data",
+      "sha256": "a170706a73aa3e3c4ed5957216063c2a810eb0ad22235c128db69d9fa349f174"
+    },
+    {
+      "label": "kadabra_hid_descriptor",
+      "start": 200452,
+      "end": 200750,
+      "kind": "data",
+      "sha256": "a314aacb1385eba43131e1e21ec74f078b54ced17dcf2586be23d3509610d060"
+    },
+    {
+      "label": "e9_zero_helper",
+      "start": 195194,
+      "end": 195200,
+      "kind": "code",
+      "sha256": "34f5deafba2bd307ea1abad8c2de83502da5191d4010614f0e3e929b17e7e80c"
+    }
+  ]
+}

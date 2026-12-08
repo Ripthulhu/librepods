@@ -1,0 +1,296 @@
+RTPF SHA256 5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb
+Offsets are file offsets; data ranges are not disassembled.
+
+Optical input current/previous-state comparison: 0x2744..0x2764
+00002744 9af80800   ldrb.w       r0, [sl, #8]
+00002748 9af80910   ldrb.w       r1, [sl, #9]
+0000274c b1eb0009   subs.w       sb, r1, r0
+00002750 18bf       it           ne
+00002752 4ff00109   movne.w      sb, #1
+00002756 8142       cmp          r1, r0
+00002758 04d0       beq          #0x2764
+0000275a 7449       ldr          r1, [pc, #0x1d0]
+0000275c 5046       mov          r0, sl
+0000275e 0122       movs         r2, #1
+00002760 02f080ff   bl           #0x5664
+
+Algorithm input return: 0x2918..0x2922
+00002918 4846       mov          r0, sb
+0000291a bdec182b   vpop         {d2, d3, d4, d5, d6, d7, d8, d9, d10, d11, d12, d13}
+0000291e 2cf06fba   b.w          #0x2ee00
+
+Worker timestamp and prior-state capture: 0x3cc0..0x3cf8
+00003cc0 f0b5       push         {r4, r5, r6, r7, lr}
+00003cc2 03af       add          r7, sp, #0xc
+00003cc4 2de9000f   push.w       {r8, sb, sl, fp}
+00003cc8 d7b0       sub          sp, #0x15c
+00003cca 0446       mov          r4, r0
+00003ccc 0068       ldr          r0, [r0]
+00003cce 8946       mov          sb, r1
+00003cd0 0168       ldr          r1, [r0]
+00003cd2 896b       ldr          r1, [r1, #0x38]
+00003cd4 8847       blx          r1
+00003cd6 2af0c5ff   bl           #0x2ec64
+00003cda 8346       mov          fp, r0
+00003cdc 2069       ldr          r0, [r4, #0x10]
+00003cde 99f802a0   ldrb.w       sl, [sb, #2]
+00003ce2 0df1b408   add.w        r8, sp, #0xb4
+00003ce6 0291       str          r1, [sp, #8]
+00003ce8 08f10106   add.w        r6, r8, #1
+00003cec 007a       ldrb         r0, [r0, #8]
+00003cee 0af10b05   add.w        r5, sl, #0xb
+00003cf2 caf19b02   rsb.w        r2, sl, #0x9b
+00003cf6 0190       str          r0, [sp, #4]
+
+Input dispatch and emission guard: 0x3d62..0x3da6
+00003d62 2069       ldr          r0, [r4, #0x10]
+00003d64 a7f11d02   sub.w        r2, r7, #0x1d
+00003d68 0168       ldr          r1, [r0]
+00003d6a 4b69       ldr          r3, [r1, #0x14]
+00003d6c 4946       mov          r1, sb
+00003d6e 9847       blx          r3
+00003d70 8046       mov          r8, r0
+00003d72 2068       ldr          r0, [r4]
+00003d74 0168       ldr          r1, [r0]
+00003d76 c96c       ldr          r1, [r1, #0x4c]
+00003d78 8847       blx          r1
+00003d7a 28b1       cbz          r0, #0x3d88
+00003d7c 2069       ldr          r0, [r4, #0x10]
+00003d7e 4146       mov          r1, r8
+00003d80 027a       ldrb         r2, [r0, #8]
+00003d82 2046       mov          r0, r4
+00003d84 00f030fb   bl           #0x43e8
+00003d88 2069       ldr          r0, [r4, #0x10]
+00003d8a ddf808a0   ldr.w        sl, [sp, #8]
+00003d8e b8f1000f   cmp.w        r8, #0
+00003d92 02d1       bne          #0x3d9a
+00003d94 817a       ldrb         r1, [r0, #0xa]
+00003d96 0029       cmp          r1, #0
+00003d98 52d0       beq          #0x3e40
+00003d9a 0168       ldr          r1, [r0]
+00003d9c 90f80890   ldrb.w       sb, [r0, #8]
+00003da0 096a       ldr          r1, [r1, #0x20]
+00003da2 8847       blx          r1
+00003da4 0546       mov          r5, r0
+
+Event producer call: 0x3dee..0x3e10
+00003dee 2046       mov          r0, r4
+00003df0 5a46       mov          r2, fp
+00003df2 5346       mov          r3, sl
+00003df4 00f04afa   bl           #0x428c
+00003df8 0026       movs         r6, #0
+00003dfa 94f82400   ldrb.w       r0, [r4, #0x24]
+00003dfe 8642       cmp          r6, r0
+00003e00 06d2       bhs          #0x3e10
+00003e02 206a       ldr          r0, [r4, #0x20]
+00003e04 50f82600   ldr.w        r0, [r0, r6, lsl #2]
+00003e08 2af01fff   bl           #0x2ec4a
+00003e0c 0136       adds         r6, #1
+00003e0e f4e7       b            #0x3dfa
+
+State-hint clear after processing: 0x3ecc..0x3ed6
+00003ecc 2069       ldr          r0, [r4, #0x10]
+00003ece 817a       ldrb         r1, [r0, #0xa]
+00003ed0 09b1       cbz          r1, #0x3ed6
+00003ed2 0021       movs         r1, #0
+00003ed4 8172       strb         r1, [r0, #0xa]
+
+Complete state-event producer: 0x428c..0x4392
+0000428c f0b5       push         {r4, r5, r6, r7, lr}
+0000428e 03af       add          r7, sp, #0xc
+00004290 2de9000f   push.w       {r8, sb, sl, fp}
+00004294 abb0       sub          sp, #0xac
+00004296 8146       mov          sb, r0
+00004298 0069       ldr          r0, [r0, #0x10]
+0000429a 1c46       mov          r4, r3
+0000429c 9246       mov          sl, r2
+0000429e 90f80880   ldrb.w       r8, [r0, #8]
+000042a2 857a       ldrb         r5, [r0, #0xa]
+000042a4 3b48       ldr          r0, [pc, #0xec]
+000042a6 0078       ldrb         r0, [r0]
+000042a8 8007       lsls         r0, r0, #0x1e
+000042aa 0bd5       bpl          #0x42c4
+000042ac b8f1090f   cmp.w        r8, #9
+000042b0 9abf       itte         ls
+000042b2 3a48       ldrls        r0, [pc, #0xe8]
+000042b4 50f82820   ldrls.w      r2, [r0, r8, lsl #2]
+000042b8 374a       ldrhi        r2, [pc, #0xdc]
+000042ba 4146       mov          r1, r8
+000042bc 2b46       mov          r3, r5
+000042be 3848       ldr          r0, [pc, #0xe0]
+000042c0 1ef0acf9   bl           #0x2261c
+000042c4 b8f1010f   cmp.w        r8, #1
+000042c8 0095       str          r5, [sp]
+000042ca 0cd0       beq          #0x42e6
+000042cc b8f1080f   cmp.w        r8, #8
+000042d0 4ff0010b   mov.w        fp, #1
+000042d4 09d0       beq          #0x42ea
+000042d6 b8f1030f   cmp.w        r8, #3
+000042da 14bf       ite          ne
+000042dc 4ff0020b   movne.w      fp, #2
+000042e0 4ff0030b   moveq.w      fp, #3
+000042e4 01e0       b            #0x42ea
+000042e6 4ff0010b   mov.w        fp, #1
+000042ea a7f1c300   sub.w        r0, r7, #0xc3
+000042ee 0021       movs         r1, #0
+000042f0 9022       movs         r2, #0x90
+000042f2 1730       adds         r0, #0x17
+000042f4 fcf77cf9   bl           #0x5f0
+000042f8 200e       lsrs         r0, r4, #0x18
+000042fa 210c       lsrs         r1, r4, #0x10
+000042fc 220a       lsrs         r2, r4, #8
+000042fe 4fea1a46   lsr.w        r6, sl, #0x10
+00004302 4fea1a25   lsr.w        r5, sl, #8
+00004306 07f8b34c   strb         r4, [r7, #-0xb3]
+0000430a 07f8bb4c   strb         r4, [r7, #-0xbb]
+0000430e 07f8b7ac   strb         sl, [r7, #-0xb7]
+00004312 07f8bfac   strb         sl, [r7, #-0xbf]
+00004316 a7f1c304   sub.w        r4, r7, #0xc3
+0000431a 4fea1a63   lsr.w        r3, sl, #0x18
+0000431e 07f8ae8c   strb         r8, [r7, #-0xae]
+00004322 07f8afbc   strb         fp, [r7, #-0xaf]
+00004326 07f8b00c   strb         r0, [r7, #-0xb0]
+0000432a 07f8b80c   strb         r0, [r7, #-0xb8]
+0000432e 0098       ldr          r0, [sp]
+00004330 07f8b11c   strb         r1, [r7, #-0xb1]
+00004334 07f8b22c   strb         r2, [r7, #-0xb2]
+00004338 07f8b56c   strb         r6, [r7, #-0xb5]
+0000433c 07f8b65c   strb         r5, [r7, #-0xb6]
+00004340 07f8b91c   strb         r1, [r7, #-0xb9]
+00004344 07f8ba2c   strb         r2, [r7, #-0xba]
+00004348 07f8bd6c   strb         r6, [r7, #-0xbd]
+0000434c 07f8be5c   strb         r5, [r7, #-0xbe]
+00004350 07f8b43c   strb         r3, [r7, #-0xb4]
+00004354 07f8bc3c   strb         r3, [r7, #-0xbc]
+00004358 07f8ad0c   strb         r0, [r7, #-0xad]
+0000435c 1020       movs         r0, #0x10
+0000435e 07f8c00c   strb         r0, [r7, #-0xc0]
+00004362 0120       movs         r0, #1
+00004364 07f8c10c   strb         r0, [r7, #-0xc1]
+00004368 0420       movs         r0, #4
+0000436a 07f8c20c   strb         r0, [r7, #-0xc2]
+0000436e 0220       movs         r0, #2
+00004370 07f8c30c   strb         r0, [r7, #-0xc3]
+00004374 d9f80000   ldr.w        r0, [sb]
+00004378 2bf019f9   bl           #0x2f5ae
+0000437c d9f80000   ldr.w        r0, [sb]
+00004380 1c22       movs         r2, #0x1c
+00004382 0168       ldr          r1, [r0]
+00004384 cb6a       ldr          r3, [r1, #0x2c]
+00004386 2146       mov          r1, r4
+00004388 9847       blx          r3
+0000438a 2bb0       add          sp, #0xac
+0000438c bde8000f   pop.w        {r8, sb, sl, fp}
+00004390 f0bd       pop          {r4, r5, r6, r7, pc}
+
+D9 reads the same state byte: 0x4d88..0x4d9e
+00004d88 2248       ldr          r0, [pc, #0x88]
+00004d8a 0069       ldr          r0, [r0, #0x10]
+00004d8c 007a       ldrb         r0, [r0, #8]
+00004d8e 01e0       b            #0x4d94
+00004d90 2048       ldr          r0, [pc, #0x80]
+00004d92 807d       ldrb         r0, [r0, #0x16]
+00004d94 8af80000   strb.w       r0, [sl]
+00004d98 0020       movs         r0, #0
+00004d9a 0125       movs         r5, #1
+00004d9c 31e0       b            #0x4e02
+
+Concrete provider clock adapter: 0x22284..0x2228a
+00022284 0148       ldr          r0, [pc, #4]
+00022286 0cf05fbe   b.w          #0x2ef48
+
+Unconditional input publication using header length plus12: 0x222d0..0x22304
+000222d0 f0b5       push         {r4, r5, r6, r7, lr}
+000222d2 03af       add          r7, sp, #0xc
+000222d4 4df8048d   str          r8, [sp, #-0x4]!
+000222d8 84b0       sub          sp, #0x10
+000222da 0646       mov          r6, r0
+000222dc c878       ldrb         r0, [r1, #3]
+000222de 0923       movs         r3, #9
+000222e0 0c46       mov          r4, r1
+000222e2 00f10c05   add.w        r5, r0, #0xc
+000222e6 0120       movs         r0, #1
+000222e8 2a46       mov          r2, r5
+000222ea f3f7fffa   bl           #0x158ec
+000222ee 20b1       cbz          r0, #0x222fa
+000222f0 0cf0d9ff   bl           #0x2f2a6
+000222f4 0949       ldr          r1, [pc, #0x24]
+000222f6 0cf02efc   bl           #0x2eb56
+000222fa f06c       ldr          r0, [r6, #0x4c]
+000222fc 2146       mov          r1, r4
+000222fe 2a46       mov          r2, r5
+00022300 f4f74cf9   bl           #0x1659c
+
+Second publication adapter invokes vtable+0x30 first: 0x22324..0x22340
+00022324 f0b5       push         {r4, r5, r6, r7, lr}
+00022326 03af       add          r7, sp, #0xc
+00022328 2de9000b   push.w       {r8, sb, fp}
+0002232c aab0       sub          sp, #0xa8
+0002232e 0df033fa   bl           #0x2f798
+00022332 036b       ldr          r3, [r0, #0x30]
+00022334 2046       mov          r0, r4
+00022336 9847       blx          r3
+00022338 94f84800   ldrb.w       r0, [r4, #0x48]
+0002233c 0128       cmp          r0, #1
+0002233e 37d1       bne          #0x223b0
+
+Input-type bit gate and native publication: 0x223b8..0x223d0
+000223b8 dfb5       push         {r0, r1, r2, r3, r4, r6, r7, lr}
+000223ba 06af       add          r7, sp, #0x18
+000223bc 0c46       mov          r4, r1
+000223be 4978       ldrb         r1, [r1, #1]
+000223c0 406a       ldr          r0, [r0, #0x24]
+000223c2 c840       lsrs         r0, r1
+000223c4 c007       lsls         r0, r0, #0x1f
+000223c6 0dd0       beq          #0x223e4
+000223c8 92b2       uxth         r2, r2
+000223ca 0120       movs         r0, #1
+000223cc 0df084f8   bl           #0x2f4d8
+
+Native input sender preserves pointer and length: 0x158ec..0x158fe
+000158ec e0b5       push         {r5, r6, r7, lr}
+000158ee 02af       add          r7, sp, #8
+000158f0 cde90012   strd         r1, r2, [sp]
+000158f4 6946       mov          r1, sp
+000158f6 0122       movs         r2, #1
+000158f8 fff74cff   bl           #0x15794
+000158fc 8cbd       pop          {r2, r3, r7, pc}
+
+Worker clock-interface dispatch helper: 0x2ec64..0x2ec6c
+0002ec64 2068       ldr          r0, [r4]
+0002ec66 0168       ldr          r1, [r0]
+0002ec68 0969       ldr          r1, [r1, #0x10]
+0002ec6a 0847       bx           r1
+
+Concrete clock object dispatch: 0x2ef48..0x2ef4e
+0002ef48 0168       ldr          r1, [r0]
+0002ef4a c968       ldr          r1, [r1, #0xc]
+0002ef4c 0847       bx           r1
+
+Type-gated native send helper: 0x2f4d8..0x2f4e0
+0002f4d8 2146       mov          r1, r4
+0002f4da 0123       movs         r3, #1
+0002f4dc e6f706ba   b.w          #0x158ec
+
+First publication vtable+0x28 helper: 0x2f5ae..0x2f5b6
+0002f5ae 0168       ldr          r1, [r0]
+0002f5b0 8a6a       ldr          r2, [r1, #0x28]
+0002f5b2 2146       mov          r1, r4
+0002f5b4 1047       bx           r2
+
+Second publication register helper: 0x2f798..0x2f7a0
+0002f798 0446       mov          r4, r0
+0002f79a 0068       ldr          r0, [r0]
+0002f79c 0d46       mov          r5, r1
+0002f79e 7047       bx           lr
+
+Concrete IED vtable pointer words (data):
+00031d40: 00022285
+00031d58: 000222d1
+00031d5c: 00022325
+00031d60: 000223b9
+00039310: 00031d30
+
+IED descriptor at0x31cd8: 0600ff0937a101850105200a0e0395017520b1020600ff0925a1010600ff092585027630058102c0c0
+
+Debug string at0x3491a: [IED] SpockEngineCore::_state = %d %s, ::_stateHint = %d

@@ -1,0 +1,241 @@
+{
+  "schema": "rtpf-fwsg-data-mapping-receipt-v1",
+  "image": {
+    "filename": "rtpf.bin",
+    "bytes": 238176,
+    "sha256": "5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb"
+  },
+  "method": "Decode fwsg footer and segment descriptors, then independently check startup literals and initialized pointer objects.",
+  "footer": {
+    "file_offset": "0x3a240",
+    "magic": "fwsg",
+    "version": 1,
+    "table_offset": "0x3a200",
+    "segment_count": 2,
+    "raw_hex": "667773670100000000a203000200000000000000000000000000000000000000"
+  },
+  "segment_entry_layout": "little-endian <QIIII8s; vm, file offset, file bytes, memory span, raw flags, name",
+  "segments": [
+    {
+      "name": "__TEXT",
+      "descriptor_offset": "0x3a200",
+      "virtual_address": "0x0",
+      "file_offset": "0x0",
+      "file_bytes": 224006,
+      "memory_bytes": 224006,
+      "flags_raw": 4,
+      "raw_hex": "000000000000000000000000066b0300066b0300040000005f5f544558540000"
+    },
+    {
+      "name": "__DATA",
+      "descriptor_offset": "0x3a220",
+      "virtual_address": "0x20a00000",
+      "file_offset": "0x38000",
+      "file_bytes": 8684,
+      "memory_bytes": 355312,
+      "flags_raw": 0,
+      "raw_hex": "0000a0200000000000800300ec210000f06b0500000000005f5f444154410000"
+    }
+  ],
+  "data_mapping": {
+    "formula": "file_offset = 0x38000 + (RAM_address - 0x20a00000)",
+    "valid_ram_half_open": [
+      "0x20a00000",
+      "0x20a021ec"
+    ],
+    "file_half_open": [
+      "0x38000",
+      "0x3a1ec"
+    ],
+    "memory_half_open": [
+      "0x20a00000",
+      "0x20a56bf0"
+    ]
+  },
+  "startup_and_registration_literal_loads": [
+    {
+      "instruction": "0x108",
+      "register": "r1",
+      "instruction_hex": "1a49",
+      "literal_offset": "0x174",
+      "value": "0x20a00190"
+    },
+    {
+      "instruction": "0x833c",
+      "register": "r4",
+      "instruction_hex": "594c",
+      "literal_offset": "0x84a4",
+      "value": "0x20a02200"
+    },
+    {
+      "instruction": "0x833e",
+      "register": "r0",
+      "instruction_hex": "5a48",
+      "literal_offset": "0x84a8",
+      "value": "0x20a56bf0"
+    },
+    {
+      "instruction": "0x83a0",
+      "register": "r1",
+      "instruction_hex": "4649",
+      "literal_offset": "0x84bc",
+      "value": "0x36b06"
+    },
+    {
+      "instruction": "0x83a2",
+      "register": "r0",
+      "instruction_hex": "4748",
+      "literal_offset": "0x84c0",
+      "value": "0x20a00000"
+    },
+    {
+      "instruction": "0x83ae",
+      "register": "r2",
+      "instruction_hex": "454a",
+      "literal_offset": "0x84c4",
+      "value": "0x20a56bf0"
+    },
+    {
+      "instruction": "0x2e100",
+      "register": "r1",
+      "instruction_hex": "2649",
+      "literal_offset": "0x2e19c",
+      "value": "0x20a01fc0"
+    }
+  ],
+  "startup_initialized_end_words": [
+    {
+      "file_offset": "0x84dc",
+      "value": "0x20a021ec"
+    },
+    {
+      "file_offset": "0x84e0",
+      "value": "0x20a021ec"
+    }
+  ],
+  "mapped_regions": [
+    {
+      "name": "IED policy table A region",
+      "virtual_address": "0x20a001a0",
+      "file_offset": "0x381a0",
+      "bytes": 80,
+      "sha256": "df0fbd3f9fa39d77ac0175af3db857ab219b4ef2df7357244381d073fef3fa14",
+      "raw_hex": "000000000000000002000000204e000002000000204e000001000000000000000000000000000000000000000000000002000000204e000002000000204e000002000000204e000002000000204e0000"
+    },
+    {
+      "name": "IED policy table B region",
+      "virtual_address": "0x20a001f0",
+      "file_offset": "0x381f0",
+      "bytes": 120,
+      "sha256": "5219637bc13848e490b31a2f7d70b9d7f76c1f8e28bec589d54bfd8898ebea1c",
+      "raw_hex": "0000000000000000ffffffff01000000127a0000ffff000001000000127a0000ffffffff0000000000000000ffffffff0000000000000000ffffffff01000000127a0000ffffffff01000000127a0000ffffffff01000000127a0000ffffffff01000000127a0000ffffffff01000000127a0000ffffffff"
+    },
+    {
+      "name": "Initialized core-object pointer",
+      "virtual_address": "0x20a013a8",
+      "file_offset": "0x393a8",
+      "bytes": 4,
+      "sha256": "f21272a7a5b40ea677b4fd0b0bc22efd40acf02af4416aad2d73da58f413429f",
+      "raw_hex": "1013a020"
+    },
+    {
+      "name": "Initialized core-object first word",
+      "virtual_address": "0x20a01310",
+      "file_offset": "0x39310",
+      "bytes": 4,
+      "sha256": "a9ce344c7e05a84bda8d06b9b5eaca5b0c30b553b8b2254f8d0d3850fb2149fe",
+      "raw_hex": "301d0300"
+    },
+    {
+      "name": "IED service registration object",
+      "virtual_address": "0x20a01fc0",
+      "file_offset": "0x39fc0",
+      "bytes": 40,
+      "sha256": "c132b28a888adfab492896e6eeeb1344c7f1ad3cc48b3f005298b0791fe0a440",
+      "raw_hex": "0000000000000000000000000000000000000000c9210200d81c030029000000021d030024000000"
+    }
+  ],
+  "core_pointer_chain": {
+    "global_ram": "0x20a013a8",
+    "global_file": "0x393a8",
+    "object_ram": "0x20a01310",
+    "object_file": "0x39310",
+    "vtable_text": "0x31d30",
+    "first_four_thumb_targets": [
+      "0x22035",
+      "0x221f9",
+      "0x2220d",
+      "0x22281"
+    ]
+  },
+  "ied_service_header": {
+    "ram": "0x20a01fc0",
+    "file": "0x39fc0",
+    "callback_thumb": "0x221c9",
+    "descriptor_text": "0x31cd8",
+    "descriptor_bytes": 41,
+    "descriptor_sha256": "47121bd57a15da27cd92be6dd17403cdb672eaf830ea43c2b75efdac67f4a74e"
+  },
+  "rejected_non_file_backed_addresses": [
+    "0x20a021ec",
+    "0x20a02200",
+    "0x20a1bc70",
+    "0x20a56bf0"
+  ],
+  "bounded_regions": [
+    {
+      "name": "Reset handler setup and branch",
+      "start": "0x108",
+      "end_exclusive": "0x174",
+      "bytes": 108,
+      "sha256": "a2c016100bba745610625f2b17967726f5714de9a587749ea87f0ec867e9af10",
+      "first_hex": "1a4908681a4a904208bf00f043b8194b"
+    },
+    {
+      "name": "Startup clear bounds",
+      "start": "0x8338",
+      "end_exclusive": "0x838a",
+      "bytes": 82,
+      "sha256": "5e395cb6b633d3f0c0af8a318151ee5be9458b7a871cd0ab7e70dd1a36fa06e0",
+      "first_hex": "e0b502af594c5a488246a04221d95948"
+    },
+    {
+      "name": "Startup text/data address use",
+      "start": "0x83a0",
+      "end_exclusive": "0x83be",
+      "bytes": 30,
+      "sha256": "83e4e8b965b7042e660487a2a4781d95692c78d50615dde41f9a2c018f020a30",
+      "first_hex": "4649474888420ad917f8011c39b1454a"
+    },
+    {
+      "name": "Startup literal pool",
+      "start": "0x84a0",
+      "end_exclusive": "0x84e4",
+      "bytes": 68,
+      "sha256": "81c390f1bcd224f0a078bef128e697c38512916424be142b4c9a416168a95274",
+      "first_hex": "14ed00e00022a020f06ba520e8e6a120"
+    },
+    {
+      "name": "IED registration literal load",
+      "start": "0x2e100",
+      "end_exclusive": "0x2e108",
+      "bytes": 8,
+      "sha256": "b59f1bcb8d6741a1a7de7f06be756508ac4a48a8569d72580e318f0075c58620",
+      "first_hex": "26490120e7f7b4fb"
+    },
+    {
+      "name": "fwsg segment table and footer",
+      "start": "0x3a200",
+      "end_exclusive": "0x3a260",
+      "bytes": 96,
+      "sha256": "252fbcacbd03d8f477a8f1dd0edeb4373fd27e2c7b5cdbf98aa1a8262667b466",
+      "first_hex": "000000000000000000000000066b0300"
+    }
+  ],
+  "limits": [
+    "This proves the image-declared mapping; it is not an observation of live RAM or the external loader executing.",
+    "Policy-row behavioral meaning is established by the separate sampling trace, not by this mapping check.",
+    "The memory-only extent has no corresponding raw-file payload; initialization of every byte in it is not claimed.",
+    "Raw segment flags are retained without assigning undocumented meanings."
+  ]
+}

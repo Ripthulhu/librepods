@@ -1,0 +1,1742 @@
+Bounded firmware excerpts. TEXT VA equals file offset; DATA file addresses are not RAM addresses. Literal pool rows may decode as instructions in a linear Thumb listing and are not separate execution evidence. Byte-range hashes and first-byte anchors are in driver-evidence.json.
+
+## C1: RemoteHID GET capacity, allocation, provider dispatch and completion
+Source rkof.bin; file [0x188550, 0x188614); sha256 3fad9ba26ac546d2839bb2d2f3de5406df1680654dfc6cb442ed53943d453063
+
+00188550 98f84010   ldrb.w     r1, [r8, #0x40]
+00188554 00f03f00   and        r0, r0, #0x3f
+00188558 8842       cmp        r0, r1
+0018855a 40f0bc80   bne.w      #0x1886d6
+0018855e 3079       ldrb       r0, [r6, #4]
+00188560 0228       cmp        r0, #2
+00188562 40f0b880   bne.w      #0x1886d6
+00188566 d8f86410   ldr.w      r1, [r8, #0x64]
+0018856a d8f83400   ldr.w      r0, [r8, #0x34]
+0018856e aa46       mov        sl, r5
+00188570 0131       adds       r1, #1
+00188572 c8f86410   str.w      r1, [r8, #0x64]
+00188576 0168       ldr        r1, [r0]
+00188578 896f       ldr        r1, [r1, #0x78]
+0018857a 8847       blx        r1
+0018857c 0538       subs       r0, #5
+0018857e 0021       movs       r1, #0
+00188580 0522       movs       r2, #5
+00188582 0c90       str        r0, [sp, #0x30]
+00188584 04f020fa   bl         #0x18c9c8
+00188588 0028       cmp        r0, #0
+0018858a 00f0cd80   beq.w      #0x188728
+0018858e 0546       mov        r5, r0
+00188590 008a       ldrh       r0, [r0, #0x10]
+00188592 7278       ldrb       r2, [r6, #1]
+00188594 b378       ldrb       r3, [r6, #2]
+00188596 a146       mov        sb, r4
+00188598 6968       ldr        r1, [r5, #4]
+0018859a 0844       add        r0, r1
+0018859c 3178       ldrb       r1, [r6]
+0018859e 43f012fe   bl         #0x1cc1c6
+001885a2 c1f3c911   ubfx       r1, r1, #7, #0xa
+001885a6 4a1f       subs       r2, r1, #5
+001885a8 711d       adds       r1, r6, #5
+001885aa 90f6d9fe   bl         #0x19360
+001885ae 3079       ldrb       r0, [r6, #4]
+001885b0 d8f83840   ldr.w      r4, [r8, #0x38]
+001885b4 03f0d2fd   bl         #0x18c15c
+001885b8 0146       mov        r1, r0
+001885ba 2068       ldr        r0, [r4]
+001885bc 2b8a       ldrh       r3, [r5, #0x10]
+001885be 7279       ldrb       r2, [r6, #5]
+001885c0 d0f880c0   ldr.w      ip, [r0, #0x80]
+001885c4 6868       ldr        r0, [r5, #4]
+001885c6 0cae       add        r6, sp, #0x30
+001885c8 0096       str        r6, [sp]
+001885ca 0344       add        r3, r0
+001885cc 2046       mov        r0, r4
+001885ce e047       blx        ip
+001885d0 0646       mov        r6, r0
+001885d2 d8b1       cbz        r0, #0x18860c
+001885d4 7748       ldr        r0, [pc, #0x1dc] ; pool 0x1887b4 = 0xe00002ea
+001885d6 8642       cmp        r6, r0
+001885d8 00f0b980   beq.w      #0x18874e
+001885dc 9af87400   ldrb.w     r0, [sl, #0x74]
+001885e0 c006       lsls       r0, r0, #0x1b
+001885e2 10d5       bpl        #0x188606
+001885e4 99f80000   ldrb.w     r0, [sb]
+001885e8 c006       lsls       r0, r0, #0x1b
+001885ea 0cd5       bpl        #0x188606
+001885ec 40f0aefe   bl         #0x1c934c
+001885f0 0168       ldr        r1, [r0]
+001885f2 04ac       add        r4, sp, #0x10
+001885f4 4246       mov        r2, r8
+001885f6 3346       mov        r3, r6
+001885f8 44f00efc   bl         #0x1cce18
+001885fc 7748       ldr        r0, [pc, #0x1dc] ; pool 0x1887dc = 0x20167073
+001885fe 45f0c8f8   bl         #0x1cd792
+00188602 40f0a3fe   bl         #0x1c934c
+00188606 0021       movs       r1, #0
+00188608 0c91       str        r1, [sp, #0x30]
+0018860a 00e0       b          #0x18860e
+0018860c 0c99       ldr        r1, [sp, #0x30]
+0018860e 2846       mov        r0, r5
+00188610 4bf087f9   bl         #0x1d3922
+
+## C2: AFKHIDTransport dynamic cast and relay transport owner field
+Source rkof.bin; file [0x18ba1c, 0x18ba80); sha256 2c09054513b2e16681ca3bc8238c65e2f170a626df7e1d96172919c01d5375ab
+
+0018ba1c 18b1       cbz        r0, #0x18ba26
+0018ba1e 0168       ldr        r1, [r0]
+0018ba20 ca68       ldr        r2, [r1, #0xc]
+0018ba22 0249       ldr        r1, [pc, #8] ; pool 0x18ba2c = 0x2000d6b0
+0018ba24 1047       bx         r2
+0018ba26 0020       movs       r0, #0
+0018ba28 7047       bx         lr
+0018ba2a 00bf       nop
+0018ba2c b0d6       bvs        #0x18b990
+0018ba2e 0020       movs       r0, #0
+0018ba30 f0b5       push       {r4, r5, r6, r7, lr}
+0018ba32 03af       add        r7, sp, #0xc
+0018ba34 2de9f80f   push.w     {r3, r4, r5, r6, r7, r8, sb, sl, fp}
+0018ba38 8046       mov        r8, r0
+0018ba3a 4069       ldr        r0, [r0, #0x14]
+0018ba3c 68b1       cbz        r0, #0x18ba5a
+0018ba3e d8f81810   ldr.w      r1, [r8, #0x18]
+0018ba42 096b       ldr        r1, [r1, #0x30]
+0018ba44 0029       cmp        r1, #0
+0018ba46 40f08080   bne.w      #0x18bb4a
+0018ba4a 3ff0b1f9   bl         #0x1cadb0
+0018ba4e d8f81400   ldr.w      r0, [r8, #0x14]
+0018ba52 d8f81850   ldr.w      r5, [r8, #0x18]
+0018ba56 2863       str        r0, [r5, #0x30]
+0018ba58 0fe0       b          #0x18ba7a
+0018ba5a d8f81c00   ldr.w      r0, [r8, #0x1c]
+0018ba5e d8f81850   ldr.w      r5, [r8, #0x18]
+0018ba62 50b1       cbz        r0, #0x18ba7a
+0018ba64 696b       ldr        r1, [r5, #0x34]
+0018ba66 0029       cmp        r1, #0
+0018ba68 40f0a080   bne.w      #0x18bbac
+0018ba6c 3ff0a0f9   bl         #0x1cadb0
+0018ba70 d8f81850   ldr.w      r5, [r8, #0x18]
+0018ba74 d8f81c00   ldr.w      r0, [r8, #0x1c]
+0018ba78 6863       str        r0, [r5, #0x34]
+0018ba7a 286b       ldr        r0, [r5, #0x30]
+0018ba7c 0028       cmp        r0, #0
+0018ba7e 62d0       beq        #0x18bb46
+
+## C3: AFKHIDBTTransport vtable installation and base-type cast
+Source rkof.bin; file [0x1887e4, 0x188840); sha256 286f28ea23d7b7f587fa3349411c6806d8144b4bebc1b6601c4a9f56f07e051a
+
+001887e4 b0b5       push       {r4, r5, r7, lr}
+001887e6 02af       add        r7, sp, #8
+001887e8 0446       mov        r4, r0
+001887ea 0a48       ldr        r0, [pc, #0x28] ; pool 0x188814 = 0x243dbc
+001887ec 2546       mov        r5, r4
+001887ee 0830       adds       r0, #8
+001887f0 45f8680b   str        r0, [r5], #0x68
+001887f4 04f67400   addw       r0, r4, #0x874
+001887f8 1bf0fffd   bl         #0x1a43fa
+001887fc 04f66800   addw       r0, r4, #0x868
+00188800 02f0acf8   bl         #0x18a95c
+00188804 2846       mov        r0, r5
+00188806 1bf0f8fd   bl         #0x1a43fa
+0018880a 2046       mov        r0, r4
+0018880c bde8b040   pop.w      {r4, r5, r7, lr}
+00188810 13f072bb   b.w        #0x19bef8
+00188814 bc3d       subs       r5, #0xbc
+00188816 2400       movs       r4, r4
+00188818 80b5       push       {r7, lr}
+0018881a 6f46       mov        r7, sp
+0018881c fff7e2ff   bl         #0x1887e4
+00188820 bde88040   pop.w      {r7, lr}
+00188824 18f086bd   b.w        #0x1a1334
+00188828 0048       ldr        r0, [pc, #0] ; pool 0x18882c = 0x2000d6bc
+0018882a 7047       bx         lr
+0018882c bcd6       bvs        #0x1887a8
+0018882e 0020       movs       r0, #0
+00188830 024a       ldr        r2, [pc, #8] ; pool 0x18883c = 0x2000d6bc
+00188832 9142       cmp        r1, r2
+00188834 18bf       it         ne
+00188836 fff72dbc   bne.w      #0x188094
+0018883a 7047       bx         lr
+0018883c bcd6       bvs        #0x1887b8
+0018883e 0020       movs       r0, #0
+
+## C4: AFKHIDBTTransport vtable slots +78 and +94
+Source rkof.bin; file [0x243dbc, 0x243e60); sha256 a4664ff20c35af10cc552749f23b292812a149ebc62e3db36859782e6fae6bb7
+
+00243dbc  00 00 00 00 00 00 00 00 e5 87 18 00 19 88 18 00
+00243dcc  29 88 18 00 31 88 18 00 cf 89 19 00 e7 89 19 00
+00243ddc  d5 a7 19 00 1d aa 19 00 09 8a 19 00 7d aa 19 00
+00243dec  c1 aa 19 00 c5 aa 19 00 41 88 18 00 59 ac 19 00
+00243dfc  8d ad 19 00 7d 88 18 00 95 89 18 00 5d af 19 00
+00243e0c  b9 80 18 00 41 81 18 00 55 b1 19 00 83 b1 19 00
+00243e1c  a7 b1 19 00 d5 b1 19 00 fd 89 18 00 a7 b2 19 00
+00243e2c  ad b2 19 00 01 b3 19 00 3d 8f 18 00 c5 8f 18 00
+00243e3c  f9 90 18 00 05 91 18 00 6d 91 18 00 29 92 18 00
+00243e4c  f9 95 18 00 e1 99 18 00 19 9a 18 00 35 9a 18 00
+00243e5c  00 00 00 00
+
+## C5: Fixed selector1 budget entry
+Source rkof.bin; file [0x1890f8, 0x189102); sha256 23144c93bdedfcd1d405d7a209a9cd70fcc2763e64aa2b95bf2a9cf363a491b6
+
+001890f8 0168       ldr        r1, [r0]
+001890fa d1f89420   ldr.w      r2, [r1, #0x94]
+001890fe 0121       movs       r1, #1
+00189100 1047       bx         r2
+
+## C6: Fixed 1001-byte budget minus encoded WX header
+Source rkof.bin; file [0x189a34, 0x189afc); sha256 af40dc5f15b83d9ba52b33c8205f9db01d8e4f5e2b9041e8d1a5c1d3fba21686
+
+00189a34 f0b5       push       {r4, r5, r6, r7, lr}
+00189a36 03af       add        r7, sp, #0xc
+00189a38 4df804bd   str        fp, [sp, #-0x4]!
+00189a3c 88b0       sub        sp, #0x20
+00189a3e 0446       mov        r4, r0
+00189a40 11b1       cbz        r1, #0x189a48
+00189a42 40f2e935   movw       r5, #0x3e9
+00189a46 12e0       b          #0x189a6e
+00189a48 2648       ldr        r0, [pc, #0x98] ; pool 0x189ae4 = 0x20115550
+00189a4a 2749       ldr        r1, [pc, #0x9c] ; pool 0x189ae8 = 0x243f99 'StreamingDataLength'
+00189a4c 00f16005   add.w      r5, r0, #0x60
+00189a50 3ff058fc   bl         #0x1c9304
+00189a54 0646       mov        r6, r0
+00189a56 46f0d9f8   bl         #0x1cfc0c
+00189a5a 03d0       beq        #0x189a64
+00189a5c 44f0a7fa   bl         #0x1cdfae
+00189a60 0546       mov        r5, r0
+00189a62 01e0       b          #0x189a68
+00189a64 40f2e935   movw       r5, #0x3e9
+00189a68 0eb1       cbz        r6, #0x189a6e
+00189a6a 3ff084f9   bl         #0x1c8d76
+00189a6e 0020       movs       r0, #0
+00189a70 0021       movs       r1, #0
+00189a72 0422       movs       r2, #4
+00189a74 0790       str        r0, [sp, #0x1c]
+00189a76 06ae       add        r6, sp, #0x18
+00189a78 43f035fe   bl         #0x1cd6e6
+00189a7c 9df81b00   ldrb.w     r0, [sp, #0x1b]
+00189a80 0021       movs       r1, #0
+00189a82 0022       movs       r2, #0
+00189a84 40f00100   orr        r0, r0, #1
+00189a88 8df81b00   strb.w     r0, [sp, #0x1b]
+00189a8c 1748       ldr        r0, [pc, #0x5c] ; pool 0x189aec = 0x20114208
+00189a8e b0f85c00   ldrh.w     r0, [r0, #0x5c]
+00189a92 0130       adds       r0, #1
+00189a94 8df81900   strb.w     r0, [sp, #0x19]
+00189a98 c0f30520   ubfx       r0, r0, #8, #6
+00189a9c 8df81a00   strb.w     r0, [sp, #0x1a]
+00189aa0 0120       movs       r0, #1
+00189aa2 0090       str        r0, [sp]
+00189aa4 07ab       add        r3, sp, #0x1c
+00189aa6 3046       mov        r0, r6
+00189aa8 fcf714fb   bl         #0x1860d4
+00189aac 08b1       cbz        r0, #0x189ab2
+00189aae 0798       ldr        r0, [sp, #0x1c]
+00189ab0 14e0       b          #0x189adc
+00189ab2 0f48       ldr        r0, [pc, #0x3c] ; pool 0x189af0 = 0x2000b37c
+00189ab4 43f05bfe   bl         #0x1cd76e
+00189ab8 0ed5       bpl        #0x189ad8
+00189aba 0e48       ldr        r0, [pc, #0x38] ; pool 0x189af4 = 0x2000b3f8
+00189abc 0078       ldrb       r0, [r0]
+00189abe c006       lsls       r0, r0, #0x1b
+00189ac0 0ad5       bpl        #0x189ad8
+00189ac2 40f0c8f8   bl         #0x1c9c56
+00189ac6 0168       ldr        r1, [r0]
+00189ac8 a7f12606   sub.w      r6, r7, #0x26
+00189acc 40f0edf9   bl         #0x1c9eaa
+00189ad0 0948       ldr        r0, [pc, #0x24] ; pool 0x189af8 = 0x20166861
+00189ad2 3146       mov        r1, r6
+00189ad4 3ff023fe   bl         #0x1c971e
+00189ad8 40f2e930   movw       r0, #0x3e9
+00189adc 281a       subs       r0, r5, r0
+00189ade 40f0c2b9   b.w        #0x1c9e66
+00189ae2 00bf       nop
+00189ae4 5055       strb       r0, [r2, r5]
+00189ae6 1120       movs       r0, #0x11
+00189ae8 993f       subs       r7, #0x99
+00189aea 2400       movs       r4, r4
+00189aec 0842       tst        r0, r1
+00189aee 1120       movs       r0, #0x11
+00189af0 7cb3       cbz        r4, #0x189b52
+00189af2 0020       movs       r0, #0
+00189af4 f8b3       cbz        r0, #0x189b76
+00189af6 0020       movs       r0, #0
+00189af8 6168       ldr        r1, [r4, #4]
+00189afa 1620       movs       r0, #0x16
+
+## C7: WX header sizing and encoding
+Source rkof.bin; file [0x1860d4, 0x18613a); sha256 1ffae032819266d0badf19b0e2d534fb561dbd2ebae2e63978f4426ce44190d2
+
+001860d4 f0b5       push       {r4, r5, r6, r7, lr}
+001860d6 03af       add        r7, sp, #0xc
+001860d8 4df8048d   str        r8, [sp, #-0x4]!
+001860dc 9cb0       sub        sp, #0x70
+001860de 0546       mov        r5, r0
+001860e0 06a8       add        r0, sp, #0x18
+001860e2 1446       mov        r4, r2
+001860e4 0e46       mov        r6, r1
+001860e6 0021       movs       r1, #0
+001860e8 5422       movs       r2, #0x54
+001860ea 9846       mov        r8, r3
+001860ec 48f08df9   bl         #0x1ce40a
+001860f0 01a8       add        r0, sp, #4
+001860f2 3146       mov        r1, r6
+001860f4 2246       mov        r2, r4
+001860f6 7af6bffb   bl         #0x878
+001860fa b868       ldr        r0, [r7, #8]
+001860fc 50b1       cbz        r0, #0x186114
+001860fe 49f0d3ff   bl         #0x1d00a8
+00186102 4046       mov        r0, r8
+00186104 0d49       ldr        r1, [pc, #0x34] ; pool 0x18613c = 0x1da4a4
+00186106 06aa       add        r2, sp, #0x18
+00186108 7af69efd   bl         #0xc48
+0018610c 70b1       cbz        r0, #0x18612c
+0018610e d8f80010   ldr.w      r1, [r8]
+00186112 09e0       b          #0x186128
+00186114 56b1       cbz        r6, #0x18612c
+00186116 49f0c7ff   bl         #0x1d00a8
+0018611a 01a8       add        r0, sp, #4
+0018611c 0749       ldr        r1, [pc, #0x1c] ; pool 0x18613c = 0x1da4a4
+0018611e 06aa       add        r2, sp, #0x18
+00186120 7af6e8fb   bl         #0x8f4
+00186124 10b1       cbz        r0, #0x18612c
+00186126 0499       ldr        r1, [sp, #0x10]
+00186128 0120       movs       r0, #1
+0018612a 01e0       b          #0x186130
+0018612c 0020       movs       r0, #0
+0018612e 0021       movs       r1, #0
+00186130 c8f80010   str.w      r1, [r8]
+00186134 1cb0       add        sp, #0x70
+00186136 46f092bb   b.w        #0x1cc85e
+
+## C8: Header sequence and flags to protobuf scalar storage
+Source rkof.bin; file [0x1d00a8, 0x1d00ba); sha256 4601169dfd380535cb5146e43147cdfc554a40dd0dd5793d30dee577c2c9fc53
+
+001d00a8 6878       ldrb       r0, [r5, #1]
+001d00aa a978       ldrb       r1, [r5, #2]
+001d00ac ea78       ldrb       r2, [r5, #3]
+001d00ae 40ea0120   orr.w      r0, r0, r1, lsl #8
+001d00b2 8df81c20   strb.w     r2, [sp, #0x1c]
+001d00b6 0690       str        r0, [sp, #0x18]
+001d00b8 7047       bx         lr
+
+## C9: First two WX scalar field descriptors
+Source rkof.bin; file [0x1da420, 0x1da428); sha256 e7172eeb52d6113369ecb8e8c934fd6dcebd8e357c660572b486b268f0a71a7c
+
+001da420  04 12 00 40 08 12 04 40
+
+## C10: Packet allocation wrapper
+Source rkof.bin; file [0x18c9c8, 0x18c9fc); sha256 f7014c32bbd114b3149d7bd860cdc334f8319d6e88ebc5d8042608673d87df67
+
+0018c9c8 f0b5       push       {r4, r5, r6, r7, lr}
+0018c9ca 03af       add        r7, sp, #0xc
+0018c9cc 4df8048d   str        r8, [sp, #-0x4]!
+0018c9d0 82b0       sub        sp, #8
+0018c9d2 0546       mov        r5, r0
+0018c9d4 2820       movs       r0, #0x28
+0018c9d6 9046       mov        r8, r2
+0018c9d8 0e46       mov        r6, r1
+0018c9da 17f07bfd   bl         #0x1a44d4
+0018c9de 0446       mov        r4, r0
+0018c9e0 0548       ldr        r0, [pc, #0x14] ; pool 0x18c9f8 = 0x243fec
+0018c9e2 45f040f9   bl         #0x1d1c66
+0018c9e6 42f039ff   bl         #0x1cf85c
+0018c9ea 10b9       cbnz       r0, #0x18c9f2
+0018c9ec 40f0f3fb   bl         #0x1cd1d6
+0018c9f0 0024       movs       r4, #0
+0018c9f2 3cf0f2bc   b.w        #0x1c93da
+0018c9f6 00bf       nop
+0018c9f8 ec3f       subs       r7, #0xec
+0018c9fa 2400       movs       r4, r4
+
+## C11: Allocation argument forwarding
+Source rkof.bin; file [0x1d1c66, 0x1d1c6e); sha256 96bc370cd0821284a1aad8d02fdeb1b1367feb45e1cade1e686d9beb6d73089c
+
+001d1c66 2946       mov        r1, r5
+001d1c68 3246       mov        r2, r6
+001d1c6a 4346       mov        r3, r8
+001d1c6c 7047       bx         lr
+
+## C12: Packet initializer thunk
+Source rkof.bin; file [0x1cf85c, 0x1cf86a); sha256 5e0628dd928c2b6e6f3624730445a4c8376468831b262141e76010a86af5652e
+
+001cf85c 0830       adds       r0, #8
+001cf85e 2060       str        r0, [r4]
+001cf860 0020       movs       r0, #0
+001cf862 0090       str        r0, [sp]
+001cf864 2046       mov        r0, r4
+001cf866 bdf71db8   b.w        #0x18c8a4
+
+## C13: Exact allocation size and reserved headroom
+Source rkof.bin; file [0x18c8a4, 0x18c90e); sha256 af07154416ec5da1fff8fc26faa274b3895d570c601cd91c6f46de0b4c6204f1
+
+0018c8a4 f0b5       push       {r4, r5, r6, r7, lr}
+0018c8a6 03af       add        r7, sp, #0xc
+0018c8a8 2de9c007   push.w     {r6, r7, r8, sb, sl}
+0018c8ac 0446       mov        r4, r0
+0018c8ae 71b3       cbz        r1, #0x18c90e
+0018c8b0 d043       mvns       r0, r2
+0018c8b2 1d46       mov        r5, r3
+0018c8b4 9046       mov        r8, r2
+0018c8b6 8342       cmp        r3, r0
+0018c8b8 29d2       bhs        #0x18c90e
+0018c8ba d7f80890   ldr.w      sb, [r7, #8]
+0018c8be 0e46       mov        r6, r1
+0018c8c0 05eb0800   add.w      r0, r5, r8
+0018c8c4 6fea0901   mvn.w      r1, sb
+0018c8c8 8842       cmp        r0, r1
+0018c8ca 20d2       bhs        #0x18c90e
+0018c8cc 4844       add        r0, sb
+0018c8ce 8642       cmp        r6, r0
+0018c8d0 1dd3       blo        #0x18c90e
+0018c8d2 3046       mov        r0, r6
+0018c8d4 17f014fe   bl         #0x1a4500
+0018c8d8 0021       movs       r1, #0
+0018c8da 2a46       mov        r2, r5
+0018c8dc 6060       str        r0, [r4, #4]
+0018c8de 4ff0000a   mov.w      sl, #0
+0018c8e2 8cf6c5fd   bl         #0x19470
+0018c8e6 0120       movs       r0, #1
+0018c8e8 a4f81280   strh.w     r8, [r4, #0x12]
+0018c8ec a660       str        r6, [r4, #8]
+0018c8ee a4f81490   strh.w     sb, [r4, #0x14]
+0018c8f2 2582       strh       r5, [r4, #0x10]
+0018c8f4 c4f824a0   str.w      sl, [r4, #0x24]
+0018c8f8 a4f818a0   strh.w     sl, [r4, #0x18]
+0018c8fc c4f80ca0   str.w      sl, [r4, #0xc]
+0018c900 c4f820a0   str.w      sl, [r4, #0x20]
+0018c904 c4f81ca0   str.w      sl, [r4, #0x1c]
+0018c908 e082       strh       r0, [r4, #0x16]
+0018c90a 40f07eb9   b.w        #0x1ccc0a
+
+## C14: GET81 unbounded per-node block copy
+Source rkof.bin; file [0x118e18, 0x118e48); sha256 07bc743749c3742c180a50a4ad198a62c8c4bd972cb0010da7bd65c9e3faa85e
+
+00118e18 3648       ldr        r0, [pc, #0xd8] ; pool 0x118ef4 = 0x20114d34
+00118e1a c46a       ldr        r4, [r0, #0x2c]
+00118e1c 8120       movs       r0, #0x81
+00118e1e 0af8010b   strb       r0, [sl], #1
+00118e22 0120       movs       r0, #1
+00118e24 c9f80000   str.w      r0, [sb]
+00118e28 002c       cmp        r4, #0
+00118e2a 55d0       beq        #0x118ed8
+00118e2c 04f12801   add.w      r1, r4, #0x28
+00118e30 5046       mov        r0, sl
+00118e32 b8f0b7ff   bl         #0x1d1da4
+00118e36 d9f80000   ldr.w      r0, [sb]
+00118e3a 0af1280a   add.w      sl, sl, #0x28
+00118e3e 2830       adds       r0, #0x28
+00118e40 c9f80000   str.w      r0, [sb]
+00118e44 646d       ldr        r4, [r4, #0x54]
+00118e46 efe7       b          #0x118e28
+
+## C15: 40-byte copy helper
+Source rkof.bin; file [0x1d1da4, 0x1d1daa); sha256 8b048bb519bac69dcdb219e938d317b6a16a4fbc0660044fc147148470ffdecb
+
+001d1da4 2822       movs       r2, #0x28
+001d1da6 47f6d5ba   b.w        #0x19354
+
+## N1: Static comm list head then local driver node creation
+Source rkof.bin; file [0x1181c0, 0x118228); sha256 a0019cf6c9aff9ed4956b8e11e14e1c866e7146d859710b05df1ac1c7463bfad
+
+001181c0 06f17800   add.w      r0, r6, #0x78
+001181c4 a5f012f8   bl         #0x1bd1ec
+001181c8 7c4c       ldr        r4, [pc, #0x1f0] ; pool 0x1183bc = 0x20114d34
+001181ca 2046       mov        r0, r4
+001181cc a3f0d8fc   bl         #0x1bbb80
+001181d0 7b48       ldr        r0, [pc, #0x1ec] ; pool 0x1183c0 = 0x20005500
+001181d2 1421       movs       r1, #0x14
+001181d4 2622       movs       r2, #0x26
+001181d6 c4f80c80   str.w      r8, [r4, #0xc]
+001181da c4f81080   str.w      r8, [r4, #0x10]
+001181de e062       str        r0, [r4, #0x2c]
+001181e0 05f11c00   add.w      r0, r5, #0x1c
+001181e4 a1f0c4fb   bl         #0x1b9970
+001181e8 0028       cmp        r0, #0
+001181ea 40f0a980   bne.w      #0x118340
+001181ee 05f13800   add.w      r0, r5, #0x38
+001181f2 0f21       movs       r1, #0xf
+001181f4 4ff42472   mov.w      r2, #0x290
+001181f8 a1f0bafb   bl         #0x1b9970
+001181fc 0028       cmp        r0, #0
+001181fe 40f0a280   bne.w      #0x118346
+00118202 04f11400   add.w      r0, r4, #0x14
+00118206 ab46       mov        fp, r5
+00118208 a4f0f0ff   bl         #0x1bd1ec
+0011820c 04f11800   add.w      r0, r4, #0x18
+00118210 a3f0b6fc   bl         #0x1bbb80
+00118214 6b48       ldr        r0, [pc, #0x1ac] ; pool 0x1183c4 = 0x2000b950
+00118216 00f11c01   add.w      r1, r0, #0x1c
+0011821a 0120       movs       r0, #1
+0011821c 02f06cf9   bl         #0x11a4f8
+00118220 0546       mov        r5, r0
+00118222 02f07bfb   bl         #0x11a91c
+00118226 6862       str        r0, [r5, #0x24]
+
+## N2: Static comm node: ID0, zeroed counters
+Source rkof.bin; file [0x265500, 0x265558); sha256 94119a6eb1a233edad7613a9776e0e769bbd4ca9a2ce957b5e6580033accf513
+
+00265500  93 1b 25 00 00 00 00 00 00 00 00 00 00 00 00 00
+00265510  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00265520  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00265530  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00265540  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00265550  00 00 00 00 00 00 00 00
+
+## N3: Local drvcomm descriptor: ID0 and name
+Source rkof.bin; file [0x26b96c, 0x26b98c); sha256 7e2a7f97aa1bbd266c1d2bcb2dc8cfabf99ec0dda4c1a98607735a78857ecf88
+
+0026b96c  00 00 64 72 76 63 6f 6d 6d 00 00 00 00 00 00 00
+0026b97c  00 00 00 00 ac b9 23 00 0f 00 00 00 1c 00 01 00
+
+## N4: Node construction, zeroed counters and stable ascending-ID insertion
+Source rkof.bin; file [0x11a4f8, 0x11a594); sha256 fd51c66a2ad089a6c0ff26f5e544bb461b033a6efd9af59237f0fae980c5ceed
+
+0011a4f8 f0b5       push       {r4, r5, r6, r7, lr}
+0011a4fa 03af       add        r7, sp, #0xc
+0011a4fc 4df8048d   str        r8, [sp, #-0x4]!
+0011a500 8046       mov        r8, r0
+0011a502 5820       movs       r0, #0x58
+0011a504 0e46       mov        r6, r1
+0011a506 86f0e9fd   bl         #0x1a10dc
+0011a50a 90b3       cbz        r0, #0x11a572
+0011a50c 0446       mov        r4, r0
+0011a50e 3088       ldrh       r0, [r6]
+0011a510 a080       strh       r0, [r4, #4]
+0011a512 1120       movs       r0, #0x11
+0011a514 86f0e2fd   bl         #0x1a10dc
+0011a518 2060       str        r0, [r4]
+0011a51a 40b3       cbz        r0, #0x11a56e
+0011a51c b11c       adds       r1, r6, #2
+0011a51e 1022       movs       r2, #0x10
+0011a520 87f074ff   bl         #0x1a240c
+0011a524 0025       movs       r5, #0
+0011a526 2822       movs       r2, #0x28
+0011a528 2584       strh       r5, [r4, #0x20]
+0011a52a a560       str        r5, [r4, #8]
+0011a52c 6562       str        r5, [r4, #0x24]
+0011a52e e561       str        r5, [r4, #0x1c]
+0011a530 a561       str        r5, [r4, #0x18]
+0011a532 6561       str        r5, [r4, #0x14]
+0011a534 7069       ldr        r0, [r6, #0x14]
+0011a536 b169       ldr        r1, [r6, #0x18]
+0011a538 e060       str        r0, [r4, #0xc]
+0011a53a 2161       str        r1, [r4, #0x10]
+0011a53c 04f12800   add.w      r0, r4, #0x28
+0011a540 b2f081fb   bl         #0x1ccc46
+0011a544 6565       str        r5, [r4, #0x54]
+0011a546 84f85080   strb.w     r8, [r4, #0x50]
+0011a54a 114e       ldr        r6, [pc, #0x44] ; pool 0x11a590 = 0x20114d34
+0011a54c 06f11408   add.w      r8, r6, #0x14
+0011a550 b2f067fb   bl         #0x1ccc22
+0011a554 f56a       ldr        r5, [r6, #0x2c]
+0011a556 75b1       cbz        r5, #0x11a576
+0011a558 a288       ldrh       r2, [r4, #4]
+0011a55a 0021       movs       r1, #0
+0011a55c 2846       mov        r0, r5
+0011a55e 78b1       cbz        r0, #0x11a580
+0011a560 0346       mov        r3, r0
+0011a562 8088       ldrh       r0, [r0, #4]
+0011a564 9042       cmp        r0, r2
+0011a566 08d8       bhi        #0x11a57a
+0011a568 586d       ldr        r0, [r3, #0x54]
+0011a56a 1946       mov        r1, r3
+0011a56c f7e7       b          #0x11a55e
+0011a56e b2f0e4f9   bl         #0x1cc93a
+0011a572 0024       movs       r4, #0
+0011a574 07e0       b          #0x11a586
+0011a576 f462       str        r4, [r6, #0x2c]
+0011a578 03e0       b          #0x11a582
+0011a57a 31b1       cbz        r1, #0x11a58a
+0011a57c 486d       ldr        r0, [r1, #0x54]
+0011a57e 6065       str        r0, [r4, #0x54]
+0011a580 4c65       str        r4, [r1, #0x54]
+0011a582 b2f0f3fb   bl         #0x1ccd6c
+0011a586 b0f020b8   b.w        #0x1ca5ca
+0011a58a f462       str        r4, [r6, #0x2c]
+0011a58c 6565       str        r5, [r4, #0x54]
+0011a58e f8e7       b          #0x11a582
+0011a590 344d       ldr        r5, [pc, #0xd0] ; pool 0x11a664 = 0x2012ea60
+0011a592 1120       movs       r0, #0x11
+
+## N5: Descriptor F0 native ID extraction and ID0 special case
+Source rkof.bin; file [0x119d46, 0x119d64); sha256 507bf4362c90c4d4ef963f941af6c2b942eb89781fa814052a20b9918a3d8b19
+
+00119d46 b9f1160f   cmp.w      sb, #0x16
+00119d4a c0f00181   blo.w      #0x119f50
+00119d4e a078       ldrb       r0, [r4, #2]
+00119d50 e178       ldrb       r1, [r4, #3]
+00119d52 c846       mov        r8, sb
+00119d54 40ea0120   orr.w      r0, r0, r1, lsl #8
+00119d58 c0f30729   ubfx       sb, r0, #8, #8
+00119d5c b9f1000f   cmp.w      sb, #0
+00119d60 00f00181   beq.w      #0x119f66
+
+## N6: Descriptor F0 creates a new nonzero-ID node
+Source rkof.bin; file [0x119e00, 0x119e30); sha256 800de127ee854ee635dc44cc5ccc58db6981384257bc443250bebf7064884fdd
+
+00119e00 0021       movs       r1, #0
+00119e02 0b90       str        r0, [sp, #0x2c]
+00119e04 10ac       add        r4, sp, #0x40
+00119e06 b2f036fe   bl         #0x1cca76
+00119e0a adf84090   strh.w     sb, [sp, #0x40]
+00119e0e 0aa9       add        r1, sp, #0x28
+00119e10 a01c       adds       r0, r4, #2
+00119e12 1022       movs       r2, #0x10
+00119e14 0431       adds       r1, #4
+00119e16 88f0f9fa   bl         #0x1a240c
+00119e1a 0020       movs       r0, #0
+00119e1c 2146       mov        r1, r4
+00119e1e 00f06bfb   bl         #0x11a4f8
+00119e22 0028       cmp        r0, #0
+00119e24 00f09480   beq.w      #0x119f50
+00119e28 8246       mov        sl, r0
+00119e2a b648       ldr        r0, [pc, #0x2d8] ; pool 0x11a104 = 0x201171a8
+00119e2c a4f0b8f9   bl         #0x1be1a0
+
+## N7: Descriptor F0 ID0 reuses static comm node
+Source rkof.bin; file [0x119f66, 0x119f70); sha256 95935620623a49a05024cded8f2cdacc06b13fc58ae22c2ae33d4d2415e49b37
+
+00119f66 6748       ldr        r0, [pc, #0x19c] ; pool 0x11a104 = 0x201171a8
+00119f68 b9f024fd   bl         #0x1d39b4
+00119f6c 6648       ldr        r0, [pc, #0x198] ; pool 0x11a108 = 0x20005500
+00119f6e 8246       mov        sl, r0
+
+## N8: Provider creation occurs after node insertion
+Source rkof.bin; file [0x11a0ba, 0x11a0f0); sha256 c90e8eb42929731ea8f967f5bf59283037b969f6cf759cea27133dd51fc3fe20
+
+0011a0ba 5046       mov        r0, sl
+0011a0bc 00f02efc   bl         #0x11a91c
+0011a0c0 caf82400   str.w      r0, [sl, #0x24]
+0011a0c4 0546       mov        r5, r0
+0011a0c6 1248       ldr        r0, [pc, #0x48] ; pool 0x11a110 = 0x20114108
+0011a0c8 90f87100   ldrb.w     r0, [r0, #0x71]
+0011a0cc 0128       cmp        r0, #1
+0011a0ce 0cd1       bne        #0x11a0ea
+0011a0d0 5db1       cbz        r5, #0x11a0ea
+0011a0d2 daf80010   ldr.w      r1, [sl]
+0011a0d6 10ac       add        r4, sp, #0x40
+0011a0d8 b2f02cfc   bl         #0x1cc934
+0011a0dc 0e48       ldr        r0, [pc, #0x38] ; pool 0x11a118 = 0x2012e9e8
+0011a0de b2f0b4fb   bl         #0x1cc84a
+0011a0e2 2846       mov        r0, r5
+0011a0e4 00f098fc   bl         #0x11aa18
+0011a0e8 32e7       b          #0x119f50
+0011a0ea 002d       cmp        r5, #0
+0011a0ec 7ff430af   bne.w      #0x119f50
+
+## N9: Provider carries native name, descriptor and node pointer
+Source rkof.bin; file [0x11a91c, 0x11a9b4); sha256 eead8ebd8b1e475e39125cf1a20a0f5007e9bddf269d705e52b44fb65079a12a
+
+0011a91c f0b5       push       {r4, r5, r6, r7, lr}
+0011a91e 03af       add        r7, sp, #0xc
+0011a920 2de9c00b   push.w     {r6, r7, r8, sb, fp}
+0011a924 0646       mov        r6, r0
+0011a926 82f089fc   bl         #0x19d23c
+0011a92a 0028       cmp        r0, #0
+0011a92c 66d0       beq        #0x11a9fc
+0011a92e 8046       mov        r8, r0
+0011a930 002e       cmp        r6, #0
+0011a932 61d0       beq        #0x11a9f8
+0011a934 f068       ldr        r0, [r6, #0xc]
+0011a936 0028       cmp        r0, #0
+0011a938 5ed0       beq        #0x11a9f8
+0011a93a b5f098fa   bl         #0x1cfe6e
+0011a93e 0021       movs       r1, #0
+0011a940 3822       movs       r2, #0x38
+0011a942 0546       mov        r5, r0
+0011a944 fef694fd   bl         #0x19470
+0011a948 2846       mov        r0, r5
+0011a94a a6f799f8   bl         #0xc0a80
+0011a94e 2d48       ldr        r0, [pc, #0xb4] ; pool 0x11aa04 = 0x23b920
+0011a950 0830       adds       r0, #8
+0011a952 2860       str        r0, [r5]
+0011a954 7bf006fe   bl         #0x196564
+0011a958 60b3       cbz        r0, #0x11a9b4
+0011a95a 0446       mov        r4, r0
+0011a95c 2a48       ldr        r0, [pc, #0xa8] ; pool 0x11aa08 = 0x20114fa0
+0011a95e d0f83490   ldr.w      sb, [r0, #0x34]
+0011a962 3068       ldr        r0, [r6]
+0011a964 82f008fb   bl         #0x19cf78
+0011a968 0246       mov        r2, r0
+0011a96a 2046       mov        r0, r4
+0011a96c 4946       mov        r1, sb
+0011a96e 7bf027fd   bl         #0x1963c0
+0011a972 2868       ldr        r0, [r5]
+0011a974 2146       mov        r1, r4
+0011a976 b5f007f8   bl         #0x1cf988
+0011a97a 8146       mov        sb, r0
+0011a97c aef0b9f9   bl         #0x1c8cf2
+0011a980 b9f1000f   cmp.w      sb, #0
+0011a984 16d0       beq        #0x11a9b4
+0011a986 f068       ldr        r0, [r6, #0xc]
+0011a988 3169       ldr        r1, [r6, #0x10]
+0011a98a 7bf0bffb   bl         #0x19610c
+0011a98e 2863       str        r0, [r5, #0x30]
+0011a990 0246       mov        r2, r0
+0011a992 0023       movs       r3, #0
+0011a994 1d48       ldr        r0, [pc, #0x74] ; pool 0x11aa0c = 0x20114f24
+0011a996 416c       ldr        r1, [r0, #0x44]
+0011a998 2868       ldr        r0, [r5]
+0011a99a 046e       ldr        r4, [r0, #0x60]
+0011a99c 2846       mov        r0, r5
+0011a99e a047       blx        r4
+0011a9a0 7bf0e0fd   bl         #0x196564
+0011a9a4 e862       str        r0, [r5, #0x2c]
+0011a9a6 6e63       str        r6, [r5, #0x34]
+0011a9a8 3046       mov        r0, r6
+0011a9aa 2a46       mov        r2, r5
+0011a9ac 1849       ldr        r1, [pc, #0x60] ; pool 0x11aa10 = 0x11a8f1
+0011a9ae fff7c9fb   bl         #0x11a144
+0011a9b2 58b1       cbz        r0, #0x11a9cc
+
+## G1: GET handler local kind1/ID0 route
+Source rkof.bin; file [0x118c98, 0x118d24); sha256 abb0116a2d87beca08130821ed610c8e3c0551f4ab35bc273b51e780082ea3e0
+
+00118c98 f0b5       push       {r4, r5, r6, r7, lr}
+00118c9a 03af       add        r7, sp, #0xc
+00118c9c 2de9ff07   push.w     {r0, r1, r2, r3, r4, r5, r6, r7, r8, sb, sl}
+00118ca0 0d46       mov        r5, r1
+00118ca2 8f49       ldr        r1, [pc, #0x23c] ; pool 0x118ee0 = 0xe00002bd
+00118ca4 ce1c       adds       r6, r1, #3
+00118ca6 0028       cmp        r0, #0
+00118ca8 00f01781   beq.w      #0x118eda
+00118cac 0446       mov        r4, r0
+00118cae 481d       adds       r0, r1, #5
+00118cb0 9946       mov        sb, r3
+00118cb2 53b1       cbz        r3, #0x118cca
+00118cb4 9246       mov        sl, r2
+00118cb6 42b1       cbz        r2, #0x118cca
+00118cb8 94f85000   ldrb.w     r0, [r4, #0x50]
+00118cbc 0128       cmp        r0, #1
+00118cbe 06d1       bne        #0x118cce
+00118cc0 a088       ldrh       r0, [r4, #4]
+00118cc2 f8b1       cbz        r0, #0x118d04
+00118cc4 01f10a06   add.w      r6, r1, #0xa
+00118cc8 07e1       b          #0x118eda
+00118cca 0646       mov        r6, r0
+00118ccc 05e1       b          #0x118eda
+00118cce 8df81050   strb.w     r5, [sp, #0x10]
+00118cd2 0e46       mov        r6, r1
+00118cd4 8848       ldr        r0, [pc, #0x220] ; pool 0x118ef8 = 0x20114cb8
+00118cd6 00f17808   add.w      r8, r0, #0x78
+00118cda b3f0a2ff   bl         #0x1ccc22
+00118cde 8748       ldr        r0, [pc, #0x21c] ; pool 0x118efc = 0x201171a8
+00118ce0 8749       ldr        r1, [pc, #0x21c] ; pool 0x118f00 = 0x2007502c
+00118ce2 00f13805   add.w      r5, r0, #0x38
+00118ce6 2846       mov        r0, r5
+00118ce8 a0f076fe   bl         #0x1b99d8
+00118cec 04aa       add        r2, sp, #0x10
+00118cee 2046       mov        r0, r4
+00118cf0 8121       movs       r1, #0x81
+00118cf2 0123       movs       r3, #1
+00118cf4 fff750fd   bl         #0x118798
+00118cf8 d8b1       cbz        r0, #0x118d32
+00118cfa 606c       ldr        r0, [r4, #0x44]
+00118cfc 0130       adds       r0, #1
+00118cfe 38bf       it         lo
+00118d00 6064       strlo      r0, [r4, #0x44]
+00118d02 3de0       b          #0x118d80
+00118d04 04ac       add        r4, sp, #0x10
+00118d06 8846       mov        r8, r1
+00118d08 b3f08dfd   bl         #0x1cc826
+00118d0c 7748       ldr        r0, [pc, #0x1dc] ; pool 0x118eec = 0x2012f26a
+00118d0e b3f09cfd   bl         #0x1cc84a
+00118d12 a5f18000   sub.w      r0, r5, #0x80
+00118d16 0328       cmp        r0, #3
+00118d18 00f2df80   bhi.w      #0x118eda
+00118d1c dfe800f0   tbb        [pc, r0]
+00118d20 027c       ldrb       r2, [r0, #0x10]
+00118d22 3341       asrs       r3, r6
+
+## G2: GET83 first ring words
+Source rkof.bin; file [0x118da2, 0x118e18); sha256 96352e59ae6cc8fd96753d16ced4adc228f3d1da2289e24b6b772a2bf01104ed
+
+00118da2 8320       movs       r0, #0x83
+00118da4 8af80000   strb.w     r0, [sl]
+00118da8 524c       ldr        r4, [pc, #0x148] ; pool 0x118ef4 = 0x20114d34
+00118daa a068       ldr        r0, [r4, #8]
+00118dac 0028       cmp        r0, #0
+00118dae 4ed0       beq        #0x118e4e
+00118db0 0178       ldrb       r1, [r0]
+00118db2 4278       ldrb       r2, [r0, #1]
+00118db4 8378       ldrb       r3, [r0, #2]
+00118db6 c578       ldrb       r5, [r0, #3]
+00118db8 43ea0523   orr.w      r3, r3, r5, lsl #8
+00118dbc b3f003fa   bl         #0x1cc1c6
+00118dc0 0491       str        r1, [sp, #0x10]
+00118dc2 10f8041f   ldrb       r1, [r0, #4]!
+00118dc6 10f810cf   ldrb       ip, [r0, #0x10]!
+00118dca 10f8043f   ldrb       r3, [r0, #4]!
+00118dce 10f8135c   ldrb       r5, [r0, #-0x13]
+00118dd2 10f8126c   ldrb       r6, [r0, #-0x12]
+00118dd6 10f8112c   ldrb       r2, [r0, #-0x11]
+00118dda 41ea0521   orr.w      r1, r1, r5, lsl #8
+00118dde 46ea0222   orr.w      r2, r6, r2, lsl #8
+00118de2 10f8025c   ldrb       r5, [r0, #-0x2]
+00118de6 10f8016c   ldrb       r6, [r0, #-0x1]
+00118dea 41ea0241   orr.w      r1, r1, r2, lsl #16
+00118dee 8278       ldrb       r2, [r0, #2]
+00118df0 0591       str        r1, [sp, #0x14]
+00118df2 c178       ldrb       r1, [r0, #3]
+00118df4 42ea0121   orr.w      r1, r2, r1, lsl #8
+00118df8 10f8032c   ldrb       r2, [r0, #-0x3]
+00118dfc 4078       ldrb       r0, [r0, #1]
+00118dfe 43ea0020   orr.w      r0, r3, r0, lsl #8
+00118e02 40ea0140   orr.w      r0, r0, r1, lsl #16
+00118e06 45ea0621   orr.w      r1, r5, r6, lsl #8
+00118e0a 0790       str        r0, [sp, #0x1c]
+00118e0c 4cea0220   orr.w      r0, ip, r2, lsl #8
+00118e10 40ea0140   orr.w      r0, r0, r1, lsl #16
+00118e14 0690       str        r0, [sp, #0x18]
+00118e16 1de0       b          #0x118e54
+
+## G3: GET83 second ring words, zero fallbacks, 33-byte result
+Source rkof.bin; file [0x118e4e, 0x118ee0); sha256 39ca6310026f42dd3130b7134c4fcf0331c1451bec2aee90a9643d847cf81792
+
+00118e4e 04a8       add        r0, sp, #0x10
+00118e50 b1f057fc   bl         #0x1ca702
+00118e54 6068       ldr        r0, [r4, #4]
+00118e56 78b3       cbz        r0, #0x118eb8
+00118e58 baf0bafc   bl         #0x1d37d0
+00118e5c b2f0d9fb   bl         #0x1cb612
+00118e60 0091       str        r1, [sp]
+00118e62 10f8041f   ldrb       r1, [r0, #4]!
+00118e66 10f8102f   ldrb       r2, [r0, #0x10]!
+00118e6a 10f8043f   ldrb       r3, [r0, #4]!
+00118e6e 10f8134c   ldrb       r4, [r0, #-0x13]
+00118e72 10f8125c   ldrb       r5, [r0, #-0x12]
+00118e76 10f8116c   ldrb       r6, [r0, #-0x11]
+00118e7a 41ea0421   orr.w      r1, r1, r4, lsl #8
+00118e7e 45ea0624   orr.w      r4, r5, r6, lsl #8
+00118e82 10f8025c   ldrb       r5, [r0, #-0x2]
+00118e86 10f8016c   ldrb       r6, [r0, #-0x1]
+00118e8a 41ea0441   orr.w      r1, r1, r4, lsl #16
+00118e8e 8478       ldrb       r4, [r0, #2]
+00118e90 0191       str        r1, [sp, #4]
+00118e92 c178       ldrb       r1, [r0, #3]
+00118e94 44ea0121   orr.w      r1, r4, r1, lsl #8
+00118e98 10f8034c   ldrb       r4, [r0, #-0x3]
+00118e9c 4078       ldrb       r0, [r0, #1]
+00118e9e 43ea0020   orr.w      r0, r3, r0, lsl #8
+00118ea2 40ea0140   orr.w      r0, r0, r1, lsl #16
+00118ea6 45ea0621   orr.w      r1, r5, r6, lsl #8
+00118eaa 0390       str        r0, [sp, #0xc]
+00118eac 42ea0420   orr.w      r0, r2, r4, lsl #8
+00118eb0 40ea0140   orr.w      r0, r0, r1, lsl #16
+00118eb4 0290       str        r0, [sp, #8]
+00118eb6 02e0       b          #0x118ebe
+00118eb8 6846       mov        r0, sp
+00118eba b1f022fc   bl         #0x1ca702
+00118ebe 0af10100   add.w      r0, sl, #1
+00118ec2 04a9       add        r1, sp, #0x10
+00118ec4 b3f0cbfd   bl         #0x1cca5e
+00118ec8 0af11100   add.w      r0, sl, #0x11
+00118ecc 6946       mov        r1, sp
+00118ece b3f0c6fd   bl         #0x1cca5e
+00118ed2 2120       movs       r0, #0x21
+00118ed4 c9f80000   str.w      r0, [sb]
+00118ed8 0026       movs       r6, #0
+00118eda 3046       mov        r0, r6
+00118edc b1f071bb   b.w        #0x1ca5c2
+
+## G4: Mailbox binds ring index1 to outgoing and index0 to incoming
+Source rkof.bin; file [0x11853c, 0x118550); sha256 4562f9e645f57f52127914abe8841b6013330fc94f1d17bbc75e0ad0cf97a123
+
+0011853c 0820       movs       r0, #8
+0011853e 0129       cmp        r1, #1
+00118540 08bf       it         eq
+00118542 0420       moveq      r0, #4
+00118544 0149       ldr        r1, [pc, #4] ; pool 0x11854c = 0x20114d34
+00118546 0b50       str        r3, [r1, r0]
+00118548 7047       bx         lr
+0011854a 00bf       nop
+0011854c 344d       ldr        r5, [pc, #0xd0] ; pool 0x118620 = 0x2072f891
+0011854e 1120       movs       r0, #0x11
+
+## G5: Incoming ring read and consumed packet counter
+Source rkof.bin; file [0x11857e, 0x1185e4); sha256 4c0a5266c7dd2eb1c681c4368338755379988812dbb55ad08f3b6fb5b3dd3ce9
+
+0011857e b068       ldr        r0, [r6, #8]
+00118580 0246       mov        r2, r0
+00118582 417c       ldrb       r1, [r0, #0x11]
+00118584 12f8103f   ldrb       r3, [r2, #0x10]!
+00118588 43ea0121   orr.w      r1, r3, r1, lsl #8
+0011858c 9378       ldrb       r3, [r2, #2]
+0011858e d278       ldrb       r2, [r2, #3]
+00118590 43ea0222   orr.w      r2, r3, r2, lsl #8
+00118594 0346       mov        r3, r0
+00118596 41ea0241   orr.w      r1, r1, r2, lsl #16
+0011859a 427b       ldrb       r2, [r0, #0xd]
+0011859c 13f80c4f   ldrb       r4, [r3, #0xc]!
+001185a0 b6f086fe   bl         #0x1cf2b0
+001185a4 00f09480   beq.w      #0x1186d0
+001185a8 2946       mov        r1, r5
+001185aa 0822       movs       r2, #8
+001185ac 00f0f7fc   bl         #0x118f9e
+001185b0 6988       ldrh       r1, [r5, #2]
+001185b2 b068       ldr        r0, [r6, #8]
+001185b4 0a1d       adds       r2, r1, #4
+001185b6 5146       mov        r1, sl
+001185b8 00f0f1fc   bl         #0x118f9e
+001185bc b068       ldr        r0, [r6, #8]
+001185be 10f8101f   ldrb       r1, [r0, #0x10]!
+001185c2 4278       ldrb       r2, [r0, #1]
+001185c4 8378       ldrb       r3, [r0, #2]
+001185c6 c478       ldrb       r4, [r0, #3]
+001185c8 41ea0221   orr.w      r1, r1, r2, lsl #8
+001185cc 43ea0422   orr.w      r2, r3, r4, lsl #8
+001185d0 41ea0241   orr.w      r1, r1, r2, lsl #16
+001185d4 0131       adds       r1, #1
+001185d6 0a0c       lsrs       r2, r1, #0x10
+001185d8 0170       strb       r1, [r0]
+001185da 8270       strb       r2, [r0, #2]
+001185dc 0a0e       lsrs       r2, r1, #0x18
+001185de 090a       lsrs       r1, r1, #8
+001185e0 c270       strb       r2, [r0, #3]
+001185e2 4170       strb       r1, [r0, #1]
+
+## G6: Outgoing ring selection and provisional cursor/capacity reads
+Source rkof.bin; file [0x11888c, 0x1188dc); sha256 d782396588a99b61b3e936ba6798405c4f744c6c10f80c0387e704d1cfdf4fae
+
+0011888c b948       ldr        r0, [pc, #0x2e4] ; pool 0x118b74 = 0x20114d34
+0011888e 4468       ldr        r4, [r0, #4]
+00118890 a4b3       cbz        r4, #0x1188fc
+00118892 2146       mov        r1, r4
+00118894 47f88c0c   str        r0, [r7, #-0x8c]
+00118898 607a       ldrb       r0, [r4, #9]
+0011889a 47f8883c   str        r3, [r7, #-0x88]
+0011889e 47f884ac   str        sl, [r7, #-0x84]
+001188a2 11f8082f   ldrb       r2, [r1, #8]!
+001188a6 7346       mov        r3, lr
+001188a8 b0f04cfb   bl         #0x1c8f44
+001188ac 9e46       mov        lr, r3
+001188ae 2246       mov        r2, r4
+001188b0 12f8143f   ldrb       r3, [r2, #0x14]!
+001188b4 40ea0140   orr.w      r0, r0, r1, lsl #16
+001188b8 02f1080c   add.w      ip, r2, #8
+001188bc 9178       ldrb       r1, [r2, #2]
+001188be 0ceb0005   add.w      r5, ip, r0
+001188c2 47f8645c   str        r5, [r7, #-0x64]
+001188c6 5578       ldrb       r5, [r2, #1]
+001188c8 d278       ldrb       r2, [r2, #3]
+001188ca 43ea0523   orr.w      r3, r3, r5, lsl #8
+001188ce 41ea0221   orr.w      r1, r1, r2, lsl #8
+001188d2 43ea0142   orr.w      r2, r3, r1, lsl #16
+001188d6 08f10803   add.w      r3, r8, #8
+001188da 111a       subs       r1, r2, r0
+
+## G7: Outgoing committed cursor, packet count and high-water update
+Source rkof.bin; file [0x118a6e, 0x118b1c); sha256 fe4b8fd8a58ac2211cc4a5b62791d3385bd3c56921e7d86d4c9be0fbb9ccca88
+
+00118a6e 6568       ldr        r5, [r4, #4]
+00118a70 697a       ldrb       r1, [r5, #9]
+00118a72 6970       strb       r1, [r5, #1]
+00118a74 2946       mov        r1, r5
+00118a76 11f8082f   ldrb       r2, [r1, #8]!
+00118a7a 2a70       strb       r2, [r5]
+00118a7c 8a78       ldrb       r2, [r1, #2]
+00118a7e c978       ldrb       r1, [r1, #3]
+00118a80 e970       strb       r1, [r5, #3]
+00118a82 aa70       strb       r2, [r5, #2]
+00118a84 2a46       mov        r2, r5
+00118a86 697b       ldrb       r1, [r5, #0xd]
+00118a88 12f80c3f   ldrb       r3, [r2, #0xc]!
+00118a8c 43ea0121   orr.w      r1, r3, r1, lsl #8
+00118a90 9378       ldrb       r3, [r2, #2]
+00118a92 d478       ldrb       r4, [r2, #3]
+00118a94 43ea0423   orr.w      r3, r3, r4, lsl #8
+00118a98 41ea0341   orr.w      r1, r1, r3, lsl #16
+00118a9c 0131       adds       r1, #1
+00118a9e 0b0e       lsrs       r3, r1, #0x18
+00118aa0 1170       strb       r1, [r2]
+00118aa2 b1f049fa   bl         #0x1c9f38
+00118aa6 6973       strb       r1, [r5, #0xd]
+00118aa8 2978       ldrb       r1, [r5]
+00118aaa 6a78       ldrb       r2, [r5, #1]
+00118aac ab78       ldrb       r3, [r5, #2]
+00118aae ec78       ldrb       r4, [r5, #3]
+00118ab0 baf035fd   bl         #0x1d351e
+00118ab4 6a79       ldrb       r2, [r5, #5]
+00118ab6 41ea0341   orr.w      r1, r1, r3, lsl #16
+00118aba 2b46       mov        r3, r5
+00118abc 13f8044f   ldrb       r4, [r3, #4]!
+00118ac0 b6f0f6fb   bl         #0x1cf2b0
+00118ac4 0ed2       bhs        #0x118ae4
+00118ac6 891a       subs       r1, r1, r2
+00118ac8 2a46       mov        r2, r5
+00118aca 12f8143f   ldrb       r3, [r2, #0x14]!
+00118ace 5478       ldrb       r4, [r2, #1]
+00118ad0 9078       ldrb       r0, [r2, #2]
+00118ad2 d278       ldrb       r2, [r2, #3]
+00118ad4 43ea0423   orr.w      r3, r3, r4, lsl #8
+00118ad8 40ea0222   orr.w      r2, r0, r2, lsl #8
+00118adc 43ea0242   orr.w      r2, r3, r2, lsl #16
+00118ae0 1144       add        r1, r2
+00118ae2 00e0       b          #0x118ae6
+00118ae4 891a       subs       r1, r1, r2
+00118ae6 2a46       mov        r2, r5
+00118ae8 57f8806c   ldr        r6, [r7, #-0x80]
+00118aec 57f8840c   ldr        r0, [r7, #-0x84]
+00118af0 12f8183f   ldrb       r3, [r2, #0x18]!
+00118af4 5478       ldrb       r4, [r2, #1]
+00118af6 92f802c0   ldrb.w     ip, [r2, #2]
+00118afa d278       ldrb       r2, [r2, #3]
+00118afc 43ea0423   orr.w      r3, r3, r4, lsl #8
+00118b00 4cea0222   orr.w      r2, ip, r2, lsl #8
+00118b04 43ea0242   orr.w      r2, r3, r2, lsl #16
+00118b08 9142       cmp        r1, r2
+00118b0a 07d9       bls        #0x118b1c
+00118b0c 05f8181f   strb       r1, [r5, #0x18]!
+00118b10 0a0e       lsrs       r2, r1, #0x18
+00118b12 ea70       strb       r2, [r5, #3]
+00118b14 0a0c       lsrs       r2, r1, #0x10
+00118b16 090a       lsrs       r1, r1, #8
+00118b18 aa70       strb       r2, [r5, #2]
+00118b1a 6970       strb       r1, [r5, #1]
+
+## G8: Byte writer: provisional cursor and modulo capacity
+Source rkof.bin; file [0x118f04, 0x118f9e); sha256 972ca91dcbbc6e4f9c1af5a837b0eb285c67b731e2aaef3f5ceb617fa102a028
+
+00118f04 f0b5       push       {r4, r5, r6, r7, lr}
+00118f06 03af       add        r7, sp, #0xc
+00118f08 2de9e00f   push.w     {r5, r6, r7, r8, sb, sl, fp}
+00118f0c 002a       cmp        r2, #0
+00118f0e 0291       str        r1, [sp, #8]
+00118f10 43d0       beq        #0x118f9a
+00118f12 0446       mov        r4, r0
+00118f14 9346       mov        fp, r2
+00118f16 8246       mov        sl, r0
+00118f18 14f814cf   ldrb       ip, [r4, #0x14]!
+00118f1c 14f80ced   ldrb       lr, [r4, #-0xc]!
+00118f20 e27b       ldrb       r2, [r4, #0xf]
+00118f22 a37b       ldrb       r3, [r4, #0xe]
+00118f24 617b       ldrb       r1, [r4, #0xd]
+00118f26 a678       ldrb       r6, [r4, #2]
+00118f28 e078       ldrb       r0, [r4, #3]
+00118f2a 43ea0222   orr.w      r2, r3, r2, lsl #8
+00118f2e 6378       ldrb       r3, [r4, #1]
+00118f30 4cea0121   orr.w      r1, ip, r1, lsl #8
+00118f34 46ea0020   orr.w      r0, r6, r0, lsl #8
+00118f38 41ea0245   orr.w      r5, r1, r2, lsl #16
+00118f3c 4eea0321   orr.w      r1, lr, r3, lsl #8
+00118f40 41ea0048   orr.w      r8, r1, r0, lsl #16
+00118f44 04f11400   add.w      r0, r4, #0x14
+00118f48 a5eb0809   sub.w      sb, r5, r8
+00118f4c 4e46       mov        r6, sb
+00118f4e cb45       cmp        fp, sb
+00118f50 38bf       it         lo
+00118f52 5e46       movlo      r6, fp
+00118f54 0299       ldr        r1, [sp, #8]
+00118f56 0190       str        r0, [sp, #4]
+00118f58 4044       add        r0, r8
+00118f5a b4f054fa   bl         #0x1cd406
+00118f5e 06eb0800   add.w      r0, r6, r8
+00118f62 cb45       cmp        fp, sb
+00118f64 b0fbf5f1   udiv       r1, r0, r5
+00118f68 01fb1500   mls        r0, r1, r5, r0
+00118f6c 4fea1061   lsr.w      r1, r0, #0x18
+00118f70 2070       strb       r0, [r4]
+00118f72 e170       strb       r1, [r4, #3]
+00118f74 4fea1041   lsr.w      r1, r0, #0x10
+00118f78 4fea1020   lsr.w      r0, r0, #8
+00118f7c a170       strb       r1, [r4, #2]
+00118f7e 6070       strb       r0, [r4, #1]
+00118f80 0bd9       bls        #0x118f9a
+00118f82 0298       ldr        r0, [sp, #8]
+00118f84 abeb0605   sub.w      r5, fp, r6
+00118f88 2a46       mov        r2, r5
+00118f8a 8119       adds       r1, r0, r6
+00118f8c 0198       ldr        r0, [sp, #4]
+00118f8e 00f7e1f9   bl         #0x19354
+00118f92 0af8085f   strb       r5, [sl, #8]!
+00118f96 b6f0cdf9   bl         #0x1cf334
+00118f9a b3f03fbe   b.w        #0x1ccc1c
+
+## G9: Byte reader: read cursor and modulo capacity
+Source rkof.bin; file [0x118f9e, 0x119080); sha256 29fc1aca8590c974c723249a2084701605162f96240a5081d704ac191037bd55
+
+00118f9e f0b5       push       {r4, r5, r6, r7, lr}
+00118fa0 03af       add        r7, sp, #0xc
+00118fa2 2de9800f   push.w     {r7, r8, sb, sl, fp}
+00118fa6 0546       mov        r5, r0
+00118fa8 8246       mov        sl, r0
+00118faa 9346       mov        fp, r2
+00118fac 8c46       mov        ip, r1
+00118fae 15f8140f   ldrb       r0, [r5, #0x14]!
+00118fb2 15f80f1c   ldrb       r1, [r5, #-0xf]
+00118fb6 6a78       ldrb       r2, [r5, #1]
+00118fb8 ab78       ldrb       r3, [r5, #2]
+00118fba ec78       ldrb       r4, [r5, #3]
+00118fbc 05f10809   add.w      sb, r5, #8
+00118fc0 40ea0220   orr.w      r0, r0, r2, lsl #8
+00118fc4 43ea0422   orr.w      r2, r3, r4, lsl #8
+00118fc8 2c46       mov        r4, r5
+00118fca 40ea0240   orr.w      r0, r0, r2, lsl #16
+00118fce 14f8102d   ldrb       r2, [r4, #-0x10]!
+00118fd2 42ea0121   orr.w      r1, r2, r1, lsl #8
+00118fd6 a278       ldrb       r2, [r4, #2]
+00118fd8 e378       ldrb       r3, [r4, #3]
+00118fda 42ea0322   orr.w      r2, r2, r3, lsl #8
+00118fde 41ea0241   orr.w      r1, r1, r2, lsl #16
+00118fe2 461a       subs       r6, r0, r1
+00118fe4 b046       mov        r8, r6
+00118fe6 b345       cmp        fp, r6
+00118fe8 38bf       it         lo
+00118fea d846       movlo      r8, fp
+00118fec 15f80f0c   ldrb       r0, [r5, #-0xf]
+00118ff0 2178       ldrb       r1, [r4]
+00118ff2 a278       ldrb       r2, [r4, #2]
+00118ff4 e378       ldrb       r3, [r4, #3]
+00118ff6 cdf800c0   str.w      ip, [sp]
+00118ffa 41ea0020   orr.w      r0, r1, r0, lsl #8
+00118ffe 42ea0321   orr.w      r1, r2, r3, lsl #8
+00119002 4246       mov        r2, r8
+00119004 40ea0140   orr.w      r0, r0, r1, lsl #16
+00119008 09eb0001   add.w      r1, sb, r0
+0011900c 6046       mov        r0, ip
+0011900e 00f7a1f9   bl         #0x19354
+00119012 b345       cmp        fp, r6
+00119014 15f80f0c   ldrb       r0, [r5, #-0xf]
+00119018 95f800c0   ldrb.w     ip, [r5]
+0011901c 95f801e0   ldrb.w     lr, [r5, #1]
+00119020 ab78       ldrb       r3, [r5, #2]
+00119022 2678       ldrb       r6, [r4]
+00119024 a178       ldrb       r1, [r4, #2]
+00119026 e278       ldrb       r2, [r4, #3]
+00119028 41ea0221   orr.w      r1, r1, r2, lsl #8
+0011902c 46ea0020   orr.w      r0, r6, r0, lsl #8
+00119030 4cea0e22   orr.w      r2, ip, lr, lsl #8
+00119034 40ea0140   orr.w      r0, r0, r1, lsl #16
+00119038 e978       ldrb       r1, [r5, #3]
+0011903a 4044       add        r0, r8
+0011903c 43ea0121   orr.w      r1, r3, r1, lsl #8
+00119040 42ea0141   orr.w      r1, r2, r1, lsl #16
+00119044 b0fbf1f2   udiv       r2, r0, r1
+00119048 02fb1100   mls        r0, r2, r1, r0
+0011904c 4fea1041   lsr.w      r1, r0, #0x10
+00119050 2070       strb       r0, [r4]
+00119052 a170       strb       r1, [r4, #2]
+00119054 4fea1061   lsr.w      r1, r0, #0x18
+00119058 4fea1020   lsr.w      r0, r0, #8
+0011905c e170       strb       r1, [r4, #3]
+0011905e 05f80f0c   strb       r0, [r5, #-0xf]
+00119062 0bd9       bls        #0x11907c
+00119064 0098       ldr        r0, [sp]
+00119066 abeb0805   sub.w      r5, fp, r8
+0011906a 4946       mov        r1, sb
+0011906c 2a46       mov        r2, r5
+0011906e 4044       add        r0, r8
+00119070 00f770f9   bl         #0x19354
+00119074 0af8045f   strb       r5, [sl, #4]!
+00119078 b6f05cf9   bl         #0x1cf334
+0011907c b3f0c8bd   b.w        #0x1ccc10
+
+## S1: Admission failure and SET/GET submitted counters
+Source rkof.bin; file [0x11891a, 0x1189f2); sha256 7bfe87b3da345312cca01fdf05e0560089bba444889c2fa1ca594db71c070dea
+
+0011891a 2546       mov        r5, r4
+0011891c 06f11401   add.w      r1, r6, #0x14
+00118920 6379       ldrb       r3, [r4, #5]
+00118922 15f8046f   ldrb       r6, [r5, #4]!
+00118926 46ea0323   orr.w      r3, r6, r3, lsl #8
+0011892a ae78       ldrb       r6, [r5, #2]
+0011892c ed78       ldrb       r5, [r5, #3]
+0011892e 46ea0525   orr.w      r5, r6, r5, lsl #8
+00118932 43ea0543   orr.w      r3, r3, r5, lsl #16
+00118936 c01a       subs       r0, r0, r3
+00118938 2346       mov        r3, r4
+0011893a 38bf       it         lo
+0011893c 1044       addlo      r0, r2
+0011893e c043       mvns       r0, r0
+00118940 0244       add        r2, r0
+00118942 f246       mov        sl, lr
+00118944 b4f038fa   bl         #0x1ccdb8
+00118948 d646       mov        lr, sl
+0011894a 8445       cmp        ip, r0
+0011894c 21d2       bhs        #0x118992
+0011894e 2046       mov        r0, r4
+00118950 2346       mov        r3, r4
+00118952 10f810cf   ldrb       ip, [r0, #0x10]!
+00118956 90f802e0   ldrb.w     lr, [r0, #2]
+0011895a 90f80390   ldrb.w     sb, [r0, #3]
+0011895e 94f811b0   ldrb.w     fp, [r4, #0x11]
+00118962 13f80c5f   ldrb       r5, [r3, #0xc]!
+00118966 5878       ldrb       r0, [r3, #1]
+00118968 9e78       ldrb       r6, [r3, #2]
+0011896a db78       ldrb       r3, [r3, #3]
+0011896c 45ea0020   orr.w      r0, r5, r0, lsl #8
+00118970 46ea0323   orr.w      r3, r6, r3, lsl #8
+00118974 4eea0925   orr.w      r5, lr, sb, lsl #8
+00118978 57f87c9c   ldr        sb, [r7, #-0x7c]
+0011897c 57f878ec   ldr        lr, [r7, #-0x78]
+00118980 40ea0340   orr.w      r0, r0, r3, lsl #16
+00118984 4cea0b23   orr.w      r3, ip, fp, lsl #8
+00118988 43ea0543   orr.w      r3, r3, r5, lsl #16
+0011898c db43       mvns       r3, r3
+0011898e 1844       add        r0, r3
+00118990 06e0       b          #0x1189a0
+00118992 2346       mov        r3, r4
+00118994 f246       mov        sl, lr
+00118996 b4f00ffa   bl         #0x1ccdb8
+0011899a d646       mov        lr, sl
+0011899c aceb0000   sub.w      r0, ip, r0
+001189a0 8a42       cmp        r2, r1
+001189a2 01d3       blo        #0x1189a8
+001189a4 0a28       cmp        r0, #0xa
+001189a6 14d3       blo        #0x1189d2
+001189a8 def84c00   ldr.w      r0, [lr, #0x4c]
+001189ac a7f17404   sub.w      r4, r7, #0x74
+001189b0 0130       adds       r0, #1
+001189b2 38bf       it         lo
+001189b4 cef84c00   strlo.w    r0, [lr, #0x4c]
+001189b8 b4f0e9f8   bl         #0x1ccb8e
+001189bc 6f48       ldr        r0, [pc, #0x1bc] ; pool 0x118b7c = 0x2012e2b1
+001189be b3f086ff   bl         #0x1cc8ce
+001189c2 57f8840c   ldr        r0, [r7, #-0x84]
+001189c6 a4f02bf8   bl         #0x1bca20
+001189ca 57f8806c   ldr        r6, [r7, #-0x80]
+001189ce 0324       movs       r4, #3
+001189d0 b7e0       b          #0x118b42
+001189d2 5feac970   lsls.w     r0, sb, #0x1f
+001189d6 06d1       bne        #0x1189e6
+001189d8 def82800   ldr.w      r0, [lr, #0x28]
+001189dc 0130       adds       r0, #1
+001189de 38bf       it         lo
+001189e0 cef82800   strlo.w    r0, [lr, #0x28]
+001189e4 05e0       b          #0x1189f2
+001189e6 def82c00   ldr.w      r0, [lr, #0x2c]
+001189ea 0130       adds       r0, #1
+001189ec 38bf       it         lo
+001189ee cef82c00   strlo.w    r0, [lr, #0x2c]
+
+## S2: SET submitted, wait timeout, completions and errors
+Source rkof.bin; file [0x118be0, 0x118c28); sha256 bc6c04a3ec42d06361d5b26266fa6c52bc914da7891901e2e169707755cdf63d
+
+00118be0 3046       mov        r0, r6
+00118be2 8021       movs       r1, #0x80
+00118be4 4a46       mov        r2, sb
+00118be6 2b46       mov        r3, r5
+00118be8 fff7d6fd   bl         #0x118798
+00118bec 28b1       cbz        r0, #0x118bfa
+00118bee 306c       ldr        r0, [r6, #0x40]
+00118bf0 5446       mov        r4, sl
+00118bf2 0130       adds       r0, #1
+00118bf4 38bf       it         lo
+00118bf6 3064       strlo      r0, [r6, #0x40]
+00118bf8 3ce0       b          #0x118c74
+00118bfa 254c       ldr        r4, [pc, #0x94] ; pool 0x118c90 = 0x20114d34
+00118bfc 204a       ldr        r2, [pc, #0x80] ; pool 0x118c80 = 0xf4240
+00118bfe 0023       movs       r3, #0
+00118c00 2046       mov        r0, r4
+00118c02 a3f01bfa   bl         #0x1bc03c
+00118c06 1f49       ldr        r1, [pc, #0x7c] ; pool 0x118c84 = 0x8000000f
+00118c08 8842       cmp        r0, r1
+00118c0a 06d1       bne        #0x118c1a
+00118c0c b06b       ldr        r0, [r6, #0x38]
+00118c0e 0af11904   add.w      r4, sl, #0x19
+00118c12 0130       adds       r0, #1
+00118c14 38bf       it         lo
+00118c16 b063       strlo      r0, [r6, #0x38]
+00118c18 2ce0       b          #0x118c74
+00118c1a 306b       ldr        r0, [r6, #0x30]
+00118c1c 0130       adds       r0, #1
+00118c1e 38bf       it         lo
+00118c20 3063       strlo      r0, [r6, #0x30]
+00118c22 e468       ldr        r4, [r4, #0xc]
+00118c24 2cb3       cbz        r4, #0x118c72
+00118c26 306c       ldr        r0, [r6, #0x40]
+
+## S3: GET submission errors
+Source rkof.bin; file [0x118cee, 0x118d04); sha256 61f9eb2186671865c649be9415c8fef85401e7e36077eea2229dcddd7cb7601b
+
+00118cee 2046       mov        r0, r4
+00118cf0 8121       movs       r1, #0x81
+00118cf2 0123       movs       r3, #1
+00118cf4 fff750fd   bl         #0x118798
+00118cf8 d8b1       cbz        r0, #0x118d32
+00118cfa 606c       ldr        r0, [r4, #0x44]
+00118cfc 0130       adds       r0, #1
+00118cfe 38bf       it         lo
+00118d00 6064       strlo      r0, [r4, #0x44]
+00118d02 3de0       b          #0x118d80
+
+## S4: GET wait timeout, completions and errors
+Source rkof.bin; file [0x118d32, 0x118d80); sha256 d6fa910713df887b447f0762d821a4d3a1c23d7c4bc8103491d3009e8e4ba7d5
+
+00118d32 7349       ldr        r1, [pc, #0x1cc] ; pool 0x118f00 = 0x2007502c
+00118d34 6b4a       ldr        r2, [pc, #0x1ac] ; pool 0x118ee4 = 0xf4240
+00118d36 2846       mov        r0, r5
+00118d38 0023       movs       r3, #0
+00118d3a 0d46       mov        r5, r1
+00118d3c a0f090fe   bl         #0x1b9a60
+00118d40 6949       ldr        r1, [pc, #0x1a4] ; pool 0x118ee8 = 0x8000000f
+00118d42 8842       cmp        r0, r1
+00118d44 05d1       bne        #0x118d52
+00118d46 e06b       ldr        r0, [r4, #0x3c]
+00118d48 1936       adds       r6, #0x19
+00118d4a 0130       adds       r0, #1
+00118d4c 38bf       it         lo
+00118d4e e063       strlo      r0, [r4, #0x3c]
+00118d50 16e0       b          #0x118d80
+00118d52 606b       ldr        r0, [r4, #0x34]
+00118d54 0130       adds       r0, #1
+00118d56 38bf       it         lo
+00118d58 6063       strlo      r0, [r4, #0x34]
+00118d5a a888       ldrh       r0, [r5, #4]
+00118d5c 6988       ldrh       r1, [r5, #2]
+00118d5e 51ea0046   orrs.w     r6, r1, r0, lsl #16
+00118d62 cad1       bne        #0x118cfa
+00118d64 d9f80000   ldr.w      r0, [sb]
+00118d68 2a88       ldrh       r2, [r5]
+00118d6a 9042       cmp        r0, r2
+00118d6c 3cbf       itt        lo
+00118d6e 2880       strhlo     r0, [r5]
+00118d70 0246       movlo      r2, r0
+00118d72 5046       mov        r0, sl
+00118d74 c9f80020   str.w      r2, [sb]
+00118d78 a91d       adds       r1, r5, #6
+00118d7a 00f7ebfa   bl         #0x19354
+00118d7e 0026       movs       r6, #0
+
+## S5: Matching-node input counter before callback availability check
+Source rkof.bin; file [0x11863c, 0x118662); sha256 326d77e5c9953a3d0b757d527c05d9c66a420f189fbe9f48c2e46d7e6ae3d63d
+
+0011863c 95f80590   ldrb.w     sb, [r5, #5]
+00118640 3248       ldr        r0, [pc, #0xc8] ; pool 0x11870c = 0x20001d48
+00118642 a4f03dfe   bl         #0x1bd2c0
+00118646 8046       mov        r8, r0
+00118648 4846       mov        r0, sb
+0011864a 0291       str        r1, [sp, #8]
+0011864c 01f036ff   bl         #0x11a4bc
+00118650 0028       cmp        r0, #0
+00118652 94d0       beq        #0x11857e
+00118654 816c       ldr        r1, [r0, #0x48]
+00118656 0131       adds       r1, #1
+00118658 38bf       it         lo
+0011865a 8164       strlo      r1, [r0, #0x48]
+0011865c 8068       ldr        r0, [r0, #8]
+0011865e 0028       cmp        r0, #0
+00118660 8dd0       beq        #0x11857e
+
+## S6: Explicit SET81 clear branch, separate from GET
+Source rkof.bin; file [0x118c2a, 0x118c50); sha256 4b5848bdded47005f5effdc0a080d1d5dbd4d6defe61c2ebc01eb05b41743451
+
+00118c2a 062d       cmp        r5, #6
+00118c2c 1cd1       bne        #0x118c68
+00118c2e 1749       ldr        r1, [pc, #0x5c] ; pool 0x118c8c = 0x251dca 'CLEAR'
+00118c30 09f10100   add.w      r0, sb, #1
+00118c34 b9f03df9   bl         #0x1d1eb2
+00118c38 b0b9       cbnz       r0, #0x118c68
+00118c3a 1548       ldr        r0, [pc, #0x54] ; pool 0x118c90 = 0x20114d34
+00118c3c 2c30       adds       r0, #0x2c
+00118c3e 0468       ldr        r4, [r0]
+00118c40 84b1       cbz        r4, #0x118c64
+00118c42 04f12800   add.w      r0, r4, #0x28
+00118c46 b2f05dfb   bl         #0x1cb304
+00118c4a 04f15400   add.w      r0, r4, #0x54
+00118c4e f6e7       b          #0x118c3e
+
+## S7: Pending producer count unpack helper
+Source rkof.bin; file [0x1ccdb8, 0x1ccde4); sha256 6036ff9ea20509a4ed867bd010cee7f15db0943fcfe843f6990b62b16044db4d
+
+001ccdb8 607b       ldrb       r0, [r4, #0xd]
+001ccdba 13f80c5f   ldrb       r5, [r3, #0xc]!
+001ccdbe 45ea0020   orr.w      r0, r5, r0, lsl #8
+001ccdc2 9d78       ldrb       r5, [r3, #2]
+001ccdc4 db78       ldrb       r3, [r3, #3]
+001ccdc6 45ea0323   orr.w      r3, r5, r3, lsl #8
+001ccdca 40ea034c   orr.w      ip, r0, r3, lsl #16
+001ccdce 2346       mov        r3, r4
+001ccdd0 13f8105f   ldrb       r5, [r3, #0x10]!
+001ccdd4 5e78       ldrb       r6, [r3, #1]
+001ccdd6 9878       ldrb       r0, [r3, #2]
+001ccdd8 db78       ldrb       r3, [r3, #3]
+001ccdda 45ea0625   orr.w      r5, r5, r6, lsl #8
+001ccdde 40ea0320   orr.w      r0, r0, r3, lsl #8
+001ccde2 45ea       .byte      0x45, 0xea
+
+## P1: AFKHIDTransport and AFKHIDBTTransport type information
+Source rkof.bin; file [0x26d6b0, 0x26d6c8); sha256 c5111b69dffd0a15cb81d1f9b38d8e23211738ab5dc81dfb3c5f9fc1babc0764
+
+0026d6b0  8c 6d 25 00 00 00 00 00 00 00 00 00 c7 6d 25 00
+0026d6c0  00 00 00 00 00 00 00 00
+
+## R1: Native descriptor producer sets ID and table-derived name
+Source rtpf.bin; file [0x15698, 0x156ee); sha256 928974c4eb63df5a253e6528851d108283551df9473c09b61dbfd39315ab7f33
+
+00015698 f0b5       push       {r4, r5, r6, r7, lr}
+0001569a 03af       add        r7, sp, #0xc
+0001569c 2de90007   push.w     {r8, sb, sl}
+000156a0 9ab0       sub        sp, #0x68
+000156a2 0c46       mov        r4, r1
+000156a4 0546       mov        r5, r0
+000156a6 6846       mov        r0, sp
+000156a8 0021       movs       r1, #0
+000156aa 4022       movs       r2, #0x40
+000156ac 19f002ff   bl         #0x2f4b4
+000156b0 a7f11900   sub.w      r0, r7, #0x19
+000156b4 a7f12e06   sub.w      r6, r7, #0x2e
+000156b8 4ff00109   mov.w      sb, #1
+000156bc 0021       movs       r1, #0
+000156be 1522       movs       r2, #0x15
+000156c0 4ff0150a   mov.w      sl, #0x15
+000156c4 0090       str        r0, [sp]
+000156c6 f020       movs       r0, #0xf0
+000156c8 cdf80490   str.w      sb, [sp, #4]
+000156cc 07f8190c   strb       r0, [r7, #-0x19]
+000156d0 19f051fe   bl         #0x2f376
+000156d4 27f82e9c   strh       sb, [r7, #-0x2e]
+000156d8 07f82c5c   strb       r5, [r7, #-0x2c]
+000156dc 1021       movs       r1, #0x10
+000156de 2b48       ldr        r0, [pc, #0xac] ; pool 0x1578c = 0x312b0
+000156e0 00ebc500   add.w      r0, r0, r5, lsl #3
+000156e4 4368       ldr        r3, [r0, #4]
+000156e6 2a4a       ldr        r2, [pc, #0xa8] ; pool 0x15790 = 0x358d0
+000156e8 f01c       adds       r0, r6, #3
+000156ea f4f728fa   bl         #0x9b3e
+
+## R2: Native ID/name table
+Source rtpf.bin; file [0x312b0, 0x31300); sha256 0f89c354983f5431ba54195e2f69028ef89e632f6b252ca7f382059504dc7d7e
+
+000312b0  00 00 00 00 b2 6a 03 00 01 00 00 00 fa 65 03 00
+000312c0  02 00 00 00 6d 68 03 00 03 00 00 00 0c 58 03 00
+000312d0  04 00 00 00 37 67 03 00 05 00 00 00 71 68 03 00
+000312e0  06 00 00 00 5a 58 03 00 07 00 00 00 c8 6a 03 00
+000312f0  08 00 00 00 c4 6a 03 00 09 00 00 00 2c 66 03 00
+
+## R3: Normal registration validates ID and rejects registration errors
+Source rtpf.bin; file [0x15870, 0x158ec); sha256 f656477a0d7154a6eff46614a4a889ee673195966e5cc7fa7909ad7d65b10f8a
+
+00015870 f0b5       push       {r4, r5, r6, r7, lr}
+00015872 03af       add        r7, sp, #0xc
+00015874 4df804bd   str        fp, [sp, #-0x4]!
+00015878 0c46       mov        r4, r1
+0001587a 0546       mov        r5, r0
+0001587c 00f022f8   bl         #0x158c4
+00015880 90b1       cbz        r0, #0x158a8
+00015882 6069       ldr        r0, [r4, #0x14]
+00015884 80b1       cbz        r0, #0x158a8
+00015886 0e49       ldr        r1, [pc, #0x38] ; pool 0x158c0 = 0x20a0370c
+00015888 05eb8500   add.w      r0, r5, r5, lsl #2
+0001588c 2822       movs       r2, #0x28
+0001588e 01ebc006   add.w      r6, r1, r0, lsl #3
+00015892 2146       mov        r1, r4
+00015894 19f03eff   bl         #0x2f714
+00015898 06f11401   add.w      r1, r6, #0x14
+0001589c 2846       mov        r0, r5
+0001589e 03f065f9   bl         #0x18b6c
+000158a2 20b1       cbz        r0, #0x158ae
+000158a4 0120       movs       r0, #1
+000158a6 00e0       b          #0x158aa
+000158a8 0220       movs       r0, #2
+000158aa 19f0fcba   b.w        #0x2eea6
+000158ae 2846       mov        r0, r5
+000158b0 2146       mov        r1, r4
+000158b2 5df804bb   ldr        fp, [sp], #4
+000158b6 bde8f040   pop.w      {r4, r5, r6, r7, lr}
+000158ba fff7edbe   b.w        #0x15698
+000158be 00bf       nop
+000158c0 0c37       adds       r7, #0xc
+000158c2 a020       movs       r0, #0xa0
+000158c4 084a       ldr        r2, [pc, #0x20] ; pool 0x158e8 = 0x312b0
+000158c6 0021       movs       r1, #0
+000158c8 0a29       cmp        r1, #0xa
+000158ca 06d0       beq        #0x158da
+000158cc 52f83130   ldr.w      r3, [r2, r1, lsl #3]
+000158d0 0131       adds       r1, #1
+000158d2 8342       cmp        r3, r0
+000158d4 f8d1       bne        #0x158c8
+000158d6 0139       subs       r1, #1
+000158d8 00e0       b          #0x158dc
+000158da 0a21       movs       r1, #0xa
+000158dc 0020       movs       r0, #0
+000158de 0a29       cmp        r1, #0xa
+000158e0 38bf       it         lo
+000158e2 0120       movlo      r0, #1
+000158e4 7047       bx         lr
+000158e6 00bf       nop
+000158e8 b012       asrs       r0, r6, #0xa
+000158ea 0300       movs       r3, r0
+
+## R4: Native dispatch registration refuses an already registered ID
+Source rtpf.bin; file [0x18b6c, 0x18bb0); sha256 888c28ddaa3fdc39062ad7d0d7dbc652679463644b33487820cb1c6548159761
+
+00018b6c 10b5       push       {r4, lr}
+00018b6e 0e4a       ldr        r2, [pc, #0x38] ; pool 0x18ba8 = 0x20a0a208
+00018b70 6ff0af04   mvn        r4, #0xaf
+00018b74 14f11003   adds.w     r3, r4, #0x10
+00018b78 04bf       itt        eq
+00018b7a 0320       moveq      r0, #3
+00018b7c 10bd       popeq      {r4, pc}
+00018b7e 1444       add        r4, r2
+00018b80 94f8b040   ldrb.w     r4, [r4, #0xb0]
+00018b84 8442       cmp        r4, r0
+00018b86 04bf       itt        eq
+00018b88 0420       moveq      r0, #4
+00018b8a 10bd       popeq      {r4, pc}
+00018b8c ff2c       cmp        r4, #0xff
+00018b8e 1c46       mov        r4, r3
+00018b90 f0d1       bne        #0x18b74
+00018b92 1a44       add        r2, r3
+00018b94 c2f8ac10   str.w      r1, [r2, #0xac]
+00018b98 0449       ldr        r1, [pc, #0x10] ; pool 0x18bac = 0x1560d
+00018b9a 82f8a000   strb.w     r0, [r2, #0xa0]
+00018b9e 0020       movs       r0, #0
+00018ba0 c2f8a810   str.w      r1, [r2, #0xa8]
+00018ba4 10bd       pop        {r4, pc}
+00018ba6 00bf       nop
+00018ba8 08a2       adr        r2, #0x20
+00018baa a020       movs       r0, #0xa0
+00018bac 0d56       ldrsb      r5, [r1, r0]
+00018bae 0100       movs       r1, r0
+
+## R5: Separate comm ID0 descriptor publication
+Source rtpf.bin; file [0x2e2d0, 0x2e2de); sha256 61e1ede2dd6cd21e9274cdfefe602306ecaaaa1786d89bd7cdf23e31e62f0efa
+
+0002e2d0 b349       ldr        r1, [pc, #0x2cc] ; pool 0x2e5a0 = 0x20a01f48
+0002e2d2 0020       movs       r0, #0
+0002e2d4 e7f7e0f9   bl         #0x15698
+0002e2d8 0028       cmp        r0, #0
+0002e2da 40f03383   bne.w      #0x2e944
+
+## R6: Shared-pointer mailbox packet uses channel index
+Source rtpf.bin; file [0x185cc, 0x185d6); sha256 34be3c0251c42c63be72078c6091a86ca52ce63edf9c12b7e0429bd6718df650
+
+000185cc 0904       lsls       r1, r1, #0x10
+000185ce 1346       mov        r3, r2
+000185d0 8a1c       adds       r2, r1, #2
+000185d2 fef79ab8   b.w        #0x1670a
+
+## R7: Publish RTP-to-RKOF ring as index0 and RKOF-to-RTP ring as index1
+Source rtpf.bin; file [0x18654, 0x18690); sha256 79014dc8d88536343fa090d97b7c017a66c8ebe082b87218494d39ba7da736dd
+
+00018654 80b5       push       {r7, lr}
+00018656 6f46       mov        r7, sp
+00018658 88b0       sub        sp, #0x20
+0001865a 4e48       ldr        r0, [pc, #0x138] ; pool 0x18794 = 0x20a09dd4
+0001865c 0068       ldr        r0, [r0]
+0001865e 06a9       add        r1, sp, #0x18
+00018660 fcf762f8   bl         #0x14728
+00018664 069a       ldr        r2, [sp, #0x18]
+00018666 2020       movs       r0, #0x20
+00018668 0021       movs       r1, #0
+0001866a fff7afff   bl         #0x185cc
+0001866e 4a48       ldr        r0, [pc, #0x128] ; pool 0x18798 = 0x20a00d28
+00018670 0df11009   add.w      sb, sp, #0x10
+00018674 4946       mov        r1, sb
+00018676 0068       ldr        r0, [r0]
+00018678 fcf756f8   bl         #0x14728
+0001867c 049a       ldr        r2, [sp, #0x10]
+0001867e 2020       movs       r0, #0x20
+00018680 0121       movs       r1, #1
+00018682 fff7a3ff   bl         #0x185cc
+00018686 2020       movs       r0, #0x20
+00018688 0822       movs       r2, #8
+0001868a 0023       movs       r3, #0
+0001868c fef73df8   bl         #0x1670a
+
+## R8: Default RKOF-to-RTP ring reset and 1504-byte capacity
+Source rtpf.bin; file [0x2d2f4, 0x2d312); sha256 e96ba76188f403f652525db6f95ebebc891fe2d3527a9d0cefd99e3d0aee8653
+
+0002d2f4 6348       ldr        r0, [pc, #0x18c] ; pool 0x2d484 = 0x20a00d28
+0002d2f6 0168       ldr        r1, [r0]
+0002d2f8 6348       ldr        r0, [pc, #0x18c] ; pool 0x2d488 = 0x20a097d8
+0002d2fa 8142       cmp        r1, r0
+0002d2fc 09d1       bne        #0x2d312
+0002d2fe 0021       movs       r1, #0
+0002d300 4ff4bc62   mov.w      r2, #0x5e0
+0002d304 4160       str        r1, [r0, #4]
+0002d306 0160       str        r1, [r0]
+0002d308 c160       str        r1, [r0, #0xc]
+0002d30a 8160       str        r1, [r0, #8]
+0002d30c 8161       str        r1, [r0, #0x18]
+0002d30e 4261       str        r2, [r0, #0x14]
+0002d310 0161       str        r1, [r0, #0x10]
+
+## R9: RTP-to-RKOF ring reset and 32740-byte capacity
+Source rtpf.bin; file [0x2d350, 0x2d384); sha256 4f922780823befe4378bc9c31dc3f8d6aa9938619715f797f097ba7cf81b90e2
+
+0002d350 524c       ldr        r4, [pc, #0x148] ; pool 0x2d49c = 0x20a0a2a8
+0002d352 c4f804a0   str.w      sl, [r4, #4]
+0002d356 c4f800a0   str.w      sl, [r4]
+0002d35a c4f80ca0   str.w      sl, [r4, #0xc]
+0002d35e c4f808a0   str.w      sl, [r4, #8]
+0002d362 c4f818a0   str.w      sl, [r4, #0x18]
+0002d366 0c98       ldr        r0, [sp, #0x30]
+0002d368 0e99       ldr        r1, [sp, #0x38]
+0002d36a 80f82060   strb.w     r6, [r0, #0x20]
+0002d36e 0677       strb       r6, [r0, #0x1c]
+0002d370 47f6e470   movw       r0, #0x7fe4
+0002d374 6061       str        r0, [r4, #0x14]
+0002d376 c860       str        r0, [r1, #0xc]
+0002d378 4948       ldr        r0, [pc, #0x124] ; pool 0x2d4a0 = 0x20a122c4
+0002d37a 4069       ldr        r0, [r0, #0x14]
+0002d37c 4861       str        r0, [r1, #0x14]
+0002d37e 0820       movs       r0, #8
+0002d380 c4f810a0   str.w      sl, [r4, #0x10]
+
+## R10: Assign RTP-to-RKOF shared-ring pointer
+Source rtpf.bin; file [0x2d3a2, 0x2d3b2); sha256 e109eb10f8c1f5429cbed36b4c7e2843dee5973d5a6489a813a080cfa95a2ce7
+
+0002d3a2 0022       movs       r2, #0
+0002d3a4 4048       ldr        r0, [pc, #0x100] ; pool 0x2d4a8 = 0x20a09dd4
+0002d3a6 cdf80480   str.w      r8, [sp, #4]
+0002d3aa 0460       str        r4, [r0]
+0002d3ac 4ff40060   mov.w      r0, #0x800
+0002d3b0 0090       str        r0, [sp]
+
+## R11: RTP reader cursor wrap for RKOF-to-RTP ring
+Source rtpf.bin; file [0x1881c, 0x18872); sha256 f688a109e38128d079472079cb28297d5746692e57347ac7fa4665681cc8b51a
+
+0001881c d5f800a0   ldr.w      sl, [r5]
+00018820 daf80400   ldr.w      r0, [sl, #4]
+00018824 daf81410   ldr.w      r1, [sl, #0x14]
+00018828 0af11c04   add.w      r4, sl, #0x1c
+0001882c a1eb0009   sub.w      sb, r1, r0
+00018830 4e46       mov        r6, sb
+00018832 c845       cmp        r8, sb
+00018834 38bf       it         lo
+00018836 4646       movlo      r6, r8
+00018838 daf80400   ldr.w      r0, [sl, #4]
+0001883c 3246       mov        r2, r6
+0001883e 2118       adds       r1, r4, r0
+00018840 0698       ldr        r0, [sp, #0x18]
+00018842 e7f749fe   bl         #0x4d8
+00018846 c845       cmp        r8, sb
+00018848 daf80400   ldr.w      r0, [sl, #4]
+0001884c daf81410   ldr.w      r1, [sl, #0x14]
+00018850 3044       add        r0, r6
+00018852 b0fbf1f2   udiv       r2, r0, r1
+00018856 02fb1100   mls        r0, r2, r1, r0
+0001885a caf80400   str.w      r0, [sl, #4]
+0001885e 08d9       bls        #0x18872
+00018860 0698       ldr        r0, [sp, #0x18]
+00018862 2146       mov        r1, r4
+00018864 3044       add        r0, r6
+00018866 a8eb0606   sub.w      r6, r8, r6
+0001886a 16f04aff   bl         #0x2f702
+0001886e caf80460   str.w      r6, [sl, #4]
+
+## R12: RTP committed writer and high-water update
+Source rtpf.bin; file [0x18ae8, 0x18b1c); sha256 d3588304a02223148f4fda2d5deeda4a3fe1b06d49ff691d0c3693238bdf16fa
+
+00018ae8 57f8600c   ldr        r0, [r7, #-0x60]
+00018aec 57f8581c   ldr        r1, [r7, #-0x58]
+00018af0 002e       cmp        r6, #0
+00018af2 08bf       it         eq
+00018af4 0146       moveq      r1, r0
+00018af6 0868       ldr        r0, [r1]
+00018af8 2860       str        r0, [r5]
+00018afa e068       ldr        r0, [r4, #0xc]
+00018afc 00f10100   add.w      r0, r0, #1
+00018b00 e060       str        r0, [r4, #0xc]
+00018b02 57f84c4c   ldr        r4, [r7, #-0x4c]
+00018b06 57f8500c   ldr        r0, [r7, #-0x50]
+00018b0a 08bf       it         eq
+00018b0c 0446       moveq      r4, r0
+00018b0e 2846       mov        r0, r5
+00018b10 00f07bf8   bl         #0x18c0a
+00018b14 a169       ldr        r1, [r4, #0x18]
+00018b16 8842       cmp        r0, r1
+00018b18 88bf       it         hi
+00018b1a a061       strhi      r0, [r4, #0x18]
+
+## R13: RTP provisional writer and occupancy getter
+Source rtpf.bin; file [0x18bb0, 0x18c1c); sha256 43c00bc1db77347c2fd5bdcef1bfb4757f0b44d101926719c52c240a7d67c30e
+
+00018bb0 52b3       cbz        r2, #0x18c08
+00018bb2 f0b5       push       {r4, r5, r6, r7, lr}
+00018bb4 03af       add        r7, sp, #0xc
+00018bb6 2de9800f   push.w     {r7, r8, sb, sl, fp}
+00018bba d0f808a0   ldr.w      sl, [r0, #8]
+00018bbe d0f814b0   ldr.w      fp, [r0, #0x14]
+00018bc2 0446       mov        r4, r0
+00018bc4 1546       mov        r5, r2
+00018bc6 8946       mov        sb, r1
+00018bc8 abeb0a08   sub.w      r8, fp, sl
+00018bcc 4245       cmp        r2, r8
+00018bce 4646       mov        r6, r8
+00018bd0 38bf       it         lo
+00018bd2 1646       movlo      r6, r2
+00018bd4 1c30       adds       r0, #0x1c
+00018bd6 3246       mov        r2, r6
+00018bd8 0090       str        r0, [sp]
+00018bda 5044       add        r0, sl
+00018bdc e7f77cfc   bl         #0x4d8
+00018be0 06eb0a00   add.w      r0, r6, sl
+00018be4 4545       cmp        r5, r8
+00018be6 b0fbfbf1   udiv       r1, r0, fp
+00018bea 01fb1b00   mls        r0, r1, fp, r0
+00018bee a060       str        r0, [r4, #8]
+00018bf0 06d9       bls        #0x18c00
+00018bf2 ad1b       subs       r5, r5, r6
+00018bf4 0098       ldr        r0, [sp]
+00018bf6 09eb0601   add.w      r1, sb, r6
+00018bfa 16f0fbfa   bl         #0x2f1f4
+00018bfe a560       str        r5, [r4, #8]
+00018c00 bde8080f   pop.w      {r3, r8, sb, sl, fp}
+00018c04 bde8f040   pop.w      {r4, r5, r6, r7, lr}
+00018c08 7047       bx         lr
+00018c0a 0168       ldr        r1, [r0]
+00018c0c 4268       ldr        r2, [r0, #4]
+00018c0e 9142       cmp        r1, r2
+00018c10 2fbf       iteee      hs
+00018c12 881a       subhs      r0, r1, r2
+00018c14 891a       sublo      r1, r1, r2
+00018c16 4069       ldrlo      r0, [r0, #0x14]
+00018c18 0844       addlo      r0, r1
+00018c1a 7047       bx         lr
+
+## R14: Default pointer to RKOF-to-RTP ring
+Source rtpf.bin; file [0x38d28, 0x38d2c); sha256 183ad1ca8c902764166ff8b7185a0c163762befb933c6999650b3ebbee89e8f5
+
+00038d28  d8 97 a0 20
+
+## PUB8: Normal native service 8 registration call
+Source rtpf.bin; file [0x2d74c, 0x2d752); sha256 30240d8cbe4b533591da665861d2c833d1923d9f963475b525299c595acf72a9
+
+0002d74c 0820       movs       r0, #8
+0002d74e e8f78ff8   bl         #0x15870
+
+## PUB7: Normal native service 7 registration call
+Source rtpf.bin; file [0x2d834, 0x2d83a); sha256 3e3c691dc0b26816db2715e0d2ebb3c43348e6b8edaa81b1a16d606dedbdb432
+
+0002d834 0720       movs       r0, #7
+0002d836 e8f71bf8   bl         #0x15870
+
+## PUB4: Normal native service 4 registration call
+Source rtpf.bin; file [0x2da32, 0x2da38); sha256 13506619407a355abac957c324e622fb19f320d9bf244954d0904bf03973d226
+
+0002da32 0420       movs       r0, #4
+0002da34 e7f71cff   bl         #0x15870
+
+## PUB5: Normal native service 5 registration call
+Source rtpf.bin; file [0x2dc04, 0x2dc0c); sha256 c63310553d82c794de1eaaa09a46f86a8551b5f3aa29619e15b166eed0e76ec7
+
+0002dc04 0520       movs       r0, #5
+0002dc06 ec66       str        r4, [r5, #0x6c]
+0002dc08 e7f732fe   bl         #0x15870
+
+## PUB1: Normal native service 1 registration call
+Source rtpf.bin; file [0x2e102, 0x2e108); sha256 1eaf1f10b24885682eb162f8833162128c439befe019cc88479d6990f82c73d6
+
+0002e102 0120       movs       r0, #1
+0002e104 e7f7b4fb   bl         #0x15870
+
+## PUB2: Normal native service 2 registration call
+Source rtpf.bin; file [0x2e2a0, 0x2e2a8); sha256 9cf9dbf241cfc6d093aedf0776a2db973f5d5ed5d0ad47cf88d36da2a92b838f
+
+0002e2a0 0220       movs       r0, #2
+0002e2a2 2946       mov        r1, r5
+0002e2a4 e7f7e4fa   bl         #0x15870
+
+## PUB3: Normal native service 3 registration call
+Source rtpf.bin; file [0x2e374, 0x2e37a); sha256 0e932187a7f9c99f8a7d9c39f19ad3c1166c0bdd016ab9f9834125b5c9a92b94
+
+0002e374 0320       movs       r0, #3
+0002e376 e7f77bfa   bl         #0x15870
+
+## PUB9: Normal native service 9 registration call
+Source rtpf.bin; file [0x2e696, 0x2e69c); sha256 a5bc998b51debac40aed569da0241dd6628c3f195c574aa38507177941a31e8b
+
+0002e696 0920       movs       r0, #9
+0002e698 e7f7eaf8   bl         #0x15870

@@ -1,0 +1,603 @@
+{
+  "analysis": "231923-native-ied-diagnostics-v1",
+  "sources": {
+    "capture_sha256": "2a4b8b1f1566686a54b99e5ca4fc64a8c8bccb469d8ae778b103dbc5d36f0503",
+    "capture_bytes": 447264,
+    "previous_statistics_sha256": "662637b9e4ea378f930561dd36b24a1150d2f9d8f76eb5c6b511e55466dc89e3",
+    "firmware_sha256": "5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb",
+    "schema_sha256": "b684c2a3b393a76994987a35f3128e6b883a7497e413b74dac050934facd1eae"
+  },
+  "session": {
+    "version": "0.1.8",
+    "version_code": 9,
+    "duration_ms": 100757,
+    "records": 11887,
+    "bytes": 6918583,
+    "dropped_records": 0,
+    "state": "Stopped for export",
+    "log_error": null,
+    "host_profile": "LIBREPODS",
+    "sensor_transport": "WX",
+    "gesture_route": "BUTTON_FORWARD_05",
+    "setup_mode": "PRIME_RECONNECT"
+  },
+  "user_reported_physical_context": {
+    "source": "explicit clarification for this new capture",
+    "active_bud": "left",
+    "both_buds": "on the table",
+    "not_inferred_from_wire": true,
+    "exact_placement_timestamp_not_provided": true
+  },
+  "event_counts": {
+    "aacp": 28,
+    "bluetooth_observation": 1,
+    "connected": 2,
+    "connection_closed": 1,
+    "connection_open_requested": 2,
+    "connection_reopen_begin": 1,
+    "connection_reopen_requested": 1,
+    "connection_reopen_scheduled": 1,
+    "control": 56,
+    "device": 1,
+    "device_info": 2,
+    "diagnostic_ied": 6,
+    "diagnostic_snapshot": 4,
+    "diagnostic_state": 46,
+    "fast_connect_request": 1,
+    "gesture": 7,
+    "gesture_capture": 4,
+    "handshake": 2,
+    "packet": 2647,
+    "phone_audio_state": 1,
+    "raw_available": 29,
+    "raw_probe_requested": 1,
+    "raw_readback": 4,
+    "raw_snapshot": 4,
+    "raw_state": 12,
+    "sensor_ack": 36,
+    "sensor_report": 10,
+    "service": 20,
+    "session_end": 1,
+    "session_profile": 2,
+    "session_start": 1,
+    "status": 8,
+    "stem_edge": 22,
+    "stem_force": 2562,
+    "stem_samples": 1281,
+    "stem_touch": 2562,
+    "stop_requested": 1,
+    "wx_envelope": 2517
+  },
+  "sensor_report_inventory": [
+    {
+      "name": "analytics",
+      "report_id": 13,
+      "analytics_family_u16": null,
+      "count": 1
+    },
+    {
+      "name": "analytics",
+      "report_id": 2,
+      "analytics_family_u16": 13,
+      "count": 5
+    },
+    {
+      "name": "analytics",
+      "report_id": 2,
+      "analytics_family_u16": 8,
+      "count": 2
+    },
+    {
+      "name": "ied",
+      "report_id": 2,
+      "analytics_family_u16": null,
+      "count": 2
+    }
+  ],
+  "markers": [],
+  "service_bindings": [
+    {
+      "seq": 195,
+      "elapsed_ns": 90112224310014,
+      "session_seconds": 3.429996747,
+      "transport": "WX",
+      "service": 1,
+      "provider_generation": 6,
+      "connection_id": 2,
+      "location_id": 2,
+      "name": "drvcomm",
+      "descriptor_hex": "06e0ff09ffa10176080095018101c0",
+      "descriptor_sha256": "0e6ad4fb956d68bc2daab261359a41f6b0f8a0e1cbb888098273333ccdfa5afc",
+      "report_layouts": [
+        {
+          "kind": "input",
+          "report_id": 0,
+          "bytes_including_id": 1
+        }
+      ]
+    },
+    {
+      "seq": 208,
+      "elapsed_ns": 90112230707254,
+      "session_seconds": 3.436393987,
+      "transport": "WX",
+      "service": 3,
+      "provider_generation": 8,
+      "connection_id": 2,
+      "location_id": 2,
+      "name": "analytics",
+      "descriptor_hex": "06f0ff9501150026ff000aff00a101090285027610058102090d850d76a0028102c0",
+      "descriptor_sha256": "a94deda9e75f623d47c81e3dd1628c98233c5391406b66088fa0fe115724c821",
+      "report_layouts": [
+        {
+          "kind": "input",
+          "report_id": 2,
+          "bytes_including_id": 163
+        },
+        {
+          "kind": "input",
+          "report_id": 13,
+          "bytes_including_id": 85
+        }
+      ]
+    },
+    {
+      "seq": 222,
+      "elapsed_ns": 90112261127410,
+      "session_seconds": 3.466814143,
+      "transport": "WX",
+      "service": 7,
+      "provider_generation": 12,
+      "connection_id": 2,
+      "location_id": 2,
+      "name": "ied",
+      "descriptor_hex": "0600ff0937a101850105200a0e0395017520b1020600ff0925a1010600ff092585027630058102c0c0",
+      "descriptor_sha256": "47121bd57a15da27cd92be6dd17403cdb672eaf830ea43c2b75efdac67f4a74e",
+      "report_layouts": [
+        {
+          "kind": "feature",
+          "report_id": 1,
+          "bytes_including_id": 5
+        },
+        {
+          "kind": "input",
+          "report_id": 2,
+          "bytes_including_id": 167
+        }
+      ]
+    }
+  ],
+  "ied_state_events": [
+    {
+      "seq": 11160,
+      "elapsed_ns": 90141145868005,
+      "session_seconds": 32.351554738,
+      "transport": "WX",
+      "service": 7,
+      "provider_generation": 12,
+      "connection_id": 2,
+      "location_id": 2,
+      "raw_packet": {
+        "seq": 11158,
+        "elapsed_ns": 90141143896052,
+        "session_seconds": 32.349582785
+      },
+      "report_hex": "020401106bce7569000000006bce7569000000000202000000000000",
+      "header_timestamp_u64": 1769328235,
+      "body_timestamp_u64": 1769328235,
+      "group_u8": 2,
+      "state_code": 2,
+      "state_name": "IN_EAR_DETECT",
+      "state_hint_u8": 0
+    },
+    {
+      "seq": 11270,
+      "elapsed_ns": 90148699607881,
+      "session_seconds": 39.905294614,
+      "transport": "WX",
+      "service": 7,
+      "provider_generation": 12,
+      "connection_id": 2,
+      "location_id": 2,
+      "raw_packet": {
+        "seq": 11268,
+        "elapsed_ns": 90148699327673,
+        "session_seconds": 39.905014406
+      },
+      "report_hex": "0204011089d4e8690000000089d4e869000000000303000000000000",
+      "header_timestamp_u64": 1776866441,
+      "body_timestamp_u64": 1776866441,
+      "group_u8": 3,
+      "state_code": 3,
+      "state_name": "TABLETOP",
+      "state_hint_u8": 0
+    }
+  ],
+  "ied_collection_controller": [
+    {
+      "seq": 11372,
+      "elapsed_ns": 90158927357576,
+      "session_seconds": 50.133044309,
+      "transport": "WX",
+      "service": 7,
+      "provider_generation": 12,
+      "connection_id": 2,
+      "location_id": 2,
+      "state": "start_requested",
+      "status": null,
+      "set_acknowledgement_association": "candidate_service_only",
+      "report_candidate_seen": false,
+      "peer_application_confirmed": false,
+      "collection_baseline_known": false,
+      "cleanup_requested": null,
+      "cleanup_unconfirmed": null
+    },
+    {
+      "seq": 11377,
+      "elapsed_ns": 90158975158045,
+      "session_seconds": 50.180844778,
+      "transport": "WX",
+      "service": 7,
+      "provider_generation": 12,
+      "connection_id": 2,
+      "location_id": 2,
+      "state": "start_reply_observed",
+      "status": 0,
+      "set_acknowledgement_association": "candidate_service_only",
+      "report_candidate_seen": false,
+      "peer_application_confirmed": false,
+      "collection_baseline_known": false,
+      "cleanup_requested": null,
+      "cleanup_unconfirmed": null,
+      "raw_packet": {
+        "seq": 11374,
+        "elapsed_ns": 90158974503436,
+        "session_seconds": 50.180190169
+      }
+    },
+    {
+      "seq": 11650,
+      "elapsed_ns": 90189001093224,
+      "session_seconds": 80.206779957,
+      "transport": "WX",
+      "service": 7,
+      "provider_generation": 12,
+      "connection_id": 2,
+      "location_id": 2,
+      "state": "stop_requested",
+      "status": null,
+      "set_acknowledgement_association": "candidate_service_only",
+      "report_candidate_seen": false,
+      "peer_application_confirmed": false,
+      "collection_baseline_known": false,
+      "cleanup_requested": null,
+      "cleanup_unconfirmed": null
+    },
+    {
+      "seq": 11655,
+      "elapsed_ns": 90189053365516,
+      "session_seconds": 80.259052249,
+      "transport": "WX",
+      "service": 7,
+      "provider_generation": 12,
+      "connection_id": 2,
+      "location_id": 2,
+      "state": "stop_reply_observed",
+      "status": 0,
+      "set_acknowledgement_association": "candidate_service_only",
+      "report_candidate_seen": false,
+      "peer_application_confirmed": false,
+      "collection_baseline_known": false,
+      "cleanup_requested": null,
+      "cleanup_unconfirmed": null,
+      "raw_packet": {
+        "seq": 11652,
+        "elapsed_ns": 90189052068146,
+        "session_seconds": 80.257754879
+      }
+    },
+    {
+      "seq": 11660,
+      "elapsed_ns": 90189058720203,
+      "session_seconds": 80.264406936,
+      "transport": "WX",
+      "service": 7,
+      "provider_generation": 12,
+      "connection_id": 2,
+      "location_id": 2,
+      "state": "report_candidate",
+      "status": null,
+      "set_acknowledgement_association": "candidate_service_only",
+      "report_candidate_seen": true,
+      "peer_application_confirmed": false,
+      "collection_baseline_known": false,
+      "cleanup_requested": null,
+      "cleanup_unconfirmed": null
+    },
+    {
+      "seq": 11867,
+      "elapsed_ns": 90207742496910,
+      "session_seconds": 98.948183643,
+      "transport": "WX",
+      "service": 7,
+      "provider_generation": 12,
+      "connection_id": 2,
+      "location_id": 2,
+      "state": "cancelled",
+      "status": null,
+      "set_acknowledgement_association": "candidate_service_only",
+      "report_candidate_seen": true,
+      "peer_application_confirmed": false,
+      "collection_baseline_known": false,
+      "cleanup_requested": true,
+      "cleanup_unconfirmed": true
+    }
+  ],
+  "ied_intervals": [
+    {
+      "seq": 11659,
+      "elapsed_ns": 90189058445776,
+      "session_seconds": 80.264132509,
+      "transport": "WX",
+      "service": 3,
+      "provider_generation": 8,
+      "connection_id": 2,
+      "location_id": 2,
+      "raw_packet": {
+        "seq": 11657,
+        "elapsed_ns": 90189054184344,
+        "session_seconds": 80.259871077
+      },
+      "report_hex": "0d520000eabf460000c8c2000000000000000000eabf460000c8c244979ebf4f22a34000000000000000000000000000000000000000000000000000004843000048c3000000000000000000000000000000000000",
+      "fields": [
+        {
+          "name": "channel_a_minimum",
+          "wire_offset": 3,
+          "value": 24565.0,
+          "bits_hex": "46bfea00"
+        },
+        {
+          "name": "channel_a_maximum",
+          "wire_offset": 7,
+          "value": -100.0,
+          "bits_hex": "c2c80000"
+        },
+        {
+          "name": "channel_a_mean",
+          "wire_offset": 11,
+          "value": 0.0,
+          "bits_hex": "00000000"
+        },
+        {
+          "name": "channel_a_population_sd",
+          "wire_offset": 15,
+          "value": 0.0,
+          "bits_hex": "00000000"
+        },
+        {
+          "name": "channel_b_minimum",
+          "wire_offset": 19,
+          "value": 24565.0,
+          "bits_hex": "46bfea00"
+        },
+        {
+          "name": "channel_b_maximum",
+          "wire_offset": 23,
+          "value": -100.0,
+          "bits_hex": "c2c80000"
+        },
+        {
+          "name": "channel_b_mean",
+          "wire_offset": 27,
+          "value": -1.2389912605285645,
+          "bits_hex": "bf9e9744"
+        },
+        {
+          "name": "channel_b_population_sd",
+          "wire_offset": 31,
+          "value": 5.097938060760498,
+          "bits_hex": "40a3224f"
+        },
+        {
+          "name": "accel_axis_0_mean",
+          "wire_offset": 35,
+          "value": 0.0,
+          "bits_hex": "00000000"
+        },
+        {
+          "name": "accel_axis_0_population_sd",
+          "wire_offset": 39,
+          "value": 0.0,
+          "bits_hex": "00000000"
+        },
+        {
+          "name": "accel_axis_1_mean",
+          "wire_offset": 43,
+          "value": 0.0,
+          "bits_hex": "00000000"
+        },
+        {
+          "name": "accel_axis_1_population_sd",
+          "wire_offset": 47,
+          "value": 0.0,
+          "bits_hex": "00000000"
+        },
+        {
+          "name": "accel_axis_2_mean",
+          "wire_offset": 51,
+          "value": 0.0,
+          "bits_hex": "00000000"
+        },
+        {
+          "name": "accel_axis_2_population_sd",
+          "wire_offset": 55,
+          "value": 0.0,
+          "bits_hex": "00000000"
+        },
+        {
+          "name": "ratio_a_over_b_minimum",
+          "wire_offset": 59,
+          "value": 200.0,
+          "bits_hex": "43480000"
+        },
+        {
+          "name": "ratio_a_over_b_maximum",
+          "wire_offset": 63,
+          "value": -200.0,
+          "bits_hex": "c3480000"
+        },
+        {
+          "name": "ratio_a_over_b_mean",
+          "wire_offset": 67,
+          "value": 0.0,
+          "bits_hex": "00000000"
+        },
+        {
+          "name": "ratio_a_over_b_population_sd",
+          "wire_offset": 71,
+          "value": 0.0,
+          "bits_hex": "00000000"
+        }
+      ],
+      "all_values_finite": true,
+      "all_app_values_and_bits_match": true,
+      "optical_extrema_match_unupdated_seeds": true,
+      "ratio_extrema_match_unupdated_seeds": true,
+      "a_and_ratio_moments_zero": true,
+      "acceleration_moments_zero": true,
+      "sample_counts_transmitted": false,
+      "start_request": {
+        "seq": 11371,
+        "elapsed_ns": 90158927143253,
+        "session_seconds": 50.132829986
+      },
+      "stop_request": {
+        "seq": 11649,
+        "elapsed_ns": 90189000685490,
+        "session_seconds": 80.206372223
+      },
+      "start_to_stop_request_ms": 30073.542237,
+      "stop_request_to_raw_report_ms": 53.498854
+    }
+  ],
+  "snapshots": [
+    {
+      "seq": 11705,
+      "elapsed_ns": 90193145797863,
+      "session_seconds": 84.351484596,
+      "transport": "WX",
+      "service": 7,
+      "provider_generation": 12,
+      "connection_id": 2,
+      "location_id": 2,
+      "kind": "ied_state",
+      "report_hex": "d903",
+      "raw_packet": {
+        "seq": 11702,
+        "elapsed_ns": 90193145044139,
+        "session_seconds": 84.350730872
+      },
+      "request": {
+        "seq": 11699,
+        "elapsed_ns": 90193108985519,
+        "session_seconds": 84.314672252
+      },
+      "status": 0,
+      "request_to_raw_rx_ms": 36.05862,
+      "state_code": 3,
+      "state_name": "TABLETOP"
+    },
+    {
+      "seq": 11803,
+      "elapsed_ns": 90201967792244,
+      "session_seconds": 93.173478977,
+      "transport": "WX",
+      "service": 1,
+      "provider_generation": 6,
+      "connection_id": 2,
+      "location_id": 2,
+      "kind": "driver_rings",
+      "report_hex": "836c5e00006c5e0000e47f00009c0700006404000064040000e00500006c010000",
+      "raw_packet": {
+        "seq": 11800,
+        "elapsed_ns": 90201966898729,
+        "session_seconds": 93.172585462
+      },
+      "request": {
+        "seq": 11797,
+        "elapsed_ns": 90201945082635,
+        "session_seconds": 93.150769368
+      },
+      "status": 0,
+      "request_to_raw_rx_ms": 21.816094,
+      "words_u32": [
+        24172,
+        24172,
+        32740,
+        1948,
+        1124,
+        1124,
+        1504,
+        364
+      ],
+      "unit": "bytes",
+      "atomic": false
+    }
+  ],
+  "session_end": {
+    "seq": 11887,
+    "elapsed_ns": 90209548486287,
+    "session_seconds": 100.75417302,
+    "message": "Stopped for export",
+    "rx": 2615,
+    "tx": 32,
+    "receive_dropped": 0,
+    "control_connections": 2,
+    "acl_disconnect_events": 0,
+    "peer_service_disconnects": 0
+  },
+  "comparison": {
+    "earlier_state_codes": [
+      1,
+      2,
+      8
+    ],
+    "new_state_codes": [
+      3
+    ],
+    "new_state_names": [
+      "TABLETOP"
+    ],
+    "earlier_state_snapshot": "IN_EAR",
+    "current_state_snapshot": "TABLETOP",
+    "earlier_b_mean_sd": [
+      -0.5037199854850769,
+      9.398306846618652
+    ],
+    "current_b_mean_sd": [
+      -1.2389912605285645,
+      5.097938060760498
+    ],
+    "b_moments_are_not_unchanged_between_these_files": true,
+    "historical_b_contributors_not_identified": true
+  },
+  "limitations": [
+    "No markers; physical placement timing is not known.",
+    "TABLETOP is the firmware classifier state and agrees with user-provided physical context.",
+    "No accepted fresh optical updates in the returned collection state; the report does not identify why.",
+    "Source shutdown, radio failure, and hardware failure are not established by empty interval statistics.",
+    "Zero acceleration moments do not transmit or prove an exact acceleration sample count.",
+    "Retained B moments are historical; they are different from the earlier capture and are not attributable solely to it.",
+    "Native clock units, physical sensor units and axis directions remain uncalibrated.",
+    "Driver snapshot is non-atomic and cannot measure acoustic latency or establish continuous empty queues.",
+    "All-finite floats alone are insufficient to classify a statistics window as containing usable measurements."
+  ],
+  "verification": {
+    "contiguous_events": true,
+    "literal_payloads_match": true,
+    "float_values_and_bits_match": true,
+    "previous_statistics_file_revalidated": false,
+    "ied_and_analytics_descriptors_match_firmware": true,
+    "known_state_layout_matches": true
+  }
+}

@@ -37,7 +37,7 @@ would target a retired service. See the
 | `0x000F` | Request notifications | [Captured subscription packets](AAP%20Definitions.md#requesting-notifications) |
 | `0x0010`, `0x0011` | Smart-routing relay and response | [Relay validation](../android/PROTOCOL.md#connection-state-and-parsing) |
 | `0x0014` | Connection-priority list | Android opcode enum |
-| `0x0017` | RTBuddy sensor messages (WX/RemoteHID) | [Sensor framing](../android/SENSOR-PROTOCOL.md), [9B47 stem input and feature reports](airpods-pro3-9b47/stem-input.md) |
+| `0x0017` | RTBuddy sensor messages (WX/RemoteHID) | [Sensor framing](../android/SENSOR-PROTOCOL.md), [9B47 stem input and feature reports](airpods-pro3-9b47/stem-input.md), [IED and diagnostics](airpods-pro3-9b47/ied-diagnostics.md) |
 | `0x0019` | Classified stem action: press, hold or swipe | [Press and Hold](../android/PROTOCOL.md#press-and-hold), [captured action mapping](airpods-pro3-9b47/stem-input.md) |
 | `0x001A` | Rename device | [Device name](../android/PROTOCOL.md#device-name) |
 | `0x001B` | Host timestamp | [Host clock and sensors](../android/PROTOCOL.md#host-clock-and-sensors) |

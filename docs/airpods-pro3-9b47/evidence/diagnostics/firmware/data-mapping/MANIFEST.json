@@ -1,0 +1,29 @@
+{
+  "schema": "rtpf-fwsg-mapping-artifacts-v1",
+  "source_image": {
+    "filename": "rtpf.bin",
+    "bytes": 238176,
+    "sha256": "5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb"
+  },
+  "artifacts": {
+    "FINDINGS.md": {
+      "bytes": 4609,
+      "sha256": "cb403096f336eef9ad561f102f2b7c3cbfba85bc1f74067bedc48fc70882423f"
+    },
+    "bounded-proof.txt": {
+      "bytes": 5164,
+      "sha256": "8459c94a15db046e3744c9b1a48dd84afe58c965c5f1e6440408ad086bdca52b",
+      "source_artifact_sha256": "c1aa627bfda9956b808edfdd6eb18420bf39ee3fb4819e1472f043672ee7035d",
+      "source_artifact_bytes": 5165
+    },
+    "mapping-evidence.json": {
+      "bytes": 7534,
+      "sha256": "3b8b7c2b8149b20c569fe77e8c51a5fe4adac084c4d0e71d3c6a27178ff0cbb8"
+    },
+    "verify_mapping.py": {
+      "bytes": 10280,
+      "sha256": "5bdffdca0566e28bffb345cca29c14b5cfa8059daa65859658199816c6dc8fcb"
+    }
+  },
+  "publication_note": "Disassembly whitespace normalized; changed entries retain the original artifact digest. Native byte sequences and proof code are unchanged."
+}

@@ -10,6 +10,7 @@ This directory contains a compact, redacted reference for the [capture findings]
 | [swipe-traces.csv](swipe-traces.csv) | 383 derived samples across all 27 selected classified swipe trajectories: 21 left, six right. |
 | [swipe-trajectories.svg](swipe-trajectories.svg) | Text/vector figure comparing the two separately captured sides. |
 | [plot-swipe-trajectories.py](plot-swipe-trajectories.py) | Portable figure reproducer using only the CSV and Matplotlib. |
+| [Diagnostic evidence](diagnostics/README.md) | E018/T018 native IED state/interval and ring fixtures; bounded state-hint, input-policy and segment-mapping proofs; offline verification. |
 
 ## Capture IDs and source boundaries
 
@@ -53,6 +54,6 @@ Matplotlib 3.10.8 produced the committed SVG. The script uses a fixed SVG ID sal
 
 ## Analytics field provenance
 
-The analytics receipt uses full-report offsets including the report-ID byte. Its word-19 family and word-21 classifier interpretations are measured across the 39 ordered associations; they have not been independently declared by a traced firmware struct. Individual payload hashes and source log references permit correlation without publishing the 163-byte payloads.
+The analytics correlation receipt uses full-report offsets including the report-ID byte. Its word-19 family and word-21 classifier interpretations are measured across the 39 ordered associations. Subsequent bounded firmware producer analysis supports these offsets and additional field layouts in the [diagnostic schema](diagnostics/firmware/analytics-layout/diagnostic-schemas.json). The original correlation receipt remains unchanged. Individual payload hashes and source log references permit correlation without publishing the 163-byte payloads.
 
-Hold-associated analytics shares the physical release envelope and may arrive well after its hold classifier. These records should not be treated as independent user gestures or matched blindly to the nearest gesture in time. No meaning is assigned to the remaining variable fields.
+Hold-associated analytics shares the physical release envelope and may arrive well after its hold classifier. These records should not be treated as independent user gestures or matched blindly to the nearest gesture in time. The correlation receipt leaves the remaining variable fields uninterpreted; later field meanings require the separate diagnostic firmware evidence.

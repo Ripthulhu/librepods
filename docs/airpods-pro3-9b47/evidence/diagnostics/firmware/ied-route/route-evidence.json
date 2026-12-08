@@ -1,0 +1,681 @@
+{
+  "sources": {
+    "rkof": {
+      "bytes": 2546848,
+      "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+    },
+    "rtpf": {
+      "bytes": 238176,
+      "sha256": "5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb"
+    }
+  },
+  "regions": [
+    {
+      "source": "rkof",
+      "label": "WX SET bytes callback",
+      "start": 1600836,
+      "end": 1600892,
+      "sha256": "55a17caace197a00990cd1994e655f87751b84c16c41058671ac8864ca57f15e",
+      "first_bytes_hex": "d0b502af14688268e1682260"
+    },
+    {
+      "source": "rkof",
+      "label": "WX SET request to internal kind3",
+      "start": 1600100,
+      "end": 1600214,
+      "sha256": "6c07a57f75a17c867f33b4326ed8b4757eb20a05aa5e5955186a70b1788e7da0",
+      "first_bytes_hex": "f0b503af4df804bd84b00021"
+    },
+    {
+      "source": "rkof",
+      "label": "Relay selector and service dispatch",
+      "start": 1606680,
+      "end": 1606886,
+      "sha256": "ef1c37928d7de55c902ffb36c9745187520f86f1c8bdbbe51649b0c2978ba1fb",
+      "first_bytes_hex": "44f0ccfa40ea012042ea0323"
+    },
+    {
+      "source": "rkof",
+      "label": "RTPHID provider feature adapter",
+      "start": 1157308,
+      "end": 1157348,
+      "sha256": "52a7871b7d4a7b756d17125b62bd93c1790a4e44300e1392ec55c534ab87215e",
+      "first_bytes_hex": "10b51c46406b029b11462246"
+    },
+    {
+      "source": "rkof",
+      "label": "RTPHID concrete constructor",
+      "start": 1157434,
+      "end": 1157462,
+      "sha256": "70e1a7a01bbcc53c8f2faf95ae19d7ffb3bee915fa4fbefecf493357b819915d",
+      "first_bytes_hex": "b5f098fa002138220546fef6"
+    },
+    {
+      "source": "rkof",
+      "label": "RTPHID constructor node binding",
+      "start": 1157536,
+      "end": 1157556,
+      "sha256": "c3d33b26ba29f9e57a4c71c965aea4ebef9da5b22096038893fc33bee9d3e2cb",
+      "first_bytes_hex": "7bf0e0fde8626e6330462a46"
+    },
+    {
+      "source": "rkof",
+      "label": "Nonlocal SET submission and completion",
+      "start": 1149828,
+      "end": 1149994,
+      "sha256": "2d2397991cd56e80e9ecabf941fd900b86c1d7ea6fb9060f08b575e3e63c2f3c",
+      "first_bytes_hex": "f0b503af2de9000791463b4a"
+    },
+    {
+      "source": "rkof",
+      "label": "Native submission size admission",
+      "start": 1148824,
+      "end": 1148874,
+      "sha256": "cfff65aebd6271b4c6dc3f520a2a160c18d68f49ac9c10687162cdc8d2a53ebd",
+      "first_bytes_hex": "f0b503af2de9000f9db08946"
+    },
+    {
+      "source": "rkof",
+      "label": "Native submission header and payload vector",
+      "start": 1148874,
+      "end": 1149068,
+      "sha256": "f6efee804f2e1633fa4edab1847bb2de1d81ba57c46a022cb36b54a2e8e278cf",
+      "first_bytes_hex": "e948934647f8781c00f1740a"
+    },
+    {
+      "source": "rkof",
+      "label": "Native request ring write",
+      "start": 1149394,
+      "end": 1149456,
+      "sha256": "394d5a7d00da6c20ce88d90357e5a847127004137ee2d283e03566c03a59e6e0",
+      "first_bytes_hex": "5feac97006d1def828000130"
+    },
+    {
+      "source": "rkof",
+      "label": "Native input forwarding gate",
+      "start": 1157360,
+      "end": 1157404,
+      "sha256": "c83f8531d557bb32851f9884c54912e1038fc99ebf539b1b96591d11d3397c00",
+      "first_bytes_hex": "88b1094991f87410c9070cd0"
+    },
+    {
+      "source": "rkof",
+      "label": "Relay feature GET forwarding",
+      "start": 1606992,
+      "end": 1607122,
+      "sha256": "ca9566c8399e32f6ab8b5737ca737ab7ad02fb895430255c418a82a837674791",
+      "first_bytes_hex": "98f8401000f03f00884240f0"
+    },
+    {
+      "source": "rkof",
+      "label": "Native GET input and bounded copyout",
+      "start": 1150104,
+      "end": 1150342,
+      "sha256": "b3e81ee05fc8e53b1579fbb52afffcf6b14da55ac113c0eab736e8c80eb04985",
+      "first_bytes_hex": "f0b503af2de9ff070d468f49"
+    },
+    {
+      "source": "rtpf",
+      "label": "Internal ID1 IED registration",
+      "start": 188672,
+      "end": 188682,
+      "sha256": "37d873f079ca9dad139079a1f4e4e4eac85780849e91e1c23e3c583d7bd2ba93",
+      "first_bytes_hex": "26490120e7f7b4fb20b1"
+    },
+    {
+      "source": "rtpf",
+      "label": "Native service registration",
+      "start": 88176,
+      "end": 88254,
+      "sha256": "736c4b74ec5e44db2906d5e24fd9dabf7accc179788a8d430f9dd40247de1c7d",
+      "first_bytes_hex": "f0b503af4df804bd0c460546"
+    },
+    {
+      "source": "rtpf",
+      "label": "Native request callback registration",
+      "start": 101228,
+      "end": 101296,
+      "sha256": "888c28ddaa3fdc39062ad7d0d7dbc652679463644b33487820cb1c6548159761",
+      "first_bytes_hex": "10b50e4a6ff0af0414f11003"
+    },
+    {
+      "source": "rtpf",
+      "label": "Native incoming frame to registered callback",
+      "start": 100048,
+      "end": 100168,
+      "sha256": "ed4e56d905c2ff7482cb280edd980110491a6df949263e31ded951a7fafc25a5",
+      "first_bytes_hex": "04967588012105f108000590"
+    },
+    {
+      "source": "rtpf",
+      "label": "Native request ID lookup",
+      "start": 100528,
+      "end": 100568,
+      "sha256": "047bdabae6ca370b5baf5c29b414aec12b92647776d0007c783bc468c2282e3e",
+      "first_bytes_hex": "08496ff0af0212f1100304bf"
+    },
+    {
+      "source": "rtpf",
+      "label": "Native operation80/81 to service handler",
+      "start": 87564,
+      "end": 87600,
+      "sha256": "c4b66cb6605ee89e4cc64ad9257b3b3f6ae213a86f0a72ecfc98913706f1dda1",
+      "first_bytes_hex": "b0b502af044690f900001d46"
+    },
+    {
+      "source": "rtpf",
+      "label": "Firmware-owned two-byte E9/EA construction",
+      "start": 139658,
+      "end": 139716,
+      "sha256": "01ae6cb443cf703b2e6be71071aeb7d08055314f366b544e456a660de8263989",
+      "first_bytes_hex": "d0f8060008b1e9200fe0ea20"
+    },
+    {
+      "source": "rtpf",
+      "label": "IED operation dispatch",
+      "start": 139720,
+      "end": 139768,
+      "sha256": "7f88fa180fb1f780f88b5854cd5b7ba16e64470ae7e9c0c2fc7f844487e51bbf",
+      "first_bytes_hex": "dcb504af0cf085fd08d08028"
+    },
+    {
+      "source": "rtpf",
+      "label": "IED request helper",
+      "start": 191706,
+      "end": 191720,
+      "sha256": "5b4609ad0e1fdeffeb33e0f9fb932354d0037e54f9ffb447c71209c86b897d8e",
+      "first_bytes_hex": "04464ff40070019020788128"
+    },
+    {
+      "source": "rtpf",
+      "label": "IED SET selector table",
+      "start": 17956,
+      "end": 18080,
+      "sha256": "0887ffe69e82e02f91736df9223b033cb6bc8dbd208374d074b868526b236641",
+      "first_bytes_hex": "f0b503af2de9000b90b08146"
+    },
+    {
+      "source": "rtpf",
+      "label": "IED EA enqueue",
+      "start": 18516,
+      "end": 18536,
+      "sha256": "3b6e7cd0beda0dd2360c69397495b2f9d3c062528b606d0422f565b3803cfa80",
+      "first_bytes_hex": "1878800702d587481df0defe"
+    },
+    {
+      "source": "rtpf",
+      "label": "IED E9 enqueue and wake",
+      "start": 18746,
+      "end": 18788,
+      "sha256": "c1543d16562c5ff1f0844cc9b9fe564fedaf228a56886f0434d54d80d8a7e71a",
+      "first_bytes_hex": "1878800702d54c481df06bfe"
+    },
+    {
+      "source": "rtpf",
+      "label": "IED worker selects start/stop",
+      "start": 16528,
+      "end": 16568,
+      "sha256": "8ccfb35644f6f4f394ffa19e2607bf6c811a9e98df083c43c39456b582093f51",
+      "first_bytes_hex": "206801688a6c3146904798bb"
+    },
+    {
+      "source": "rtpf",
+      "label": "IED interval start",
+      "start": 10770,
+      "end": 10952,
+      "sha256": "6d3aec0062fd5694bb63a4b800bca47ef5fe9eb811e0c9fe99311bd5179748f7",
+      "first_bytes_hex": "b0b502af044600f624000021"
+    },
+    {
+      "source": "rtpf",
+      "label": "IED interval flush",
+      "start": 10952,
+      "end": 11244,
+      "sha256": "f9dc701917945123ed619a92c1910d5e5e18ca63ea2efd53b55c2ae770ff10a8",
+      "first_bytes_hex": "b0b502af2ded028b0446d0f8"
+    },
+    {
+      "source": "rtpf",
+      "label": "IED GET selector table",
+      "start": 19150,
+      "end": 19230,
+      "sha256": "12091135aa70c04ef30eef4f8bae42e34f2a09b1803f98a2e7d4e18514eebcfa",
+      "first_bytes_hex": "a5f1d000212828d8dfe810f0"
+    },
+    {
+      "source": "rtpf",
+      "label": "IED GET output plus one setup",
+      "start": 19100,
+      "end": 19136,
+      "sha256": "0623c01d3d4bb3888a455a913fc0424ca867fe8655c4ef63db3b3158e0b4b2b2",
+      "first_bytes_hex": "f0b503af2de9000fb1b00578"
+    },
+    {
+      "source": "rtpf",
+      "label": "IED scalar state getters",
+      "start": 19824,
+      "end": 19870,
+      "sha256": "69970cc85b94f4c6268f558a0e1c4853b3e7d3a782a8a59d5e60580e41700048",
+      "first_bytes_hex": "2848007d0ee0274800680168"
+    },
+    {
+      "source": "rtpf",
+      "label": "IED GET returns payload length plus one",
+      "start": 19968,
+      "end": 19980,
+      "sha256": "062df04245b8422c73428e3bbb1115daf2fb82bbad10c7f206063aed7bceb938",
+      "first_bytes_hex": "0020691c216029f07bfff0bd"
+    },
+    {
+      "source": "rtpf",
+      "label": "IED unsupported GET",
+      "start": 19256,
+      "end": 19280,
+      "sha256": "7cdc58b291603c96fd42585becfe3e107e2512c01fd0f867aa80e85ec9a74418",
+      "first_bytes_hex": "57f8c80c0078c00702d0bc48"
+    },
+    {
+      "source": "rtpf",
+      "label": "Analytics report13 serializer",
+      "start": 140572,
+      "end": 140656,
+      "sha256": "d0a02c0bf9d533a60f7bd75303e7414f03724bb7d7450ee915d218cb9b130b1e",
+      "first_bytes_hex": "f0b503af4df804bdaab0522a"
+    },
+    {
+      "source": "rtpf",
+      "label": "Analytics sender wrapper",
+      "start": 140664,
+      "end": 140690,
+      "sha256": "52cf8ab99802ce17eb76938a29883d0818a69db4251a3fe0381f3ab259bdb645",
+      "first_bytes_hex": "f0b503af4df804bdaab00446"
+    },
+    {
+      "source": "rtpf",
+      "label": "Analytics service7 sender",
+      "start": 87500,
+      "end": 87518,
+      "sha256": "2e8d61ee06155aa74d8845b1fdde505a31f04df41de933eb02c776abccb142b4",
+      "first_bytes_hex": "bfb506af05468ab207200123"
+    }
+  ],
+  "anchors": [
+    {
+      "source": "rkof",
+      "offset": 1600198,
+      "bytes_hex": "01f5c021"
+    },
+    {
+      "source": "rkof",
+      "offset": 1606706,
+      "bytes_hex": "0329"
+    },
+    {
+      "source": "rkof",
+      "offset": 1606852,
+      "bytes_hex": "d8f83850"
+    },
+    {
+      "source": "rkof",
+      "offset": 1606866,
+      "bytes_hex": "16f8052f"
+    },
+    {
+      "source": "rkof",
+      "offset": 1606870,
+      "bytes_hex": "c46f"
+    },
+    {
+      "source": "rkof",
+      "offset": 1606876,
+      "bytes_hex": "cdf80090"
+    },
+    {
+      "source": "rkof",
+      "offset": 1157312,
+      "bytes_hex": "406b"
+    },
+    {
+      "source": "rkof",
+      "offset": 1149922,
+      "bytes_hex": "8021"
+    },
+    {
+      "source": "rkof",
+      "offset": 1148842,
+      "bytes_hex": "b3f5fa7f"
+    },
+    {
+      "source": "rkof",
+      "offset": 1149946,
+      "bytes_hex": "254c"
+    },
+    {
+      "source": "rkof",
+      "offset": 1157364,
+      "bytes_hex": "91f87410"
+    },
+    {
+      "source": "rkof",
+      "offset": 1157370,
+      "bytes_hex": "0cd0"
+    },
+    {
+      "source": "rkof",
+      "offset": 1150158,
+      "bytes_hex": "8df81050"
+    },
+    {
+      "source": "rkof",
+      "offset": 1150192,
+      "bytes_hex": "81210123"
+    },
+    {
+      "source": "rkof",
+      "offset": 1150324,
+      "bytes_hex": "c9f80020"
+    },
+    {
+      "source": "rtpf",
+      "offset": 100084,
+      "bytes_hex": "1128"
+    },
+    {
+      "source": "rtpf",
+      "offset": 100090,
+      "bytes_hex": "7479"
+    },
+    {
+      "source": "rtpf",
+      "offset": 100100,
+      "bytes_hex": "d0f808c0"
+    },
+    {
+      "source": "rtpf",
+      "offset": 100110,
+      "bytes_hex": "c268"
+    },
+    {
+      "source": "rtpf",
+      "offset": 100118,
+      "bytes_hex": "e047"
+    },
+    {
+      "source": "rtpf",
+      "offset": 87570,
+      "bytes_hex": "90f90000"
+    },
+    {
+      "source": "rtpf",
+      "offset": 87576,
+      "bytes_hex": "10f17e0f"
+    },
+    {
+      "source": "rtpf",
+      "offset": 87582,
+      "bytes_hex": "1168"
+    },
+    {
+      "source": "rtpf",
+      "offset": 87588,
+      "bytes_hex": "8847"
+    },
+    {
+      "source": "rtpf",
+      "offset": 139664,
+      "bytes_hex": "e920"
+    },
+    {
+      "source": "rtpf",
+      "offset": 139668,
+      "bytes_hex": "ea20"
+    },
+    {
+      "source": "rtpf",
+      "offset": 139700,
+      "bytes_hex": "27f80a0c"
+    },
+    {
+      "source": "rtpf",
+      "offset": 139708,
+      "bytes_hex": "0221"
+    },
+    {
+      "source": "rtpf",
+      "offset": 139730,
+      "bytes_hex": "8028"
+    },
+    {
+      "source": "rtpf",
+      "offset": 139736,
+      "bytes_hex": "6188"
+    },
+    {
+      "source": "rtpf",
+      "offset": 139738,
+      "bytes_hex": "04f10800"
+    },
+    {
+      "source": "rtpf",
+      "offset": 18758,
+      "bytes_hex": "0024012008940990"
+    },
+    {
+      "source": "rtpf",
+      "offset": 18528,
+      "bytes_hex": "0024cde90844"
+    },
+    {
+      "source": "rtpf",
+      "offset": 16560,
+      "bytes_hex": "096bc96a8847"
+    },
+    {
+      "source": "rtpf",
+      "offset": 11230,
+      "bytes_hex": "9847"
+    },
+    {
+      "source": "rtpf",
+      "offset": 11232,
+      "bytes_hex": "002084f82009"
+    },
+    {
+      "source": "rtpf",
+      "offset": 19118,
+      "bytes_hex": "01f1010a"
+    },
+    {
+      "source": "rtpf",
+      "offset": 19852,
+      "bytes_hex": "007a"
+    },
+    {
+      "source": "rtpf",
+      "offset": 19860,
+      "bytes_hex": "8af80000"
+    },
+    {
+      "source": "rtpf",
+      "offset": 19866,
+      "bytes_hex": "0125"
+    },
+    {
+      "source": "rtpf",
+      "offset": 19970,
+      "bytes_hex": "691c2160"
+    }
+  ],
+  "calls": [
+    {
+      "source": "rkof",
+      "offset": 1600140,
+      "target": 5692
+    },
+    {
+      "source": "rkof",
+      "offset": 1600864,
+      "target": 4260
+    },
+    {
+      "source": "rkof",
+      "offset": 1606858,
+      "target": 1622364
+    },
+    {
+      "source": "rkof",
+      "offset": 1157324,
+      "target": 1149828
+    },
+    {
+      "source": "rkof",
+      "offset": 1149928,
+      "target": 1148824
+    },
+    {
+      "source": "rkof",
+      "offset": 1149448,
+      "target": 1150724
+    },
+    {
+      "source": "rkof",
+      "offset": 1157344,
+      "target": 1150104
+    },
+    {
+      "source": "rkof",
+      "offset": 1150196,
+      "target": 1148824
+    },
+    {
+      "source": "rkof",
+      "offset": 1150330,
+      "target": 103252
+    },
+    {
+      "source": "rtpf",
+      "offset": 188676,
+      "target": 88176
+    },
+    {
+      "source": "rtpf",
+      "offset": 88222,
+      "target": 101228
+    },
+    {
+      "source": "rtpf",
+      "offset": 100094,
+      "target": 100528
+    },
+    {
+      "source": "rtpf",
+      "offset": 139710,
+      "target": 17956
+    },
+    {
+      "source": "rtpf",
+      "offset": 139724,
+      "target": 191706
+    },
+    {
+      "source": "rtpf",
+      "offset": 139742,
+      "target": 17956
+    },
+    {
+      "source": "rtpf",
+      "offset": 139756,
+      "target": 19100
+    },
+    {
+      "source": "rtpf",
+      "offset": 140686,
+      "target": 87500
+    }
+  ],
+  "words": [
+    {
+      "source": "rkof",
+      "offset": 2341284,
+      "value": 1157309
+    },
+    {
+      "source": "rkof",
+      "offset": 1157636,
+      "value": 2341152
+    },
+    {
+      "source": "rkof",
+      "offset": 1600220,
+      "value": 1600837
+    },
+    {
+      "source": "rkof",
+      "offset": 1600224,
+      "value": 1942404
+    },
+    {
+      "source": "rtpf",
+      "offset": 188828,
+      "value": 547364800
+    },
+    {
+      "source": "rtpf",
+      "offset": 237524,
+      "value": 139721
+    },
+    {
+      "source": "rtpf",
+      "offset": 237528,
+      "value": 203992
+    },
+    {
+      "source": "rtpf",
+      "offset": 237532,
+      "value": 41
+    },
+    {
+      "source": "rtpf",
+      "offset": 101292,
+      "value": 87565
+    },
+    {
+      "source": "rtpf",
+      "offset": 200132,
+      "value": 10771
+    },
+    {
+      "source": "rtpf",
+      "offset": 200136,
+      "value": 10953
+    }
+  ],
+  "ied_descriptor_hex": "0600ff0937a101850105200a0e0395017520b1020600ff0925a1010600ff092585027630058102c0c0",
+  "ied_descriptor_sha256": "47121bd57a15da27cd92be6dd17403cdb672eaf830ea43c2b75efdac67f4a74e",
+  "report_type": 2,
+  "start_report_hex": "e900",
+  "stop_report_hex": "ea00",
+  "state_get_id": 217,
+  "state_get_response_length": 2,
+  "state_get_shape": "report ID at0; state byte at1",
+  "state_names": [
+    "DISABLED",
+    "IN_EAR",
+    "IN_EAR_DETECT",
+    "TABLETOP",
+    "IN_CASE_LID_CLOSED",
+    "IN_CASE_LID_OPEN",
+    "OFF_EAR",
+    "POCKET",
+    "IN_EAR_MAYBE",
+    "IN_EAR_TWO_LEDS"
+  ],
+  "activation_tested_on_device": false,
+  "known_prior_collection_state": false,
+  "limits": [
+    "Static route proof is not hardware success.",
+    "SET success reports handler completion; queued work and input delivery are separate.",
+    "No prior-state readback. Do not retry start/stop automatically.",
+    "No fixed WX service ID or physical bud-side inference."
+  ]
+}

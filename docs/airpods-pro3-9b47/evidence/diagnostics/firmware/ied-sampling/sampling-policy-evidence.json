@@ -1,0 +1,413 @@
+{
+  "scope": "bounded new static TABLETOP sampling-policy trace; no firmware execution or device writes",
+  "source": {
+    "image": "rtpf.bin",
+    "bytes": 238176,
+    "sha256": "5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb"
+  },
+  "mapping": {
+    "footer_file_offset": "0x3a240",
+    "footer_hex": "667773670100000000a203000200000000000000000000000000000000000000",
+    "segment_table_file_offset": "0x3a200",
+    "segments": [
+      {
+        "name": "__TEXT",
+        "vm_address": 0,
+        "file_offset": 0,
+        "file_bytes": 224006,
+        "memory_bytes": 224006,
+        "flags_word": 4
+      },
+      {
+        "name": "__DATA",
+        "vm_address": 547356672,
+        "file_offset": 229376,
+        "file_bytes": 8684,
+        "memory_bytes": 355312,
+        "flags_word": 0
+      }
+    ],
+    "mapped_policy_tables": {
+      "accel": "0x381a0",
+      "optical": "0x381f0"
+    }
+  },
+  "initialized_policy_rows": [
+    {
+      "policy_index": 0,
+      "firmware_name": "DISABLED",
+      "accel_mode_u32": 0,
+      "accel_interval_native_u32": 0,
+      "optical_report_mode_u8": 0,
+      "optical_interval_native_u32": 0,
+      "optical_current_control_words_u16": [
+        65535,
+        65535
+      ],
+      "accel_row_file_offset": "0x381a0",
+      "optical_row_file_offset": "0x381f0"
+    },
+    {
+      "policy_index": 1,
+      "firmware_name": "IN_EAR",
+      "accel_mode_u32": 2,
+      "accel_interval_native_u32": 20000,
+      "optical_report_mode_u8": 1,
+      "optical_interval_native_u32": 31250,
+      "optical_current_control_words_u16": [
+        65535,
+        0
+      ],
+      "accel_row_file_offset": "0x381a8",
+      "optical_row_file_offset": "0x381fc"
+    },
+    {
+      "policy_index": 2,
+      "firmware_name": "IN_EAR_DETECT",
+      "accel_mode_u32": 2,
+      "accel_interval_native_u32": 20000,
+      "optical_report_mode_u8": 1,
+      "optical_interval_native_u32": 31250,
+      "optical_current_control_words_u16": [
+        65535,
+        65535
+      ],
+      "accel_row_file_offset": "0x381b0",
+      "optical_row_file_offset": "0x38208"
+    },
+    {
+      "policy_index": 3,
+      "firmware_name": "TABLETOP",
+      "accel_mode_u32": 1,
+      "accel_interval_native_u32": 0,
+      "optical_report_mode_u8": 0,
+      "optical_interval_native_u32": 0,
+      "optical_current_control_words_u16": [
+        65535,
+        65535
+      ],
+      "accel_row_file_offset": "0x381b8",
+      "optical_row_file_offset": "0x38214"
+    },
+    {
+      "policy_index": 4,
+      "firmware_name": "IN_CASE_LID_CLOSED",
+      "accel_mode_u32": 0,
+      "accel_interval_native_u32": 0,
+      "optical_report_mode_u8": 0,
+      "optical_interval_native_u32": 0,
+      "optical_current_control_words_u16": [
+        65535,
+        65535
+      ],
+      "accel_row_file_offset": "0x381c0",
+      "optical_row_file_offset": "0x38220"
+    },
+    {
+      "policy_index": 5,
+      "firmware_name": "IN_CASE_LID_OPEN",
+      "accel_mode_u32": 0,
+      "accel_interval_native_u32": 0,
+      "optical_report_mode_u8": 1,
+      "optical_interval_native_u32": 31250,
+      "optical_current_control_words_u16": [
+        65535,
+        65535
+      ],
+      "accel_row_file_offset": "0x381c8",
+      "optical_row_file_offset": "0x3822c"
+    },
+    {
+      "policy_index": 6,
+      "firmware_name": "OFF_EAR",
+      "accel_mode_u32": 2,
+      "accel_interval_native_u32": 20000,
+      "optical_report_mode_u8": 1,
+      "optical_interval_native_u32": 31250,
+      "optical_current_control_words_u16": [
+        65535,
+        65535
+      ],
+      "accel_row_file_offset": "0x381d0",
+      "optical_row_file_offset": "0x38238"
+    },
+    {
+      "policy_index": 7,
+      "firmware_name": "POCKET",
+      "accel_mode_u32": 2,
+      "accel_interval_native_u32": 20000,
+      "optical_report_mode_u8": 1,
+      "optical_interval_native_u32": 31250,
+      "optical_current_control_words_u16": [
+        65535,
+        65535
+      ],
+      "accel_row_file_offset": "0x381d8",
+      "optical_row_file_offset": "0x38244"
+    },
+    {
+      "policy_index": 8,
+      "firmware_name": "IN_EAR_MAYBE",
+      "accel_mode_u32": 2,
+      "accel_interval_native_u32": 20000,
+      "optical_report_mode_u8": 1,
+      "optical_interval_native_u32": 31250,
+      "optical_current_control_words_u16": [
+        65535,
+        65535
+      ],
+      "accel_row_file_offset": "0x381e0",
+      "optical_row_file_offset": "0x38250"
+    },
+    {
+      "policy_index": 9,
+      "firmware_name": "IN_EAR_TWO_LEDS",
+      "accel_mode_u32": 2,
+      "accel_interval_native_u32": 20000,
+      "optical_report_mode_u8": 1,
+      "optical_interval_native_u32": 31250,
+      "optical_current_control_words_u16": [
+        65535,
+        65535
+      ],
+      "accel_row_file_offset": "0x381e8",
+      "optical_row_file_offset": "0x3825c"
+    }
+  ],
+  "row_selector": {
+    "method": "0x2938 via algorithm vtable+0x20",
+    "rule": "raw state except IN_EAR1 or IN_EAR_MAYBE8 with nonzero DWR mask at algorithm+0x0c selects row9",
+    "tabletop_always_selects_row3_in_this_selector": true,
+    "does_not_change_raw_state_returned_by_get_d9_or_state_event": true
+  },
+  "native_selector_targets": {
+    "50": {
+      "entry_file_offset": "0x740e",
+      "target_file_offset": "0x76e8"
+    },
+    "52": {
+      "entry_file_offset": "0x7412",
+      "target_file_offset": "0x7616"
+    }
+  },
+  "tabletop_optical_chain": [
+    "state-change/hint path selects3 at0x3da2; adapter loop0x3e02 uses vtable+0x0c",
+    "Kadabra vtable0x30eac+0x0c ->0x5468 reads12-byte row3 and calls vtable+0x24 ->0x4f30",
+    "report mode0 skips SET48/SET52 and submits report5000 through0x16660",
+    "named kadabra registration binds SET callback0x2397c; forwards ordinary features to0x736c",
+    "SET50 table target0x76e8 requires1data byte and tails to0x7310",
+    "mode0 (when changed) dispatches event3 at0x7334\u20130x7338 ->0x67bc",
+    "event table0x31068+3*4 names kKadabraFSMEventStopScan"
+  ],
+  "tabletop_accel_chain": [
+    "Accel vtable0x30edc+0x0c ->0x5804 reads8-byte row3:mode1,interval0",
+    "vtable+0x20 ->0x5a78 selects native requested interval only for mode2; other modes force0",
+    "a changed interval stores adapter+0xb0 and submits report0000000000 through0x16660",
+    "native callback0x5af0 immediately returns when adapter+0xb0==0",
+    "generic adapter mode1 path0x586a only accepts inputs with byte0x19==1; no physical interpretation of that byte asserted"
+  ],
+  "e9_relation": {
+    "worker": "0x4090\u20130x40b8",
+    "start_method": "0x2a12",
+    "collection_flag": "algorithm+0x920",
+    "overrides_source_policy": false,
+    "forces_source_sampling": false,
+    "reason": "worker directly invokes start/reset on existing algorithm; start only resets statistics and sets collection flag"
+  },
+  "internal_native_payloads": {
+    "tabletop_kadabra_report_mode": "5000",
+    "tabletop_accel_requested_interval": "0000000000",
+    "optical_active_mode": "5001",
+    "optical_active_interval_if_changed": "52127a0000",
+    "accel_active_interval_if_changed": "00204e0000",
+    "tabletop_does_not_send": "5200000000",
+    "note": "These are firmware-internal service writes, not AACP opcodes or newly proposed host commands."
+  },
+  "capture_relation": {
+    "observed": "new capture reports TABLETOP before E9 and on later D9; returned optical extrema remain reset seeds",
+    "interpretation": "consistent with initialized TABLETOP source policy remaining in effect while E9 opens only statistics collection",
+    "not_observed": "actual internal mode/interval writes, return statuses, runtime table contents or physical sensor power"
+  },
+  "limits": [
+    "Policy tables are initialized defaults in writable RAM, not a runtime readback from the capture.",
+    "Interval values20000 and31250 remain native words; no physical time unit or frequency is assigned.",
+    "Current control words are raw u16 fields; no LED identity, physical current unit or special0xffff interpretation is assigned.",
+    "StopScan is a concrete native FSM event; physical power-off or successful hardware completion is not established.",
+    "The accel gate belongs to this IED adapter; it does not prove global accelerometer inactivity.",
+    "Mode1 generic accel input gate is preserved; TABLETOP does not justify claiming all motion detection is disabled.",
+    "No new active host request or state override is proposed."
+  ],
+  "regions": [
+    {
+      "label": "Accel adapter policy/vtable installation",
+      "start": "0x37f0",
+      "end_exclusive": "0x3816",
+      "sha256": "6bfe4812335e8c45198e354a1b63a448705a540f62dfc771561c491428b211d6"
+    },
+    {
+      "label": "Kadabra adapter policy/vtable installation",
+      "start": "0x3826",
+      "end_exclusive": "0x3844",
+      "sha256": "eaad1ecbd77fb2c6ce22c1223d16c253454358f4ab1d56c153ff167a70d0dc58"
+    },
+    {
+      "label": "Raw-state to policy-row selector",
+      "start": "0x2938",
+      "end_exclusive": "0x295a",
+      "sha256": "70b07cac13b17c749cdf7c560dac6c10d0cfdae7d9d4613d30509575d7cd4f04"
+    },
+    {
+      "label": "DWR-mask nonzero predicate",
+      "start": "0x2cae",
+      "end_exclusive": "0x2cb8",
+      "sha256": "87415621373a4f76b01bb696616735755854c4bf15724d2f71248c7a18e5ede8"
+    },
+    {
+      "label": "State-change/hint guard and row selection",
+      "start": "0x3d88",
+      "end_exclusive": "0x3da6",
+      "sha256": "bc6b637e32499f344eba2908a67f7a6b6d0373e31dbf1965a9f40c0a40fbb456"
+    },
+    {
+      "label": "Apply chosen row to each of two adapters",
+      "start": "0x3df8",
+      "end_exclusive": "0x3e10",
+      "sha256": "d8b07ec9c09f0bd0c68f2a1e604ca9e970e7500b785ac532a5de5fd45d694537"
+    },
+    {
+      "label": "Adapter state-method virtual helper",
+      "start": "0x2ec4a",
+      "end_exclusive": "0x2ec52",
+      "sha256": "baaadf39b1911a6260f4ec5248a83a5bd1a7afeb7681d1c08e4ba7f67cd03b85"
+    },
+    {
+      "label": "Kadabra twelve-byte row comparison/apply",
+      "start": "0x5468",
+      "end_exclusive": "0x54f8",
+      "sha256": "c64438382d08bfdeaeb628205962d14ac79b2034517ab9fa37034a64d19840c3"
+    },
+    {
+      "label": "Kadabra non-mode1 skips current/interval configuration",
+      "start": "0x4f48",
+      "end_exclusive": "0x4f58",
+      "sha256": "4748bb0819b409b9bb4dd0b1873ac0907410710360d43e89ff6d41843ffaa4af"
+    },
+    {
+      "label": "Kadabra mode1 current-limit submission",
+      "start": "0x4f58",
+      "end_exclusive": "0x4f88",
+      "sha256": "01e51058cf27d663029f7ef31c05351e67a0d810e277c1a6895ae2c0e76f8eb5"
+    },
+    {
+      "label": "Kadabra interval and unconditional report-mode submission",
+      "start": "0x4faa",
+      "end_exclusive": "0x5002",
+      "sha256": "feb88df0437be5d250189847d3a77859c2ab8949e33eb214040cebfa27211d12"
+    },
+    {
+      "label": "Accel eight-byte policy-row comparison/apply",
+      "start": "0x5804",
+      "end_exclusive": "0x586a",
+      "sha256": "e5f60cbdfd86df0f8dfd88411e2165494f862d3a94cf8651e49d39305f546f4d"
+    },
+    {
+      "label": "Accel native interval selection and submission",
+      "start": "0x5a78",
+      "end_exclusive": "0x5adc",
+      "sha256": "55191348a59b2b9375f0d2258449392c88dfbc716f23be545bc6b97222201d79"
+    },
+    {
+      "label": "Accel native callback zero-interval rejection",
+      "start": "0x5af0",
+      "end_exclusive": "0x5b06",
+      "sha256": "ccabb999fa26c2db2b670223612917fed4e08247b4f00080621c6d61d4254c3c"
+    },
+    {
+      "label": "Accel generic mode1 conditional input gate",
+      "start": "0x586a",
+      "end_exclusive": "0x5884",
+      "sha256": "c2053eda968a1549ba7857ffccb58ad6da10aa1e07eac46a47ccd76480aa6d91"
+    },
+    {
+      "label": "Named Kadabra native callback registration",
+      "start": "0x2da44",
+      "end_exclusive": "0x2da5a",
+      "sha256": "b52bb250b294301917c40670dce8089ec6791c09815fa9bc87653959ad074c2d"
+    },
+    {
+      "label": "Registry stores native SET/GET callback pair",
+      "start": "0x1657a",
+      "end_exclusive": "0x1658e",
+      "sha256": "11ca3a7add52bcb90b86a1dbbb3d9062936861445c78bc2633ddfd00cd591e66"
+    },
+    {
+      "label": "Native feature writer invokes registered SET callback",
+      "start": "0x16660",
+      "end_exclusive": "0x1669c",
+      "sha256": "ef27bce26a077acfc3f4d02f0cb13b94b5b89de610efc21283b43a66aec86b39"
+    },
+    {
+      "label": "Kadabra callback forwards ordinary native feature writes",
+      "start": "0x239ac",
+      "end_exclusive": "0x239b4",
+      "sha256": "aa8e5e03d1af5b559a73957cd3efc6128ec5fc7dbdc9cee7865cc75521dc4ada"
+    },
+    {
+      "label": "Kadabra native selector dispatch",
+      "start": "0x736c",
+      "end_exclusive": "0x73aa",
+      "sha256": "cf0512a2ec90d5bb42b66d4b274b15391a4398e543391448d6fe054ae47b3624"
+    },
+    {
+      "label": "Kadabra native feature table dispatch instruction",
+      "start": "0x73ea",
+      "end_exclusive": "0x73ee",
+      "sha256": "b8128958e090acc3a7bc7c922f75a4c547e1b00279fe4521c283f2415ca2d439"
+    },
+    {
+      "label": "Native SET50 requires one data byte and calls mode setter",
+      "start": "0x76e8",
+      "end_exclusive": "0x7706",
+      "sha256": "2eb4131d482164ffa987f3c96cc2a57bab3f3d8c52183082b16b8fe4df0a2999"
+    },
+    {
+      "label": "Report-mode0 dispatches StopScan;1 dispatches StartScan",
+      "start": "0x7310",
+      "end_exclusive": "0x734e",
+      "sha256": "e8472d27f924db7ac6e7253173ef8c13246327d39a515d7e36b77bbb008e07b2"
+    },
+    {
+      "label": "Kadabra FSM event logging and transition dispatch",
+      "start": "0x67ce",
+      "end_exclusive": "0x6816",
+      "sha256": "39e578343da1f01d2161fda5a70625243f8920cdfdc40b744e825493fbd3fe04"
+    },
+    {
+      "label": "Native SET52 rejects interval0",
+      "start": "0x7616",
+      "end_exclusive": "0x7648",
+      "sha256": "9399a7c851ef25e45ce1fd936618aba8231bdded3eb00ba3d8398883120e1298"
+    },
+    {
+      "label": "E9/EA worker chooses collection methods",
+      "start": "0x4090",
+      "end_exclusive": "0x40b8",
+      "sha256": "8ccfb35644f6f4f394ffa19e2607bf6c811a9e98df083c43c39456b582093f51"
+    },
+    {
+      "label": "E9 statistics start/reset; no source-policy calls",
+      "start": "0x2a12",
+      "end_exclusive": "0x2ac8",
+      "sha256": "6d3aec0062fd5694bb63a4b800bca47ef5fe9eb811e0c9fe99311bd5179748f7"
+    }
+  ],
+  "verification": {
+    "anchors": 24,
+    "pointer_words": 24,
+    "direct_branches": 15,
+    "state_names": 10,
+    "native_selector_targets": 2,
+    "policy_rows": 10,
+    "all_passed": true
+  }
+}

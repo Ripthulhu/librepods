@@ -1,0 +1,31 @@
+{
+  "scope": "Bounded 9B47 IED source-policy evidence for protocol documentation",
+  "source_firmware": {
+    "image": "rtpf.bin",
+    "bytes": 238176,
+    "sha256": "5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb"
+  },
+  "payload_allowlist": [
+    {
+      "path": "FINDINGS.md",
+      "bytes": 11466,
+      "sha256": "753873b8276adb65aac76baf934dc2eee986bc394751825cebaca40b3c874d44"
+    },
+    {
+      "path": "verify_sampling_policy.py",
+      "bytes": 13500,
+      "sha256": "75023a16e6a6087a45f1f2a629a425ad2bfe76d147887a1ad80270a99a7f6009"
+    },
+    {
+      "path": "sampling-policy-evidence.json",
+      "bytes": 14490,
+      "sha256": "ca31584c011df2422d52e33d49bb02d97423199d732daea93764a488ba0adb13"
+    },
+    {
+      "path": "bounded-proof.txt",
+      "bytes": 28209,
+      "sha256": "4cfda5cb04ef9bf2148742904e69c14a3633e3ccd29b4792a2c08b8f954c3290"
+    }
+  ],
+  "excluded": "Exploratory files and the firmware binary are not deliverable payload."
+}

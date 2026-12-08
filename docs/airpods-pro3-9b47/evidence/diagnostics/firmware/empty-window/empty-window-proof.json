@@ -1,0 +1,117 @@
+{
+  "firmware_sha256": "5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb",
+  "byte_anchors_passed": 13,
+  "literal_words_passed": 4,
+  "constructor_base_register": "r6=algorithm+0x524 from0x3924",
+  "seed_flow": [
+    {
+      "channel": "A minimum",
+      "literal": 24565.0,
+      "bound_offset": "0x8e4",
+      "tracker_offset": "0x8ec",
+      "report_offset": 3
+    },
+    {
+      "channel": "A maximum",
+      "literal": -100.0,
+      "bound_offset": "0x8e8",
+      "tracker_offset": "0x8f0",
+      "report_offset": 7
+    },
+    {
+      "channel": "B minimum",
+      "literal": 24565.0,
+      "bound_offset": "0x8f4",
+      "tracker_offset": "0x8fc",
+      "report_offset": 19
+    },
+    {
+      "channel": "B maximum",
+      "literal": -100.0,
+      "bound_offset": "0x8f8",
+      "tracker_offset": "0x900",
+      "report_offset": 23
+    },
+    {
+      "channel": "ratio minimum",
+      "literal": 200.0,
+      "bound_offset": "0x910",
+      "tracker_offset": "0x918",
+      "report_offset": 59
+    },
+    {
+      "channel": "ratio maximum",
+      "literal": -200.0,
+      "bound_offset": "0x914",
+      "tracker_offset": "0x91c",
+      "report_offset": 63
+    }
+  ],
+  "accepted_optical_update_proof": {
+    "collection_gate": "algorithm+0x920==1 at0x1dfe",
+    "paired_input_admission": "both channel checks precede0x1e50",
+    "a_extrema_update": "0x1e54\u20130x1e7a",
+    "a_running_moments": "0x1e7e\u20130x1e82 ->0x590a",
+    "b_extrema_update": "0x1e92\u20130x1ec2",
+    "b_running_moments": "0x1ec6\u20130x1eca ->0x590a",
+    "ratio_extrema_and_moments": "0x2292\u20130x22f2",
+    "interpretation": "finite inverted seed extrema mean no accepted fresh optical updates in the returned collection state"
+  },
+  "limits": [
+    "This identifies unupdated collection trackers, not the physical reason for missing accepted inputs.",
+    "The reviewed collection gate does not by itself prove a TABLETOP-to-hardware-source shutdown policy.",
+    "B moments are deliberately outside E9 moment resets and can contain earlier collections.",
+    "The wire has no sample counts; zero acceleration mean/SD does not establish an exact sample count.",
+    "Population SD is emitted as0when n<2; a zero value is not proof of motionlessness."
+  ],
+  "regions": [
+    {
+      "label": "Constructor establishes r6=algorithm+0x524",
+      "start": "0x3920",
+      "end_exclusive": "0x3928",
+      "sha256": "8e3b437464176cef089819eac9b35140b4ca9fb85b3179fdb784021a4115a47b"
+    },
+    {
+      "label": "Constructor initializes A/B and ratio seed fields",
+      "start": "0x3a06",
+      "end_exclusive": "0x3a56",
+      "sha256": "7f3b2b768785597ebd6ed78957588d874df0f35360a78aa9602310cd290ab42e"
+    },
+    {
+      "label": "Collection start zeros moments and resets extrema",
+      "start": "0x2a12",
+      "end_exclusive": "0x2ac8",
+      "sha256": "6d3aec0062fd5694bb63a4b800bca47ef5fe9eb811e0c9fe99311bd5179748f7"
+    },
+    {
+      "label": "Memset helper also sets r5=0",
+      "start": "0x2fa7a",
+      "end_exclusive": "0x2fa80",
+      "sha256": "34f5deafba2bd307ea1abad8c2de83502da5191d4010614f0e3e929b17e7e80c"
+    },
+    {
+      "label": "Optical collection gate, admission and min/max updates",
+      "start": "0x1dfe",
+      "end_exclusive": "0x1ece",
+      "sha256": "68e2f3e88a591ce127660e3601473ef7d04c9288173ca4b32d77423673e1fe45"
+    },
+    {
+      "label": "Ratio clamp and min/max updates",
+      "start": "0x2292",
+      "end_exclusive": "0x22f6",
+      "sha256": "b57f18a9367aad44ce38451caec889c22d25572a3af91e9dcb6497b2f8f3827c"
+    },
+    {
+      "label": "Flush acceleration mean and n<2 SD path",
+      "start": "0x2ac8",
+      "end_exclusive": "0x2b56",
+      "sha256": "676d0d9fc47fe0f9d58d028481c51b529bb0609e4270b729a30e663e6ab9c30d"
+    },
+    {
+      "label": "Flush optical extrema and retained B moments",
+      "start": "0x2b56",
+      "end_exclusive": "0x2bb8",
+      "sha256": "59fbee262ca338c6672716f544df81805808c70ed1dc542ae18f5115ec6229b5"
+    }
+  ]
+}

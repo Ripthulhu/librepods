@@ -1,0 +1,31 @@
+{
+  "description": "Public-safe, bounded IED state-hint evidence allowlist; manifest excludes itself from hashing. No firmware image or private capture data.",
+  "source_sha256": "5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb",
+  "files": [
+    {
+      "name": "FINDINGS.md",
+      "bytes": 9764,
+      "sha256": "6c79b5da7a3c44beef176e131a1c5014ae038717e70a7ab691096382cc12bf28"
+    },
+    {
+      "name": "verify_ied_hints.py",
+      "bytes": 11386,
+      "sha256": "a632af01ab1b1695cffe04fe2219a8036cbb2d345f4d9604337383e75c92d908"
+    },
+    {
+      "name": "hint-evidence.json",
+      "bytes": 11187,
+      "sha256": "bebabd8be01e3b3dcdd149546ed7846724d1d82cdc9f191d04f770f050b3c469"
+    },
+    {
+      "name": "bounded-proof.txt",
+      "bytes": 20925,
+      "sha256": "fcf5b6b1fef4253f76de1c48b92c8439f41375282495fda83984765f3967d2b1"
+    },
+    {
+      "name": "verification.json",
+      "bytes": 239,
+      "sha256": "3d5d97f23656c1897c50e9d1040e3c592fd76579288b64c0a6559669120f26c0"
+    }
+  ]
+}
