@@ -1509,7 +1509,7 @@ class AACPManager(private val device: AppleDevice,
         if (!retired) return false
         closeRetiredTransport(expected, finalPacket)
         // Outside the manager monitor and after close releases any in-flight gesture writer.
-        device.retireStemGestures(expected)
+        if (expected != null) device.retireStemGestures(expected)
         retiredSensors?.close()
         Log.i(TAG, "disconnected")
         return true
