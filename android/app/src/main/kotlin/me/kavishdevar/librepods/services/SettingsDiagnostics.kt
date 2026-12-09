@@ -44,10 +44,7 @@ internal fun dumpNativeSettings(writer: PrintWriter, index: Int, device: AppleDe
         writer.println("settings_control device_index=$index control=${id.name} received=${flag(id.decodeBoolean(state.controlStates[id]))} " +
             "live_report=${id in state.liveControlReports} requested=${flag(id.decodeBoolean(state.requestedControls[id]))} preferred=${flag(preferred)}")
     }
-    val fullChargeRequest = device.aacp.chargeToFullRequest.value
-    writer.println("settings_full_charge device_index=$index readiness=${chargeToFullAvailability(state)?.name ?: "READY"} " +
-        "last_sent_expires_at_unix_s=${fullChargeRequest?.expiresAtSeconds ?: 0} " +
-        "last_sent_packets=${fullChargeRequest?.packetsWritten ?: 0} device_acceptance=unconfirmed")
+    dumpFullChargeSettings(writer, index, device)
     val modes = state.hearingModes
     dumpGameSettings(writer, index, settings.nativeGameModeEnabled, game)
     writer.println("settings_game_automatic device_index=$index enabled=${flag(settings.nativeGameAdaptiveBuffer)} " +
@@ -62,6 +59,13 @@ internal fun dumpNativeSettings(writer: PrintWriter, index: Int, device: AppleDe
         "pending=${modes.pending?.name ?: "none"} uncertain=${modes.uncertain?.name ?: "none"} " +
         "accommodations_pending=${state.accommodationsRequest.pending} accommodations_result=${state.accommodationsRequest.result?.name ?: "none"} " +
         "accommodations_phone=${flag(report?.phoneEnabled)} accommodations_media=${flag(report?.mediaEnabled)}")
+}
+
+private fun dumpFullChargeSettings(writer: PrintWriter, index: Int, device: AppleDevice) {
+    val request = device.aacp.chargeToFullRequest.value
+    writer.println("settings_full_charge device_index=$index readiness=${chargeToFullAvailability(device.state.value)?.name ?: "READY"} " +
+        "last_sent_expires_at_unix_s=${request?.expiresAtSeconds ?: 0} " +
+        "last_sent_packets=${request?.packetsWritten ?: 0} device_acceptance=unconfirmed")
 }
 
 private fun dumpGameSettings(writer: PrintWriter, index: Int, desired: Boolean, game: NativeGameModeController.State?) {
