@@ -70,6 +70,7 @@ class LibrePodsAccessibilityService: AccessibilityService() {
                 AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED -> refreshForeground(observed.packageName?.toString())
                 AccessibilityEvent.TYPE_WINDOWS_CHANGED -> refreshForeground()
                 AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED -> refreshForeground()
+                else -> Unit
             }
         }.onFailure {
             clearForeground()

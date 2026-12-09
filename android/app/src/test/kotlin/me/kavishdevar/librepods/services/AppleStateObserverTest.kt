@@ -196,11 +196,16 @@ class AppleStateObserverTest {
         `when`(device.aacp.ownsAudioSocket(socket)).thenReturn(true)
         val event = AppleEvent.StemPress(StemPressType.SINGLE_PRESS, StemPressBud.LEFT, socket, states.value.controlSession)
         `when`(device.hostStemAction(event)).thenReturn(StemAction.PLAY_PAUSE)
-        jobs += service.observeStemActions(device)
-        suspend fun deliver() = withTimeout(2_000) {
-            events.emit(event)
-            events.emit(event) // Wait for the first handler to finish without sleeping.
+        suspend fun deliver() {
+            val observer = service.observeStemActions(device)
+            try {
+                withTimeout(2_000) {
+                    events.emit(event)
+                    events.emit(event) // Wait for the first handler to finish without sleeping.
+                }
+            } finally { observer.cancelAndJoin() }
         }
+        // Reconfigure mocks only after the previous observer has fully stopped.
         `when`(audio.mode).thenReturn(AudioManager.MODE_IN_COMMUNICATION)
         deliver()
         states.value = states.value.copy(owns = false, liveControlReports = setOf(ControlCommandIdentifier.OWNS_CONNECTION))
