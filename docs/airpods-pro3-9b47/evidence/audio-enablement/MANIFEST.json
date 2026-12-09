@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "scope": "AirPods Pro 3 / 9B47 audio telemetry enablement; bounded firmware and source proof, sanitized existing capture receipts",
+  "date": "2026-12-09",
+  "source_images_included": false,
+  "raw_capture_or_asset_data_included": false,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 6113,
+      "sha256": "c85badb802932156b8a7acfd43470902948c226396246dfda7c77e48a0fb07a5"
+    },
+    {
+      "path": "app-audit/FINDINGS.md",
+      "bytes": 13096,
+      "sha256": "41a36d37e27eeb6a3af5d6d58d965d4d77bc5d613d335f4105e0759d8b4b2849"
+    },
+    {
+      "path": "app-audit/MANIFEST.json",
+      "bytes": 894,
+      "sha256": "85c1cbb8b0c83c0f0487830d8272f4cac12c86a4c1d6bd0bd8ebee8f52f46604"
+    },
+    {
+      "path": "app-audit/source-excerpts.md",
+      "bytes": 56432,
+      "sha256": "f8bbacaf00e34b1ab1cc4598dec707b9c9487a256b9159ede2ff650b3f308a36"
+    },
+    {
+      "path": "app-audit/source-spec.json",
+      "bytes": 70924,
+      "sha256": "98bd627cc70a7aae265d6f9eeec24303c219330c819a73de2f509fe175379556"
+    },
+    {
+      "path": "app-audit/verification.json",
+      "bytes": 928,
+      "sha256": "fc022bb8eda179ce6c99906bba52b7342ba556d8ad222f795935a33578a52f91"
+    },
+    {
+      "path": "app-audit/verify_app_audit.py",
+      "bytes": 5557,
+      "sha256": "50892b9a36adb5eadd6594fc12e6fdcdd612b49472b3e4e24184aa1a8011a16f"
+    },
+    {
+      "path": "audio-trigger/FINDINGS.md",
+      "bytes": 12027,
+      "sha256": "3a37211f6ea945736314bd38a64703f5be24e5582a4dbb9c0941a9a368d00dbe"
+    },
+    {
+      "path": "audio-trigger/MANIFEST.json",
+      "bytes": 951,
+      "sha256": "c72430277fc7ebbc90e12ad8459b506d06d9e1805131ff1ec621ca6782410166"
+    },
+    {
+      "path": "audio-trigger/bounded-proof.txt",
+      "bytes": 58238,
+      "sha256": "7b310b4f3a736d764dd249ec73ac52d54aedccca33eb94e4553f716ca9b8eb88"
+    },
+    {
+      "path": "audio-trigger/proof-spec.json",
+      "bytes": 37502,
+      "sha256": "d08e06345f485564c7b59212bf0172696e1deb74df94e9bc102d1b5bcab6ccf5"
+    },
+    {
+      "path": "audio-trigger/verification.json",
+      "bytes": 1373,
+      "sha256": "ce9ab03916b0bd88c631f3f7c1bd5bfeec806e12f30bbb82eb57de7cf97ae23a"
+    },
+    {
+      "path": "audio-trigger/verify_audio_trigger.py",
+      "bytes": 10669,
+      "sha256": "f9023b7d9351c055a971c4b025f5ee020963e0b659d70e2598b797f2f7757951"
+    },
+    {
+      "path": "capture/FINDINGS.md",
+      "bytes": 7878,
+      "sha256": "e08950e2b845b635dd642bb83bd3561290ccc8d491bc14bb47ef6077a9452439"
+    },
+    {
+      "path": "capture/MANIFEST.json",
+      "bytes": 593,
+      "sha256": "63f9ffdb852f92e4fe8979915c82d1c4c127554f2c82d77c51c8e9b3ebfa61c1"
+    },
+    {
+      "path": "capture/verification.json",
+      "bytes": 5632,
+      "sha256": "f9319cc0581f926267220023286a61ad61249c3ccbb79fef791a8be1d1762c9f"
+    },
+    {
+      "path": "capture/verify_enablement_capture.py",
+      "bytes": 14343,
+      "sha256": "4cab32291798d379ed841210d3fd86a94bc38c4faf798557d1c429e77dc5aeb7"
+    },
+    {
+      "path": "mtic-state/FINDINGS.md",
+      "bytes": 10128,
+      "sha256": "1ac7a61b771df2c07f12213212064c158dbcd55e7c092da6dad8da8bd337cc1e"
+    },
+    {
+      "path": "mtic-state/MANIFEST.json",
+      "bytes": 1003,
+      "sha256": "b8ac4608d7a38c711961f91b3f7bb172ecff4076935b3588ec034440a120142b"
+    },
+    {
+      "path": "mtic-state/bounded-proof.txt",
+      "bytes": 56315,
+      "sha256": "1b4256a69c1d739bf3cb6f0b32a05fd6210af4a7592a61b293e629926356629c"
+    },
+    {
+      "path": "mtic-state/proof-spec.json",
+      "bytes": 43410,
+      "sha256": "d7704fc9f6909c534ed9ec66e93cb47436ba50f250784a425758735012283eec"
+    },
+    {
+      "path": "mtic-state/verification.json",
+      "bytes": 1154,
+      "sha256": "ba4a45c59a753656b124fba3b610262848639b9e5b792197d6d394d1a0bf7dad"
+    },
+    {
+      "path": "mtic-state/verify_mtic_state.py",
+      "bytes": 7824,
+      "sha256": "6a108cf9d5940aade13e02c64615cbd48baee6ab48be4df45315731d39cc003a"
+    },
+    {
+      "path": "peer-gate/FINDINGS.md",
+      "bytes": 10609,
+      "sha256": "022fe791e2b53a45b5852f0de077061f9fe445561ac18a66bfccf6a8d12a6639"
+    },
+    {
+      "path": "peer-gate/MANIFEST.json",
+      "bytes": 1028,
+      "sha256": "45e9e5ed7546b471d97bf4794ad917d88b2518c57f29362a69ba5f40a6f2e54c"
+    },
+    {
+      "path": "peer-gate/app-source-excerpts.md",
+      "bytes": 9617,
+      "sha256": "cd7cbfa5ab1a7dbfdb16501f3aee12cae2c3679ae8ca9d37ec5e50fb4d469b6d"
+    },
+    {
+      "path": "peer-gate/bounded-proof.txt",
+      "bytes": 32525,
+      "sha256": "f952f2fb403567e4f3a64af0b598be94edb7fe82e0985d8661964fdedc467c71"
+    },
+    {
+      "path": "peer-gate/proof-spec.json",
+      "bytes": 33372,
+      "sha256": "e4552f2ea1501ab40cbafe92d043931213eefa606058f22fe7493edfa675a0f7"
+    },
+    {
+      "path": "peer-gate/verification.json",
+      "bytes": 1110,
+      "sha256": "69fbd18381d9148de5791ee3d06616e59b5c2a7c25ac4ab480f84ca7387e01e8"
+    },
+    {
+      "path": "peer-gate/verify_peer_gate.py",
+      "bytes": 8678,
+      "sha256": "9260ad72778b86d3a0b5afc39458b7b59bae2160f9b86c0c1e1d023c9b59903e"
+    },
+    {
+      "path": "solicitation/FINDINGS.md",
+      "bytes": 8356,
+      "sha256": "0f8d8e2f27ee63e6e0eac10b4e2001877bebddd56205cff9b94a5c46740faa1d"
+    },
+    {
+      "path": "solicitation/MANIFEST.json",
+      "bytes": 882,
+      "sha256": "d5fa65fca78bace97124b34202488491e8a36a2f30c6cf4f9e143dcbbafa0805"
+    },
+    {
+      "path": "solicitation/bounded-proof.txt",
+      "bytes": 18318,
+      "sha256": "d30a144d2a27bf757351fc49d302773fb267a6af0cf6e6fe513818f1cf698fd1"
+    },
+    {
+      "path": "solicitation/proof-spec.json",
+      "bytes": 14210,
+      "sha256": "0826e2e0da1231b52719b49419db280b2ea6f7fb50536ab08578c747da40ba92"
+    },
+    {
+      "path": "solicitation/verification.json",
+      "bytes": 716,
+      "sha256": "056fe2144d8a7f6106e2c60ed49209e67669cf0261250976e249498f21a2a624"
+    },
+    {
+      "path": "solicitation/verify_solicitation.py",
+      "bytes": 5049,
+      "sha256": "9f4c96a8a8aa6c564a11261f54c6f54051c834999297e1e95c59bd33de5de7bd"
+    },
+    {
+      "path": "verify-evidence.py",
+      "bytes": 4883,
+      "sha256": "2fa0785993af87c4487d5ece1287ab75f507aa969d36802b0907cd7f324af7ee"
+    }
+  ]
+}

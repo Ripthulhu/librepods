@@ -51,7 +51,7 @@ would target a retired service. See the
 | `0x0045` | Fast Connect Complete (`FAST_CONNECT_COMPLETE`) | [Minimal observed frame, connection side effect and limits](airpods-pro3-9b47/host-features.md#opcode-0x45-minimal-frame-and-measured-boundaries) |
 | `0x004B` | Conversation Awareness state | [Conversation Awareness](../android/PROTOCOL.md#conversation-awareness) |
 | `0x004D` | Source feature capabilities | [Host identity experiments](../android/PROTOCOL.md#host-identity-experiments) |
-| `0x004F` | UARP data, including MTIC telemetry assets | [9B47 audio exporter, iOS bridge and captured asset transfers](airpods-pro3-9b47/audio-transport.md), [paired MTIC implementation](../android/PROTOCOL.md) |
+| `0x004F` | UARP data, including MTIC telemetry assets | [9B47 audio exporter, iOS bridge and captured asset transfers](airpods-pro3-9b47/audio-transport.md), [identity, teardown trigger and MTIC solicitation](airpods-pro3-9b47/audio-enablement.md), [paired MTIC implementation](../android/PROTOCOL.md) |
 | `0x0050` | Performance statistics (`PERF_STATS`) | [iOS connection/boot/A2DP/SCO setup records; 9B47 incoming default case, no established PLC getter](airpods-pro3-9b47/audio-transport.md#6-controller-diagnostics-and-perf_stats-remain-separate) |
 | `0x0053` | Headphone Accommodations | [Preset and readback behavior](../android/PROTOCOL.md#headphone-accommodations) |
 | `0x0058` | Microphone stream | [Call audio and microphone routing](../android/HQ-COMMUNICATION.md), [9B47 native AMP body and batching](airpods-pro3-9b47/audio-runtime.md) |

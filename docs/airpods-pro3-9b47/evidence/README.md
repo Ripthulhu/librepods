@@ -13,6 +13,7 @@ This directory contains a compact, redacted reference for the [capture findings]
 | [Diagnostic evidence](diagnostics/README.md) | E018/T018 native IED state/interval and ring fixtures; bounded state-hint, input-policy and segment-mapping proofs; offline verification. |
 | [Audio runtime evidence](audio/) | Bounded source-clock PI/reset, decoder lifecycle/histogram, AMP microphone batching and ACIB controller-statistics proofs; pinned firmware identities and offline verifiers. |
 | [Audio transport evidence](audio-transport/README.md) | Installed MTIC producer/layout, iOS AACP/UARP/XPC bridge, eighteen reconstructed Mac telemetry transfers, provider peer gate, legacy logging controls and gated controller tunnel. |
+| [Audio enablement evidence](audio-enablement/README.md) | Remote SDP source/vendor chain, stream-teardown quality snapshot, logger initialization/queue state, MTIC solicitation and capture ordering, and existing app retention boundaries. |
 
 The [audio runtime reference](../audio-runtime.md) extends the earlier static
 findings with four separate proof bundles: [receiver](audio/receiver/FINDINGS.md),
@@ -24,6 +25,10 @@ The [transport follow-up](../audio-transport.md) establishes the installed DSP
 histogram exporter and Apple host transport; the particular audio-quality row
 remains absent from the capture. The separate controller tunnel is compiled
 but is not a demonstrated retail-phone API.
+The [enablement follow-up](../audio-enablement.md) narrows the provider and
+report-trigger questions, while preserving the missing Android audio record as
+an open result. Its capture receipt contains structural metadata and hashes,
+not reconstructed HSML/VERS assets or complete telemetry payloads.
 
 ## Capture IDs and source boundaries
 

@@ -1,0 +1,40 @@
+{
+  "verified": true,
+  "image": {
+    "bytes": 2546848,
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+  },
+  "bounded_regions": 45,
+  "instruction_anchors": 44,
+  "pointer_words": 17,
+  "source_strings": 3,
+  "direct_branches": 233,
+  "state_rows": 7,
+  "transition_rows": 13,
+  "initialization_flag_runtime_address": "0x200cdb60",
+  "initialization_complete_store": "0x16d846",
+  "enqueue_event": "0x103",
+  "solicitation_event": "0x105",
+  "solicitation_event_byte": 5,
+  "solicitation_matching_numeric_states": [
+    4
+  ],
+  "pending_data_event": "0x104",
+  "queued_data_retry_chain": [
+    "state 4 entry action 4",
+    "pending count +0x8e",
+    "event 0x104",
+    "state 5 entry action 5",
+    "adapter readiness +0x38",
+    "no active offer +0x130",
+    "queued-entry extraction",
+    "adapter offer +0x40"
+  ],
+  "upstream_audio_generation_enabled_proven_here": false,
+  "internal_transport_tokens_named_here": false,
+  "hardware_requests": 0,
+  "firmware_executed": false,
+  "state_model_is_source_derived_not_emulation": true,
+  "output_inside_package_rejected": true,
+  "optimized_python_rejected": true
+}

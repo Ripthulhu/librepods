@@ -1,0 +1,558 @@
+{
+  "image": {
+    "bytes": 2546848,
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+  },
+  "regions": [
+    {
+      "label": "UARP header and type dispatch",
+      "start": "0x11d892",
+      "end_exclusive": "0x11d8f4",
+      "bytes_hex": "062d17d398f8020098f803100f9498f800b098f80140acf067fb824698f8040098f80510acf060fb0af106090e96b0874d4507d24ff0080b01e04ff01e0b5846adf0f3bc4bea0420b9f7aff80f994ff0010b262881f86cb100f27580e14edfe810f0",
+      "sha256": "84a367929e2a7d2b0f35831a89f8fcbd4d88630adc5a0ffb4b72bafb53947e94"
+    },
+    {
+      "label": "Type 0x11 acknowledgement and registered callback",
+      "start": "0x11e4e6",
+      "end_exclusive": "0x11e554",
+      "bytes_hex": "baf1040fc0f044820e9eddf83c90002012220e2300904846b3f05cfd002800f064840446c5680020b8f78ffa2946020e01f8060facf0dbfae87118f8060faaf089fe05f80a0f4846aa70697031462246eb7002f0dafbd9f8a430002b00f02486b16ad9f854014246984700f09ebd",
+      "sha256": "b25deee4676a62ab081472235795318ddca066b64066922049ed0090178e0c7d"
+    },
+    {
+      "label": "Install solicitation callback at table relative +0x78",
+      "start": "0x16f98e",
+      "end_exclusive": "0x16f9a0",
+      "bytes_hex": "26ac2046c0476f4851906f484b906f484490",
+      "sha256": "5809c41b4ce50dcb2de69c4cc7b08199d9748040cd62d5cf7ec6cf1f87e1d2e9"
+    },
+    {
+      "label": "Pass callback table to UARP initializer",
+      "start": "0x16fa18",
+      "end_exclusive": "0x16fa2c",
+      "bytes_hex": "6848029006f5c870cde900409bab3046b0f738fa",
+      "sha256": "5af51cb8afa5a93c69b9568c27a0cf3125178b91febd6a45b6f851f33336705b"
+    },
+    {
+      "label": "Copy callbacks to accessory relative +0x2c",
+      "start": "0x11feb6",
+      "end_exclusive": "0x11fec4",
+      "bytes_hex": "b96805f12c004ff49272f9f648fa",
+      "sha256": "2f465c24d026f7d0fc44f8630a648537427ac014827f8bf1d6353278d3c6a525"
+    },
+    {
+      "label": "L3 solicitation callback to platform",
+      "start": "0x8204c",
+      "end_exclusive": "0x8206e",
+      "bytes_hex": "f0b503af4df804bd82b050b10e4671b131461446054653f015f8022812d200200ee0",
+      "sha256": "b7cc91b4148d376c4e6f67e53fcf1c278084e2dc521957959c4f5071486e6130"
+    },
+    {
+      "label": "MTIC tag selects internal work 0x16",
+      "start": "0xd5090",
+      "end_exclusive": "0xd510c",
+      "bytes_hex": "b0b502af94b014460d460ca8f6f02ef902a92846aff7a4ff06980e280bd12149f8f083ff38b92049f8f07fff18b91f49f8f07bff80b31e49f8f077ff08b104200ae01c49f8f071ff08b1072004e01749f8f06bff90b116200c90012029691090a8680e910f900ca800f01afa01464ff00040002918bf002014b0b0bd",
+      "sha256": "d6fe89fbed24345a3af4fdbbba8915f0536cc25e1b462a123e593381d1abc374"
+    },
+    {
+      "label": "Tag comparison forwarding helper",
+      "start": "0x1cdfba",
+      "end_exclusive": "0x1cdfc0",
+      "bytes_hex": "204608f7b0bf",
+      "sha256": "c6e52a6367f7ee0c6fd837d4a8002100a0a25bf3e7271c85d828a05dc55db19e"
+    },
+    {
+      "label": "Tag comparator returns equality Boolean",
+      "start": "0xd6f20",
+      "end_exclusive": "0xd6f30",
+      "bytes_hex": "d0b502af20b129b1faf0e1fff3f0d2be",
+      "sha256": "aca9f03788d425960ca00af26bc55d4bdc6a24214c5a1dc4909dce20d4e5b2e4"
+    },
+    {
+      "label": "Compare exactly four characters",
+      "start": "0x1d1eee",
+      "end_exclusive": "0x1d1ef4",
+      "bytes_hex": "042247f6aabb",
+      "sha256": "700d4e1fd9d21a3568ef5af5faa01ad6780b7a46072265e80775ec28650392b7"
+    },
+    {
+      "label": "Four-character comparison short-input branch",
+      "start": "0x19648",
+      "end_exclusive": "0x1964c",
+      "bytes_hex": "102a54d3",
+      "sha256": "1370f6d9c266dfc532f9c37677381759fd65ca379b757f7d62c9e64ea18feec1"
+    },
+    {
+      "label": "Four-character comparison byte loop",
+      "start": "0x196f6",
+      "end_exclusive": "0x19714",
+      "bytes_hex": "521e3cbf0020704710f8013b11f801cb012b28bf6345f3d0a3eb0c007047",
+      "sha256": "aa2fd5bdd2339cddbd970a826dcfbb4a1493ad59b61fed4f188aa1d44f6c866d"
+    },
+    {
+      "label": "Equality Boolean from zero comparison result",
+      "start": "0x1cacd4",
+      "end_exclusive": "0x1cacdc",
+      "bytes_hex": "b0fa80f04009d0bd",
+      "sha256": "cd882cd719119a21296634684d4968d8b3e5ce025720aafce622d45a1f98ea43"
+    },
+    {
+      "label": "Platform work enqueue and event 4",
+      "start": "0xd5530",
+      "end_exclusive": "0xd5566",
+      "bytes_hex": "b0b502af05460d4890f8470001280fd10b482946fdf094fe0246f9f00bfb1ab1296805480af06af90420b0f799f900e000242046b0bd",
+      "sha256": "8906c151479123844596811d9117f923a378a4f190336b359707eb34077216f4"
+    },
+    {
+      "label": "Work queue relative +0x1c",
+      "start": "0x1d3270",
+      "end_exclusive": "0x1d3276",
+      "bytes_hex": "1c30e6f7e1bb",
+      "sha256": "4fcf8bd4a7376c3076d970b4e7bd2ae52a079395725de51258488cc6fbb82197"
+    },
+    {
+      "label": "Queue result to Boolean",
+      "start": "0x1ceb64",
+      "end_exclusive": "0x1ceb6c",
+      "bytes_hex": "b0fa80f044097047",
+      "sha256": "84b494bf41ee97a2ce5b5818e8e2b8c84344aa041a2c7b305ec59d311d9aea9a"
+    },
+    {
+      "label": "Post worker event through registered object",
+      "start": "0x85890",
+      "end_exclusive": "0x858c2",
+      "bytes_hex": "dfb506af07f8090c01460a48d0f8d00070b10948406930b1a7f1110446f1e6ff064846f1caff0348a7f109014cf162fcdfbd",
+      "sha256": "0d5a7e2c1bf7a93a4fd4f308659a0a0503540e1944bd6e36d6d09884acb5895c"
+    },
+    {
+      "label": "Worker object registration",
+      "start": "0x20f08",
+      "end_exclusive": "0x20f20",
+      "bytes_hex": "cf4e009514210122c6f8d0b0c6f888a03046cc4b9cf102fe",
+      "sha256": "ca90c7e838fb8b0a644878909532882e7227eeaad13ef4ea73e28e8b25ceed7c"
+    },
+    {
+      "label": "Registration stores worker callback at +0x40",
+      "start": "0x1bdb24",
+      "end_exclusive": "0x1bdb60",
+      "bytes_hex": "f0b503af2de9000b124c08b39846fbb100f11c09054616464846fbf717ff0434b0b913f06ffca86378b1b86800240f21ec60a9706c70c5f84080e863",
+      "sha256": "19e815e4d60007a6eb406098acf2f0229e1ce39f211cfbfebaa2220d1c84acbf"
+    },
+    {
+      "label": "Worker reads outer event and dispatches",
+      "start": "0x85900",
+      "end_exclusive": "0x85948",
+      "bytes_hex": "f0b503af2de9000fadf24c5d002802f02480047802f096fa092c02f21c80d64ed6498e46d6491191d649d74d8c46d749d74b8946d74917911946d74bd74acde918619046dfe814f0",
+      "sha256": "3658650f57a63a305a430d28d832ec560a130fca51d057735aeeeceffec9767f"
+    },
+    {
+      "label": "Worker event 4 prepares context, reads work and dispatches type minus one",
+      "start": "0x8698c",
+      "end_exclusive": "0x869ee",
+      "bytes_hex": "cdf834e01aa8a7f1700aa7f1f806e14600f1200104300af1140b0b90a7f1380007910af1040108300a91099006f114000c909348cdf838c000f11c08cdf848804046314633f102f8002840f0be8757f8f81c481e1c2800f2da818a4b8a4ddfe810f0",
+      "sha256": "300dafdb4fc4cdf9a7edb21213595a9427c38e847012fccf3061cf93934ccdb7"
+    },
+    {
+      "label": "MTIC work posts logger event",
+      "start": "0x86a3c",
+      "end_exclusive": "0x86a62",
+      "bytes_hex": "784858f0f5fe4bf0b9fb0446764800210f3058f0edfe45f1f7fe43f1f1fd119842f14ff8b4e7",
+      "sha256": "98e410b397a3e7f0920ebb7bea9a44a292224ddcd4d5140161f33027cea02a57"
+    },
+    {
+      "label": "Logger singleton getter nonnull path",
+      "start": "0xd21b8",
+      "end_exclusive": "0xd21c0",
+      "bytes_hex": "0648806a00b17047",
+      "sha256": "2b94b20a73a44a5235ee73b4c88ca07bd4fc4cc46191774bdb2be140d73c4d15"
+    },
+    {
+      "label": "Allocate eight-byte event",
+      "start": "0x1cc844",
+      "end_exclusive": "0x1cc84a",
+      "bytes_hex": "0820bbf693ba",
+      "sha256": "4047a05a8cc53d6fb9e202dcaeee36442b5df66cf753b2343515f85528f96e62"
+    },
+    {
+      "label": "Set event header 0x105",
+      "start": "0x1ca63c",
+      "end_exclusive": "0x1ca646",
+      "bytes_hex": "024640f2051090807047",
+      "sha256": "11af03998bcff71002e69bc69a1453b80fa60a1d004165be444374afe7b7cf8f"
+    },
+    {
+      "label": "Post event to parent actor",
+      "start": "0x1c8afe",
+      "end_exclusive": "0x1c8b0c",
+      "bytes_hex": "08301060e06901680b6921461847",
+      "sha256": "35829f194a6b796d6943bafc09e56184c2c5cce1584b10ed018a95d55c6488cf"
+    }
+  ],
+  "direct_branches": [
+    {
+      "at": "0x11d8a8",
+      "target": "0x1c9f7a"
+    },
+    {
+      "at": "0x11d8b6",
+      "target": "0x1c9f7a"
+    },
+    {
+      "at": "0x11d8d2",
+      "target": "0x1cb2bc"
+    },
+    {
+      "at": "0x11d8da",
+      "target": "0xd6a3c"
+    },
+    {
+      "at": "0x11e4fe",
+      "target": "0x1d1fba"
+    },
+    {
+      "at": "0x11e50e",
+      "target": "0xd6a30"
+    },
+    {
+      "at": "0x11e51a",
+      "target": "0x1caad4"
+    },
+    {
+      "at": "0x11e524",
+      "target": "0x1c923a"
+    },
+    {
+      "at": "0x11e538",
+      "target": "0x120cf0"
+    },
+    {
+      "at": "0x11e550",
+      "target": "0x11f090"
+    },
+    {
+      "at": "0x16fa28",
+      "target": "0x11fe9c"
+    },
+    {
+      "at": "0x11fec0",
+      "target": "0x19354"
+    },
+    {
+      "at": "0x82062",
+      "target": "0xd5090"
+    },
+    {
+      "at": "0xd509c",
+      "target": "0x1cb2fc"
+    },
+    {
+      "at": "0xd50a4",
+      "target": "0x84ff0"
+    },
+    {
+      "at": "0xd50b0",
+      "target": "0x1cdfba"
+    },
+    {
+      "at": "0xd50b8",
+      "target": "0x1cdfba"
+    },
+    {
+      "at": "0xd50c0",
+      "target": "0x1cdfba"
+    },
+    {
+      "at": "0xd50c8",
+      "target": "0x1cdfba"
+    },
+    {
+      "at": "0xd50d4",
+      "target": "0x1cdfba"
+    },
+    {
+      "at": "0xd50e0",
+      "target": "0x1cdfba"
+    },
+    {
+      "at": "0xd50f8",
+      "target": "0xd5530"
+    },
+    {
+      "at": "0x1cdfbc",
+      "target": "0xd6f20"
+    },
+    {
+      "at": "0xd6f28",
+      "target": "0x1d1eee"
+    },
+    {
+      "at": "0xd6f2c",
+      "target": "0x1cacd4"
+    },
+    {
+      "at": "0x1d1ef0",
+      "target": "0x19648"
+    },
+    {
+      "at": "0xd5544",
+      "target": "0x1d3270"
+    },
+    {
+      "at": "0xd554a",
+      "target": "0x1ceb64"
+    },
+    {
+      "at": "0xd5554",
+      "target": "0xdf82c"
+    },
+    {
+      "at": "0xd555a",
+      "target": "0x85890"
+    },
+    {
+      "at": "0x1d3272",
+      "target": "0x1b9a38"
+    },
+    {
+      "at": "0x858ac",
+      "target": "0x1cc87c"
+    },
+    {
+      "at": "0x858b2",
+      "target": "0x1cc84a"
+    },
+    {
+      "at": "0x858bc",
+      "target": "0x1d2184"
+    },
+    {
+      "at": "0x20f1c",
+      "target": "0x1bdb24"
+    },
+    {
+      "at": "0x1bdb3e",
+      "target": "0x1b9970"
+    },
+    {
+      "at": "0x1bdb46",
+      "target": "0x1d1428"
+    },
+    {
+      "at": "0x85914",
+      "target": "0x87e44"
+    },
+    {
+      "at": "0x869d0",
+      "target": "0x1b99d8"
+    },
+    {
+      "at": "0x86a3e",
+      "target": "0xdf82c"
+    },
+    {
+      "at": "0x86a42",
+      "target": "0xd21b8"
+    },
+    {
+      "at": "0x86a4e",
+      "target": "0xdf82c"
+    },
+    {
+      "at": "0x86a52",
+      "target": "0x1cc844"
+    },
+    {
+      "at": "0x86a56",
+      "target": "0x1ca63c"
+    },
+    {
+      "at": "0x86a5c",
+      "target": "0x1c8afe"
+    },
+    {
+      "at": "0x1cc846",
+      "target": "0x87d70"
+    }
+  ],
+  "words": [
+    {
+      "offset": "0x21248",
+      "value": "0x2005f1f0"
+    },
+    {
+      "offset": "0x2124c",
+      "value": "0x85901"
+    },
+    {
+      "offset": "0x858c4",
+      "value": "0x2005f1f0"
+    },
+    {
+      "offset": "0x858c8",
+      "value": "0x201145ec"
+    },
+    {
+      "offset": "0x858cc",
+      "value": "0x20122836"
+    },
+    {
+      "offset": "0x85c78",
+      "value": "0x20114108"
+    },
+    {
+      "offset": "0x85c7c",
+      "value": "0x20114a48"
+    },
+    {
+      "offset": "0x85c80",
+      "value": "0x22e828"
+    },
+    {
+      "offset": "0x85c84",
+      "value": "0x20115d30"
+    },
+    {
+      "offset": "0x85c88",
+      "value": "0x20114950"
+    },
+    {
+      "offset": "0x85c8c",
+      "value": "0x201146e4"
+    },
+    {
+      "offset": "0x85c90",
+      "value": "0x20114088"
+    },
+    {
+      "offset": "0x85c94",
+      "value": "0x201148d4"
+    },
+    {
+      "offset": "0x85c98",
+      "value": "0x200612cc"
+    },
+    {
+      "offset": "0x85c9c",
+      "value": "0x20116908"
+    },
+    {
+      "offset": "0x86c0c",
+      "value": "0x201170c8"
+    },
+    {
+      "offset": "0x86c10",
+      "value": "0x20114d34"
+    },
+    {
+      "offset": "0x86c14",
+      "value": "0x20061e28"
+    },
+    {
+      "offset": "0x86c20",
+      "value": "0x49ff803"
+    },
+    {
+      "offset": "0x86c24",
+      "value": "0x14c8c925"
+    },
+    {
+      "offset": "0xd21d4",
+      "value": "0x20114a48"
+    },
+    {
+      "offset": "0xd5134",
+      "value": "0x25097d"
+    },
+    {
+      "offset": "0xd5138",
+      "value": "0x250982"
+    },
+    {
+      "offset": "0xd513c",
+      "value": "0x250978"
+    },
+    {
+      "offset": "0xd5140",
+      "value": "0x25095c"
+    },
+    {
+      "offset": "0xd5144",
+      "value": "0x250987"
+    },
+    {
+      "offset": "0xd5568",
+      "value": "0x254c2a05"
+    },
+    {
+      "offset": "0xd556c",
+      "value": "0x20114108"
+    },
+    {
+      "offset": "0xd5570",
+      "value": "0x201170c8"
+    },
+    {
+      "offset": "0x11dc74",
+      "value": "0xd6a39"
+    },
+    {
+      "offset": "0x16fb54",
+      "value": "0x8212d"
+    },
+    {
+      "offset": "0x16fb58",
+      "value": "0x820b9"
+    },
+    {
+      "offset": "0x16fb5c",
+      "value": "0x8204d"
+    },
+    {
+      "offset": "0x16fbbc",
+      "value": "0x11f80d"
+    },
+    {
+      "offset": "0x1bdb78",
+      "value": "0x80000001"
+    }
+  ],
+  "tables": [
+    {
+      "label": "UARP type 0x11",
+      "base": "0x11d8f4",
+      "index": 17,
+      "entry_offset": "0x11d916",
+      "halfword": 1529,
+      "target": "0x11e4e6"
+    },
+    {
+      "label": "Worker event 4",
+      "base": "0x85948",
+      "index": 4,
+      "entry_offset": "0x85950",
+      "halfword": 2082,
+      "target": "0x8698c"
+    },
+    {
+      "label": "Work type 0x16 after subtracting one",
+      "base": "0x869ee",
+      "index": 21,
+      "entry_offset": "0x86a18",
+      "halfword": 39,
+      "target": "0x86a3c"
+    }
+  ],
+  "strings": [
+    {
+      "offset": "0x250978",
+      "value": "MTIC"
+    },
+    {
+      "offset": "0x25095c",
+      "value": "HSML"
+    },
+    {
+      "offset": "0x250987",
+      "value": "VERS"
+    }
+  ]
+}

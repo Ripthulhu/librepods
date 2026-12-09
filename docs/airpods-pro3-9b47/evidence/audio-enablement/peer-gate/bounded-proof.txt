@@ -1,0 +1,742 @@
+# Bounded 9B47 RKOF peer Device ID to audio-provider gate proof
+# File offsets are also the mapped code addresses in this RKOF image.
+# Thumb code only in explicitly selected ranges; branch tables/literal pools below are data.
+# A static trace does not show the current phone identity or export readiness.
+
+## provider_and_state_machine_install: 0x180fd0..0x181000 (exclusive)
+00180fd0  954e       ldr        r6, [pc, #0x254] ; word[0x181228]=0x201160b0
+00180fd2  7560       str        r5, [r6, #4]
+00180fd4  b560       str        r5, [r6, #8]
+00180fd6  f560       str        r5, [r6, #0xc]
+00180fd8  944a       ldr        r2, [pc, #0x250] ; word[0x18122c]=0x2431c0
+00180fda  d1f89413   ldr.w      r1, [r1, #0x394]
+00180fde  0832       adds       r2, #8
+00180fe0  4167       str        r1, [r0, #0x74]
+00180fe2  3260       str        r2, [r6]
+00180fe4  cde90055   strd       r5, r5, [sp]
+00180fe8  914c       ldr        r4, [pc, #0x244] ; word[0x181230]=0x200cf118
+00180fea  9249       ldr        r1, [pc, #0x248] ; word[0x181234]=0x807ff
+00180fec  3d91       str        r1, [sp, #0xf4]
+00180fee  2046       mov        r0, r4
+00180ff0  914a       ldr        r2, [pc, #0x244] ; word[0x181238]=0x234814
+00180ff2  ddf81091   ldr.w      sb, [sp, #0x110]
+00180ff6  4b46       mov        r3, sb
+00180ff8  fff644fb   bl         #0x80684
+00180ffc  4096       str        r6, [sp, #0x100]
+00180ffe  e662       str        r6, [r4, #0x2c]
+
+## default_properties_callback_install: 0x9a03e..0x9a074 (exclusive)
+0009a03e  0ff06bfd   bl         #0xa9b18
+0009a042  8a48       ldr        r0, [pc, #0x228] ; word[0x9a26c]=0x201147dc
+0009a044  4568       ldr        r5, [r0, #4]
+0009a046  002d       cmp        r5, #0
+0009a048  00f0c385   beq.w      #0x9abd2
+0009a04c  884c       ldr        r4, [pc, #0x220] ; word[0x9a270]=0x200cf118
+0009a04e  4ff00009   mov.w      sb, #0
+0009a052  c4f85c90   str.w      sb, [r4, #0x5c]
+0009a056  8748       ldr        r0, [pc, #0x21c] ; word[0x9a274]=0xa9bf1
+0009a058  a065       str        r0, [r4, #0x58]
+0009a05a  8748       ldr        r0, [pc, #0x21c] ; word[0x9a278]=0xa9b29
+0009a05c  6065       str        r0, [r4, #0x54]
+0009a05e  32f1f1fb   bl         #0x1cc844
+0009a062  2ff1c7ff   bl         #0x1c9ff4
+0009a066  c2f800a0   str.w      sl, [r2]
+0009a06a  e069       ldr        r0, [r4, #0x1c]
+0009a06c  2ff158ff   bl         #0x1c9f20
+0009a070  0ff0f0fa   bl         #0xa9654
+
+## default_callback_selection_and_queue: 0xaba7a..0xabae4 (exclusive)
+000aba7a  f0b5       push       {r4, r5, r6, r7, lr}
+000aba7c  03af       add        r7, sp, #0xc
+000aba7e  2de9000b   push.w     {r8, sb, fp}
+000aba82  d1f81090   ldr.w      sb, [r1, #0x10]
+000aba86  0c46       mov        r4, r1
+000aba88  0546       mov        r5, r0
+000aba8a  2846       mov        r0, r5
+000aba8c  b9f1000f   cmp.w      sb, #0
+000aba90  08bf       it         eq
+000aba92  d5f85490   ldreq.w    sb, [r5, #0x54]
+000aba96  d4f81480   ldr.w      r8, [r4, #0x14]
+000aba9a  b8f1000f   cmp.w      r8, #0
+000aba9e  08bf       it         eq
+000abaa0  d5f85c80   ldreq.w    r8, [r5, #0x5c]
+000abaa4  a61d       adds       r6, r4, #6
+000abaa6  3146       mov        r1, r6
+000abaa8  fff7c6ff   bl         #0xaba38
+000abaac  0138       subs       r0, #1
+000abaae  0228       cmp        r0, #2
+000abab0  18d3       blo        #0xabae4
+000abab2  d5f8c400   ldr.w      r0, [r5, #0xc4]
+000abab6  b8b1       cbz        r0, #0xabae8
+000abab8  0168       ldr        r1, [r0]
+000ababa  0246       mov        r2, r0
+000ababc  c5f8c410   str.w      r1, [r5, #0xc4]
+000abac0  b188       ldrh       r1, [r6, #4]
+000abac2  8180       strh       r1, [r0, #4]
+000abac4  3168       ldr        r1, [r6]
+000abac6  c0f81080   str.w      r8, [r0, #0x10]
+000abaca  c0f80890   str.w      sb, [r0, #8]
+000abace  0160       str        r1, [r0]
+000abad0  0021       movs       r1, #0
+000abad2  42f8141f   str        r1, [r2, #0x14]!
+000abad6  d5f8b410   ldr.w      r1, [r5, #0xb4]
+000abada  c5f8b420   str.w      r2, [r5, #0xb4]
+000abade  0860       str        r0, [r1]
+000abae0  217b       ldrb       r1, [r4, #0xc]
+000abae2  0173       strb       r1, [r0, #0xc]
+
+## queue_to_active_discovery: 0xf45ee..0xf4626 (exclusive)
+000f45ee  4c46       mov        r4, sb
+000f45f0  54f8b06f   ldr        r6, [r4, #0xb0]!
+000f45f4  002e       cmp        r6, #0
+000f45f6  00f0fe80   beq.w      #0xf47f6
+000f45fa  09f17800   add.w      r0, sb, #0x78
+000f45fe  0021       movs       r1, #0
+000f4600  3022       movs       r2, #0x30
+000f4602  d7f06afb   bl         #0x1cbcda
+000f4606  3068       ldr        r0, [r6]
+000f4608  4d46       mov        r5, sb
+000f460a  45f8600f   str        r0, [r5, #0x60]!
+000f460e  b088       ldrh       r0, [r6, #4]
+000f4610  c5f84880   str.w      r8, [r5, #0x48]
+000f4614  c5f80c80   str.w      r8, [r5, #0xc]
+000f4618  a880       strh       r0, [r5, #4]
+000f461a  b068       ldr        r0, [r6, #8]
+000f461c  96f80c80   ldrb.w     r8, [r6, #0xc]
+000f4620  a860       str        r0, [r5, #8]
+000f4622  3069       ldr        r0, [r6, #0x10]
+000f4624  2861       str        r0, [r5, #0x10]
+
+## iterate_enabled_peer_properties: 0xabb2c..0xabb68 (exclusive)
+000abb2c  f0b5       push       {r4, r5, r6, r7, lr}
+000abb2e  03af       add        r7, sp, #0xc
+000abb30  4df8048d   str        r8, [sp, #-0x4]!
+000abb34  0c4e       ldr        r6, [pc, #0x30] ; word[0xabb68]=0x37e7f
+000abb36  0446       mov        r4, r0
+000abb38  4ff00108   mov.w      r8, #1
+000abb3c  d4f8a850   ldr.w      r5, [r4, #0xa8]
+000abb40  112d       cmp        r5, #0x11
+000abb42  0bd8       bhi        #0xabb5c
+000abb44  681c       adds       r0, r5, #1
+000abb46  c4f8a800   str.w      r0, [r4, #0xa8]
+000abb4a  08fa05f0   lsl.w      r0, r8, r5
+000abb4e  3042       tst        r0, r6
+000abb50  f4d0       beq        #0xabb3c
+000abb52  e06a       ldr        r0, [r4, #0x2c]
+000abb54  20f13bfe   bl         #0x1cc7ce
+000abb58  0028       cmp        r0, #0
+000abb5a  efd0       beq        #0xabb3c
+000abb5c  0020       movs       r0, #0
+000abb5e  122d       cmp        r5, #0x12
+000abb60  38bf       it         lo
+000abb62  0120       movlo      r0, #1
+000abb64  20f17bbe   b.w        #0x1cc85e
+
+## provider_virtual_dispatch_helper: 0x1cc7ce..0x1cc7d6 (exclusive)
+001cc7ce  0168       ldr        r1, [r0]
+001cc7d0  4a69       ldr        r2, [r1, #0x14]
+001cc7d2  2946       mov        r1, r5
+001cc7d4  1047       bx         r2
+
+## provider_registers_sdp_callbacks: 0xe8720..0xe8744 (exclusive)
+000e8720  b0b5       push       {r4, r5, r7, lr}
+000e8722  02af       add        r7, sp, #8
+000e8724  0446       mov        r4, r0
+000e8726  0848       ldr        r0, [pc, #0x20] ; word[0xe8748]=0x20114bc0
+000e8728  6160       str        r1, [r4, #4]
+000e872a  4462       str        r4, [r0, #0x24]
+000e872c  59f7bef8   bl         #0x418ac
+000e8730  064d       ldr        r5, [pc, #0x18] ; word[0xe874c]=0x20116204
+000e8732  0021       movs       r1, #0
+000e8734  1422       movs       r2, #0x14
+000e8736  e4f0eafd   bl         #0x1cd30e
+000e873a  6c60       str        r4, [r5, #4]
+000e873c  0448       ldr        r0, [pc, #0x10] ; word[0xe8750]=0x2329dc
+000e873e  2860       str        r0, [r5]
+000e8740  bde8b040   pop.w      {r4, r5, r7, lr}
+
+## property_index_to_sdp_class: 0xe87c0..0xe87f8 (exclusive)
+000e87c0  f0b5       push       {r4, r5, r6, r7, lr}
+000e87c2  03af       add        r7, sp, #0xc
+000e87c4  4df804bd   str        fp, [sp, #-0x4]!
+000e87c8  a0b0       sub        sp, #0x80
+000e87ca  0a46       mov        r2, r1
+000e87cc  1129       cmp        r1, #0x11
+000e87ce  00f24381   bhi.w      #0xe8a58
+000e87d2  a548       ldr        r0, [pc, #0x294] ; word[0xe8a68]=0x3feff
+000e87d4  d040       lsrs       r0, r2
+000e87d6  c007       lsls       r0, r0, #0x1f
+000e87d8  00f03e81   beq.w      #0xe8a58
+000e87dc  a74e       ldr        r6, [pc, #0x29c] ; word[0xe8a7c]=0x20116204
+000e87de  b068       ldr        r0, [r6, #8]
+000e87e0  0028       cmp        r0, #0
+000e87e2  30d0       beq        #0xe8846
+000e87e4  a648       ldr        r0, [pc, #0x298] ; word[0xe8a80]=0x2329e8
+000e87e6  855c       ldrb       r5, [r0, r2]
+000e87e8  59f760f8   bl         #0x418ac
+000e87ec  6524       movs       r4, #0x65
+000e87ee  112d       cmp        r5, #0x11
+000e87f0  00f22b81   bhi.w      #0xe8a4a
+000e87f4  dfe815f0   tbh        [pc, r5, lsl #1]
+
+## device_id_search_and_fallback: 0xe887e..0xe88ee (exclusive)
+000e887e  41f2fc10   movw       r0, #0x11fc
+000e8882  0421       movs       r1, #4
+000e8884  7b4d       ldr        r5, [pc, #0x1ec] ; word[0xe8a74]=0x10006
+000e8886  3822       movs       r2, #0x38
+000e8888  0844       add        r0, r1
+000e888a  1f90       str        r0, [sp, #0x7c]
+000e888c  7a48       ldr        r0, [pc, #0x1e8] ; word[0xe8a78]=0x20001
+000e888e  1c95       str        r5, [sp, #0x70]
+000e8890  0230       adds       r0, #2
+000e8892  1e90       str        r0, [sp, #0x78]
+000e8894  0020       movs       r0, #0
+000e8896  1d90       str        r0, [sp, #0x74]
+000e8898  0eac       add        r4, sp, #0x38
+000e889a  7b49       ldr        r1, [pc, #0x1ec] ; word[0xe8a88]=0x22e3bc
+000e889c  e4f089f9   bl         #0x1ccbb2
+000e88a0  1ea8       add        r0, sp, #0x78
+000e88a2  1d90       str        r0, [sp, #0x74]
+000e88a4  05f5c020   add.w      r0, r5, #0x60000
+000e88a8  cde90c04   strd       r0, r4, [sp, #0x30]
+000e88ac  7548       ldr        r0, [pc, #0x1d4] ; word[0xe8a84]=0x7eb41
+000e88ae  1ca9       add        r1, sp, #0x70
+000e88b0  0caa       add        r2, sp, #0x30
+000e88b2  83f7ffff   bl         #0x6c8b4
+000e88b6  0028       cmp        r0, #0
+000e88b8  00f08380   beq.w      #0xe89c2
+000e88bc  0446       mov        r4, r0
+000e88be  b0f54c7f   cmp.w      r0, #0x330
+000e88c2  40f0bc80   bne.w      #0xe8a3e
+000e88c6  04ac       add        r4, sp, #0x10
+000e88c8  7049       ldr        r1, [pc, #0x1c0] ; word[0xe8a8c]=0x22e3f4
+000e88ca  2022       movs       r2, #0x20
+000e88cc  e4f071f9   bl         #0x1ccbb2
+000e88d0  05f54030   add.w      r0, r5, #0x30000
+000e88d4  cde90204   strd       r0, r4, [sp, #8]
+000e88d8  6a48       ldr        r0, [pc, #0x1a8] ; word[0xe8a84]=0x7eb41
+000e88da  1ca9       add        r1, sp, #0x70
+000e88dc  02aa       add        r2, sp, #8
+000e88de  83f7e9ff   bl         #0x6c8b4
+000e88e2  0446       mov        r4, r0
+000e88e4  0028       cmp        r0, #0
+000e88e6  40f0aa80   bne.w      #0xe8a3e
+000e88ea  0220       movs       r0, #2
+000e88ec  67e0       b          #0xe89be
+
+## device_id_search_class_recorded: 0xe89c2..0xe89ce (exclusive)
+000e89c2  0220       movs       r0, #2
+000e89c4  3074       strb       r0, [r6, #0x10]
+000e89c6  0120       movs       r0, #1
+000e89c8  f060       str        r0, [r6, #0xc]
+000e89ca  0024       movs       r4, #0
+000e89cc  3de0       b          #0xe8a4a
+
+## sdp_response_selects_class: 0x7eb40..0x7eb70 (exclusive)
+0007eb40  f0b5       push       {r4, r5, r6, r7, lr}
+0007eb42  03af       add        r7, sp, #0xc
+0007eb44  2de9f80f   push.w     {r3, r4, r5, r6, r7, r8, sb, sl, fp}
+0007eb48  4ff00009   mov.w      sb, #0
+0007eb4c  27f81e9c   strh       sb, [r7, #-0x1e]
+0007eb50  784e       ldr        r6, [pc, #0x1e0] ; word[0x7ed34]=0x20116204
+0007eb52  02bb       cbnz       r2, #0x7eb96
+0007eb54  0546       mov        r5, r0
+0007eb56  f068       ldr        r0, [r6, #0xc]
+0007eb58  0024       movs       r4, #0
+0007eb5a  50f16cfd   bl         #0x1cf636
+0007eb5e  0028       cmp        r0, #0
+0007eb60  00f0ca80   beq.w      #0x7ecf8
+0007eb64  307c       ldrb       r0, [r6, #0x10]
+0007eb66  0d28       cmp        r0, #0xd
+0007eb68  00f2c680   bhi.w      #0x7ecf8
+0007eb6c  dfe800f0   tbb        [pc, r0]
+
+## device_id_response_attribute_loop: 0x7ebfc..0x7ec48 (exclusive)
+0007ebfc  2878       ldrb       r0, [r5]
+0007ebfe  0628       cmp        r0, #6
+0007ec00  60d1       bne        #0x7ecc4
+0007ec02  6888       ldrh       r0, [r5, #2]
+0007ec04  0028       cmp        r0, #0
+0007ec06  5dd0       beq        #0x7ecc4
+0007ec08  1820       movs       r0, #0x18
+0007ec0a  0396       str        r6, [sp, #0xc]
+0007ec0c  bdf76cfa   bl         #0x3c0e8
+0007ec10  0446       mov        r4, r0
+0007ec12  4448       ldr        r0, [pc, #0x110] ; word[0x7ed24]=0x15078012
+0007ec14  0026       movs       r6, #0
+0007ec16  4af2010a   movw       sl, #0xa001
+0007ec1a  00f10708   add.w      r8, r0, #7
+0007ec1e  6888       ldrh       r0, [r5, #2]
+0007ec20  8642       cmp        r6, r0
+0007ec22  65d2       bhs        #0x7ecf0
+0007ec24  4ff0000b   mov.w      fp, #0
+0007ec28  6868       ldr        r0, [r5, #4]
+0007ec2a  00ebc600   add.w      r0, r0, r6, lsl #3
+0007ec2e  4188       ldrh       r1, [r0, #2]
+0007ec30  8b45       cmp        fp, r1
+0007ec32  43d2       bhs        #0x7ecbc
+0007ec34  4068       ldr        r0, [r0, #4]
+0007ec36  00ebcb00   add.w      r0, r0, fp, lsl #3
+0007ec3a  4168       ldr        r1, [r0, #4]
+0007ec3c  a1f20122   subw       r2, r1, #0x201
+0007ec40  042a       cmp        r2, #4
+0007ec42  07d8       bhi        #0x7ec54
+0007ec44  dfe802f0   tbb        [pc, r2]
+
+## device_id_response_standard_fields: 0x7ec4e..0x7ec8a (exclusive)
+0007ec4e  c068       ldr        r0, [r0, #0xc]
+0007ec50  6080       strh       r0, [r4, #2]
+0007ec52  30e0       b          #0x7ecb6
+0007ec54  b1f5204f   cmp.w      r1, #0xa000
+0007ec58  20d0       beq        #0x7ec9c
+0007ec5a  5145       cmp        r1, sl
+0007ec5c  15d0       beq        #0x7ec8a
+0007ec5e  4af6ff72   movw       r2, #0xafff
+0007ec62  9142       cmp        r1, r2
+0007ec64  02d1       bne        #0x7ec6c
+0007ec66  c068       ldr        r0, [r0, #0xc]
+0007ec68  e080       strh       r0, [r4, #6]
+0007ec6a  24e0       b          #0x7ecb6
+0007ec6c  4046       mov        r0, r8
+0007ec6e  09e0       b          #0x7ec84
+0007ec70  c068       ldr        r0, [r0, #0xc]
+0007ec72  a080       strh       r0, [r4, #4]
+0007ec74  1fe0       b          #0x7ecb6
+0007ec76  c068       ldr        r0, [r0, #0xc]
+0007ec78  2070       strb       r0, [r4]
+0007ec7a  1ce0       b          #0x7ecb6
+0007ec7c  c068       ldr        r0, [r0, #0xc]
+0007ec7e  a082       strh       r0, [r4, #0x14]
+0007ec80  81b2       uxth       r1, r0
+0007ec82  2948       ldr        r0, [pc, #0xa4] ; word[0x7ed28]=0x14078016
+0007ec84  bdf7c6fc   bl         #0x3c614
+0007ec88  15e0       b          #0x7ecb6
+
+## sdp_response_submits_native_structure: 0x7ecf0..0x7ed0e (exclusive)
+0007ecf0  039e       ldr        r6, [sp, #0xc]
+0007ecf2  4ff00008   mov.w      r8, #0
+0007ecf6  0122       movs       r2, #1
+0007ecf8  3068       ldr        r0, [r6]
+0007ecfa  40b1       cbz        r0, #0x7ed0e
+0007ecfc  8568       ldr        r5, [r0, #8]
+0007ecfe  35b1       cbz        r5, #0x7ed0e
+0007ed00  7068       ldr        r0, [r6, #4]
+0007ed02  317c       ldrb       r1, [r6, #0x10]
+0007ed04  2346       mov        r3, r4
+0007ed06  cde90009   strd       r0, sb, [sp]
+0007ed0a  4046       mov        r0, r8
+0007ed0c  a847       blx        r5
+
+## response_adapter_class_mapping: 0xe8b14..0xe8b46 (exclusive)
+000e8b14  f0b5       push       {r4, r5, r6, r7, lr}
+000e8b16  03af       add        r7, sp, #0xc
+000e8b18  2de9e00f   push.w     {r5, r6, r7, r8, sb, sl, fp}
+000e8b1c  0c46       mov        r4, r1
+000e8b1e  1029       cmp        r1, #0x10
+000e8b20  00f29580   bhi.w      #0xe8c4e
+000e8b24  1546       mov        r5, r2
+000e8b26  0246       mov        r2, r0
+000e8b28  4c48       ldr        r0, [pc, #0x130] ; word[0xe8c5c]=0x1bfff
+000e8b2a  e040       lsrs       r0, r4
+000e8b2c  c007       lsls       r0, r0, #0x1f
+000e8b2e  00f08e80   beq.w      #0xe8c4e
+000e8b32  4d48       ldr        r0, [pc, #0x134] ; word[0xe8c68]=0x20114bc0
+000e8b34  466a       ldr        r6, [r0, #0x24]
+000e8b36  4d48       ldr        r0, [pc, #0x134] ; word[0xe8c6c]=0x2329fc
+000e8b38  50f82440   ldr.w      r4, [r0, r4, lsl #2]
+000e8b3c  9ab9       cbnz       r2, #0xe8b66
+000e8b3e  95b1       cbz        r5, #0xe8b66
+000e8b40  fd68       ldr        r5, [r7, #0xc]
+000e8b42  dfe804f0   tbb        [pc, r4]
+
+## response_adapter_device_id_fields: 0xe8bc2..0xe8c16 (exclusive)
+000e8bc2  002d       cmp        r5, #0
+000e8bc4  18bf       it         ne
+000e8bc6  0125       movne      r5, #1
+000e8bc8  d3f80200   ldr.w      r0, [r3, #2]
+000e8bcc  7468       ldr        r4, [r6, #4]
+000e8bce  d3f808a0   ldr.w      sl, [r3, #8]
+000e8bd2  b3f814b0   ldrh.w     fp, [r3, #0x14]
+000e8bd6  1e69       ldr        r6, [r3, #0x10]
+000e8bd8  d3f80c80   ldr.w      r8, [r3, #0xc]
+000e8bdc  93f80090   ldrb.w     sb, [r3]
+000e8be0  0290       str        r0, [sp, #8]
+000e8be2  d888       ldrh       r0, [r3, #6]
+000e8be4  0190       str        r0, [sp, #4]
+000e8be6  2820       movs       r0, #0x28
+000e8be8  9ff7c2f8   bl         #0x87d70
+000e8bec  4574       strb       r5, [r0, #0x11]
+000e8bee  80f81090   strb.w     sb, [r0, #0x10]
+000e8bf2  0246       mov        r2, r0
+000e8bf4  1e48       ldr        r0, [pc, #0x78] ; word[0xe8c70]=0x22fc50
+000e8bf6  c2f82480   str.w      r8, [r2, #0x24]
+000e8bfa  1662       str        r6, [r2, #0x20]
+000e8bfc  a2f81cb0   strh.w     fp, [r2, #0x1c]
+000e8c00  c2f818a0   str.w      sl, [r2, #0x18]
+000e8c04  0830       adds       r0, #8
+000e8c06  1060       str        r0, [r2]
+000e8c08  0198       ldr        r0, [sp, #4]
+000e8c0a  d082       strh       r0, [r2, #0x16]
+000e8c0c  0298       ldr        r0, [sp, #8]
+000e8c0e  c2f81200   str.w      r0, [r2, #0x12]
+000e8c12  0020       movs       r0, #0
+000e8c14  14e0       b          #0xe8c40
+
+## response_adapter_event_header: 0xe8c40..0xe8c4e (exclusive)
+000e8c40  9060       str        r0, [r2, #8]
+000e8c42  40f20b10   movw       r0, #0x10b
+000e8c46  9080       strh       r0, [r2, #4]
+000e8c48  e0f0f4ff   bl         #0x1c9c34
+000e8c4c  9de7       b          #0xe8b8a
+
+## response_adapter_queue_tail: 0xe8b8a..0xe8b96 (exclusive)
+000e8b8a  03b0       add        sp, #0xc
+000e8b8c  bde8000f   pop.w      {r8, sb, sl, fp}
+000e8b90  bde8f040   pop.w      {r4, r5, r6, r7, lr}
+000e8b94  1847       bx         r3
+
+## queue_arguments_helper: 0x1c9c34..0x1c9c3e (exclusive)
+001c9c34  e069       ldr        r0, [r4, #0x1c]
+001c9c36  0168       ldr        r1, [r0]
+001c9c38  0b69       ldr        r3, [r1, #0x10]
+001c9c3a  2146       mov        r1, r4
+001c9c3c  7047       bx         lr
+
+## active_object_event_low_byte: 0x807d4..0x807de (exclusive)
+000807d4  0a46       mov        r2, r1
+000807d6  0979       ldrb       r1, [r1, #4]
+000807d8  0430       adds       r0, #4
+000807da  fef708bc   b.w        #0x7efee
+
+## state_transition_search: 0x7f016..0x7f04a (exclusive)
+0007f016  2568       ldr        r5, [r4]
+0007f018  c6b2       uxtb       r6, r0
+0007f01a  2968       ldr        r1, [r5]
+0007f01c  31f83600   ldrh.w     r0, [r1, r6, lsl #3]
+0007f020  01ebc608   add.w      r8, r1, r6, lsl #3
+0007f024  8146       mov        sb, r0
+0007f026  98f80710   ldrb.w     r1, [r8, #7]
+0007f02a  0144       add        r1, r0
+0007f02c  8945       cmp        sb, r1
+0007f02e  20d2       bhs        #0x7f072
+0007f030  6a68       ldr        r2, [r5, #4]
+0007f032  dab1       cbz        r2, #0x7f06c
+0007f034  1ffa89f1   uxth.w     r1, sb
+0007f038  4b00       lsls       r3, r1, #1
+0007f03a  13fa89f3   uxtah      r3, r3, sb
+0007f03e  02eb030a   add.w      sl, r2, r3
+0007f042  9af80120   ldrb.w     r2, [sl, #1]
+0007f046  5a45       cmp        r2, fp
+0007f048  10d1       bne        #0x7f06c
+
+## state_action_selection: 0x7f0ac..0x7f0ba (exclusive)
+0007f0ac  6668       ldr        r6, [r4, #4]
+0007f0ae  9af80080   ldrb.w     r8, [sl]
+0007f0b2  9af80250   ldrb.w     r5, [sl, #2]
+0007f0b6  ddf81490   ldr.w      sb, [sp, #0x14]
+
+## same_state_action_dispatch: 0x7f0f4..0x7f10c (exclusive)
+0007f0f4  b8f1ff0f   cmp.w      r8, #0xff
+0007f0f8  08d0       beq        #0x7f10c
+0007f0fa  2068       ldr        r0, [r4]
+0007f0fc  4146       mov        r1, r8
+0007f0fe  2246       mov        r2, r4
+0007f100  5b46       mov        r3, fp
+0007f102  8568       ldr        r5, [r0, #8]
+0007f104  0698       ldr        r0, [sp, #0x18]
+0007f106  cdf80090   str.w      sb, [sp]
+0007f10a  a847       blx        r5
+
+## peer_machine_action_dispatch: 0xf457c..0xf4594 (exclusive)
+000f457c  f0b5       push       {r4, r5, r6, r7, lr}
+000f457e  03af       add        r7, sp, #0xc
+000f4580  2de9800f   push.w     {r7, r8, sb, sl, fp}
+000f4584  1129       cmp        r1, #0x11
+000f4586  00f2fc80   bhi.w      #0xf4782
+000f458a  0a46       mov        r2, r1
+000f458c  8146       mov        sb, r0
+000f458e  b968       ldr        r1, [r7, #8]
+000f4590  dfe812f0   tbh        [pc, r2, lsl #1]
+
+## peer_machine_initializes_provider: 0xf45b8..0xf45c4 (exclusive)
+000f45b8  d9f82c00   ldr.w      r0, [sb, #0x2c]
+000f45bc  0168       ldr        r1, [r0]
+000f45be  8a68       ldr        r2, [r1, #8]
+000f45c0  4946       mov        r1, sb
+000f45c2  60e0       b          #0xf4686
+
+## provider_virtual_call_tail: 0xf4686..0xf4690 (exclusive)
+000f4686  bde8080f   pop.w      {r3, r8, sb, sl, fp}
+000f468a  bde8f040   pop.w      {r4, r5, r6, r7, lr}
+000f468e  1047       bx         r2
+
+## received_property_type_switch: 0xf46c2..0xf46e6 (exclusive)
+000f46c2  8868       ldr        r0, [r1, #8]
+000f46c4  0122       movs       r2, #1
+000f46c6  d9f87830   ldr.w      r3, [sb, #0x78]
+000f46ca  d9f87c40   ldr.w      r4, [sb, #0x7c]
+000f46ce  8240       lsls       r2, r0
+000f46d0  1343       orrs       r3, r2
+000f46d2  2243       orrs       r2, r4
+000f46d4  0528       cmp        r0, #5
+000f46d6  c9f87830   str.w      r3, [sb, #0x78]
+000f46da  c9f87c20   str.w      r2, [sb, #0x7c]
+000f46de  00f2ac80   bhi.w      #0xf483a
+000f46e2  dfe800f0   tbb        [pc, r0]
+
+## received_device_id_copied: 0xf46ec..0xf46fc (exclusive)
+000f46ec  01f1100c   add.w      ip, r1, #0x10
+000f46f0  09f18001   add.w      r1, sb, #0x80
+000f46f4  9ce87d00   ldm.w      ip, {r0, r2, r3, r4, r5, r6}
+000f46f8  7dc1       stm        r1!, {r0, r2, r3, r4, r5, r6}
+000f46fa  3ee0       b          #0xf477a
+
+## properties_completion_callback: 0xf45c4..0xf45e4 (exclusive)
+000f45c4  d9f81001   ldr.w      r0, [sb, #0x110]
+000f45c8  d8f0f0fa   bl         #0x1ccbac
+000f45cc  d9f86840   ldr.w      r4, [sb, #0x68]
+000f45d0  44b1       cbz        r4, #0xf45e4
+000f45d2  d9f86c00   ldr.w      r0, [sb, #0x6c]
+000f45d6  d9f87030   ldr.w      r3, [sb, #0x70]
+000f45da  09f16001   add.w      r1, sb, #0x60
+000f45de  09f17802   add.w      r2, sb, #0x78
+000f45e2  a047       blx        r4
+
+## properties_status_dispatch: 0xa9b28..0xa9b60 (exclusive)
+000a9b28  f0b5       push       {r4, r5, r6, r7, lr}
+000a9b2a  03af       add        r7, sp, #0xc
+000a9b2c  4df804bd   str        fp, [sp, #-0x4]!
+000a9b30  0646       mov        r6, r0
+000a9b32  0c46       mov        r4, r1
+000a9b34  2948       ldr        r0, [pc, #0xa4] ; word[0xa9bdc]=0x24ba4001
+000a9b36  1546       mov        r5, r2
+000a9b38  22f1f0f9   bl         #0x1cbf1c
+000a9b3c  052e       cmp        r6, #5
+000a9b3e  45d8       bhi        #0xa9bcc
+000a9b40  0120       movs       r0, #1
+000a9b42  b040       lsls       r0, r6
+000a9b44  10f0360f   tst.w      r0, #0x36
+000a9b48  0ad0       beq        #0xa9b60
+000a9b4a  40f2af12   movw       r2, #0x1af
+000a9b4e  2046       mov        r0, r4
+000a9b50  8021       movs       r1, #0x80
+000a9b52  0023       movs       r3, #0
+000a9b54  5df804bb   ldr        fp, [sp], #4
+000a9b58  bde8f040   pop.w      {r4, r5, r6, r7, lr}
+000a9b5c  01f098ba   b.w        #0xab090
+
+## completed_properties_to_global: 0xa9b60..0xa9bcc (exclusive)
+000a9b60  b6bb       cbnz       r6, #0xa9bd0
+000a9b62  a088       ldrh       r0, [r4, #4]
+000a9b64  1f4e       ldr        r6, [pc, #0x7c] ; word[0xa9be4]=0x201189b4
+000a9b66  b080       strh       r0, [r6, #4]
+000a9b68  2068       ldr        r0, [r4]
+000a9b6a  3060       str        r0, [r6]
+000a9b6c  0120       movs       r0, #1
+000a9b6e  3075       strb       r0, [r6, #0x14]
+000a9b70  6868       ldr        r0, [r5, #4]
+000a9b72  00f05df8   bl         #0xa9c30
+000a9b76  f060       str        r0, [r6, #0xc]
+000a9b78  2868       ldr        r0, [r5]
+000a9b7a  00f059f8   bl         #0xa9c30
+000a9b7e  d5f82210   ldr.w      r1, [r5, #0x22]
+000a9b82  c6f83210   str.w      r1, [r6, #0x32]
+000a9b86  d5f80a10   ldr.w      r1, [r5, #0xa]
+000a9b8a  3061       str        r0, [r6, #0x10]
+000a9b8c  95f82000   ldrb.w     r0, [r5, #0x20]
+000a9b90  c6f81a10   str.w      r1, [r6, #0x1a]
+000a9b94  86f83000   strb.w     r0, [r6, #0x30]
+000a9b98  a88a       ldrh       r0, [r5, #0x14]
+000a9b9a  b085       strh       r0, [r6, #0x2c]
+000a9b9c  2869       ldr        r0, [r5, #0x10]
+000a9b9e  3062       str        r0, [r6, #0x20]
+000a9ba0  e889       ldrh       r0, [r5, #0xe]
+000a9ba2  f083       strh       r0, [r6, #0x1e]
+000a9ba4  287a       ldrb       r0, [r5, #8]
+000a9ba6  3076       strb       r0, [r6, #0x18]
+000a9ba8  687a       ldrb       r0, [r5, #9]
+000a9baa  7076       strb       r0, [r6, #0x19]
+000a9bac  e869       ldr        r0, [r5, #0x1c]
+000a9bae  7062       str        r0, [r6, #0x24]
+000a9bb0  a869       ldr        r0, [r5, #0x18]
+000a9bb2  2d8d       ldrh       r5, [r5, #0x28]
+000a9bb4  b062       str        r0, [r6, #0x28]
+000a9bb6  23f1c2fd   bl         #0x1cd73e
+000a9bba  0028       cmp        r0, #0
+000a9bbc  04d4       bmi        #0xa9bc8
+000a9bbe  0a49       ldr        r1, [pc, #0x28] ; word[0xa9be8]=0x20117d78
+000a9bc0  21f1e5f9   bl         #0x1caf8e
+000a9bc4  a0f85850   strh.w     r5, [r0, #0x58]
+000a9bc8  0022       movs       r2, #0
+000a9bca  c0e7       b          #0xa9b4e
+
+## peer_record_lookup: 0xab090..0xab0d0 (exclusive)
+000ab090  f0b5       push       {r4, r5, r6, r7, lr}
+000ab092  03af       add        r7, sp, #0xc
+000ab094  2de9000f   push.w     {r8, sb, sl, fp}
+000ab098  8fb0       sub        sp, #0x3c
+000ab09a  9b46       mov        fp, r3
+000ab09c  1446       mov        r4, r2
+000ab09e  0d46       mov        r5, r1
+000ab0a0  8246       mov        sl, r0
+000ab0a2  fdf77ff9   bl         #0xa83a4
+000ab0a6  0646       mov        r6, r0
+000ab0a8  28f1e6fd   bl         #0x1d3c78
+000ab0ac  0028       cmp        r0, #0
+000ab0ae  5bd4       bmi        #0xab168
+000ab0b0  d749       ldr        r1, [pc, #0x35c] ; word[0xab410]=0x20071968
+000ab0b2  8046       mov        r8, r0
+000ab0b4  9820       movs       r0, #0x98
+000ab0b6  4ff00709   mov.w      sb, #7
+000ab0ba  0891       str        r1, [sp, #0x20]
+000ab0bc  18fb0011   smlabb     r1, r8, r0, r1
+000ab0c0  91f84100   ldrb.w     r0, [r1, #0x41]
+000ab0c4  0028       cmp        r0, #0
+000ab0c6  18bf       it         ne
+000ab0c8  4df63f79   movwne     sb, #0xdf3f
+000ab0cc  886b       ldr        r0, [r1, #0x38]
+000ab0ce  0991       str        r1, [sp, #0x24]
+
+## peer_property_event_80: 0xab2ba..0xab2ce (exclusive)
+000ab2ba  402d       cmp        r5, #0x40
+000ab2bc  00f02381   beq.w      #0xab506
+000ab2c0  802d       cmp        r5, #0x80
+000ab2c2  00f0bd80   beq.w      #0xab440
+000ab2c6  ddf824b0   ldr.w      fp, [sp, #0x24]
+000ab2ca  b5f5807f   cmp.w      r5, #0x100
+
+## peer_property_copy_and_global_gate: 0xab440..0xab4bc (exclusive)
+000ab440  0495       str        r5, [sp, #0x10]
+000ab442  0123       movs       r3, #1
+000ab444  0126       movs       r6, #1
+000ab446  099c       ldr        r4, [sp, #0x24]
+000ab448  84f82430   strb.w     r3, [r4, #0x24]
+000ab44c  08eb4803   add.w      r3, r8, r8, lsl #1
+000ab450  9b4d       ldr        r5, [pc, #0x26c] ; word[0xab6c0]=0x201189b4
+000ab452  02eb8302   add.w      r2, r2, r3, lsl #2
+000ab456  00eb8300   add.w      r0, r0, r3, lsl #2
+000ab45a  6c8e       ldrh       r4, [r5, #0x32]
+000ab45c  05f1180b   add.w      fp, r5, #0x18
+000ab460  0395       str        r5, [sp, #0xc]
+000ab462  a2f86840   strh.w     r4, [r2, #0x68]
+000ab466  aa8e       ldrh       r2, [r5, #0x34]
+000ab468  4281       strh       r2, [r0, #0xa]
+000ab46a  08ebc800   add.w      r0, r8, r8, lsl #3
+000ab46e  01eb8000   add.w      r0, r1, r0, lsl #2
+000ab472  95f83010   ldrb.w     r1, [r5, #0x30]
+000ab476  4176       strb       r1, [r0, #0x19]
+000ab478  5046       mov        r0, sl
+000ab47a  5946       mov        r1, fp
+000ab47c  ecf78afe   bl         #0x98194
+000ab480  0899       ldr        r1, [sp, #0x20]
+000ab482  9820       movs       r0, #0x98
+000ab484  18fb0010   smlabb     r0, r8, r0, r1
+000ab488  5946       mov        r1, fp
+000ab48a  80f84060   strb.w     r6, [r0, #0x40]
+000ab48e  00f1280c   add.w      ip, r0, #0x28
+000ab492  91e87d00   ldm.w      r1, {r0, r2, r3, r4, r5, r6}
+000ab496  5946       mov        r1, fp
+000ab498  8ce87d00   stm.w      ip, {r0, r2, r3, r4, r5, r6}
+000ab49c  4046       mov        r0, r8
+000ab49e  099c       ldr        r4, [sp, #0x24]
+000ab4a0  fef784ff   bl         #0xaa3ac
+000ab4a4  94f84110   ldrb.w     r1, [r4, #0x41]
+000ab4a8  0120       movs       r0, #1
+000ab4aa  19b9       cbnz       r1, #0xab4b4
+000ab4ac  04f12800   add.w      r0, r4, #0x28
+000ab4b0  fcf714f9   bl         #0xa76dc
+000ab4b4  84f84100   strb.w     r0, [r4, #0x41]
+000ab4b8  8249       ldr        r1, [pc, #0x208] ; word[0xab6c4]=0x2000b37c
+000ab4ba  c875       strb       r0, [r1, #0x17]
+
+## numeric_source_vendor_predicate: 0xa76dc..0xa7700 (exclusive)
+000a76dc  0178       ldrb       r1, [r0]
+000a76de  0229       cmp        r1, #2
+000a76e0  08d0       beq        #0xa76f4
+000a76e2  0129       cmp        r1, #1
+000a76e4  04d1       bne        #0xa76f0
+000a76e6  4088       ldrh       r0, [r0, #2]
+000a76e8  4c28       cmp        r0, #0x4c
+000a76ea  04bf       itt        eq
+000a76ec  0120       moveq      r0, #1
+000a76ee  7047       bxeq       lr
+000a76f0  0020       movs       r0, #0
+000a76f2  7047       bx         lr
+000a76f4  4088       ldrh       r0, [r0, #2]
+000a76f6  a0f2ac50   subw       r0, r0, #0x5ac
+000a76fa  22f17fbd   b.w        #0x1ca1fc
+000a76fe  00bf       nop        
+
+## zero_to_boolean_helper: 0x1ca1fc..0x1ca204 (exclusive)
+001ca1fc  b0fa80f0   clz        r0, r0
+001ca200  4009       lsrs       r0, r0, #5
+001ca202  7047       bx         lr
+
+## audio_provider_gate: 0xe00a4..0xe00b2 (exclusive)
+000e00a4  0029       cmp        r1, #0
+000e00a6  18bf       it         ne
+000e00a8  0121       movne      r1, #1
+000e00aa  0248       ldr        r0, [pc, #8] ; word[0xe00b4]=0x2000b37c
+000e00ac  c07d       ldrb       r0, [r0, #0x17]
+000e00ae  0840       ands       r0, r1
+000e00b0  7047       bx         lr
+
+## Literal and pointer words
+0x7ed24: 0x15078012
+0x7ed28: 0x14078016
+0x7ed34: 0x20116204
+0x9a26c: 0x201147dc
+0x9a270: 0x200cf118
+0x9a274: 0xa9bf1
+0x9a278: 0xa9b29
+0xa9bdc: 0x24ba4001
+0xa9be4: 0x201189b4
+0xa9be8: 0x20117d78
+0xab410: 0x20071968
+0xab6c0: 0x201189b4
+0xab6c4: 0x2000b37c
+0xabb68: 0x37e7f
+0xe00b4: 0x2000b37c
+0xe8748: 0x20114bc0
+0xe874c: 0x20116204
+0xe8750: 0x2329dc
+0xe8a68: 0x3feff
+0xe8a74: 0x10006
+0xe8a78: 0x20001
+0xe8a7c: 0x20116204
+0xe8a80: 0x2329e8
+0xe8a84: 0x7eb41
+0xe8a88: 0x22e3bc
+0xe8a8c: 0x22e3f4
+0xe8c5c: 0x1bfff
+0xe8c68: 0x20114bc0
+0xe8c6c: 0x2329fc
+0xe8c70: 0x22fc50
+0x181228: 0x201160b0
+0x18122c: 0x2431c0
+0x181230: 0x200cf118
+0x181234: 0x807ff
+0x181238: 0x234814
+0x2329e4: 0xe8b15
+0x232a04: 0x0
+0x234814: 0x234774
+0x234818: 0x2347cc
+0x23481c: 0xf457d
+0x2431c8: 0xe8719
+0x2431d0: 0xe8721
+0x2431dc: 0xe87c1
+
+## Data and branch tables
+{"base": "0x2329e8", "index": 0, "kind": "byte_entry", "label": "property_index_zero_to_sdp_class_two", "value": 2}
+{"base": "0xe87f8", "index": 2, "kind": "tbh_entry", "label": "sdp_class_two_request", "target": "0xe887e"}
+{"base": "0x7eb70", "index": 2, "kind": "tbb_entry", "label": "sdp_class_two_response", "target": "0x7ebfc"}
+{"base": "0x7ec48", "index": 0, "kind": "tbb_entry", "label": "sdp_attribute_0201_vendor", "target": "0x7ec4e"}
+{"base": "0x7ec48", "index": 4, "kind": "tbb_entry", "label": "sdp_attribute_0205_source", "target": "0x7ec76"}
+{"base": "0xe8b46", "index": 0, "kind": "tbb_entry", "label": "adapter_property_type_zero", "target": "0xe8bc2"}
+{"base": "0x23479c", "bytes_hex": "0d000fff01ff0106", "kind": "raw", "label": "peer_state_five"}
+{"base": "0x2347f3", "bytes_hex": "070bff", "kind": "raw", "label": "peer_state_transition_thirteen"}
+{"base": "0xf4594", "index": 7, "kind": "tbh_entry", "label": "peer_action_seven", "target": "0xf46c2"}
+{"base": "0xf4594", "index": 0, "kind": "tbh_entry", "label": "peer_action_zero", "target": "0xf45b8"}
+{"base": "0xf46e6", "index": 0, "kind": "tbb_entry", "label": "peer_property_type_zero", "target": "0xf46ec"}
+{"base": "0x22e3bc", "bytes_hex": "01000200010200000100020002020000010002000302000001000200050200000100020000a000000100020001a0000001000200ffaf0000", "kind": "raw", "label": "sdp_requested_device_id_attributes"}
+{"base": "0x22e3f4", "bytes_hex": "0100020001020000010002000202000001000200030200000100020005020000", "kind": "raw", "label": "sdp_fallback_device_id_attributes"}

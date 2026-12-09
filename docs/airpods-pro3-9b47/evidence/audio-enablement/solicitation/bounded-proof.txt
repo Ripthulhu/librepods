@@ -1,0 +1,414 @@
+# Bounded AirPods Pro 3 / 9B47 UARP MTIC solicitation proof
+# RKOF code addresses equal file offsets. Literal pools are data.
+# These excerpts establish static dispatch, not successful runtime delivery.
+
+## UARP header and type dispatch [0x11d892, 0x11d8f4)
+0011d892 062d       cmp        r5, #6
+0011d894 17d3       blo        #0x11d8c6
+0011d896 98f80200   ldrb.w     r0, [r8, #2]
+0011d89a 98f80310   ldrb.w     r1, [r8, #3]
+0011d89e 0f94       str        r4, [sp, #0x3c]
+0011d8a0 98f800b0   ldrb.w     fp, [r8]
+0011d8a4 98f80140   ldrb.w     r4, [r8, #1]
+0011d8a8 acf067fb   bl         #0x1c9f7a
+0011d8ac 8246       mov        sl, r0
+0011d8ae 98f80400   ldrb.w     r0, [r8, #4]
+0011d8b2 98f80510   ldrb.w     r1, [r8, #5]
+0011d8b6 acf060fb   bl         #0x1c9f7a
+0011d8ba 0af10609   add.w      sb, sl, #6
+0011d8be 0e96       str        r6, [sp, #0x38]
+0011d8c0 b087       strh       r0, [r6, #0x3c]
+0011d8c2 4d45       cmp        r5, sb
+0011d8c4 07d2       bhs        #0x11d8d6
+0011d8c6 4ff0080b   mov.w      fp, #8
+0011d8ca 01e0       b          #0x11d8d0
+0011d8cc 4ff01e0b   mov.w      fp, #0x1e
+0011d8d0 5846       mov        r0, fp
+0011d8d2 adf0f3bc   b.w        #0x1cb2bc
+0011d8d6 4bea0420   orr.w      r0, fp, r4, lsl #8
+0011d8da b9f7aff8   bl         #0xd6a3c
+0011d8de 0f99       ldr        r1, [sp, #0x3c]
+0011d8e0 4ff0010b   mov.w      fp, #1
+0011d8e4 2628       cmp        r0, #0x26
+0011d8e6 81f86cb1   strb.w     fp, [r1, #0x16c]
+0011d8ea 00f27580   bhi.w      #0x11d9d8
+0011d8ee e14e       ldr        r6, [pc, #0x384] ; literal [0x11dc74]=0xd6a39
+0011d8f0 dfe810f0   tbh        [pc, r0, lsl #1]
+
+## Type 0x11 acknowledgement and registered callback [0x11e4e6, 0x11e554)
+0011e4e6 baf1040f   cmp.w      sl, #4
+0011e4ea c0f04482   blo.w      #0x11e976
+0011e4ee 0e9e       ldr        r6, [sp, #0x38]
+0011e4f0 ddf83c90   ldr.w      sb, [sp, #0x3c]
+0011e4f4 0020       movs       r0, #0
+0011e4f6 1222       movs       r2, #0x12
+0011e4f8 0e23       movs       r3, #0xe
+0011e4fa 0090       str        r0, [sp]
+0011e4fc 4846       mov        r0, sb
+0011e4fe b3f05cfd   bl         #0x1d1fba
+0011e502 0028       cmp        r0, #0
+0011e504 00f06484   beq.w      #0x11edd0
+0011e508 0446       mov        r4, r0
+0011e50a c568       ldr        r5, [r0, #0xc]
+0011e50c 0020       movs       r0, #0
+0011e50e b8f78ffa   bl         #0xd6a30
+0011e512 2946       mov        r1, r5
+0011e514 020e       lsrs       r2, r0, #0x18
+0011e516 01f8060f   strb       r0, [r1, #6]!
+0011e51a acf0dbfa   bl         #0x1caad4
+0011e51e e871       strb       r0, [r5, #7]
+0011e520 18f8060f   ldrb       r0, [r8, #6]!
+0011e524 aaf089fe   bl         #0x1c923a
+0011e528 05f80a0f   strb       r0, [r5, #0xa]!
+0011e52c 4846       mov        r0, sb
+0011e52e aa70       strb       r2, [r5, #2]
+0011e530 6970       strb       r1, [r5, #1]
+0011e532 3146       mov        r1, r6
+0011e534 2246       mov        r2, r4
+0011e536 eb70       strb       r3, [r5, #3]
+0011e538 02f0dafb   bl         #0x120cf0
+0011e53c d9f8a430   ldr.w      r3, [sb, #0xa4]
+0011e540 002b       cmp        r3, #0
+0011e542 00f02486   beq.w      #0x11f18e
+0011e546 b16a       ldr        r1, [r6, #0x28]
+0011e548 d9f85401   ldr.w      r0, [sb, #0x154]
+0011e54c 4246       mov        r2, r8
+0011e54e 9847       blx        r3
+0011e550 00f09ebd   b.w        #0x11f090
+
+## Install solicitation callback at table relative +0x78 [0x16f98e, 0x16f9a0)
+0016f98e 26ac       add        r4, sp, #0x98
+0016f990 2046       mov        r0, r4
+0016f992 c047       blx        r8
+0016f994 6f48       ldr        r0, [pc, #0x1bc] ; literal [0x16fb54]=0x8212d
+0016f996 5190       str        r0, [sp, #0x144]
+0016f998 6f48       ldr        r0, [pc, #0x1bc] ; literal [0x16fb58]=0x820b9
+0016f99a 4b90       str        r0, [sp, #0x12c]
+0016f99c 6f48       ldr        r0, [pc, #0x1bc] ; literal [0x16fb5c]=0x8204d
+0016f99e 4490       str        r0, [sp, #0x110]
+
+## Pass callback table to UARP initializer [0x16fa18, 0x16fa2c)
+0016fa18 6848       ldr        r0, [pc, #0x1a0] ; literal [0x16fbbc]=0x11f80d
+0016fa1a 0290       str        r0, [sp, #8]
+0016fa1c 06f5c870   add.w      r0, r6, #0x190
+0016fa20 cde90040   strd       r4, r0, [sp]
+0016fa24 9bab       add        r3, sp, #0x26c
+0016fa26 3046       mov        r0, r6
+0016fa28 b0f738fa   bl         #0x11fe9c
+
+## Copy callbacks to accessory relative +0x2c [0x11feb6, 0x11fec4)
+0011feb6 b968       ldr        r1, [r7, #8]
+0011feb8 05f12c00   add.w      r0, r5, #0x2c
+0011febc 4ff49272   mov.w      r2, #0x124
+0011fec0 f9f648fa   bl         #0x19354
+
+## L3 solicitation callback to platform [0x8204c, 0x8206e)
+0008204c f0b5       push       {r4, r5, r6, r7, lr}
+0008204e 03af       add        r7, sp, #0xc
+00082050 4df804bd   str        fp, [sp, #-0x4]!
+00082054 82b0       sub        sp, #8
+00082056 50b1       cbz        r0, #0x8206e
+00082058 0e46       mov        r6, r1
+0008205a 71b1       cbz        r1, #0x8207a
+0008205c 3146       mov        r1, r6
+0008205e 1446       mov        r4, r2
+00082060 0546       mov        r5, r0
+00082062 53f015f8   bl         #0xd5090
+00082066 0228       cmp        r0, #2
+00082068 12d2       bhs        #0x82090
+0008206a 0020       movs       r0, #0
+0008206c 0ee0       b          #0x8208c
+
+## MTIC tag selects internal work 0x16 [0xd5090, 0xd510c)
+000d5090 b0b5       push       {r4, r5, r7, lr}
+000d5092 02af       add        r7, sp, #8
+000d5094 94b0       sub        sp, #0x50
+000d5096 1446       mov        r4, r2
+000d5098 0d46       mov        r5, r1
+000d509a 0ca8       add        r0, sp, #0x30
+000d509c f6f02ef9   bl         #0x1cb2fc
+000d50a0 02a9       add        r1, sp, #8
+000d50a2 2846       mov        r0, r5
+000d50a4 aff7a4ff   bl         #0x84ff0
+000d50a8 0698       ldr        r0, [sp, #0x18]
+000d50aa 0e28       cmp        r0, #0xe
+000d50ac 0bd1       bne        #0xd50c6
+000d50ae 2149       ldr        r1, [pc, #0x84] ; literal [0xd5134]=0x25097d
+000d50b0 f8f083ff   bl         #0x1cdfba
+000d50b4 38b9       cbnz       r0, #0xd50c6
+000d50b6 2049       ldr        r1, [pc, #0x80] ; literal [0xd5138]=0x250982
+000d50b8 f8f07fff   bl         #0x1cdfba
+000d50bc 18b9       cbnz       r0, #0xd50c6
+000d50be 1f49       ldr        r1, [pc, #0x7c] ; literal [0xd513c]=0x250978
+000d50c0 f8f07bff   bl         #0x1cdfba
+000d50c4 80b3       cbz        r0, #0xd5128
+000d50c6 1e49       ldr        r1, [pc, #0x78] ; literal [0xd5140]=0x25095c
+000d50c8 f8f077ff   bl         #0x1cdfba
+000d50cc 08b1       cbz        r0, #0xd50d2
+000d50ce 0420       movs       r0, #4
+000d50d0 0ae0       b          #0xd50e8
+000d50d2 1c49       ldr        r1, [pc, #0x70] ; literal [0xd5144]=0x250987
+000d50d4 f8f071ff   bl         #0x1cdfba
+000d50d8 08b1       cbz        r0, #0xd50de
+000d50da 0720       movs       r0, #7
+000d50dc 04e0       b          #0xd50e8
+000d50de 1749       ldr        r1, [pc, #0x5c] ; literal [0xd513c]=0x250978
+000d50e0 f8f06bff   bl         #0x1cdfba
+000d50e4 90b1       cbz        r0, #0xd510c
+000d50e6 1620       movs       r0, #0x16
+000d50e8 0c90       str        r0, [sp, #0x30]
+000d50ea 0120       movs       r0, #1
+000d50ec 2969       ldr        r1, [r5, #0x10]
+000d50ee 1090       str        r0, [sp, #0x40]
+000d50f0 a868       ldr        r0, [r5, #8]
+000d50f2 0e91       str        r1, [sp, #0x38]
+000d50f4 0f90       str        r0, [sp, #0x3c]
+000d50f6 0ca8       add        r0, sp, #0x30
+000d50f8 00f01afa   bl         #0xd5530
+000d50fc 0146       mov        r1, r0
+000d50fe 4ff00040   mov.w      r0, #-0x80000000
+000d5102 0029       cmp        r1, #0
+000d5104 18bf       it         ne
+000d5106 0020       movne      r0, #0
+000d5108 14b0       add        sp, #0x50
+000d510a b0bd       pop        {r4, r5, r7, pc}
+
+## Tag comparison forwarding helper [0x1cdfba, 0x1cdfc0)
+001cdfba 2046       mov        r0, r4
+001cdfbc 08f7b0bf   b.w        #0xd6f20
+
+## Tag comparator returns equality Boolean [0xd6f20, 0xd6f30)
+000d6f20 d0b5       push       {r4, r6, r7, lr}
+000d6f22 02af       add        r7, sp, #8
+000d6f24 20b1       cbz        r0, #0xd6f30
+000d6f26 29b1       cbz        r1, #0xd6f34
+000d6f28 faf0e1ff   bl         #0x1d1eee
+000d6f2c f3f0d2be   b.w        #0x1cacd4
+
+## Compare exactly four characters [0x1d1eee, 0x1d1ef4)
+001d1eee 0422       movs       r2, #4
+001d1ef0 47f6aabb   b.w        #0x19648
+
+## Four-character comparison short-input branch [0x19648, 0x1964c)
+00019648 102a       cmp        r2, #0x10
+0001964a 54d3       blo        #0x196f6
+
+## Four-character comparison byte loop [0x196f6, 0x19714)
+000196f6 521e       subs       r2, r2, #1
+000196f8 3cbf       itt        lo
+000196fa 0020       movlo      r0, #0
+000196fc 7047       bxlo       lr
+000196fe 10f8013b   ldrb       r3, [r0], #1
+00019702 11f801cb   ldrb       ip, [r1], #1
+00019706 012b       cmp        r3, #1
+00019708 28bf       it         hs
+0001970a 6345       cmphs      r3, ip
+0001970c f3d0       beq        #0x196f6
+0001970e a3eb0c00   sub.w      r0, r3, ip
+00019712 7047       bx         lr
+
+## Equality Boolean from zero comparison result [0x1cacd4, 0x1cacdc)
+001cacd4 b0fa80f0   clz        r0, r0
+001cacd8 4009       lsrs       r0, r0, #5
+001cacda d0bd       pop        {r4, r6, r7, pc}
+
+## Platform work enqueue and event 4 [0xd5530, 0xd5566)
+000d5530 b0b5       push       {r4, r5, r7, lr}
+000d5532 02af       add        r7, sp, #8
+000d5534 0546       mov        r5, r0
+000d5536 0d48       ldr        r0, [pc, #0x34] ; literal [0xd556c]=0x20114108
+000d5538 90f84700   ldrb.w     r0, [r0, #0x47]
+000d553c 0128       cmp        r0, #1
+000d553e 0fd1       bne        #0xd5560
+000d5540 0b48       ldr        r0, [pc, #0x2c] ; literal [0xd5570]=0x201170c8
+000d5542 2946       mov        r1, r5
+000d5544 fdf094fe   bl         #0x1d3270
+000d5548 0246       mov        r2, r0
+000d554a f9f00bfb   bl         #0x1ceb64
+000d554e 1ab1       cbz        r2, #0xd5558
+000d5550 2968       ldr        r1, [r5]
+000d5552 0548       ldr        r0, [pc, #0x14] ; literal [0xd5568]=0x254c2a05
+000d5554 0af06af9   bl         #0xdf82c
+000d5558 0420       movs       r0, #4
+000d555a b0f799f9   bl         #0x85890
+000d555e 00e0       b          #0xd5562
+000d5560 0024       movs       r4, #0
+000d5562 2046       mov        r0, r4
+000d5564 b0bd       pop        {r4, r5, r7, pc}
+
+## Work queue relative +0x1c [0x1d3270, 0x1d3276)
+001d3270 1c30       adds       r0, #0x1c
+001d3272 e6f7e1bb   b.w        #0x1b9a38
+
+## Queue result to Boolean [0x1ceb64, 0x1ceb6c)
+001ceb64 b0fa80f0   clz        r0, r0
+001ceb68 4409       lsrs       r4, r0, #5
+001ceb6a 7047       bx         lr
+
+## Post worker event through registered object [0x85890, 0x858c2)
+00085890 dfb5       push       {r0, r1, r2, r3, r4, r6, r7, lr}
+00085892 06af       add        r7, sp, #0x18
+00085894 07f8090c   strb       r0, [r7, #-0x9]
+00085898 0146       mov        r1, r0
+0008589a 0a48       ldr        r0, [pc, #0x28] ; literal [0x858c4]=0x2005f1f0
+0008589c d0f8d000   ldr.w      r0, [r0, #0xd0]
+000858a0 70b1       cbz        r0, #0x858c0
+000858a2 0948       ldr        r0, [pc, #0x24] ; literal [0x858c8]=0x201145ec
+000858a4 4069       ldr        r0, [r0, #0x14]
+000858a6 30b1       cbz        r0, #0x858b6
+000858a8 a7f11104   sub.w      r4, r7, #0x11
+000858ac 46f1e6ff   bl         #0x1cc87c
+000858b0 0648       ldr        r0, [pc, #0x18] ; literal [0x858cc]=0x20122836
+000858b2 46f1caff   bl         #0x1cc84a
+000858b6 0348       ldr        r0, [pc, #0xc] ; literal [0x858c4]=0x2005f1f0
+000858b8 a7f10901   sub.w      r1, r7, #9
+000858bc 4cf162fc   bl         #0x1d2184
+000858c0 dfbd       pop        {r0, r1, r2, r3, r4, r6, r7, pc}
+
+## Worker object registration [0x20f08, 0x20f20)
+00020f08 cf4e       ldr        r6, [pc, #0x33c] ; literal [0x21248]=0x2005f1f0
+00020f0a 0095       str        r5, [sp]
+00020f0c 1421       movs       r1, #0x14
+00020f0e 0122       movs       r2, #1
+00020f10 c6f8d0b0   str.w      fp, [r6, #0xd0]
+00020f14 c6f888a0   str.w      sl, [r6, #0x88]
+00020f18 3046       mov        r0, r6
+00020f1a cc4b       ldr        r3, [pc, #0x330] ; literal [0x2124c]=0x85901
+00020f1c 9cf102fe   bl         #0x1bdb24
+
+## Registration stores worker callback at +0x40 [0x1bdb24, 0x1bdb60)
+001bdb24 f0b5       push       {r4, r5, r6, r7, lr}
+001bdb26 03af       add        r7, sp, #0xc
+001bdb28 2de9000b   push.w     {r8, sb, fp}
+001bdb2c 124c       ldr        r4, [pc, #0x48] ; literal [0x1bdb78]=0x80000001
+001bdb2e 08b3       cbz        r0, #0x1bdb74
+001bdb30 9846       mov        r8, r3
+001bdb32 fbb1       cbz        r3, #0x1bdb74
+001bdb34 00f11c09   add.w      sb, r0, #0x1c
+001bdb38 0546       mov        r5, r0
+001bdb3a 1646       mov        r6, r2
+001bdb3c 4846       mov        r0, sb
+001bdb3e fbf717ff   bl         #0x1b9970
+001bdb42 0434       adds       r4, #4
+001bdb44 b0b9       cbnz       r0, #0x1bdb74
+001bdb46 13f06ffc   bl         #0x1d1428
+001bdb4a a863       str        r0, [r5, #0x38]
+001bdb4c 78b1       cbz        r0, #0x1bdb6e
+001bdb4e b868       ldr        r0, [r7, #8]
+001bdb50 0024       movs       r4, #0
+001bdb52 0f21       movs       r1, #0xf
+001bdb54 ec60       str        r4, [r5, #0xc]
+001bdb56 a970       strb       r1, [r5, #2]
+001bdb58 6c70       strb       r4, [r5, #1]
+001bdb5a c5f84080   str.w      r8, [r5, #0x40]
+001bdb5e e863       str        r0, [r5, #0x3c]
+
+## Worker reads outer event and dispatches [0x85900, 0x85948)
+00085900 f0b5       push       {r4, r5, r6, r7, lr}
+00085902 03af       add        r7, sp, #0xc
+00085904 2de9000f   push.w     {r8, sb, sl, fp}
+00085908 adf24c5d   subw       sp, sp, #0x54c
+0008590c 0028       cmp        r0, #0
+0008590e 02f02480   beq.w      #0x8795a
+00085912 0478       ldrb       r4, [r0]
+00085914 02f096fa   bl         #0x87e44
+00085918 092c       cmp        r4, #9
+0008591a 02f21c80   bhi.w      #0x87956
+0008591e d64e       ldr        r6, [pc, #0x358] ; literal [0x85c78]=0x20114108
+00085920 d649       ldr        r1, [pc, #0x358] ; literal [0x85c7c]=0x20114a48
+00085922 8e46       mov        lr, r1
+00085924 d649       ldr        r1, [pc, #0x358] ; literal [0x85c80]=0x22e828
+00085926 1191       str        r1, [sp, #0x44]
+00085928 d649       ldr        r1, [pc, #0x358] ; literal [0x85c84]=0x20115d30
+0008592a d74d       ldr        r5, [pc, #0x35c] ; literal [0x85c88]=0x20114950
+0008592c 8c46       mov        ip, r1
+0008592e d749       ldr        r1, [pc, #0x35c] ; literal [0x85c8c]=0x201146e4
+00085930 d74b       ldr        r3, [pc, #0x35c] ; literal [0x85c90]=0x20114088
+00085932 8946       mov        sb, r1
+00085934 d749       ldr        r1, [pc, #0x35c] ; literal [0x85c94]=0x201148d4
+00085936 1791       str        r1, [sp, #0x5c]
+00085938 1946       mov        r1, r3
+0008593a d74b       ldr        r3, [pc, #0x35c] ; literal [0x85c98]=0x200612cc
+0008593c d74a       ldr        r2, [pc, #0x35c] ; literal [0x85c9c]=0x20116908
+0008593e cde91861   strd       r6, r1, [sp, #0x60]
+00085942 9046       mov        r8, r2
+00085944 dfe814f0   tbh        [pc, r4, lsl #1]
+
+## Worker event 4 prepares context, reads work and dispatches type minus one [0x8698c, 0x869ee)
+0008698c cdf834e0   str.w      lr, [sp, #0x34]
+00086990 1aa8       add        r0, sp, #0x68
+00086992 a7f1700a   sub.w      sl, r7, #0x70
+00086996 a7f1f806   sub.w      r6, r7, #0xf8
+0008699a e146       mov        sb, ip
+0008699c 00f12001   add.w      r1, r0, #0x20
+000869a0 0430       adds       r0, #4
+000869a2 0af1140b   add.w      fp, sl, #0x14
+000869a6 0b90       str        r0, [sp, #0x2c]
+000869a8 a7f13800   sub.w      r0, r7, #0x38
+000869ac 0791       str        r1, [sp, #0x1c]
+000869ae 0af10401   add.w      r1, sl, #4
+000869b2 0830       adds       r0, #8
+000869b4 0a91       str        r1, [sp, #0x28]
+000869b6 0990       str        r0, [sp, #0x24]
+000869b8 06f11400   add.w      r0, r6, #0x14
+000869bc 0c90       str        r0, [sp, #0x30]
+000869be 9348       ldr        r0, [pc, #0x24c] ; literal [0x86c0c]=0x201170c8
+000869c0 cdf838c0   str.w      ip, [sp, #0x38]
+000869c4 00f11c08   add.w      r8, r0, #0x1c
+000869c8 cdf84880   str.w      r8, [sp, #0x48]
+000869cc 4046       mov        r0, r8
+000869ce 3146       mov        r1, r6
+000869d0 33f102f8   bl         #0x1b99d8
+000869d4 0028       cmp        r0, #0
+000869d6 40f0be87   bne.w      #0x87956
+000869da 57f8f81c   ldr        r1, [r7, #-0xf8]
+000869de 481e       subs       r0, r1, #1
+000869e0 1c28       cmp        r0, #0x1c
+000869e2 00f2da81   bhi.w      #0x86d9a
+000869e6 8a4b       ldr        r3, [pc, #0x228] ; literal [0x86c10]=0x20114d34
+000869e8 8a4d       ldr        r5, [pc, #0x228] ; literal [0x86c14]=0x20061e28
+000869ea dfe810f0   tbh        [pc, r0, lsl #1]
+
+## MTIC work posts logger event [0x86a3c, 0x86a62)
+00086a3c 7848       ldr        r0, [pc, #0x1e0] ; literal [0x86c20]=0x49ff803
+00086a3e 58f0f5fe   bl         #0xdf82c
+00086a42 4bf0b9fb   bl         #0xd21b8
+00086a46 0446       mov        r4, r0
+00086a48 7648       ldr        r0, [pc, #0x1d8] ; literal [0x86c24]=0x14c8c925
+00086a4a 0021       movs       r1, #0
+00086a4c 0f30       adds       r0, #0xf
+00086a4e 58f0edfe   bl         #0xdf82c
+00086a52 45f1f7fe   bl         #0x1cc844
+00086a56 43f1f1fd   bl         #0x1ca63c
+00086a5a 1198       ldr        r0, [sp, #0x44]
+00086a5c 42f14ff8   bl         #0x1c8afe
+00086a60 b4e7       b          #0x869cc
+
+## Logger singleton getter nonnull path [0xd21b8, 0xd21c0)
+000d21b8 0648       ldr        r0, [pc, #0x18] ; literal [0xd21d4]=0x20114a48
+000d21ba 806a       ldr        r0, [r0, #0x28]
+000d21bc 00b1       cbz        r0, #0xd21c0
+000d21be 7047       bx         lr
+
+## Allocate eight-byte event [0x1cc844, 0x1cc84a)
+001cc844 0820       movs       r0, #8
+001cc846 bbf693ba   b.w        #0x87d70
+
+## Set event header 0x105 [0x1ca63c, 0x1ca646)
+001ca63c 0246       mov        r2, r0
+001ca63e 40f20510   movw       r0, #0x105
+001ca642 9080       strh       r0, [r2, #4]
+001ca644 7047       bx         lr
+
+## Post event to parent actor [0x1c8afe, 0x1c8b0c)
+001c8afe 0830       adds       r0, #8
+001c8b00 1060       str        r0, [r2]
+001c8b02 e069       ldr        r0, [r4, #0x1c]
+001c8b04 0168       ldr        r1, [r0]
+001c8b06 0b69       ldr        r3, [r1, #0x10]
+001c8b08 2146       mov        r1, r4
+001c8b0a 1847       bx         r3
+
+TBH UARP type 0x11: base=0x11d8f4, index=0x11, halfword=0x5f9, target=0x11e4e6
+TBH Worker event 4: base=0x85948, index=0x4, halfword=0x822, target=0x8698c
+TBH Work type 0x16 after subtracting one: base=0x869ee, index=0x15, halfword=0x27, target=0x86a3c

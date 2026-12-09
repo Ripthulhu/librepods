@@ -20,12 +20,16 @@ contains pinned inputs, bounded code, sanitized transfer receipts and offline
 verifiers. Original binaries, full telemetry payloads and private captures are
 not published.
 
+The subsequent [enablement follow-up](audio-enablement.md) resolves the remote
+SDP input and ordinary stream-teardown trigger, distinguishes solicitation from
+measurement, and audits the current app's unknown-record discard boundary.
+
 ## 1. The route and its evidence boundaries
 
 | Stage | Established evidence | Remaining boundary |
 | --- | --- | --- |
 | DSP to quality snapshot | SBD1 downlink properties reach the RKOF collector; four PLC and four GAP bins are copied | Collection modes 4/5 take separate branches; scalar counters are not copied by this callback |
-| Quality snapshot to asset | The installed provider uses native ID `0x11`/version `1`; scheduler and UARP read callback define a 451-byte MTIC payload | Report timing and all runtime eligibility conditions are not fully mapped |
+| Quality snapshot to asset | The installed provider uses native ID `0x11`/version `1`; scheduler and UARP read callback define a 451-byte MTIC payload | The [follow-up](audio-enablement.md) traces the normal teardown trigger; live eligibility and shared-cache freshness remain unobserved |
 | Earbud to Apple host | Existing Mac capture has 18 complete MTIC transfers over AACP `0x4f` | None has native type `0x00110001` |
 | iPhone transport | iOS `bluetoothd` receives and sends `0x4f`, bridging UARP bytes to XPC | The MTIC decoder beyond that XPC boundary is not traced |
 | LibrePods reuse | Current `FirmwareUpdateSession` and `CaseMtic` already consume MTIC assets for battery health | The app does not retain/decode this audio-quality record |
@@ -203,8 +207,10 @@ traced predicate accepts these exact pairs:
 
 An existing positive classification cached in the peer record bypasses that
 re-evaluation. The predicate is an **Apple-pattern peer-vendor test**. The
-numeric tests and flow to the provider gate are proved; the complete remote
-Device-ID/SDP parser chain, cache reset and multipoint ownership are not.
+numeric tests and flow to the provider gate are proved. The later
+[Device ID SDP trace](audio-enablement.md#2-device-id-sdp-supplies-the-peer-gate)
+resolves the remote parser chain; cache reset and multipoint ownership remain
+unresolved.
 Consequently, a host-profile label, negotiated AACP feature mask or successful
 battery-health transfer alone does not establish eligibility for this audio
 provider. The live value under the user's Android connection is unknown.
@@ -290,8 +296,10 @@ The first device experiment should establish **whether the audio row appears
 and under what connection/stream conditions**. Correlate any received row with
 stream transitions and the decoder's reset semantics before treating multiple
 reports as deltas. A missing row does not imply zero PLC or zero gaps. The
-native producer's peer gate and trigger condition are the next focused RE
-targets if passive collection produces only other MTIC records.
+subsequent [enablement investigation](audio-enablement.md) identifies the SDP
+gate input and ordinary stream-stop trigger. Its app audit shows why retaining
+unknown records is needed before a passive collection or solicitation trial can
+answer the remaining live-delivery question.
 
 This gives a concrete path toward receiver-side evidence during long listening
 sessions. It does not yet establish a continuous jitter feed, a measured audio

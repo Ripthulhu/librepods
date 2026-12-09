@@ -1,0 +1,868 @@
+{
+  "images": {
+    "rkof": {
+      "bytes": 2546848,
+      "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+    }
+  },
+  "repository": {
+    "commit": "bc556f1111cf98b838dd7d57e4605353ce15517e"
+  },
+  "regions": [
+    {
+      "label": "provider_and_state_machine_install",
+      "start": "0x180fd0",
+      "end_exclusive": "0x181000",
+      "bytes_hex": "954e7560b560f560944ad1f89413083241673260cde90055914c92493d912046914addf810914b46fff644fb4096e662",
+      "sha256": "e54cafc6598ccd3469071fa48230800541fa871bcc4195f721609002b5ea8118"
+    },
+    {
+      "label": "default_properties_callback_install",
+      "start": "0x9a03e",
+      "end_exclusive": "0x9a074",
+      "bytes_hex": "0ff06bfd8a484568002d00f0c385884c4ff00009c4f85c908748a0658748606532f1f1fb2ff1c7ffc2f800a0e0692ff158ff0ff0f0fa",
+      "sha256": "1517da61b92f755f2161d9cb4ea647aa93a5a4ce7441656659388fc4b2e0b903"
+    },
+    {
+      "label": "default_callback_selection_and_queue",
+      "start": "0xaba7a",
+      "end_exclusive": "0xabae4",
+      "bytes_hex": "f0b503af2de9000bd1f810900c4605462846b9f1000f08bfd5f85490d4f81480b8f1000f08bfd5f85c80a61d3146fff7c6ff0138022818d3d5f8c400b8b101680246c5f8c410b18881803168c0f81080c0f808900160002142f8141fd5f8b410c5f8b4200860217b0173",
+      "sha256": "735ad28e6f3cef8878685de7dfa3619b45f0f76e73ceb5c3043abe8dff711327"
+    },
+    {
+      "label": "queue_to_active_discovery",
+      "start": "0xf45ee",
+      "end_exclusive": "0xf4626",
+      "bytes_hex": "4c4654f8b06f002e00f0fe8009f1780000213022d7f06afb30684d4645f8600fb088c5f84880c5f80c80a880b06896f80c80a86030692861",
+      "sha256": "6df604ebe413b35ee51e9f60598c0184b3ffab2e9c1eed44eac645f55898d593"
+    },
+    {
+      "label": "iterate_enabled_peer_properties",
+      "start": "0xabb2c",
+      "end_exclusive": "0xabb68",
+      "bytes_hex": "f0b503af4df8048d0c4e04464ff00108d4f8a850112d0bd8681cc4f8a80008fa05f03042f4d0e06a20f13bfe0028efd00020122d38bf012020f17bbe",
+      "sha256": "8588a75a4171b8399da7dbaf84ba60bf8f40bc66091834c704fa9adc41410f42"
+    },
+    {
+      "label": "provider_virtual_dispatch_helper",
+      "start": "0x1cc7ce",
+      "end_exclusive": "0x1cc7d6",
+      "bytes_hex": "01684a6929461047",
+      "sha256": "04dade9b4fa30ffe19a39134f6bccf2dfd4f2db82e2fffe27246178f5ee15beb"
+    },
+    {
+      "label": "provider_registers_sdp_callbacks",
+      "start": "0xe8720",
+      "end_exclusive": "0xe8744",
+      "bytes_hex": "b0b502af044608486160446259f7bef8064d00211422e4f0eafd6c6004482860bde8b040",
+      "sha256": "7f19ae674f63d265be032db345a82c668d94eb0c98b90330aea589ae1aafaaa4"
+    },
+    {
+      "label": "property_index_to_sdp_class",
+      "start": "0xe87c0",
+      "end_exclusive": "0xe87f8",
+      "bytes_hex": "f0b503af4df804bda0b00a46112900f24381a548d040c00700f03e81a74eb068002830d0a648855c59f760f86524112d00f22b81dfe815f0",
+      "sha256": "c4146c8433001120cdb07ac9dd923254ffceb0c6151ca605dcc4764864faf466"
+    },
+    {
+      "label": "device_id_search_and_fallback",
+      "start": "0xe887e",
+      "end_exclusive": "0xe88ee",
+      "bytes_hex": "41f2fc1004217b4d382208441f907a481c9502301e9000201d900eac7b49e4f089f91ea81d9005f5c020cde90c0475481ca90caa83f7ffff002800f083800446b0f54c7f40f0bc8004ac70492022e4f071f905f54030cde902046a481ca902aa83f7e9ff0446002840f0aa80022067e0",
+      "sha256": "4e80f2255f9987fc5afb8146fe98e26233ef105bf66f1e9cf9ecb018f756bb12"
+    },
+    {
+      "label": "device_id_search_class_recorded",
+      "start": "0xe89c2",
+      "end_exclusive": "0xe89ce",
+      "bytes_hex": "022030740120f06000243de0",
+      "sha256": "5d16696bbf8237b0e68dd2b5f4c9570531d25cca515beb2c44184c7d9e57e49a"
+    },
+    {
+      "label": "sdp_response_selects_class",
+      "start": "0x7eb40",
+      "end_exclusive": "0x7eb70",
+      "bytes_hex": "f0b503af2de9f80f4ff0000927f81e9c784e02bb0546f068002450f16cfd002800f0ca80307c0d2800f2c680dfe800f0",
+      "sha256": "91f87cd519defeb92e8bf0010600405f62ac783656987b99d6a4cfe7c979e127"
+    },
+    {
+      "label": "device_id_response_attribute_loop",
+      "start": "0x7ebfc",
+      "end_exclusive": "0x7ec48",
+      "bytes_hex": "2878062860d1688800285dd018200396bdf76cfa0446444800264af2010a00f107086888864265d24ff0000b686800ebc60041888b4543d2406800ebcb004168a1f20122042a07d8dfe802f0",
+      "sha256": "d385c2aa4794e1f73a4b7a8dbc7c121ae895be0ff4c7a3721ddaaac548e3cf63"
+    },
+    {
+      "label": "device_id_response_standard_fields",
+      "start": "0x7ec4e",
+      "end_exclusive": "0x7ec8a",
+      "bytes_hex": "c068608030e0b1f5204f20d0514515d04af6ff72914202d1c068e08024e0404609e0c068a0801fe0c06820701ce0c068a08281b22948bdf7c6fc15e0",
+      "sha256": "23538f7c42172ff28c221a42781c73e1b774197d43a894ed1f42a3d1fcf0aabf"
+    },
+    {
+      "label": "sdp_response_submits_native_structure",
+      "start": "0x7ecf0",
+      "end_exclusive": "0x7ed0e",
+      "bytes_hex": "039e4ff000080122306840b1856835b17068317c2346cde900094046a847",
+      "sha256": "6ebc9c0202e3df110375f892a066491bb7679739d0e99d8125a841cbfe480d5b"
+    },
+    {
+      "label": "response_adapter_class_mapping",
+      "start": "0xe8b14",
+      "end_exclusive": "0xe8b46",
+      "bytes_hex": "f0b503af2de9e00f0c46102900f29580154602464c48e040c00700f08e804d48466a4d4850f824409ab995b1fd68dfe804f0",
+      "sha256": "abc4a022f1ef1e1c163329396db7df2efe65be46668e7173e730380aa54249f4"
+    },
+    {
+      "label": "response_adapter_device_id_fields",
+      "start": "0xe8bc2",
+      "end_exclusive": "0xe8c16",
+      "bytes_hex": "002d18bf0125d3f802007468d3f808a0b3f814b01e69d3f80c8093f800900290d888019028209ff7c2f8457480f8109002461e48c2f824801662a2f81cb0c2f818a0083010600198d0820298c2f81200002014e0",
+      "sha256": "651c4a18d1136253e7de43ea0029071a44cb7c5c04eee9040a293ce5821a318b"
+    },
+    {
+      "label": "response_adapter_event_header",
+      "start": "0xe8c40",
+      "end_exclusive": "0xe8c4e",
+      "bytes_hex": "906040f20b109080e0f0f4ff9de7",
+      "sha256": "5d5fbd765fd56a050a6dba4683b0e0691f684a8595e37d03149c1ac7f84753ef"
+    },
+    {
+      "label": "response_adapter_queue_tail",
+      "start": "0xe8b8a",
+      "end_exclusive": "0xe8b96",
+      "bytes_hex": "03b0bde8000fbde8f0401847",
+      "sha256": "8c7cdc0a04e43a57cc109e5bffd6864066ec1d2d6e33f56e62252342e1777163"
+    },
+    {
+      "label": "queue_arguments_helper",
+      "start": "0x1c9c34",
+      "end_exclusive": "0x1c9c3e",
+      "bytes_hex": "e06901680b6921467047",
+      "sha256": "7fab60c8e0d8d846156e76e698a581dec6c313a4b3a1d0fcf1b63fd8e2b5af18"
+    },
+    {
+      "label": "active_object_event_low_byte",
+      "start": "0x807d4",
+      "end_exclusive": "0x807de",
+      "bytes_hex": "0a4609790430fef708bc",
+      "sha256": "7f90d571e8ffdef91815bf8779efba4be3a82f16bb07b11ed2d0b2481c844363"
+    },
+    {
+      "label": "state_transition_search",
+      "start": "0x7f016",
+      "end_exclusive": "0x7f04a",
+      "bytes_hex": "2568c6b2296831f8360001ebc608814698f807100144894520d26a68dab11ffa89f14b0013fa89f302eb030a9af801205a4510d1",
+      "sha256": "97199c5b74717f83c9f1d96d5adb0ecf88e7667d9c0aef8ba7eeab19660de408"
+    },
+    {
+      "label": "state_action_selection",
+      "start": "0x7f0ac",
+      "end_exclusive": "0x7f0ba",
+      "bytes_hex": "66689af800809af80250ddf81490",
+      "sha256": "9b4e2625a88e2be4ddd452028faada9e75ed978c155304329ac3141c2071c705"
+    },
+    {
+      "label": "same_state_action_dispatch",
+      "start": "0x7f0f4",
+      "end_exclusive": "0x7f10c",
+      "bytes_hex": "b8f1ff0f08d02068414622465b4685680698cdf80090a847",
+      "sha256": "805a140217e9bba02d292bea95b787f76f3722e5d21eb795a54bb1c52c845f7e"
+    },
+    {
+      "label": "peer_machine_action_dispatch",
+      "start": "0xf457c",
+      "end_exclusive": "0xf4594",
+      "bytes_hex": "f0b503af2de9800f112900f2fc800a468146b968dfe812f0",
+      "sha256": "bbed57512a9d8e22f6d6e01a4e2940e221a7197c9d7175dd907a4e2eb48cda3c"
+    },
+    {
+      "label": "peer_machine_initializes_provider",
+      "start": "0xf45b8",
+      "end_exclusive": "0xf45c4",
+      "bytes_hex": "d9f82c0001688a68494660e0",
+      "sha256": "cd8bcc07eb79c124599cfd597de279e484b795d354320bebfe22572cfc3199ad"
+    },
+    {
+      "label": "provider_virtual_call_tail",
+      "start": "0xf4686",
+      "end_exclusive": "0xf4690",
+      "bytes_hex": "bde8080fbde8f0401047",
+      "sha256": "51a33be58c384222c66b83648b3b159effa0f8f74500590d093544d641920fef"
+    },
+    {
+      "label": "received_property_type_switch",
+      "start": "0xf46c2",
+      "end_exclusive": "0xf46e6",
+      "bytes_hex": "88680122d9f87830d9f87c408240134322430528c9f87830c9f87c2000f2ac80dfe800f0",
+      "sha256": "d865017adbded941c416ffb9b8237249b146a6b336f747bc3c552a326cff0d7d"
+    },
+    {
+      "label": "received_device_id_copied",
+      "start": "0xf46ec",
+      "end_exclusive": "0xf46fc",
+      "bytes_hex": "01f1100c09f180019ce87d007dc13ee0",
+      "sha256": "f4de4749491387d2531a94bb1bf5b18386012847cfc73c919591d8d4867a5bba"
+    },
+    {
+      "label": "properties_completion_callback",
+      "start": "0xf45c4",
+      "end_exclusive": "0xf45e4",
+      "bytes_hex": "d9f81001d8f0f0fad9f8684044b1d9f86c00d9f8703009f1600109f17802a047",
+      "sha256": "e4b30f0ac83531f0cedd2ad263187d53d0d34a2cdf63cabe5c429a1072d56d3a"
+    },
+    {
+      "label": "properties_status_dispatch",
+      "start": "0xa9b28",
+      "end_exclusive": "0xa9b60",
+      "bytes_hex": "f0b503af4df804bd06460c462948154622f1f0f9052e45d80120b04010f0360f0ad040f2af122046802100235df804bbbde8f04001f098ba",
+      "sha256": "b1380cf1721bb74c7cb1cfc59c072d61689a1c6e4b7c3326a9ad656c10fa133b"
+    },
+    {
+      "label": "completed_properties_to_global",
+      "start": "0xa9b60",
+      "end_exclusive": "0xa9bcc",
+      "bytes_hex": "b6bba0881f4eb0802068306001203075686800f05df8f060286800f059f8d5f82210c6f83210d5f80a10306195f82000c6f81a1086f83000a88ab08528693062e889f083287a3076687a7076e8697062a8692d8db06223f1c2fd002804d40a4921f1e5f9a0f858500022c0e7",
+      "sha256": "54c950254f0babbf5527c4fa06a0443ef6f72f8c34bda1607c18d0b4cb56bf18"
+    },
+    {
+      "label": "peer_record_lookup",
+      "start": "0xab090",
+      "end_exclusive": "0xab0d0",
+      "bytes_hex": "f0b503af2de9000f8fb09b4614460d468246fdf77ff9064628f1e6fd00285bd4d749804698204ff00709089118fb001191f84100002818bf4df63f79886b0991",
+      "sha256": "377773b2d8380bd10562726ec2739413c72391d2ce2c29ba1e90a8b84929bf64"
+    },
+    {
+      "label": "peer_property_event_80",
+      "start": "0xab2ba",
+      "end_exclusive": "0xab2ce",
+      "bytes_hex": "402d00f02381802d00f0bd80ddf824b0b5f5807f",
+      "sha256": "bf75e5a214172226c8d1b5d5eefd96db9840681412fa29bdee08ba0df48d5290"
+    },
+    {
+      "label": "peer_property_copy_and_global_gate",
+      "start": "0xab440",
+      "end_exclusive": "0xab4bc",
+      "bytes_hex": "049501230126099c84f8243008eb48039b4d02eb830200eb83006c8e05f1180b0395a2f86840aa8e428108ebc80001eb800095f83010417650465946ecf78afe0899982018fb0010594680f8406000f1280c91e87d0059468ce87d004046099cfef784ff94f84110012019b904f12800fcf714f984f841008249c875",
+      "sha256": "f34b3a90450a0906c57b161ef27e126ffcaab8d2bc199adbd42aae31b956a018"
+    },
+    {
+      "label": "numeric_source_vendor_predicate",
+      "start": "0xa76dc",
+      "end_exclusive": "0xa7700",
+      "bytes_hex": "0178022908d0012904d140884c2804bf01207047002070474088a0f2ac5022f17fbd00bf",
+      "sha256": "0e5ac111383c1e361019991d6058fdfad3e022459bdca4722d84d5c798826731"
+    },
+    {
+      "label": "zero_to_boolean_helper",
+      "start": "0x1ca1fc",
+      "end_exclusive": "0x1ca204",
+      "bytes_hex": "b0fa80f040097047",
+      "sha256": "27c22b6d9dddb25e8459e62bacd106277cad0b73cf15ce038a174502b80b9ea8"
+    },
+    {
+      "label": "audio_provider_gate",
+      "start": "0xe00a4",
+      "end_exclusive": "0xe00b2",
+      "bytes_hex": "002918bf01210248c07d08407047",
+      "sha256": "8aa644fcb8233e836f0ec3eb10ab00bfe6f55f9025108408c4836cb54d10fe1a"
+    }
+  ],
+  "direct_branches": [
+    {
+      "at": "0x180ff8",
+      "target": "0x80684"
+    },
+    {
+      "at": "0x9a03e",
+      "target": "0xa9b18"
+    },
+    {
+      "at": "0x9a05e",
+      "target": "0x1cc844"
+    },
+    {
+      "at": "0x9a062",
+      "target": "0x1c9ff4"
+    },
+    {
+      "at": "0x9a06c",
+      "target": "0x1c9f20"
+    },
+    {
+      "at": "0x9a070",
+      "target": "0xa9654"
+    },
+    {
+      "at": "0xabaa8",
+      "target": "0xaba38"
+    },
+    {
+      "at": "0xf4602",
+      "target": "0x1cbcda"
+    },
+    {
+      "at": "0xabb54",
+      "target": "0x1cc7ce"
+    },
+    {
+      "at": "0xabb64",
+      "target": "0x1cc85e"
+    },
+    {
+      "at": "0xe872c",
+      "target": "0x418ac"
+    },
+    {
+      "at": "0xe8736",
+      "target": "0x1cd30e"
+    },
+    {
+      "at": "0xe87e8",
+      "target": "0x418ac"
+    },
+    {
+      "at": "0xe889c",
+      "target": "0x1ccbb2"
+    },
+    {
+      "at": "0xe88b2",
+      "target": "0x6c8b4"
+    },
+    {
+      "at": "0xe88cc",
+      "target": "0x1ccbb2"
+    },
+    {
+      "at": "0xe88de",
+      "target": "0x6c8b4"
+    },
+    {
+      "at": "0x7eb5a",
+      "target": "0x1cf636"
+    },
+    {
+      "at": "0x7ec0c",
+      "target": "0x3c0e8"
+    },
+    {
+      "at": "0x7ec84",
+      "target": "0x3c614"
+    },
+    {
+      "at": "0xe8be8",
+      "target": "0x87d70"
+    },
+    {
+      "at": "0xe8c48",
+      "target": "0x1c9c34"
+    },
+    {
+      "at": "0x807da",
+      "target": "0x7efee"
+    },
+    {
+      "at": "0xf45c8",
+      "target": "0x1ccbac"
+    },
+    {
+      "at": "0xa9b38",
+      "target": "0x1cbf1c"
+    },
+    {
+      "at": "0xa9b5c",
+      "target": "0xab090"
+    },
+    {
+      "at": "0xa9b72",
+      "target": "0xa9c30"
+    },
+    {
+      "at": "0xa9b7a",
+      "target": "0xa9c30"
+    },
+    {
+      "at": "0xa9bb6",
+      "target": "0x1cd73e"
+    },
+    {
+      "at": "0xa9bc0",
+      "target": "0x1caf8e"
+    },
+    {
+      "at": "0xab0a2",
+      "target": "0xa83a4"
+    },
+    {
+      "at": "0xab0a8",
+      "target": "0x1d3c78"
+    },
+    {
+      "at": "0xab47c",
+      "target": "0x98194"
+    },
+    {
+      "at": "0xab4a0",
+      "target": "0xaa3ac"
+    },
+    {
+      "at": "0xab4b0",
+      "target": "0xa76dc"
+    },
+    {
+      "at": "0xa76fa",
+      "target": "0x1ca1fc"
+    }
+  ],
+  "words": [
+    {
+      "offset": "0x7ed24",
+      "value": "0x15078012"
+    },
+    {
+      "offset": "0x7ed28",
+      "value": "0x14078016"
+    },
+    {
+      "offset": "0x7ed34",
+      "value": "0x20116204"
+    },
+    {
+      "offset": "0x9a26c",
+      "value": "0x201147dc"
+    },
+    {
+      "offset": "0x9a270",
+      "value": "0x200cf118"
+    },
+    {
+      "offset": "0x9a274",
+      "value": "0xa9bf1"
+    },
+    {
+      "offset": "0x9a278",
+      "value": "0xa9b29"
+    },
+    {
+      "offset": "0xa9bdc",
+      "value": "0x24ba4001"
+    },
+    {
+      "offset": "0xa9be4",
+      "value": "0x201189b4"
+    },
+    {
+      "offset": "0xa9be8",
+      "value": "0x20117d78"
+    },
+    {
+      "offset": "0xab410",
+      "value": "0x20071968"
+    },
+    {
+      "offset": "0xab6c0",
+      "value": "0x201189b4"
+    },
+    {
+      "offset": "0xab6c4",
+      "value": "0x2000b37c"
+    },
+    {
+      "offset": "0xabb68",
+      "value": "0x37e7f"
+    },
+    {
+      "offset": "0xe00b4",
+      "value": "0x2000b37c"
+    },
+    {
+      "offset": "0xe8748",
+      "value": "0x20114bc0"
+    },
+    {
+      "offset": "0xe874c",
+      "value": "0x20116204"
+    },
+    {
+      "offset": "0xe8750",
+      "value": "0x2329dc"
+    },
+    {
+      "offset": "0xe8a68",
+      "value": "0x3feff"
+    },
+    {
+      "offset": "0xe8a74",
+      "value": "0x10006"
+    },
+    {
+      "offset": "0xe8a78",
+      "value": "0x20001"
+    },
+    {
+      "offset": "0xe8a7c",
+      "value": "0x20116204"
+    },
+    {
+      "offset": "0xe8a80",
+      "value": "0x2329e8"
+    },
+    {
+      "offset": "0xe8a84",
+      "value": "0x7eb41"
+    },
+    {
+      "offset": "0xe8a88",
+      "value": "0x22e3bc"
+    },
+    {
+      "offset": "0xe8a8c",
+      "value": "0x22e3f4"
+    },
+    {
+      "offset": "0xe8c5c",
+      "value": "0x1bfff"
+    },
+    {
+      "offset": "0xe8c68",
+      "value": "0x20114bc0"
+    },
+    {
+      "offset": "0xe8c6c",
+      "value": "0x2329fc"
+    },
+    {
+      "offset": "0xe8c70",
+      "value": "0x22fc50"
+    },
+    {
+      "offset": "0x181228",
+      "value": "0x201160b0"
+    },
+    {
+      "offset": "0x18122c",
+      "value": "0x2431c0"
+    },
+    {
+      "offset": "0x181230",
+      "value": "0x200cf118"
+    },
+    {
+      "offset": "0x181234",
+      "value": "0x807ff"
+    },
+    {
+      "offset": "0x181238",
+      "value": "0x234814"
+    },
+    {
+      "offset": "0x2329e4",
+      "value": "0xe8b15"
+    },
+    {
+      "offset": "0x232a04",
+      "value": "0x0"
+    },
+    {
+      "offset": "0x234814",
+      "value": "0x234774"
+    },
+    {
+      "offset": "0x234818",
+      "value": "0x2347cc"
+    },
+    {
+      "offset": "0x23481c",
+      "value": "0xf457d"
+    },
+    {
+      "offset": "0x2431c8",
+      "value": "0xe8719"
+    },
+    {
+      "offset": "0x2431d0",
+      "value": "0xe8721"
+    },
+    {
+      "offset": "0x2431dc",
+      "value": "0xe87c1"
+    }
+  ],
+  "tables": [
+    {
+      "label": "property_index_zero_to_sdp_class_two",
+      "kind": "byte_entry",
+      "base": "0x2329e8",
+      "index": 0,
+      "value": 2
+    },
+    {
+      "label": "sdp_class_two_request",
+      "kind": "tbh_entry",
+      "base": "0xe87f8",
+      "index": 2,
+      "target": "0xe887e"
+    },
+    {
+      "label": "sdp_class_two_response",
+      "kind": "tbb_entry",
+      "base": "0x7eb70",
+      "index": 2,
+      "target": "0x7ebfc"
+    },
+    {
+      "label": "sdp_attribute_0201_vendor",
+      "kind": "tbb_entry",
+      "base": "0x7ec48",
+      "index": 0,
+      "target": "0x7ec4e"
+    },
+    {
+      "label": "sdp_attribute_0205_source",
+      "kind": "tbb_entry",
+      "base": "0x7ec48",
+      "index": 4,
+      "target": "0x7ec76"
+    },
+    {
+      "label": "adapter_property_type_zero",
+      "kind": "tbb_entry",
+      "base": "0xe8b46",
+      "index": 0,
+      "target": "0xe8bc2"
+    },
+    {
+      "label": "peer_state_five",
+      "kind": "raw",
+      "base": "0x23479c",
+      "bytes_hex": "0d000fff01ff0106"
+    },
+    {
+      "label": "peer_state_transition_thirteen",
+      "kind": "raw",
+      "base": "0x2347f3",
+      "bytes_hex": "070bff"
+    },
+    {
+      "label": "peer_action_seven",
+      "kind": "tbh_entry",
+      "base": "0xf4594",
+      "index": 7,
+      "target": "0xf46c2"
+    },
+    {
+      "label": "peer_action_zero",
+      "kind": "tbh_entry",
+      "base": "0xf4594",
+      "index": 0,
+      "target": "0xf45b8"
+    },
+    {
+      "label": "peer_property_type_zero",
+      "kind": "tbb_entry",
+      "base": "0xf46e6",
+      "index": 0,
+      "target": "0xf46ec"
+    },
+    {
+      "label": "sdp_requested_device_id_attributes",
+      "kind": "raw",
+      "base": "0x22e3bc",
+      "bytes_hex": "01000200010200000100020002020000010002000302000001000200050200000100020000a000000100020001a0000001000200ffaf0000"
+    },
+    {
+      "label": "sdp_fallback_device_id_attributes",
+      "kind": "raw",
+      "base": "0x22e3f4",
+      "bytes_hex": "0100020001020000010002000202000001000200030200000100020005020000"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "android/app/src/main/cpp/fluoride_hooks.h",
+      "bytes": 2017,
+      "sha256": "01b8754a2c13fd2914d668c8f3952b6ae202f688deda972e91338ec463f0c729",
+      "excerpts": [
+        {
+          "first_line": 43,
+          "last_line": 63,
+          "text": "typedef struct t_sdp_di_record {\n    uint16_t vendor;\n    uint16_t vendor_id_source;\n    uint16_t product;\n    uint16_t version;\n    bool primary_record;\n    char client_executable_url[400];\n    char service_description[400];\n    char documentation_url[400];\n} tSDP_DI_RECORD;\n\ninline tBTA_STATUS setLocalDiRecord(tSDP_DI_RECORD* record, uint32_t* handle, bool enabled,\n                                  tBTA_STATUS (*original)(tSDP_DI_RECORD*, uint32_t*)) {\n    if (!original) return BTA_FAILURE;\n    if (enabled && record) {\n        record->vendor = 0x004C;\n        record->vendor_id_source = 0x0001;\n    }\n    return original(record, handle);\n}\n",
+          "sha256": "2071c9d6c40ebecbdcd5da16c89d7a590228f53a1de9442e46555d681d845a41"
+        }
+      ]
+    },
+    {
+      "path": "android/app/src/main/cpp/fluoride_hooks.cpp",
+      "bytes": 16170,
+      "sha256": "817ee9203ea83650499631510dfc8bd15cdca78bd4b2c371416c00675c5cf282",
+      "excerpts": [
+        {
+          "first_line": 37,
+          "last_line": 42,
+          "text": "#include \"eld/pixel17_runtime.h\"\n#include <time.h>\n\nstatic std::atomic<bool> enableSdpHook(false);\n\nstatic HookFunType hook_func = nullptr;\n",
+          "sha256": "99dae64229d60477820d28d807badfc59278398c4129d7911c61f8855a277515"
+        },
+        {
+          "first_line": 57,
+          "last_line": 66,
+          "text": "\ntBTA_STATUS fake_BTA_DmSetLocalDiRecord(tSDP_DI_RECORD *p_device_info, uint32_t *p_handle) {\n\n    LOGD(\"fake_BTA_DmSetLocalDiRecord called\");\n\n    const auto status = setLocalDiRecord(p_device_info, p_handle,\n                                        enableSdpHook.load(std::memory_order_relaxed),\n                                        original_BTA_DmSetLocalDiRecord);\n    LOGD(\"fake_BTA_DmSetLocalDiRecord: returning status %d\", status);\n    return status;\n",
+          "sha256": "076938b65d91824605f1fed449beaf5a96836adf3cab8001967b20d23fcddbef"
+        },
+        {
+          "first_line": 156,
+          "last_line": 161,
+          "text": "\n    if (sdp_offset) {\n        void *target = reinterpret_cast<void *>(base + sdp_offset);\n        hook_func(target, (void *) fake_BTA_DmSetLocalDiRecord,\n                  (void **) &original_BTA_DmSetLocalDiRecord);\n        LOGI(\"hooked sdp\");\n",
+          "sha256": "35e35e4cfcebea8fd5c040590d0c31d1bd5ec9e22dd1a18a2e815298d1c41311"
+        },
+        {
+          "first_line": 169,
+          "last_line": 178,
+          "text": "    eld::runtime_library_loaded(name, handle);\n    LOGD(\"on_library_loaded called with name: %s\", name);\n\n    const int apiLevel = android_get_device_api_level();\n    if (!useLegacyBluetoothIdentityHooks(apiLevel)) {\n        if (strstr(name, \"libbluetooth_jni.so\") || strstr(name, \"libbluetooth_qti.so\"))\n            LOGI(\"Legacy SDP/FCR hooks disabled for SDK %d; keeping platform Bluetooth handling\", apiLevel);\n        return;\n    }\n\n",
+          "sha256": "60669756837ca88f2cbd16fbd272b1c983ced3071125b1b5c5227d390d71b491"
+        },
+        {
+          "first_line": 206,
+          "last_line": 211,
+          "text": "extern \"C\" JNIEXPORT void JNICALL\nJava_me_kavishdevar_librepods_utils_NativeBridge_setSdpHook(JNIEnv *, jobject,\n                                                            jboolean enable) {\n    LOGD(\"setSdpHook called with enable: %d\", enable);\n    enableSdpHook.store(enable, std::memory_order_relaxed);\n\n",
+          "sha256": "32f8584fea9bfb1cf7ab4972e812d802a2d4b0bbb02be71776ef43e584d55b3f"
+        }
+      ]
+    },
+    {
+      "path": "android/app/src/main/cpp/identity_hook_policy.h",
+      "bytes": 232,
+      "sha256": "48ebcf900242bf634d70d7b7f10765f320843e0fcfa37f0ce6be412bd616741b",
+      "excerpts": [
+        {
+          "first_line": 1,
+          "last_line": 8,
+          "text": "// SPDX-License-Identifier: GPL-3.0-or-later\n#pragma once\n\n// The old SDP/FCR detours do not have a verified Android 17 ABI.\nconstexpr bool useLegacyBluetoothIdentityHooks(int apiLevel) {\n    return apiLevel > 0 && apiLevel < 37;\n}\n",
+          "sha256": "48ebcf900242bf634d70d7b7f10765f320843e0fcfa37f0ce6be412bd616741b"
+        }
+      ]
+    },
+    {
+      "path": "android/app/src/main/kotlin/me/kavishdevar/librepods/utils/KotlinModule.kt",
+      "bytes": 34083,
+      "sha256": "6f042d2c531d7543be579e8eb84887fc93165dc04a0eec4a7020c9706001a7d7",
+      "excerpts": [
+        {
+          "first_line": 171,
+          "last_line": 182,
+          "text": "                    if (!loaded) {\n                        log(Log.ERROR, TAG, \"Could not load $soName from base or splits\")\n                        return\n                    }\n\n                    val remotePrefValue = getRemotePreferences(\"me.kavishdevar.librepods\").getBoolean(\"vendor_id_hook\", false)\n                    log(Log.INFO, TAG, \"sdp hook enabled (remote pref): $remotePrefValue\")\n                    NativeBridge.setSdpHook(remotePrefValue)\n                    log(Log.INFO, TAG, \"Native library loaded successfully\")\n\n                    // A codec failure must not undo the independent, existing identity hook.\n                    installEldCodecBridge(param.defaultClassLoader,\n",
+          "sha256": "d8fed7159e720887eec1a0c6cc5730cb6917ed3e8e455fd19e9c5e3390084313"
+        }
+      ]
+    },
+    {
+      "path": "android/app/src/main/kotlin/me/kavishdevar/librepods/utils/BluetoothIdentitySettings.kt",
+      "bytes": 8717,
+      "sha256": "551840ffb0e83297c69681614b1be1d29a506caa5669b3181d54345f873b2e00",
+      "excerpts": [
+        {
+          "first_line": 111,
+          "last_line": 129,
+          "text": "object BluetoothIdentitySettings {\n    val usesNativeProperties: Boolean get() = Build.VERSION.SDK_INT >= 37\n    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)\n    @Volatile private var preferences: SharedPreferences? = null\n    private val controller by lazy {\n        IdentityPreferenceController(usesNativeProperties,\n            initialEnabled = preferences?.getBoolean(\"last-enabled\", false) ?: false,\n            readLegacy = { XposedServiceHolder.service?.getRemotePreferences(\"me.kavishdevar.librepods\")\n                ?.getBoolean(\"vendor_id_hook\", false) },\n            writeLegacy = { enabled ->\n                XposedServiceHolder.service?.getRemotePreferences(\"me.kavishdevar.librepods\")?.let { prefs ->\n                    prefs.edit().putBoolean(\"vendor_id_hook\", enabled).commit() &&\n                        prefs.getBoolean(\"vendor_id_hook\", !enabled) == enabled\n                } == true\n            },\n            rootWasApproved = { preferences?.getBoolean(\"root-approved\", false) == true },\n            rememberApproval = { enabled -> preferences?.edit()?.putBoolean(\"root-approved\", true)\n                ?.putBoolean(\"last-enabled\", enabled)?.commit(); Unit },\n            root = ::runRootAction)\n",
+          "sha256": "e27fee9d8838250a957f663e200e0ec55714ef6f35b78738465a11da94910af1"
+        },
+        {
+          "first_line": 142,
+          "last_line": 151,
+          "text": "\n    private suspend fun runRootAction(action: IdentityAction): IdentityHelperStatus? = runInterruptible(Dispatchers.IO) {\n        // Commands are fixed literals; no device, setting value or user text becomes shell code.\n        val command = when (action) {\n            IdentityAction.STATUS -> \"exec /system/bin/sh /data/adb/modules/librepods_bluetooth_identity/identity.sh status --stdin-lease\"\n            IdentityAction.ENABLE -> \"exec /system/bin/sh /data/adb/modules/librepods_bluetooth_identity/identity.sh enable --stdin-lease\"\n            IdentityAction.DISABLE -> \"exec /system/bin/sh /data/adb/modules/librepods_bluetooth_identity/identity.sh disable --stdin-lease\"\n        }\n        val process = ProcessBuilder(\"su\", \"-c\", command).redirectErrorStream(true).start()\n        val captured = ByteArrayOutputStream()\n",
+          "sha256": "27e1a6353385fc5dc0e38fbea89b8c4276038a7a849e45b51b0614ed5874a2a7"
+        }
+      ]
+    },
+    {
+      "path": "android/tools/bluetooth-identity-module/identity.sh",
+      "bytes": 7151,
+      "sha256": "62d90f04438415d22f5910dcbb43fe1629c16e4fad4bc04f5d579786396df2af",
+      "excerpts": [
+        {
+          "first_line": 7,
+          "last_line": 8,
+          "text": "VENDOR=bluetooth.device_id.vendor_id\nSOURCE=bluetooth.device_id.vendor_id_source\n",
+          "sha256": "d0e436a26c55e1b12eeeace6dbc91f6e4dae32d8f7ea511a94ee3910eab2aedd"
+        },
+        {
+          "first_line": 151,
+          "last_line": 157,
+          "text": "active() { matches_number \"$(getprop \"$VENDOR\")\" 76 4c && matches_number \"$(getprop \"$SOURCE\")\" 1 1; }\nstatus() {\n    printf 'version=1\\n'\n    if intent; then printf 'configured=1\\n'; else printf 'configured=0\\n'; fi\n    if active; then printf 'active=1\\n'; else printf 'active=0\\n'; fi\n}\nif [ \"$ACTION\" = status ]; then status; exit 0; fi\n",
+          "sha256": "2802b59535fb3d7b5deff327b93dcaddf50230f306b3d7907eb2d6c135758f19"
+        },
+        {
+          "first_line": 161,
+          "last_line": 167,
+          "text": "ROLLBACK=1\nif [ \"$ACTION\" = enable ] || [ \"$ACTION\" = boot ]; then\n    if ! intent || [ \"$(cat \"$BASELINE/boot\" 2>/dev/null)\" != \"$BOOT\" ]; then\n        snapshot \"$STATE_DIR/baseline.new\" || exit 1\n        clear_snapshot \"$BASELINE\" && mv \"$STATE_DIR/baseline.new\" \"$BASELINE\" || exit 1\n    fi\n    setprop \"$VENDOR\" 76 && setprop \"$SOURCE\" 1 && active && save_intent 1 || exit 1\n",
+          "sha256": "8ae7d6e2ba9394256622b5b77a3da8e51afebcd343d7667294ca7235f795f32e"
+        }
+      ]
+    },
+    {
+      "path": "android/tools/bluetooth-identity-module/README.md",
+      "bytes": 2471,
+      "sha256": "d1838b1b54ddc96620e6fd322e06441ece33962e10c17083c3c05adc1df81200",
+      "excerpts": [
+        {
+          "first_line": 1,
+          "last_line": 17,
+          "text": "# Native Bluetooth identity for Android 17\n\nThis KernelSU/Magisk module uses Android's supported Device ID properties.\nIt sets only `bluetooth.device_id.vendor_id=76` and\n`bluetooth.device_id.vendor_id_source=1`. Android registers the SDP record.\nProduct, version, controller identity, codec settings and firmware are untouched.\nThere are no Bluetooth binary offsets or whole-image hash gates.\n\nInstall the ZIP in the root manager, then use LibrePods' existing **Act as an\nApple device** switch. Its initial opt-in is off. Grant root access to LibrePods\nwhen explicitly changing the switch. A Bluetooth restart is needed to register\nthe new SDP identity; the app does not restart Bluetooth automatically.\nOlder Android versions retain the Xposed backend.\n\nThe helper stores the original two properties, including whether each was\nabsent. It records a fresh baseline before applying an enabled profile on each\nboot, so disabling after an OTA restores that boot's defaults. It verifies writes\n",
+          "sha256": "2401f11229c7dd2b9e0d0dd6d0fdac5497ed2bd5d0b33d6053923c7727437a8d"
+        }
+      ]
+    },
+    {
+      "path": "android/app/src/main/res/values/strings.xml",
+      "bytes": 46459,
+      "sha256": "348b54efbc3a5551007ad6b38ad2064e540ee5036691f7ceac2af712583d4edd",
+      "excerpts": [
+        {
+          "first_line": 163,
+          "last_line": 163,
+          "text": "    <string name=\"act_as_an_apple_device\">Act as an Apple device</string>\n",
+          "sha256": "55c6715202b4bc79b2843bcbf280c18c2035c69ab4f9d504c43b9ee7869aac2d"
+        }
+      ]
+    },
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/HostIdentity.kt",
+      "bytes": 291,
+      "sha256": "aabed40b8f88d154b288ee9b2f7e749f296b939494f1d8222ba1871b1252f7c5",
+      "excerpts": [
+        {
+          "first_line": 1,
+          "last_line": 6,
+          "text": "package me.kavishdevar.librepods.core.bluetooth.aacp\n\ninternal fun sourceFeatureCapabilitiesPayload(hearing: Boolean): ByteArray =\n    byteArrayOf(0xd7.toByte(), if (hearing) 2 else 0, 0, 0, 0, 0, 0, 0)\n\ninternal fun macSourceAnnouncementPayload(): ByteArray = byteArrayOf(2, 0, 1, 0, 0x10)\n",
+          "sha256": "aabed40b8f88d154b288ee9b2f7e749f296b939494f1d8222ba1871b1252f7c5"
+        }
+      ]
+    },
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/AACPManager.kt",
+      "bytes": 81348,
+      "sha256": "b410dd2507ae31275abfd4c08ad71e9b295c085170baff3f200b49873288a3ae",
+      "excerpts": [
+        {
+          "first_line": 319,
+          "last_line": 328,
+          "text": "        if (ownsAudioSocket(expected)) {\n            Log.i(TAG, \"initializing connection hearingSupport=${settings.experimentalHearingCapability} \" +\n                \"macSource=${settings.experimentalMacSourceAnnouncement}\")\n\n            if (!connectService4(expected)) return false\n            delay(200.milliseconds)\n            if (!sendSourceFeatureCapabilities(expected, settings.experimentalHearingCapability)) return false\n            if (settings.experimentalMacSourceAnnouncement && !sendPacket(AACPPacket.createUnknownPacket(\n                    MessageOpcode.DEVICE_INFO, macSourceAnnouncementPayload()), expected)) return false\n            delay(200.milliseconds)\n",
+          "sha256": "0ae9517170be169f4fb141d206e8b463e4999bd28f59ecb0644c039b498bc1db"
+        }
+      ]
+    },
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/types/Opcodes.kt",
+      "bytes": 2562,
+      "sha256": "8a3762da1600336ae9efba716f4c2380aa63f7530991035ea8e449d26f23f2e7",
+      "excerpts": [
+        {
+          "first_line": 47,
+          "last_line": 50,
+          "text": "    CASE_INFO_REQUEST(0x22),\n    CASE_INFO(0x23),\n    DEVICE_INFO(0x24),\n    CERTIFICATES_REQUEST(0x26),\n",
+          "sha256": "cdba2f56e1f48b22ed2c2014272250d721c657dcf9ef08a1a44dbdfe72c13ee9"
+        }
+      ]
+    }
+  ]
+}

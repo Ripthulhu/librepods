@@ -1,0 +1,51 @@
+{
+  "verified": true,
+  "images": {
+    "rkof": {
+      "bytes": 2546848,
+      "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+    }
+  },
+  "code_regions": 78,
+  "data_regions": 24,
+  "literal_words": 66,
+  "direct_thumb_branches": 109,
+  "semantic_instruction_anchors": 23,
+  "snapshot_state": 31,
+  "snapshot_entry_action": 33,
+  "snapshot_completion_message": "0x121",
+  "snapshot_completion_next_state": 32,
+  "stream_terminal_state": 40,
+  "stream_terminal_event": {
+    "namespace": "0x5354",
+    "value": 5
+  },
+  "link_report_state": 16,
+  "link_report_entry_action": 14,
+  "routes": {
+    "internal_event": "0x5354",
+    "event": 5,
+    "a2dp": {
+      "stream_type": 2,
+      "app_event": 5,
+      "link_type": 0,
+      "report_subtype": "0x15"
+    },
+    "hfp": {
+      "stream_type": 1,
+      "app_event": 9,
+      "link_type": 1,
+      "report_subtype": "0x17"
+    }
+  },
+  "other_terminal_event_low_byte": 8,
+  "normal_stop_path_collects_before_report": true,
+  "all_possible_report_paths_proved_fresh": false,
+  "host_activation_command_identified_here": false,
+  "periodic_quality_export_identified_here": false,
+  "game_mode_only_gate_in_reviewed_lifecycle_blocks": false,
+  "live_native_0x00110001_record_proved_here": false,
+  "firmware_executed": false,
+  "hardware_requests": 0,
+  "output_inside_package_rejected": true
+}

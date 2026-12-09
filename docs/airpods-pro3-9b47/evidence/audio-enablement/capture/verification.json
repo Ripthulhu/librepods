@@ -1,0 +1,253 @@
+{
+  "all_passed": true,
+  "capture_sha256": "7399ceda2b62d7224ffdc2462bd5534d1ec84afe05d5297aaa9909ec787123d2",
+  "capture_bytes": 3337232,
+  "scope": "Previously supplied Tahoe 25G342 / AirPods Pro 3 9B47 session; no new capture",
+  "root_startup": [
+    {
+      "frame": 3097,
+      "type": "0x0",
+      "body_bytes": 0,
+      "requested_protocol": null
+    },
+    {
+      "frame": 3174,
+      "type": "0x1",
+      "body_bytes": 2,
+      "requested_protocol": 7
+    }
+  ],
+  "solicitations": [
+    {
+      "frame": 3316,
+      "endpoint": 0,
+      "direction": "out",
+      "tag": "HSML"
+    },
+    {
+      "frame": 3337,
+      "endpoint": 0,
+      "direction": "out",
+      "tag": "VERS"
+    }
+  ],
+  "solicitation_acknowledgements": [
+    {
+      "frame": 3333,
+      "endpoint": 0,
+      "direction": "in",
+      "status": 0,
+      "tag": "HSML"
+    },
+    {
+      "frame": 3376,
+      "endpoint": 0,
+      "direction": "in",
+      "status": 0,
+      "tag": "VERS"
+    }
+  ],
+  "mtic_solicitations": 0,
+  "mtic_assets": 18,
+  "first_mtic_offer_frame": 3222,
+  "mtic_offered_before_hsml_request": true,
+  "non_mtic_transfers": [
+    {
+      "endpoint": 0,
+      "owner_direction": "in",
+      "asset_id": 2,
+      "tag": "HSML",
+      "bytes": 2171,
+      "flags": 2,
+      "parts": 23,
+      "sha256": "439f96c2145c3b4633214f80751a2261d2f6784fc7f52fc6984cf88fe706443b",
+      "offer_frames": [
+        3345
+      ],
+      "accept_frames": [
+        3348
+      ],
+      "ranges": [
+        {
+          "request": 3350,
+          "response": 3388,
+          "offset": 0,
+          "requested": 44,
+          "count": 44
+        },
+        {
+          "request": 3401,
+          "response": 3424,
+          "offset": 44,
+          "requested": 920,
+          "count": 475
+        },
+        {
+          "request": 3434,
+          "response": 3459,
+          "offset": 519,
+          "requested": 445,
+          "count": 445
+        },
+        {
+          "request": 3468,
+          "response": 3478,
+          "offset": 964,
+          "requested": 1207,
+          "count": 475
+        },
+        {
+          "request": 3490,
+          "response": 3509,
+          "offset": 1439,
+          "requested": 732,
+          "count": 475
+        },
+        {
+          "request": 3514,
+          "response": 3528,
+          "offset": 1914,
+          "requested": 257,
+          "count": 257
+        }
+      ],
+      "finishes": [
+        {
+          "type": "0x9",
+          "frame": 3542,
+          "status": 1
+        },
+        {
+          "type": "0xf",
+          "frame": 3560,
+          "status": 1
+        }
+      ]
+    },
+    {
+      "endpoint": 0,
+      "owner_direction": "in",
+      "asset_id": 3,
+      "tag": "VERS",
+      "bytes": 132,
+      "flags": 2,
+      "parts": 0,
+      "sha256": "9a99fae62a0ed2a41e16c1b4843e8890785f807412b840d54a9c043fc9edb8e0",
+      "offer_frames": [
+        3378
+      ],
+      "accept_frames": [
+        3394
+      ],
+      "ranges": [
+        {
+          "request": 3396,
+          "response": 3410,
+          "offset": 0,
+          "requested": 44,
+          "count": 44
+        },
+        {
+          "request": 3421,
+          "response": 3445,
+          "offset": 44,
+          "requested": 88,
+          "count": 88
+        }
+      ],
+      "finishes": [
+        {
+          "type": "0x9",
+          "frame": 3448,
+          "status": 1
+        },
+        {
+          "type": "0xf",
+          "frame": 3469,
+          "status": 1
+        }
+      ]
+    },
+    {
+      "endpoint": 0,
+      "owner_direction": "out",
+      "asset_id": 2,
+      "tag": "HSML",
+      "bytes": 145,
+      "flags": 2,
+      "parts": 1,
+      "sha256": "53ed59de7f69b3edde4a5039a8d3aa9f6f49f89660aee9919874588c98655cf1",
+      "offer_frames": [
+        3610
+      ],
+      "accept_frames": [
+        3614
+      ],
+      "ranges": [
+        {
+          "request": 3619,
+          "response": 3622,
+          "offset": 0,
+          "requested": 44,
+          "count": 44
+        },
+        {
+          "request": 3642,
+          "response": 3648,
+          "offset": 84,
+          "requested": 10,
+          "count": 10
+        },
+        {
+          "request": 3659,
+          "response": 3662,
+          "offset": 44,
+          "requested": 40,
+          "count": 40
+        },
+        {
+          "request": 3670,
+          "response": 3674,
+          "offset": 94,
+          "requested": 51,
+          "count": 51
+        }
+      ],
+      "finishes": [
+        {
+          "type": "0x9",
+          "frame": 3686,
+          "status": 1
+        },
+        {
+          "type": "0xf",
+          "frame": 3688,
+          "status": 1
+        }
+      ]
+    }
+  ],
+  "hsml_metadata": {
+    "accessory_format": 2,
+    "accessory_entries": 23,
+    "host_format": 3,
+    "host_entries": 1,
+    "host_locale": "en-US",
+    "opaque_value_bytes": 20,
+    "matching_accessory_entry_indices": [
+      21
+    ],
+    "host_flag_0x608b0e03": 1,
+    "all_descriptor_payload_lengths": 0,
+    "locale_tag": "0x608b0e01",
+    "opaque_value_tag": "0x608b0e02"
+  },
+  "limitations": [
+    "No UARP MTIC solicitation is observed in this session.",
+    "The first MTIC offer precedes the later HSML request in this captured session; prior-session or other-host retained state and historical or metric-specific dependencies remain unknown.",
+    "Locale and matching opaque values do not establish all semantics or indirect effects of HSML.",
+    "Target audio metric 0x00110001 absence is established by the separate audio-transport capture verifier."
+  ],
+  "raw_assets_or_native_payloads_written": false,
+  "device_requests_sent": 0
+}
