@@ -109,7 +109,9 @@ class MainActivity: ComponentActivity() {
             val activitySettings = remember(appDataRepository) {
                 appDataRepository.settings.map { it.activitySettings() }.distinctUntilChanged()
             }
-            val settings by activitySettings.collectAsState(initial = appDataRepository.settings.value.activitySettings())
+            val settings by activitySettings.collectAsState(initial = remember(appDataRepository) {
+                appDataRepository.settings.value.activitySettings()
+            })
             val firmwareDevice by firmwareDestination.collectAsState()
 
             val systemDarkTheme = isSystemInDarkTheme()
@@ -185,7 +187,9 @@ fun Main(
     val navigationState = remember(appDataRepository) {
         appDataRepository.state.map { it.navigationState() }.distinctUntilChanged()
     }
-    val appState by navigationState.collectAsState(initial = appDataRepository.state.value.navigationState())
+    val appState by navigationState.collectAsState(initial = remember(appDataRepository) {
+        appDataRepository.state.value.navigationState()
+    })
 
 
     val onboardingComplete = appState.hasCompletedOnboarding

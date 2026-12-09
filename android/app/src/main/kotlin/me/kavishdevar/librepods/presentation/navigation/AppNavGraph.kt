@@ -79,7 +79,9 @@ fun AppNavGraph(
 
     val swipeEnabled by remember(appDataRepository) {
         appDataRepository.settings.map { it.swipeAnywhereForBack }.distinctUntilChanged()
-    }.collectAsState(initial = appDataRepository.settings.value.swipeAnywhereForBack)
+    }.collectAsState(initial = remember(appDataRepository) {
+        appDataRepository.settings.value.swipeAnywhereForBack
+    })
 
     val sceneStrategy = remember(backStack, swipeEnabled) {
         SwipeBackSceneStrategy<Screen>(

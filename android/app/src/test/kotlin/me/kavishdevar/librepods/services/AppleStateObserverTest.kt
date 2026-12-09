@@ -152,11 +152,10 @@ class AppleStateObserverTest {
         assertEquals(3000L, states.value.battery.single().observedAt)
     }
 
-    @Test fun hostHoldEventsReachTheHandlerWithALocalAudioOutput() = runBlocking<Unit> {
-        val events = stemEvents()
+    @Test fun hostHoldEventsReachTheHandlerWithALiveControlConnection() = runBlocking<Unit> {
         val socket = mock(BluetoothSocket::class.java)
+        val events = stemEvents(socket)
         val event = AppleEvent.StemPress(StemPressType.LONG_PRESS, StemPressBud.RIGHT, socket, states.value.controlSession)
-        `when`(device.aacp.ownsAudioSocket(socket)).thenReturn(true)
         `when`(device.hostStemAction(event, null)).thenReturn(StemAction.CYCLE_NOISE_CONTROL_MODES)
         jobs += service.observeStemActions(device)
         events.emit(event)
@@ -165,8 +164,8 @@ class AppleStateObserverTest {
     }
 
     @Test fun retiredHoldEventsCannotLaunchAnAssistantOrChangeModes() = runBlocking<Unit> {
-        val events = stemEvents()
         val socket = mock(BluetoothSocket::class.java)
+        val events = stemEvents(socket)
         val event = AppleEvent.StemPress(StemPressType.LONG_PRESS, StemPressBud.LEFT, socket, states.value.controlSession)
         `when`(device.aacp.ownsAudioSocket(socket)).thenReturn(false)
         jobs += service.observeStemActions(device)
@@ -181,12 +180,11 @@ class AppleStateObserverTest {
         assertEquals(0, calls(device, "cycleStemListeningMode"))
     }
 
-    @Test fun conversationAwarenessTriplePressPassesALiveRouteAndSessionGuardToTheDevice() = runBlocking<Unit> {
-        val events = stemEvents()
+    @Test fun conversationAwarenessTriplePressPassesALiveControlConnectionAndSessionGuardToTheDevice() = runBlocking<Unit> {
         val socket = mock(BluetoothSocket::class.java)
+        val events = stemEvents(socket)
         val event = AppleEvent.StemPress(StemPressType.TRIPLE_PRESS, StemPressBud.LEFT, socket, states.value.controlSession)
         val guard = CompletableDeferred<() -> Boolean>()
-        `when`(device.aacp.ownsAudioSocket(socket)).thenReturn(true)
         `when`(device.hostStemAction(event, null)).thenReturn(StemAction.TOGGLE_CONVERSATION_AWARENESS)
         doAnswer { invocation ->
             assertEquals(event, invocation.getArgument<AppleEvent.StemPress>(0))
@@ -209,9 +207,8 @@ class AppleStateObserverTest {
     }
 
     @Test fun customClicksDispatchExactlyOneMediaKeyPair() = runBlocking<Unit> {
-        val events = stemEvents()
         val socket = mock(BluetoothSocket::class.java)
-        `when`(device.aacp.ownsAudioSocket(socket)).thenReturn(true)
+        val events = stemEvents(socket)
         jobs += service.observeStemActions(device)
         val actions = listOf(StemAction.PLAY_PAUSE to KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE,
             StemAction.NEXT_TRACK to KeyEvent.KEYCODE_MEDIA_NEXT, StemAction.PREVIOUS_TRACK to KeyEvent.KEYCODE_MEDIA_PREVIOUS)
@@ -228,15 +225,14 @@ class AppleStateObserverTest {
     }
 
     @Test fun swipeScrollReachesTheForegroundAppAndRetiresWhenTheAppChanges() = runBlocking<Unit> {
-        val events = stemEvents()
         val socket = mock(BluetoothSocket::class.java)
+        val events = stemEvents(socket)
         val app = "com.example.reader"
         val event = AppleEvent.StemPress(StemPressType.SWIPE_UP, StemPressBud.RIGHT, socket, states.value.controlSession)
         val accessibility = mock(LibrePodsAccessibilityService::class.java)
         val guard = CompletableDeferred<() -> Boolean>()
         foreground.value = app
         LibrePodsAccessibilityService.instance.value = accessibility
-        `when`(device.aacp.ownsAudioSocket(socket)).thenReturn(true)
         `when`(device.hostStemAction(event, app)).thenReturn(StemAction.SCROLL_UP)
         doAnswer { invocation ->
             assertEquals(app, invocation.getArgument<String>(0))
@@ -258,10 +254,9 @@ class AppleStateObserverTest {
         verify(audio, never()).adjustStreamVolume(anyInt(), anyInt(), anyInt())
     }
 
-    @Test fun callsForeignRoutesAndOldSessionsCannotExecuteStemActions() = runBlocking<Unit> {
-        val events = stemEvents()
+    @Test fun callsOtherHostOwnershipAndRetiredConnectionsCannotExecuteStemActions() = runBlocking<Unit> {
         val socket = mock(BluetoothSocket::class.java)
-        `when`(device.aacp.ownsAudioSocket(socket)).thenReturn(true)
+        val events = stemEvents(socket)
         val event = AppleEvent.StemPress(StemPressType.SINGLE_PRESS, StemPressBud.LEFT, socket, states.value.controlSession)
         `when`(device.hostStemAction(event, null)).thenReturn(StemAction.PLAY_PAUSE)
         suspend fun deliver() {
@@ -278,29 +273,27 @@ class AppleStateObserverTest {
         deliver()
         states.value = states.value.copy(owns = false, liveControlReports = setOf(ControlCommandIdentifier.OWNS_CONNECTION))
         `when`(audio.mode).thenReturn(AudioManager.MODE_NORMAL)
-        deliver() // Android can still select A2DP while the earbuds report ownership on another host.
-        val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).build()
-        `when`(audio.getAudioDevicesForAttributes(any(AudioAttributes::class.java) ?: attributes)).thenReturn(emptyList())
+        deliver() // A fresh peer ownership report blocks controls independently of Android's audio route.
         states.value = states.value.copy(owns = true)
+        `when`(device.aacp.captureAudioSocket()).thenReturn(null)
         deliver()
         states.value = states.value.copy(controlSession = event.sourceSession + 1)
-        val output = audio.getDevices(AudioManager.GET_DEVICES_OUTPUTS).single()
-        `when`(audio.getAudioDevicesForAttributes(any(AudioAttributes::class.java) ?: attributes)).thenReturn(listOf(output))
+        `when`(device.aacp.captureAudioSocket()).thenReturn(socket)
         deliver()
         verify(audio, never()).dispatchMediaKeyEvent(any(KeyEvent::class.java))
         assertEquals(0, calls(device, "hostStemAction"))
     }
 
-    private fun stemEvents(): MutableSharedFlow<AppleEvent> {
+    private fun stemEvents(socket: BluetoothSocket): MutableSharedFlow<AppleEvent> {
         states.value = states.value.copy(controlSession = 1)
         val events = MutableSharedFlow<AppleEvent>()
         `when`(device.events).thenReturn(events)
-        val output = mock(AudioDeviceInfo::class.java)
-        `when`(output.type).thenReturn(AudioDeviceInfo.TYPE_BLUETOOTH_A2DP)
-        `when`(output.address).thenReturn(address.value)
-        `when`(audio.getDevices(AudioManager.GET_DEVICES_OUTPUTS)).thenReturn(arrayOf(output))
+        `when`(device.aacp.captureAudioSocket()).thenReturn(socket)
+        `when`(device.aacp.ownsAudioSocket(socket)).thenReturn(true)
+        `when`(audio.mode).thenReturn(AudioManager.MODE_NORMAL)
+        `when`(audio.isMusicActive).thenReturn(false)
         val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).build()
-        `when`(audio.getAudioDevicesForAttributes(any(AudioAttributes::class.java) ?: attributes)).thenReturn(listOf(output))
+        `when`(audio.getAudioDevicesForAttributes(any(AudioAttributes::class.java) ?: attributes)).thenReturn(emptyList())
         Shadow.extract<ShadowContextImpl>(service.baseContext).setSystemService(Context.AUDIO_SERVICE, audio)
         return events
     }

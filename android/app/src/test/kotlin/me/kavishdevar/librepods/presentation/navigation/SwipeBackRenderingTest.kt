@@ -98,12 +98,15 @@ class SwipeBackRenderingTest {
     @Test fun coveredPageSkipsDrawingButKeepsItsStateForACancelledBackGesture() {
         val stack = NavBackStack<Screen>(Screen.DeviceList, Screen.AppSettings)
         showNavigation(stack)
+        assertOpaqueBackground("covered page at rest")
         val original = checkNotNull(remembered[Screen.DeviceList])
         compose.runOnIdle {
+            assertTrue("The foreground page was actually drawn", (draws[Screen.AppSettings] ?: 0) > 0)
             assertEquals(0, draws[Screen.DeviceList] ?: 0)
             redraw.intValue++
         }
         compose.waitForIdle()
+        assertOpaqueBackground("after invalidating the covered page")
         compose.runOnIdle {
             assertEquals("Hidden content must not redraw for an invalidation", 0, draws[Screen.DeviceList] ?: 0)
         }
@@ -112,11 +115,14 @@ class SwipeBackRenderingTest {
         val host = compose.onNodeWithTag("render-host")
         host.performTouchInput { down(Offset(8f, height * .75f)); moveBy(Offset(160f, 0f)) }
         advance(32)
+        assertTrue("The edge drag must move the current page",
+            compose.onNodeWithTag("render-page-${Screen.AppSettings}").fetchSemanticsNode().positionInRoot.x > 0f)
+        // Native Robolectric rasterizes on capture; layout/clock idleness alone is not a draw.
+        assertOpaqueBackground("during back drag")
         compose.runOnIdle {
             assertTrue("Dragging reveals the retained page", (draws[Screen.DeviceList] ?: 0) > 0)
             assertSame(original, remembered[Screen.DeviceList])
         }
-        assertOpaqueBackground("during back drag")
         host.performTouchInput { cancel() }
         advance(240)
         compose.runOnIdle {
@@ -126,8 +132,8 @@ class SwipeBackRenderingTest {
             redraw.intValue++
         }
         advance(32)
-        compose.runOnIdle { assertEquals(0, draws[Screen.DeviceList] ?: 0) }
         assertOpaqueBackground("after cancelling back")
+        compose.runOnIdle { assertEquals(0, draws[Screen.DeviceList] ?: 0) }
     }
 
     private fun showNavigation(stack: NavBackStack<Screen>) {
@@ -152,7 +158,7 @@ class SwipeBackRenderingTest {
                                 val token = remember { Any() }
                                 SideEffect { remembered[screen] = token }
                                 // Transparent pages model the gap before a destination paints its body.
-                                Box(Modifier.fillMaxSize().drawWithContent {
+                                Box(Modifier.fillMaxSize().testTag("render-page-$screen").drawWithContent {
                                     draws[screen] = (draws[screen] ?: 0) + 1
                                     drawRect(Color.Red, Offset(size.width / 2f + redraw.intValue, size.height / 2f), Size(4f, 4f))
                                     drawContent()
