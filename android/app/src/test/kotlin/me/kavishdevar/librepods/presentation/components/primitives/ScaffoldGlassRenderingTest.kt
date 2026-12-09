@@ -52,6 +52,7 @@ class ScaffoldGlassRenderingTest {
         val profiles = listOf(Profile(false, 400, 1f), Profile(true, 400, 1f),
             Profile(false, 320, 1.3f), Profile(true, 320, 1.3f))
         val profile = mutableStateOf(profiles.first())
+        val alternateBody = mutableStateOf(false)
         val title = "AirPods accessibility and listening settings"
         compose.setContent {
             val current = profile.value
@@ -70,11 +71,11 @@ class ScaffoldGlassRenderingTest {
                                 }
                             }
                         )) { _, _ ->
-                            // Contrasting content behind the floating controls makes their refraction visible.
+                            // Contrasting scrolling content must never bleed through the fixed header.
                             Column(Modifier.fillMaxSize().background(Color(0xFF727C89))) {
                                 repeat(8) { row ->
                                     Box(Modifier.fillMaxWidth().height(50.dp).background(
-                                        if (row % 2 == 0) Color(0xFF526CA8) else Color(0xFFB68C72)))
+                                        if ((row % 2 == 0) != alternateBody.value) Color(0xFF526CA8) else Color(0xFFB68C72)))
                                 }
                             }
                         }
@@ -95,11 +96,27 @@ class ScaffoldGlassRenderingTest {
             assertEquals("Title and controls share the header center", first.center.y, titleBounds.center.y, 0.5f)
             assertTrue("Separate touch targets", second.left - first.right >= 7.5f)
             assertTrue("Actions keep 48dp touch targets", first.width >= 48f && first.height >= 48f)
-            val file = File("build/apple-glass-previews/scaffold-${current.dark}-${current.width}.png")
+            val host = compose.onNodeWithTag("glass-scaffold")
+            val hostBounds = host.fetchSemanticsNode().boundsInRoot
+            val beforeBodyChange = host.captureToImage().asAndroidBitmap()
+            compose.runOnIdle { alternateBody.value = !alternateBody.value }
+            compose.waitForIdle()
+            val afterBodyChange = host.captureToImage().asAndroidBitmap()
+            val headerBottom = ((first.bottom - hostBounds.top + 4f) * beforeBodyChange.height / hostBounds.height)
+                .toInt().coerceIn(0, beforeBodyChange.height)
+            var changedHeaderPixels = 0
+            for (y in 0 until headerBottom) for (x in 0 until beforeBodyChange.width) {
+                if (beforeBodyChange.getPixel(x, y) != afterBodyChange.getPixel(x, y)) changedHeaderPixels++
+            }
+            assertEquals("The fixed header must not sample the changing scrolling body", 0, changedHeaderPixels)
+            val bodyX = beforeBodyChange.width / 2
+            val bodyY = beforeBodyChange.height * 3 / 4
+            assertTrue("The content beneath the header must actually change", beforeBodyChange.getPixel(bodyX, bodyY) !=
+                afterBodyChange.getPixel(bodyX, bodyY))
+            val file = File("build/overlay-previews/header/scaffold-${current.dark}-${current.width}.png")
             file.parentFile.mkdirs()
             file.outputStream().use { stream ->
-                assertTrue(compose.onNodeWithTag("glass-scaffold").captureToImage().asAndroidBitmap()
-                    .compress(Bitmap.CompressFormat.PNG, 100, stream))
+                assertTrue(afterBodyChange.compress(Bitmap.CompressFormat.PNG, 100, stream))
             }
         }
     }

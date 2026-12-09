@@ -125,6 +125,16 @@ Routine settings use their current reports without an Apply, Read settings or
 Refresh action. AACP initialization subscribes to device reports; opening a
 settings screen does not resend saved choices or reconnect audio.
 
+Host navigation and rendering are separate from transport ownership. Opening,
+sliding, cancelling or returning from a page does not itself send an AirPods
+command. The overview observes displayed settings, while the Spatial Audio row
+observes the control session directly; it must not subscribe to packet history
+or remote preferences just to discover that session. A screen restored before
+the service's device map is available displays a recoverable connection state.
+It does not invent a device, restore a retired socket or replay saved writes.
+See [UI navigation and rendering](UI-RENDERING.md) for the pixel226 correction
+and its verification boundaries.
+
 The Quick Settings panel preserves the shared per-command Boolean encoding,
 including Automatic Ear Detection's `02` On and `01` Off. Native listening mode,
 Adaptive strength and the four ordinary Boolean controls use one ordered IO

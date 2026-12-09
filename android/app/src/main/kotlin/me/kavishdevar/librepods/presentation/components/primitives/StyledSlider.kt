@@ -173,6 +173,9 @@ class MomentumAnimation(
     val scaleX: Float get() = scaleXAnimation.value
     val scaleY: Float get() = scaleYAnimation.value
 
+    internal val isActive: Boolean get() = isDragging || progressAnimation.isRunning || velocityAnimation.isRunning ||
+        scaleXAnimation.isRunning || scaleYAnimation.isRunning || progress != 0f || scaleX != 1f || scaleY != 1f
+
     var isDragging: Boolean by mutableStateOf(false)
         private set
 
@@ -469,7 +472,6 @@ fun StyledSlider(
                     .fastCoerceIn(0f, 1f)
             }
 
-            val sliderBackdrop = rememberLayerBackdrop()
             val trackWidthState = remember { mutableFloatStateOf(0f) }
             val trackPositionState = remember { mutableFloatStateOf(0f) }
             val startIconWidthState = remember { mutableFloatStateOf(0f) }
@@ -477,6 +479,9 @@ fun StyledSlider(
             val density = LocalDensity.current
 
             val momentumAnimation = rememberMomentumAnimation(maxScale = 1.5f)
+            // At rest the thumb is opaque white: sampling and blurring the track cannot be seen.
+            val glassActive by remember(momentumAnimation) { derivedStateOf { momentumAnimation.isActive } }
+            val sliderBackdrop = if (glassActive) rememberLayerBackdrop() else null
 
             val content = @Composable {
                 fun accessibleChange(target: Float): Boolean {
@@ -518,7 +523,7 @@ fun StyledSlider(
                     Box(
                         Modifier
                             .padding(vertical = 4.dp)
-                            .layerBackdrop(sliderBackdrop)
+                            .then(if (sliderBackdrop != null) Modifier.layerBackdrop(sliderBackdrop) else Modifier)
                             .fillMaxWidth()
                     ) {
                         Column(
@@ -748,7 +753,7 @@ fun StyledSlider(
                                             }
                                         )
                                         .then(momentumAnimation.modifier)
-                                        .drawBackdrop(
+                                        .then(if (sliderBackdrop != null) Modifier.drawBackdrop(
                                             rememberCombinedBackdrop(backdrop, sliderBackdrop),
                                             { RoundedCornerShape(28.dp) },
                                             highlight = {
@@ -795,7 +800,7 @@ fun StyledSlider(
                                                     chromaticAberration = true
                                                 )
                                             }
-                                        )
+                                        ) else Modifier.background(Color.White, RoundedCornerShape(28.dp)))
                                 } else {
                                     Modifier.background(trackColor, RoundedCornerShape(28.dp))
                                 }

@@ -19,18 +19,30 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import me.kavishdevar.librepods.audio.NativeHeadTrackingController
 import me.kavishdevar.librepods.audio.NativeHeadTrackingState
 import me.kavishdevar.librepods.core.devices.AppleState
+import me.kavishdevar.librepods.core.devices.AppleDevice
+import me.kavishdevar.librepods.core.devices.AppleMetadata
+import me.kavishdevar.librepods.core.devices.AppleSettings
 import me.kavishdevar.librepods.core.devices.ConnectionState
+import me.kavishdevar.librepods.core.bluetooth.aacp.AACPManager
+import me.kavishdevar.librepods.core.bluetooth.aacp.types.AppleEvent
+import me.kavishdevar.librepods.database.app.AppSettingsEntity
+import me.kavishdevar.librepods.database.app.AppStateEntity
 import me.kavishdevar.librepods.presentation.components.primitives.StyledList
 import me.kavishdevar.librepods.presentation.components.primitives.styledListItem
 import me.kavishdevar.librepods.presentation.design.DesignSystem
 import me.kavishdevar.librepods.presentation.design.LibrePodsTheme
-import me.kavishdevar.librepods.presentation.viewmodel.AppleUiState
 import me.kavishdevar.librepods.presentation.viewmodel.AppleViewModel
+import me.kavishdevar.librepods.repository.AppDataRepository
+import me.kavishdevar.librepods.repository.HeartRateRepository
+import me.kavishdevar.librepods.repository.RecordingRepository
 import me.kavishdevar.librepods.shizuku.BridgeState
 import me.kavishdevar.librepods.shizuku.ShizukuAudioClient
 import org.junit.Assert.*
@@ -39,6 +51,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mockito.*
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.LooperMode
 import java.util.concurrent.atomic.AtomicBoolean
@@ -171,7 +184,7 @@ class NativeSpatialAudioSettingTest {
         val socket = mock(BluetoothSocket::class.java)
         val address = "AA:BB:CC:DD:EE:FF"
         `when`(viewModel.connectionState).thenReturn(MutableStateFlow(ConnectionState.CONNECTED))
-        `when`(viewModel.uiState).thenReturn(MutableStateFlow(AppleUiState(state = AppleState(controlSession = 1))))
+        `when`(viewModel.controlSession).thenReturn(MutableStateFlow(1L))
         `when`(viewModel.captureSpatialAudioOwner()).thenReturn(socket)
         `when`(viewModel.ownsSpatialAudio(socket)).thenReturn(true)
         `when`(viewModel.spatialAudioAddress).thenReturn(address)
@@ -302,7 +315,7 @@ class NativeSpatialAudioSettingTest {
         val nativeHead = AtomicBoolean(false)
         val address = "AA:BB:CC:DD:EE:FF"
         `when`(viewModel.connectionState).thenReturn(MutableStateFlow(ConnectionState.CONNECTED))
-        `when`(viewModel.uiState).thenReturn(MutableStateFlow(AppleUiState(state = AppleState(controlSession = 1))))
+        `when`(viewModel.controlSession).thenReturn(MutableStateFlow(1L))
         `when`(viewModel.captureSpatialAudioOwner()).thenReturn(socket)
         `when`(viewModel.ownsSpatialAudio(socket)).thenReturn(true)
         `when`(viewModel.spatialAudioAddress).thenReturn(address)
@@ -334,6 +347,75 @@ class NativeSpatialAudioSettingTest {
                 head.value = head.value.copy(enabled = false, spatialEnabled = false)
             }
             awaitSpatialToggle(false)
+        }
+    }
+
+    @Test fun deviceTrafficDoesNotRecomposeTheSpatialRowOrStartTheDiagnosticUiFlow() {
+        val device = mock(AppleDevice::class.java)
+        val aacp = mock(AACPManager::class.java)
+        val connection = MutableStateFlow(ConnectionState.CONNECTED)
+        val state = MutableStateFlow(AppleState(controlSession = 1))
+        var socket: BluetoothSocket? = mock(BluetoothSocket::class.java)
+        `when`(device.context).thenReturn(RuntimeEnvironment.getApplication())
+        `when`(device.events).thenReturn(MutableSharedFlow<AppleEvent>())
+        `when`(device.connectionState).thenReturn(connection)
+        `when`(device.state).thenReturn(state)
+        `when`(device.settings).thenReturn(MutableStateFlow(AppleSettings()))
+        `when`(device.metadata).thenReturn(MutableStateFlow(AppleMetadata()))
+        `when`(device.aacp).thenReturn(aacp)
+        `when`(aacp.captureAudioSocket()).thenAnswer { socket }
+        val app = mock(AppDataRepository::class.java)
+        val appState = MutableStateFlow(AppStateEntity())
+        val appSettings = MutableStateFlow(AppSettingsEntity())
+        `when`(app.state).thenReturn(appState)
+        `when`(app.settings).thenReturn(appSettings)
+        val controller = mock(NativeHeadTrackingController::class.java)
+        `when`(controller.state).thenReturn(MutableStateFlow(NativeHeadTrackingState(
+            spatialEnabled = true, spatialAvailable = true, spatialSupported = true)))
+        var rowCompositions = 0
+        val viewModel = AppleViewModel(device, app, mock(RecordingRepository::class.java),
+            mock(HeartRateRepository::class.java), headTrackingControllerProvider = {
+                rowCompositions++
+                controller
+            })
+        try {
+            mockConstruction(ShizukuAudioClient::class.java) { client, _ ->
+                `when`(client.state).thenReturn(MutableStateFlow(BridgeState()))
+            }.use {
+                compose.setContent {
+                    LibrePodsTheme(designSystem = DesignSystem.Apple) {
+                        StyledList { NativeSpatialAudioSetting(viewModel) }
+                    }
+                }
+                awaitSpatialToggle(true)
+                compose.waitForIdle()
+                val settled = rowCompositions
+                repeat(20) { tick ->
+                    compose.runOnIdle {
+                        state.value = state.value.copy(conversationAwarenessSequence = tick + 1L)
+                    }
+                    compose.waitForIdle()
+                }
+                assertEquals("Unrelated device reports must not invalidate the row", settled, rowCompositions)
+                assertEquals("The full UI flow must not start its app-state join", 0, appState.subscriptionCount.value)
+                assertEquals("The full UI flow must not start its preference join", 0, appSettings.subscriptionCount.value)
+                // Session changes still refresh the exact connection owner and retire old actions.
+                compose.runOnIdle {
+                    socket = null
+                    state.value = state.value.copy(controlSession = 2)
+                }
+                compose.onNode(isToggleable()).assertIsNotEnabled()
+                assertTrue(rowCompositions > settled)
+                compose.runOnIdle {
+                    socket = mock(BluetoothSocket::class.java)
+                    state.value = state.value.copy(controlSession = 3)
+                }
+                awaitSpatialToggle(true)
+                compose.onNode(isToggleable()).performClick()
+                verify(controller).setSpatialEnabled(false)
+            }
+        } finally {
+            viewModel.viewModelScope.cancel()
         }
     }
 

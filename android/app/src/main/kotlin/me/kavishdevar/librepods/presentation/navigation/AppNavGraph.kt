@@ -1,24 +1,15 @@
 package me.kavishdevar.librepods.presentation.navigation
 
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavEntry
-import androidx.navigation3.ui.NavDisplay
-import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import me.kavishdevar.librepods.LibrePodsApplication
@@ -37,9 +28,8 @@ fun AppNavGraph(
     onboardingComplete: () -> Unit = {},
     refreshDeviceSettings: suspend (AppleDevice) -> DeviceSettingsRefreshResult,
 ) {
-    val backRequests = remember { Channel<CompletableDeferred<Unit>>(Channel.BUFFERED) }
-
     val devices by devicesState
+    val latestDevices by rememberUpdatedState(devices)
     val context = LocalContext.current
 
     val appDataRepository by lazy { (context.applicationContext as LibrePodsApplication).appDataRepository }
@@ -60,15 +50,14 @@ fun AppNavGraph(
                 }
 
                 ConnectionState.DISCONNECTED -> {
-                    if (!wasConnected) return@collect
+                    if (!wasConnected || devicesState.value[device.macAddress] !== device) return@collect
 
-                    while (
-                        backStack.size > 1 &&
-                        backStack.lastOrNull() is DeviceScreen
+                    // Update the stack once. Navigation3 animates the whole pop and owns the
+                    // outgoing content until it finishes; no scene receiver must acknowledge it.
+                    while (backStack.size > 1 &&
+                        (backStack.lastOrNull() as? DeviceScreen)?.macAddress == device.macAddress
                     ) {
-                        val completed = CompletableDeferred<Unit>()
-                        backRequests.send(completed)
-                        completed.await()
+                        backStack.removeAt(backStack.lastIndex)
                     }
                 }
 
@@ -83,36 +72,17 @@ fun AppNavGraph(
         appDataRepository.settings.value.swipeAnywhereForBack
     })
 
-    val sceneStrategy = remember(backStack, swipeEnabled) {
-        SwipeBackSceneStrategy<Screen>(
-            backStack = backStack,
-            enabled = swipeEnabled,
-            backRequests = backRequests,
-            onDismiss = {
-                if (backStack.size > 1) {
-                    backStack.removeAt(backStack.lastIndex)
-                }
-            }
-        )
-    }
-
-    NavDisplay(
-        // Keep a themed, opaque host underneath scenes while entries move between them.
-        modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainer),
+    val top = backStack.lastOrNull()
+    SwipeBackNavDisplay(
         backStack = backStack,
-        sceneStrategies = listOf(sceneStrategy),
-        onBack = {
-            if (backStack.size > 1) {
-                backStack.removeAt(backStack.lastIndex)
-            }
-        },
+        swipeEnabled = swipeEnabled,
+        onBack = { if (top != null) backStack.popIfCurrent(top) },
         entryProvider = { screen ->
             NavEntry(screen) {
                 RenderScreenContent(
                     screen = screen,
                     backStack = backStack,
-                    backRequests = backRequests,
-                    devices = devices,
+                    devices = latestDevices,
                     appDataRepository = appDataRepository,
                     recordingRepository = recordingRepository,
                     heartRateRepository = heartRateRepository,
@@ -123,8 +93,5 @@ fun AppNavGraph(
                 )
             }
         },
-        transitionSpec = { EnterTransition.None togetherWith ExitTransition.None },
-        popTransitionSpec = { EnterTransition.None togetherWith ExitTransition.None },
-        predictivePopTransitionSpec = { EnterTransition.None togetherWith ExitTransition.None }
     )
 }

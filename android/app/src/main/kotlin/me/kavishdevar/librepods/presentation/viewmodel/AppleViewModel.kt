@@ -37,6 +37,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.launch
@@ -132,6 +133,10 @@ class AppleViewModel(
 
     val events = device.events
     val connectionState = device.connectionState
+    // The spatial row needs session identity, not diagnostic/history/remote-preference updates.
+    internal val controlSession = device.state.map { it.controlSession }.distinctUntilChanged().stateIn(
+        viewModelScope, SharingStarted.WhileSubscribed(5000), device.state.value.controlSession,
+    )
     internal val spatialAudioAddress: String get() = device.macAddress.value
     internal fun captureSpatialAudioOwner(): Any? = device.aacp.captureAudioSocket()
         ?.takeIf { device.connectionState.value == ConnectionState.CONNECTED }

@@ -1,11 +1,15 @@
 package me.kavishdevar.librepods.presentation.components.primitives
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.luminance
@@ -19,10 +23,10 @@ import com.kyant.backdrop.effects.vibrancy
 import com.kyant.backdrop.highlight.Highlight
 import com.kyant.backdrop.shadow.Shadow
 
-/** Floating controls share one material; the resting tint also works without a captured backdrop. */
+/** Ordinary buttons use a stable surface; overlays can explicitly supply a live backdrop. */
 @Composable
 internal fun Modifier.appleGlassSurface(
-    backdrop: Backdrop,
+    backdrop: Backdrop?,
     enabled: Boolean = true,
     surfaceColor: Color = Color.Unspecified,
     tint: Color = Color.Unspecified,
@@ -32,12 +36,25 @@ internal fun Modifier.appleGlassSurface(
     val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     val restingColor = if (dark) Color(0xFF202024).copy(alpha = 0.72f)
         else Color.White.copy(alpha = 0.78f)
-    return graphicsLayer {
+    val scaled = graphicsLayer {
         val scale = 1f + pressScale * pressProgress
         scaleX = scale
         scaleY = scale
         alpha = if (enabled) 1f else 0.45f
-    }.drawBackdrop(
+    }
+    if (backdrop == null) {
+        val shape = RoundedCornerShape(percent = 50)
+        val base = (if (surfaceColor.isSpecified) surfaceColor else restingColor)
+            .compositeOver(MaterialTheme.colorScheme.surfaceContainer)
+        val colored = if (tint.isSpecified) tint.copy(alpha = 0.75f).compositeOver(base) else base
+        return scaled
+            .background(Color.White.copy(alpha = 0.08f * pressProgress).compositeOver(colored), shape)
+            .border(0.5.dp, Brush.verticalGradient(listOf(
+                Color.White.copy(alpha = if (dark) 0.3f else 0.8f),
+                Color.Black.copy(alpha = if (dark) 0.25f else 0.12f),
+            )), shape)
+    }
+    return scaled.drawBackdrop(
         backdrop = backdrop,
         shape = { RoundedCornerShape(percent = 50) },
         effects = {

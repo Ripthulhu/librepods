@@ -223,6 +223,11 @@ include the codec notices and are accompanied by `aac-eld-source.tar.gz`,
 [encoder license boundary](tools/native-owned-fdk-tests/README.md#build-and-license-boundary).
 GitHub Releases is this fork's Android distribution channel.
 
+The [UI navigation and rendering notes](UI-RENDERING.md) describe page ownership,
+back handling, settings observers and the regression checks for blank transitions.
+Rendered test images verify content and appearance; they do not measure a phone's
+frame times.
+
 ### Static analysis
 
 - `./gradlew :core:detektMain :app:detektMain` runs Detekt on production code.

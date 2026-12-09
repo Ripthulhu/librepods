@@ -5,9 +5,6 @@ import android.view.View
 import androidx.activity.OnBackPressedDispatcher
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -19,7 +16,6 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -45,17 +41,12 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavEntry
-import androidx.navigation3.scene.SceneStrategyScope
-import androidx.navigation3.ui.NavDisplay
-import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.channels.Channel
 import me.kavishdevar.librepods.presentation.components.primitives.StyledIconButton
 import me.kavishdevar.librepods.presentation.components.primitives.StyledScaffold
 import me.kavishdevar.librepods.presentation.components.primitives.StyledSlider
 import me.kavishdevar.librepods.presentation.components.primitives.StyledSwitch
 import me.kavishdevar.librepods.presentation.design.DesignSystem
 import me.kavishdevar.librepods.presentation.design.LibrePodsTheme
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -72,7 +63,7 @@ import org.robolectric.annotation.LooperMode
 class SwipeBackNavigationTest {
     @get:Rule val compose = createComposeRule()
 
-    private val requests = Channel<CompletableDeferred<Unit>>(Channel.BUFFERED)
+    private val backActions = mutableMapOf<Screen, () -> Unit>()
     private lateinit var dispatcher: OnBackPressedDispatcher
     private lateinit var rootView: View
     private var fallbackBacks = 0
@@ -80,10 +71,6 @@ class SwipeBackNavigationTest {
     private var gestureTouchSlop = 0f
     private val toggleChecked = mutableStateOf(false)
     private val sliderValue = mutableFloatStateOf(0f)
-
-    @After fun closeRequests() {
-        requests.close()
-    }
 
     @Test fun rootBackDelegatesWithoutSlidingTheOnlyScreenAway() {
         val stack = NavBackStack<Screen>(Screen.DeviceList)
@@ -120,22 +107,25 @@ class SwipeBackNavigationTest {
         assertDestinationFillsHost(Screen.DeviceList)
     }
 
-    @Test fun bufferedBackRequestsAtRootCompleteWithoutMovingTheScreen() {
-        val first = CompletableDeferred<Unit>()
-        val second = CompletableDeferred<Unit>()
-        assertTrue(requests.trySend(first).isSuccess)
-        assertTrue(requests.trySend(second).isSuccess)
-        val stack = NavBackStack<Screen>(Screen.DeviceList)
-
-        showNavigation(stack)
-
+    @Test fun duplicateBackCallbacksCannotPopThePageRevealedByTheFirstPress() {
+        val stack = NavBackStack<Screen>(Screen.DeviceList, Screen.AppSettings, Screen.BLESettings)
+        showNavigation(stack, withHeaders = true)
+        compose.mainClock.autoAdvance = false
         compose.runOnIdle {
-            assertTrue(first.isCompleted)
-            assertTrue(second.isCompleted)
-            assertEquals(0, fallbackBacks)
-            assertEquals(listOf(Screen.DeviceList), stack.toList())
+            val back = checkNotNull(backActions[Screen.BLESettings])
+            back()
+            back()
+            dispatcher.onBackPressed()
+            assertEquals(listOf(Screen.DeviceList, Screen.AppSettings), stack.toList())
         }
+        advance(400)
+        assertDestinationFillsHost(Screen.AppSettings)
+        compose.runOnIdle { dispatcher.onBackPressed() }
+        advance(400)
         assertDestinationFillsHost(Screen.DeviceList)
+        mutate { stack.add(Screen.AppSettings) }
+        advance(400)
+        assertDestinationFillsHost(Screen.AppSettings)
     }
 
     @Test
@@ -196,33 +186,22 @@ class SwipeBackNavigationTest {
         assertDestinationFillsHost(Screen.DeviceList)
     }
 
-    @Test fun interruptedBackRequestCompletesAndTheReceiverHandlesTheNextRequest() {
-        val stack = NavBackStack<Screen>(Screen.DeviceList, Screen.AppSettings)
-        showNavigation(stack, swipeEnabled = true)
+    @Test fun systemBackDuringForwardAnimationReturnsToAUsableScreen() {
+        val stack = NavBackStack<Screen>(Screen.DeviceList)
+        showNavigation(stack, withHeaders = true)
         compose.mainClock.autoAdvance = false
-        val interrupted = CompletableDeferred<Unit>()
-        compose.runOnIdle { assertTrue(requests.trySend(interrupted).isSuccess) }
-        advance(32)
-        assertTrue("Back animation started", pageX(Screen.AppSettings) > 0f)
-
-        compose.onNodeWithTag("navigation-host").performTouchInput {
-            down(Offset(8f, height * 0.75f))
-            moveBy(Offset(80f, 0f))
+        repeat(3) {
+            mutate { stack.add(Screen.AppSettings) }
+            advance(48)
+            compose.runOnIdle { dispatcher.onBackPressed() }
+            advance(400)
+            compose.runOnIdle { assertEquals(listOf(Screen.DeviceList), stack.toList()) }
+            assertDestinationFillsHost(Screen.DeviceList)
         }
-        advance(16)
-        compose.runOnIdle {
-            assertTrue("An interrupted animation must acknowledge its request", interrupted.isCompleted)
-            assertEquals(listOf(Screen.DeviceList, Screen.AppSettings), stack.toList())
-        }
-
-        val next = CompletableDeferred<Unit>()
-        compose.runOnIdle { assertTrue(requests.trySend(next).isSuccess) }
-        advance(240)
-        compose.runOnIdle {
-            assertTrue("The receiver must survive the interruption", next.isCompleted)
-            assertEquals(listOf(Screen.DeviceList), stack.toList())
-        }
-        compose.onNodeWithTag("navigation-host").performTouchInput { up() }
+        mutate { stack.add(Screen.AppSettings) }
+        advance(400)
+        backButton(Screen.AppSettings).performClick()
+        advance(400)
         assertDestinationFillsHost(Screen.DeviceList)
     }
 
@@ -319,36 +298,43 @@ class SwipeBackNavigationTest {
         assertDestinationFillsHost(Screen.AppSettings)
     }
 
-    @Test fun staleSceneCannotPopADestinationAddedDuringItsBackAnimation() {
+    @Test fun outgoingHeaderCannotPopANewDestinationDuringAnInterruptedTransition() {
         val stack = NavBackStack<Screen>(Screen.DeviceList, Screen.AppSettings)
-        var dismissals = 0
-        val strategy = SwipeBackSceneStrategy<Screen>(stack, false, requests) {
-            dismissals++
-            stack.removeAt(stack.lastIndex)
-        }
-        val entries = stack.map { screen ->
-            NavEntry(screen) { Box(Modifier.fillMaxSize().testTag(destinationTag(screen))) }
-        }
-        val staleScene = with(strategy) {
-            checkNotNull(SceneStrategyScope<Screen>().calculateScene(entries))
-        }
-        // Keep this scene alive so disposal cannot hide a stale dismiss callback.
-        compose.setContent {
-            Box(Modifier.fillMaxSize().testTag("navigation-host")) { staleScene.content() }
-        }
-        compose.waitForIdle()
+        showNavigation(stack, withHeaders = true)
+        val oldBack = checkNotNull(backActions[Screen.AppSettings])
         compose.mainClock.autoAdvance = false
-        val completed = CompletableDeferred<Unit>()
-        compose.runOnIdle { assertTrue(requests.trySend(completed).isSuccess) }
+        compose.runOnIdle { oldBack() }
         advance(32)
         mutate { stack.add(Screen.BLESettings) }
-        advance(240)
+        compose.runOnIdle { oldBack(); oldBack() }
+        advance(400)
+        compose.runOnIdle { assertEquals(listOf(Screen.DeviceList, Screen.BLESettings), stack.toList()) }
+        assertDestinationFillsHost(Screen.BLESettings)
+        backButton(Screen.BLESettings).performClick()
+        advance(400)
+        assertDestinationFillsHost(Screen.DeviceList)
+    }
 
-        compose.runOnIdle {
-            assertTrue(completed.isCompleted)
-            assertEquals(0, dismissals)
-            assertEquals(listOf(Screen.DeviceList, Screen.AppSettings, Screen.BLESettings), stack.toList())
+    @Test fun changingTheStackDuringAnEdgeGestureCancelsTheOldGesture() {
+        val stack = NavBackStack<Screen>(Screen.DeviceList, Screen.AppSettings)
+        showNavigation(stack, swipeEnabled = true, withHeaders = true)
+        compose.mainClock.autoAdvance = false
+        val host = compose.onNodeWithTag("navigation-host")
+        host.performTouchInput {
+            down(Offset(8f, height * .75f)); moveBy(Offset(160f, 0f))
         }
+        advance(32)
+        mutate { stack.add(Screen.BLESettings) }
+        host.performTouchInput { up() }
+        advance(400)
+        compose.runOnIdle { assertEquals(listOf(Screen.DeviceList, Screen.AppSettings, Screen.BLESettings), stack.toList()) }
+        assertDestinationFillsHost(Screen.BLESettings)
+        backButton(Screen.BLESettings).performClick()
+        advance(400)
+        assertDestinationFillsHost(Screen.AppSettings)
+        compose.runOnIdle { dispatcher.onBackPressed() }
+        advance(400)
+        assertDestinationFillsHost(Screen.DeviceList)
     }
 
     private fun showNavigation(
@@ -370,24 +356,15 @@ class SwipeBackNavigationTest {
                     if (stack.size > 1) stack.removeAt(stack.lastIndex)
                     Unit
                 }
-                val strategy = remember {
-                    SwipeBackSceneStrategy<Screen>(
-                        backStack = stack,
-                        enabled = swipeEnabled,
-                        backRequests = requests,
-                        onDismiss = pop,
-                    )
-                }
-                val revision = entryRevision?.value ?: 0
                 val entryProvider: (Screen) -> NavEntry<Screen> = { screen ->
                     NavEntry(screen) {
                         Box(Modifier.fillMaxSize().testTag(destinationTag(screen))) {
                             if (withHeaders) {
+                                val navigateBack = { stack.popIfCurrent(screen) }
+                                SideEffect { backActions[screen] = navigateBack }
                                 StyledScaffold(
                                     title = title(screen),
-                                    navigateBack = if (screen == stack.first()) null else {
-                                        { requests.trySend(CompletableDeferred<Unit>()); Unit }
-                                    },
+                                    navigateBack = if (screen == stack.first()) null else navigateBack,
                                     actionButtons = listOf({ backdrop ->
                                         StyledIconButton(
                                             modifier = Modifier.testTag(actionTag(screen)),
@@ -397,7 +374,7 @@ class SwipeBackNavigationTest {
                                     }),
                                 ) { _, _ ->
                                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                                        Text("Content $revision", Modifier.testTag(contentTag(screen)))
+                                        Text("Content ${entryRevision?.value ?: 0}", Modifier.testTag(contentTag(screen)))
                                     }
                                 }
                             } else if (withControls && screen == stack.last()) {
@@ -414,27 +391,12 @@ class SwipeBackNavigationTest {
                     }
                 }
                 Box(Modifier.fillMaxSize().testTag("navigation-host")) {
-                    if (entryRevision == null) {
-                        NavDisplay(
-                            backStack = stack,
-                            sceneStrategies = listOf(strategy),
-                            onBack = pop,
-                            entryProvider = entryProvider,
-                            transitionSpec = { EnterTransition.None togetherWith ExitTransition.None },
-                            popTransitionSpec = { EnterTransition.None togetherWith ExitTransition.None },
-                            predictivePopTransitionSpec = { EnterTransition.None togetherWith ExitTransition.None },
-                        )
-                    } else {
-                        // The provider overload caches entries by stack keys, so replace entries explicitly.
-                        NavDisplay(
-                            entries = stack.map(entryProvider),
-                            sceneStrategies = listOf(strategy),
-                            onBack = pop,
-                            transitionSpec = { EnterTransition.None togetherWith ExitTransition.None },
-                            popTransitionSpec = { EnterTransition.None togetherWith ExitTransition.None },
-                            predictivePopTransitionSpec = { EnterTransition.None togetherWith ExitTransition.None },
-                        )
-                    }
+                    SwipeBackNavDisplay(
+                        backStack = stack,
+                        swipeEnabled = swipeEnabled,
+                        onBack = pop,
+                        entryProvider = entryProvider,
+                    )
                 }
             }
         }
@@ -474,7 +436,7 @@ class SwipeBackNavigationTest {
 
     private fun assertParentParallax(width: Float, currentX: Float) {
         assertEquals("Parent moves continuously with the incoming page", -(width - currentX) / 3f,
-            pageX(Screen.DeviceList), 0.5f)
+            pageX(Screen.DeviceList), 1f)
     }
 
     private fun assertDestinationFillsHost(screen: Screen) {

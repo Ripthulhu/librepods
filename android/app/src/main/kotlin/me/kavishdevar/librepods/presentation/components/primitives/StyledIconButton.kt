@@ -49,7 +49,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.kyant.backdrop.backdrops.LayerBackdrop
-import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import me.kavishdevar.librepods.presentation.design.DesignSystem
 import me.kavishdevar.librepods.presentation.design.LocalDesignSystem
 import me.kavishdevar.librepods.presentation.icons.LocalIcons
@@ -58,7 +57,7 @@ import me.kavishdevar.librepods.presentation.icons.LocalIcons
 fun StyledIconButton(
     modifier: Modifier = Modifier,
     surfaceColor: Color = Color.Unspecified,
-    backdrop: LayerBackdrop = rememberLayerBackdrop(),
+    backdrop: LayerBackdrop? = null,
     onClick: () -> Unit,
     enabled: Boolean = true,
     materialButtonStyle: MaterialButtonStyle = MaterialButtonStyle.Normal,

@@ -4,8 +4,6 @@ import android.app.Application
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.navigation3.runtime.NavBackStack
-import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.channels.Channel
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.cbor.Cbor
 import me.kavishdevar.librepods.bluetooth.DeviceSettingsRefreshResult
@@ -47,28 +45,22 @@ class LegacyCaseSoundNavigationTest {
     }
 
     private fun redirect(screen: Screen, stack: NavBackStack<Screen>) {
-        val requests = Channel<CompletableDeferred<Unit>>(Channel.BUFFERED)
-        try {
-            compose.setContent {
-                RenderScreenContent(
-                    screen = screen,
-                    backStack = stack,
-                    backRequests = requests,
-                    devices = emptyMap(),
-                    appDataRepository = mock(AppDataRepository::class.java),
-                    recordingRepository = mock(RecordingRepository::class.java),
-                    heartRateRepository = mock(HeartRateRepository::class.java),
-                    showReleaseNotes = false,
-                    updatesShown = {},
-                    onboardingComplete = {},
-                    refreshDeviceSettings = { DeviceSettingsRefreshResult.UNAVAILABLE }
-                )
-            }
-            compose.runOnIdle { assertEquals(listOf(Screen.DeviceList, Screen.AppSettings), stack.toList()) }
-            compose.onNodeWithText("Case sound experiment").assertDoesNotExist()
-            compose.onNodeWithText("Start two-second experiment").assertDoesNotExist()
-        } finally {
-            requests.close()
+        compose.setContent {
+            RenderScreenContent(
+                screen = screen,
+                backStack = stack,
+                devices = emptyMap(),
+                appDataRepository = mock(AppDataRepository::class.java),
+                recordingRepository = mock(RecordingRepository::class.java),
+                heartRateRepository = mock(HeartRateRepository::class.java),
+                showReleaseNotes = false,
+                updatesShown = {},
+                onboardingComplete = {},
+                refreshDeviceSettings = { DeviceSettingsRefreshResult.UNAVAILABLE }
+            )
         }
+        compose.runOnIdle { assertEquals(listOf(Screen.DeviceList, Screen.AppSettings), stack.toList()) }
+        compose.onNodeWithText("Case sound experiment").assertDoesNotExist()
+        compose.onNodeWithText("Start two-second experiment").assertDoesNotExist()
     }
 }

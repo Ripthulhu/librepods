@@ -46,7 +46,6 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.kyant.backdrop.Backdrop
-import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import me.kavishdevar.librepods.presentation.design.DesignSystem
 import me.kavishdevar.librepods.presentation.design.LocalDesignSystem
 
@@ -61,7 +60,7 @@ enum class MaterialButtonStyle {
 fun StyledButton(
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
-    backdrop: Backdrop = rememberLayerBackdrop(),
+    backdrop: Backdrop? = null,
     isInteractive: Boolean = true,
     tint: Color = Color.Unspecified,
     surfaceColor: Color = Color.Unspecified,

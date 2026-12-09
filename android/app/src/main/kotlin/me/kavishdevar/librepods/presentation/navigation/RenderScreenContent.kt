@@ -1,6 +1,15 @@
 package me.kavishdevar.librepods.presentation.navigation
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
@@ -9,10 +18,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation3.runtime.NavBackStack
-import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.channels.Channel
 import me.kavishdevar.librepods.audio.nativeSpatialVersion
 import me.kavishdevar.librepods.LibrePodsApplication
+import me.kavishdevar.librepods.R
+import me.kavishdevar.librepods.presentation.components.primitives.StyledScaffold
 import me.kavishdevar.librepods.bluetooth.DeviceSettingsRefreshResult
 import me.kavishdevar.librepods.core.bluetooth.MacAddress
 import me.kavishdevar.librepods.data.updates.updates
@@ -100,7 +109,6 @@ private fun createAppleViewModelFactory(
 fun RenderScreenContent(
     screen: Screen,
     backStack: NavBackStack<Screen>,
-    backRequests: Channel<CompletableDeferred<Unit>>,
     devices: Map<MacAddress, Device<*, *, *>>,
     appDataRepository: AppDataRepository,
     recordingRepository: RecordingRepository,
@@ -110,22 +118,36 @@ fun RenderScreenContent(
     onboardingComplete: () -> Unit,
     refreshDeviceSettings: suspend (AppleDevice) -> DeviceSettingsRefreshResult
 ) {
-    val navigate: (Screen) -> Unit = { target -> if (target !in backStack) backStack.add(target) } // prevents multiple clicks while transitioning
-
+    val navigate: (Screen) -> Unit = { target ->
+        if (backStack.lastOrNull() == screen && target !in backStack) backStack.add(target)
+    }
     val navigateBack: (() -> Unit)? = if (backStack.indexOf(screen) > 0) {
+        { backStack.popIfCurrent(screen) }
+    } else if (screen is DeviceScreen) {
         {
-            val completed = CompletableDeferred<Unit>()
-            backRequests.trySend(completed)
+            backStack.replaceIfCurrent(screen, Screen.DeviceList)
         }
     } else null
+
+    // A restored route can outlive the service's device map. Keep it recoverable while the
+    // service reconnects, and always paint a usable screen instead of returning an empty page.
+    if (screen is DeviceScreen && devices[screen.macAddress] !is AppleDevice) {
+        StyledScaffold(title = stringResource(R.string.airpods_not_connected), navigateBack = navigateBack) { top, bottom ->
+            Box(Modifier.fillMaxSize().padding(top = top, bottom = bottom).padding(24.dp), contentAlignment = Alignment.Center) {
+                Text(stringResource(R.string.airpods_not_connected_description),
+                    style = MaterialTheme.typography.bodyLarge)
+            }
+        }
+        return
+    }
 
     when (screen) {
         Screen.Onboarding -> {
             OnboardingScreen {
-                onboardingComplete()
-//                if (showReleaseNotes) navigate(Screen.ReleaseNotes) else
-                navigate(Screen.DeviceList)
-                backStack.remove(screen)
+                if (backStack.lastOrNull() == screen) {
+                    onboardingComplete()
+                    backStack.replaceIfCurrent(screen, Screen.DeviceList)
+                }
             }
         }
 
@@ -216,8 +238,7 @@ fun RenderScreenContent(
 
         Screen.CaseSound -> {
             LaunchedEffect(Unit) {
-                backStack.remove(Screen.CaseSound)
-                navigate(Screen.AppSettings)
+                backStack.replaceIfCurrent(screen, Screen.AppSettings)
             }
         }
 
@@ -250,8 +271,8 @@ fun RenderScreenContent(
         is Screen.SpatialCalibration -> {
             if (!nativeSpatialVersion) {
                 LaunchedEffect(Unit) {
-                    backStack.remove(screen)
-                    if (backStack.isEmpty()) navigate(Screen.DeviceList)
+                    if (backStack.size > 1) backStack.popIfCurrent(screen)
+                    else backStack.replaceIfCurrent(screen, Screen.DeviceList)
                 }
                 return
             }
@@ -374,8 +395,7 @@ fun RenderScreenContent(
 
         is Screen.Purchase -> {
             LaunchedEffect(Unit) {
-                backStack.remove(Screen.Purchase)
-                navigate(Screen.AppSettings)
+                backStack.replaceIfCurrent(screen, Screen.AppSettings)
             }
         }
 
@@ -422,8 +442,7 @@ fun RenderScreenContent(
         is Screen.StemAppPicker -> {
             val device = devices[screen.macAddress] as? AppleDevice ?: return
             StemAppPickerScreen(device, navigateBack) { packageName ->
-                backStack.remove(screen)
-                navigate(Screen.StemAppRule(screen.macAddress, packageName))
+                backStack.replaceIfCurrent(screen, Screen.StemAppRule(screen.macAddress, packageName))
             }
         }
 
@@ -509,12 +528,15 @@ fun RenderScreenContent(
             ReleaseNotesScreen(
                 updates = updates,
                 releaseNotesShown = {
-                    if (showReleaseNotes) {
-                        navigate(Screen.DeviceList)
-                        backStack.remove(screen)
-                        updatesShown()
-                    } else {
-                        backStack.removeAt(backStack.lastIndex)
+                    if (backStack.lastOrNull() == screen) {
+                        if (showReleaseNotes) {
+                            backStack.replaceIfCurrent(screen, Screen.DeviceList)
+                            updatesShown()
+                        } else if (backStack.size > 1) {
+                            backStack.popIfCurrent(screen)
+                        } else {
+                            backStack.replaceIfCurrent(screen, Screen.DeviceList)
+                        }
                     }
                 }
             )

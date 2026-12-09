@@ -3,8 +3,6 @@ package me.kavishdevar.librepods.presentation.navigation
 import android.app.Application
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.navigation3.runtime.NavBackStack
-import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.channels.Channel
 import me.kavishdevar.librepods.bluetooth.DeviceSettingsRefreshResult
 import me.kavishdevar.librepods.repository.AppDataRepository
 import me.kavishdevar.librepods.repository.HeartRateRepository
@@ -32,26 +30,20 @@ class LegacyPurchaseNavigationTest {
         )
         val restored: Screen = Screen.Purchase
         val stack = NavBackStack<Screen>(Screen.DeviceList, restored)
-        val requests = Channel<CompletableDeferred<Unit>>(Channel.BUFFERED)
-        try {
-            compose.setContent {
-                RenderScreenContent(
-                    screen = restored,
-                    backStack = stack,
-                    backRequests = requests,
-                    devices = emptyMap(),
-                    appDataRepository = mock(AppDataRepository::class.java),
-                    recordingRepository = mock(RecordingRepository::class.java),
-                    heartRateRepository = mock(HeartRateRepository::class.java),
-                    showReleaseNotes = false,
-                    updatesShown = {},
-                    onboardingComplete = {},
-                    refreshDeviceSettings = { DeviceSettingsRefreshResult.UNAVAILABLE }
-                )
-            }
-            compose.runOnIdle { assertEquals(listOf(Screen.DeviceList, Screen.AppSettings), stack.toList()) }
-        } finally {
-            requests.close()
+        compose.setContent {
+            RenderScreenContent(
+                screen = restored,
+                backStack = stack,
+                devices = emptyMap(),
+                appDataRepository = mock(AppDataRepository::class.java),
+                recordingRepository = mock(RecordingRepository::class.java),
+                heartRateRepository = mock(HeartRateRepository::class.java),
+                showReleaseNotes = false,
+                updatesShown = {},
+                onboardingComplete = {},
+                refreshDeviceSettings = { DeviceSettingsRefreshResult.UNAVAILABLE }
+            )
         }
+        compose.runOnIdle { assertEquals(listOf(Screen.DeviceList, Screen.AppSettings), stack.toList()) }
     }
 }

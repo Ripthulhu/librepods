@@ -313,8 +313,6 @@ fun NoiseControlSettings(
             val labelLineHeight = MaterialTheme.typography.labelSmall.lineHeight
             val labelRowHeight = with(density) { maxOf(44.dp, labelLineHeight.toDp() * 3 + 10.dp) }
 
-            val backdrop = rememberLayerBackdrop()
-
             val iconRowHeight = remember { mutableStateOf(0.dp) }
             val width = remember { mutableStateOf(0.dp) }
 
@@ -367,6 +365,12 @@ fun NoiseControlSettings(
             val momentum = rememberMomentumAnimation(maxScale = 78f / 56f,
                 scaleXAnimationSpec = spring(0.6f, 250f, 0.001f),
                 scaleYAnimationSpec = spring(0.7f, 250f, 0.001f))
+            // The resting selection is flat. Only a touch interaction or an explicit overlay
+            // backdrop needs to capture and refract the rail as the page scrolls.
+            val glassActive by remember(momentum, surfaceBackdrop) {
+                derivedStateOf { surfaceBackdrop != null || momentum.isActive }
+            }
+            val backdrop = if (glassActive) rememberLayerBackdrop() else null
             val lensScaleX by remember {
                 derivedStateOf {
                     val restingWidth = currentModeWidth - 8f
@@ -498,7 +502,7 @@ fun NoiseControlSettings(
                             .height(64.dp)
                             .fillMaxWidth()
                             .drawWithContent {
-                                if (modeWidth <= 8f) {
+                                if (backdrop == null || modeWidth <= 8f) {
                                     drawContent()
                                 } else {
                                     val restingWidth = (modeWidth - 8f).dp.toPx()
@@ -519,7 +523,7 @@ fun NoiseControlSettings(
                                     clipPath(path, ClipOp.Difference) { this@drawWithContent.drawContent() }
                                 }
                             }
-                            .layerBackdrop(backdrop)
+                            .then(if (backdrop != null) Modifier.layerBackdrop(backdrop) else Modifier)
                             .then(if (surfaceBackdrop != null) Modifier.appleGlassSurface(surfaceBackdrop,
                                 surfaceColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = if (isDarkTheme) 0.24f else 0.36f))
                                 else Modifier.background(railColor, railShape)
@@ -862,7 +866,7 @@ fun NoiseControlSettings(
                     contentAlignment = Alignment.Center
                 ) {
                     Box(Modifier.fillMaxSize()
-                        .drawBackdrop(
+                        .then(if (backdrop != null) Modifier.drawBackdrop(
                             backdrop = backdrop,
                             shape = { RoundedCornerShape(percent = 100) },
                             highlight = {
@@ -902,7 +906,10 @@ fun NoiseControlSettings(
                                     .copy(alpha = (if (surfaceBackdrop != null) 0.16f else 0.1f) * (1f - pressed)))
                                 drawRect(Color.Black.copy(alpha = 0.03f * pressed))
                             },
-                        ).testTag("noise-control-bubble"),
+                        ) else Modifier.background(
+                            (if (isDarkTheme) Color.White else Color.Black).copy(alpha = 0.1f),
+                            RoundedCornerShape(percent = 100),
+                        )).testTag("noise-control-bubble"),
                     )
                 }
             }

@@ -62,9 +62,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -74,12 +71,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.kyant.backdrop.backdrops.LayerBackdrop
-import com.kyant.backdrop.backdrops.layerBackdrop
-import com.kyant.backdrop.backdrops.rememberLayerBackdrop
-import dev.chrisbanes.haze.HazeTint
-import dev.chrisbanes.haze.hazeEffect
-import dev.chrisbanes.haze.hazeSource
-import dev.chrisbanes.haze.rememberHazeState
 import me.kavishdevar.librepods.presentation.design.DesignSystem
 import me.kavishdevar.librepods.presentation.design.LocalDesignSystem
 import me.kavishdevar.librepods.presentation.icons.LocalIcons
@@ -90,12 +81,10 @@ fun StyledScaffold(
     visible: Boolean = true,
     title: String,
     navigateBack: (() -> Unit)?,
-    actionButtons: List<@Composable (backdrop: LayerBackdrop) -> Unit> = emptyList(),
+    actionButtons: List<@Composable (backdrop: LayerBackdrop?) -> Unit> = emptyList(),
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     content: @Composable (topPadding: Dp, bottomPadding: Dp) -> Unit
 ) {
-    val hazeState = rememberHazeState(blurEnabled = true)
-
     when (LocalDesignSystem.current) {
         DesignSystem.Material -> {
             Scaffold(
@@ -145,7 +134,7 @@ fun StyledScaffold(
                             },
                             actions = {
                                 actionButtons.forEach { actionButton ->
-                                    actionButton(rememberLayerBackdrop())
+                                    actionButton(null)
                                 }
                                 Spacer(modifier = Modifier.width(12.dp))
                             },
@@ -165,7 +154,6 @@ fun StyledScaffold(
                             ) else Modifier
                         )
                         .fillMaxSize()
-                        .hazeSource(hazeState)
                 ) {
                     content(paddingValues.calculateTopPadding(), paddingValues.calculateBottomPadding())
                 }
@@ -175,15 +163,6 @@ fun StyledScaffold(
             Scaffold(
                 containerColor = MaterialTheme.colorScheme.surfaceContainer,
                 snackbarHost = { SnackbarHost(snackbarHostState) },
-                modifier = Modifier
-                    .then(
-                        if (MaterialTheme.colorScheme.surface.luminance() > 0.5) Modifier.shadow(
-                            elevation = 36.dp,
-                            shape = RoundedCornerShape(52.dp),
-                            ambientColor = Color.Black,
-                            spotColor = Color.Black
-                        ) else Modifier
-                    )
             ) { paddingValues ->
                 val topPadding = paddingValues.calculateTopPadding()
                 val bottomPadding = paddingValues.calculateBottomPadding()
@@ -196,7 +175,6 @@ fun StyledScaffold(
                         .clip(RoundedCornerShape(52.dp))
                         .padding(start = startPadding, end = endPadding)
                 ) {
-                    val backdrop = rememberLayerBackdrop()
                     val bgColor = MaterialTheme.colorScheme.surfaceContainer
 
                     val density = LocalDensity.current
@@ -218,7 +196,6 @@ fun StyledScaffold(
                         ) {
                             StyledIconButton(
                                 onClick = { navigateBack?.invoke() },
-                                backdrop = backdrop
                             ) {
                                 Icon(
                                     imageVector = LocalIcons.current.ArrowBack,
@@ -245,18 +222,10 @@ fun StyledScaffold(
                             .height(64.dp + topPadding)
                             .fillMaxWidth()
                     ){
-                        val scrimColor = MaterialTheme.colorScheme.scrim
-
+                        // Fixed chrome must not capture the scrolling viewport into two offscreen
+                        // layers just to blur the title and refract the back button on every frame.
                         Box(
-                            modifier = Modifier.hazeEffect(
-                                state = hazeState,
-                            ) {
-                                backgroundColor = bgColor
-                                tints = listOf(
-                                    HazeTint(scrimColor)
-                                )
-                                blurRadius = 6.dp
-                            }
+                            modifier = Modifier.background(bgColor)
                         ) {
 
                             Box(
@@ -298,17 +267,14 @@ fun StyledScaffold(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             actionButtons.forEach { actionButton ->
-                                actionButton(backdrop)
+                                actionButton(null)
                             }
                         }
                     }
 
                     Box(
                         modifier = modifier
-                            // Capture only the scrolling body; sampling the sibling chrome avoids a glass feedback loop.
-                            .layerBackdrop(backdrop)
                             .background(bgColor)
-                            .hazeSource(hazeState)
                             .fillMaxSize()
                     ) {
                         content(topPadding + 64.dp, bottomPadding)

@@ -69,8 +69,8 @@ internal fun StyledListScope.NativeSpatialAudioSetting(viewModel: AppleViewModel
 private fun NativeSpatialAudioRow(viewModel: AppleViewModel, index: Int, count: Int) {
     val context = LocalContext.current
     val connection by viewModel.connectionState.collectAsState()
-    val ui by viewModel.uiState.collectAsState()
-    val token = remember(viewModel, connection, ui.state.controlSession) { viewModel.captureSpatialAudioOwner() }
+    val session by viewModel.controlSession.collectAsState()
+    val token = remember(viewModel, connection, session) { viewModel.captureSpatialAudioOwner() }
     val live = remember(viewModel, token) { AtomicBoolean(true) }
     DisposableEffect(live) { onDispose { live.set(false) } }
     val access = remember(context, viewModel) { ShizukuAudioClient(context, requireRoot = true) }
