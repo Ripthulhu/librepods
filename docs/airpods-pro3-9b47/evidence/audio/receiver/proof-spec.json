@@ -1,0 +1,276 @@
+{
+  "source": {
+    "image": "rkof.bin",
+    "bytes": 2546848,
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+  },
+  "regions": [
+    {
+      "label": "calculator construction and raw tuning defaults",
+      "start": "0x1d5928",
+      "end_exclusive": "0x1d599c",
+      "sha256": "55132a92cef6346ea014d2a30894255ed731f5e076c7fe571d2fc880c72ac5bf"
+    },
+    {
+      "label": "calculator binding on sequence manager",
+      "start": "0x1d760c",
+      "end_exclusive": "0x1d7618",
+      "sha256": "79baf4d04eac247129b3bd539e12199b8305c09fd9b89595404f3419eee99254"
+    },
+    {
+      "label": "calculation wrapper and history-ring advance",
+      "start": "0x12ccb8",
+      "end_exclusive": "0x12cdb0",
+      "sha256": "76b7bbb12f68e24bc20bbfcf02d33ff103d7a493fe5182adac317adf9bc95a4a"
+    },
+    {
+      "label": "coefficient initialization and state clear",
+      "start": "0x12ce04",
+      "end_exclusive": "0x12ce70",
+      "sha256": "eae174781c9077784d1cf6918bfe10dfbd144651678052caf74edb09b953114c"
+    },
+    {
+      "label": "coefficient arithmetic helper",
+      "start": "0x1cacfe",
+      "end_exclusive": "0x1cad3c",
+      "sha256": "79969cf2b4205c104120c74439477dc6d68e202314cfe629cf9776021b81a2ca"
+    },
+    {
+      "label": "integral coefficient helper",
+      "start": "0x1d3a60",
+      "end_exclusive": "0x1d3a6e",
+      "sha256": "64144c3101e7bb2025fe60ab55d3c62b3cadf7a0a6b90a2e5b519abadefb1bf2"
+    },
+    {
+      "label": "start stop pause and count-reset methods",
+      "start": "0x12ced0",
+      "end_exclusive": "0x12cef2",
+      "sha256": "7ff8d0174bd96dfff4093166793f47a6c9f0d21fc61e04520c7d09385c82e0f1"
+    },
+    {
+      "label": "target-change branch",
+      "start": "0x12cfce",
+      "end_exclusive": "0x12d000",
+      "sha256": "8c2bbb84f87953e9cd34ec79fe178efaa67bcbc3359b28b50e924dd7a1cef03e"
+    },
+    {
+      "label": "timing snapshots and residual calculation",
+      "start": "0x12d020",
+      "end_exclusive": "0x12d09a",
+      "sha256": "2364ad538c14f66a4ef7fa3524c58422f7fcd8f703d2878e43566a3a0306d8d3"
+    },
+    {
+      "label": "calculation-count increment",
+      "start": "0x12d0fa",
+      "end_exclusive": "0x12d106",
+      "sha256": "484f8cfdba209cee5397115bf956da42623b81e8a81523f3783150d0e73c2899"
+    },
+    {
+      "label": "PI output and virgin-history guard",
+      "start": "0x12d128",
+      "end_exclusive": "0x12d182",
+      "sha256": "5f0fed8ff6f0cb1d362b1e46bb010175bae7a7c763a07124a9c92e6c6fb33193"
+    },
+    {
+      "label": "signed float to integer conversion",
+      "start": "0x1cc8fe",
+      "end_exclusive": "0x1cc908",
+      "sha256": "3464278976b5a05440291a556007367cead0725f2af5ee103ac3584f3232826c"
+    },
+    {
+      "label": "write output and return",
+      "start": "0x1ceec2",
+      "end_exclusive": "0x1ceec8",
+      "sha256": "f70a927eeca7c8a2717b469c86851ebc2b714476cf9a5d559644d4c525ee06dc"
+    },
+    {
+      "label": "tracker start and calculator startup dispatch",
+      "start": "0x1414f0",
+      "end_exclusive": "0x141554",
+      "sha256": "5ea239c975999d62e4a744b0bddefd41d4e4f96f241c48983c3ab64a0cfc6c97"
+    },
+    {
+      "label": "calculator owner setter dispatch",
+      "start": "0x1cd276",
+      "end_exclusive": "0x1cd27e",
+      "sha256": "24639efa24fd59f604a671870c21afd601b15c98c3f7edf00917db6de6bdfa83"
+    },
+    {
+      "label": "calculator start dispatch",
+      "start": "0x1cd328",
+      "end_exclusive": "0x1cd32e",
+      "sha256": "2627022894ef5df72efdbffa7814341fcbad47611dab6857fc0af15ed0e432a3"
+    },
+    {
+      "label": "start to initialization dispatch",
+      "start": "0x1cbda6",
+      "end_exclusive": "0x1cbdac",
+      "sha256": "6afa2808f9d0ae13c7f18b539780f141026f8c81c0bd31cbb56f668bf5a853f6"
+    },
+    {
+      "label": "pending timing-offset reset and ordinary calculation dispatch",
+      "start": "0x141ac6",
+      "end_exclusive": "0x141b18",
+      "sha256": "c96632e867451537d59ecf695964c0623f8c3f8875e28a07461600b052057dfe"
+    },
+    {
+      "label": "timing-offset update sets source reset flag",
+      "start": "0x133f98",
+      "end_exclusive": "0x133fde",
+      "sha256": "e63dcfe2fb6b10e227f6f742373bb36e16f7db05553f530b7034198dee4830a6"
+    },
+    {
+      "label": "tracker zero-native-adjustment mapping",
+      "start": "0x141b4a",
+      "end_exclusive": "0x141b60",
+      "sha256": "d62d1d8a689e0372c38612aafda3b0c4761cbfd60b3df880b6550fb3db95aecb"
+    }
+  ],
+  "anchors": [
+    {
+      "offset": "0x1d593e",
+      "bytes": "4ff6ff70d08004201071",
+      "label": "virgin index and four history records"
+    },
+    {
+      "offset": "0x1d5962",
+      "bytes": "c8204ff0000a0e92c2f82c014ff4e110c2f854a1c2f850a1c2f83ca1c2f838a1c2f8280140f60550c2f820014ff47a70a2f81c01a948c2f81801",
+      "label": "initialized raw tuning inputs"
+    },
+    {
+      "offset": "0x12ce40",
+      "bytes": "c4f85c01c4f85801c4f84401c4f84001c4f86c01c4f86801c4f82401",
+      "label": "full initialization explicitly clears integral and bookkeeping"
+    },
+    {
+      "offset": "0x12ce64",
+      "bytes": "84ed581aa6f0fafd84ed590a",
+      "label": "coefficient storage"
+    },
+    {
+      "offset": "0x12ceea",
+      "bytes": "0021c0f824117047",
+      "label": "count-only reset"
+    },
+    {
+      "offset": "0x12cfce",
+      "bytes": "149800eb40004fea0038d4f8280140450fd0",
+      "label": "target scaled by 3 then 4096"
+    },
+    {
+      "offset": "0x12cffc",
+      "bytes": "c4f82881",
+      "label": "only target write on changed-target branch"
+    },
+    {
+      "offset": "0x12d07c",
+      "bytes": "2b696a69c01a9141ecf66aff94ed4a1ab868b8ee411a30ee419a80ed009a",
+      "label": "signed clock-word difference minus unsigned target"
+    },
+    {
+      "offset": "0x12d128",
+      "bytes": "c2884ff6ff739a4224d0",
+      "label": "virgin history gate"
+    },
+    {
+      "offset": "0x12d136",
+      "bytes": "90ed5a4a90ed582a90ed593a80ee011ab0ee445a02ee004a03ee005a80ed5a5a80ed5c1a90ed481ab8ee410a9fed091a80ee010a84ee000a80ed5b0a72469ff0c3fb9646",
+      "label": "PI memory read-update-output and integer conversion"
+    },
+    {
+      "offset": "0x12d17c",
+      "bytes": "0020a1f0a0be",
+      "label": "virgin output zero"
+    },
+    {
+      "offset": "0x12cd26",
+      "bytes": "e988287901310ab2121a18bf0a46",
+      "label": "ring index increment and wrap"
+    },
+    {
+      "offset": "0x12cd64",
+      "bytes": "ea8012b2ad680290900145f8008005eb8210",
+      "label": "ring index store and 64-byte record stride"
+    },
+    {
+      "offset": "0x12d0fa",
+      "bytes": "d4f824010130c4f82401",
+      "label": "separate counter increment"
+    },
+    {
+      "offset": "0x141ad0",
+      "bytes": "002084f80401e06f0168496b8847",
+      "label": "consume hint and call vtable slot 0x34"
+    },
+    {
+      "offset": "0x133fb6",
+      "bytes": "d5f83002d5f83c12012280f85e2081f80421",
+      "label": "timing update arms source reset flag"
+    },
+    {
+      "offset": "0x141b4a",
+      "bytes": "ddf850804ff47a71b8f1000f04bf4ff00108cdf85080",
+      "label": "raw zero mapped to native actuator value one"
+    }
+  ],
+  "u32_words": {
+    "0x1d5c3c": 1050000,
+    "0x1d5c4c": 537358768,
+    "0x1d5c50": 2353760,
+    "0x23ea70": 1232389,
+    "0x23ea84": 1232593,
+    "0x23ea88": 1232597,
+    "0x23ea8c": 1232607,
+    "0x23ea98": 1232057,
+    "0x23ea9c": 1232619,
+    "0x23eaa0": 1232629,
+    "0x23eaa4": 1233193,
+    "0x12ceb8": 1148846080,
+    "0x12cebc": 1232348160,
+    "0x12cec0": 1086918619,
+    "0x12d184": 1095015334,
+    "0x12d188": 1148846080
+  },
+  "direct_branches": [
+    {
+      "offset": "0x12ce60",
+      "target": "0x1cacfe",
+      "kind": "bl"
+    },
+    {
+      "offset": "0x12ce68",
+      "target": "0x1d3a60",
+      "kind": "bl"
+    },
+    {
+      "offset": "0x12ced0",
+      "target": "0x1cbda6",
+      "kind": "b.w"
+    },
+    {
+      "offset": "0x12d084",
+      "target": "0x19f5c",
+      "kind": "bl"
+    },
+    {
+      "offset": "0x12d174",
+      "target": "0x1cc8fe",
+      "kind": "bl"
+    },
+    {
+      "offset": "0x12d17e",
+      "target": "0x1ceec2",
+      "kind": "b.w"
+    },
+    {
+      "offset": "0x141542",
+      "target": "0x1cd276",
+      "kind": "bl"
+    },
+    {
+      "offset": "0x141548",
+      "target": "0x1cd328",
+      "kind": "bl"
+    }
+  ]
+}

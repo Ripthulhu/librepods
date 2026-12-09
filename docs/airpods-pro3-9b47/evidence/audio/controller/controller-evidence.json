@@ -1,0 +1,427 @@
+{
+  "schema": 1,
+  "scope": "Static bounded controller diagnostics; no host-air bridge or live RF results established",
+  "images": {
+    "rkof": {
+      "bytes": 2546848,
+      "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+    },
+    "acib": {
+      "bytes": 1066208,
+      "sha256": "c40f76a92fb0afbdeb2a77a6526e7a087ccf8b548535df73f18799a603558047"
+    }
+  },
+  "regions": [
+    {
+      "image": "rkof",
+      "label": "named RF command comparisons",
+      "start": 469268,
+      "end": 469296,
+      "sha256": "9a48d7b9be20e155f8b2d4ab76672e23572f0abd6b11d28b861d94af9e736949",
+      "hex": "6068c449a6f7fefd002800f0ed816068c149a6f7f7fd002800f0fe81"
+    },
+    {
+      "image": "rkof",
+      "label": "empty request payload and queue submission",
+      "start": 469802,
+      "end": 469812,
+      "sha256": "e9b1f82a804994fde4753ffa8c15e9f4cae0351e9e01eeec98bef6c65a842a4d",
+      "hex": "00210022bdf79bf9f8e0"
+    },
+    {
+      "image": "rkof",
+      "label": "error-stats command construction",
+      "start": 470268,
+      "end": 470278,
+      "sha256": "5cef960a45a9514b286589b5858a67a57ddbdcf437ac399264b44b08de248992",
+      "hex": "464b002540f20b2011e7"
+    },
+    {
+      "image": "rkof",
+      "label": "sink-stats command construction",
+      "start": 470316,
+      "end": 470326,
+      "sha256": "a47f3a0d2fa8584f8df076d59a75a20861e02ed30aba60d6b471fd118e8cb6d6",
+      "hex": "3a4b002540f20920f9e6"
+    },
+    {
+      "image": "rkof",
+      "label": "controller command namespace conversion",
+      "start": 195516,
+      "end": 195540,
+      "sha256": "812ae865741192246ec31549fe322a903393db569f228aefc848529b6ff7c218",
+      "hex": "1648337906f1140100910021204382b2bc2031f093ff90b9"
+    },
+    {
+      "image": "rkof",
+      "label": "AACP opcode table dispatch",
+      "start": 496288,
+      "end": 496322,
+      "sha256": "48d5b3cc9e9ef9989a7872e75e839d2d5eba7d7786a1a160d83fbba7d20670ad",
+      "hex": "a6f86e00c6f870b081469f4844f108f8c6f86a00a9f10100642800f26b81dfe810f0"
+    },
+    {
+      "image": "rkof",
+      "label": "AACP default case",
+      "start": 497044,
+      "end": 497056,
+      "sha256": "94bd4fdc528ae4f3590c25963da09ebcd0de00621cb2eafcca58b98ed40018bb",
+      "hex": "4ba8c3f70cfb51b053f171b9"
+    },
+    {
+      "image": "rkof",
+      "label": "audio statistics argument serialization",
+      "start": 471008,
+      "end": 471060,
+      "sha256": "684bd0e5a44772443d5e1874fec03ab6554091037ada713ca7905f0ed4558355",
+      "hex": "d8f80800d04ca0470546d8f80c00a0470646d8f81000a04727f82c0c27f82e6c27f8305ca7f1300140f267300622c74bbcf72aff"
+    },
+    {
+      "image": "acib",
+      "label": "controller reset vector code",
+      "start": 264,
+      "end": 288,
+      "sha256": "e0feedf1f40706b3e79c81987a29b045a2529d50f8fe316a0ddadb542bcf2863",
+      "hex": "4149096844f60b30ccf6fe20884202bf3e4800680047ffe7"
+    },
+    {
+      "image": "acib",
+      "label": "controller opcode dispatch",
+      "start": 100708,
+      "end": 100900,
+      "sha256": "64f7733d0968738dcfe340aa193c516af35edc323f5d3e44e929952bc1f4263d",
+      "hex": "f0b503af2de9000d50b38346808840f2bd135844b0f808a02a492b4a0af57c7080b28d2838bf0a46944628482849524638bf014638bf222300266ff39f329e421fdcf018451020f001000c5a20466ff39f30904201d26e1cf1e703d96b1eeee700f05fb95cf825605eb10ffa84f85fea484015d455f03cfa5846b04755f04afa10e051460e486ff39f215bf032fc584651460122bde8000dbde8f04007f06ab95846b047b8f1000f03d45846514600f066f90020bde8000dbde8f0405af08cbe"
+    },
+    {
+      "image": "acib",
+      "label": "sink stats response and subsequent clear",
+      "start": 125100,
+      "end": 125400,
+      "sha256": "943d6b2c978e3b9ca2d0ae8add973de5ab4cd7583b8d4a62c440858f7c3db6e4",
+      "hex": "f0b503af2de9000d96b0029041f0e6fc05468068e96850f077ff421cb5f840000021eb6a8df85210a96aadf82c00b5f866006c6bae6bcde907320691cde90946adf8500020b1296a91fbf0f08df85200ab6c28686968ec6cb5f85a60b5f85c804ff0000acdf82e302b6dcdf83240d5f8564001eb000bcdf83630b5f85430adf83a3095f86830adf83c306ab104eb0800b5f842100023304448434ff4c851a0fb0101c6f07dfe00e000200390b5f85e00adf84460adf84280cdf83e40adf848a0adf84600b5f86200adf84a00686c20b16969b1fbf0f0adf8480000202969cdf810b08df85300b5f860000591b5f86910adf84c00b5f86400adf84e00686aadf8541020b1e969b1fbf0f08df853004a204ff609610022009003ab029801f0c5f941f060fc16b0bde8000df0bd"
+    },
+    {
+      "image": "acib",
+      "label": "sink stats address and clear routine",
+      "start": 393864,
+      "end": 393896,
+      "sha256": "9a31d0544e82e83955b763fd863a0c5a4d72ba78fca66f7cec3d604744da6d8a",
+      "hex": "0048704704de0010b0b502af044c00216b220025204684f00ffe84f86b50b0bd"
+    },
+    {
+      "image": "acib",
+      "label": "sink collection gate and source state",
+      "start": 392776,
+      "end": 392834,
+      "sha256": "7ffc6a1cce9e1c366a5b5e56c08e47c81ba902b5c5a2550fd1aab917e6817209",
+      "hex": "f0b503af2de9000da8b002f0edf8002840f00f820df1040801209b220023414612f014feca4a9df85c509df85e6092f8680092f86a3092f86bc0"
+    },
+    {
+      "image": "acib",
+      "label": "collection callback eligibility",
+      "start": 401456,
+      "end": 401472,
+      "sha256": "895945ce9fb012b82195cd0b0eed58ac467620db7a788b1ef8cdc451f11b58ac",
+      "hex": "0348017811b1d0f8b000004701207047"
+    },
+    {
+      "image": "acib",
+      "label": "error stats response",
+      "start": 125728,
+      "end": 125758,
+      "sha256": "f1839784f5c93dbf3e518cdd5c948e84d702d0c7679163bf64088a1da341774f",
+      "hex": "b0b502afbeb001ad0446284668f0c2fcf4204ff60b6100f089f83eb0b0bd"
+    },
+    {
+      "image": "acib",
+      "label": "shared response arguments",
+      "start": 126028,
+      "end": 126040,
+      "sha256": "252826b3bc77a7a88a97d44222683892e51ca1b651246f4c168111e40953111e",
+      "hex": "00222b460090204601f07fb8"
+    },
+    {
+      "image": "acib",
+      "label": "response submission wrapper",
+      "start": 130390,
+      "end": 130430,
+      "sha256": "094d0b4da87318fc2fd898e2e4e5cb796864efed2bbf1dab38fa079a12ff64c9",
+      "hex": "f0b503af2de9000d00f071f80446eef7d6f900f05ef8204601210022bde8000dbde8f040f1f79fbe"
+    },
+    {
+      "image": "acib",
+      "label": "event envelope and payload copy",
+      "start": 130600,
+      "end": 130644,
+      "sha256": "c57c79de38034d7ea5cd768e95520317e8ab7e8a4c2f76d90aa9e33b1fac1497",
+      "hex": "a072281d41462a466673a4f80ba060720e20207204f10e00c4f0b2bfbd6816468a4600229846a91d51f0bcbf"
+    },
+    {
+      "image": "acib",
+      "label": "error ring writer",
+      "start": 553752,
+      "end": 553880,
+      "sha256": "fcea2368c8b1e739158584b2aff4f6f3fba7b5db7a78770b9b3fe7bef3a19bfc",
+      "hex": "f0b503af2de9000d474d80461e4693468a4695f8f20060b1fc68012000215a465df0acfe226863681043206043ea0100606095f8f320300ab968002a3b4a1fd0d37813b113799b451ad295f8f04095f8f1300134e6b21e3e18bf264685f8f0601d2b9cbf013385f8f130f3b245f8338005ebc303d971987183f805b083f804a0"
+    },
+    {
+      "image": "acib",
+      "label": "error ring snapshot and accounting update",
+      "start": 554164,
+      "end": 554234,
+      "sha256": "3aae6a7d89fc4d4e60ad8f884de6e9ac26966b023876ee3307f139120c849eb0",
+      "hex": "f0b503af4df8048d0f4c804694f8f000064640462146f4225df06cfc94f8f000f5b28542f4d1e6f7d5fb94f8f000a84238bf1e30801b84f8f1005df8048bbde8f040e6f705bc"
+    },
+    {
+      "image": "acib",
+      "label": "critical-section entry",
+      "start": 449672,
+      "end": 449740,
+      "sha256": "0c1237b56ffb41e81c1499f050927c1e30f9d93d17db6b8ac10f000a598a7f94",
+      "hex": "d0b502af4af63454c1f2010494f8f0001e2815d277f0e1fd94f8f010013184f8f01094f8f01004ebc10141f8080c02f03dfd94f8f01004ebc10141f8040cd0bd81f088fa"
+    },
+    {
+      "image": "acib",
+      "label": "critical-section exit",
+      "start": 449796,
+      "end": 449880,
+      "sha256": "0d9f0c34161556fe22a6e19f1b005bd1c35b33c446aa628db71e2693b2de0040",
+      "hex": "b0b502af4af63455c1f2010595f8f000f0b102f00dfd95f8f01005ebc10151f8042c95f8f010841a05ebc10151f8081c95f8f030581e85f8f000084677f098fdb4f5487f98bfb0bd204681f071fab0bd81f08cfa"
+    },
+    {
+      "image": "acib",
+      "label": "PRIMASK save and restore",
+      "start": 940130,
+      "end": 940158,
+      "sha256": "6059ea08c01cddb0bfd1eb860eca501c3acf5d7b372fc73c2fc738cd8a69616e",
+      "hex": "eff3108008b100207047012080f31088704710b1002080f310887047"
+    },
+    {
+      "image": "acib",
+      "label": "byte-fill implementation",
+      "start": 937664,
+      "end": 937702,
+      "sha256": "a55932dc16e5ca965370d1eb397efdae72cf8cfc7c155b421b7a2fe70e89863b",
+      "hex": "91b502af01f0ff01042a41ea01212dd341ea014110f0030f1cbf00f8011b521ef8d10b460c46"
+    }
+  ],
+  "calls": [
+    {
+      "image": "rkof",
+      "offset": 469806,
+      "target": 196200
+    },
+    {
+      "image": "rkof",
+      "offset": 195534,
+      "target": 400120
+    },
+    {
+      "image": "rkof",
+      "offset": 471056,
+      "target": 196200
+    },
+    {
+      "image": "acib",
+      "offset": 125112,
+      "target": 393864
+    },
+    {
+      "image": "acib",
+      "offset": 125384,
+      "target": 130390
+    },
+    {
+      "image": "acib",
+      "offset": 125388,
+      "target": 393872
+    },
+    {
+      "image": "acib",
+      "offset": 393886,
+      "target": 937664
+    },
+    {
+      "image": "acib",
+      "offset": 125740,
+      "target": 554164
+    },
+    {
+      "image": "acib",
+      "offset": 125750,
+      "target": 126028
+    },
+    {
+      "image": "acib",
+      "offset": 554188,
+      "target": 937384
+    },
+    {
+      "image": "acib",
+      "offset": 130398,
+      "target": 130628
+    },
+    {
+      "image": "acib",
+      "offset": 130408,
+      "target": 130600
+    },
+    {
+      "image": "acib",
+      "offset": 392786,
+      "target": 401456
+    },
+    {
+      "image": "acib",
+      "offset": 554202,
+      "target": 449672
+    },
+    {
+      "image": "acib",
+      "offset": 449692,
+      "target": 940130
+    },
+    {
+      "image": "acib",
+      "offset": 449856,
+      "target": 940148
+    }
+  ],
+  "words": [
+    {
+      "image": "rkof",
+      "offset": 470056,
+      "value": 2415951
+    },
+    {
+      "image": "rkof",
+      "offset": 470060,
+      "value": 2415971
+    },
+    {
+      "image": "rkof",
+      "offset": 195608,
+      "value": 4294966272
+    },
+    {
+      "image": "rkof",
+      "offset": 2537332,
+      "value": 496169
+    },
+    {
+      "image": "acib",
+      "offset": 4,
+      "value": 265
+    },
+    {
+      "image": "acib",
+      "offset": 100908,
+      "value": 987696
+    },
+    {
+      "image": "acib",
+      "offset": 100916,
+      "value": 989480
+    },
+    {
+      "image": "acib",
+      "offset": 393868,
+      "value": 268492292
+    },
+    {
+      "image": "acib",
+      "offset": 393896,
+      "value": 268492292
+    },
+    {
+      "image": "acib",
+      "offset": 393624,
+      "value": 268492292
+    },
+    {
+      "image": "acib",
+      "offset": 554048,
+      "value": 268442460
+    },
+    {
+      "image": "acib",
+      "offset": 554236,
+      "value": 268442460
+    }
+  ],
+  "strings": [
+    {
+      "image": "rkof",
+      "offset": 2415951,
+      "value": "rf_read_error_stats"
+    },
+    {
+      "image": "rkof",
+      "offset": 2415971,
+      "value": "rf_sink_read_stats"
+    },
+    {
+      "image": "rkof",
+      "offset": 2416112,
+      "value": "enable_audio_stats"
+    }
+  ],
+  "controller_dispatch": {
+    "keys": 989480,
+    "handlers": 987696,
+    "count": 446,
+    "comparison_mask": 16383,
+    "entries": [
+      {
+        "opcode": 65033,
+        "index": 177,
+        "handler": 125100
+      },
+      {
+        "opcode": 65035,
+        "index": 179,
+        "handler": 125728
+      },
+      {
+        "opcode": 65383,
+        "index": 332,
+        "handler": 115660
+      }
+    ]
+  },
+  "aacp_perf_stats": {
+    "opcode": 80,
+    "table": 496322,
+    "base_opcode": 1,
+    "entry_offset": 496480,
+    "entry": 361,
+    "target": 497044
+  },
+  "sink_stats": {
+    "opcode": 65033,
+    "request_bytes": 0,
+    "payload_bytes": 74,
+    "state_address": 268492292,
+    "cleared_bytes": 108,
+    "cleared_after_response_submission": true,
+    "field_units_and_classic_playback_collection": "unproved"
+  },
+  "error_ring": {
+    "opcode": 65035,
+    "request_bytes": 0,
+    "payload_bytes": 244,
+    "state_address": 268442460,
+    "record_count": 30,
+    "record_bytes": 8,
+    "cursor_offset": 240,
+    "pending_count_offset": 241,
+    "auxiliary_flag_offsets": [
+      242,
+      243
+    ],
+    "record_fields": "u32 argument0; u8 argument1; u8 argument2; u8(argument3>>8); u8 stack_argument",
+    "snapshot_updates_pending_count": true,
+    "raw_record_slots_cleared": false
+  },
+  "device_requests_sent": 0
+}

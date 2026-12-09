@@ -1,7 +1,7 @@
 # AirPods Pro 3 / 9B47 protocol research
 
 This reference records the firmware and host analysis, standalone Android Probe
-experiments, and marked AirPods Pro 3 captures completed through **8 December
+experiments, and marked AirPods Pro 3 captures completed through **9 December
 2026**. It describes the evidence needed to implement and investigate these
 protocols. Probe behavior is separate from LibrePods runtime support: adding this
 documentation does not add a raw-stem feature to the LibrePods application.
@@ -13,6 +13,7 @@ documentation does not add a raw-stem feature to the LibrePods application.
 | [Stem input](stem-input.md) | Classified gestures versus numeric telemetry, control-channel experiments, exact provider binding, feature GET/SET sequence, report layouts, signed fields and cleanup |
 | [Capture findings](capture-findings.md) | Progress from service discovery to raw delivery, both physical stems in separate sessions, swipe direction, marker corrections, duplicate routes, analytics and validation boundaries |
 | [IED and diagnostics](ied-diagnostics.md) | Automatic wear-state events, D9 reads, E9/EA collection, report 0x0d, retained/empty statistics, state-dependent source policy, diagnostic hints and driver rings |
+| [Audio runtime](audio-runtime.md) | Source-clock correction and reset scopes, decoder statistics lifecycle and histogram meanings, microphone batching, and internal controller read semantics |
 | [Host features](host-features.md) | Camera capability and unresolved activation, Intel/ARM host findings, raw-gesture API behavior, audio-route distinctions and pinned binary evidence |
 | [Evidence files](evidence/README.md) | Redacted machine-readable summaries, trace data, reproducible figure and provenance |
 
@@ -39,6 +40,10 @@ must not be silently replaced with the separate stem layouts documented here.
 | Native IED statistics can be populated or empty despite a valid response | Two successful E9/EA exchanges produce report 0x0d; tabletop extrema retain reset seeds, while B moments can retain earlier collection history |
 | IED collection does not force its input sources on | The pinned TABLETOP policy requests Kadabra StopScan and disables acceptance by the IED acceleration adapter; E9 does not override this policy |
 | Driver feature 83 exposes internal communication rings | Two complete native snapshots match firmware capacity initializers; these are non-atomic processor diagnostics, not audio-latency or RF counters |
+| A2DP target changes feed a stateful source-clock controller | The traced PI calculation retains its integral across target changes; this is firmware behaviour, not a new stability defect or measured convergence time |
+| Decoder statistics have a local graph reset boundary | Notification 5 maps to `prme → runn`; the PLC histogram's final bin can count zero attempts as well as runs of eight or more. This is not a mapping of every AVDTP resume |
+| One native AMP microphone construction batches four encoded units | Four 7.5 ms units represent 30 ms of source audio; the packetizer preserves partial batches. This is not measured end-to-end delay or the downlink buffer target |
+| Internal controller statistics have consuming read semantics | ACIB's `0xfe09` handler returns 74 data bytes then clears 108 state bytes; `0xfe0b` returns a 244-byte ring snapshot and updates pending-count accounting. No phone read bridge is established |
 | Camera capability was already advertised | Width-aware capabilities parsing plus named host consumer; activation and Android camera operation remain unresolved |
 
 The R014/L015 raw stream averages about 60 reports per second in each continuous category.
@@ -98,6 +103,8 @@ code namespaces or count duplicate service routes as extra physical actions.
   camera action. Advertising a capability is not activation.
 - A distinct Apple-silicon host profile. The retained Intel profile and available
   ARM code do not establish one by themselves.
+- A demonstrated phone-accessible export for DSP decoder health and internal
+  controller statistics, with their separate reset and consuming-read boundaries.
 - Standard LE Audio/LC3 or Vision ULLA interoperability with a non-Apple host;
   static Apple-host code is not an end-to-end implementation.
 
@@ -108,4 +115,6 @@ The fork's [AAC-ELD integration](../../android/AAC-ELD-XPOSED.md) and
 path. Stem report cadence, host receive gaps, and setup-to-first-report intervals
 do not measure acoustic latency or establish audio stability. The host-feature
 reference keeps standard LE Audio, HFP/eSCO codec extensions, A2DP and ULLA
-observations separate.
+observations separate. The [audio runtime follow-up](audio-runtime.md) records
+the new bounded firmware traces and their offline evidence. No new audio
+capture or APK build is implied by those static findings.

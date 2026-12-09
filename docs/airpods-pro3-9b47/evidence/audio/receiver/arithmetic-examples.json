@@ -1,0 +1,52 @@
+{
+  "kind": "derived arithmetic model; no firmware execution or closed-loop plant",
+  "floating_point": "IEEE-754 binary32 per scalar operation, ordinary finite values",
+  "proportional_gain": 0.013194689527153969,
+  "proportional_gain_bits": "3c582e8a",
+  "integral_gain": 3.9478425605921075e-05,
+  "integral_gain_bits": "382595a3",
+  "output_divisor": 3.3329999446868896,
+  "one_ms_negative_residual_raw_output": -48,
+  "ten_ms_negative_residual_raw_output": -486,
+  "constant_residual_examples": [
+    {
+      "active_calculation": 1,
+      "residual_ticks": -122880,
+      "raw_output": -486,
+      "integral_after": -4.851109027862549
+    },
+    {
+      "active_calculation": 2,
+      "residual_ticks": -122880,
+      "raw_output": -487,
+      "integral_after": -9.702218055725098
+    },
+    {
+      "active_calculation": 10,
+      "residual_ticks": -122880,
+      "raw_output": -499,
+      "integral_after": -48.51108932495117
+    },
+    {
+      "active_calculation": 100,
+      "residual_ticks": -122880,
+      "raw_output": -630,
+      "integral_after": -485.1106262207031
+    }
+  ],
+  "zero_residual_after_100_updates": {
+    "raw_output": -145,
+    "integral_unchanged": true
+  },
+  "virgin_history_example": {
+    "history_index": 65535,
+    "raw_output": 0,
+    "integral_after": 0.0
+  },
+  "limitations": [
+    "No measured update cadence or convergence time.",
+    "No physical actuator-unit assignment.",
+    "No drift, unstable-loop, overflow or acoustic prediction.",
+    "Runtime tuning may differ from initialized defaults."
+  ]
+}

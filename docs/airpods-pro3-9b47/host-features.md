@@ -1,12 +1,14 @@
 # Host features and firmware research boundaries
 
-Research date: 2026-12-08. Scope: the supplied AirPods Pro 3 9B47 images,
+Research through 2026-12-09. Scope: the supplied AirPods Pro 3 9B47 images,
 Apple host binaries, and the controlled Probe captures described in
 [capture-findings.md](capture-findings.md). This is protocol documentation,
 not a claim that LibrePods implements every feature discussed here. The exact
 images and address spaces are listed under [Source identities](#source-identities).
 A compact, sanitized receipt is retained in
-[evidence/host-source-summary.json](evidence/host-source-summary.json).
+[evidence/host-source-summary.json](evidence/host-source-summary.json). The later
+[audio runtime pass](audio-runtime.md) has separate bounded proofs in
+[evidence/audio](evidence/audio/).
 
 The main results are:
 
@@ -335,16 +337,20 @@ active 5 GHz route nor justify declaring ULLA exclusive to Vision Pro.
 These earlier results remain useful research targets. Their numerical IDs are
 node-scoped properties or internal controller commands, not invented AACP
 controls. Existing AAC-ELD playback/recovery documentation remains the reference
-for implemented audio behavior; these findings do not establish another fix.
+for implemented audio behavior. The [audio runtime follow-up](audio-runtime.md)
+extends the clock, decoder, microphone and controller rows below; it does not
+establish another playback fix.
 
 | Finding | Proven mechanism and locators | Remaining boundary |
 |---|---|---|
-| Receiver concealment and gaps | **SBD1** PLC increment `0x9b0f0`–`0x9b100`; gap path `0x9b9f8`–`0x9ba18`. `AudioDecodeNode` IDs `0x25c/0x25d` are uint32 counters; `0x262/0x263` are four saturating uint16 buckets. Proxy IDs are `0x19f/0x1a0/0x1b3/0x1b4`. | PLC requires codec status 5 **and nonzero output**; not a lost-radio-packet total. Histogram helper `0x9bbb0` maps positive runs to 1, 2–3, 4–7, 8+, but also sends zero to the last bucket. An internal notification resets state; no external lifecycle/export mapping is complete. |
+| Receiver concealment and gaps | **SBD1** PLC increment `0x9b0f0`–`0x9b100`; gap path `0x9b9f8`–`0x9ba18`. `AudioDecodeNode` IDs `0x25c/0x25d` are uint32 counters; `0x262/0x263` are four saturating uint16 buckets, with proxy IDs `0x19f/0x1a0/0x1b3/0x1b4`. Local state translation `0x1fa14` ties reset notification 5 to `prme → runn`. | Scalar PLC requires status 5 **and nonzero output**. The histogram instead buckets attempt runs, and its final bin includes zero or at least eight; GAP recovery guards out zero. No mapping of every AVDTP resume or normal Bluetooth export is established. See [decoder lifecycle proof](evidence/audio/diagnostics/FINDINGS.md). |
+| A2DP source-clock correction | **RKOF** `0x12d128` calculates proportional/integral output; changed-target branch `0x12cfd8`–`0x12cffc` retains integral `+0x168`. Tracker start and the timing-offset hint have different reset scopes. | Stateful correction is not a demonstrated defect or an acoustic-delay measurement. A calculation-counter reset does not clear the integral, and raw zero is mapped to native actuator value 1 downstream. See [controller arithmetic proof](evidence/audio/receiver/FINDINGS.md). |
 | Named jitter values | The examined `RawJBL` and `SmoothJBL` getters both forward source property `0x1b58` through the same object; **SBD1** chain `0x9a0cc` → `0x9f520` → `0x244a4` → `0x20154` → `0x22be8` → `0x1c06c`. | Names do not establish separate traces or acoustic latency. |
 | Separate Opus voice encoder | **RKOF** `0x10c0d0` constructs `opus`, 16 kHz, mono, 320 samples/frame (20 ms); vtable slot `0x238c30`, `cfgopus` handler `0x12d941`. | Complete host activation, transport and teardown remain unknown; assistant association is a lead. |
+| AMP microphone batching | **RKOF** kind-9 construction `0x106312`–`0x106344` supplies four units to packetizer `0x108704`. It retains partial batches, carries native AU-count metadata, and applies a separately armed timestamp offset only to later records. | A full batch represents **30 ms of source audio**, not measured microphone delay. Native-body offsets are not full-SDU parser offsets; the 180-versus-480 reconstruction question and external adjustment trigger remain unresolved. See [microphone proof](evidence/audio/microphone/FINDINGS.md). |
 | Microphone processing | **SBD1** `AudioVoiceIONode` setter `0x87a80`, registration `0x890c0`, activation `0x87ff4`–`0x88230`: `UseHostDNN=0x265`, `PTCfg=0x269`, `UplinkMode=0x26a`, `UplinkCfg=0x26b`. The last setter at `0x87b3c` requires exactly 12 bytes. | Numerical processing modes and host dependencies are unmapped. Names do not prove an on-bud translation model or Android host-DNN compatibility. |
 | Custom EQ staging | **RKOF** maps `kPreferenceEQ` to proxy `0x1cb` / DSP `0x2fa`. **SBD1** setter `0x78a50` stages state plus three controls; application `0x79c88`–`0x79d4c`; lifecycle reapplication `0x7952c`–`0x79538`. | Corroborates existing opcode `0x63`; does not establish dB, bands or coefficient curves, or a strict four-byte input check for that setter. |
-| Controller RF diagnostics | **RKOF** CLI paths `0x72916`–`0x72cfc`, sender `0x2fbbc`–`0x2fbce`: internal `rf_sink_read_stats` `0x209` becomes `0xfe09`; `rf_read_error_stats` `0x20b` becomes `0xfe0b`, both zero payload. | These are on the **earbud's own host/controller link**. No phone-side/over-air read bridge is established. `0x265` is the unrelated four-byte `rf_update_lsto_frames` operation. |
+| Controller RF diagnostics | **RKOF** internal `0x209/0x20b` become `0xfe09/0xfe0b`. **ACIB** handlers `0x1e8ac/0x1eb20` return 74/244 data bytes: the former clears all 108 collection-state bytes after submission; the latter snapshots thirty eight-byte records and consumes pending-count accounting. | These remain on the **earbud's own host/controller link**; ordinary Classic collection and a phone read bridge are unproven. AACP `0x50` reaches default in the reviewed incoming receiver. Internal `0x265` is the unrelated four-byte LSTO-frame update. See [controller response proof](evidence/audio/controller/FINDINGS.md). |
 | Wear detection | **RTPF** table `0x30e10`–`0x30e34` has ten states. Later native captures establish D9 reads, 28-byte IED state inputs, and E9/EA interval summaries; see [IED and diagnostics](ied-diagnostics.md). Get/set handlers are `0x4a9c` / `0x4624`; adaptive baseline ring `0x3004` / `0x3034` uses 16 floating-point samples. | TABLETOP's initialized source policy requests Kadabra StopScan and disables the IED acceleration adapter's acceptance. E9 does not override input policy. Native interval units remain unresolved; 16 baseline samples is not a duration. The DWR client mask can select policy row 9 while raw state remains in-ear/in-ear-maybe; its acronym/health-feature relationship is unresolved. |
 | Sensor quality | **RTPF** bounded PPG subsamples `0x1cdbc`–`0x1cdda` and driver diagnostics `0x20f3c`–`0x20f84` track callback/overflow/timeout-related fields. LibrePods already parses an unsigned third byte in accepted 18-byte heart reports. | The existing `confidence` name does not prove a percentage: the parser accepts values at least `0x80`. Preserve it as raw quality/status if retained; no new medical measurement is established. |
 | Case ranging and low power | **NERF** `0x24058` checks cached global Find My pairing state, then per-connection encryption before ranging handling. **STFW** file `0x23f20`–`0x24234`, mapped with virtual base `0x08005000`, combines lid/update/Bluetooth/power/debounce/time conditions for low power. | A cached global pairing predicate is not proof of current-connection ownership. No complete precision-ranging protocol or fixed sleep deadline follows from these paths. |
@@ -359,7 +365,9 @@ particular listening or sensor session.
 
 Host addresses above are original Mach-O preferred/unslid **VM addresses** for
 the named image/slice. T241 offsets must not be applied to 25G342. RKOF/RTPF/SBD1
-locators are zero-relative **image/file offsets**, unless explicitly marked RAM.
+locators are **image/file offsets**, unless explicitly marked RAM or VM. ACIB
+locators use the same zero-based file convention; the audio evidence separately
+checks SBD1's TEXT and initialized-data mappings where VM pointers are used.
 STFW file offsets require the stated virtual base when following branches.
 None of these internal memory offsets is a host packet field.
 
@@ -376,6 +384,7 @@ None of these internal memory offsets is a host packet field.
 | V-U | `libULLAConcierge.dylib` — visionOS 27.0.1 / 24M372, transformed cache extraction | `0fb17b4ac5095da308792ca2b522a21d00cdf05a175dcabb77448c9227a929ae` |
 | P-FTAB | `t2026phoneG2 FTAB` — supplied iPhone wireless firmware | `4a5ee9a18419eb124bce621270cfca3702dd45753888bd6e166a3155369cad49` |
 | RKOF | `rkof.bin` — AirPods Pro 3 / 9B47; 2,546,848 bytes | `576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd` |
+| ACIB | `acib.bin` — AirPods Pro 3 / 9B47; 1,066,208 bytes | `c40f76a92fb0afbdeb2a77a6526e7a087ccf8b548535df73f18799a603558047` |
 | RTPF | `rtpf.bin` — AirPods Pro 3 / 9B47; 238,176 bytes | `5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb` |
 | SBD1 | `sbd1.bin` — AirPods Pro 3 / 9B47; 1,582,080 bytes | `c8db94988a85b38004b9700ecd1c1e4042c05d25fcf9722ce34ead9727fd55bf` |
 | NERF | `NERF.bin` — supplied AirPods Pro 3 / 9B47 case component; 402,712 bytes | `f0b305ad7c5f67104217a2a1165411b01af7f09f2df0f6868002741b72e8ae4b` |

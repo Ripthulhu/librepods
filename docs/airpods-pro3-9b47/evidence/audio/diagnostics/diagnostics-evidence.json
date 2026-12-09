@@ -1,0 +1,481 @@
+{
+  "image": {
+    "name": "sbd1.bin",
+    "bytes": 1582080,
+    "sha256": "c8db94988a85b38004b9700ecd1c1e4042c05d25fcf9722ce34ead9727fd55bf"
+  },
+  "code_addresses": "raw file offsets; TEXT VM = file + 0x1000000; non-TEXT pointers mapped through explicit fwsg footer",
+  "regions": [
+    {
+      "label": "state rank mapping",
+      "start": "0x1f770",
+      "end": "0x1f81c",
+      "sha256": "de3833472e8057b1fc78651c3e999e06a27b49e3d0bd5b7be21d00fbcc156237"
+    },
+    {
+      "label": "state upward direction",
+      "start": "0x1f3c8",
+      "end": "0x1f408",
+      "sha256": "0666758f19da4dd9cefbacb1f19650a626a62a9d3664290de955869caa888e48"
+    },
+    {
+      "label": "state direction helper prologue",
+      "start": "0xf21e0",
+      "end": "0xf21ec",
+      "sha256": "861aaafeeaa968477a0f62426a5edc9bcede3fba755d75f8e86607799e957d78"
+    },
+    {
+      "label": "second rank helper",
+      "start": "0xee128",
+      "end": "0xee134",
+      "sha256": "6afa61cc7fc27adf6a3e447e9809eb6e25e2a580f12b5b33af0e604c3ae0f9a9"
+    },
+    {
+      "label": "transition notification mapping",
+      "start": "0x1fa14",
+      "end": "0x1faf4",
+      "sha256": "f0d692aa8aa778c8921311e86bd56920688026919045f78facae330b987a8a5f"
+    },
+    {
+      "label": "node state dispatcher setup",
+      "start": "0x20594",
+      "end": "0x205d8",
+      "sha256": "4d3714679ba3996219e946957c8e79e15c92e34aa697c4dffc6bc6fddf79bf18"
+    },
+    {
+      "label": "node state dispatcher call",
+      "start": "0x206a8",
+      "end": "0x20718",
+      "sha256": "18690f74b065dddbe7340ee90f82a3ada6d1fc6871aab63243ead67ffcf49aa2"
+    },
+    {
+      "label": "transition translation helper",
+      "start": "0xf23a0",
+      "end": "0xf23ac",
+      "sha256": "fc08e74221a4eed24555ae3aabdd278a7efbc778f042597b29a6f26c4ce8a174"
+    },
+    {
+      "label": "decoder notification dispatch and shutdown logging",
+      "start": "0x9a2d8",
+      "end": "0x9a3b4",
+      "sha256": "3a67c20f1fe26ba43aeda6526e4973003f37bf0b83ad69c43006454a35a78c5c"
+    },
+    {
+      "label": "decoder reset and startup concealment budget",
+      "start": "0x9a40c",
+      "end": "0x9a478",
+      "sha256": "0a66c7de2d575b5d4af86f18db063d26091334801df3d4702020c3aed386316f"
+    },
+    {
+      "label": "decoder scalar reset",
+      "start": "0x9a528",
+      "end": "0x9a538",
+      "sha256": "587bb91d20d960eb3f531f09e533eb5b39393178a81cceda270a513c8678950a"
+    },
+    {
+      "label": "decoder output histogram pointer setup",
+      "start": "0x9a688",
+      "end": "0x9a6a4",
+      "sha256": "2ab0bb499951fe9cc17e856aab92a627c21907ab432f34a730dd0d1801037afc"
+    },
+    {
+      "label": "decoder output gap-run guard",
+      "start": "0x9abb8",
+      "end": "0x9abd8",
+      "sha256": "ac66469bb9e930a9df6619c4ef29e899066a22b627c849af7466441d2d20562b"
+    },
+    {
+      "label": "decoder recovery histogram accounting",
+      "start": "0x9acbc",
+      "end": "0x9ad0c",
+      "sha256": "0105b6408779c6284b727a16d23069780b0d2e3345476a80fa66fd3cb95d5bd7"
+    },
+    {
+      "label": "gap fill increment and concealment eligibility",
+      "start": "0x9b9f8",
+      "end": "0x9ba5c",
+      "sha256": "4e67ddf78d1c5856fb957b3717a0ece5d118954cb9082301f6102ee837d52374"
+    },
+    {
+      "label": "gap zero-fill branch",
+      "start": "0x9baa0",
+      "end": "0x9babc",
+      "sha256": "209e3616a89ae49e16eceeb9c33052af9e896628a9bffcd4e5ebea4b1b775954"
+    },
+    {
+      "label": "concrete histogram bucket helper",
+      "start": "0x9bbb0",
+      "end": "0x9bbe4",
+      "sha256": "817c3ff692821e7e94fc1aba72a772a3ead3bbc29ac5ac58353b7aab50aacf2b"
+    },
+    {
+      "label": "codec PLC status counter",
+      "start": "0x9b0d0",
+      "end": "0x9b118",
+      "sha256": "3d2fb39d93733110fa1cc60f3e59c076829c54b175f93abd79305548d12ac43f"
+    },
+    {
+      "label": "decoder vtable constructor",
+      "start": "0x9bd3c",
+      "end": "0x9bd50",
+      "sha256": "be6f75a1e053d9d60fbe0c724a4349a1576d87809271ab8ba1a9d94166fb82ab"
+    },
+    {
+      "label": "histogram registration and default concealment limit",
+      "start": "0x9be7c",
+      "end": "0x9bec8",
+      "sha256": "aef5a31053dfe3b70e2983c79d1be851a4fc3d27f9685037b9e25c96ffe6a022"
+    },
+    {
+      "label": "reset histogram helper",
+      "start": "0xede84",
+      "end": "0xede90",
+      "sha256": "a0d13f69e95dff2fa66bfdbe25f9c620f6d428121a122d64cd7f79b1fa717ac3"
+    },
+    {
+      "label": "reset scalar helper",
+      "start": "0xed5a0",
+      "end": "0xed5b0",
+      "sha256": "55efc28a10b95fd4c4e416a695ccdbd071f512e69dc0b915e3f18d1036af0a17"
+    }
+  ],
+  "branches": [
+    {
+      "at": "0x1f3d4",
+      "target": "0xf21e0"
+    },
+    {
+      "at": "0x1f3ec",
+      "target": "0x1f770"
+    },
+    {
+      "at": "0x1f3f0",
+      "target": "0xee128"
+    },
+    {
+      "at": "0x1f79c",
+      "target": "0x1f80c"
+    },
+    {
+      "at": "0x1f78c",
+      "target": "0x1f814"
+    },
+    {
+      "at": "0x1fa50",
+      "target": "0x1facc"
+    },
+    {
+      "at": "0x1fa80",
+      "target": "0x1faac"
+    },
+    {
+      "at": "0x206e8",
+      "target": "0x1f3c8"
+    },
+    {
+      "at": "0x206f0",
+      "target": "0xf23a0"
+    },
+    {
+      "at": "0xf23a8",
+      "target": "0x1fa14"
+    },
+    {
+      "at": "0x9a2f8",
+      "target": "0xeb9cc"
+    },
+    {
+      "at": "0x9a300",
+      "target": "0x9a394"
+    },
+    {
+      "at": "0x9a308",
+      "target": "0x9a578"
+    },
+    {
+      "at": "0x9a330",
+      "target": "0x1c0f0"
+    },
+    {
+      "at": "0x9a34c",
+      "target": "0x1c0f0"
+    },
+    {
+      "at": "0x9a384",
+      "target": "0x9bc6c"
+    },
+    {
+      "at": "0x9a46c",
+      "target": "0xede84"
+    },
+    {
+      "at": "0x9a474",
+      "target": "0xede84"
+    },
+    {
+      "at": "0x9a52c",
+      "target": "0xed5a0"
+    },
+    {
+      "at": "0x9a534",
+      "target": "0xed5a0"
+    },
+    {
+      "at": "0x9abbc",
+      "target": "0x9ad00"
+    },
+    {
+      "at": "0x9acc0",
+      "target": "0x9bbb0"
+    },
+    {
+      "at": "0x9ace4",
+      "target": "0x9bbb0"
+    },
+    {
+      "at": "0x9ba18",
+      "target": "0x1c11c"
+    },
+    {
+      "at": "0x9ba2c",
+      "target": "0x9baa0"
+    },
+    {
+      "at": "0x9ba38",
+      "target": "0x9baa0"
+    },
+    {
+      "at": "0x9baa8",
+      "target": "0xedb78"
+    },
+    {
+      "at": "0x9b100",
+      "target": "0x1c11c"
+    },
+    {
+      "at": "0x9bbc0",
+      "target": "0x9bbe0"
+    },
+    {
+      "at": "0x9bbd0",
+      "target": "0x9bbe0"
+    },
+    {
+      "at": "0x9bbdc",
+      "target": "0x9bbbc"
+    }
+  ],
+  "anchors": [
+    {
+      "label": "state rank direction compares old<new",
+      "at": "0x1f3f4",
+      "hex": "9f02006be0279f1a"
+    },
+    {
+      "label": "transition mapper prime selection",
+      "at": "0x1facc",
+      "hex": "7f020071480d8052a90080523311881a"
+    },
+    {
+      "label": "transition mapper powered selection",
+      "at": "0x1faac",
+      "hex": "7f020071680d80528900805208000014"
+    },
+    {
+      "label": "old-state load",
+      "at": "0x20598",
+      "hex": "004040b9"
+    },
+    {
+      "label": "old/new state dispatch into decoder virtual",
+      "at": "0x206e4",
+      "hex": "a183742938fbff97a8835ab82c470394680240f9e203002ae00313aa088940f9e103172ae30316aa00013fd6"
+    },
+    {
+      "label": "decoder notification5 dispatch",
+      "at": "0x9a2fc",
+      "hex": "5f140071a00400549fae017181130054"
+    },
+    {
+      "label": "reset seeds consecutive attempts from maximum",
+      "at": "0x9a454",
+      "hex": "c9d242b9c9de02b9"
+    },
+    {
+      "label": "recovery pointer gap histogram and run",
+      "at": "0x9a690",
+      "hex": "89420c9188720b91e9a301a988220c91"
+    },
+    {
+      "label": "recovery pointer PLC histogram",
+      "at": "0x9a69c",
+      "hex": "88220c91e80b00f9"
+    },
+    {
+      "label": "gap-run required before histogram accounting",
+      "at": "0x9abb8",
+      "hex": "88d642b9280a0034"
+    },
+    {
+      "label": "gap histogram saturating increment",
+      "at": "0x9acc4",
+      "hex": "ea0f40f94859607809050011f3ff9f523f01136b6826881a48592078"
+    },
+    {
+      "label": "PLC histogram unconditionally buckets attempt counter",
+      "at": "0x9ace0",
+      "hex": "80de42b9b3030094ea0b40f948596078090500113f01136b6826881a48592078"
+    },
+    {
+      "label": "output resets gap/PLC run and dropped-unit state",
+      "at": "0x9ad00",
+      "hex": "9fd602b9e81340f91f0100f9"
+    },
+    {
+      "label": "gap event increments counter before concealment gates",
+      "at": "0x9ba08",
+      "hex": "a8d642b908050011a8d602b9a03e41f9c101fe97"
+    },
+    {
+      "label": "consecutive attempt budget and score gates",
+      "at": "0x9ba20",
+      "hex": "a8de42b9a9d242b91f01096ba2030054a9ea42b93f25007148030054"
+    },
+    {
+      "label": "attempt count increments before decoder call",
+      "at": "0x9ba3c",
+      "hex": "08050011a8de02b9"
+    },
+    {
+      "label": "codec PLC statistic requires nonzero output and status5",
+      "at": "0x9b0f0",
+      "hex": "48070034ff16007101070054c03a41f90704fe97"
+    },
+    {
+      "label": "decoder constructor stores installed vtable",
+      "at": "0x9bd40",
+      "hex": "a80500f008a11f91080000f9"
+    },
+    {
+      "label": "default concealment budget2",
+      "at": "0x9be80",
+      "hex": "54008052"
+    },
+    {
+      "label": "default concealment budget storage",
+      "at": "0x9bea0",
+      "hex": "74d202b9"
+    },
+    {
+      "label": "notification vtable pointer",
+      "at": "0x1348f8",
+      "hex": "d8a2090100000000"
+    }
+  ],
+  "state_ranks": [
+    {
+      "fourcc": "idle",
+      "rank": 2,
+      "low_instruction": "0x1f7d0",
+      "high_instruction": "0x1f7d4",
+      "return_instruction": "0x1f7e0"
+    },
+    {
+      "fourcc": "pw0 ",
+      "rank": 3,
+      "low_instruction": "0x1f7a0",
+      "high_instruction": "0x1f7a4",
+      "return_instruction": "0x1f7e8"
+    },
+    {
+      "fourcc": "pw1 ",
+      "rank": 4,
+      "low_instruction": "0x1f7b0",
+      "high_instruction": "0x1f7b4",
+      "return_instruction": "0x1f7f8"
+    },
+    {
+      "fourcc": "pwrd",
+      "rank": 5,
+      "low_instruction": "0x1f7c0",
+      "high_instruction": "0x1f7c4",
+      "return_instruction": "0x1f7f0"
+    },
+    {
+      "fourcc": "prme",
+      "rank": 6,
+      "low_instruction": "0x1f790",
+      "high_instruction": "0x1f794",
+      "return_instruction": "0x1f80c"
+    },
+    {
+      "fourcc": "runn",
+      "rank": 7,
+      "low_instruction": "0x1f780",
+      "high_instruction": "0x1f784",
+      "return_instruction": "0x1f814"
+    }
+  ],
+  "findings": {
+    "reset": {
+      "old_state_fourcc": "prme",
+      "old_rank": 6,
+      "new_state_fourcc": "runn",
+      "new_rank": 7,
+      "local_notification": 5,
+      "boundary": "local graph state transition; no one-to-one AVDTP lifecycle mapping established"
+    },
+    "statistics_log": {
+      "old_state_fourcc": "pwrd",
+      "direction": "downward",
+      "local_notification": 107,
+      "boundary": "internal diagnostic logger, no Bluetooth report route established"
+    },
+    "histogram": {
+      "gap": {
+        "property": 611,
+        "offset": "0x310"
+      },
+      "plc": {
+        "property": 610,
+        "offset": "0x308"
+      },
+      "bucket_input": "gap-run or consecutive concealment-attempt word respectively",
+      "buckets": [
+        [
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          "zero",
+          "8 through 0xffffffff"
+        ]
+      ],
+      "accounting_guard": "gap_run != 0",
+      "per_bucket_saturation": 65535,
+      "counterexample": {
+        "gap_run": 1,
+        "plc_attempt_run": 0,
+        "gap_bin_increment": 0,
+        "plc_bin_increment": 3
+      }
+    },
+    "concealment_budget": {
+      "maximum_field": "0x2d0",
+      "consecutive_attempt_field": "0x2dc",
+      "reset": "consecutive_attempt = maximum",
+      "default_maximum": 2,
+      "output_tail": "clear consecutive_attempt and following dropped-unit word",
+      "boundary": "startup gating is code-derived; no new runtime event measured"
+    }
+  },
+  "host_export_established": false,
+  "no_device_requests": true
+}

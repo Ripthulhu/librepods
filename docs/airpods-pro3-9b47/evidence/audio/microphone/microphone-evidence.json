@@ -1,0 +1,327 @@
+{
+  "image": {
+    "filename": "rkof.bin",
+    "bytes": 2546848,
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+  },
+  "scope": "Static bounded firmware review; no emulation or hardware requests.",
+  "regions": [
+    {
+      "label": "factory_dispatch",
+      "start": "0x1061ac",
+      "end_exclusive": "0x1061cc",
+      "sha256": "86452b8c160c69af18ce2392bc14a7734dbbdfd2ad18ff33d852945adce64114",
+      "bytes_hex": "f0b503af2de9000f89b0064608680d469146c7f0d8f8092800f23085dfe810f0"
+    },
+    {
+      "label": "factory_codec_kind_checks",
+      "start": "0x1062a6",
+      "end_exclusive": "0x1062fe",
+      "sha256": "8fd6c4e7332a27dc8a8456a908895a820969d24d4d9668ad1806699e8f351c21",
+      "bytes_hex": "706d0121f8f78bfd002800f091848346c4f000fe0146a5488246c9f07cfc00f0a784c288007b95f894100023039300f001069f488de84a0007f045f895f89400052840f0758495f89600894c082800f00283092840f06c84"
+    },
+    {
+      "label": "amp_count_capacity_and_constructor",
+      "start": "0x1062fe",
+      "end_exclusive": "0x106348",
+      "sha256": "bc982132dd9fd8884d26c080cfc72a845afa1b0bd436c2340a07bbb2d2ae8188",
+      "bytes_hex": "d4f84c80b8f1000f00f06684ccf02bf85b46e064042004904ff4ac70cde902608f481030cde900a04046874a02f08df90020c8f8b800c8f8b400c8f8b00088f8ae00a8f8ac008648f8e2"
+    },
+    {
+      "label": "haos_count_capacity_and_constructor",
+      "start": "0x1068fc",
+      "end_exclusive": "0x106942",
+      "sha256": "5eba46caaed4a90e2159b1a618b4663446bf59152703e94d2f247b7c76f336fe",
+      "bytes_hex": "d4f84c80b8f1000f00f06781cbf02cfd5b46e06402200490ee20cde90260df481030cde900a04046cb4a01f08ffe0020c8f8b400c8f8b000a8f8b800d848e66d0830c8f80000"
+    },
+    {
+      "label": "base_constructor",
+      "start": "0x108648",
+      "end_exclusive": "0x1086c2",
+      "sha256": "f60e93dde345fe5fdf98bd235dcea2ddf0619c89a1bcacb6677600e8e819b2a8",
+      "bytes_hex": "b0b502af044678690025a260fa6865612161e360a580256484f83e50a587a563a0836263ba682263144ab1f89810083221622260f9f7d0fca061c8b1b869396984f8a350a4f85850c4f8a45084f8ab004e2084f8aa10a4f8a80009480830206094f8480000f0fe0084f848002046b0bd044805493c221bf755ff"
+    },
+    {
+      "label": "amp_reference_setter",
+      "start": "0x1086e4",
+      "end_exclusive": "0x1086f4",
+      "sha256": "a735ac608587d9b200898eded81b6892f93d954c9540f8781c49f3fa2f0d95e9",
+      "bytes_hex": "c0f8b0100121c0f8b42080f8ae107047"
+    },
+    {
+      "label": "amp_packet_producer",
+      "start": "0x108704",
+      "end_exclusive": "0x108928",
+      "sha256": "ded6eb6c7ae394faec67304eaed8cf5330a13e0e07e442419318ed47d40b4423",
+      "bytes_hex": "f0b503af2de9000f8db0044600200880a069002800f0f4808a4694f8aa10002940f0f28094f8ac10002946d0b4f8a410084400f10c0694f8ad0038b92069c8f08fff0f219047012084f8ad0094f8a7000df1280994f8ab10c2b291423cd9b4f8a800002106f105084b46aaf80010adf82000e06801688d68414608aaa847bdf82010317121b3b4f8a8008842c0f0b580d4f8b8000a9a00eb020bc6f800b008eb0106b4f8a42094f8a7000a440130053284f8a700a4f8a420cce720680a21c4f00bf9c6f0d5fac9f0effd84f8ac0094e094f8a70094f8ab10c0b24ff00008814240f08b80d4f818900022b9f80600a9f80480c9f8088000f4704000f61830a9f806004848c9f8000094f8a700000300f61830a9f80600a0680168cd6808a9cde900110aab4021a847b4f8a400c4f036f9811d0c30a9f80410aaf8000084f8a780dde90a0111f75efec9f80800a4f8a48094f83e10d4f8188001291cd1256c002d57d00021c5f8a0000120c5f8a8b0c5f8ac10c5f8a41085f8b000f4f7a7f928b1c2f08af82948c0f0bdf901e0c2f05bf8002084f83e0094f8ae0001282dd1d9f80800d4f8b010401a002836dd0f301e2141f64c52d4f8b430b0fbf1f04ff4fa61c0eb00104143b1fbf2f1b4224a43a2eb0b021a44d517c4f8b820cde90625002542008de82208cde9035340f380730e48059504f039fd84f8ae504046c1f0bebd0b480c49c9f040fa09480a494d221bf72bfe07480749caf0e4fc05480549d0221bf722fe"
+    },
+    {
+      "label": "common_uplink_loop",
+      "start": "0x1084b0",
+      "end_exclusive": "0x108558",
+      "sha256": "0cf45ec0b85e60676a2af2d2b6c0d2cd05154634adb00384190dc67cee285114",
+      "bytes_hex": "f0b503af2de9800f044680694ff0000927f81e9cc5f096ff0cd1a08bf9f7a8fda06108b1002005e0c5f084ff8847a069c6f0fffda7f11e084ff4167bc00733d120684146c8f09ffe70b305462169206837f81e3c2a46c668498d2046b047000402d02846f9f7a4fd94f83c0001280bd14ff6ff702aea000a20690168d1f8d4205146904784f83c90a26bb2fbfbf000fb1b2018b90548c4f003fba26b501cc4f81890a0630120c9e7"
+    },
+    {
+      "label": "packet_virtual_dispatch_helper",
+      "start": "0x1d1236",
+      "end_exclusive": "0x1d123c",
+      "sha256": "00a0d87034be2c77fe9b7ac6110ea0330458a66d8187fee6f6b39e8e4f8af05a",
+      "bytes_hex": "026920461047"
+    },
+    {
+      "label": "clock_divisor_helper",
+      "start": "0x1ccaa0",
+      "end_exclusive": "0x1ccaa8",
+      "sha256": "b96e9ada15720b405d28a71aa03467ce0586138c0a22277e0f33a02b78339518",
+      "bytes_hex": "4ff47a7200237047"
+    },
+    {
+      "label": "unsigned_divide_entry",
+      "start": "0x1a508",
+      "end_exclusive": "0x1a54a",
+      "sha256": "77e55875ad23849ba269c73db991bdb639bb3b6054acdfeeb3a28c4c3fc2f7e4",
+      "bytes_hex": "dcb504af0024009400f001f8dcbd70b52de9000fddf820c0804691b1eab173b3b1fa81f4b3fa83f52c1b202c4bd3bcf1000f1cbfccf80080ccf804104ff00008c2e0"
+    },
+    {
+      "label": "codec_translator",
+      "start": "0x10f7d8",
+      "end_exclusive": "0x10f82c",
+      "sha256": "4f0c277cce59cd1858e00ea3c2407837edb725af9a69f63eba5da8fd7aaf34d4",
+      "bytes_hex": "03290bd9a1f17f02032a0ed80ff20401dfe802f0021d191b062219e00922dfe801f017020c10002212e0ff2907d0b1f5807f14bfff2202220ae0012208e0072206e0082204e0042202e0052200e0032202707047"
+    },
+    {
+      "label": "kind9_setup_callback",
+      "start": "0x10f728",
+      "end_exclusive": "0x10f7cc",
+      "sha256": "0628477b6dfbef79d5576ce01ff32948780cfe699993bf68f4546cfa5458c564",
+      "bytes_hex": "f0b503af4df8048d8eb00446456806a800212022c2f0a4fc296801a800f048f809202b799df80420012108968df81a0068798df818208df830308df8340041f64c505843adf81c00a868002808bf02218df81e10218801adbef013f81248bdf08ef8124d2688686cc4f05afaa0b1a368002b1fbf4ff00008a3f80080286f218811bf06aa286f06aa4ff0000804bf31460023f6f7f3fa02e00248bbf040fe4046bcf04dba"
+    },
+    {
+      "label": "uplink_stream_create",
+      "start": "0x105da4",
+      "end_exclusive": "0x105df0",
+      "sha256": "5dfef033c2b4a90d014cf2b21408d0b0acf65b4d25b0681fb4ee81b1e0e67899",
+      "bytes_hex": "b0b502af0d46044643b1188808b9b4f85c00411ca4f85c10188004e0b4f85c00411ca4f85c1011462a4600230cf0b6f828b101462046bde8b040fff737bc0348034940f2b3121ef7bffb00bf"
+    },
+    {
+      "label": "stream_config_copy",
+      "start": "0x111f40",
+      "end_exclusive": "0x111f88",
+      "sha256": "5061f5e5d3a0d13a023b7e463ff79cbcd4da73f10fcb1c05a16a09e81da15e5c",
+      "bytes_hex": "f0b503af4df804bd86b00e4601462048c46cdcb31d4623680492c3641d4803901d4802901d48603001901d4800901d481d4bc0f028fc1d48314620220830206004f1940007f7e6f9"
+    },
+    {
+      "label": "encoder5_descriptor",
+      "start": "0x10c060",
+      "end_exclusive": "0x10c0be",
+      "sha256": "2edb3f14d794ae5febf30f6c05f4c680be6bdd128e2a9ece6b32aed25d309ae2",
+      "bytes_hex": "feb506af0978052923d101214ff020438df8161045f6c051029111490191b421adf814104e2104911178002918bf4ff0004351686a46012908bf03f180430090406903931823406b064975f701f806b080bd054805494ff49e7218f757fa"
+    },
+    {
+      "label": "amp_common_dispatch",
+      "start": "0x1086f4",
+      "end_exclusive": "0x108704",
+      "sha256": "8c2bec82f86790aa5782e9b42ab72124e5962fe74f7f43ef4c10ae86f73047b9",
+      "bytes_hex": "10b5406b0468d4f804c0bde810406047"
+    },
+    {
+      "label": "haos_source_assertions",
+      "start": "0x108d94",
+      "end_exclusive": "0x108dbe",
+      "sha256": "8e2cc2d47b4f780c6fc329325a00662a2a27b16b281c1a3ff940fe35dcb516a1",
+      "bytes_hex": "1048114958221bf7e7fb0e480e49caf036f90c480c4940f211121bf7ddfb09480949c7f05afe00bf064c"
+    }
+  ],
+  "words": [
+    {
+      "offset": "0x106560",
+      "value": "0x23882c"
+    },
+    {
+      "offset": "0x106c9c",
+      "value": "0x238864"
+    },
+    {
+      "offset": "0x23883c",
+      "value": "0x1086e5"
+    },
+    {
+      "offset": "0x238840",
+      "value": "0x1086f5"
+    },
+    {
+      "offset": "0x238844",
+      "value": "0x108705"
+    },
+    {
+      "offset": "0x23885c",
+      "value": "0x1084b1"
+    },
+    {
+      "offset": "0x23887c",
+      "value": "0x1089c1"
+    },
+    {
+      "offset": "0x108928",
+      "value": "0x10058"
+    },
+    {
+      "offset": "0x108938",
+      "value": "0x2512be"
+    },
+    {
+      "offset": "0x108ddc",
+      "value": "0x2512e1"
+    },
+    {
+      "offset": "0x10c0c0",
+      "value": "0x61616365"
+    },
+    {
+      "offset": "0x239008",
+      "value": "0x10f6fd"
+    },
+    {
+      "offset": "0x10f724",
+      "value": "0x10f729"
+    }
+  ],
+  "direct_branches": [
+    {
+      "offset": "0x10632a",
+      "target": "0x108648"
+    },
+    {
+      "offset": "0x106926",
+      "target": "0x108648"
+    },
+    {
+      "offset": "0x10867c",
+      "target": "0x102020"
+    },
+    {
+      "offset": "0x108830",
+      "target": "0x1ccaa0"
+    },
+    {
+      "offset": "0x108848",
+      "target": "0x1a508"
+    },
+    {
+      "offset": "0x1a510",
+      "target": "0x1a516"
+    },
+    {
+      "offset": "0x10f744",
+      "target": "0x10f7d8"
+    },
+    {
+      "offset": "0x10f7ba",
+      "target": "0x105da4"
+    },
+    {
+      "offset": "0x105dd0",
+      "target": "0x111f40"
+    },
+    {
+      "offset": "0x111f84",
+      "target": "0x19354"
+    },
+    {
+      "offset": "0x1084f4",
+      "target": "0x1d1236"
+    }
+  ],
+  "strings": [
+    {
+      "offset": "0x2512be",
+      "value": "uplink_processor_24k_7p5ms_amp.cpp"
+    },
+    {
+      "offset": "0x2512e1",
+      "value": "uplink_processor_24k_7p5ms_haos.cpp"
+    },
+    {
+      "offset": "0x2514a8",
+      "value": "encoder.cpp"
+    }
+  ],
+  "tables": {
+    "factory": {
+      "base": "0x1061cc",
+      "entry_size": 2,
+      "entries": [
+        {
+          "index": 8,
+          "entry": "0x6d",
+          "target": "0x1062a6"
+        },
+        {
+          "index": 9,
+          "entry": "0x6d",
+          "target": "0x1062a6"
+        }
+      ]
+    },
+    "codec_82": {
+      "base": "0x10f7ec",
+      "index": 3,
+      "entry": "0x1b",
+      "target": "0x10f822",
+      "internal_codec": 5
+    }
+  },
+  "observations": {
+    "amp": {
+      "internal_kind": 9,
+      "codec": 5,
+      "configured_aus": 4,
+      "maximum_au_bytes": 78,
+      "native_header_bytes": 12,
+      "native_capacity_bytes": 344,
+      "samples_per_au": 180,
+      "rate_hz": 24000,
+      "derived_source_batch_ms": 30
+    },
+    "haos": {
+      "internal_kind": 8,
+      "configured_aus": 2,
+      "native_capacity_bytes": 238,
+      "route_activation_not_proven": true
+    },
+    "partial_batch": {
+      "empty_encoder_result_retains_count_and_bytes": true,
+      "completion_requires_collected_equals_configured": true
+    },
+    "timestamp_adjustment": {
+      "setter": "0x1086e4",
+      "pending_offset": "0xae",
+      "reference_offsets": [
+        "0xb0",
+        "0xb4"
+      ],
+      "additive_offset": "0xb8",
+      "applies_after_current_packet_written": true,
+      "physical_clock_units_not_established": true
+    },
+    "native_body_offsets": {
+      "opcode": 0,
+      "type": 2,
+      "length_minus_6": 4,
+      "format_and_count": 6,
+      "body_clock": 8,
+      "first_record": 12
+    },
+    "full_sdu_wrapper_not_traced": true,
+    "new_physical_microphone_rate_claim": false,
+    "new_capture_count": 0
+  },
+  "evidence_limits": [
+    "No complete received-AACP-start-to-callback trace in this pass.",
+    "Native-body offsets are not full-SDU offsets.",
+    "No claim that all AirPods microphone routes produce exactly four AUs.",
+    "No measured end-to-end microphone delay.",
+    "180-versus-480 reconstruction remains unresolved."
+  ]
+}

@@ -52,8 +52,9 @@ would target a retired service. See the
 | `0x004B` | Conversation Awareness state | [Conversation Awareness](../android/PROTOCOL.md#conversation-awareness) |
 | `0x004D` | Source feature capabilities | [Host identity experiments](../android/PROTOCOL.md#host-identity-experiments) |
 | `0x004F` | UARP data | Android opcode enum |
+| `0x0050` | Performance statistics (`PERF_STATS`) | [Default case in the reviewed 9B47 incoming receiver; no demonstrated statistics query](airpods-pro3-9b47/audio-runtime.md) |
 | `0x0053` | Headphone Accommodations | [Preset and readback behavior](../android/PROTOCOL.md#headphone-accommodations) |
-| `0x0058` | Microphone stream | [Call audio and microphone routing](../android/HQ-COMMUNICATION.md) |
+| `0x0058` | Microphone stream | [Call audio and microphone routing](../android/HQ-COMMUNICATION.md), [9B47 native AMP body and batching](airpods-pro3-9b47/audio-runtime.md) |
 | `0x0063` | Custom EQ | Android opcode enum |
 
 AACP capability entry `0x23` inside the `0x0002` response maps to Apple's

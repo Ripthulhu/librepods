@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-09",
+  "kind": "agent semantic review plus offline source-identity checks; not hardware validation",
+  "groups": [
+    {
+      "group": "receiver",
+      "reviewed_findings_sha256": "b30b1d0951629d12b9478544181aee74df77f6fc841f15e61a11df4ca8d44ee1",
+      "published_findings_sha256": "b30b1d0951629d12b9478544181aee74df77f6fc841f15e61a11df4ca8d44ee1",
+      "result": "pass",
+      "notes": "Separate agent reviewed actual RKOF disassembly, reset dispatch, coefficients, operation order and zero conversion; no material issue."
+    },
+    {
+      "group": "diagnostics",
+      "reviewed_findings_sha256": "fa4d9a71bdcb6316a46daea0a7f65b9a8f4e8ec8551b0db23630c75641416af8",
+      "published_findings_sha256": "fa4d9a71bdcb6316a46daea0a7f65b9a8f4e8ec8551b0db23630c75641416af8",
+      "result": "pass",
+      "notes": "Integrator and a separate agent checked the graph translation, concrete decoder vtable binding, max-to-attempt reset, nonzero GAP guard with unguarded PLC attempt bucket, and scalar status/output gate against the bounded instructions; no material issue."
+    },
+    {
+      "group": "microphone",
+      "reviewed_findings_sha256": "b1f437b759163608f23c9941858f1a935b501a3cb280c2771aa0a3895e3bd241",
+      "published_findings_sha256": "295417b32828554ca9ae6ef09d938579eb5e7d328f096525e89f39169aaac620",
+      "result": "pass",
+      "notes": "Separate agent reviewed actual RKOF construction, producer, header, partial batch retention and arithmetic; no material issue. Body-clock table clarified afterward to state 64-bit divide before low-32-bit truncation."
+    },
+    {
+      "group": "controller",
+      "reviewed_findings_sha256": "c7ce7bf998fec3f1792ee5fccbb8603468d67778280996f6f311cb7d6c95d0b5",
+      "published_findings_sha256": "0243dbad33fca66b7665c1ebc588be8d014b538b02ec985aba49e574d864fcb1",
+      "result": "pass",
+      "notes": "Separate agent reviewed actual RKOF/ACIB dispatch and handlers; no material issue. Critical-section helper ranges and three direct call checks were then added and checked to make interrupt masking self-contained."
+    }
+  ],
+  "integration": {
+    "result": "pass",
+    "scope": "audio-runtime.md and reading-guide, host-features, evidence-index and opcode-index changes",
+    "method": "A separate agent compared the integrated claims to all four detailed findings; no concrete semantic issue found. The body-clock expression was subsequently made explicit."
+  },
+  "firmware_executed": false,
+  "device_requests_sent": 0,
+  "publication_verifier_review": {
+    "result": "pass",
+    "scope": "exact file set, nested hashes, no-image arithmetic checks, optional image dispatch and success keys, output boundary, assertion mode and 84-region documentation count",
+    "method": "read-only review by a separate agent"
+  }
+}
