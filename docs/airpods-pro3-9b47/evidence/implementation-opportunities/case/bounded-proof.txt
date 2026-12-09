@@ -1,0 +1,926 @@
+BOUNDED STATIC PROOF
+Generated from the exact sources identified in proof-spec.json.
+Addresses are firmware offsets for RKOF and preferred VMs for the host.
+Unknown ARM64e pointer instructions are shown as .byte; no semantic claim depends on their decoding.
+
+## ios_bluetoothd 0x1af470..0x1af51c: Battery update log assigns status 1 / 0 / 5 / 6 to charging / fully charged / DEOC / OBC
+sha256 c1dfae6588c7c11ef1961db14a1046278a8010507ef3ead32f9b5664d450eb12
+0001001af470 e8bfc039   ldrsb      w8, [sp, #0x2f]
+0001001af474 e90f40f9   ldr        x9, [sp, #0x18]
+0001001af478 1f010071   cmp        w8, #0
+0001001af47c 28b19a9a   csel       x8, x9, x26, lt
+0001001af480 690a4039   ldrb       w9, [x19, #2]
+0001001af484 6a0e4039   ldrb       w10, [x19, #3]
+0001001af488 eb4000d0   adrp       x11, #0x1009cd000
+0001001af48c 6bf93291   add        x11, x11, #0xcbe
+0001001af490 ec4000d0   adrp       x12, #0x1009cd000
+0001001af494 8ce93291   add        x12, x12, #0xcba
+0001001af498 5f050071   cmp        w10, #1
+0001001af49c 8d018b9a   csel       x13, x12, x11, eq
+0001001af4a0 ae3b0090   adrp       x14, #0x100923000
+0001001af4a4 c09142fd   ldr        d0, [x14, #0x520]
+0001001af4a8 5f010071   cmp        w10, #0
+0001001af4ac 8e018b9a   csel       x14, x12, x11, eq
+0001001af4b0 e03300bd   str        s0, [sp, #0x30]
+0001001af4b4 5f150071   cmp        w10, #5
+0001001af4b8 8f018b9a   csel       x15, x12, x11, eq
+0001001af4bc e84303f8   stur       x8, [sp, #0x34]
+0001001af4c0 5f190071   cmp        w10, #6
+0001001af4c4 08808052   mov        w8, #0x400
+0001001af4c8 e87b0079   strh       w8, [sp, #0x3c]
+0001001af4cc 88018b9a   csel       x8, x12, x11, eq
+0001001af4d0 e9e303b8   stur       w9, [sp, #0x3e]
+0001001af4d4 09048152   mov        w9, #0x820
+0001001af4d8 e9870079   strh       w9, [sp, #0x42]
+0001001af4dc ed4304f8   stur       x13, [sp, #0x44]
+0001001af4e0 4a048152   mov        w10, #0x822
+0001001af4e4 ea9b0079   strh       w10, [sp, #0x4c]
+0001001af4e8 eee304f8   stur       x14, [sp, #0x4e]
+0001001af4ec e9af0079   strh       w9, [sp, #0x56]
+0001001af4f0 ef2f00f9   str        x15, [sp, #0x58]
+0001001af4f4 e9c30079   strh       w9, [sp, #0x60]
+0001001af4f8 e82306f8   stur       x8, [sp, #0x62]
+0001001af4fc 80f2ffb0   adrp       x0, #0x100000000
+0001001af500 00000091   add        x0, x0, #0
+0001001af504 234800f0   adrp       x3, #0x100ab6000
+0001001af508 631c0691   add        x3, x3, #0x187
+0001001af50c e4c30091   add        x4, sp, #0x30
+0001001af510 e10317aa   mov        x1, x23
+0001001af514 02008052   mov        w2, #0
+0001001af518 45078052   mov        w5, #0x3a
+
+## ios_bluetoothd 0x1af5b8..0x1af64c: Equivalent create-battery status interpretation
+sha256 d3a8bcc89908b817ca0ef4223bf82e82b2a6972fe1b42a39cf4072a3378dbaac
+0001001af5b8 6a0e4039   ldrb       w10, [x19, #3]
+0001001af5bc eb4000d0   adrp       x11, #0x1009cd000
+0001001af5c0 6bf93291   add        x11, x11, #0xcbe
+0001001af5c4 ec4000d0   adrp       x12, #0x1009cd000
+0001001af5c8 8ce93291   add        x12, x12, #0xcba
+0001001af5cc 5f050071   cmp        w10, #1
+0001001af5d0 8d018b9a   csel       x13, x12, x11, eq
+0001001af5d4 ae3b0090   adrp       x14, #0x100923000
+0001001af5d8 c09142fd   ldr        d0, [x14, #0x520]
+0001001af5dc 5f010071   cmp        w10, #0
+0001001af5e0 8e018b9a   csel       x14, x12, x11, eq
+0001001af5e4 e03300bd   str        s0, [sp, #0x30]
+0001001af5e8 5f150071   cmp        w10, #5
+0001001af5ec 8f018b9a   csel       x15, x12, x11, eq
+0001001af5f0 e84303f8   stur       x8, [sp, #0x34]
+0001001af5f4 5f190071   cmp        w10, #6
+0001001af5f8 08808052   mov        w8, #0x400
+0001001af5fc e87b0079   strh       w8, [sp, #0x3c]
+0001001af600 88018b9a   csel       x8, x12, x11, eq
+0001001af604 e9e303b8   stur       w9, [sp, #0x3e]
+0001001af608 49048152   mov        w9, #0x822
+0001001af60c e9870079   strh       w9, [sp, #0x42]
+0001001af610 ed4304f8   stur       x13, [sp, #0x44]
+0001001af614 e99b0079   strh       w9, [sp, #0x4c]
+0001001af618 eee304f8   stur       x14, [sp, #0x4e]
+0001001af61c 09048152   mov        w9, #0x820
+0001001af620 e9af0079   strh       w9, [sp, #0x56]
+0001001af624 ef2f00f9   str        x15, [sp, #0x58]
+0001001af628 e9c30079   strh       w9, [sp, #0x60]
+0001001af62c e82306f8   stur       x8, [sp, #0x62]
+0001001af630 80f2ffb0   adrp       x0, #0x100000000
+0001001af634 00000091   add        x0, x0, #0
+0001001af638 234800f0   adrp       x3, #0x100ab6000
+0001001af63c 63600891   add        x3, x3, #0x218
+0001001af640 e4c30091   add        x4, sp, #0x30
+0001001af644 e10317aa   mov        x1, x23
+0001001af648 02008052   mov        w2, #0
+
+## ios_bluetoothd 0x1b5340..0x1b53e4: Battery observer iterates five-byte records and calls updater
+sha256 2bf7416e3ab338d5cd30b81968336557f05d7a4afa2ef37f40375af32aea9d82
+0001001b5340 94020034   cbz        w20, #0x1001b5390
+0001001b5344 180080d2   mov        x24, #0
+0001001b5348 f903142a   mov        w25, w20
+0001001b534c 080b188b   add        x8, x24, x24, lsl #2
+0001001b5350 7722089a   .byte      0x77, 0x22, 0x08, 0x9a
+0001001b5354 e80e4039   ldrb       w8, [x23, #3]
+0001001b5358 1a150051   sub        w26, w8, #5
+0001001b535c 5f0b0031   cmn        w26, #2
+0001001b5360 83000054   b.lo       #0x1001b5370
+0001001b5364 e1024039   ldrb       w1, [x23]
+0001001b5368 e00316aa   mov        x0, x22
+0001001b536c 12f9ff97   bl         #0x1001b37b4
+0001001b5370 5f0b0031   cmn        w26, #2
+0001001b5374 e2279f1a   cset       w2, lo
+0001001b5378 e00316aa   mov        x0, x22
+0001001b537c e10317aa   mov        x1, x23
+0001001b5380 15e8ff97   bl         #0x1001af3d4
+0001001b5384 18070091   add        x24, x24, #1
+0001001b5388 390700f1   subs       x25, x25, #1
+0001001b538c 01feff54   b.ne       #0x1001b534c
+0001001b5390 004000b0   adrp       x0, #0x1009b6000
+0001001b5394 00442991   add        x0, x0, #0xa51
+0001001b5398 014000d0   adrp       x1, #0x1009b7000
+0001001b539c 21480a91   add        x1, x1, #0x292
+0001001b53a0 e1091d94   bl         #0x1008f7b24
+0001001b53a4 60f6ff34   cbz        w0, #0x1001b5270
+0001001b53a8 940a140b   add        w20, w20, w20, lsl #2
+0001001b53ac e85200d0   adrp       x8, #0x100c13000
+0001001b53b0 081541f9   ldr        x8, [x8, #0x228]
+0001001b53b4 1f0500b1   cmn        x8, #1
+0001001b53b8 21020054   b.ne       #0x1001b53fc
+0001001b53bc e85200d0   adrp       x8, #0x100c13000
+0001001b53c0 001141f9   ldr        x0, [x8, #0x220]
+0001001b53c4 e1008052   mov        w1, #7
+0001001b53c8 e20315aa   mov        x2, x21
+0001001b53cc e30314aa   mov        x3, x20
+0001001b53d0 e40313aa   mov        x4, x19
+0001001b53d4 f9181094   bl         #0x1005bb7b8
+0001001b53d8 a6ffff17   b          #0x1001b5270
+0001001b53dc e00313aa   mov        x0, x19
+0001001b53e0 55dc1b94   bl         #0x1008ac534
+
+## ios_bluetoothd 0x2646e4..0x26479c: Dynamic End of Charge sender emits opcode 0x59 and u16 payload length
+sha256 5cc4af75bc4c772731d35728332dbeef79fccf210c5ffe30645a0975f20a7ffd
+0001002646e4 fea7c1da   .byte      0xfe, 0xa7, 0xc1, 0xda
+0001002646e8 f85fbca9   stp        x24, x23, [sp, #-0x40]!
+0001002646ec f65701a9   stp        x22, x21, [sp, #0x10]
+0001002646f0 f44f02a9   stp        x20, x19, [sp, #0x20]
+0001002646f4 fd7b03a9   stp        x29, x30, [sp, #0x30]
+0001002646f8 fdc30091   add        x29, sp, #0x30
+0001002646fc e00400b4   cbz        x0, #0x100264798
+000100264700 f50301aa   mov        x21, x1
+000100264704 a10400b4   cbz        x1, #0x100264798
+000100264708 f40302aa   mov        x20, x2
+00010026470c 62040034   cbz        w2, #0x100264798
+000100264710 f30300aa   mov        x19, x0
+000100264714 97120011   add        w23, w20, #4
+000100264718 e00317aa   mov        x0, x23
+00010026471c e1c18452   mov        w1, #0x260f
+000100264720 a1a5a672   movk       w1, #0x352d, lsl #16
+000100264724 58a2f697   bl         #0x10000d084
+000100264728 400400b4   cbz        x0, #0x1002647b0
+00010026472c e83e0012   and        w8, w23, #0xffff
+000100264730 1f050071   cmp        w8, #1
+000100264734 a0040054   b.eq       #0x1002647c8
+000100264738 48050034   cbz        w8, #0x1002647e0
+00010026473c f60300aa   mov        x22, x0
+000100264740 290b8052   mov        w9, #0x59
+000100264744 09000079   strh       w9, [x0]
+000100264748 1f0d0071   cmp        w8, #3
+00010026474c 69050054   b.ls       #0x1002647f8
+000100264750 d4060079   strh       w20, [x22, #2]
+000100264754 08110051   sub        w8, w8, #4
+000100264758 1f01146b   cmp        w8, w20
+00010026475c a3050054   b.lo       #0x100264810
+000100264760 e203142a   mov        w2, w20
+000100264764 c0120091   add        x0, x22, #4
+000100264768 e10315aa   mov        x1, x21
+00010026476c 2a501a94   bl         #0x1008f8814
+000100264770 88120011   add        w8, w20, #4
+000100264774 023d0012   and        w2, w8, #0xffff
+000100264778 e00313aa   mov        x0, x19
+00010026477c e10316aa   mov        x1, x22
+000100264780 fd7b43a9   ldp        x29, x30, [sp, #0x30]
+000100264784 f44f42a9   ldp        x20, x19, [sp, #0x20]
+000100264788 f65741a9   ldp        x22, x21, [sp, #0x10]
+00010026478c f85fc4a8   ldp        x24, x23, [sp], #0x40
+000100264790 7f05a0f3   .byte      0x7f, 0x05, 0xa0, 0xf3
+000100264794 3794fc17   b          #0x100189870
+000100264798 a00c8052   mov        w0, #0x65
+
+## rkof 0x9585a..0x958cc: Battery sender serializes opcode 0x04, u8 count, five-byte records
+sha256 06fa87d6ca8cc38ac089ba5aaa70ec79466c5d4d2ba2904eeb1ca2dea6bde323
+00000009585a 09eb890a   add.w      sl, sb, sb, lsl #2
+00000009585e 0af10300   add.w      r0, sl, #3
+000000095862 a6f735fc   bl         #0x3c0d0
+000000095866 0646       mov        r6, r0
+000000095868 80f80290   strb.w     sb, [r0, #2]
+00000009586c 0420       movs       r0, #4
+00000009586e 0325       movs       r5, #3
+000000095870 0021       movs       r1, #0
+000000095872 3080       strh       r0, [r6]
+000000095874 1848       ldr        r0, [pc, #0x60] ; literal[0x958d8]=0x20115be0
+000000095876 8446       mov        ip, r0
+000000095878 80f83090   strb.w     sb, [r0, #0x30]
+00000009587c 8a45       cmp        sl, r1
+00000009587e 1dd0       beq        #0x958bc
+000000095880 625c       ldrb       r2, [r4, r1]
+000000095882 ebb2       uxtb       r3, r5
+000000095884 681c       adds       r0, r5, #1
+000000095886 c0b2       uxtb       r0, r0
+000000095888 f254       strb       r2, [r6, r3]
+00000009588a 6218       adds       r2, r4, r1
+00000009588c 5378       ldrb       r3, [r2, #1]
+00000009588e 3354       strb       r3, [r6, r0]
+000000095890 ab1c       adds       r3, r5, #2
+000000095892 9078       ldrb       r0, [r2, #2]
+000000095894 dbb2       uxtb       r3, r3
+000000095896 f054       strb       r0, [r6, r3]
+000000095898 eb1c       adds       r3, r5, #3
+00000009589a d078       ldrb       r0, [r2, #3]
+00000009589c dbb2       uxtb       r3, r3
+00000009589e f054       strb       r0, [r6, r3]
+0000000958a0 1079       ldrb       r0, [r2, #4]
+0000000958a2 2a1d       adds       r2, r5, #4
+0000000958a4 0535       adds       r5, #5
+0000000958a6 d2b2       uxtb       r2, r2
+0000000958a8 b054       strb       r0, [r6, r2]
+0000000958aa 0ceb0102   add.w      r2, ip, r1
+0000000958ae 82f83500   strb.w     r0, [r2, #0x35]
+0000000958b2 6058       ldr        r0, [r4, r1]
+0000000958b4 0531       adds       r1, #5
+0000000958b6 c2f83100   str.w      r0, [r2, #0x31]
+0000000958ba dfe7       b          #0x9587c
+0000000958bc abf7f6ff   bl         #0x418ac
+0000000958c0 eab2       uxtb       r2, r5
+0000000958c2 4046       mov        r0, r8
+0000000958c4 3146       mov        r1, r6
+0000000958c6 0423       movs       r3, #4
+0000000958c8 e5f706f8   bl         #0x7a8d8
+
+## rkof 0x168f9e..0x16903e: Earbud and case report producers store status at record offset 3
+sha256 982d98f6f8d154f5103c29e3b2474ae428d5f821f8ff77d8f66c6d4933cb3a87
+000000168f9e 95f82100   ldrb.w     r0, [r5, #0x21]
+000000168fa2 ff28       cmp        r0, #0xff
+000000168fa4 0fd0       beq        #0x168fc6
+000000168fa6 a070       strb       r0, [r4, #2]
+000000168fa8 5246       mov        r2, sl
+000000168faa 4346       mov        r3, r8
+000000168fac 2948       ldr        r0, [pc, #0xa4] ; literal[0x169054]=0x201154d8
+000000168fae 2a49       ldr        r1, [pc, #0xa8] ; literal[0x169058]=0x201147dc
+000000168fb0 096c       ldr        r1, [r1, #0x40]
+000000168fb2 5c30       adds       r0, #0x5c
+000000168fb4 0029       cmp        r1, #0
+000000168fb6 08bf       it         eq
+000000168fb8 05f12200   addeq.w    r0, r5, #0x22
+000000168fbc 0178       ldrb       r1, [r0]
+000000168fbe 2748       ldr        r0, [pc, #0x9c] ; literal[0x16905c]=0x255db4
+000000168fc0 00f054f8   bl         #0x16906c
+000000168fc4 e070       strb       r0, [r4, #3]
+000000168fc6 74f7ebf9   bl         #0xdd3a0
+000000168fca 40b1       cbz        r0, #0x168fde
+000000168fcc e079       ldrb       r0, [r4, #7]
+000000168fce ff28       cmp        r0, #0xff
+000000168fd0 1fd0       beq        #0x169012
+000000168fd2 9bf81c00   ldrb.w     r0, [fp, #0x1c]
+000000168fd6 9bf81d10   ldrb.w     r1, [fp, #0x1d]
+000000168fda 4a46       mov        r2, sb
+000000168fdc 13e0       b          #0x169006
+000000168fde e078       ldrb       r0, [r4, #3]
+000000168fe0 0128       cmp        r0, #1
+000000168fe2 16d1       bne        #0x169012
+000000168fe4 1f48       ldr        r0, [pc, #0x7c] ; literal[0x169064]=0x200c52d4
+000000168fe6 6bf0faf8   bl         #0x1d41de
+000000168fea 12d1       bne        #0x169012
+000000168fec 90f84400   ldrb.w     r0, [r0, #0x44]
+000000168ff0 c007       lsls       r0, r0, #0x1f
+000000168ff2 0ed0       beq        #0x169012
+000000168ff4 a7f11d00   sub.w      r0, r7, #0x1d
+000000168ff8 01a9       add        r1, sp, #4
+000000168ffa 0af0fffa   bl         #0x1735fc
+000000168ffe 17f81d0c   ldrb       r0, [r7, #-0x1d]
+000000169002 0221       movs       r1, #2
+000000169004 0222       movs       r2, #2
+000000169006 e071       strb       r0, [r4, #7]
+000000169008 1548       ldr        r0, [pc, #0x54] ; literal[0x169060]=0x255db9
+00000016900a 4346       mov        r3, r8
+00000016900c 00f02ef8   bl         #0x16906c
+000000169010 2072       strb       r0, [r4, #8]
+000000169012 baf1020f   cmp.w      sl, #2
+000000169016 18bf       it         ne
+000000169018 b9f1020f   cmpne.w    sb, #2
+00000016901c 0dd1       bne        #0x16903a
+00000016901e 0ef0c3fd   bl         #0x177ba8
+000000169022 ff28       cmp        r0, #0xff
+000000169024 2073       strb       r0, [r4, #0xc]
+000000169026 08d0       beq        #0x16903a
+000000169028 0ef0f8fd   bl         #0x177c1c
+00000016902c 0146       mov        r1, r0
+00000016902e 0e48       ldr        r0, [pc, #0x38] ; literal[0x169068]=0x255dc3
+000000169030 0222       movs       r2, #2
+000000169032 0023       movs       r3, #0
+000000169034 00f01af8   bl         #0x16906c
+000000169038 6073       strb       r0, [r4, #0xd]
+00000016903a 63f0efbd   b.w        #0x1ccc1c
+
+## rkof 0x16906c..0x1690ea: Status producer emits 1, 6, 5 and 0/1 for internal charging states
+sha256 e843a5a9873914b01ffaaa2e32b2c84c8fe093fc9be71d65be3931393e626159
+00000016906c f0b5       push       {r4, r5, r6, r7, lr}
+00000016906e 03af       add        r7, sp, #0xc
+000000169070 2de9000b   push.w     {r8, sb, fp}
+000000169074 8ab0       sub        sp, #0x28
+000000169076 8046       mov        r8, r0
+000000169078 c8b2       uxtb       r0, r1
+00000016907a 1c46       mov        r4, r3
+00000016907c 9146       mov        sb, r2
+00000016907e 0e46       mov        r6, r1
+000000169080 0128       cmp        r0, #1
+000000169082 1ed0       beq        #0x1690c2
+000000169084 032e       cmp        r6, #3
+000000169086 0fd0       beq        #0x1690a8
+000000169088 022e       cmp        r6, #2
+00000016908a 1cd1       bne        #0x1690c6
+00000016908c 02ad       add        r5, sp, #8
+00000016908e 61f013f8   bl         #0x1ca0b8
+000000169092 1648       ldr        r0, [pc, #0x58] ; literal[0x1690ec]=0x2015f7b6
+000000169094 63f007fc   bl         #0x1cc8a6
+000000169098 0125       movs       r5, #1
+00000016909a 012c       cmp        r4, #1
+00000016909c 08bf       it         eq
+00000016909e 0625       moveq      r5, #6
+0000001690a0 022c       cmp        r4, #2
+0000001690a2 08bf       it         eq
+0000001690a4 0525       moveq      r5, #5
+0000001690a6 0fe0       b          #0x1690c8
+0000001690a8 a9f10200   sub.w      r0, sb, #2
+0000001690ac 66f019f8   bl         #0x1cf0e2
+0000001690b0 0546       mov        r5, r0
+0000001690b2 022c       cmp        r4, #2
+0000001690b4 08bf       it         eq
+0000001690b6 0525       moveq      r5, #5
+0000001690b8 b9f1020f   cmp.w      sb, #2
+0000001690bc 18bf       it         ne
+0000001690be 0546       movne      r5, r0
+0000001690c0 02e0       b          #0x1690c8
+0000001690c2 0225       movs       r5, #2
+0000001690c4 00e0       b          #0x1690c8
+0000001690c6 0325       movs       r5, #3
+0000001690c8 cde90069   strd       r6, sb, [sp]
+0000001690cc 02ae       add        r6, sp, #8
+0000001690ce 4146       mov        r1, r8
+0000001690d0 2a46       mov        r2, r5
+0000001690d2 2346       mov        r3, r4
+0000001690d4 3046       mov        r0, r6
+0000001690d6 b7f643fe   bl         #0x20d60
+0000001690da 0548       ldr        r0, [pc, #0x14] ; literal[0x1690f0]=0x2015f76d
+0000001690dc 63f0b9fc   bl         #0x1cca52
+0000001690e0 2846       mov        r0, r5
+0000001690e2 0ab0       add        sp, #0x28
+0000001690e4 bde8000b   pop.w      {r8, sb, fp}
+0000001690e8 f0bd       pop        {r4, r5, r6, r7, pc}
+
+## rkof 0x1cf0e2..0x1cf0ea: Status helper returns one for zero input, zero otherwise
+sha256 27c22b6d9dddb25e8459e62bacd106277cad0b73cf15ce038a174502b80b9ea8
+0000001cf0e2 b0fa80f0   clz        r0, r0
+0000001cf0e6 4009       lsrs       r0, r0, #5
+0000001cf0e8 7047       bx         lr
+
+## rkof 0x792b2..0x792c2: AACP opcode minus one halfword jump-table dispatch
+sha256 4367cd65d42157672c931a4963fa5935210abd655fd7102a24701f5d2fc01b65
+0000000792b2 6a00       lsls       r2, r5, #1
+0000000792b4 a9f10100   sub.w      r0, sb, #1
+0000000792b8 6428       cmp        r0, #0x64
+0000000792ba 00f26b81   bhi.w      #0x79594
+0000000792be dfe810f0   tbh        [pc, r0, lsl #1]
+
+## rkof 0x79d2e..0x79d54: Opcode 0x59 reads variable body and uses callback slot 0xe8
+sha256 627410faf89f1ac204d04dc91e574d9516cfa539c6e100a27d124a49349304e0
+000000079d2e 0698       ldr        r0, [sp, #0x18]
+000000079d30 0068       ldr        r0, [r0]
+000000079d32 d0f8e800   ldr.w      r0, [r0, #0xe8]
+000000079d36 0028       cmp        r0, #0
+000000079d38 3ff42cac   beq.w      #0x79594
+000000079d3c 4bac       add        r4, sp, #0x12c
+000000079d3e 53f1f9fa   bl         #0x1cd334
+000000079d42 54f1f1ff   bl         #0x1ced28
+000000079d46 4ff163fc   bl         #0x1c9610
+000000079d4a 0698       ldr        r0, [sp, #0x18]
+000000079d4c 0068       ldr        r0, [r0]
+000000079d4e d0f8e830   ldr.w      r3, [r0, #0xe8]
+000000079d52 08e1       b          #0x79f66
+
+## rkof 0x79f66..0x79f74: Shared callback call passes peer, body pointer, length
+sha256 0880a1c9c7e16772bf3625711a86eae425c86f7da5e29fe2cd71ef6618f5b386
+000000079f66 5046       mov        r0, sl
+000000079f68 3146       mov        r1, r6
+000000079f6a 2a46       mov        r2, r5
+000000079f6c 9847       blx        r3
+000000079f6e 3046       mov        r0, r6
+000000079f70 fff70ebb   b.w        #0x79590
+
+## rkof 0xe29f2..0xe29f8: Install callback at offset 0xe8
+sha256 f394b10a171a5c9c503f8957177a0018f3fc84e37101e4faa64d608d0def110f
+0000000e29f2 4f4a       ldr        r2, [pc, #0x13c] ; literal[0xe2b30]=0xe3595
+0000000e29f4 c0f8e820   str.w      r2, [r0, #0xe8]
+
+## rkof 0xe3594..0xe35b0: Callback packages asynchronous worker 0xe3860
+sha256 199c94e0ed96bdab03e50c26f41f5d8237fab3b7cc8f2ee50f62c10ba16fb275
+0000000e3594 bfb5       push       {r0, r1, r2, r3, r4, r5, r7, lr}
+0000000e3596 06af       add        r7, sp, #0x18
+0000000e3598 0d46       mov        r5, r1
+0000000e359a e5f08ffa   bl         #0x1c8abc
+0000000e359e e6f0a2fb   bl         #0x1c9ce6
+0000000e35a2 01a8       add        r0, sp, #4
+0000000e35a4 0149       ldr        r1, [pc, #4] ; literal[0xe35ac]=0xe3861
+0000000e35a6 baf7b3f9   bl         #0x9d910
+0000000e35aa bfbd       pop        {r0, r1, r2, r3, r4, r5, r7, pc}
+0000000e35ac 6138       subs       r0, #0x61
+0000000e35ae 0e00       movs       r6, r1
+
+## rkof 0x1c8abc..0x1c8ad2: Worker packer copies six-byte peer and length
+sha256 45798fcfce5124542624535f28a27c363141dc41e0fdabcd0e1234284349e990
+0000001c8abc 8188       ldrh       r1, [r0, #4]
+0000001c8abe 0068       ldr        r0, [r0]
+0000001c8ac0 1446       mov        r4, r2
+0000001c8ac2 adf80a20   strh.w     r2, [sp, #0xa]
+0000001c8ac6 0190       str        r0, [sp, #4]
+0000001c8ac8 1046       mov        r0, r2
+0000001c8aca adf80810   strh.w     r1, [sp, #8]
+0000001c8ace 0ff7b1bd   b.w        #0xd8634
+
+## rkof 0x1c9ce6..0x1c9cf0: Worker packer retains owned body pointer and copies payload
+sha256 0f17b9d87f2533ce188314cac985dc8c575bb7dfd5fd549270e1bec4f343449c
+0000001c9ce6 2946       mov        r1, r5
+0000001c9ce8 2246       mov        r2, r4
+0000001c9cea 0390       str        r0, [sp, #0xc]
+0000001c9cec 4ff632bb   b.w        #0x19354
+
+## rkof 0x1cf8b2..0x1cf8ba: Window writer selects persistence object and vtable
+sha256 957a5ae054906b6e0dd92648f976cace34db9bed98f0aecba7a7dc35ee3cf98e
+0000001cf8b2 d4f88c00   ldr.w      r0, [r4, #0x8c]
+0000001cf8b6 0168       ldr        r1, [r0]
+0000001cf8b8 7047       bx         lr
+
+## rkof 0xe3860..0xe3878: Worker passes body pointer and u16 length to subtype parser
+sha256 40666475e0e06643a9ee2bd0f729e4baba2c38a07b1edbf34839f3f268c302ee
+0000000e3860 d0b5       push       {r4, r6, r7, lr}
+0000000e3862 02af       add        r7, sp, #8
+0000000e3864 c288       ldrh       r2, [r0, #6]
+0000000e3866 8168       ldr        r1, [r0, #8]
+0000000e3868 0446       mov        r4, r0
+0000000e386a cff725fa   bl         #0xb2cb8
+0000000e386e a068       ldr        r0, [r4, #8]
+0000000e3870 bde8d040   pop.w      {r4, r6, r7, lr}
+0000000e3874 bdf05ebd   b.w        #0x1a1334
+
+## rkof 0xb2cb8..0xb2d16: Subtype parser implements only subtype 1 and strips first byte
+sha256 ba1b64981acd0c2248e02a4dc8d2daeb74603c1bca4a81292fc81b783d23d1b3
+0000000b2cb8 f0b5       push       {r4, r5, r6, r7, lr}
+0000000b2cba 03af       add        r7, sp, #0xc
+0000000b2cbc 4df8048d   str        r8, [sp, #-0x4]!
+0000000b2cc0 82b0       sub        sp, #8
+0000000b2cc2 8046       mov        r8, r0
+0000000b2cc4 0b78       ldrb       r3, [r1]
+0000000b2cc6 1448       ldr        r0, [pc, #0x50] ; literal[0xb2d18]=0x346c1825
+0000000b2cc8 0e46       mov        r6, r1
+0000000b2cca 1546       mov        r5, r2
+0000000b2ccc 0092       str        r2, [sp]
+0000000b2cce 19f129fc   bl         #0x1cc524
+0000000b2cd2 3478       ldrb       r4, [r6]
+0000000b2cd4 1148       ldr        r0, [pc, #0x44] ; literal[0xb2d1c]=0x156c1826
+0000000b2cd6 042c       cmp        r4, #4
+0000000b2cd8 05d3       blo        #0xb2ce6
+0000000b2cda 2146       mov        r1, r4
+0000000b2cdc 0546       mov        r5, r0
+0000000b2cde 2cf0a5fd   bl         #0xdf82c
+0000000b2ce2 2846       mov        r0, r5
+0000000b2ce4 0ee0       b          #0xb2d04
+0000000b2ce6 012c       cmp        r4, #1
+0000000b2ce8 0cd1       bne        #0xb2d04
+0000000b2cea 0d48       ldr        r0, [pc, #0x34] ; literal[0xb2d20]=0x230118
+0000000b2cec 711c       adds       r1, r6, #1
+0000000b2cee 50f82430   ldr.w      r3, [r0, r4, lsl #2]
+0000000b2cf2 681e       subs       r0, r5, #1
+0000000b2cf4 82b2       uxth       r2, r0
+0000000b2cf6 4046       mov        r0, r8
+0000000b2cf8 02b0       add        sp, #8
+0000000b2cfa 5df8048b   ldr        r8, [sp], #4
+0000000b2cfe bde8f040   pop.w      {r4, r5, r6, r7, lr}
+0000000b2d02 1847       bx         r3
+0000000b2d04 0130       adds       r0, #1
+0000000b2d06 2146       mov        r1, r4
+0000000b2d08 02b0       add        sp, #8
+0000000b2d0a 5df8048b   ldr        r8, [sp], #4
+0000000b2d0e bde8f040   pop.w      {r4, r5, r6, r7, lr}
+0000000b2d12 2cf08bbd   b.w        #0xdf82c
+
+## rkof 0xb2d24..0xb2e5c: Subtype 1 expects 16 bytes, validates two u64 quantities, records window
+sha256 10b73c51fc30e5fa4f2c6eff40f6701942472d37d3659af70a4056eb50f6ed51
+0000000b2d24 f0b5       push       {r4, r5, r6, r7, lr}
+0000000b2d26 03af       add        r7, sp, #0xc
+0000000b2d28 2de9000f   push.w     {r8, sb, sl, fp}
+0000000b2d2c 89b0       sub        sp, #0x24
+0000000b2d2e 514c       ldr        r4, [pc, #0x144] ; literal[0xb2e74]=0x201147dc
+0000000b2d30 8046       mov        r8, r0
+0000000b2d32 a06d       ldr        r0, [r4, #0x58]
+0000000b2d34 0028       cmp        r0, #0
+0000000b2d36 00f08b80   beq.w      #0xb2e50
+0000000b2d3a 206d       ldr        r0, [r4, #0x50]
+0000000b2d3c 38b3       cbz        r0, #0xb2d8e
+0000000b2d3e 102a       cmp        r2, #0x10
+0000000b2d40 28d1       bne        #0xb2d94
+0000000b2d42 d1f80090   ldr.w      sb, [r1]
+0000000b2d46 8d68       ldr        r5, [r1, #8]
+0000000b2d48 d1f804a0   ldr.w      sl, [r1, #4]
+0000000b2d4c ce68       ldr        r6, [r1, #0xc]
+0000000b2d4e 4ff46162   mov.w      r2, #0xe10
+0000000b2d52 b5eb0900   subs.w     r0, r5, sb
+0000000b2d56 66eb0a01   sbc.w      r1, r6, sl
+0000000b2d5a 19f11eff   bl         #0x1ccb9a
+0000000b2d5e 1ffa80fb   uxth.w     fp, r0
+0000000b2d62 bbf1000f   cmp.w      fp, #0
+0000000b2d66 1fd0       beq        #0xb2da8
+0000000b2d68 25f01eff   bl         #0xd8ba8
+0000000b2d6c 4249       ldr        r1, [pc, #0x108] ; literal[0xb2e78]=0x20114088
+0000000b2d6e 0122       movs       r2, #1
+0000000b2d70 81f85a20   strb.w     r2, [r1, #0x5a]
+0000000b2d74 b5eb0901   subs.w     r1, r5, sb
+0000000b2d78 76eb0a01   sbcs.w     r1, r6, sl
+0000000b2d7c 1ed2       bhs        #0xb2dbc
+0000000b2d7e 3948       ldr        r0, [pc, #0xe4] ; literal[0xb2e64]=0x346c1811
+0000000b2d80 40f21311   movw       r1, #0x113
+0000000b2d84 cde90256   strd       r5, r6, [sp, #8]
+0000000b2d88 cde9009a   strd       sb, sl, [sp]
+0000000b2d8c 34e0       b          #0xb2df8
+0000000b2d8e 3748       ldr        r0, [pc, #0xdc] ; literal[0xb2e6c]=0x156c180e
+0000000b2d90 0121       movs       r1, #1
+0000000b2d92 0ce0       b          #0xb2dae
+0000000b2d94 3148       ldr        r0, [pc, #0xc4] ; literal[0xb2e5c]=0x256c180f
+0000000b2d96 1146       mov        r1, r2
+0000000b2d98 0122       movs       r2, #1
+0000000b2d9a 09b0       add        sp, #0x24
+0000000b2d9c bde8000f   pop.w      {r8, sb, sl, fp}
+0000000b2da0 bde8f040   pop.w      {r4, r5, r6, r7, lr}
+0000000b2da4 2cf042bd   b.w        #0xdf82c
+0000000b2da8 3048       ldr        r0, [pc, #0xc0] ; literal[0xb2e6c]=0x156c180e
+0000000b2daa 0021       movs       r1, #0
+0000000b2dac 0230       adds       r0, #2
+0000000b2dae 09b0       add        sp, #0x24
+0000000b2db0 bde8000f   pop.w      {r8, sb, sl, fp}
+0000000b2db4 bde8f040   pop.w      {r4, r5, r6, r7, lr}
+0000000b2db8 2cf038bd   b.w        #0xdf82c
+0000000b2dbc b9eb0002   subs.w     r2, sb, r0
+0000000b2dc0 4ff0000c   mov.w      ip, #0
+0000000b2dc4 7af10003   sbcs       r3, sl, #0
+0000000b2dc8 4cf10001   adc        r1, ip, #0
+0000000b2dcc 81f00101   eor        r1, r1, #1
+0000000b2dd0 4942       rsbs       r1, r1, #0
+0000000b2dd2 4b40       eors       r3, r1
+0000000b2dd4 4a40       eors       r2, r1
+0000000b2dd6 521a       subs       r2, r2, r1
+0000000b2dd8 63eb0101   sbc.w      r1, r3, r1
+0000000b2ddc 204b       ldr        r3, [pc, #0x80] ; literal[0xb2e60]=0x4196a0
+0000000b2dde d21a       subs       r2, r2, r3
+0000000b2de0 71f10001   sbcs       r1, r1, #0
+0000000b2de4 0dd3       blo        #0xb2e02
+0000000b2de6 cde9040c   strd       r0, ip, [sp, #0x10]
+0000000b2dea 1f48       ldr        r0, [pc, #0x7c] ; literal[0xb2e68]=0x446c1812
+0000000b2dec cde90256   strd       r5, r6, [sp, #8]
+0000000b2df0 cde9009a   strd       sb, sl, [sp]
+0000000b2df4 41f21311   movw       r1, #0x1113
+0000000b2df8 4246       mov        r2, r8
+0000000b2dfa 2cf037fd   bl         #0xdf86c
+0000000b2dfe 17f14ab9   b.w        #0x1ca096
+0000000b2e02 1848       ldr        r0, [pc, #0x60] ; literal[0xb2e64]=0x346c1811
+0000000b2e04 1321       movs       r1, #0x13
+0000000b2e06 4246       mov        r2, r8
+0000000b2e08 8de8000e   stm.w      sp, {sb, sl, fp}
+0000000b2e0c 20f11ffd   bl         #0x1d384e
+0000000b2e10 b8f80400   ldrh.w     r0, [r8, #4]
+0000000b2e14 4a46       mov        r2, sb
+0000000b2e16 5346       mov        r3, sl
+0000000b2e18 adf82000   strh.w     r0, [sp, #0x20]
+0000000b2e1c d8f80000   ldr.w      r0, [r8]
+0000000b2e20 0790       str        r0, [sp, #0x1c]
+0000000b2e22 206d       ldr        r0, [r4, #0x50]
+0000000b2e24 cdf800b0   str.w      fp, [sp]
+0000000b2e28 07a9       add        r1, sp, #0x1c
+0000000b2e2a 00f053fa   bl         #0xb32d4
+0000000b2e2e a06d       ldr        r0, [r4, #0x58]
+0000000b2e30 1249       ldr        r1, [pc, #0x48] ; literal[0xb2e7c]=0x200cc040
+0000000b2e32 20f1e5fc   bl         #0x1d3800
+0000000b2e36 08b1       cbz        r0, #0xb2e3c
+0000000b2e38 00f024f8   bl         #0xb2e84
+0000000b2e3c 9020       movs       r0, #0x90
+0000000b2e3e 26f02bf9   bl         #0xd9098
+0000000b2e42 0028       cmp        r0, #0
+0000000b2e44 dbd1       bne        #0xb2dfe
+0000000b2e46 9020       movs       r0, #0x90
+0000000b2e48 c821       movs       r1, #0xc8
+0000000b2e4a 25f0d9ff   bl         #0xd8e00
+0000000b2e4e d6e7       b          #0xb2dfe
+0000000b2e50 074c       ldr        r4, [pc, #0x1c] ; literal[0xb2e70]=0x6c180d
+0000000b2e52 16f1ebfe   bl         #0x1c9c2c
+0000000b2e56 0a48       ldr        r0, [pc, #0x28] ; literal[0xb2e80]=0x250cea
+0000000b2e58 19f1e2fc   bl         #0x1cc820
+
+## rkof 0xb32d4..0xb334c: Window record matching uses three bytes from peer key
+sha256 87cda103296255fc1d68808c83e7c7d1a156a5c8f874312259d54228cb72104e
+0000000b32d4 f0b5       push       {r4, r5, r6, r7, lr}
+0000000b32d6 03af       add        r7, sp, #0xc
+0000000b32d8 2de9000f   push.w     {r8, sb, sl, fp}
+0000000b32dc 8bb0       sub        sp, #0x2c
+0000000b32de 0446       mov        r4, r0
+0000000b32e0 407a       ldrb       r0, [r0, #9]
+0000000b32e2 9a46       mov        sl, r3
+0000000b32e4 9346       mov        fp, r2
+0000000b32e6 8846       mov        r8, r1
+0000000b32e8 01f10309   add.w      sb, r1, #3
+0000000b32ec 0025       movs       r5, #0
+0000000b32ee 0d26       movs       r6, #0xd
+0000000b32f0 0590       str        r0, [sp, #0x14]
+0000000b32f2 04f10800   add.w      r0, r4, #8
+0000000b32f6 0390       str        r0, [sp, #0xc]
+0000000b32f8 b868       ldr        r0, [r7, #8]
+0000000b32fa 0490       str        r0, [sp, #0x10]
+0000000b32fc 0598       ldr        r0, [sp, #0x14]
+0000000b32fe 8542       cmp        r5, r0
+0000000b3300 2bd0       beq        #0xb335a
+0000000b3302 6068       ldr        r0, [r4, #4]
+0000000b3304 0322       movs       r2, #3
+0000000b3306 05fb0601   mla        r1, r5, r6, r0
+0000000b330a 4846       mov        r0, sb
+0000000b330c 65f78cff   bl         #0x19228
+0000000b3310 08b1       cbz        r0, #0xb3316
+0000000b3312 0135       adds       r5, #1
+0000000b3314 f2e7       b          #0xb32fc
+0000000b3316 6068       ldr        r0, [r4, #4]
+0000000b3318 0d21       movs       r1, #0xd
+0000000b331a 05fb0100   mla        r0, r5, r1, r0
+0000000b331e d0f80310   ldr.w      r1, [r0, #3]
+0000000b3322 d0f80720   ldr.w      r2, [r0, #7]
+0000000b3326 82ea0a02   eor.w      r2, r2, sl
+0000000b332a 81ea0b01   eor.w      r1, r1, fp
+0000000b332e 1143       orrs       r1, r2
+0000000b3330 0cd1       bne        #0xb334c
+0000000b3332 b0f80b00   ldrh.w     r0, [r0, #0xb]
+0000000b3336 0499       ldr        r1, [sp, #0x10]
+0000000b3338 8842       cmp        r0, r1
+0000000b333a 07d1       bne        #0xb334c
+0000000b333c 6148       ldr        r0, [pc, #0x184] ; literal[0xb34c4]=0x3aac504
+0000000b333e 0bb0       add        sp, #0x2c
+0000000b3340 bde8000f   pop.w      {r8, sb, sl, fp}
+0000000b3344 bde8f040   pop.w      {r4, r5, r6, r7, lr}
+0000000b3348 2cf070ba   b.w        #0xdf82c
+
+## rkof 0xb33ee..0xb343e: Window record stores key3, first value64, duration16 and invokes persistence
+sha256 1ad2add1598c065df1c08965c632fa3454e2444b273ef4aca7ebcd8a73b577b4
+0000000b33ee 0d20       movs       r0, #0xd
+0000000b33f0 6268       ldr        r2, [r4, #4]
+0000000b33f2 b9f80030   ldrh.w     r3, [sb]
+0000000b33f6 ddf80880   ldr.w      r8, [sp, #8]
+0000000b33fa ddf810a0   ldr.w      sl, [sp, #0x10]
+0000000b33fe 06fb00f1   mul        r1, r6, r0
+0000000b3402 5352       strh       r3, [r2, r1]
+0000000b3404 16fb0020   smlabb     r0, r6, r0, r2
+0000000b3408 039e       ldr        r6, [sp, #0xc]
+0000000b340a 8422       movs       r2, #0x84
+0000000b340c 99f80210   ldrb.w     r1, [sb, #2]
+0000000b3410 ddf80490   ldr.w      sb, [sp, #4]
+0000000b3414 c0f80780   str.w      r8, [r0, #7]
+0000000b3418 a0f80ba0   strh.w     sl, [r0, #0xb]
+0000000b341c 8170       strb       r1, [r0, #2]
+0000000b341e c0f80390   str.w      sb, [r0, #3]
+0000000b3422 1cf146fa   bl         #0x1cf8b2
+0000000b3426 8b68       ldr        r3, [r1, #8]
+0000000b3428 3146       mov        r1, r6
+0000000b342a 9847       blx        r3
+0000000b342c 607a       ldrb       r0, [r4, #9]
+0000000b342e 8422       movs       r2, #0x84
+0000000b3430 0130       adds       r0, #1
+0000000b3432 6072       strb       r0, [r4, #9]
+0000000b3434 1cf13dfa   bl         #0x1cf8b2
+0000000b3438 8b68       ldr        r3, [r1, #8]
+0000000b343a 3146       mov        r1, r6
+0000000b343c 9847       blx        r3
+
+## rkof 0x181ebe..0x181ef8: Persistent object installation and deocOff load
+sha256 67455eb3e6bc1644bbfaa6cf8cc16ed51f97dd3f90c736b2d02e2c5a8ebab027
+000000181ebe 264d       ldr        r5, [pc, #0x98] ; literal[0x181f58]=0x2010ebe8
+000000181ec0 0830       adds       r0, #8
+000000181ec2 2860       str        r0, [r5]
+000000181ec4 05f10a00   add.w      r0, r5, #0xa
+000000181ec8 6860       str        r0, [r5, #4]
+000000181eca 2448       ldr        r0, [pc, #0x90] ; literal[0x181f5c]=0x232aa4
+000000181ecc 00f10801   add.w      r1, r0, #8
+000000181ed0 4846       mov        r0, sb
+000000181ed2 40f8481f   str        r1, [r0, #0x48]!
+000000181ed6 05f10801   add.w      r1, r5, #8
+000000181eda c5f88c00   str.w      r0, [r5, #0x8c]
+000000181ede 4eaa       add        r2, sp, #0x138
+000000181ee0 67f7dafa   bl         #0xe9498
+000000181ee4 2a7a       ldrb       r2, [r5, #8]
+000000181ee6 e8b3       cbz        r0, #0x181f64
+000000181ee8 012a       cmp        r2, #1
+000000181eea 3bd1       bne        #0x181f64
+000000181eec 4e98       ldr        r0, [sp, #0x138]
+000000181eee 8428       cmp        r0, #0x84
+000000181ef0 3fd0       beq        #0x181f72
+000000181ef2 1b48       ldr        r0, [pc, #0x6c] ; literal[0x181f60]=0x5aac502
+000000181ef4 5df79afc   bl         #0xdf82c
+
+## rkof 0x181f72..0x181f9a: Install window object in charge-policy state
+sha256 0b507dec0189e7118ef961f6280338822004df6c3580d42eb8ec2cd71e7a7637
+000000181f72 ddf8b490   ldr.w      sb, [sp, #0xb4]
+000000181f76 7a21       movs       r1, #0x7a
+000000181f78 0023       movs       r3, #0
+000000181f7a c9f85050   str.w      r5, [sb, #0x50]
+000000181f7e f448       ldr        r0, [pc, #0x3d0] ; literal[0x182350]=0xb2745
+000000181f80 429c       ldr        r4, [sp, #0x108]
+000000181f82 c5f89400   str.w      r0, [r5, #0x94]
+000000181f86 4798       ldr        r0, [sp, #0x11c]
+000000181f88 c9f85440   str.w      r4, [sb, #0x54]
+000000181f8c c9f85800   str.w      r0, [sb, #0x58]
+000000181f90 06f13400   add.w      r0, r6, #0x34
+000000181f94 0026       movs       r6, #0
+000000181f96 c5f89000   str.w      r0, [r5, #0x90]
+
+## rkof 0xe9470..0xe948e: Persistence writer names deocOff
+sha256 042aef177fc61ef139f552ddff609dd41fc9b2f453180e1db753c1dd5a1006e6
+0000000e9470 d0b5       push       {r4, r6, r7, lr}
+0000000e9472 02af       add        r7, sp, #8
+0000000e9474 0b46       mov        r3, r1
+0000000e9476 0748       ldr        r0, [pc, #0x1c] ; literal[0xe9494]=0x250ca1
+0000000e9478 1146       mov        r1, r2
+0000000e947a 1a46       mov        r2, r3
+0000000e947c e4f081fc   bl         #0x1cdd82
+0000000e9480 03d0       beq        #0xe948a
+0000000e9482 0348       ldr        r0, [pc, #0xc] ; literal[0xe9490]=0x258f4b02
+0000000e9484 034a       ldr        r2, [pc, #0xc] ; literal[0xe9494]=0x250ca1
+0000000e9486 e1f031ff   bl         #0x1cb2ec
+0000000e948a e2f0eeb8   b.w        #0x1cb66a
+
+## rkof 0xe9498..0xe94ec: Persistence loader reads 132-byte deocOff data
+sha256 e53d21a5ed04842d57399273a037d1113fd3729fad018adeb4c02926a5096b1f
+0000000e9498 f0b5       push       {r4, r5, r6, r7, lr}
+0000000e949a 03af       add        r7, sp, #0xc
+0000000e949c 2de9c00b   push.w     {r6, r7, r8, sb, fp}
+0000000e94a0 4ff08409   mov.w      sb, #0x84
+0000000e94a4 0191       str        r1, [sp, #4]
+0000000e94a6 1546       mov        r5, r2
+0000000e94a8 8046       mov        r8, r0
+0000000e94aa c2f80090   str.w      sb, [r2]
+0000000e94ae 2946       mov        r1, r5
+0000000e94b0 0f48       ldr        r0, [pc, #0x3c] ; literal[0xe94f0]=0x250ca1
+0000000e94b2 01aa       add        r2, sp, #4
+0000000e94b4 3ef774fb   bl         #0x27ba0
+0000000e94b8 0646       mov        r6, r0
+0000000e94ba 90b1       cbz        r0, #0xe94e2
+0000000e94bc 0b48       ldr        r0, [pc, #0x2c] ; literal[0xe94ec]=0x258f4b01
+0000000e94be 0c4a       ldr        r2, [pc, #0x30] ; literal[0xe94f0]=0x250ca1
+0000000e94c0 0521       movs       r1, #5
+0000000e94c2 e4f0a1f9   bl         #0x1cd808
+0000000e94c6 019c       ldr        r4, [sp, #4]
+0000000e94c8 0021       movs       r1, #0
+0000000e94ca 8422       movs       r2, #0x84
+0000000e94cc e3f083fb   bl         #0x1ccbd6
+0000000e94d0 d8f80000   ldr.w      r0, [r8]
+0000000e94d4 c5f80090   str.w      sb, [r5]
+0000000e94d8 2146       mov        r1, r4
+0000000e94da 8422       movs       r2, #0x84
+0000000e94dc 8368       ldr        r3, [r0, #8]
+0000000e94de 4046       mov        r0, r8
+0000000e94e0 9847       blx        r3
+0000000e94e2 b6fa86f0   clz        r0, r6
+0000000e94e6 4009       lsrs       r0, r0, #5
+0000000e94e8 e3f0c8ba   b.w        #0x1cca7c
+
+## rkof 0xb2848..0xb28c8: Consumer selects window and computes first + duration * 3600
+sha256 8c0c6ef6cb85b725de025925caf32ad4ae092ba24f54d6f7c1f92fae4b42eaa5
+0000000b2848 f0b5       push       {r4, r5, r6, r7, lr}
+0000000b284a 03af       add        r7, sp, #0xc
+0000000b284c 2de9000f   push.w     {r8, sb, sl, fp}
+0000000b2850 89b0       sub        sp, #0x24
+0000000b2852 0446       mov        r4, r0
+0000000b2854 4548       ldr        r0, [pc, #0x114] ; literal[0xb296c]=0x201147dc
+0000000b2856 0790       str        r0, [sp, #0x1c]
+0000000b2858 006d       ldr        r0, [r0, #0x50]
+0000000b285a 30b1       cbz        r0, #0xb286a
+0000000b285c 26f0a4f9   bl         #0xd8ba8
+0000000b2860 18b1       cbz        r0, #0xb286a
+0000000b2862 4348       ldr        r0, [pc, #0x10c] ; literal[0xb2970]=0x20114088
+0000000b2864 90f85a00   ldrb.w     r0, [r0, #0x5a]
+0000000b2868 30b1       cbz        r0, #0xb2878
+0000000b286a 4ff0000b   mov.w      fp, #0
+0000000b286e 0020       movs       r0, #0
+0000000b2870 c4f800b0   str.w      fp, [r4]
+0000000b2874 17f1c7bb   b.w        #0x1ca006
+0000000b2878 0798       ldr        r0, [sp, #0x1c]
+0000000b287a 0594       str        r4, [sp, #0x14]
+0000000b287c d0f85ca0   ldr.w      sl, [r0, #0x5c]
+0000000b2880 baf1000f   cmp.w      sl, #0
+0000000b2884 02d1       bne        #0xb288c
+0000000b2886 26f08ff9   bl         #0xd8ba8
+0000000b288a 8246       mov        sl, r0
+0000000b288c 3949       ldr        r1, [pc, #0xe4] ; literal[0xb2974]=0x2010ebe8
+0000000b288e 487a       ldrb       r0, [r1, #9]
+0000000b2890 0691       str        r1, [sp, #0x18]
+0000000b2892 10b9       cbnz       r0, #0xb289a
+0000000b2894 0023       movs       r3, #0
+0000000b2896 0020       movs       r0, #0
+0000000b2898 0ce0       b          #0xb28b4
+0000000b289a 431e       subs       r3, r0, #1
+0000000b289c 4968       ldr        r1, [r1, #4]
+0000000b289e 0d22       movs       r2, #0xd
+0000000b28a0 d8b2       uxtb       r0, r3
+0000000b28a2 10fb0210   smlabb     r0, r0, r2, r1
+0000000b28a6 d0f80340   ldr.w      r4, [r0, #3]
+0000000b28aa d0f80750   ldr.w      r5, [r0, #7]
+0000000b28ae b0f80b60   ldrh.w     r6, [r0, #0xb]
+0000000b28b2 0120       movs       r0, #1
+0000000b28b4 b1b2       uxth       r1, r6
+0000000b28b6 4ff46162   mov.w      r2, #0xe10
+0000000b28ba 4ff0000b   mov.w      fp, #0
+0000000b28be 5143       muls       r1, r2, r1
+0000000b28c0 14eb0108   adds.w     r8, r4, r1
+0000000b28c4 45f10009   adc        sb, r5, #0
+
+## rkof 0xb28e2..0xb28fe: Consumer compares current clock with window bounds
+sha256 b73ab52575ce0106e8aaa6a31075d1c75c40b61bc601939c96b23c66be87ab4a
+0000000b28e2 baeb0400   subs.w     r0, sl, r4
+0000000b28e6 5146       mov        r1, sl
+0000000b28e8 7beb0500   sbcs.w     r0, fp, r5
+0000000b28ec 18d3       blo        #0xb2920
+0000000b28ee b8eb0100   subs.w     r0, r8, r1
+0000000b28f2 79f10000   sbcs       r0, sb, #0
+0000000b28f6 2ed2       bhs        #0xb2956
+0000000b28f8 0798       ldr        r0, [sp, #0x1c]
+0000000b28fa f1b2       uxtb       r1, r6
+0000000b28fc 006d       ldr        r0, [r0, #0x50]
+
+## rkof 0xb2956..0xb295e: Consumer active-window result
+sha256 a7c1e1125b9a1986ed3d5b820579ac4a40a8d9f0beafad3afa1aa28903011dc0
+0000000b2956 0120       movs       r0, #1
+0000000b2958 059c       ldr        r4, [sp, #0x14]
+0000000b295a 89e7       b          #0xb2870
+0000000b295c 0120       movs       r0, #1
+
+## rkof 0xb2b20..0xb2b6e: Charge-policy output flag cleared while within window
+sha256 017d1089a7d4f52040fb883a343b12080c7f6b38a67a1af4ddb4ac50be337ee7
+0000000b2b20 bcb5       push       {r2, r3, r4, r5, r7, lr}
+0000000b2b22 04af       add        r7, sp, #0x10
+0000000b2b24 0446       mov        r4, r0
+0000000b2b26 1748       ldr        r0, [pc, #0x5c] ; literal[0xb2b84]=0x201147dc
+0000000b2b28 c06c       ldr        r0, [r0, #0x4c]
+0000000b2b2a 90f82e10   ldrb.w     r1, [r0, #0x2e]
+0000000b2b2e 2170       strb       r1, [r4]
+0000000b2b30 fff752fb   bl         #0xb21d8
+0000000b2b34 0020       movs       r0, #0
+0000000b2b36 0190       str        r0, [sp, #4]
+0000000b2b38 01a8       add        r0, sp, #4
+0000000b2b3a fff785fe   bl         #0xb2848
+0000000b2b3e 0c49       ldr        r1, [pc, #0x30] ; literal[0xb2b70]=0x36ee80
+0000000b2b40 019a       ldr        r2, [sp, #4]
+0000000b2b42 02fb01f5   mul        r5, r2, r1
+0000000b2b46 28b1       cbz        r0, #0xb2b54
+0000000b2b48 25b9       cbnz       r5, #0xb2b54
+0000000b2b4a 0020       movs       r0, #0
+0000000b2b4c 2070       strb       r0, [r4]
+0000000b2b4e 0948       ldr        r0, [pc, #0x24] ; literal[0xb2b74]=0x46c1820
+0000000b2b50 2cf06cfe   bl         #0xdf82c
+0000000b2b54 0848       ldr        r0, [pc, #0x20] ; literal[0xb2b78]=0x246c1821
+0000000b2b56 094a       ldr        r2, [pc, #0x24] ; literal[0xb2b7c]=0x6ddd00
+0000000b2b58 1af187fe   bl         #0x1cd86a
+0000000b2b5c 0848       ldr        r0, [pc, #0x20] ; literal[0xb2b80]=0xff922300
+0000000b2b5e 4ef66121   movw       r1, #0xea61
+0000000b2b62 2844       add        r0, r5
+0000000b2b64 8842       cmp        r0, r1
+0000000b2b66 b8bf       it         lt
+0000000b2b68 0020       movlt      r0, #0
+0000000b2b6a 6060       str        r0, [r4, #4]
+0000000b2b6c bcbd       pop        {r2, r3, r4, r5, r7, pc}
+
+## rkof 0xd8ba8..0xd8bd2: Clock helper divides internal timer by one million or uses override
+sha256 213870d9a8dc57776aa9958e74291b80e7470d17c16e9abc5edf7cbd784075bf
+0000000d8ba8 d0b5       push       {r4, r6, r7, lr}
+0000000d8baa 02af       add        r7, sp, #8
+0000000d8bac 0a4c       ldr        r4, [pc, #0x28] ; literal[0xd8bd8]=0x20114ac8
+0000000d8bae e06b       ldr        r0, [r4, #0x3c]
+0000000d8bb0 28b1       cbz        r0, #0xd8bbe
+0000000d8bb2 fff7d3ff   bl         #0xd8b5c
+0000000d8bb6 074a       ldr        r2, [pc, #0x1c] ; literal[0xd8bd4]=0xf4240
+0000000d8bb8 f3f0efff   bl         #0x1ccb9a
+0000000d8bbc 00e0       b          #0xd8bc0
+0000000d8bbe 0020       movs       r0, #0
+0000000d8bc0 216a       ldr        r1, [r4, #0x20]
+0000000d8bc2 064a       ldr        r2, [pc, #0x18] ; literal[0xd8bdc]=0x20114108
+0000000d8bc4 92f85820   ldrb.w     r2, [r2, #0x58]
+0000000d8bc8 002a       cmp        r2, #0
+0000000d8bca 08bf       it         eq
+0000000d8bcc 0146       moveq      r1, r0
+0000000d8bce 0846       mov        r0, r1
+0000000d8bd0 d0bd       pop        {r4, r6, r7, pc}
+
+## rkof 0x1ccb9a..0x1ccba0: 64-bit division adapter supplies denominator high word zero
+sha256 6df1e9b3e5526bed0a9a2a942c38465b601c0c859f5919d0f6155b5f47e4bb0e
+0000001ccb9a 0023       movs       r3, #0
+0000001ccb9c 4df6b4bc   b.w        #0x1a508
+
+## Named strings
+ios_bluetoothd 0xab6187 battery_update_format: Update Battery for "%{public}s" battery, battery level %d, charging = "%s" fully charged = "%{public}s" DEOC charging = "%s" OBC charging = "%s"
+ios_bluetoothd 0xab6218 battery_create_format: Create Battery for "%{public}s" battery, battery level %d, charging = "%{public}s" fully charged = "%{public}s" DEOC charging = "%s" OBC charging = "%s"
+ios_bluetoothd 0xa56e7c DEOC_engaged_name: Dynamic End of Charging Engaged
+ios_bluetoothd 0xa56e9c OBC_engaged_name: Optimized Battery Charging Engaged
+ios_bluetoothd 0xab1c01 opcode_59_sender_name: sendDynamicEndOfChargeMessage: Sending dynamic end of charge Message of length %u to %{private, mask.hash}s
+rkof 0x250ca1 persistent_window_key: deocOff
+
+## Literal words
+rkof 0xe2b30 u32 0xe3595: callback slot 0xe8 Thumb pointer
+rkof 0xe35ac u32 0xe3861: queued worker Thumb pointer
+rkof 0x230118 u32 0x0: subtype table entry 0
+rkof 0x23011c u32 0xb2d25: subtype table entry 1
+rkof 0x230120 u32 0x0: subtype table entry 2
+rkof 0x230124 u32 0x0: subtype table entry 3
+rkof 0x181f5c u32 0x232aa4: persistent vtable base before +8 adjustment
+rkof 0x232ab4 u32 0xe9471: persistent write virtual slot
+rkof 0x232ab8 u32 0xe9499: persistent read virtual slot
+rkof 0xe9494 u32 0x250ca1: deocOff writer literal
+rkof 0xe94f0 u32 0x250ca1: deocOff reader literal
+rkof 0xb2e60 u32 0x4196a0: accepted first-value proximity threshold
+rkof 0xd8bd4 u32 0xf4240: clock conversion divisor
+rkof 0x792c6 u16 0x3b7: AACP dispatch table entry
+rkof 0x79372 u16 0x536: AACP dispatch table entry

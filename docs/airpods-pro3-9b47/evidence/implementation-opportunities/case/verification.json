@@ -1,0 +1,636 @@
+{
+  "schema": 1,
+  "all_passed": true,
+  "verification_scope": "Exact source and bounded byte/string/branch/table anchors, plus pinned current app source. This does not execute firmware or establish physical charge behavior.",
+  "repository_commit_audited": "12c7de6763dfa473e0d0afcce3ba94f385272449",
+  "sources": {
+    "rkof": {
+      "label": "AirPods Pro 3 9B47 earbud RKOF",
+      "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+      "size": 2546848,
+      "file_offset_to_vm": "0x0"
+    },
+    "ios_bluetoothd": {
+      "label": "iOS 27.0.1 (24A446) bluetoothd ARM64e",
+      "sha256": "5b90a9cb1f1b79cbc195476f0eeaecf2c9ffb47a7591465d8952693767cbf377",
+      "size": 13058800,
+      "file_offset_to_vm": "0x100000000 for selected __TEXT regions"
+    }
+  },
+  "counts": {
+    "regions": 31,
+    "region_bytes": 2350,
+    "strings": 6,
+    "words": 15,
+    "app_sources": 10,
+    "checks": 100
+  },
+  "checks": [
+    {
+      "check": "rkof full size",
+      "passed": true,
+      "observed": 2546848,
+      "expected": 2546848
+    },
+    {
+      "check": "rkof full sha256",
+      "passed": true,
+      "observed": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+      "expected": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+    },
+    {
+      "check": "ios_bluetoothd full size",
+      "passed": true,
+      "observed": 13058800,
+      "expected": 13058800
+    },
+    {
+      "check": "ios_bluetoothd full sha256",
+      "passed": true,
+      "observed": "5b90a9cb1f1b79cbc195476f0eeaecf2c9ffb47a7591465d8952693767cbf377",
+      "expected": "5b90a9cb1f1b79cbc195476f0eeaecf2c9ffb47a7591465d8952693767cbf377"
+    },
+    {
+      "check": "ios_bluetoothd region 0x1af470",
+      "passed": true,
+      "observed": "c1dfae6588c7c11ef1961db14a1046278a8010507ef3ead32f9b5664d450eb12",
+      "expected": "c1dfae6588c7c11ef1961db14a1046278a8010507ef3ead32f9b5664d450eb12"
+    },
+    {
+      "check": "ios_bluetoothd region 0x1af5b8",
+      "passed": true,
+      "observed": "d3a8bcc89908b817ca0ef4223bf82e82b2a6972fe1b42a39cf4072a3378dbaac",
+      "expected": "d3a8bcc89908b817ca0ef4223bf82e82b2a6972fe1b42a39cf4072a3378dbaac"
+    },
+    {
+      "check": "ios_bluetoothd region 0x1b5340",
+      "passed": true,
+      "observed": "2bf7416e3ab338d5cd30b81968336557f05d7a4afa2ef37f40375af32aea9d82",
+      "expected": "2bf7416e3ab338d5cd30b81968336557f05d7a4afa2ef37f40375af32aea9d82"
+    },
+    {
+      "check": "ios_bluetoothd region 0x2646e4",
+      "passed": true,
+      "observed": "5cc4af75bc4c772731d35728332dbeef79fccf210c5ffe30645a0975f20a7ffd",
+      "expected": "5cc4af75bc4c772731d35728332dbeef79fccf210c5ffe30645a0975f20a7ffd"
+    },
+    {
+      "check": "rkof region 0x9585a",
+      "passed": true,
+      "observed": "06fa87d6ca8cc38ac089ba5aaa70ec79466c5d4d2ba2904eeb1ca2dea6bde323",
+      "expected": "06fa87d6ca8cc38ac089ba5aaa70ec79466c5d4d2ba2904eeb1ca2dea6bde323"
+    },
+    {
+      "check": "rkof region 0x168f9e",
+      "passed": true,
+      "observed": "982d98f6f8d154f5103c29e3b2474ae428d5f821f8ff77d8f66c6d4933cb3a87",
+      "expected": "982d98f6f8d154f5103c29e3b2474ae428d5f821f8ff77d8f66c6d4933cb3a87"
+    },
+    {
+      "check": "rkof region 0x16906c",
+      "passed": true,
+      "observed": "e843a5a9873914b01ffaaa2e32b2c84c8fe093fc9be71d65be3931393e626159",
+      "expected": "e843a5a9873914b01ffaaa2e32b2c84c8fe093fc9be71d65be3931393e626159"
+    },
+    {
+      "check": "rkof region 0x1cf0e2",
+      "passed": true,
+      "observed": "27c22b6d9dddb25e8459e62bacd106277cad0b73cf15ce038a174502b80b9ea8",
+      "expected": "27c22b6d9dddb25e8459e62bacd106277cad0b73cf15ce038a174502b80b9ea8"
+    },
+    {
+      "check": "rkof region 0x792b2",
+      "passed": true,
+      "observed": "4367cd65d42157672c931a4963fa5935210abd655fd7102a24701f5d2fc01b65",
+      "expected": "4367cd65d42157672c931a4963fa5935210abd655fd7102a24701f5d2fc01b65"
+    },
+    {
+      "check": "rkof region 0x79d2e",
+      "passed": true,
+      "observed": "627410faf89f1ac204d04dc91e574d9516cfa539c6e100a27d124a49349304e0",
+      "expected": "627410faf89f1ac204d04dc91e574d9516cfa539c6e100a27d124a49349304e0"
+    },
+    {
+      "check": "rkof region 0x79f66",
+      "passed": true,
+      "observed": "0880a1c9c7e16772bf3625711a86eae425c86f7da5e29fe2cd71ef6618f5b386",
+      "expected": "0880a1c9c7e16772bf3625711a86eae425c86f7da5e29fe2cd71ef6618f5b386"
+    },
+    {
+      "check": "rkof region 0xe29f2",
+      "passed": true,
+      "observed": "f394b10a171a5c9c503f8957177a0018f3fc84e37101e4faa64d608d0def110f",
+      "expected": "f394b10a171a5c9c503f8957177a0018f3fc84e37101e4faa64d608d0def110f"
+    },
+    {
+      "check": "rkof region 0xe3594",
+      "passed": true,
+      "observed": "199c94e0ed96bdab03e50c26f41f5d8237fab3b7cc8f2ee50f62c10ba16fb275",
+      "expected": "199c94e0ed96bdab03e50c26f41f5d8237fab3b7cc8f2ee50f62c10ba16fb275"
+    },
+    {
+      "check": "rkof region 0x1c8abc",
+      "passed": true,
+      "observed": "45798fcfce5124542624535f28a27c363141dc41e0fdabcd0e1234284349e990",
+      "expected": "45798fcfce5124542624535f28a27c363141dc41e0fdabcd0e1234284349e990"
+    },
+    {
+      "check": "rkof region 0x1c9ce6",
+      "passed": true,
+      "observed": "0f17b9d87f2533ce188314cac985dc8c575bb7dfd5fd549270e1bec4f343449c",
+      "expected": "0f17b9d87f2533ce188314cac985dc8c575bb7dfd5fd549270e1bec4f343449c"
+    },
+    {
+      "check": "rkof region 0x1cf8b2",
+      "passed": true,
+      "observed": "957a5ae054906b6e0dd92648f976cace34db9bed98f0aecba7a7dc35ee3cf98e",
+      "expected": "957a5ae054906b6e0dd92648f976cace34db9bed98f0aecba7a7dc35ee3cf98e"
+    },
+    {
+      "check": "rkof region 0xe3860",
+      "passed": true,
+      "observed": "40666475e0e06643a9ee2bd0f729e4baba2c38a07b1edbf34839f3f268c302ee",
+      "expected": "40666475e0e06643a9ee2bd0f729e4baba2c38a07b1edbf34839f3f268c302ee"
+    },
+    {
+      "check": "rkof region 0xb2cb8",
+      "passed": true,
+      "observed": "ba1b64981acd0c2248e02a4dc8d2daeb74603c1bca4a81292fc81b783d23d1b3",
+      "expected": "ba1b64981acd0c2248e02a4dc8d2daeb74603c1bca4a81292fc81b783d23d1b3"
+    },
+    {
+      "check": "rkof region 0xb2d24",
+      "passed": true,
+      "observed": "10b73c51fc30e5fa4f2c6eff40f6701942472d37d3659af70a4056eb50f6ed51",
+      "expected": "10b73c51fc30e5fa4f2c6eff40f6701942472d37d3659af70a4056eb50f6ed51"
+    },
+    {
+      "check": "rkof region 0xb32d4",
+      "passed": true,
+      "observed": "87cda103296255fc1d68808c83e7c7d1a156a5c8f874312259d54228cb72104e",
+      "expected": "87cda103296255fc1d68808c83e7c7d1a156a5c8f874312259d54228cb72104e"
+    },
+    {
+      "check": "rkof region 0xb33ee",
+      "passed": true,
+      "observed": "1ad2add1598c065df1c08965c632fa3454e2444b273ef4aca7ebcd8a73b577b4",
+      "expected": "1ad2add1598c065df1c08965c632fa3454e2444b273ef4aca7ebcd8a73b577b4"
+    },
+    {
+      "check": "rkof region 0x181ebe",
+      "passed": true,
+      "observed": "67455eb3e6bc1644bbfaa6cf8cc16ed51f97dd3f90c736b2d02e2c5a8ebab027",
+      "expected": "67455eb3e6bc1644bbfaa6cf8cc16ed51f97dd3f90c736b2d02e2c5a8ebab027"
+    },
+    {
+      "check": "rkof region 0x181f72",
+      "passed": true,
+      "observed": "0b507dec0189e7118ef961f6280338822004df6c3580d42eb8ec2cd71e7a7637",
+      "expected": "0b507dec0189e7118ef961f6280338822004df6c3580d42eb8ec2cd71e7a7637"
+    },
+    {
+      "check": "rkof region 0xe9470",
+      "passed": true,
+      "observed": "042aef177fc61ef139f552ddff609dd41fc9b2f453180e1db753c1dd5a1006e6",
+      "expected": "042aef177fc61ef139f552ddff609dd41fc9b2f453180e1db753c1dd5a1006e6"
+    },
+    {
+      "check": "rkof region 0xe9498",
+      "passed": true,
+      "observed": "e53d21a5ed04842d57399273a037d1113fd3729fad018adeb4c02926a5096b1f",
+      "expected": "e53d21a5ed04842d57399273a037d1113fd3729fad018adeb4c02926a5096b1f"
+    },
+    {
+      "check": "rkof region 0xb2848",
+      "passed": true,
+      "observed": "8c0c6ef6cb85b725de025925caf32ad4ae092ba24f54d6f7c1f92fae4b42eaa5",
+      "expected": "8c0c6ef6cb85b725de025925caf32ad4ae092ba24f54d6f7c1f92fae4b42eaa5"
+    },
+    {
+      "check": "rkof region 0xb28e2",
+      "passed": true,
+      "observed": "b73ab52575ce0106e8aaa6a31075d1c75c40b61bc601939c96b23c66be87ab4a",
+      "expected": "b73ab52575ce0106e8aaa6a31075d1c75c40b61bc601939c96b23c66be87ab4a"
+    },
+    {
+      "check": "rkof region 0xb2956",
+      "passed": true,
+      "observed": "a7c1e1125b9a1986ed3d5b820579ac4a40a8d9f0beafad3afa1aa28903011dc0",
+      "expected": "a7c1e1125b9a1986ed3d5b820579ac4a40a8d9f0beafad3afa1aa28903011dc0"
+    },
+    {
+      "check": "rkof region 0xb2b20",
+      "passed": true,
+      "observed": "017d1089a7d4f52040fb883a343b12080c7f6b38a67a1af4ddb4ac50be337ee7",
+      "expected": "017d1089a7d4f52040fb883a343b12080c7f6b38a67a1af4ddb4ac50be337ee7"
+    },
+    {
+      "check": "rkof region 0xd8ba8",
+      "passed": true,
+      "observed": "213870d9a8dc57776aa9958e74291b80e7470d17c16e9abc5edf7cbd784075bf",
+      "expected": "213870d9a8dc57776aa9958e74291b80e7470d17c16e9abc5edf7cbd784075bf"
+    },
+    {
+      "check": "rkof region 0x1ccb9a",
+      "passed": true,
+      "observed": "6df1e9b3e5526bed0a9a2a942c38465b601c0c859f5919d0f6155b5f47e4bb0e",
+      "expected": "6df1e9b3e5526bed0a9a2a942c38465b601c0c859f5919d0f6155b5f47e4bb0e"
+    },
+    {
+      "check": "battery_update_format exact C string",
+      "passed": true,
+      "observed": "557064617465204261747465727920666f722022257b7075626c69637d732220626174746572792c2062617474657279206c6576656c2025642c206368617267696e67203d20222573222066756c6c792063686172676564203d2022257b7075626c69637d73222044454f43206368617267696e67203d2022257322204f4243206368617267696e67203d202225732200",
+      "expected": "557064617465204261747465727920666f722022257b7075626c69637d732220626174746572792c2062617474657279206c6576656c2025642c206368617267696e67203d20222573222066756c6c792063686172676564203d2022257b7075626c69637d73222044454f43206368617267696e67203d2022257322204f4243206368617267696e67203d202225732200"
+    },
+    {
+      "check": "battery_create_format exact C string",
+      "passed": true,
+      "observed": "437265617465204261747465727920666f722022257b7075626c69637d732220626174746572792c2062617474657279206c6576656c2025642c206368617267696e67203d2022257b7075626c69637d73222066756c6c792063686172676564203d2022257b7075626c69637d73222044454f43206368617267696e67203d2022257322204f4243206368617267696e67203d202225732200",
+      "expected": "437265617465204261747465727920666f722022257b7075626c69637d732220626174746572792c2062617474657279206c6576656c2025642c206368617267696e67203d2022257b7075626c69637d73222066756c6c792063686172676564203d2022257b7075626c69637d73222044454f43206368617267696e67203d2022257322204f4243206368617267696e67203d202225732200"
+    },
+    {
+      "check": "DEOC_engaged_name exact C string",
+      "passed": true,
+      "observed": "44796e616d696320456e64206f66204368617267696e6720456e676167656400",
+      "expected": "44796e616d696320456e64206f66204368617267696e6720456e676167656400"
+    },
+    {
+      "check": "OBC_engaged_name exact C string",
+      "passed": true,
+      "observed": "4f7074696d697a65642042617474657279204368617267696e6720456e676167656400",
+      "expected": "4f7074696d697a65642042617474657279204368617267696e6720456e676167656400"
+    },
+    {
+      "check": "opcode_59_sender_name exact C string",
+      "passed": true,
+      "observed": "73656e6444796e616d6963456e644f664368617267654d6573736167653a2053656e64696e672064796e616d696320656e64206f6620636861726765204d657373616765206f66206c656e67746820257520746f20257b707269766174652c206d61736b2e686173687d7300",
+      "expected": "73656e6444796e616d6963456e644f664368617267654d6573736167653a2053656e64696e672064796e616d696320656e64206f6620636861726765204d657373616765206f66206c656e67746820257520746f20257b707269766174652c206d61736b2e686173687d7300"
+    },
+    {
+      "check": "persistent_window_key exact C string",
+      "passed": true,
+      "observed": "64656f634f666600",
+      "expected": "64656f634f666600"
+    },
+    {
+      "check": "callback slot 0xe8 Thumb pointer 0xe2b30",
+      "passed": true,
+      "observed": 931221,
+      "expected": 931221
+    },
+    {
+      "check": "queued worker Thumb pointer 0xe35ac",
+      "passed": true,
+      "observed": 931937,
+      "expected": 931937
+    },
+    {
+      "check": "subtype table entry 0 0x230118",
+      "passed": true,
+      "observed": 0,
+      "expected": 0
+    },
+    {
+      "check": "subtype table entry 1 0x23011c",
+      "passed": true,
+      "observed": 732453,
+      "expected": 732453
+    },
+    {
+      "check": "subtype table entry 2 0x230120",
+      "passed": true,
+      "observed": 0,
+      "expected": 0
+    },
+    {
+      "check": "subtype table entry 3 0x230124",
+      "passed": true,
+      "observed": 0,
+      "expected": 0
+    },
+    {
+      "check": "persistent vtable base before +8 adjustment 0x181f5c",
+      "passed": true,
+      "observed": 2304676,
+      "expected": 2304676
+    },
+    {
+      "check": "persistent write virtual slot 0x232ab4",
+      "passed": true,
+      "observed": 955505,
+      "expected": 955505
+    },
+    {
+      "check": "persistent read virtual slot 0x232ab8",
+      "passed": true,
+      "observed": 955545,
+      "expected": 955545
+    },
+    {
+      "check": "deocOff writer literal 0xe9494",
+      "passed": true,
+      "observed": 2428065,
+      "expected": 2428065
+    },
+    {
+      "check": "deocOff reader literal 0xe94f0",
+      "passed": true,
+      "observed": 2428065,
+      "expected": 2428065
+    },
+    {
+      "check": "accepted first-value proximity threshold 0xb2e60",
+      "passed": true,
+      "observed": 4298400,
+      "expected": 4298400
+    },
+    {
+      "check": "clock conversion divisor 0xd8bd4",
+      "passed": true,
+      "observed": 1000000,
+      "expected": 1000000
+    },
+    {
+      "check": "AACP dispatch table entry 0x792c6",
+      "passed": true,
+      "observed": 951,
+      "expected": 951
+    },
+    {
+      "check": "AACP dispatch table entry 0x79372",
+      "passed": true,
+      "observed": 1334,
+      "expected": 1334
+    },
+    {
+      "check": "firmware opcode 0x3 dispatch target",
+      "passed": true,
+      "observed": "0x79a30",
+      "expected": "0x79a30"
+    },
+    {
+      "check": "firmware opcode 0x59 dispatch target",
+      "passed": true,
+      "observed": "0x79d2e",
+      "expected": "0x79d2e"
+    },
+    {
+      "check": "firmware BL 0xe35a6",
+      "passed": true,
+      "observed": "0x9d910",
+      "expected": "0x9d910"
+    },
+    {
+      "check": "firmware BL 0xe386a",
+      "passed": true,
+      "observed": "0xb2cb8",
+      "expected": "0xb2cb8"
+    },
+    {
+      "check": "firmware BL 0xb2e2a",
+      "passed": true,
+      "observed": "0xb32d4",
+      "expected": "0xb32d4"
+    },
+    {
+      "check": "firmware BL 0xb2b3a",
+      "passed": true,
+      "observed": "0xb2848",
+      "expected": "0xb2848"
+    },
+    {
+      "check": "firmware BL 0x168fc0",
+      "passed": true,
+      "observed": "0x16906c",
+      "expected": "0x16906c"
+    },
+    {
+      "check": "firmware BL 0x16900c",
+      "passed": true,
+      "observed": "0x16906c",
+      "expected": "0x16906c"
+    },
+    {
+      "check": "firmware BL 0x169034",
+      "passed": true,
+      "observed": "0x16906c",
+      "expected": "0x16906c"
+    },
+    {
+      "check": "firmware BL 0x181ee0",
+      "passed": true,
+      "observed": "0xe9498",
+      "expected": "0xe9498"
+    },
+    {
+      "check": "host five-byte loop calls battery updater",
+      "passed": true,
+      "observed": "0x1af3d4",
+      "expected": "0x1af3d4"
+    },
+    {
+      "check": "host CMP status 0x1af498",
+      "passed": true,
+      "observed": "0x7100055f",
+      "expected": "0x7100055f"
+    },
+    {
+      "check": "host CMP status 0x1af4a8",
+      "passed": true,
+      "observed": "0x7100015f",
+      "expected": "0x7100015f"
+    },
+    {
+      "check": "host CMP status 0x1af4b4",
+      "passed": true,
+      "observed": "0x7100155f",
+      "expected": "0x7100155f"
+    },
+    {
+      "check": "host CMP status 0x1af4c0",
+      "passed": true,
+      "observed": "0x7100195f",
+      "expected": "0x7100195f"
+    },
+    {
+      "check": "host CMP status 0x1af5cc",
+      "passed": true,
+      "observed": "0x7100055f",
+      "expected": "0x7100055f"
+    },
+    {
+      "check": "host CMP status 0x1af5dc",
+      "passed": true,
+      "observed": "0x7100015f",
+      "expected": "0x7100015f"
+    },
+    {
+      "check": "host CMP status 0x1af5e8",
+      "passed": true,
+      "observed": "0x7100155f",
+      "expected": "0x7100155f"
+    },
+    {
+      "check": "host CMP status 0x1af5f4",
+      "passed": true,
+      "observed": "0x7100195f",
+      "expected": "0x7100195f"
+    },
+    {
+      "check": "host record status loads byte offset three into w10 from x19",
+      "passed": true,
+      "observed": "0x39400e6a",
+      "expected": "0x39400e6a"
+    },
+    {
+      "check": "firmware immediate instruction 0x16909e",
+      "passed": true,
+      "observed": "0625",
+      "expected": "0625"
+    },
+    {
+      "check": "firmware immediate instruction 0x1690a4",
+      "passed": true,
+      "observed": "0525",
+      "expected": "0525"
+    },
+    {
+      "check": "firmware immediate instruction 0x9586c",
+      "passed": true,
+      "observed": "0420",
+      "expected": "0420"
+    },
+    {
+      "check": "firmware immediate instruction 0xb2d3e",
+      "passed": true,
+      "observed": "102a",
+      "expected": "102a"
+    },
+    {
+      "check": "firmware immediate instruction 0xb2cd6",
+      "passed": true,
+      "observed": "042c",
+      "expected": "042c"
+    },
+    {
+      "check": "firmware immediate instruction 0xb2ce6",
+      "passed": true,
+      "observed": "012c",
+      "expected": "012c"
+    },
+    {
+      "check": "app source android/README.md",
+      "passed": true,
+      "observed": "a808654e3bef9d4fad55cda04d1355fbb4f25287a2fd582542ee8779d1572050",
+      "expected": "a808654e3bef9d4fad55cda04d1355fbb4f25287a2fd582542ee8779d1572050"
+    },
+    {
+      "check": "app source android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/packet/BatteryInfoPacket.kt",
+      "passed": true,
+      "observed": "74144d897972d169d7a96d74fc666069b9999fa1229d0829d1c7c4fb266fa8d7",
+      "expected": "74144d897972d169d7a96d74fc666069b9999fa1229d0829d1c7c4fb266fa8d7"
+    },
+    {
+      "check": "app source android/core/src/main/kotlin/me/kavishdevar/librepods/core/devices/Types.kt",
+      "passed": true,
+      "observed": "365239e5390b1f0ae36ccde690cf7e700053249d8711281fdf72a13234f901c1",
+      "expected": "365239e5390b1f0ae36ccde690cf7e700053249d8711281fdf72a13234f901c1"
+    },
+    {
+      "check": "app source android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/types/Opcodes.kt",
+      "passed": true,
+      "observed": "8a3762da1600336ae9efba716f4c2380aa63f7530991035ea8e449d26f23f2e7",
+      "expected": "8a3762da1600336ae9efba716f4c2380aa63f7530991035ea8e449d26f23f2e7"
+    },
+    {
+      "check": "app source android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/types/ControlCommand.kt",
+      "passed": true,
+      "observed": "7147ccc651bce9328184220ba29735c2d4ce91911d39d64069ce8491b98961f9",
+      "expected": "7147ccc651bce9328184220ba29735c2d4ce91911d39d64069ce8491b98961f9"
+    },
+    {
+      "check": "app source android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/AACPManager.kt",
+      "passed": true,
+      "observed": "b410dd2507ae31275abfd4c08ad71e9b295c085170baff3f200b49873288a3ae",
+      "expected": "b410dd2507ae31275abfd4c08ad71e9b295c085170baff3f200b49873288a3ae"
+    },
+    {
+      "check": "app source android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/MticBatteryHealth.kt",
+      "passed": true,
+      "observed": "f1a9d0798a7df78a45e16398a4450211c6ceabca3624f7d698a335eb8a6a815f",
+      "expected": "f1a9d0798a7df78a45e16398a4450211c6ceabca3624f7d698a335eb8a6a815f"
+    },
+    {
+      "check": "app source android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/ble/CaseBatteryReport.kt",
+      "passed": true,
+      "observed": "f20e39d9fb77478719f92bf3471267c256ed655ce9cc9580c93e6ebb0a43219f",
+      "expected": "f20e39d9fb77478719f92bf3471267c256ed655ce9cc9580c93e6ebb0a43219f"
+    },
+    {
+      "check": "app source android/app/src/main/kotlin/me/kavishdevar/librepods/presentation/navigation/RenderScreenContent.kt",
+      "passed": true,
+      "observed": "024f5c6cf096ceb5632869fcff2764ca069377071518327746db7bf3e14ef679",
+      "expected": "024f5c6cf096ceb5632869fcff2764ca069377071518327746db7bf3e14ef679"
+    },
+    {
+      "check": "app source android/app/src/main/kotlin/me/kavishdevar/librepods/presentation/screens/apple/BatteryHealthScreen.kt",
+      "passed": true,
+      "observed": "b5e1a90e2fa6772f9421f957c458ec4f8c9583c0beb992702d7012e9435a7091",
+      "expected": "b5e1a90e2fa6772f9421f957c458ec4f8c9583c0beb992702d7012e9435a7091"
+    },
+    {
+      "check": "five-byte battery stride",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "battery status at record +3",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "existing unknown fallback",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "existing status 5 generic optimized mapping",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "no status 6 packet mapping at pinned commit",
+      "passed": true,
+      "observed": false,
+      "expected": false
+    },
+    {
+      "check": "no status 0 packet mapping at pinned commit",
+      "passed": true,
+      "observed": false,
+      "expected": false
+    },
+    {
+      "check": "current 0/crash caution exists",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "unknown report may preserve prior value as disconnected",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    }
+  ],
+  "unresolved": [
+    "Opcode 0x59 timestamp epoch and clock setup",
+    "Opcode 0x59 physical effect and interaction with OBC",
+    "A matched Apple host payload writer or capture",
+    "Whether a status-0 observation is valid or follows a device failure in every model/context"
+  ]
+}

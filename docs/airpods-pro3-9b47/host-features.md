@@ -80,6 +80,12 @@ Still unresolved: the stock Camera application's activation transaction,
 camera-specific gesture ownership mask, required session state, and working
 Android camera behavior. Capability ID `0x23` is not a camera activation opcode.
 
+The newer [camera host proof](evidence/implementation-opportunities/camera/FINDINGS.md)
+traces the generic incoming `0x19` route to accessory event 9 and its subscribed
+XPC recipient, and verifies that the audited reverse sender rejects event 9.
+It identifies a concrete [LibrePods camera integration path](implementation-opportunities.md#4-camera-remote-can-reuse-that-owner)
+without claiming the missing native Apple activation sequence.
+
 ## Classified gestures and physical telemetry are separate
 
 ### Button Send Mode: control `0x05`
@@ -127,6 +133,11 @@ zero wire mask through a different caller.
 The API name refers to delegated/classified gesture control in this traced
 path. It does not expose force, capacitive-touch or movement samples. Those
 arrive through the separately configured HID providers described below.
+
+The [firmware consumer follow-up](evidence/implementation-opportunities/gestures/FINDINGS.md)
+establishes all six mask bits, per-peer ownership, native media/call dispatch
+bypass and the secondary double/triple suppression caused by single-press
+delegation. The separate swipe-family path remains a distinct qualification.
 
 ## Provider publication, Fast Connect and the input gate
 

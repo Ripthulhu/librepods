@@ -1,0 +1,344 @@
+CURRENT APP AUDIT
+Repository commit 12c7de6763dfa473e0d0afcce3ba94f385272449
+Historical docs/UPSTREAM is deliberately not the feature inventory.
+
+## android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/packet/BatteryInfoPacket.kt
+22:         fun parse(
+23:             packet: ByteArray,
+24:         ): BatteryInfoPacket {
+25:             require(packet.size >= 7 && packet.take(6) == listOf<Byte>(4, 0, 4, 0, 4, 0)) { "Invalid battery response" }
+26:             val payload = packet.copyOfRange(6, packet.size)
+27:             val batteryCount = payload[0].toInt() and 255
+28:             require(batteryCount > 0 && payload.size == 1 + batteryCount * 5) { "Incomplete battery response" }
+29:             val batteries = mutableSetOf<Battery>()
+30:             val components = mutableSetOf<BatteryComponent>()
+31:             var offset = 1
+32:             for (i in 0 until batteryCount) {
+33:                 val componentByte = payload[offset]
+34:                 val level = payload[offset + 2].toInt() and 255
+35:                 require(level <= 100 || level == 255) { "Invalid battery percentage" }
+36:                 val statusByte = payload[offset + 3].toInt() and 255
+37:                 offset += 5
+38:                 val component = when (componentByte.toInt()) {
+39:                     1, 2, 4, 8 -> BatteryComponent.fromAirPodsByte(componentByte)
+40:                     else -> continue
+41:                 }
+42:                 require(components.add(component)) { "Duplicate battery component" }
+43:                 val status = if (level == 255 || statusByte == 4) BatteryStatus.DISCONNECTED
+44:                     else when (statusByte) {
+45:                         1 -> BatteryStatus.CHARGING
+46:                         5 -> BatteryStatus.OPTIMIZED_CHARGING
+47:                         2 -> BatteryStatus.NOT_CHARGING
+48:                         else -> BatteryStatus.UNKNOWN
+49:                     }
+50:                 batteries.add(Battery(component, if (level == 255) 0 else level, status))
+51:             }
+52: 
+53:             return BatteryInfoPacket(batteries, payload)
+54:         }
+55:     }
+
+## android/core/src/main/kotlin/me/kavishdevar/librepods/core/devices/Types.kt
+35: 
+36: enum class BatteryStatus {
+37:     UNKNOWN, // got this from pro 3 when one of the airpods had crashed and the other was still connected
+38:     CHARGING,
+39:     NOT_CHARGING,
+40:     DISCONNECTED,
+41:     OPTIMIZED_CHARGING;
+42: 
+43:     companion object {
+44:         fun fromAirPodsByte(value: Byte): BatteryStatus {
+45:             return when (value.toInt()) {
+46:                 0 -> UNKNOWN
+47:                 1 -> CHARGING
+48:                 2 -> NOT_CHARGING
+49:                 4 -> DISCONNECTED
+50:                 5 -> OPTIMIZED_CHARGING
+51:                 else -> throw IllegalArgumentException("Unknown battery status value: $value")
+52:             }
+53:         }
+54:     }
+55: }
+56: 
+76: /** Omitted components keep their age; unavailable or unknown reports retain only their last known percentage. */
+77: fun mergeBatteryReports(previous: Set<Battery>, reported: Set<Battery>, retainUnavailable: Boolean = true): Set<Battery> {
+78:     val merged = previous.filter { retainUnavailable || it.isLive() && it.status != BatteryStatus.DISCONNECTED }
+79:         .associateBy { it.component }.toMutableMap()
+80:     for (battery in reported) {
+81:         val old = merged[battery.component]
+82:         merged[battery.component] = if ((!battery.present || battery.status == BatteryStatus.UNKNOWN) &&
+83:             retainUnavailable && old != null && old.status != BatteryStatus.UNKNOWN &&
+84:             old.level in 0..100 && old.observedAt != null)
+85:             old.copy(status = BatteryStatus.DISCONNECTED, present = false) else battery
+86:     }
+87:     return merged.values.toSet()
+88: }
+
+## android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/types/Opcodes.kt
+75:     HEADPHONE_ACCOMMODATION(0x53),
+76:     SET_BAND_EDGES(0x54),
+77:     UNKNOWN_55(0x55),
+78:     USB_SPATIAL_SENSOR_DATA_REQUEST(0x56),
+79:     SLEEP_DETECTION_UPDATE(0x57),
+80:     MICROPHONE_STREAM(0x58),
+81:     DYNAMIC_END_OF_CHARGE(0x59),
+82:     PERSONAL_TRANSLATION(0x60),
+83:     SET_FEATURE_FLAGS(0x62),
+84:     CUSTOM_EQ(0x63),
+
+## android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/types/ControlCommand.kt
+1: package me.kavishdevar.librepods.core.bluetooth.aacp.types
+2: 
+3: data class ControlCommand(
+4:     val identifier: ControlCommandIdentifier, val value: ByteArray
+5: ) {
+6:     override fun equals(other: Any?): Boolean {
+7:         if (this === other) return true
+8:         if (javaClass != other?.javaClass) return false
+9: 
+10:         other as ControlCommand
+11: 
+12:         if (identifier != other.identifier) return false
+13:         if (!value.contentEquals(other.value)) return false
+14: 
+15:         return true
+16:     }
+17: 
+18:     override fun hashCode(): Int {
+19:         var result: Int = identifier.value.toInt()
+20:         result = 31 * result + value.contentHashCode()
+21:         return result
+22:     }
+23: 
+24:     companion object {
+25:         fun fromAACPPayload(data: ByteArray): ControlCommand {
+26:             require(data.size == 5) { "Control command must contain an identifier and four value bytes" }
+27:             val identifier = ControlCommandIdentifier.fromByte(data[0])
+28:                 ?: throw IllegalArgumentException("Unknown ControlCommandIdentifier: ${data[0].toHexString()}")
+29: 
+30:             val value = data.copyOfRange(1, data.size)
+31:             val trimmed = value.dropLastWhile { it == 0x00.toByte() }.toByteArray()
+32:             return ControlCommand(identifier, if (trimmed.isEmpty()) byteArrayOf(0x00) else trimmed)
+33:         }
+34:     }
+35: 
+36:     fun toAACPPayload(): ByteArray {
+37:         require(value.isNotEmpty() && value.size <= 4) { "Control command value must contain one to four bytes" }
+38:         val payload = ByteArray(5)
+39:         payload[0] = this.identifier.value
+40:         System.arraycopy(this.value, 0, payload, 1, this.value.size.coerceAtMost(4))
+41:         return payload
+42:     }
+43: }
+44: 
+45: 
+46: enum class ControlCommandIdentifier(val value: Byte) {
+47:     MIC_MODE(0x01),
+48:     SCAN(0x02),
+49:     RESET(0x03),
+50:     BASIC_DOUBLE_TAP_MODE(0x04),
+51:     BUTTON_SEND_MODE(0x05),
+52:     OWNS_CONNECTION(0x06),
+53:     TAP_INTERVAL(0x07),
+54:     BUD_ROLE(0x08),
+55:     DEBUG_GET_DATA(0x09),
+56:     EAR_DETECTION_CONFIG(0x0A),
+57:     JITTER_BUFFER(0x0B),
+58:     DOUBLE_TAP_MODE(0x0C),
+59:     LISTENING_MODE(0x0D),
+60:     HEART_RATE_MONITOR_1(0x0E),
+61:     HEART_RATE_MONITOR_2(0x0F),
+62:     UNKNOWN10(0x10),
+63:     SWITCH_CONTROL(0x11),
+64:     VOICE_TRIGGER(0x12),
+65:     DOAP_MODE(0x13),
+66:     SINGLE_CLICK_MODE(0x14),
+67:     DOUBLE_CLICK_MODE(0x15),
+68:     CLICK_HOLD_MODE(0x16),
+69:     DOUBLE_CLICK_INTERVAL(0x17),
+70:     CLICK_HOLD_INTERVAL(0x18),
+71:     UNKNOWN19(0x19),
+72:     LISTENING_MODE_CONFIGS(0x1A),
+73:     ONE_BUD_ANC_MODE(0x1B),
+74:     CROWN_ROTATION_DIRECTION(0x1C),
+75:     UNKNOWN1D(0x1D),
+76:     AUTO_ANSWER_MODE(0x1E),
+77:     CHIME_VOLUME(0x1F),
+78:     SMART_ROUTING_MODE(0x20),
+79:     UNKNOWN21(0x21),
+80:     HFP_UPLINK_MODE(0x22),
+81:     VOLUME_SWIPE_INTERVAL(0x23),
+82:     CALL_MANAGEMENT_CONFIG(0x24),
+83:     VOLUME_SWIPE_MODE(0x25),
+84:     ADAPTIVE_VOLUME_CONFIG(0x26),
+85:     SOFTWARE_MUTE_CONFIG(0x27),
+86:     CONVERSATION_DETECT_CONFIG(0x28),
+87:     SSL(0x29),
+88:     UNKNOWN2A(0x2A),
+89:     UNKNOWN2B(0x2B),
+90:     HEARING_AID(0x2C),
+91:     UNKNOWN2D(0x2D),
+92:     AUTO_ANC_STRENGTH(0x2E),
+93:     HPS_GAIN_SWIPE(0x2F),
+94:     HRM_STATE(0x30),
+95:     IN_CASE_TONE_CONFIG(0x31),
+96:     SIRI_MULTITONE_CONFIG(0x32),
+97:     HEARING_ASSIST_CONFIG(0x33),
+98:     ALLOW_OFF_OPTION(0x34),
+99:     SLEEP_DETECTION_CONFIG(0x35),
+100:     ALLOW_AUTO_CONNECT(0x36),
+101:     PPE_TOGGLE_CONFIG(0x37),
+102:     PPE_CAP_LEVEL_CONFIG(0x38),
+103:     RAW_GESTURES_CONFIG(0x39),
+104:     ALLOW_TEMPORARY_MANAGED_PAIRING(0x3A),
+105:     DYNAMIC_END_OF_CHARGE(0x3B),
+106:     SYSTEM_SIRI_MODE(0x3C),
+107:     HEARING_AID_GENERIC(0x3D),
+108:     UPLINK_EQ_BUD(0x3E),
+109:     UPLINK_EQ_SOURCE(0x3F),
+110:     IN_CASE_TONE_VOLUME(0x40),
+
+## android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/MticBatteryHealth.kt
+1: /* SPDX-License-Identifier: GPL-3.0-or-later */
+2: package me.kavishdevar.librepods.core.bluetooth.aacp
+3: 
+4: import java.nio.ByteBuffer
+5: import me.kavishdevar.librepods.core.data.apple.BatteryHealthReading
+6: import me.kavishdevar.librepods.core.data.apple.BatteryHealthTemperature
+7: 
+8: /** The A3064 and A3122 9B47 TMAP schemas. Offsets are relative to the row payload. */
+9: internal enum class MticBatteryHealth(
+10:     val model: String,
+11:     val size: Int,
+12:     private val sideOffset: Int,
+13:     private val cyclesOffset: Int,
+14:     private val capacityOffset: Int,
+15:     private val chargingOffset: Int,
+16:     private val wirelessOffset: Int,
+17:     private val temperatureOffset: Int,
+18: ) {
+19:     CASE("A3122", 962, -1, 0x5d, 0x69, 0x49, 0x51, 0x5f),
+20:     BUD("A3064", 1015, 0x35, 0x85, 0x91, 0x71, 0x79, 0x87),
+21:     BUD_CAPACITY("A3064", 213, 0x35, -1, 0x8d, -1, -1, -1);
+22: 
+23:     fun collect(bytes: ByteBuffer, rowOffset: Int, metrics: LongArray) {
+24:         collectField(bytes, rowOffset, metrics, 0, sideOffset, 1)
+25:         collectField(bytes, rowOffset, metrics, 1, cyclesOffset, 2)
+26:         collectField(bytes, rowOffset, metrics, 2, capacityOffset, 2)
+27:         collectField(bytes, rowOffset, metrics, 3, chargingOffset, 4)
+28:         collectField(bytes, rowOffset, metrics, 4, wirelessOffset, 4)
+29:         if (temperatureOffset >= 0) {
+30:             collectField(bytes, rowOffset, metrics, 5, temperatureOffset, 2)
+31:             collectField(bytes, rowOffset, metrics, 6, temperatureOffset + 2, 2)
+32:             collectField(bytes, rowOffset, metrics, 7, temperatureOffset + 4, 2)
+33:         }
+34:     }
+35: 
+36:     private fun collectField(
+37:         bytes: ByteBuffer, rowOffset: Int, metrics: LongArray, index: Int, fieldOffset: Int, width: Int,
+38:     ) {
+39:         if (fieldOffset < 0) return
+40:         val offset = fieldOffset - rowOffset
+41:         for (byte in maxOf(0, -offset) until minOf(width, bytes.remaining() - offset)) {
+42:             val value = bytes.get(bytes.position() + offset + byte).toLong() and 0xff
+43:             metrics[index] = metrics[index] or (value shl (byte * 8))
+44:         }
+45:     }
+46: 
+47:     fun reading(metrics: LongArray): BatteryHealthReading? {
+48:         val side = metrics[0].toInt().takeIf { sideOffset >= 0 }
+49:         if (side != null && side !in 1..2) return null
+50:         val capacity = metrics[2].toInt().takeIf { it in 1 until 0xffff }
+51:         if (this == BUD_CAPACITY && capacity == null) return null
+52:         return BatteryHealthReading(
+53:             model = model,
+54:             budSide = side,
+55:             cycleCount = metrics[1].toInt().takeIf { cyclesOffset >= 0 && it != 0xffff },
+56:             capacityDeciMah = capacity?.let { if (this == BUD_CAPACITY) it else it * 10 },
+57:             totalChargingSeconds = metrics[3].takeIf { chargingOffset >= 0 && it != 0xffff_ffffL },
+58:             wirelessChargingSeconds = metrics[4].takeIf { wirelessOffset >= 0 && it != 0xffff_ffffL },
+59:             temperature = temperature(metrics),
+60:         )
+61:     }
+62: 
+63:     private fun temperature(metrics: LongArray): BatteryHealthTemperature? {
+64:         if (temperatureOffset < 0) return null
+65:         val maximum = metrics[5].toShort().toInt()
+66:         val average = metrics[6].toShort().toInt()
+67:         val minimum = metrics[7].toShort().toInt()
+68:         if (minimum == Short.MIN_VALUE.toInt() || maximum == Short.MAX_VALUE.toInt() ||
+69:             average !in minimum..maximum) return null
+70:         return BatteryHealthTemperature(minimum, average, maximum)
+71:     }
+72: 
+73:     companion object {
+74:         const val FIELD_COUNT = 8
+75:         const val METADATA_SIZE = 25
+76:         private const val MODEL = 0x20158200
+77:         private const val EVENT = 0x20158201
+78: 
+79:         fun layout(metadata: ByteBuffer, payloadSize: Int): MticBatteryHealth? {
+80:             var model: String? = null
+81:             var event: Int? = null
+82:             repeat(2) {
+83:                 if (metadata.remaining() < 8) return null
+84:                 val type = metadata.int
+85:                 val size = metadata.int
+86:                 if (size !in 0..metadata.remaining()) return null
+87:                 when (type) {
+88:                     MODEL -> {
+89:                         if (size != 5 || model != null) return null
+90:                         val bytes = ByteArray(size).also(metadata::get)
+91:                         model = bytes.toString(Charsets.US_ASCII)
+92:                     }
+93:                     EVENT -> {
+94:                         if (size != 4 || event != null) return null
+95:                         event = metadata.int
+96:                     }
+97:                     else -> return null
+98:                 }
+99:             }
+100:             if (metadata.hasRemaining()) return null
+101:             return when {
+102:                 model == CASE.model && event == 0x00080001 && payloadSize == CASE.size -> CASE
+103:                 model == BUD.model && event == 0x00090000 && payloadSize == BUD.size -> BUD
+104:                 model == BUD_CAPACITY.model && event in setOf(0x00080000, 0x00080001) &&
+105:                     payloadSize == BUD_CAPACITY.size -> BUD_CAPACITY
+106:                 else -> null
+107:             }
+108:         }
+109:     }
+110: }
+
+## android/app/src/main/kotlin/me/kavishdevar/librepods/presentation/navigation/RenderScreenContent.kt
+475:             BLESettingsScreenRoute(
+476:                 viewModel = appSettingsViewModel,
+477:                 navigateBack = navigateBack
+478:             )
+479:         }
+480: 
+481:         is Screen.BatteryHealth -> {
+482:             val device = devices[screen.macAddress] as? AppleDevice ?: return
+483:             val state by device.state.collectAsState()
+484:             val settings by device.settings.collectAsState()
+485:             val connection by device.connectionState.collectAsState()
+486:             val chargeLimit = ControlCommandIdentifier.DYNAMIC_END_OF_CHARGE
+487:             BatteryHealthScreen(health = state.batteryHealth, battery = state.battery, onBack = navigateBack) {
+488:                 ChargingSettings(
+489:                     optimizedCharge = state.effectiveControl(chargeLimit, settings)?.firstOrNull() == 1.toByte(),
+490:                     optimizedChargeEnabled = connection == ConnectionState.CONNECTED,
+491:                     onOptimizedChargeChanged = { device.setControlCommand(chargeLimit, it) },
+492:                     cacheDisconnectedBattery = settings.cacheDisconnectedComponentBattery,
+493:                     onCacheDisconnectedBatteryChanged = { enabled ->
+494:                         device.updateSettings { it.copy(cacheDisconnectedComponentBattery = enabled) }
+495:                     },
+496:                 )
+497:             }
+498:         }
+499: 
+500:         is Screen.HeartRate -> {
+501:             val device = devices[screen.macAddress] as? AppleDevice ?: return
+502:             val factory = createAppleViewModelFactory(device, appDataRepository, recordingRepository, heartRateRepository)
+503:             val appleViewModel: AppleViewModel = viewModel(
+

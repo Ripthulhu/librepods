@@ -17,6 +17,7 @@ documentation does not add a raw-stem feature to the LibrePods application.
 | [Audio telemetry transport](audio-transport.md) | Installed MTIC audio-quality exporter, exact histogram layout, iOS UARP/AACP bridge, captured asset transfers, peer eligibility, and separate legacy/controller diagnostics |
 | [Audio telemetry enablement](audio-enablement.md) | Device ID SDP gate, stream-teardown snapshot trigger, state-dependent MTIC solicitation, and the existing app's unknown-record discard boundary |
 | [Host features](host-features.md) | Camera capability and unresolved activation, Intel/ARM host findings, raw-gesture API behavior, audio-route distinctions and pinned binary evidence |
+| [Implementation opportunities](implementation-opportunities.md) | Current app gaps, selective gesture ownership and native-action suppression, camera integration, charging reasons, temporary charging-window research and logical-service closure |
 | [Evidence files](evidence/README.md) | Redacted machine-readable summaries, trace data, reproducible figure and provenance |
 
 The repository's [AACP opcode index](../opcodes.md) and
@@ -51,6 +52,9 @@ must not be silently replaced with the separate stem layouts documented here.
 | MTIC requests and app retention are separate requirements | Solicitation reconsiders queued metrics in an applicable state; the current battery reader can complete an unknown asset while discarding its audio content |
 | Internal controller statistics have consuming read semantics | ACIB's `0xfe09` returns 74 data bytes then clears 108 state bytes; `0xfe0b` returns a 244-byte ring snapshot and updates pending-count accounting. A compiled AACP tunnel is traced, but its production-related gate and retail acceptance remain unobserved |
 | Camera capability was already advertised | Width-aware capabilities parsing plus named host consumer; activation and Android camera operation remain unresolved |
+| Classified delegation bypasses a native action dispatcher | Six mask bits, per-peer storage, media/call dispatch bypass and single-press takeover's secondary multi-click suppression; separate swipe and context paths prevent a universal side-effect claim |
+| Battery statuses 5 and 6 have separate policy meanings | Pinned host names DEOC and OBC, 9B47 emits both, and current app source treats 6 as unknown; status 0 retains a failure-context ambiguity |
+| Opcode 0x59 has a persistent time-window consumer | Subtype-1 parser and `deocOff` storage are traced; epoch, host payload writer and physical charging effect remain unresolved |
 
 The R014/L015 raw stream averages about 60 reports per second in each continuous category.
 It includes both sensor readings and internal algorithm state. Calling it raw
@@ -131,3 +135,9 @@ The [enablement follow-up](audio-enablement.md) traces the SDP producer gate,
 stream-stop reporting and queue solicitation, and identifies the app retention
 work needed to observe those records.
 No new audio capture or APK build is implied by those findings.
+
+The [implementation follow-up](implementation-opportunities.md) compares these
+protocols with the current app, ranks useful additions and records four new
+source-backed evidence groups. It includes a concrete receive-path gap for
+logical service closure and the shared gesture ownership needed for a camera
+feature.

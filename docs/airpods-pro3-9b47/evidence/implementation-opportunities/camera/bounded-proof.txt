@@ -1,0 +1,688 @@
+# Bounded iOS gesture route: camera investigation
+# SHA-256 5b90a9cb1f1b79cbc195476f0eeaecf2c9ffb47a7591465d8952693767cbf377
+# New pointer-auth/check instructions may display as .byte; no invented decoding.
+
+## AACP opcode switch: VM 0x1002649c0..0x1002649f0, file 0x2649c0
+0001002649c0 76024079   ldrh       w22, [x19]
+0001002649c4 d00a0051   sub        w16, w22, #2
+0001002649c8 1f8a0171   cmp        w16, #0x62
+0001002649cc a80e0054   b.hi       #0x100264ba0
+0001002649d0 1f8a01f1   cmp        x16, #0x62
+0001002649d4 10929f9a   csel       x16, x16, xzr, ls
+0001002649d8 31fbffd0   adrp       x17, #0x1001ca000
+0001002649dc 31f21391   add        x17, x17, #0x4fc
+0001002649e0 307ab0b8   ldrsw      x16, [x17, x16, lsl #2]
+0001002649e4 11000010   adr        x17, #0x1002649e4
+0001002649e8 3002108b   add        x16, x17, x16
+0001002649ec 00021fd6   br         x16
+
+## AACP 0x19 reads gesture and side: VM 0x100264fd8..0x10026500c, file 0x264fd8
+000100264fd8 bf0a0071   cmp        w21, #2
+000100264fdc 49500154   b.ls       #0x1002679e4
+000100264fe0 bf0e0071   cmp        w21, #3
+000100264fe4 405e0154   b.eq       #0x100267bac
+000100264fe8 880b40f9   ldr        x8, [x28, #0x10]
+000100264fec 08a940f9   ldr        x8, [x8, #0x150]
+000100264ff0 a80000b4   cbz        x8, #0x100265004
+000100264ff4 610a4039   ldrb       w1, [x19, #2]
+000100264ff8 620e4039   ldrb       w2, [x19, #3]
+000100264ffc 801f00d1   sub        x0, x28, #7
+000100265000 1f093fd6   blraaz     x8
+000100265004 36038052   mov        w22, #0x19
+000100265008 03ffff17   b          #0x100264c14
+
+## AACP callback table registration: VM 0x1004075d4..0x1004075e0, file 0x4075d4
+0001004075d4 c03c00f0   adrp       x0, #0x100ba2000
+0001004075d8 00600f91   add        x0, x0, #0x3d8
+0001004075dc 4e67f997   bl         #0x100261314
+
+## AACP callback registry store: VM 0x100261368..0x100261370, file 0x261368
+000100261368 e85100f0   adrp       x8, #0x100ca0000
+00010026136c 138d06f9   str        x19, [x8, #0xd18]
+
+## Raw event callback queues two bytes: VM 0x100427c58..0x100427d08, file 0x427c58
+000100427c58 fea7c1da   .byte      0xfe, 0xa7, 0xc1, 0xda
+000100427c5c f657bda9   stp        x22, x21, [sp, #-0x30]!
+000100427c60 f44f01a9   stp        x20, x19, [sp, #0x10]
+000100427c64 fd7b02a9   stp        x29, x30, [sp, #0x20]
+000100427c68 fd830091   add        x29, sp, #0x20
+000100427c6c f30302aa   mov        x19, x2
+000100427c70 f40301aa   mov        x20, x1
+000100427c74 f50300aa   mov        x21, x0
+000100427c78 683f00f0   adrp       x8, #0x100c16000
+000100427c7c 088946f9   ldr        x8, [x8, #0xd10]
+000100427c80 1f0500b1   cmn        x8, #1
+000100427c84 e1030054   b.ne       #0x100427d00
+000100427c88 683f00f0   adrp       x8, #0x100c16000
+000100427c8c 168546f9   ldr        x22, [x8, #0xd08]
+000100427c90 015f8cd2   mov        x1, #0x62f8
+000100427c94 413fbef2   movk       x1, #0xf1fa, lsl #16
+000100427c98 0188c3f2   movk       x1, #0x1c40, lsl #32
+000100427c9c 0121e0f2   movk       x1, #0x108, lsl #48
+000100427ca0 00038052   mov        w0, #0x18
+000100427ca4 303f1394   bl         #0x1008f7964
+000100427ca8 e10300aa   mov        x1, x0
+000100427cac 28008052   mov        w8, #1
+000100427cb0 08100079   strh       w8, [x0, #8]
+000100427cb4 f03b0090   adrp       x16, #0x100ba3000
+000100427cb8 10420291   add        x16, x16, #0x90
+000100427cbc 10420091   add        x16, x16, #0x10
+000100427cc0 f10300aa   mov        x17, x0
+000100427cc4 71d1f0f2   movk       x17, #0x868b, lsl #48
+000100427cc8 300ac1da   pacda      x16, x17
+000100427ccc 100000f9   str        x16, [x0]
+000100427cd0 a80240b9   ldr        w8, [x21]
+000100427cd4 08a000b8   stur       w8, [x0, #0xa]
+000100427cd8 a80a4079   ldrh       w8, [x21, #4]
+000100427cdc 081c0079   strh       w8, [x0, #0xe]
+000100427ce0 14400039   strb       w20, [x0, #0x10]
+000100427ce4 13440039   strb       w19, [x0, #0x11]
+000100427ce8 e00316aa   mov        x0, x22
+000100427cec fd7b42a9   ldp        x29, x30, [sp, #0x20]
+000100427cf0 f44f41a9   ldp        x20, x19, [sp, #0x10]
+000100427cf4 f657c3a8   ldp        x22, x21, [sp], #0x30
+000100427cf8 1f05a0f3   .byte      0x1f, 0x05, 0xa0, 0xf3
+000100427cfc 3e150814   b          #0x10062d1f4
+000100427d00 350e1294   bl         #0x1008ab5d4
+000100427d04 e1ffff17   b          #0x100427c88
+
+## Queued raw event processor: VM 0x10043116c..0x1004311bc, file 0x43116c
+00010043116c fea7c1da   .byte      0xfe, 0xa7, 0xc1, 0xda
+000100431170 f44fbea9   stp        x20, x19, [sp, #-0x20]!
+000100431174 fd7b01a9   stp        x29, x30, [sp, #0x10]
+000100431178 fd430091   add        x29, sp, #0x10
+00010043117c f30300aa   mov        x19, x0
+000100431180 083f00d0   adrp       x8, #0x100c13000
+000100431184 084d41f9   ldr        x8, [x8, #0x298]
+000100431188 1f0500b1   cmn        x8, #1
+00010043118c 41010054   b.ne       #0x1004311b4
+000100431190 083f00d0   adrp       x8, #0x100c13000
+000100431194 004941f9   ldr        x0, [x8, #0x290]
+000100431198 62424039   ldrb       w2, [x19, #0x10]
+00010043119c 63464039   ldrb       w3, [x19, #0x11]
+0001004311a0 612a0091   add        x1, x19, #0xa
+0001004311a4 fd7b41a9   ldp        x29, x30, [sp, #0x10]
+0001004311a8 f44fc2a8   ldp        x20, x19, [sp], #0x20
+0001004311ac 1f02a0f3   .byte      0x1f, 0x02, 0xa0, 0xf3
+0001004311b0 d2c5ff17   b          #0x1004228f8
+0001004311b4 6f11f697   bl         #0x1001b5770
+0001004311b8 f6ffff17   b          #0x100431190
+
+## Resolve device and live AACP connection; platform predicate: VM 0x1004229b8..0x100422a9c, file 0x4229b8
+0001004229b8 883f00b0   adrp       x8, #0x100c13000
+0001004229bc 081d41f9   ldr        x8, [x8, #0x238]
+0001004229c0 1f0500b1   cmn        x8, #1
+0001004229c4 810d0054   b.ne       #0x100422b74
+0001004229c8 883f00b0   adrp       x8, #0x100c13000
+0001004229cc 001941f9   ldr        x0, [x8, #0x230]
+0001004229d0 a80240b9   ldr        w8, [x21]
+0001004229d4 e80300b9   str        w8, [sp]
+0001004229d8 a80a4079   ldrh       w8, [x21, #4]
+0001004229dc e80b0079   strh       w8, [sp, #4]
+0001004229e0 e1030091   mov        x1, sp
+0001004229e4 22008052   mov        w2, #1
+0001004229e8 c39af397   bl         #0x1001094f4
+0001004229ec c00200b4   cbz        x0, #0x100422a44
+0001004229f0 f50300aa   mov        x21, x0
+0001004229f4 ffff01a9   stp        xzr, xzr, [sp, #0x18]
+0001004229f8 e0630091   add        x0, sp, #0x18
+0001004229fc c1a20591   add        x1, x22, #0x168
+000100422a00 3291ef97   bl         #0x100006ec8
+000100422a04 c82655a9   ldp        x8, x9, [x22, #0x150]
+000100422a08 1f0109eb   cmp        x8, x9
+000100422a0c c0000054   b.eq       #0x100422a24
+000100422a10 0a8540f8   ldr        x10, [x8], #8
+000100422a14 4a0140f9   ldr        x10, [x10]
+000100422a18 5f0115eb   cmp        x10, x21
+000100422a1c a0020054   b.eq       #0x100422a70
+000100422a20 faffff17   b          #0x100422a08
+000100422a24 130340f9   ldr        x19, [x24]
+000100422a28 e00313aa   mov        x0, x19
+000100422a2c 01028052   mov        w1, #0x10
+000100422a30 455a1394   bl         #0x1008f9344
+000100422a34 40090035   cbnz       w0, #0x100422b5c
+000100422a38 e0630091   add        x0, sp, #0x18
+000100422a3c 1591ef97   bl         #0x100006e90
+000100422a40 06000014   b          #0x100422a58
+000100422a44 130340f9   ldr        x19, [x24]
+000100422a48 e00313aa   mov        x0, x19
+000100422a4c 01028052   mov        w1, #0x10
+000100422a50 3d5a1394   bl         #0x1008f9344
+000100422a54 a0080035   cbnz       w0, #0x100422b68
+000100422a58 fd7b46a9   ldp        x29, x30, [sp, #0x60]
+000100422a5c f44f45a9   ldp        x20, x19, [sp, #0x50]
+000100422a60 f65744a9   ldp        x22, x21, [sp, #0x40]
+000100422a64 f85f43a9   ldp        x24, x23, [sp, #0x30]
+000100422a68 ffc30191   add        sp, sp, #0x70
+000100422a6c bf0b2055   .byte      0xbf, 0x0b, 0x20, 0x55
+000100422a70 c691ef97   bl         #0x100007188
+000100422a74 100040f9   ldr        x16, [x0]
+000100422a78 f10300aa   mov        x17, x0
+000100422a7c d166fdf2   movk       x17, #0xeb36, lsl #48
+000100422a80 301ac1da   autda      x16, x17
+000100422a84 112e80d2   mov        x17, #0x170
+000100422a88 1002118b   add        x16, x16, x17
+000100422a8c 080240f9   ldr        x8, [x16]
+000100422a90 b0daebf2   movk       x16, #0x5ed5, lsl #48
+000100422a94 10093fd7   blraa      x8, x16
+000100422a98 00fdff34   cbz        w0, #0x100422a38
+
+## Build two-byte raw event and forward: VM 0x100422a9c..0x100422b58, file 0x422a9c
+000100422a9c ff7f00a9   stp        xzr, xzr, [sp]
+000100422aa0 ff0b00f9   str        xzr, [sp, #0x10]
+000100422aa4 812489d2   mov        x1, #0x4924
+000100422aa8 e1eeaef2   movk       x1, #0x7777, lsl #16
+000100422aac 0180c1f2   movk       x1, #0xc00, lsl #32
+000100422ab0 0120e0f2   movk       x1, #0x100, lsl #48
+000100422ab4 20008052   mov        w0, #1
+000100422ab8 ab531394   bl         #0x1008f7964
+000100422abc f60300aa   mov        x22, x0
+000100422ac0 f72340a9   ldp        x23, x8, [sp]
+000100422ac4 020117cb   sub        x2, x8, x23
+000100422ac8 f80300aa   mov        x24, x0
+000100422acc 14170038   strb       w20, [x24], #1
+000100422ad0 e80208cb   sub        x8, x23, x8
+000100422ad4 1420089a   .byte      0x14, 0x20, 0x08, 0x9a
+000100422ad8 e00314aa   mov        x0, x20
+000100422adc e10317aa   mov        x1, x23
+000100422ae0 49571394   bl         #0x1008f8804
+000100422ae4 f40300f9   str        x20, [sp]
+000100422ae8 f80b00f9   str        x24, [sp, #0x10]
+000100422aec e80318aa   mov        x8, x24
+000100422af0 970000b4   cbz        x23, #0x100422b00
+000100422af4 e00317aa   mov        x0, x23
+000100422af8 8b531394   bl         #0x1008f7924
+000100422afc e80b40f9   ldr        x8, [sp, #0x10]
+000100422b00 f80700f9   str        x24, [sp, #8]
+000100422b04 1f0308eb   cmp        x24, x8
+000100422b08 a2030054   b.hs       #0x100422b7c
+000100422b0c d3060039   strb       w19, [x22, #1]
+000100422b10 c00a0091   add        x0, x22, #2
+000100422b14 e00700f9   str        x0, [sp, #8]
+000100422b18 883f00b0   adrp       x8, #0x100c13000
+000100422b1c 081541f9   ldr        x8, [x8, #0x228]
+000100422b20 1f0500b1   cmn        x8, #1
+000100422b24 41030054   b.ne       #0x100422b8c
+000100422b28 883f00b0   adrp       x8, #0x100c13000
+000100422b2c 001141f9   ldr        x0, [x8, #0x220]
+000100422b30 e80b40b9   ldr        w8, [sp, #8]
+000100422b34 e30340f9   ldr        x3, [sp]
+000100422b38 0801034b   sub        w8, w8, w3
+000100422b3c 023d0012   and        w2, w8, #0xffff
+000100422b40 e10315aa   mov        x1, x21
+000100422b44 ba700694   bl         #0x1005bee2c
+000100422b48 e00340f9   ldr        x0, [sp]
+000100422b4c 60f7ffb4   cbz        x0, #0x100422a38
+000100422b50 e00700f9   str        x0, [sp, #8]
+000100422b54 74531394   bl         #0x1008f7924
+
+## Append side byte on growth branch: VM 0x100422b7c..0x100422b8c, file 0x422b7c
+000100422b7c e0030091   mov        x0, sp
+000100422b80 e1bf0091   add        x1, sp, #0x2f
+000100422b84 f241f697   bl         #0x1001b334c
+000100422b88 e3ffff17   b          #0x100422b14
+
+## Platform singleton getter: VM 0x100007188..0x1000071c0, file 0x7188
+000100007188 486100f0   adrp       x8, #0x100c32000
+00010000718c 089943f9   ldr        x8, [x8, #0x730]
+000100007190 1f0500b1   cmn        x8, #1
+000100007194 81000054   b.ne       #0x1000071a4
+000100007198 486100f0   adrp       x8, #0x100c32000
+00010000719c 009543f9   ldr        x0, [x8, #0x728]
+0001000071a0 c0035fd6   ret        
+0001000071a4 fea7c1da   .byte      0xfe, 0xa7, 0xc1, 0xda
+0001000071a8 fd7bbfa9   stp        x29, x30, [sp, #-0x10]!
+0001000071ac fd030091   mov        x29, sp
+0001000071b0 4ac92294   bl         #0x1008b96d8
+0001000071b4 fd7bc1a8   ldp        x29, x30, [sp], #0x10
+0001000071b8 bf00a0f3   .byte      0xbf, 0x00, 0xa0, 0xf3
+0001000071bc f7ffff17   b          #0x100007198
+
+## Platform singleton construction: VM 0x1004ff5c4..0x1004ff604, file 0x4ff5c4
+0001004ff5c4 fea7c1da   .byte      0xfe, 0xa7, 0xc1, 0xda
+0001004ff5c8 f657bda9   stp        x22, x21, [sp, #-0x30]!
+0001004ff5cc f44f01a9   stp        x20, x19, [sp, #0x10]
+0001004ff5d0 fd7b02a9   stp        x29, x30, [sp, #0x20]
+0001004ff5d4 fd830091   add        x29, sp, #0x20
+0001004ff5d8 93e087d2   mov        x19, #0x3f04
+0001004ff5dc 330fa4f2   movk       x19, #0x2079, lsl #16
+0001004ff5e0 1388c3f2   movk       x19, #0x1c40, lsl #32
+0001004ff5e4 1321e0f2   movk       x19, #0x108, lsl #48
+0001004ff5e8 00028052   mov        w0, #0x10
+0001004ff5ec e10313aa   mov        x1, x19
+0001004ff5f0 dde00f94   bl         #0x1008f7964
+0001004ff5f4 f40300aa   mov        x20, x0
+0001004ff5f8 672e0194   bl         #0x10054af94
+0001004ff5fc 883900f0   adrp       x8, #0x100c32000
+0001004ff600 149503f9   str        x20, [x8, #0x728]
+
+## Platform constructor thunk: VM 0x10054af94..0x10054af98, file 0x54af94
+00010054af94 5bd0f117   b          #0x1001bf100
+
+## Platform vtable installation: VM 0x1001bf11c..0x1001bf138, file 0x1bf11c
+0001001bf11c 904f0090   adrp       x16, #0x100baf000
+0001001bf120 10e21891   add        x16, x16, #0x638
+0001001bf124 10420091   add        x16, x16, #0x10
+0001001bf128 f10300aa   mov        x17, x0
+0001001bf12c d166fdf2   movk       x17, #0xeb36, lsl #48
+0001001bf130 300ac1da   pacda      x16, x17
+0001001bf134 100000f9   str        x16, [x0]
+
+## Installed platform gate returns true: VM 0x10003f64c..0x10003f654, file 0x3f64c
+00010003f64c 20008052   mov        w0, #1
+00010003f650 c0035fd6   ret        
+
+## Raw event dispatcher thunk: VM 0x1005bee2c..0x1005bee30, file 0x5bee2c
+0001005bee2c cef4ff17   b          #0x1005bc164
+
+## Listener fanout uses vtable slot 0x68: VM 0x1005bc258..0x1005bc29c, file 0x5bc258
+0001005bc258 f6a343a9   ldp        x22, x8, [sp, #0x38]
+0001005bc25c df0208eb   cmp        x22, x8
+0001005bc260 00020054   b.eq       #0x1005bc2a0
+0001005bc264 c08640f8   ldr        x0, [x22], #8
+0001005bc268 100040f9   ldr        x16, [x0]
+0001005bc26c f10300aa   mov        x17, x0
+0001005bc270 b1c7fcf2   movk       x17, #0xe63d, lsl #48
+0001005bc274 301ac1da   autda      x16, x17
+0001005bc278 088e46f8   ldr        x8, [x16, #0x68]!
+0001005bc27c e10315aa   mov        x1, x21
+0001005bc280 e20314aa   mov        x2, x20
+0001005bc284 e30313aa   mov        x3, x19
+0001005bc288 509ff1f2   movk       x16, #0x8cfa, lsl #48
+0001005bc28c 10093fd7   blraa      x8, x16
+0001005bc290 e82340f9   ldr        x8, [sp, #0x40]
+0001005bc294 df0208eb   cmp        x22, x8
+0001005bc298 61feff54   b.ne       #0x1005bc264
+
+## Monitor listener vtable installation: VM 0x100232f14..0x100232f84, file 0x232f14
+000100232f14 00058052   mov        w0, #0x28
+000100232f18 93121b94   bl         #0x1008f7964
+000100232f1c 08200091   add        x8, x0, #8
+000100232f20 09400091   add        x9, x0, #0x10
+000100232f24 304b00d0   adrp       x16, #0x100b98000
+000100232f28 10020b91   add        x16, x16, #0x2c0
+000100232f2c 10420091   add        x16, x16, #0x10
+000100232f30 f10300aa   mov        x17, x0
+000100232f34 b1c7fcf2   movk       x17, #0xe63d, lsl #48
+000100232f38 300ac1da   pacda      x16, x17
+000100232f3c 100000f9   str        x16, [x0]
+000100232f40 304b00d0   adrp       x16, #0x100b98000
+000100232f44 10020b91   add        x16, x16, #0x2c0
+000100232f48 10420391   add        x16, x16, #0xd0
+000100232f4c f10308aa   mov        x17, x8
+000100232f50 514ef6f2   movk       x17, #0xb272, lsl #48
+000100232f54 300ac1da   pacda      x16, x17
+000100232f58 100400f9   str        x16, [x0, #8]
+000100232f5c 304b00d0   adrp       x16, #0x100b98000
+000100232f60 10020b91   add        x16, x16, #0x2c0
+000100232f64 10020491   add        x16, x16, #0x100
+000100232f68 f10309aa   mov        x17, x9
+000100232f6c f1d6e6f2   movk       x17, #0x36b7, lsl #48
+000100232f70 300ac1da   pacda      x16, x17
+000100232f74 107c01a9   stp        x16, xzr, [x0, #0x10]
+000100232f78 1f800039   strb       wzr, [x0, #0x20]
+000100232f7c 80f200f9   str        x0, [x20, #0x1e0]
+000100232f80 e10313aa   mov        x1, x19
+
+## Monitor subscribes to event manager: VM 0x10023306c..0x10023308c, file 0x23306c
+00010023306c 084f0090   adrp       x8, #0x100c13000
+000100233070 081541f9   ldr        x8, [x8, #0x228]
+000100233074 1f0500b1   cmn        x8, #1
+000100233078 e1030054   b.ne       #0x1002330f4
+00010023307c 084f0090   adrp       x8, #0x100c13000
+000100233080 001141f9   ldr        x0, [x8, #0x220]
+000100233084 e10313aa   mov        x1, x19
+000100233088 09200e94   bl         #0x1005bb0ac
+
+## Register listener in manager list: VM 0x1005bb0ac..0x1005bb124, file 0x5bb0ac
+0001005bb0ac fea7c1da   .byte      0xfe, 0xa7, 0xc1, 0xda
+0001005bb0b0 ff0301d1   sub        sp, sp, #0x40
+0001005bb0b4 f44f02a9   stp        x20, x19, [sp, #0x20]
+0001005bb0b8 fd7b03a9   stp        x29, x30, [sp, #0x30]
+0001005bb0bc fdc30091   add        x29, sp, #0x30
+0001005bb0c0 f40301aa   mov        x20, x1
+0001005bb0c4 f30300aa   mov        x19, x0
+0001005bb0c8 ff0701a9   stp        xzr, x1, [sp, #0x10]
+0001005bb0cc ff0700f9   str        xzr, [sp, #8]
+0001005bb0d0 e0230091   add        x0, sp, #8
+0001005bb0d4 61e20091   add        x1, x19, #0x38
+0001005bb0d8 7c2fe997   bl         #0x100006ec8
+0001005bb0dc e80313aa   mov        x8, x19
+0001005bb0e0 0901cda9   ldp        x9, x0, [x8, #0xd0]!
+0001005bb0e4 3f0100eb   cmp        x9, x0
+0001005bb0e8 00010054   b.eq       #0x1005bb108
+0001005bb0ec 2a0140f9   ldr        x10, [x9]
+0001005bb0f0 5f0114eb   cmp        x10, x20
+0001005bb0f4 a0000054   b.eq       #0x1005bb108
+0001005bb0f8 29210091   add        x9, x9, #8
+0001005bb0fc 3f0100eb   cmp        x9, x0
+0001005bb100 61ffff54   b.ne       #0x1005bb0ec
+0001005bb104 03000014   b          #0x1005bb110
+0001005bb108 3f0100eb   cmp        x9, x0
+0001005bb10c c1000054   b.ne       #0x1005bb124
+0001005bb110 697240f9   ldr        x9, [x19, #0xe0]
+0001005bb114 1f0009eb   cmp        x0, x9
+0001005bb118 22010054   b.hs       #0x1005bb13c
+0001005bb11c 148400f8   str        x20, [x0], #8
+0001005bb120 606e00f9   str        x0, [x19, #0xd8]
+
+## Raw data copied into NSData: VM 0x100235734..0x10023574c, file 0x235734
+000100235734 e84d00f0   adrp       x8, #0x100bf4000
+000100235738 007145f9   ldr        x0, [x8, #0xae0]
+00010023573c 5a0d1b94   bl         #0x1008f8ca4
+000100235740 e303172a   mov        w3, w23
+000100235744 e20315aa   mov        x2, x21
+000100235748 ce421b94   bl         #0x100906280
+
+## Monitor queues each subscriber callback: VM 0x1002357a8..0x100235878, file 0x2357a8
+0001002357a8 004f00f0   adrp       x0, #0x100c18000
+0001002357ac 00600791   add        x0, x0, #0x1d8
+0001002357b0 410f1b94   bl         #0x1008f94b4
+0001002357b4 00e4006f   movi       v0.2d, #0000000000000000
+0001002357b8 e08303ad   stp        q0, q0, [sp, #0x70]
+0001002357bc e08302ad   stp        q0, q0, [sp, #0x50]
+0001002357c0 c80e40f9   ldr        x8, [x22, #0x18]
+0001002357c4 380e1b94   bl         #0x1008f90a4
+0001002357c8 f60300aa   mov        x22, x0
+0001002357cc e2430191   add        x2, sp, #0x50
+0001002357d0 e3830291   add        x3, sp, #0xa0
+0001002357d4 04028052   mov        w4, #0x10
+0001002357d8 e2321b94   bl         #0x100902360
+0001002357dc f70300aa   mov        x23, x0
+0001002357e0 200600b4   cbz        x0, #0x1002358a4
+0001002357e4 e83340f9   ldr        x8, [sp, #0x60]
+0001002357e8 1a0140f9   ldr        x26, [x8]
+0001002357ec fb630091   add        x27, sp, #0x18
+0001002357f0 7c430091   add        x28, x27, #0x10
+0001002357f4 48370090   adrp       x8, #0x10091d000
+0001002357f8 08b946fd   ldr        d8, [x8, #0xd70]
+0001002357fc 134b00d0   adrp       x19, #0x100b97000
+000100235800 73822291   add        x19, x19, #0x8a0
+000100235804 140080d2   mov        x20, #0
+000100235808 e83340f9   ldr        x8, [sp, #0x60]
+00010023580c 080140f9   ldr        x8, [x8]
+000100235810 1f011aeb   cmp        x8, x26
+000100235814 60000054   b.eq       #0x100235820
+000100235818 e00316aa   mov        x0, x22
+00010023581c 560d1b94   bl         #0x1008f8d74
+000100235820 e82f40f9   ldr        x8, [sp, #0x58]
+000100235824 197974f8   ldr        x25, [x8, x20, lsl #3]
+000100235828 e00319aa   mov        x0, x25
+00010023582c 95381b94   bl         #0x100903a80
+000100235830 3d0d1b94   bl         #0x1008f8d24
+000100235834 f80300aa   mov        x24, x0
+000100235838 f04d00f0   adrp       x16, #0x100bf4000
+00010023583c 10be44f9   ldr        x16, [x16, #0x978]
+000100235840 f1031baa   mov        x17, x27
+000100235844 315cedf2   movk       x17, #0x6ae1, lsl #48
+000100235848 300ac1da   pacda      x16, x17
+00010023584c f00f00f9   str        x16, [sp, #0x18]
+000100235850 e81300fd   str        d8, [sp, #0x20]
+000100235854 10000090   adrp       x16, #0x100235000
+000100235858 10122791   add        x16, x16, #0x9c4
+00010023585c 9003c1da   pacia      x16, x28
+000100235860 f0cf02a9   stp        x16, x19, [sp, #0x28]
+000100235864 f9d703a9   stp        x25, x21, [sp, #0x38]
+000100235868 e80b40f9   ldr        x8, [sp, #0x10]
+00010023586c e82700f9   str        x8, [sp, #0x48]
+000100235870 e1630091   add        x1, sp, #0x18
+000100235874 280a1b94   bl         #0x1008f8114
+
+## Queued subscriber callback: VM 0x1002359c4..0x1002359d4, file 0x2359c4
+0001002359c4 080842a9   ldp        x8, x2, [x0, #0x20]
+0001002359c8 031840f9   ldr        x3, [x0, #0x30]
+0001002359cc e00308aa   mov        x0, x8
+0001002359d0 54141b14   b          #0x1008fab20
+
+## Raw gesture callback labels event 9: VM 0x1002337d8..0x100233858, file 0x2337d8
+0001002337d8 fea7c1da   .byte      0xfe, 0xa7, 0xc1, 0xda
+0001002337dc ff0301d1   sub        sp, sp, #0x40
+0001002337e0 f65701a9   stp        x22, x21, [sp, #0x10]
+0001002337e4 f44f02a9   stp        x20, x19, [sp, #0x20]
+0001002337e8 fd7b03a9   stp        x29, x30, [sp, #0x30]
+0001002337ec fdc30091   add        x29, sp, #0x30
+0001002337f0 f30303aa   mov        x19, x3
+0001002337f4 f40300aa   mov        x20, x0
+0001002337f8 ef151b94   bl         #0x1008f8fb4
+0001002337fc e00700f9   str        x0, [sp, #8]
+000100233800 e9151b94   bl         #0x1008f8fa4
+000100233804 f30300aa   mov        x19, x0
+000100233808 801640f9   ldr        x0, [x20, #0x28]
+00010023380c de151b94   bl         #0x1008f8f84
+000100233810 f40300aa   mov        x20, x0
+000100233814 000100b4   cbz        x0, #0x100233834
+000100233818 e80314aa   mov        x8, x20
+00010023381c 090d41f8   ldr        x9, [x8, #0x10]!
+000100233820 e00314aa   mov        x0, x20
+000100233824 21018052   mov        w1, #9
+000100233828 e20740f9   ldr        x2, [sp, #8]
+00010023382c e30313aa   mov        x3, x19
+000100233830 28093fd7   blraa      x9, x8
+000100233834 94151b94   bl         #0x1008f8e84
+000100233838 8b151b94   bl         #0x1008f8e64
+00010023383c e00740f9   ldr        x0, [sp, #8]
+000100233840 fd7b43a9   ldp        x29, x30, [sp, #0x30]
+000100233844 f44f42a9   ldp        x20, x19, [sp, #0x20]
+000100233848 f65741a9   ldp        x22, x21, [sp, #0x10]
+00010023384c ff030191   add        sp, sp, #0x40
+000100233850 df03a0f3   .byte      0xdf, 0x03, 0xa0, 0xf3
+000100233854 78151b14   b          #0x1008f8e34
+
+## Audio event handler property storage: VM 0x100234324..0x100234334, file 0x234324
+000100234324 001440f9   ldr        x0, [x0, #0x28]
+000100234328 c0035fd6   ret        
+00010023432c 03058052   mov        w3, #0x28
+000100234330 6d131b14   b          #0x1008f90e4
+
+## Daemon installs event callback: VM 0x10005edcc..0x10005ee30, file 0x5edcc
+00010005edcc 622e40f9   ldr        x2, [x19, #0x58]
+00010005edd0 e00314aa   mov        x0, x20
+00010005edd4 23bc2294   bl         #0x10090de60
+00010005edd8 a84301d1   sub        x8, x29, #0x50
+00010005eddc b05c00d0   adrp       x16, #0x100bf4000
+00010005ede0 10be44f9   ldr        x16, [x16, #0x978]
+00010005ede4 f10308aa   mov        x17, x8
+00010005ede8 315cedf2   movk       x17, #0x6ae1, lsl #48
+00010005edec 300ac1da   pacda      x16, x17
+00010005edf0 b0031bf8   stur       x16, [x29, #-0x50]
+00010005edf4 e94500f0   adrp       x9, #0x10091d000
+00010005edf8 28b946fd   ldr        d8, [x9, #0xd70]
+00010005edfc a8831bfc   stur       d8, [x29, #-0x48]
+00010005ee00 08410091   add        x8, x8, #0x10
+00010005ee04 f00b00d0   adrp       x16, #0x1001dc000
+00010005ee08 10a21591   add        x16, x16, #0x568
+00010005ee0c 1001c1da   pacia      x16, x8
+00010005ee10 a85900d0   adrp       x8, #0x100b94000
+00010005ee14 08a13491   add        x8, x8, #0xd28
+00010005ee18 b0233ca9   stp        x16, x8, [x29, #-0x40]
+00010005ee1c 6a682294   bl         #0x1008f8fc4
+00010005ee20 f40300aa   mov        x20, x0
+00010005ee24 a04f3da9   stp        x0, x19, [x29, #-0x30]
+00010005ee28 a24301d1   sub        x2, x29, #0x50
+00010005ee2c d5b62294   bl         #0x10090c980
+
+## Daemon subscribers require internalFlags bit 13: VM 0x1001dc5b8..0x1001dc658, file 0x1dc5b8
+0001001dc5b8 c92242a9   ldp        x9, x8, [x22, #0x20]
+0001001dc5bc 0a8d40f9   ldr        x10, [x8, #0x118]
+0001001dc5c0 3f010aeb   cmp        x9, x10
+0001001dc5c4 01060054   b.ne       #0x1001dc684
+0001001dc5c8 00e4006f   movi       v0.2d, #0000000000000000
+0001001dc5cc e00301ad   stp        q0, q0, [sp, #0x20]
+0001001dc5d0 e00300ad   stp        q0, q0, [sp]
+0001001dc5d4 083141f9   ldr        x8, [x8, #0x260]
+0001001dc5d8 b3721c94   bl         #0x1008f90a4
+0001001dc5dc f60300aa   mov        x22, x0
+0001001dc5e0 e2030091   mov        x2, sp
+0001001dc5e4 e3030191   add        x3, sp, #0x40
+0001001dc5e8 04028052   mov        w4, #0x10
+0001001dc5ec 5d971c94   bl         #0x100902360
+0001001dc5f0 800400b4   cbz        x0, #0x1001dc680
+0001001dc5f4 f70300aa   mov        x23, x0
+0001001dc5f8 e80b40f9   ldr        x8, [sp, #0x10]
+0001001dc5fc 1b0140f9   ldr        x27, [x8]
+0001001dc600 1c0080d2   mov        x28, #0
+0001001dc604 e80b40f9   ldr        x8, [sp, #0x10]
+0001001dc608 080140f9   ldr        x8, [x8]
+0001001dc60c 1f011beb   cmp        x8, x27
+0001001dc610 60000054   b.eq       #0x1001dc61c
+0001001dc614 e00316aa   mov        x0, x22
+0001001dc618 d7711c94   bl         #0x1008f8d74
+0001001dc61c e80740f9   ldr        x8, [sp, #8]
+0001001dc620 18797cf8   ldr        x24, [x8, x28, lsl #3]
+0001001dc624 e00318aa   mov        x0, x24
+0001001dc628 268b1c94   bl         #0x1008ff2c0
+0001001dc62c be711c94   bl         #0x1008f8d24
+0001001dc630 f90300aa   mov        x25, x0
+0001001dc634 a3a91c94   bl         #0x100906cc0
+0001001dc638 fa0300aa   mov        x26, x0
+0001001dc63c 26721c94   bl         #0x1008f8ed4
+0001001dc640 da006836   tbz        w26, #0xd, #0x1001dc658
+0001001dc644 e00318aa   mov        x0, x24
+0001001dc648 e20314aa   mov        x2, x20
+0001001dc64c e30313aa   mov        x3, x19
+0001001dc650 e40315aa   mov        x4, x21
+0001001dc654 8bde1c94   bl         #0x100914080
+
+## XPC raw event dictionary and send: VM 0x10021e208..0x10021e2d0, file 0x21e208
+00010021e208 000080d2   mov        x0, #0
+00010021e20c 010080d2   mov        x1, #0
+00010021e210 020080d2   mov        x2, #0
+00010021e214 10701b94   bl         #0x1008fa254
+00010021e218 f50300aa   mov        x21, x0
+00010021e21c e13c00b0   adrp       x1, #0x1009bb000
+00010021e220 217c0891   add        x1, x1, #0x21f
+00010021e224 623d00f0   adrp       x2, #0x1009cd000
+00010021e228 42b42b91   add        x2, x2, #0xaed
+00010021e22c 66701b94   bl         #0x1008fa3c4
+00010021e230 d6000034   cbz        w22, #0x10021e248
+00010021e234 e203162a   mov        w2, w22
+00010021e238 613d00d0   adrp       x1, #0x1009cc000
+00010021e23c 210c0d91   add        x1, x1, #0x343
+00010021e240 e00315aa   mov        x0, x21
+00010021e244 64701b94   bl         #0x1008fa3d4
+00010021e248 e00740f9   ldr        x0, [sp, #8]
+00010021e24c 000300b4   cbz        x0, #0x10021e2ac
+00010021e250 e00740f9   ldr        x0, [sp, #8]
+00010021e254 406b1b94   bl         #0x1008f8f54
+00010021e258 5f6b1b94   bl         #0x1008f8fd4
+00010021e25c f60300aa   mov        x22, x0
+00010021e260 e00740f9   ldr        x0, [sp, #8]
+00010021e264 386b1b94   bl         #0x1008f8f44
+00010021e268 f70300aa   mov        x23, x0
+00010021e26c ad8b1b94   bl         #0x100901120
+00010021e270 c83d0090   adrp       x8, #0x1009d6000
+00010021e274 08a12291   add        x8, x8, #0x8a8
+00010021e278 1f0000f1   cmp        x0, #0
+00010021e27c 1801809a   csel       x24, x8, x0, eq
+00010021e280 e00317aa   mov        x0, x23
+00010021e284 bfa51b94   bl         #0x100907980
+00010021e288 f90300aa   mov        x25, x0
+00010021e28c 0a6b1b94   bl         #0x1008f8eb4
+00010021e290 613d00d0   adrp       x1, #0x1009cc000
+00010021e294 21840d91   add        x1, x1, #0x361
+00010021e298 e00316aa   mov        x0, x22
+00010021e29c e20318aa   mov        x2, x24
+00010021e2a0 e30319aa   mov        x3, x25
+00010021e2a4 34701b94   bl         #0x1008fa374
+00010021e2a8 ff6a1b94   bl         #0x1008f8ea4
+00010021e2ac 613d00f0   adrp       x1, #0x1009cd000
+00010021e2b0 21c82b91   add        x1, x1, #0xaf2
+00010021e2b4 e00315aa   mov        x0, x21
+00010021e2b8 e20314aa   mov        x2, x20
+00010021e2bc 030080d2   mov        x3, #0
+00010021e2c0 69601b94   bl         #0x1008f6464
+00010021e2c4 e00313aa   mov        x0, x19
+00010021e2c8 e20315aa   mov        x2, x21
+00010021e2cc c5821b94   bl         #0x1008fede0
+
+## Outbound event dispatch: VM 0x10022c4ec..0x10022c518, file 0x22c4ec
+00010022c4ec 300b0051   sub        w16, w25, #2
+00010022c4f0 1f3e0071   cmp        w16, #0xf
+00010022c4f4 e8160054   b.hi       #0x10022c7d0
+00010022c4f8 1f3e00f1   cmp        x16, #0xf
+00010022c4fc 10929f9a   csel       x16, x16, xzr, ls
+00010022c500 f1fcffd0   adrp       x17, #0x1001ca000
+00010022c504 31121091   add        x17, x17, #0x404
+00010022c508 307ab0b8   ldrsw      x16, [x17, x16, lsl #2]
+00010022c50c 11000010   adr        x17, #0x10022c50c
+00010022c510 3002108b   add        x16, x17, x16
+00010022c514 00021fd6   br         x16
+
+## Unsupported outbound event result: VM 0x10022c7d0..0x10022c800, file 0x22c7d0
+00010022c7d0 760400b4   cbz        x22, #0x10022c85c
+00010022c7d4 e00319aa   mov        x0, x25
+00010022c7d8 47000094   bl         #0x10022c8f4
+00010022c7dc e00300f9   str        x0, [sp]
+00010022c7e0 213d0090   adrp       x1, #0x1009d0000
+00010022c7e4 21e83a91   add        x1, x1, #0xeba
+00010022c7e8 00468312   mov        w0, #-0x1a31
+00010022c7ec 66241b94   bl         #0x1008f5984
+00010022c7f0 4d311b94   bl         #0x1008f8d24
+00010022c7f4 38311b94   bl         #0x1008f8cd4
+00010022c7f8 17008052   mov        w23, #0
+00010022c7fc c00200f9   str        x0, [x22]
+
+## Selector stub _accessoryRawGestureMessageData:device:: VM 0x1008fab20..0x1008fab38, file 0x8fab20
+0001008fab20 611800d0   adrp       x1, #0x100c08000
+0001008fab24 21b846f9   ldr        x1, [x1, #0xd70]
+0001008fab28 d1170090   adrp       x17, #0x100bf2000
+0001008fab2c 31622491   add        x17, x17, #0x918
+0001008fab30 300240f9   ldr        x16, [x17]
+0001008fab34 110a1fd7   braa       x16, x17
+
+## Selector stub _xpcSendEvent:: VM 0x1008fede0..0x1008fedf8, file 0x8fede0
+0001008fede0 411800f0   adrp       x1, #0x100c09000
+0001008fede4 211047f9   ldr        x1, [x1, #0xe20]
+0001008fede8 b1170090   adrp       x17, #0x100bf2000
+0001008fedec 31622491   add        x17, x17, #0x918
+0001008fedf0 300240f9   ldr        x16, [x17]
+0001008fedf4 110a1fd7   braa       x16, x17
+
+## Selector stub initWithBTStackDevice:error:: VM 0x100906180..0x100906198, file 0x906180
+000100906180 211800b0   adrp       x1, #0x100c0b000
+000100906184 218445f9   ldr        x1, [x1, #0xb08]
+000100906188 71170090   adrp       x17, #0x100bf2000
+00010090618c 31622491   add        x17, x17, #0x918
+000100906190 300240f9   ldr        x16, [x17]
+000100906194 110a1fd7   braa       x16, x17
+
+## Selector stub initWithBytes:length:: VM 0x100906280..0x100906298, file 0x906280
+000100906280 211800b0   adrp       x1, #0x100c0b000
+000100906284 21a445f9   ldr        x1, [x1, #0xb48]
+000100906288 71170090   adrp       x17, #0x100bf2000
+00010090628c 31622491   add        x17, x17, #0x918
+000100906290 300240f9   ldr        x16, [x17]
+000100906294 110a1fd7   braa       x16, x17
+
+## Selector stub activatedController: VM 0x1008ff2c0..0x1008ff2d8, file 0x8ff2c0
+0001008ff2c0 411800d0   adrp       x1, #0x100c09000
+0001008ff2c4 21ac47f9   ldr        x1, [x1, #0xf58]
+0001008ff2c8 911700f0   adrp       x17, #0x100bf2000
+0001008ff2cc 31622491   add        x17, x17, #0x918
+0001008ff2d0 300240f9   ldr        x16, [x17]
+0001008ff2d4 110a1fd7   braa       x16, x17
+
+## Selector stub internalFlags: VM 0x100906cc0..0x100906cd8, file 0x906cc0
+000100906cc0 211800b0   adrp       x1, #0x100c0b000
+000100906cc4 21ec46f9   ldr        x1, [x1, #0xdd8]
+000100906cc8 71170090   adrp       x17, #0x100bf2000
+000100906ccc 31622491   add        x17, x17, #0x918
+000100906cd0 300240f9   ldr        x16, [x17]
+000100906cd4 110a1fd7   braa       x16, x17
+
+## Selector stub setAudioAccessoryEventHandler:: VM 0x10090c980..0x10090c998, file 0x90c980
+00010090c980 011800b0   adrp       x1, #0x100c0d000
+00010090c984 218442f9   ldr        x1, [x1, #0x508]
+00010090c988 311700d0   adrp       x17, #0x100bf2000
+00010090c98c 31622491   add        x17, x17, #0x918
+00010090c990 300240f9   ldr        x16, [x17]
+00010090c994 110a1fd7   braa       x16, x17
+
+## Selector stub xpcReceivedAudioAccessoryEventType:messageData:sourceDevice:: VM 0x100914080..0x100914098, file 0x914080
+000100914080 c11700f0   adrp       x1, #0x100c0f000
+000100914084 216441f9   ldr        x1, [x1, #0x2c8]
+000100914088 f11600d0   adrp       x17, #0x100bf2000
+00010091408c 31622491   add        x17, x17, #0x918
+000100914090 300240f9   ldr        x16, [x17]
+000100914094 110a1fd7   braa       x16, x17
+

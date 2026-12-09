@@ -1,0 +1,350 @@
+### android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/PacketSafety.kt:1-21
+   1 | package me.kavishdevar.librepods.core.bluetooth.aacp
+   2 | 
+   3 | import me.kavishdevar.librepods.core.bluetooth.aacp.packet.AACPPacket
+   4 | import me.kavishdevar.librepods.core.bluetooth.aacp.packet.AACPPacketType
+   5 | import me.kavishdevar.librepods.core.bluetooth.aacp.types.ConnectOpcode
+   6 | 
+   7 | internal fun validRawAacpPacket(data: ByteArray): Boolean = data.size in 6..65_535 &&
+   8 |     data[1] == 0.toByte() && data[3] == 0.toByte() && data[5] == 0.toByte()
+   9 | 
+  10 | internal fun validAacpMessage(data: ByteArray): Boolean = validRawAacpPacket(data) &&
+  11 |     data[0] == 4.toByte() && data[2] == 4.toByte()
+  12 | 
+  13 | /** Captured service-4 ConnectResponse: status zero, version 1.2 or 1.3, eight feature bytes. */
+  14 | fun successfulSettingsConnectResponse(data: ByteArray): Boolean = data.size == 18 &&
+  15 |     data.copyOfRange(0, 8).contentEquals(byteArrayOf(1, 0, 4, 0, 0, 0, 1, 0)) &&
+  16 |     data[8] in byteArrayOf(2, 3) && data[9] == 0.toByte()
+  17 | 
+  18 | fun settingsConnectPacket(): AACPPacket = AACPPacket.createUnknownPacket(
+  19 |     type = AACPPacketType.CONNECT, opcode = ConnectOpcode.SOMETHING,
+  20 |     payload = byteArrayOf(3, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+  21 | )
+
+### android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/AACPManager.kt:213-236
+ 213 |     fun captureAudioSocket(): BluetoothSocket? = socket?.takeIf { pendingConnect?.socket !== it && it.isConnected }
+ 214 |     fun ownsAudioSocket(expected: BluetoothSocket): Boolean =
+ 215 |         socket === expected && pendingConnect?.socket !== expected && expected.isConnected
+ 216 | 
+ 217 |     internal fun captureSettingsSocket(): BluetoothSocket? = settingsStartup?.takeIf {
+ 218 |         it.sent && it.received && ownsAudioSocket(it.socket) && device.state.value.controlSession == it.session
+ 219 |     }?.socket
+ 220 | 
+ 221 |     private fun settingsStartup(expected: BluetoothSocket): SettingsStartup? = synchronized(this) {
+ 222 |         val session = device.state.value.controlSession
+ 223 |         if (!ownsAudioSocket(expected) || session <= 0) return@synchronized null
+ 224 |         settingsStartup?.takeIf { it.socket === expected && it.session == session }
+ 225 |             ?: SettingsStartup(expected, session).also { settingsStartup = it }
+ 226 |     }
+ 227 | 
+ 228 |     private fun settingsReady(expected: BluetoothSocket) = synchronized(this) {
+ 229 |         val startup = settingsStartup(expected) ?: return@synchronized
+ 230 |         startup.received = true
+ 231 |         if (startup.waitFinished) startInitialSettingsRead(startup)
+ 232 |     }
+ 233 | 
+ 234 |     private fun startInitialSettingsRead(startup: SettingsStartup) = synchronized(this) {
+ 235 |         val scope = startup.scope ?: return@synchronized
+ 236 |         if (settingsStartup !== startup || captureSettingsSocket() !== startup.socket ||
+
+### android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/AACPManager.kt:601-635
+ 601 |             scope.launch {
+ 602 |                 Log.i(TAG, "starting to read data...")
+ 603 |                 val buffer = ByteArray(65_535)
+ 604 |                 try {
+ 605 |                 while (this@AACPManager.socket === socket && socket.isConnected) {
+ 606 |                     try {
+ 607 |                         val readStartedAtNanos = SystemClock.elapsedRealtimeNanos()
+ 608 |                         val bytesRead = socket.inputStream.read(buffer)
+ 609 |                         val readAtNanos = SystemClock.elapsedRealtimeNanos()
+ 610 |                         var data: ByteArray
+ 611 |                         if (bytesRead > 0) {
+ 612 |                             if (ownsAudioSocket(socket)) sourceTiming.readReturned(readAtNanos, bytesRead, readStartedAtNanos)
+ 613 |                             data = buffer.copyOfRange(0, bytesRead)
+ 614 |                             try {
+ 615 |                                 processPacket(data, socket, readAtNanos)
+ 616 |                             } catch (e: Exception) {
+ 617 |                                 Log.e(TAG, "Error processing received packet: ${e.javaClass.simpleName}")
+ 618 |                             } finally {
+ 619 |                                 sourceTiming.readProcessed(readAtNanos, SystemClock.elapsedRealtimeNanos())
+ 620 |                             }
+ 621 | 
+ 622 |                         } else if (bytesRead == -1) {
+ 623 |                             Log.i("AirPodsService", "socket closed (bytesRead = -1)")
+ 624 |                             break
+ 625 |                         }
+ 626 |                     } catch (e: Exception) {
+ 627 |                         Log.i(TAG, "Error reading data, we have probably disconnected.")
+ 628 |                         break
+ 629 |                     }
+ 630 |                 }
+ 631 |                 } finally {
+ 632 |                     disconnect(socket, notifyDevice = true, temporaryFirmwareLoss = true)
+ 633 |                 }
+ 634 |             }
+ 635 |         }
+
+### android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/AACPManager.kt:678-700
+ 678 |     fun processPacket(packet: ByteArray, sourceSocket: BluetoothSocket? = captureAudioSocket(), readAtNanos: Long = 0) {
+ 679 |         if (sourceSocket == null || !ownsAudioSocket(sourceSocket)) return
+ 680 |         // A protobuf record can span reads; feed continuation bytes before the AACP header guard.
+ 681 |         val sensors = synchronized(this) {
+ 682 |             if (ownsAudioSocket(sourceSocket)) rtBuddyManager else null
+ 683 |         }
+ 684 |         sensors?.feed(packet, readAtNanos)
+ 685 |         if (successfulSettingsConnectResponse(packet)) {
+ 686 |             settingsReady(sourceSocket)
+ 687 |             return
+ 688 |         }
+ 689 |         if (!validAacpMessage(packet)) {
+ 690 |             Log.w(TAG, "Ignoring malformed AACP message (${packet.size} bytes)")
+ 691 |             return
+ 692 |         }
+ 693 |         val opcode = packet[4]
+ 694 |         if (opcode.toInt() in 0x47..0x4a) publishForTransport(this, sourceSocket, ::captureAudioSocket) {
+ 695 |             firmwareRouteChanged()
+ 696 |             if (opcode.toInt() in 0x47..0x48) {
+ 697 |                 if (updateController.isInitialized()) updateController.value.primaryChanged(sourceSocket)
+ 698 |             } else if (device.metadata.value.model == AirPodsModel.AIRPODS_PRO_3) beginFirmwareSession()
+ 699 |         }
+ 700 |         when (MessageOpcode.fromByte(opcode)) {
+
+### android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/AACPManager.kt:1441-1505
+1441 |     private fun disconnectInternal(expected: BluetoothSocket?, notifyDevice: Boolean = false,
+1442 |         preserveControlState: Boolean = false, hearingRefresh: ControlSessionRefresh? = null,
+1443 |         temporaryFirmwareLoss: Boolean = false): Boolean {
+1444 |         var retiredSensors: RTBuddyManager? = null
+1445 |         val retired = retireForTransport(this, expected, { socket }) {
+1446 |             val preserveNearbyBattery = pendingConnect?.takeIf { it.socket === expected }?.preserveNearbyBattery == true
+1447 |             retiredSensors = rtBuddyManager
+1448 |             if (hearingRefresh == null || hearingRefresh.cancelled) {
+1449 |                 motionOwners.clear()
+1450 |                 motionOwners = MotionOwners()
+1451 |             }
+1452 |             HeadTracking.reset()
+1453 |             resetFirmwareConnection(temporary = temporaryFirmwareLoss)
+1454 |             socket = null
+1455 |             pendingConnect = null
+1456 |             rtBuddyManager = null
+1457 |             settingsStartup = null
+1458 |             microphoneRequested = null
+1459 |             connectionEpoch.incrementAndGet()
+1460 |             device.att.disconnect()
+1461 |             connectionScope?.cancel()
+1462 |             connectionScope = null
+1463 |             controlTimeouts.values.forEach { it.cancel() }
+1464 |             controlTimeouts.clear()
+1465 |             listeningModeWrites.clear()
+1466 |             eqTimeout?.cancel()
+1467 |             eqTimeout = null
+1468 |             device.updateState {
+1469 |                 val knownBatteries = it.battery.filter { battery ->
+1470 |                     battery.level in 0..100 && battery.observedAt != null && battery.observedAt >= 0 &&
+1471 |                         battery.status != BatteryStatus.UNKNOWN
+1472 |                 }
+1473 |                 val retainedBatteries = when {
+1474 |                     preserveNearbyBattery || (preserveControlState && !notifyDevice) -> knownBatteries.toSet()
+1475 |                     device.settings.value.cacheDisconnectedComponentBattery -> knownBatteries.map { battery ->
+1476 |                         battery.copy(status = BatteryStatus.DISCONNECTED, present = false)
+1477 |                     }.toSet()
+1478 |                     else -> emptySet()
+1479 |                 }
+1480 |                 it.copy(battery = retainedBatteries, connectedDevices = emptyList(), capabilities = emptySet(), budRoleRaw = emptyList(), caseInfo = null,
+1481 |                     conversationAwarenessState = 0, conversationAwarenessSequence = 0, lastListeningModeRequest = null,
+1482 |                     quietListeningModeReport = null,
+1483 |                     controlStates = if (preserveControlState)
+1484 |                         it.cachedControlStates(device.settings.value, device.metadata.value.modelNumber) else emptyMap(),
+1485 |                     requestedControls = emptyMap(), liveControlReports = emptySet(), requestedCustomEq = null,
+1486 |                     aacpPackets = emptyList(), liveFirmwareMetadata = null,
+1487 |                     hearingModes = hearingStateAfterRefresh(hearingRefresh), controlSession = 0, accommodationsRequest = accommodationsStateAfterRefresh(hearingRefresh), hearingAidData = byteArrayOf(), transparencyData = byteArrayOf(),
+1488 |                     hearingAidReadStatus = SettingsReadStatus.WAITING, transparencyReadStatus = SettingsReadStatus.WAITING,
+1489 |                     loudSoundReductionReadStatus = SettingsReadStatus.WAITING,
+1490 |                     headTrackingState = BuddyState.INACTIVE, hrmState = BuddyState.INACTIVE, currentHeartRate = null)
+1491 |             }
+1492 |             // The notification belongs to this retirement, before a replacement can be published.
+1493 |             if (notifyDevice) runCatching { device.onAacpDisconnected() }.onFailure {
+1494 |                 Log.w(TAG, "Disconnect notification failed: ${it.javaClass.simpleName}")
+1495 |             }
+1496 |         }
+1497 |         if (!retired) return false
+1498 |         try { expected?.close() } catch (error: Exception) {
+1499 |             Log.e(TAG, "Error closing socket: ${error.javaClass.simpleName}")
+1500 |         }
+1501 |         retiredSensors?.close()
+1502 |         Log.i(TAG, "disconnected")
+1503 |         return true
+1504 |     }
+1505 | 
+
+### android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/SensorFrames.kt:1-32
+   1 | package me.kavishdevar.librepods.core.bluetooth.aacp
+   2 | 
+   3 | /** Reassemble bounded RTBuddy frames before handing their payloads to generated protobuf types. */
+   4 | internal class SensorFrames {
+   5 |     private var carry = byteArrayOf()
+   6 |     fun feed(chunk: ByteArray): List<ByteArray> {
+   7 |         if (chunk.size > 16_384 || carry.size + chunk.size > 32_768) {
+   8 |             carry = byteArrayOf()
+   9 |             return emptyList()
+  10 |         }
+  11 |         val input = carry + chunk
+  12 |         val frames = mutableListOf<ByteArray>()
+  13 |         var cursor = 0
+  14 |         while (input.size - cursor >= PREFIX.size) {
+  15 |             if (!PREFIX.indices.all { input[cursor + it] == PREFIX[it] }) { cursor++; continue }
+  16 |             if (input.size - cursor < 12) break
+  17 |             val length = (input[cursor + 10].toInt() and 255) or ((input[cursor + 11].toInt() and 255) shl 8)
+  18 |             val descriptor = input.copyOfRange(cursor + 6, cursor + 10)
+  19 |             val remote = descriptor.contentEquals(byteArrayOf(0, 8, 0, 0))
+  20 |             if (length > if (remote) 4096 else 16_384) { cursor += PREFIX.size; continue }
+  21 |             val end = cursor + 12 + length
+  22 |             if (end > input.size) break
+  23 |             if (remote || descriptor.contentEquals(byteArrayOf(0, 0, 0x10, 0))) {
+  24 |                 frames += input.copyOfRange(cursor, end)
+  25 |             }
+  26 |             cursor = end
+  27 |         }
+  28 |         carry = input.copyOfRange(cursor, input.size)
+  29 |         return frames
+  30 |     }
+  31 |     companion object { private val PREFIX = byteArrayOf(4, 0, 4, 0, 0x17, 0) }
+  32 | }
+
+### android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/RTBuddyManager.kt:111-147
+ 111 |     fun feed(chunk: ByteArray, readAtNanos: Long = 0) {
+ 112 |         val timing = sourceTiming?.takeIf { readAtNanos > 0 }
+ 113 |         val attemptedAt = if (timing != null) sourceClockNanos.asLong else 0
+ 114 |         timing?.dispatch(readAtNanos, attemptedAt)
+ 115 |         synchronized(this) {
+ 116 |             val enteredAt = if (timing != null) sourceClockNanos.asLong else 0
+ 117 |             timing?.feedEntered(attemptedAt, enteredAt)
+ 118 |             var completed = false
+ 119 |             try {
+ 120 |                 feedLocked(chunk, readAtNanos)
+ 121 |                 completed = true
+ 122 |             } finally {
+ 123 |                 onReadFinished(completed)
+ 124 |                 timing?.feedFinished(enteredAt, sourceClockNanos.asLong)
+ 125 |             }
+ 126 |         }
+ 127 |     }
+ 128 | 
+ 129 |     private fun feedLocked(chunk: ByteArray, readAtNanos: Long) {
+ 130 |         if (closed || !isCurrent()) return
+ 131 |         timed(MotionSourceTiming.Stage.RECONCILE) { reconcileHeadTracking(updateInterval = false) }
+ 132 |         for (frame in timed(MotionSourceTiming.Stage.PARSE) { frames.feed(chunk) }) {
+ 133 |             val packet = try { timed(MotionSourceTiming.Stage.PARSE) { RTBuddyPacket.parse(frame) } }
+ 134 |                 catch (_: Exception) { continue }
+ 135 |             val remote = packet.rtBuddyPayload as? RemoteHidBuddyPayload
+ 136 |             if (remote != null) {
+ 137 |                 if (remoteAllowed()) receiveRemote(remote.data, readAtNanos)
+ 138 |                 continue
+ 139 |             }
+ 140 |             if (remoteAllowed()) continue
+ 141 |             val data = (packet.rtBuddyPayload as? SensorDataWxBuddyPayload)?.data ?: continue
+ 142 |             val batch = timed(MotionSourceTiming.Stage.PARSE) { reports.receive(data, legacyMotion()) }
+ 143 |             if (data.hasStartAck() || data.hasCommandAck() || data.hasServiceSettings())
+ 144 |                 sourceTiming?.motionControlReceived(data, reports.motionService, readAtNanos)
+ 145 |             if (batch.mappingChanged) sourceTiming?.mappingChanged(
+ 146 |                 batch.motionMappingChanged, batch.heartRateMappingChanged, sourceClockNanos.asLong)
+ 147 |             if (batch.motionMappingChanged) {
+
+### android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/RTBuddyManager.kt:248-274
+ 248 |     fun reconcileHeadTracking(updateInterval: Boolean = true): Boolean {
+ 249 |         if (closed || !isCurrent()) return false
+ 250 |         val wanted = motionOwners.wanted()
+ 251 |         // Incoming samples must not turn a failed rate restoration into packet-rate retries.
+ 252 |         if (motionWanted == wanted) {
+ 253 |             if (!updateInterval) return true
+ 254 |             // The first native capability receipt can arrive after this subscription starts.
+ 255 |             if (awaitingDirectedCapability && directedMotionAllowed()) {
+ 256 |                 stopMotion()
+ 257 |                 if (motionLive == null) startMotion()
+ 258 |             }
+ 259 |             return applyMotionInterval()
+ 260 |         }
+ 261 |         motionWanted = wanted
+ 262 |         if (wanted) {
+ 263 |             if (motionStopping) stopMotion()
+ 264 |             motionSince = now()
+ 265 |             lastMotion = 0
+ 266 |             onMotionState(BuddyState.WAITING)
+ 267 |             if (!suspended) startMotion()
+ 268 |         } else {
+ 269 |             stopMotion()
+ 270 |             onMotionState(BuddyState.INACTIVE)
+ 271 |         }
+ 272 |         return true
+ 273 |     }
+ 274 | 
+
+### android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/RTBuddyManager.kt:318-338
+ 318 | 
+ 319 |     private fun startMotion() {
+ 320 |         if (motionLive != null || suspended || !motionWanted || !isCurrent()) return
+ 321 |         if (remoteAllowed()) {
+ 322 |             val service = remoteService
+ 323 |             if (service == null) {
+ 324 |                 if (!remoteRequested) {
+ 325 |                     remoteRequested = sendRaw(RemoteHid.connect(nextSequence()))
+ 326 |                     if (!remoteRequested) { clearMotionRequest(); onMotionState(BuddyState.INACTIVE) }
+ 327 |                 }
+ 328 |                 return
+ 329 |             }
+ 330 |             motionLive = service
+ 331 |             motionRemote = true
+ 332 |             val period = motionIntervalUs ?: 40_000
+ 333 |             if (!sendRaw(RemoteHid.feature(nextSequence(), service, 1, period))) {
+ 334 |                 clearMotionRequest()
+ 335 |                 stopMotion()
+ 336 |                 onMotionState(BuddyState.INACTIVE)
+ 337 |                 return
+ 338 |             }
+
+### android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/RTBuddyManager.kt:389-406
+ 389 | 
+ 390 |     private fun stopMotion(retry: Boolean = false) {
+ 391 |         awaitingDirectedCapability = false
+ 392 |         cancelMotionFifoAck()
+ 393 |         sourceTiming?.motionStopped()
+ 394 |         remoteRequested = false
+ 395 |         val service = motionLive ?: return
+ 396 |         val sent = if (motionRemote) {
+ 397 |             !remoteAllowed() || service != remoteService || sendRaw(RemoteHid.feature(nextSequence(), service, 1, 0))
+ 398 |         } else if (service == (reports.motionService ?: legacyMotion())) {
+ 399 |             val fifo = !motionNative || motionCommand(service, 10, report = 4)
+ 400 |             motionCommand(service, 0) && fifo
+ 401 |         } else true
+ 402 |         motionStopping = !sent
+ 403 |         if (sent) { motionLive = null; motionAppliedIntervalUs = null; stopRetry = false }
+ 404 |         else if (!retry) stopRetry = true
+ 405 |         lastMotion = 0
+ 406 |     }
+
+### android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/packet/AACPPacket.kt:1-25
+   1 | package me.kavishdevar.librepods.core.bluetooth.aacp.packet
+   2 | 
+   3 | import me.kavishdevar.librepods.core.bluetooth.aacp.types.Opcode
+   4 | import me.kavishdevar.librepods.core.devices.PacketDestination
+   5 | 
+   6 | data class AACPPacketType(val value: Byte) {
+   7 |     companion object {
+   8 |         val CONNECT = AACPPacketType(0x00)
+   9 |         val CONNECT_RESPONSE = AACPPacketType(0x01)
+  10 |         val DISCONNECT = AACPPacketType(0x02)
+  11 |         val DISCONNECT_RESPONSE = AACPPacketType(0x03)
+  12 |         val MESSAGE = AACPPacketType(0x04)
+  13 | 
+  14 |         fun fromByte(value: Byte): AACPPacketType {
+  15 |             return when (value) {
+  16 |                 0x00.toByte() -> CONNECT
+  17 |                 0x01.toByte() -> CONNECT_RESPONSE
+  18 |                 0x02.toByte() -> DISCONNECT
+  19 |                 0x03.toByte() -> DISCONNECT_RESPONSE
+  20 |                 0x04.toByte() -> MESSAGE
+  21 |                 else -> AACPPacketType(value)
+  22 |             }
+  23 |         }
+  24 |     }
+  25 | }
+

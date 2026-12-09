@@ -1,0 +1,102 @@
+{
+  "all_passed": true,
+  "rkof_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "bounded_regions": 38,
+  "bounded_firmware_bytes": 2208,
+  "direct_branches": 38,
+  "literal_words": 12,
+  "semantic_anchors": 30,
+  "source_files": 6,
+  "source_commit": "12c7de6763dfa473e0d0afcce3ba94f385272449",
+  "model_scope": "After general consumer selects a nonzero host context and effective mask; separate swipe-family path is not represented by this model",
+  "general_path_model": {
+    "0x0": {
+      "single": "native fallback eligible",
+      "double": "native fallback eligible",
+      "triple": "native fallback eligible",
+      "hold": "native fallback eligible",
+      "up": "native fallback eligible",
+      "down": "native fallback eligible"
+    },
+    "0x1": {
+      "single": "classified callback; bypass native dispatcher",
+      "double": "drop; bypass native dispatcher",
+      "triple": "drop; bypass native dispatcher",
+      "hold": "native fallback eligible",
+      "up": "native fallback eligible",
+      "down": "native fallback eligible"
+    },
+    "0x2": {
+      "single": "native fallback eligible",
+      "double": "classified callback; bypass native dispatcher",
+      "triple": "native fallback eligible",
+      "hold": "native fallback eligible",
+      "up": "native fallback eligible",
+      "down": "native fallback eligible"
+    },
+    "0x4": {
+      "single": "native fallback eligible",
+      "double": "native fallback eligible",
+      "triple": "classified callback; bypass native dispatcher",
+      "hold": "native fallback eligible",
+      "up": "native fallback eligible",
+      "down": "native fallback eligible"
+    },
+    "0x7": {
+      "single": "classified callback; bypass native dispatcher",
+      "double": "classified callback; bypass native dispatcher",
+      "triple": "classified callback; bypass native dispatcher",
+      "hold": "native fallback eligible",
+      "up": "native fallback eligible",
+      "down": "native fallback eligible"
+    },
+    "0x8": {
+      "single": "native fallback eligible",
+      "double": "native fallback eligible",
+      "triple": "native fallback eligible",
+      "hold": "classified callback; bypass native dispatcher",
+      "up": "native fallback eligible",
+      "down": "native fallback eligible"
+    },
+    "0xf": {
+      "single": "classified callback; bypass native dispatcher",
+      "double": "classified callback; bypass native dispatcher",
+      "triple": "classified callback; bypass native dispatcher",
+      "hold": "classified callback; bypass native dispatcher",
+      "up": "native fallback eligible",
+      "down": "native fallback eligible"
+    },
+    "0x10": {
+      "single": "native fallback eligible",
+      "double": "native fallback eligible",
+      "triple": "native fallback eligible",
+      "hold": "native fallback eligible",
+      "up": "classified callback; bypass native dispatcher",
+      "down": "native fallback eligible"
+    },
+    "0x20": {
+      "single": "native fallback eligible",
+      "double": "native fallback eligible",
+      "triple": "native fallback eligible",
+      "hold": "native fallback eligible",
+      "up": "native fallback eligible",
+      "down": "classified callback; bypass native dispatcher"
+    },
+    "0x3f": {
+      "single": "classified callback; bypass native dispatcher",
+      "double": "classified callback; bypass native dispatcher",
+      "triple": "classified callback; bypass native dispatcher",
+      "hold": "classified callback; bypass native dispatcher",
+      "up": "classified callback; bypass native dispatcher",
+      "down": "classified callback; bypass native dispatcher"
+    }
+  },
+  "firmware_executed_or_emulated": false,
+  "device_requests_sent": 0,
+  "live_suppression_capture_performed": false,
+  "limitations": [
+    "No universal absence of other firmware side effects established",
+    "No call or multipoint hardware validation",
+    "No readback protocol or disconnect reset guarantee established"
+  ]
+}

@@ -88,6 +88,14 @@ For this message, marked examples establish `BUD = 01` as left and `02` as right
 
 These are already classified actions. They do not carry continuous force or touch position. The numeric namespace differs from the internal classifier byte in Neo report 01 / relay D1; for example, internal code `3` is an observed hold classification, while AACP event `03` is swipe up.
 
+The later [gesture ownership analysis](evidence/implementation-opportunities/gestures/FINDINGS.md)
+maps all six `0x39` bits and proves a specific native-dispatch bypass. It also
+establishes single-press delegation's secondary double/triple suppression and
+the shared per-host mask across both buds. The separate swipe-family consumer
+and context gates prevent a universal claim that every native action is
+suppressed. See the [implementation follow-up](implementation-opportunities.md)
+for the current app gaps and camera integration contract.
+
 ## Discovery, priming and provider identity
 
 ### Observed Fast Connect and reconnect sequence

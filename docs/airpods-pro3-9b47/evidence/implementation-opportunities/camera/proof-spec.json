@@ -1,0 +1,970 @@
+{
+  "schema": "airpods-camera-host-boundary-v1",
+  "image": {
+    "name": "iOS27.0.1/24A446 bluetoothd",
+    "bytes": 13058800,
+    "sha256": "5b90a9cb1f1b79cbc195476f0eeaecf2c9ffb47a7591465d8952693767cbf377"
+  },
+  "address_space": "Preferred unslid Mach-O VM addresses, mapped with LC_SEGMENT_64.",
+  "scope": "Static generic raw-gesture host route; Apple camera activation remains unresolved.",
+  "regions": [
+    {
+      "label": "AACP opcode switch",
+      "vm_start": "0x1002649c0",
+      "vm_end_exclusive": "0x1002649f0",
+      "file_offset": "0x2649c0",
+      "bytes_hex": "76024079d00a00511f8a0171a80e00541f8a01f110929f9a31fbffd031f21391307ab0b8110000103002108b00021fd6",
+      "sha256": "52944c68f9d214cf1819fdc3f1e58e4956217d7055bacd05c5b305c39ae6c9a8"
+    },
+    {
+      "label": "AACP 0x19 reads gesture and side",
+      "vm_start": "0x100264fd8",
+      "vm_end_exclusive": "0x10026500c",
+      "file_offset": "0x264fd8",
+      "bytes_hex": "bf0a007149500154bf0e0071405e0154880b40f908a940f9a80000b4610a4039620e4039801f00d11f093fd63603805203ffff17",
+      "sha256": "b25fa17471715e7f5501aa8bc0cab8ac4ab8ea29de197b4357908d5cce4d94e7"
+    },
+    {
+      "label": "AACP callback table registration",
+      "vm_start": "0x1004075d4",
+      "vm_end_exclusive": "0x1004075e0",
+      "file_offset": "0x4075d4",
+      "bytes_hex": "c03c00f000600f914e67f997",
+      "sha256": "0ec40f3be4d9fabb7514111b2e00642d0981ab55aff8677cab3f87729c9825b6"
+    },
+    {
+      "label": "AACP callback registry store",
+      "vm_start": "0x100261368",
+      "vm_end_exclusive": "0x100261370",
+      "file_offset": "0x261368",
+      "bytes_hex": "e85100f0138d06f9",
+      "sha256": "66f9b9afb77b644e5802154422fef3e296b7237a8a8cb95142de84c48a6344a0"
+    },
+    {
+      "label": "Raw event callback queues two bytes",
+      "vm_start": "0x100427c58",
+      "vm_end_exclusive": "0x100427d08",
+      "file_offset": "0x427c58",
+      "bytes_hex": "fea7c1daf657bda9f44f01a9fd7b02a9fd830091f30302aaf40301aaf50300aa683f00f0088946f91f0500b1e1030054683f00f0168546f9015f8cd2413fbef20188c3f20121e0f200038052303f1394e10300aa2800805208100079f03b00901042029110420091f10300aa71d1f0f2300ac1da100000f9a80240b908a000b8a80a4079081c00791440003913440039e00316aafd7b42a9f44f41a9f657c3a81f05a0f33e150814350e1294e1ffff17",
+      "sha256": "6c1f16cc31decbe3e7a9ac96e61478050e6656b8ea4ffeb7e48b66a8c2563882"
+    },
+    {
+      "label": "Queued raw event processor",
+      "vm_start": "0x10043116c",
+      "vm_end_exclusive": "0x1004311bc",
+      "file_offset": "0x43116c",
+      "bytes_hex": "fea7c1daf44fbea9fd7b01a9fd430091f30300aa083f00d0084d41f91f0500b141010054083f00d0004941f96242403963464039612a0091fd7b41a9f44fc2a81f02a0f3d2c5ff176f11f697f6ffff17",
+      "sha256": "7bc44030273963e0f67ed85176bc9a1fc0b529c5b0fd871cf17d7c04fb0bad55"
+    },
+    {
+      "label": "Resolve device and live AACP connection; platform predicate",
+      "vm_start": "0x1004229b8",
+      "vm_end_exclusive": "0x100422a9c",
+      "file_offset": "0x4229b8",
+      "bytes_hex": "883f00b0081d41f91f0500b1810d0054883f00b0001941f9a80240b9e80300b9a80a4079e80b0079e103009122008052c39af397c00200b4f50300aaffff01a9e0630091c1a205913291ef97c82655a91f0109ebc00000540a8540f84a0140f95f0115eba0020054faffff17130340f9e00313aa01028052455a139440090035e06300911591ef9706000014130340f9e00313aa010280523d5a1394a0080035fd7b46a9f44f45a9f65744a9f85f43a9ffc30191bf0b2055c691ef97100040f9f10300aad166fdf2301ac1da112e80d21002118b080240f9b0daebf210093fd700fdff34",
+      "sha256": "b7ba504d1cd9752afc5275db26a4a935dff7d5bb19e356e3a4c1b968e6e93680"
+    },
+    {
+      "label": "Build two-byte raw event and forward",
+      "vm_start": "0x100422a9c",
+      "vm_end_exclusive": "0x100422b58",
+      "file_offset": "0x422a9c",
+      "bytes_hex": "ff7f00a9ff0b00f9812489d2e1eeaef20180c1f20120e0f220008052ab531394f60300aaf72340a9020117cbf80300aa14170038e80208cb1420089ae00314aae10317aa49571394f40300f9f80b00f9e80318aa970000b4e00317aa8b531394e80b40f9f80700f91f0308eba2030054d3060039c00a0091e00700f9883f00b0081541f91f0500b141030054883f00b0001141f9e80b40b9e30340f90801034b023d0012e10315aaba700694e00340f960f7ffb4e00700f974531394",
+      "sha256": "e3a74160b42056077222f3d04e1d9fab864adb3212dcb30ee7bdb0e86d301785"
+    },
+    {
+      "label": "Append side byte on growth branch",
+      "vm_start": "0x100422b7c",
+      "vm_end_exclusive": "0x100422b8c",
+      "file_offset": "0x422b7c",
+      "bytes_hex": "e0030091e1bf0091f241f697e3ffff17",
+      "sha256": "2fdda15fb32b16415ce1665cc4ce11ebe05f83ba11b8090e4f14f7f5e725fccd"
+    },
+    {
+      "label": "Platform singleton getter",
+      "vm_start": "0x100007188",
+      "vm_end_exclusive": "0x1000071c0",
+      "file_offset": "0x7188",
+      "bytes_hex": "486100f0089943f91f0500b181000054486100f0009543f9c0035fd6fea7c1dafd7bbfa9fd0300914ac92294fd7bc1a8bf00a0f3f7ffff17",
+      "sha256": "3bf2acd42e6d6227e47ecc612a408e62d9777078bcef4fd671439febcdb0569b"
+    },
+    {
+      "label": "Platform singleton construction",
+      "vm_start": "0x1004ff5c4",
+      "vm_end_exclusive": "0x1004ff604",
+      "file_offset": "0x4ff5c4",
+      "bytes_hex": "fea7c1daf657bda9f44f01a9fd7b02a9fd83009193e087d2330fa4f21388c3f21321e0f200028052e10313aadde00f94f40300aa672e0194883900f0149503f9",
+      "sha256": "ebf2ea03c8da2a637e00e8d7f9e71084760246290d64b334ee96ef2a6ec5b184"
+    },
+    {
+      "label": "Platform constructor thunk",
+      "vm_start": "0x10054af94",
+      "vm_end_exclusive": "0x10054af98",
+      "file_offset": "0x54af94",
+      "bytes_hex": "5bd0f117",
+      "sha256": "1dfdf8af35afa0d10df14a384abb0c41c1618c672a6554f5e6a924de96f444bf"
+    },
+    {
+      "label": "Platform vtable installation",
+      "vm_start": "0x1001bf11c",
+      "vm_end_exclusive": "0x1001bf138",
+      "file_offset": "0x1bf11c",
+      "bytes_hex": "904f009010e2189110420091f10300aad166fdf2300ac1da100000f9",
+      "sha256": "49d1520bc00ba1918899f446517a0115eb964fd220a1f5a4a1c5133f93541da0"
+    },
+    {
+      "label": "Installed platform gate returns true",
+      "vm_start": "0x10003f64c",
+      "vm_end_exclusive": "0x10003f654",
+      "file_offset": "0x3f64c",
+      "bytes_hex": "20008052c0035fd6",
+      "sha256": "5103ba3de080c52a046485f800433848701faa49ab8f60241a80987ca249d7ac"
+    },
+    {
+      "label": "Raw event dispatcher thunk",
+      "vm_start": "0x1005bee2c",
+      "vm_end_exclusive": "0x1005bee30",
+      "file_offset": "0x5bee2c",
+      "bytes_hex": "cef4ff17",
+      "sha256": "c45867ec5c567a4b105ff9fe89955e344c2c052c2b378fc6f6c393d512db5d7e"
+    },
+    {
+      "label": "Listener fanout uses vtable slot 0x68",
+      "vm_start": "0x1005bc258",
+      "vm_end_exclusive": "0x1005bc29c",
+      "file_offset": "0x5bc258",
+      "bytes_hex": "f6a343a9df0208eb00020054c08640f8100040f9f10300aab1c7fcf2301ac1da088e46f8e10315aae20314aae30313aa509ff1f210093fd7e82340f9df0208eb61feff54",
+      "sha256": "84add3572451b51f41a8c0da4139d4285d913ef8f84254ef569f644fc69a928d"
+    },
+    {
+      "label": "Monitor listener vtable installation",
+      "vm_start": "0x100232f14",
+      "vm_end_exclusive": "0x100232f84",
+      "file_offset": "0x232f14",
+      "bytes_hex": "0005805293121b940820009109400091304b00d010020b9110420091f10300aab1c7fcf2300ac1da100000f9304b00d010020b9110420391f10308aa514ef6f2300ac1da100400f9304b00d010020b9110020491f10309aaf1d6e6f2300ac1da107c01a91f80003980f200f9e10313aa",
+      "sha256": "45a68c1e7258698d6f6b846c50e1690dc98eda648401a5f66a2d0b3434090b6d"
+    },
+    {
+      "label": "Monitor subscribes to event manager",
+      "vm_start": "0x10023306c",
+      "vm_end_exclusive": "0x10023308c",
+      "file_offset": "0x23306c",
+      "bytes_hex": "084f0090081541f91f0500b1e1030054084f0090001141f9e10313aa09200e94",
+      "sha256": "831b9c51e70cd31fad58ae1072937e8c22f6945e8976fa69c3ade316f6337b13"
+    },
+    {
+      "label": "Register listener in manager list",
+      "vm_start": "0x1005bb0ac",
+      "vm_end_exclusive": "0x1005bb124",
+      "file_offset": "0x5bb0ac",
+      "bytes_hex": "fea7c1daff0301d1f44f02a9fd7b03a9fdc30091f40301aaf30300aaff0701a9ff0700f9e023009161e200917c2fe997e80313aa0901cda93f0100eb000100542a0140f95f0114eba0000054292100913f0100eb61ffff54030000143f0100ebc1000054697240f91f0009eb22010054148400f8606e00f9",
+      "sha256": "745a4e391647ce85a4390bd570f4a71ce26dfcfca13d2659d8f9a0e5b763fcfd"
+    },
+    {
+      "label": "Raw data copied into NSData",
+      "vm_start": "0x100235734",
+      "vm_end_exclusive": "0x10023574c",
+      "file_offset": "0x235734",
+      "bytes_hex": "e84d00f0007145f95a0d1b94e303172ae20315aace421b94",
+      "sha256": "52b88c3dbc600021980fc1019fdec0520c299eb668b409e612cd14dd3ef856a8"
+    },
+    {
+      "label": "Monitor queues each subscriber callback",
+      "vm_start": "0x1002357a8",
+      "vm_end_exclusive": "0x100235878",
+      "file_offset": "0x2357a8",
+      "bytes_hex": "004f00f000600791410f1b9400e4006fe08303ade08302adc80e40f9380e1b94f60300aae2430191e383029104028052e2321b94f70300aa200600b4e83340f91a0140f9fb6300917c4300914837009008b946fd134b00d073822291140080d2e83340f9080140f91f011aeb60000054e00316aa560d1b94e82f40f9197974f8e00319aa95381b943d0d1b94f80300aaf04d00f010be44f9f1031baa315cedf2300ac1daf00f00f9e81300fd10000090101227919003c1daf0cf02a9f9d703a9e80b40f9e82700f9e1630091280a1b94",
+      "sha256": "9ee142ab4cb644299b86e706c8817cafa4b036eb6a2850e8394cd93f418bb009"
+    },
+    {
+      "label": "Queued subscriber callback",
+      "vm_start": "0x1002359c4",
+      "vm_end_exclusive": "0x1002359d4",
+      "file_offset": "0x2359c4",
+      "bytes_hex": "080842a9031840f9e00308aa54141b14",
+      "sha256": "2d6df117ab284976d32933121dc0430639d406750c85bb245cc91d10f38c69fc"
+    },
+    {
+      "label": "Raw gesture callback labels event 9",
+      "vm_start": "0x1002337d8",
+      "vm_end_exclusive": "0x100233858",
+      "file_offset": "0x2337d8",
+      "bytes_hex": "fea7c1daff0301d1f65701a9f44f02a9fd7b03a9fdc30091f30303aaf40300aaef151b94e00700f9e9151b94f30300aa801640f9de151b94f40300aa000100b4e80314aa090d41f8e00314aa21018052e20740f9e30313aa28093fd794151b948b151b94e00740f9fd7b43a9f44f42a9f65741a9ff030191df03a0f378151b14",
+      "sha256": "ee5752a8bb5df842b4bf519ab3cfa3c4c8cf342fbe32d2f26fd643616b6edf7e"
+    },
+    {
+      "label": "Audio event handler property storage",
+      "vm_start": "0x100234324",
+      "vm_end_exclusive": "0x100234334",
+      "file_offset": "0x234324",
+      "bytes_hex": "001440f9c0035fd6030580526d131b14",
+      "sha256": "2108d6169637a67787a279fb9b97ac0aca43d3b649f1dda651e765c0d0d3edb6"
+    },
+    {
+      "label": "Daemon installs event callback",
+      "vm_start": "0x10005edcc",
+      "vm_end_exclusive": "0x10005ee30",
+      "file_offset": "0x5edcc",
+      "bytes_hex": "622e40f9e00314aa23bc2294a84301d1b05c00d010be44f9f10308aa315cedf2300ac1dab0031bf8e94500f028b946fda8831bfc08410091f00b00d010a215911001c1daa85900d008a13491b0233ca96a682294f40300aaa04f3da9a24301d1d5b62294",
+      "sha256": "0819f1f8fa8b985db4ed1bc7f8a46228a9add9c0690d44dac5fa4e4971f12d43"
+    },
+    {
+      "label": "Daemon subscribers require internalFlags bit 13",
+      "vm_start": "0x1001dc5b8",
+      "vm_end_exclusive": "0x1001dc658",
+      "file_offset": "0x1dc5b8",
+      "bytes_hex": "c92242a90a8d40f93f010aeb0106005400e4006fe00301ade00300ad083141f9b3721c94f60300aae2030091e3030191040280525d971c94800400b4f70300aae80b40f91b0140f91c0080d2e80b40f9080140f91f011beb60000054e00316aad7711c94e80740f918797cf8e00318aa268b1c94be711c94f90300aaa3a91c94fa0300aa26721c94da006836e00318aae20314aae30313aae40315aa8bde1c94",
+      "sha256": "3b89e336d9c1cae923e8ca06b12829c0512e7379307843e13f149dbee69a1c7b"
+    },
+    {
+      "label": "XPC raw event dictionary and send",
+      "vm_start": "0x10021e208",
+      "vm_end_exclusive": "0x10021e2d0",
+      "file_offset": "0x21e208",
+      "bytes_hex": "000080d2010080d2020080d210701b94f50300aae13c00b0217c0891623d00f042b42b9166701b94d6000034e203162a613d00d0210c0d91e00315aa64701b94e00740f9000300b4e00740f9406b1b945f6b1b94f60300aae00740f9386b1b94f70300aaad8b1b94c83d009008a122911f0000f11801809ae00317aabfa51b94f90300aa0a6b1b94613d00d021840d91e00316aae20318aae30319aa34701b94ff6a1b94613d00f021c82b91e00315aae20314aa030080d269601b94e00313aae20315aac5821b94",
+      "sha256": "2e007d84523921c45abc3a13916e129550ccd2be79b4690d363c306bdcfdea93"
+    },
+    {
+      "label": "Outbound event dispatch",
+      "vm_start": "0x10022c4ec",
+      "vm_end_exclusive": "0x10022c518",
+      "file_offset": "0x22c4ec",
+      "bytes_hex": "300b00511f3e0071e81600541f3e00f110929f9af1fcffd031121091307ab0b8110000103002108b00021fd6",
+      "sha256": "b1ebdbdfd2d6e565bb9d2483d48ce99b38c9796b352c72709fbf5dc4d3749c00"
+    },
+    {
+      "label": "Unsupported outbound event result",
+      "vm_start": "0x10022c7d0",
+      "vm_end_exclusive": "0x10022c800",
+      "file_offset": "0x22c7d0",
+      "bytes_hex": "760400b4e00319aa47000094e00300f9213d009021e83a910046831266241b944d311b9438311b9417008052c00200f9",
+      "sha256": "a4454491f0e2641ca7f5e61d1b91162b60e640101bd41cd16427fcc8358653d1"
+    },
+    {
+      "label": "Selector stub _accessoryRawGestureMessageData:device:",
+      "vm_start": "0x1008fab20",
+      "vm_end_exclusive": "0x1008fab38",
+      "file_offset": "0x8fab20",
+      "bytes_hex": "611800d021b846f9d117009031622491300240f9110a1fd7",
+      "sha256": "52344dd9dd51621cc224bd55d6ef3e6c6ae3f7237d829f58bf2f226db985bb8e"
+    },
+    {
+      "label": "Selector stub _xpcSendEvent:",
+      "vm_start": "0x1008fede0",
+      "vm_end_exclusive": "0x1008fedf8",
+      "file_offset": "0x8fede0",
+      "bytes_hex": "411800f0211047f9b117009031622491300240f9110a1fd7",
+      "sha256": "a642e9ecaa05eac1911e2b478d90da95003ffcadd7cd9a25c87a1c7085f0d647"
+    },
+    {
+      "label": "Selector stub initWithBTStackDevice:error:",
+      "vm_start": "0x100906180",
+      "vm_end_exclusive": "0x100906198",
+      "file_offset": "0x906180",
+      "bytes_hex": "211800b0218445f97117009031622491300240f9110a1fd7",
+      "sha256": "1bfb63f4e1ff9f36d69bcf01965da93a9e52dd3a5c2cb848b05c3fc7b627fd00"
+    },
+    {
+      "label": "Selector stub initWithBytes:length:",
+      "vm_start": "0x100906280",
+      "vm_end_exclusive": "0x100906298",
+      "file_offset": "0x906280",
+      "bytes_hex": "211800b021a445f97117009031622491300240f9110a1fd7",
+      "sha256": "b3e5226545a3a3fa853552a2e17c9095dab76a3745fd93484016670ee9a97c4c"
+    },
+    {
+      "label": "Selector stub activatedController",
+      "vm_start": "0x1008ff2c0",
+      "vm_end_exclusive": "0x1008ff2d8",
+      "file_offset": "0x8ff2c0",
+      "bytes_hex": "411800d021ac47f9911700f031622491300240f9110a1fd7",
+      "sha256": "cd0050c9971b178c3766395cf48fd58b8c94eef2f554124f50d3ef665173aafd"
+    },
+    {
+      "label": "Selector stub internalFlags",
+      "vm_start": "0x100906cc0",
+      "vm_end_exclusive": "0x100906cd8",
+      "file_offset": "0x906cc0",
+      "bytes_hex": "211800b021ec46f97117009031622491300240f9110a1fd7",
+      "sha256": "6d5244fc14b028fea1218fb299bfce2266ed591a5437dd6bb2733463a4bf2132"
+    },
+    {
+      "label": "Selector stub setAudioAccessoryEventHandler:",
+      "vm_start": "0x10090c980",
+      "vm_end_exclusive": "0x10090c998",
+      "file_offset": "0x90c980",
+      "bytes_hex": "011800b0218442f9311700d031622491300240f9110a1fd7",
+      "sha256": "1207931baf27b766f5ec1e83676b984774d6c5ec9efb6580b533aef9acbd0e65"
+    },
+    {
+      "label": "Selector stub xpcReceivedAudioAccessoryEventType:messageData:sourceDevice:",
+      "vm_start": "0x100914080",
+      "vm_end_exclusive": "0x100914098",
+      "file_offset": "0x914080",
+      "bytes_hex": "c11700f0216441f9f11600d031622491300240f9110a1fd7",
+      "sha256": "a065b36909c1564b01f161ae411b281e680dff613c30e4b02755e0f56607018b"
+    }
+  ],
+  "direct_branches": [
+    {
+      "vm": "0x100265008",
+      "target_vm": "0x100264c14"
+    },
+    {
+      "vm": "0x1004075dc",
+      "target_vm": "0x100261314"
+    },
+    {
+      "vm": "0x100427ca4",
+      "target_vm": "0x1008f7964"
+    },
+    {
+      "vm": "0x100427cfc",
+      "target_vm": "0x10062d1f4"
+    },
+    {
+      "vm": "0x100427d00",
+      "target_vm": "0x1008ab5d4"
+    },
+    {
+      "vm": "0x100427d04",
+      "target_vm": "0x100427c88"
+    },
+    {
+      "vm": "0x1004311b0",
+      "target_vm": "0x1004228f8"
+    },
+    {
+      "vm": "0x1004311b4",
+      "target_vm": "0x1001b5770"
+    },
+    {
+      "vm": "0x1004311b8",
+      "target_vm": "0x100431190"
+    },
+    {
+      "vm": "0x1004229e8",
+      "target_vm": "0x1001094f4"
+    },
+    {
+      "vm": "0x100422a00",
+      "target_vm": "0x100006ec8"
+    },
+    {
+      "vm": "0x100422a20",
+      "target_vm": "0x100422a08"
+    },
+    {
+      "vm": "0x100422a30",
+      "target_vm": "0x1008f9344"
+    },
+    {
+      "vm": "0x100422a3c",
+      "target_vm": "0x100006e90"
+    },
+    {
+      "vm": "0x100422a40",
+      "target_vm": "0x100422a58"
+    },
+    {
+      "vm": "0x100422a50",
+      "target_vm": "0x1008f9344"
+    },
+    {
+      "vm": "0x100422a70",
+      "target_vm": "0x100007188"
+    },
+    {
+      "vm": "0x100422ab8",
+      "target_vm": "0x1008f7964"
+    },
+    {
+      "vm": "0x100422ae0",
+      "target_vm": "0x1008f8804"
+    },
+    {
+      "vm": "0x100422af8",
+      "target_vm": "0x1008f7924"
+    },
+    {
+      "vm": "0x100422b44",
+      "target_vm": "0x1005bee2c"
+    },
+    {
+      "vm": "0x100422b54",
+      "target_vm": "0x1008f7924"
+    },
+    {
+      "vm": "0x100422b84",
+      "target_vm": "0x1001b334c"
+    },
+    {
+      "vm": "0x100422b88",
+      "target_vm": "0x100422b14"
+    },
+    {
+      "vm": "0x1000071b0",
+      "target_vm": "0x1008b96d8"
+    },
+    {
+      "vm": "0x1000071bc",
+      "target_vm": "0x100007198"
+    },
+    {
+      "vm": "0x1004ff5f0",
+      "target_vm": "0x1008f7964"
+    },
+    {
+      "vm": "0x1004ff5f8",
+      "target_vm": "0x10054af94"
+    },
+    {
+      "vm": "0x10054af94",
+      "target_vm": "0x1001bf100"
+    },
+    {
+      "vm": "0x1005bee2c",
+      "target_vm": "0x1005bc164"
+    },
+    {
+      "vm": "0x100232f18",
+      "target_vm": "0x1008f7964"
+    },
+    {
+      "vm": "0x100233088",
+      "target_vm": "0x1005bb0ac"
+    },
+    {
+      "vm": "0x1005bb0d8",
+      "target_vm": "0x100006ec8"
+    },
+    {
+      "vm": "0x1005bb104",
+      "target_vm": "0x1005bb110"
+    },
+    {
+      "vm": "0x10023573c",
+      "target_vm": "0x1008f8ca4"
+    },
+    {
+      "vm": "0x100235748",
+      "target_vm": "0x100906280"
+    },
+    {
+      "vm": "0x1002357b0",
+      "target_vm": "0x1008f94b4"
+    },
+    {
+      "vm": "0x1002357c4",
+      "target_vm": "0x1008f90a4"
+    },
+    {
+      "vm": "0x1002357d8",
+      "target_vm": "0x100902360"
+    },
+    {
+      "vm": "0x10023581c",
+      "target_vm": "0x1008f8d74"
+    },
+    {
+      "vm": "0x10023582c",
+      "target_vm": "0x100903a80"
+    },
+    {
+      "vm": "0x100235830",
+      "target_vm": "0x1008f8d24"
+    },
+    {
+      "vm": "0x100235874",
+      "target_vm": "0x1008f8114"
+    },
+    {
+      "vm": "0x1002359d0",
+      "target_vm": "0x1008fab20"
+    },
+    {
+      "vm": "0x1002337f8",
+      "target_vm": "0x1008f8fb4"
+    },
+    {
+      "vm": "0x100233800",
+      "target_vm": "0x1008f8fa4"
+    },
+    {
+      "vm": "0x10023380c",
+      "target_vm": "0x1008f8f84"
+    },
+    {
+      "vm": "0x100233834",
+      "target_vm": "0x1008f8e84"
+    },
+    {
+      "vm": "0x100233838",
+      "target_vm": "0x1008f8e64"
+    },
+    {
+      "vm": "0x100233854",
+      "target_vm": "0x1008f8e34"
+    },
+    {
+      "vm": "0x100234330",
+      "target_vm": "0x1008f90e4"
+    },
+    {
+      "vm": "0x10005edd4",
+      "target_vm": "0x10090de60"
+    },
+    {
+      "vm": "0x10005ee1c",
+      "target_vm": "0x1008f8fc4"
+    },
+    {
+      "vm": "0x10005ee2c",
+      "target_vm": "0x10090c980"
+    },
+    {
+      "vm": "0x1001dc5d8",
+      "target_vm": "0x1008f90a4"
+    },
+    {
+      "vm": "0x1001dc5ec",
+      "target_vm": "0x100902360"
+    },
+    {
+      "vm": "0x1001dc618",
+      "target_vm": "0x1008f8d74"
+    },
+    {
+      "vm": "0x1001dc628",
+      "target_vm": "0x1008ff2c0"
+    },
+    {
+      "vm": "0x1001dc62c",
+      "target_vm": "0x1008f8d24"
+    },
+    {
+      "vm": "0x1001dc634",
+      "target_vm": "0x100906cc0"
+    },
+    {
+      "vm": "0x1001dc63c",
+      "target_vm": "0x1008f8ed4"
+    },
+    {
+      "vm": "0x1001dc654",
+      "target_vm": "0x100914080"
+    },
+    {
+      "vm": "0x10021e214",
+      "target_vm": "0x1008fa254"
+    },
+    {
+      "vm": "0x10021e22c",
+      "target_vm": "0x1008fa3c4"
+    },
+    {
+      "vm": "0x10021e244",
+      "target_vm": "0x1008fa3d4"
+    },
+    {
+      "vm": "0x10021e254",
+      "target_vm": "0x1008f8f54"
+    },
+    {
+      "vm": "0x10021e258",
+      "target_vm": "0x1008f8fd4"
+    },
+    {
+      "vm": "0x10021e264",
+      "target_vm": "0x1008f8f44"
+    },
+    {
+      "vm": "0x10021e26c",
+      "target_vm": "0x100901120"
+    },
+    {
+      "vm": "0x10021e284",
+      "target_vm": "0x100907980"
+    },
+    {
+      "vm": "0x10021e28c",
+      "target_vm": "0x1008f8eb4"
+    },
+    {
+      "vm": "0x10021e2a4",
+      "target_vm": "0x1008fa374"
+    },
+    {
+      "vm": "0x10021e2a8",
+      "target_vm": "0x1008f8ea4"
+    },
+    {
+      "vm": "0x10021e2c0",
+      "target_vm": "0x1008f6464"
+    },
+    {
+      "vm": "0x10021e2cc",
+      "target_vm": "0x1008fede0"
+    },
+    {
+      "vm": "0x10022c7d8",
+      "target_vm": "0x10022c8f4"
+    },
+    {
+      "vm": "0x10022c7ec",
+      "target_vm": "0x1008f5984"
+    },
+    {
+      "vm": "0x10022c7f0",
+      "target_vm": "0x1008f8d24"
+    },
+    {
+      "vm": "0x10022c7f4",
+      "target_vm": "0x1008f8cd4"
+    }
+  ],
+  "pointers": [
+    {
+      "label": "Raw AACP callback",
+      "vm": "0x100ba2528",
+      "target_vm": "0x100427c58",
+      "raw_word": "0x8008000000427c58"
+    },
+    {
+      "label": "Raw queue processor",
+      "vm": "0x100ba30b0",
+      "target_vm": "0x10043116c",
+      "raw_word": "0x8009c13c0043116c"
+    },
+    {
+      "label": "Platform returns true",
+      "vm": "0x100baf7b8",
+      "target_vm": "0x10003f64c",
+      "raw_word": "0x80095ed50003f64c"
+    },
+    {
+      "label": "CPP listener raw callback",
+      "vm": "0x100b98338",
+      "target_vm": "0x1002356b8",
+      "raw_word": "0x80098cfa002356b8"
+    },
+    {
+      "label": "RawGesture event name",
+      "vm": "0x100b981a0",
+      "target_vm": "0x1009cddc8",
+      "raw_word": "0x80000009cddc8"
+    },
+    {
+      "label": "Selector _accessoryRawGestureMessageData:device:",
+      "vm": "0x100c08d70",
+      "target_vm": "0x100a82ff1",
+      "raw_word": "0x8000000a82ff1"
+    },
+    {
+      "label": "Selector _xpcSendEvent:",
+      "vm": "0x100c09e20",
+      "target_vm": "0x100a8b2f6",
+      "raw_word": "0x8000000a8b2f6"
+    },
+    {
+      "label": "Selector initWithBTStackDevice:error:",
+      "vm": "0x100c0bb08",
+      "target_vm": "0x100a91464",
+      "raw_word": "0x8000000a91464"
+    },
+    {
+      "label": "Selector initWithBytes:length:",
+      "vm": "0x100c0bb48",
+      "target_vm": "0x100a915bc",
+      "raw_word": "0x8000000a915bc"
+    },
+    {
+      "label": "Selector activatedController",
+      "vm": "0x100c09f58",
+      "target_vm": "0x100a8b670",
+      "raw_word": "0x8000000a8b670"
+    },
+    {
+      "label": "Selector internalFlags",
+      "vm": "0x100c0bdd8",
+      "target_vm": "0x100a91fdb",
+      "raw_word": "0x8000000a91fdb"
+    },
+    {
+      "label": "Selector setAudioAccessoryEventHandler:",
+      "vm": "0x100c0d508",
+      "target_vm": "0x100a96c2a",
+      "raw_word": "0x8000000a96c2a"
+    },
+    {
+      "label": "Selector xpcReceivedAudioAccessoryEventType:messageData:sourceDevice:",
+      "vm": "0x100c0f2c8",
+      "target_vm": "0x100a9c432",
+      "raw_word": "0x8000000a9c432"
+    }
+  ],
+  "strings": [
+    {
+      "vm": "0x1009bb21f",
+      "value": "mTyp"
+    },
+    {
+      "vm": "0x1009cdaed",
+      "value": "AcRc"
+    },
+    {
+      "vm": "0x1009cc343",
+      "value": "acET"
+    },
+    {
+      "vm": "0x1009cc361",
+      "value": "acMd"
+    },
+    {
+      "vm": "0x1009cdaf2",
+      "value": "srcD"
+    },
+    {
+      "vm": "0x1009cddc8",
+      "value": "RawGesture"
+    },
+    {
+      "vm": "0x1009d2a69",
+      "value": "virtual void CBStackAccessoryMonitorCPP::accessoryRawGestureMsgReceived(BT::Device * _Nonnull, uint16_t, BTData _Nonnull)"
+    },
+    {
+      "vm": "0x1009d2b15",
+      "value": "Raw Gesture message received for device %@"
+    },
+    {
+      "vm": "0x100aee38b",
+      "value": "Device %{public}s Raw Gesture msg received, type: %u side: %u"
+    },
+    {
+      "vm": "0x1009d0eba",
+      "value": "bad accessory event type: %s"
+    },
+    {
+      "vm": "0x100a82ff1",
+      "value": "_accessoryRawGestureMessageData:device:"
+    },
+    {
+      "vm": "0x100a8b2f6",
+      "value": "_xpcSendEvent:"
+    },
+    {
+      "vm": "0x100a91464",
+      "value": "initWithBTStackDevice:error:"
+    },
+    {
+      "vm": "0x100a915bc",
+      "value": "initWithBytes:length:"
+    },
+    {
+      "vm": "0x100a8b670",
+      "value": "activatedController"
+    },
+    {
+      "vm": "0x100a91fdb",
+      "value": "internalFlags"
+    },
+    {
+      "vm": "0x100a96c2a",
+      "value": "setAudioAccessoryEventHandler:"
+    },
+    {
+      "vm": "0x100a9c432",
+      "value": "xpcReceivedAudioAccessoryEventType:messageData:sourceDevice:"
+    }
+  ],
+  "methods": [
+    {
+      "entry_vm": "0x100919bc0",
+      "selector": "_accessoryRawGestureMessageData:device:",
+      "implementation_vm": "0x1002337d8"
+    },
+    {
+      "entry_vm": "0x100919c38",
+      "selector": "audioAccessoryEventHandler",
+      "implementation_vm": "0x100234324"
+    },
+    {
+      "entry_vm": "0x100919c44",
+      "selector": "setAudioAccessoryEventHandler:",
+      "implementation_vm": "0x10023432c"
+    },
+    {
+      "entry_vm": "0x10091913c",
+      "selector": "xpcReceivedAudioAccessoryEventType:messageData:sourceDevice:",
+      "implementation_vm": "0x10021e1c4"
+    },
+    {
+      "entry_vm": "0x10091a7e0",
+      "selector": "sendAudioAccessoryEventMessage:eventType:device:error:",
+      "implementation_vm": "0x10022c3f4"
+    }
+  ],
+  "switches": [
+    {
+      "label": "AACP opcode0x19",
+      "table_vm": "0x1001ca4fc",
+      "index": 23,
+      "relative_base_vm": "0x1002649e4",
+      "signed_offset": 1524,
+      "target_vm": "0x100264fd8"
+    },
+    {
+      "label": "Outbound RawGesture event9 is unsupported",
+      "table_vm": "0x1001ca404",
+      "index": 7,
+      "relative_base_vm": "0x10022c50c",
+      "signed_offset": 708,
+      "target_vm": "0x10022c7d0"
+    }
+  ],
+  "imports": [
+    {
+      "stub_vm": "0x1008fa254",
+      "name": "_xpc_dictionary_create"
+    },
+    {
+      "stub_vm": "0x1008fa3c4",
+      "name": "_xpc_dictionary_set_string"
+    },
+    {
+      "stub_vm": "0x1008fa3d4",
+      "name": "_xpc_dictionary_set_uint64"
+    },
+    {
+      "stub_vm": "0x1008fa374",
+      "name": "_xpc_dictionary_set_data"
+    },
+    {
+      "stub_vm": "0x1008f6464",
+      "name": "_CUXPCEncodeObject"
+    }
+  ],
+  "anchors": [
+    {
+      "vm": "0x100264ff4",
+      "meaning": "First raw gesture byte",
+      "bytes_hex": "610a4039"
+    },
+    {
+      "vm": "0x100264ff8",
+      "meaning": "Second raw side byte",
+      "bytes_hex": "620e4039"
+    },
+    {
+      "vm": "0x100233824",
+      "meaning": "Host accessory event type9",
+      "bytes_hex": "21018052"
+    },
+    {
+      "vm": "0x1001dc640",
+      "meaning": "Subscriber internalFlags bit13",
+      "bytes_hex": "da006836"
+    },
+    {
+      "vm": "0x10003f64c",
+      "meaning": "Installed platform gate true",
+      "bytes_hex": "20008052c0035fd6"
+    },
+    {
+      "vm": "0x10022c4ec",
+      "meaning": "Outgoing event switch indexes type minus2",
+      "bytes_hex": "300b00511f3e0071"
+    },
+    {
+      "vm": "0x100427ce0",
+      "meaning": "Queued raw gesture and side",
+      "bytes_hex": "1440003913440039"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "android/app/src/main/kotlin/me/kavishdevar/librepods/services/LibrePodsAccessibilityService.kt",
+      "bytes": 2453,
+      "sha256": "462c3e7ced36fadb4ea180ac5bb63ab6190bab33f0f6612aee2e83add7a5f599",
+      "excerpts": [
+        {
+          "line_start": 29,
+          "line_end": 69,
+          "text": "class LibrePodsAccessibilityService: AccessibilityService() {\n    companion object {\n        val instance = MutableStateFlow(null as LibrePodsAccessibilityService?)\n\n        val isCameraOpen = MutableStateFlow(false)\n\n        val cameraPackages = mutableSetOf(\n            \"com.google.android.GoogleCamera\",\n            \"com.sec.android.app.camera\",\n            \"com.android.camera\",\n            \"com.oppo.camera\",\n            \"com.motorola.camera2\",\n            \"org.codeaurora.snapcam\"\n        )\n    }\n\n    override fun onServiceConnected() {\n        super.onServiceConnected()\n        instance.value = this\n    }\n\n    override fun onAccessibilityEvent(event: AccessibilityEvent?) {\n        try {\n            if (event?.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {\n                val packageName = event.packageName?.toString() ?: return\n                val isCamera = cameraPackages.contains(packageName) || packageName.contains(\"camera\", ignoreCase = true)\n                isCameraOpen.value = isCamera\n            }\n        } catch (e: Exception) {\n            Log.e(\"OptionalAccessibility\", \"Error handling accessibility event\", e)\n        }\n    }\n\n    override fun onInterrupt() {}\n\n    override fun onUnbind(intent: Intent?): Boolean {\n        instance.value = null\n        isCameraOpen.value = false\n        return super.onUnbind(intent)\n    }\n}\n",
+          "sha256": "8f619e359c6036f1c69aca71c84753a50ea49a6759e97e5cceea75473422b063"
+        }
+      ]
+    },
+    {
+      "path": "android/app/src/main/kotlin/me/kavishdevar/librepods/presentation/screens/apple/CameraControlScreen.kt",
+      "bytes": 3228,
+      "sha256": "0c3f38cbb688cba068dd68643d7343ed4cf2bf91d3078ab15736f9a954af0f8b",
+      "excerpts": [
+        {
+          "line_start": 20,
+          "line_end": 81,
+          "text": "\n//@Composable\n//fun CameraControlScreen(viewModel: AppleViewModel) {\n//    val context = LocalContext.current\n//    val currentCameraAction by viewModel.cameraAction.collectAsState()\n//\n//    fun isAppListenerServiceEnabled(context: Context): Boolean {\n//        val am = context.getSystemService(Context.ACCESSIBILITY_SERVICE) as AccessibilityManager\n//        val enabledServices =\n//            am.getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_ALL_MASK)\n//        val serviceComponent = ComponentName(context, AppListenerService::class.java)\n//        return enabledServices.any {\n//            it.resolveInfo.serviceInfo.packageName == serviceComponent.packageName &&\n//                it.resolveInfo.serviceInfo.name == serviceComponent.className\n//        }\n//    }\n//\n//    fun handleSelection(action: StemPressType?) {\n//        if (action != null && !isAppListenerServiceEnabled(context)) {\n//            context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))\n//        } else {\n//            viewModel.setCameraAction(action)\n//        }\n//    }\n//\n//    val cameraOptions = remember(currentCameraAction) {\n//        listOf(\n//            SelectItem(\n//                name = \"Off\",\n//                selected = currentCameraAction == null,\n//                onClick = { handleSelection(null) }\n//            ),\n//            SelectItem(\n//                name = \"Press once\",\n//                selected = currentCameraAction == StemPressType.SINGLE_PRESS,\n//                onClick = { handleSelection(StemPressType.SINGLE_PRESS) }\n//            ),\n//            SelectItem(\n//                name = \"Press and hold AirPods\",\n//                selected = currentCameraAction == StemPressType.LONG_PRESS,\n//                onClick = { handleSelection(StemPressType.LONG_PRESS) }\n//            )\n//        )\n//    }\n//\n//    val backdrop = rememberLayerBackdrop()\n//\n//    StyledScaffold(\n//        titleRes = stringResource(R.string.camera_control)\n//    ) { spacerHeight ->\n//        Column(\n//            modifier = Modifier\n//                .fillMaxSize()\n//                .layerBackdrop(backdrop)\n//                .padding(horizontal = 16.dp),\n//            verticalArrangement = Arrangement.spacedBy(16.dp)\n//        ) {\n//            Spacer(modifier = Modifier.height(spacerHeight))\n//            StyledSelectList(items = cameraOptions)\n//        }\n//    }\n//}\n",
+          "sha256": "e9be4c9fbce2e0d450896b0ef2d49904ec905b3ba65b446382d8d1622cc04792"
+        }
+      ]
+    },
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/devices/AppleDevice.kt",
+      "bytes": 63879,
+      "sha256": "13fcc36ceb5e7f7a8c25ba1c8aa4447c78a209f8dbffdf38fcab1df636992915",
+      "excerpts": [
+        {
+          "line_start": 973,
+          "line_end": 1024,
+          "text": "\n    private val holdActionLock = Any()\n    private var holdActionSocket: BluetoothSocket? = null\n    private var rawHoldActions = false\n\n    /** 0x39 delegates only holds; normal single/double/triple presses stay native. */\n    fun configureHoldActions(expected: BluetoothSocket): Boolean = synchronized(holdActionLock) {\n        applyHoldActions(expected, settings.value)\n    }\n\n    private fun applyHoldActions(expected: BluetoothSocket, choice: AppleSettings): Boolean {\n        val customized = choice.leftLongPressAction == StemAction.DIGITAL_ASSISTANT ||\n            choice.rightLongPressAction == StemAction.DIGITAL_ASSISTANT\n        if (!aacp.ownsAudioSocket(expected)) return false\n        if (holdActionSocket === expected && rawHoldActions == customized) return true\n        val packet = ControlCommandPacket.create(\n            ControlCommand(\n                ControlCommandIdentifier.RAW_GESTURES_CONFIG, byteArrayOf(if (customized) 8 else 0)))\n        if (!aacp.sendPacket(packet, expected) || !aacp.ownsAudioSocket(expected)) return false\n        holdActionSocket = expected\n        rawHoldActions = customized\n        return true\n    }\n\n    fun setLongPressAction(side: String, action: StemAction,\n                          expectedSocket: BluetoothSocket? = aacp.captureAudioSocket(),\n                          expectedSession: Long = state.value.controlSession): Boolean = synchronized(holdActionLock) {\n        val left = when (side.lowercase(java.util.Locale.ROOT)) { \"left\" -> true; \"right\" -> false; else -> return@synchronized false }\n        if (action !in setOf(StemAction.CYCLE_NOISE_CONTROL_MODES, StemAction.DIGITAL_ASSISTANT)) return@synchronized false\n        val expected = expectedSocket?.takeIf {\n            aacp.ownsAudioSocket(it) && state.value.controlSession == expectedSession\n        } ?: return@synchronized false\n        val choice = if (left) settings.value.copy(leftLongPressAction = action) else settings.value.copy(rightLongPressAction = action)\n        if (!applyHoldActions(expected, choice)) return@synchronized false\n        updateSettings { if (left) it.copy(leftLongPressAction = action) else it.copy(rightLongPressAction = action) }\n        true\n    }\n\n    fun hostHoldAction(event: AppleEvent.StemPress): StemAction? = synchronized(holdActionLock) {\n        if (event.pressType != StemPressType.LONG_PRESS || !rawHoldActions ||\n            holdActionSocket !== event.sourceSocket || !aacp.ownsAudioSocket(event.sourceSocket)) return@synchronized null\n        if (event.bud == StemPressBud.LEFT) settings.value.leftLongPressAction else settings.value.rightLongPressAction\n    }\n\n    fun cycleHoldListeningMode(event: AppleEvent.StemPress): Boolean = synchronized(holdActionLock) {\n        if (hostHoldAction(event) != StemAction.CYCLE_NOISE_CONTROL_MODES) return@synchronized false\n        val mode = state.value.nextHoldListeningMode(settings.value, metadata.value) ?: return@synchronized false\n        aacp.sendPacket(ControlCommandPacket.create(\n            ControlCommand(ControlCommandIdentifier.LISTENING_MODE, byteArrayOf(mode.toByte()))), event.sourceSocket)\n    }\n\n    fun renameDevice(newName: String, expected: BluetoothSocket? = aacp.captureAudioSocket()): Boolean =\n",
+          "sha256": "8fda9568fd9e9d6eee4e2b9a5eb642eb394b01aeb353e42ca7faee44aa6f0b5c"
+        },
+        {
+          "line_start": 1120,
+          "line_end": 1137,
+          "text": "\n    fun sendRawPacket(data: ByteArray): Boolean = aacp.sendRawPacket(data)\n\n////    private val _cameraAction = MutableStateFlow(\n////        sharedPreferences.getString(\"camera_action\", null)\n////            ?.let { value -> StemPressType.entries.find { it.name == value } })\n////\n////    val cameraAction: StateFlow<StemPressType?> = _cameraAction\n////\n////    fun setCameraAction(action: StemPressType?) {\n////        sharedPreferences.edit {\n////            if (action == null) remove(\"camera_action\")\n////            else putString(\"camera_action\", action.name)\n////        }\n////        _cameraAction.value = action\n////    }\n\n}\n",
+          "sha256": "308242c85b4a3553029db818aad3daad5becd4994aed570c07c7e5148cc9f0c9"
+        }
+      ]
+    },
+    {
+      "path": "android/app/src/main/kotlin/me/kavishdevar/librepods/services/LibrePodsService.kt",
+      "bytes": 107291,
+      "sha256": "239bb19bb27afab80370de2bc22fd89930acdeee713f3d48c3e5feafed5db912",
+      "excerpts": [
+        {
+          "line_start": 1267,
+          "line_end": 1291,
+          "text": "    fun observeStemActions(device: AppleDevice): Job = serviceScope.launch(Dispatchers.IO, start = CoroutineStart.UNDISPATCHED) {\n        device.events.collect { event ->\n            if (event !is AppleEvent.StemPress) return@collect\n            fun current() = !destroying && devices.value[device.macAddress] === device &&\n                isNearbyDeviceAudioConnected(device) && device.aacp.ownsAudioSocket(event.sourceSocket)\n            if (Log.isLoggable(STEM_ACTIONS_TAG, Log.DEBUG))\n                Log.d(STEM_ACTIONS_TAG, \"hold=${event.pressType}/${event.bud} current=${current()} action=${if (current()) device.hostHoldAction(event) else null}\")\n            if (!current()) return@collect\n            when (device.hostHoldAction(event)) {\n                StemAction.DIGITAL_ASSISTANT -> withContext(Dispatchers.Main.immediate) {\n                    if (current() && device.hostHoldAction(event) == StemAction.DIGITAL_ASSISTANT &&\n                        !AssistantLauncher.launch(this@LibrePodsService))\n                        Toast.makeText(this@LibrePodsService, R.string.assistant_launch_failed, Toast.LENGTH_LONG).show()\n                }\n                StemAction.CYCLE_NOISE_CONTROL_MODES -> device.cycleHoldListeningMode(event)\n                else -> Unit\n            }\n        }\n    }\n\n    /** Another host took the audio route through the buds: show the \"Moved to \u2026\" island (upstream parity). */\n    fun observeRoutingEvents(device: AppleDevice): Job = serviceScope.launch(Dispatchers.IO, start = CoroutineStart.UNDISPATCHED) {\n        device.events.collect { event ->\n            val (reversed, name) = when (event) {\n                is AppleEvent.ShowNearbyUi -> false to event.deviceName\n",
+          "sha256": "aea7fa2759f850556fe4cc39f077d537692ce944eec412f302276ce9cb504bed"
+        }
+      ]
+    },
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/packet/StemPressPacket.kt",
+      "bytes": 1333,
+      "sha256": "b80c340a7ddbcae0d9fda9717570543df05ae68085b35a2e1f05fe94b0545f91",
+      "excerpts": [
+        {
+          "line_start": 1,
+          "line_end": 35,
+          "text": "package me.kavishdevar.librepods.core.bluetooth.aacp.packet\n\nimport me.kavishdevar.librepods.core.bluetooth.aacp.types.MessageOpcode\nimport me.kavishdevar.librepods.core.data.StemPressBud\nimport me.kavishdevar.librepods.core.data.StemPressType\nimport me.kavishdevar.librepods.core.devices.PacketDestination\n\ndata class StemPressPacket(\n    val stemPressBud: StemPressBud,\n    val stemPressType: StemPressType,\n    override val payload: ByteArray,\n): AACPPacket {\n    override val destination: PacketDestination = PacketDestination.HOST\n\n    override val type: AACPPacketType = AACPPacketType.MESSAGE\n    override val service: Byte = 0x04\n\n    override val opcode = MessageOpcode.STEM_PRESS\n\n    companion object {\n        fun parse(\n            packet: ByteArray,\n        ): StemPressPacket {\n            if (packet.size != 8) {\n                throw IllegalArgumentException(\"Data array too short to parse Stem Press Response\")\n            }\n\n            val payload = packet.copyOfRange(6, packet.size)\n\n            val bud = StemPressBud.fromByte(payload[1])?: throw IllegalArgumentException(\"Invalid bud value: ${payload[1]}\")\n            val type = StemPressType.fromByte(payload[0])?: throw IllegalArgumentException(\"Invalid type value: ${payload[0]}\")\n\n            return StemPressPacket(bud, type, payload)\n        }\n    }\n",
+          "sha256": "726110375b6496dd6f406071868bbc28f7628cbdc96dcddc97d9a56da6e2bf41"
+        }
+      ]
+    },
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/data/StemAction.kt",
+      "bytes": 2002,
+      "sha256": "716d7ab36034a4d4c0131f0bb70607426d2802165e69c70d694b3ddd40cf9890",
+      "excerpts": [
+        {
+          "line_start": 24,
+          "line_end": 58,
+          "text": "enum class StemPressBud(val value: Byte) {\n    LEFT(0x01), RIGHT(0x02);\n\n    companion object {\n        fun fromByte(byte: Byte): StemPressBud? = entries.find { it.value == byte }\n    }\n}\n\nenum class StemPressType(val value: Byte) {\n    SINGLE_PRESS(0x05), DOUBLE_PRESS(0x06), TRIPLE_PRESS(0x07), LONG_PRESS(0x08);\n\n    companion object {\n        fun fromByte(byte: Byte): StemPressType? = entries.find { it.value == byte }\n    }\n}\n\n@Serializable\nenum class StemAction {\n    PLAY_PAUSE,\n    PREVIOUS_TRACK,\n    NEXT_TRACK,\n    DIGITAL_ASSISTANT,\n    CYCLE_NOISE_CONTROL_MODES;\n    companion object {\n        fun fromString(action: String): StemAction? {\n            return entries.find { it.name == action }\n        }\n        val defaultActions: Map<StemPressType, StemAction> = mapOf(\n            StemPressType.SINGLE_PRESS to PLAY_PAUSE,\n            StemPressType.DOUBLE_PRESS to NEXT_TRACK,\n            StemPressType.TRIPLE_PRESS to PREVIOUS_TRACK,\n            StemPressType.LONG_PRESS to CYCLE_NOISE_CONTROL_MODES,\n        )\n    }\n}\n",
+          "sha256": "a7b74f9ca7dbe78d21a2ce3d9bc61076df84fdc083a901632a968a317df22499"
+        }
+      ]
+    }
+  ]
+}

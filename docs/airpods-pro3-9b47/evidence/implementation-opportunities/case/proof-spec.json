@@ -1,0 +1,498 @@
+{
+  "schema": 1,
+  "title": "Case and charging feature research: status mapping and bounded DEOC window route",
+  "repository_commit": "12c7de6763dfa473e0d0afcce3ba94f385272449",
+  "sources": {
+    "rkof": {
+      "label": "AirPods Pro 3 9B47 earbud RKOF",
+      "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+      "size": 2546848,
+      "file_offset_to_vm": "0x0"
+    },
+    "ios_bluetoothd": {
+      "label": "iOS 27.0.1 (24A446) bluetoothd ARM64e",
+      "sha256": "5b90a9cb1f1b79cbc195476f0eeaecf2c9ffb47a7591465d8952693767cbf377",
+      "size": 13058800,
+      "file_offset_to_vm": "0x100000000 for selected __TEXT regions"
+    }
+  },
+  "regions": [
+    {
+      "source": "ios_bluetoothd",
+      "offset": "0x1af470",
+      "end": "0x1af51c",
+      "length": 172,
+      "sha256": "c1dfae6588c7c11ef1961db14a1046278a8010507ef3ead32f9b5664d450eb12",
+      "label": "Battery update log assigns status 1 / 0 / 5 / 6 to charging / fully charged / DEOC / OBC",
+      "kind": "arm64"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "offset": "0x1af5b8",
+      "end": "0x1af64c",
+      "length": 148,
+      "sha256": "d3a8bcc89908b817ca0ef4223bf82e82b2a6972fe1b42a39cf4072a3378dbaac",
+      "label": "Equivalent create-battery status interpretation",
+      "kind": "arm64"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "offset": "0x1b5340",
+      "end": "0x1b53e4",
+      "length": 164,
+      "sha256": "2bf7416e3ab338d5cd30b81968336557f05d7a4afa2ef37f40375af32aea9d82",
+      "label": "Battery observer iterates five-byte records and calls updater",
+      "kind": "arm64"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "offset": "0x2646e4",
+      "end": "0x26479c",
+      "length": 184,
+      "sha256": "5cc4af75bc4c772731d35728332dbeef79fccf210c5ffe30645a0975f20a7ffd",
+      "label": "Dynamic End of Charge sender emits opcode 0x59 and u16 payload length",
+      "kind": "arm64"
+    },
+    {
+      "source": "rkof",
+      "offset": "0x9585a",
+      "end": "0x958cc",
+      "length": 114,
+      "sha256": "06fa87d6ca8cc38ac089ba5aaa70ec79466c5d4d2ba2904eeb1ca2dea6bde323",
+      "label": "Battery sender serializes opcode 0x04, u8 count, five-byte records",
+      "kind": "thumb"
+    },
+    {
+      "source": "rkof",
+      "offset": "0x168f9e",
+      "end": "0x16903e",
+      "length": 160,
+      "sha256": "982d98f6f8d154f5103c29e3b2474ae428d5f821f8ff77d8f66c6d4933cb3a87",
+      "label": "Earbud and case report producers store status at record offset 3",
+      "kind": "thumb"
+    },
+    {
+      "source": "rkof",
+      "offset": "0x16906c",
+      "end": "0x1690ea",
+      "length": 126,
+      "sha256": "e843a5a9873914b01ffaaa2e32b2c84c8fe093fc9be71d65be3931393e626159",
+      "label": "Status producer emits 1, 6, 5 and 0/1 for internal charging states",
+      "kind": "thumb"
+    },
+    {
+      "source": "rkof",
+      "offset": "0x1cf0e2",
+      "end": "0x1cf0ea",
+      "length": 8,
+      "sha256": "27c22b6d9dddb25e8459e62bacd106277cad0b73cf15ce038a174502b80b9ea8",
+      "label": "Status helper returns one for zero input, zero otherwise",
+      "kind": "thumb"
+    },
+    {
+      "source": "rkof",
+      "offset": "0x792b2",
+      "end": "0x792c2",
+      "length": 16,
+      "sha256": "4367cd65d42157672c931a4963fa5935210abd655fd7102a24701f5d2fc01b65",
+      "label": "AACP opcode minus one halfword jump-table dispatch",
+      "kind": "thumb"
+    },
+    {
+      "source": "rkof",
+      "offset": "0x79d2e",
+      "end": "0x79d54",
+      "length": 38,
+      "sha256": "627410faf89f1ac204d04dc91e574d9516cfa539c6e100a27d124a49349304e0",
+      "label": "Opcode 0x59 reads variable body and uses callback slot 0xe8",
+      "kind": "thumb"
+    },
+    {
+      "source": "rkof",
+      "offset": "0x79f66",
+      "end": "0x79f74",
+      "length": 14,
+      "sha256": "0880a1c9c7e16772bf3625711a86eae425c86f7da5e29fe2cd71ef6618f5b386",
+      "label": "Shared callback call passes peer, body pointer, length",
+      "kind": "thumb"
+    },
+    {
+      "source": "rkof",
+      "offset": "0xe29f2",
+      "end": "0xe29f8",
+      "length": 6,
+      "sha256": "f394b10a171a5c9c503f8957177a0018f3fc84e37101e4faa64d608d0def110f",
+      "label": "Install callback at offset 0xe8",
+      "kind": "thumb"
+    },
+    {
+      "source": "rkof",
+      "offset": "0xe3594",
+      "end": "0xe35b0",
+      "length": 28,
+      "sha256": "199c94e0ed96bdab03e50c26f41f5d8237fab3b7cc8f2ee50f62c10ba16fb275",
+      "label": "Callback packages asynchronous worker 0xe3860",
+      "kind": "thumb"
+    },
+    {
+      "source": "rkof",
+      "offset": "0x1c8abc",
+      "end": "0x1c8ad2",
+      "length": 22,
+      "sha256": "45798fcfce5124542624535f28a27c363141dc41e0fdabcd0e1234284349e990",
+      "label": "Worker packer copies six-byte peer and length",
+      "kind": "thumb"
+    },
+    {
+      "source": "rkof",
+      "offset": "0x1c9ce6",
+      "end": "0x1c9cf0",
+      "length": 10,
+      "sha256": "0f17b9d87f2533ce188314cac985dc8c575bb7dfd5fd549270e1bec4f343449c",
+      "label": "Worker packer retains owned body pointer and copies payload",
+      "kind": "thumb"
+    },
+    {
+      "source": "rkof",
+      "offset": "0x1cf8b2",
+      "end": "0x1cf8ba",
+      "length": 8,
+      "sha256": "957a5ae054906b6e0dd92648f976cace34db9bed98f0aecba7a7dc35ee3cf98e",
+      "label": "Window writer selects persistence object and vtable",
+      "kind": "thumb"
+    },
+    {
+      "source": "rkof",
+      "offset": "0xe3860",
+      "end": "0xe3878",
+      "length": 24,
+      "sha256": "40666475e0e06643a9ee2bd0f729e4baba2c38a07b1edbf34839f3f268c302ee",
+      "label": "Worker passes body pointer and u16 length to subtype parser",
+      "kind": "thumb"
+    },
+    {
+      "source": "rkof",
+      "offset": "0xb2cb8",
+      "end": "0xb2d16",
+      "length": 94,
+      "sha256": "ba1b64981acd0c2248e02a4dc8d2daeb74603c1bca4a81292fc81b783d23d1b3",
+      "label": "Subtype parser implements only subtype 1 and strips first byte",
+      "kind": "thumb"
+    },
+    {
+      "source": "rkof",
+      "offset": "0xb2d24",
+      "end": "0xb2e5c",
+      "length": 312,
+      "sha256": "10b73c51fc30e5fa4f2c6eff40f6701942472d37d3659af70a4056eb50f6ed51",
+      "label": "Subtype 1 expects 16 bytes, validates two u64 quantities, records window",
+      "kind": "thumb"
+    },
+    {
+      "source": "rkof",
+      "offset": "0xb32d4",
+      "end": "0xb334c",
+      "length": 120,
+      "sha256": "87cda103296255fc1d68808c83e7c7d1a156a5c8f874312259d54228cb72104e",
+      "label": "Window record matching uses three bytes from peer key",
+      "kind": "thumb"
+    },
+    {
+      "source": "rkof",
+      "offset": "0xb33ee",
+      "end": "0xb343e",
+      "length": 80,
+      "sha256": "1ad2add1598c065df1c08965c632fa3454e2444b273ef4aca7ebcd8a73b577b4",
+      "label": "Window record stores key3, first value64, duration16 and invokes persistence",
+      "kind": "thumb"
+    },
+    {
+      "source": "rkof",
+      "offset": "0x181ebe",
+      "end": "0x181ef8",
+      "length": 58,
+      "sha256": "67455eb3e6bc1644bbfaa6cf8cc16ed51f97dd3f90c736b2d02e2c5a8ebab027",
+      "label": "Persistent object installation and deocOff load",
+      "kind": "thumb"
+    },
+    {
+      "source": "rkof",
+      "offset": "0x181f72",
+      "end": "0x181f9a",
+      "length": 40,
+      "sha256": "0b507dec0189e7118ef961f6280338822004df6c3580d42eb8ec2cd71e7a7637",
+      "label": "Install window object in charge-policy state",
+      "kind": "thumb"
+    },
+    {
+      "source": "rkof",
+      "offset": "0xe9470",
+      "end": "0xe948e",
+      "length": 30,
+      "sha256": "042aef177fc61ef139f552ddff609dd41fc9b2f453180e1db753c1dd5a1006e6",
+      "label": "Persistence writer names deocOff",
+      "kind": "thumb"
+    },
+    {
+      "source": "rkof",
+      "offset": "0xe9498",
+      "end": "0xe94ec",
+      "length": 84,
+      "sha256": "e53d21a5ed04842d57399273a037d1113fd3729fad018adeb4c02926a5096b1f",
+      "label": "Persistence loader reads 132-byte deocOff data",
+      "kind": "thumb"
+    },
+    {
+      "source": "rkof",
+      "offset": "0xb2848",
+      "end": "0xb28c8",
+      "length": 128,
+      "sha256": "8c0c6ef6cb85b725de025925caf32ad4ae092ba24f54d6f7c1f92fae4b42eaa5",
+      "label": "Consumer selects window and computes first + duration * 3600",
+      "kind": "thumb"
+    },
+    {
+      "source": "rkof",
+      "offset": "0xb28e2",
+      "end": "0xb28fe",
+      "length": 28,
+      "sha256": "b73ab52575ce0106e8aaa6a31075d1c75c40b61bc601939c96b23c66be87ab4a",
+      "label": "Consumer compares current clock with window bounds",
+      "kind": "thumb"
+    },
+    {
+      "source": "rkof",
+      "offset": "0xb2956",
+      "end": "0xb295e",
+      "length": 8,
+      "sha256": "a7c1e1125b9a1986ed3d5b820579ac4a40a8d9f0beafad3afa1aa28903011dc0",
+      "label": "Consumer active-window result",
+      "kind": "thumb"
+    },
+    {
+      "source": "rkof",
+      "offset": "0xb2b20",
+      "end": "0xb2b6e",
+      "length": 78,
+      "sha256": "017d1089a7d4f52040fb883a343b12080c7f6b38a67a1af4ddb4ac50be337ee7",
+      "label": "Charge-policy output flag cleared while within window",
+      "kind": "thumb"
+    },
+    {
+      "source": "rkof",
+      "offset": "0xd8ba8",
+      "end": "0xd8bd2",
+      "length": 42,
+      "sha256": "213870d9a8dc57776aa9958e74291b80e7470d17c16e9abc5edf7cbd784075bf",
+      "label": "Clock helper divides internal timer by one million or uses override",
+      "kind": "thumb"
+    },
+    {
+      "source": "rkof",
+      "offset": "0x1ccb9a",
+      "end": "0x1ccba0",
+      "length": 6,
+      "sha256": "6df1e9b3e5526bed0a9a2a942c38465b601c0c859f5919d0f6155b5f47e4bb0e",
+      "label": "64-bit division adapter supplies denominator high word zero",
+      "kind": "thumb"
+    }
+  ],
+  "strings": [
+    {
+      "source": "ios_bluetoothd",
+      "offset": "0xab6187",
+      "name": "battery_update_format",
+      "text": "Update Battery for \"%{public}s\" battery, battery level %d, charging = \"%s\" fully charged = \"%{public}s\" DEOC charging = \"%s\" OBC charging = \"%s\""
+    },
+    {
+      "source": "ios_bluetoothd",
+      "offset": "0xab6218",
+      "name": "battery_create_format",
+      "text": "Create Battery for \"%{public}s\" battery, battery level %d, charging = \"%{public}s\" fully charged = \"%{public}s\" DEOC charging = \"%s\" OBC charging = \"%s\""
+    },
+    {
+      "source": "ios_bluetoothd",
+      "offset": "0xa56e7c",
+      "name": "DEOC_engaged_name",
+      "text": "Dynamic End of Charging Engaged"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "offset": "0xa56e9c",
+      "name": "OBC_engaged_name",
+      "text": "Optimized Battery Charging Engaged"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "offset": "0xab1c01",
+      "name": "opcode_59_sender_name",
+      "text": "sendDynamicEndOfChargeMessage: Sending dynamic end of charge Message of length %u to %{private, mask.hash}s"
+    },
+    {
+      "source": "rkof",
+      "offset": "0x250ca1",
+      "name": "persistent_window_key",
+      "text": "deocOff"
+    }
+  ],
+  "words": [
+    {
+      "source": "rkof",
+      "offset": "0xe2b30",
+      "width": 4,
+      "value": 931221,
+      "label": "callback slot 0xe8 Thumb pointer"
+    },
+    {
+      "source": "rkof",
+      "offset": "0xe35ac",
+      "width": 4,
+      "value": 931937,
+      "label": "queued worker Thumb pointer"
+    },
+    {
+      "source": "rkof",
+      "offset": "0x230118",
+      "width": 4,
+      "value": 0,
+      "label": "subtype table entry 0"
+    },
+    {
+      "source": "rkof",
+      "offset": "0x23011c",
+      "width": 4,
+      "value": 732453,
+      "label": "subtype table entry 1"
+    },
+    {
+      "source": "rkof",
+      "offset": "0x230120",
+      "width": 4,
+      "value": 0,
+      "label": "subtype table entry 2"
+    },
+    {
+      "source": "rkof",
+      "offset": "0x230124",
+      "width": 4,
+      "value": 0,
+      "label": "subtype table entry 3"
+    },
+    {
+      "source": "rkof",
+      "offset": "0x181f5c",
+      "width": 4,
+      "value": 2304676,
+      "label": "persistent vtable base before +8 adjustment"
+    },
+    {
+      "source": "rkof",
+      "offset": "0x232ab4",
+      "width": 4,
+      "value": 955505,
+      "label": "persistent write virtual slot"
+    },
+    {
+      "source": "rkof",
+      "offset": "0x232ab8",
+      "width": 4,
+      "value": 955545,
+      "label": "persistent read virtual slot"
+    },
+    {
+      "source": "rkof",
+      "offset": "0xe9494",
+      "width": 4,
+      "value": 2428065,
+      "label": "deocOff writer literal"
+    },
+    {
+      "source": "rkof",
+      "offset": "0xe94f0",
+      "width": 4,
+      "value": 2428065,
+      "label": "deocOff reader literal"
+    },
+    {
+      "source": "rkof",
+      "offset": "0xb2e60",
+      "width": 4,
+      "value": 4298400,
+      "label": "accepted first-value proximity threshold"
+    },
+    {
+      "source": "rkof",
+      "offset": "0xd8bd4",
+      "width": 4,
+      "value": 1000000,
+      "label": "clock conversion divisor"
+    },
+    {
+      "source": "rkof",
+      "offset": "0x792c6",
+      "width": 2,
+      "value": 951,
+      "label": "AACP dispatch table entry"
+    },
+    {
+      "source": "rkof",
+      "offset": "0x79372",
+      "width": 2,
+      "value": 1334,
+      "label": "AACP dispatch table entry"
+    }
+  ],
+  "app_sources": [
+    {
+      "path": "android/README.md",
+      "sha256": "a808654e3bef9d4fad55cda04d1355fbb4f25287a2fd582542ee8779d1572050",
+      "size": 14293
+    },
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/packet/BatteryInfoPacket.kt",
+      "sha256": "74144d897972d169d7a96d74fc666069b9999fa1229d0829d1c7c4fb266fa8d7",
+      "size": 2582
+    },
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/devices/Types.kt",
+      "sha256": "365239e5390b1f0ae36ccde690cf7e700053249d8711281fdf72a13234f901c1",
+      "size": 4626
+    },
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/types/Opcodes.kt",
+      "sha256": "8a3762da1600336ae9efba716f4c2380aa63f7530991035ea8e449d26f23f2e7",
+      "size": 2562
+    },
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/types/ControlCommand.kt",
+      "sha256": "7147ccc651bce9328184220ba29735c2d4ce91911d39d64069ce8491b98961f9",
+      "size": 4128
+    },
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/AACPManager.kt",
+      "sha256": "b410dd2507ae31275abfd4c08ad71e9b295c085170baff3f200b49873288a3ae",
+      "size": 81348
+    },
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/MticBatteryHealth.kt",
+      "sha256": "f1a9d0798a7df78a45e16398a4450211c6ceabca3624f7d698a335eb8a6a815f",
+      "size": 4973
+    },
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/ble/CaseBatteryReport.kt",
+      "sha256": "f20e39d9fb77478719f92bf3471267c256ed655ce9cc9580c93e6ebb0a43219f",
+      "size": 2429
+    },
+    {
+      "path": "android/app/src/main/kotlin/me/kavishdevar/librepods/presentation/navigation/RenderScreenContent.kt",
+      "sha256": "024f5c6cf096ceb5632869fcff2764ca069377071518327746db7bf3e14ef679",
+      "size": 28759
+    },
+    {
+      "path": "android/app/src/main/kotlin/me/kavishdevar/librepods/presentation/screens/apple/BatteryHealthScreen.kt",
+      "sha256": "b5e1a90e2fa6772f9421f957c458ec4f8c9583c0beb992702d7012e9435a7091",
+      "size": 14050
+    }
+  ],
+  "scope": "Integrity and exact static anchors only; no device interaction, execution trace, or charge-policy behavior experiment."
+}

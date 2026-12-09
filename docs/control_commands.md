@@ -85,6 +85,11 @@ Controlled captures cleared `0x39`, then enabled `0x05`, and received classified
 `0x0019` actions, including swipes. This is separate from raw numeric stem
 telemetry; see [stem input](airpods-pro3-9b47/stem-input.md).
 
+The newer [consumer proof](airpods-pro3-9b47/evidence/implementation-opportunities/gestures/FINDINGS.md)
+shows that Button Send can bypass native action dispatch; it is not a passive
+event tap. Its separate swipe-family consumer does not consult the `0x39`
+mask. Context gates and alternate branches remain relevant.
+
 ### 0x06 - Owns connection
 Format: Single value (1 byte)
 Values: `0x01` = own, `0x00` = doesn't own.
@@ -245,11 +250,28 @@ Format: Single value (1 byte)
 
 ### 0x39 - Raw Gestures config
 
-This control requests delegated/classified gesture handling. The existing mapped
-low-byte mask bits are single press `0x01`, double press `0x02`, triple press
-`0x04` and long press `0x08`; these mappings do not decode every possible bit in
-the four-byte control-value slot. The `Raw Gestures` name does not mean analog
-force or capacitive-touch samples.
+This control requests delegated/classified gesture handling. In pinned Pro 3 /
+9B47 RKOF, the setter maps six low-byte bits; higher bits do not contribute to
+that branch's stored mask. The `Raw Gestures` name does not mean analog force
+or capacitive-touch samples.
+
+| Wire bit | Action | AACP `0x19` callback |
+| --- | --- | --- |
+| `0x01` | Single press | `0x05` |
+| `0x02` | Double press | `0x06` |
+| `0x04` | Triple press | `0x07` |
+| `0x08` | Hold | `0x08` |
+| `0x10` | Swipe up | `0x03` |
+| `0x20` | Swipe down | `0x04` |
+
+The mask is per host peer, without a bud selector. In the traced general
+consumer, selected gestures are forwarded and bypass native media/call action
+dispatch. Single-press delegation also drops unselected double/triple presses
+on that branch: `0x01` does not preserve their native fallback. Use a composed
+host policy for both buds. The separate swipe-family handler consults Button
+Send, so the two swipe mask mappings alone do not prove replacement of every
+volume operation. See the [complete branch and ownership contract](airpods-pro3-9b47/evidence/implementation-opportunities/gestures/FINDINGS.md)
+and [app integration opportunities](airpods-pro3-9b47/implementation-opportunities.md#3-a-general-owner-for-custom-stem-actions).
 
 The pinned Tahoe x86_64/arm64, iOS and visionOS `rawGesturesConfiguration` API
 paths skip this setting when the incoming API value is zero. For a nonzero
@@ -268,6 +290,10 @@ Values: `0x01` = Temporary, `0x02` = Permanent
 
 ### 0x3B - Dynamic End of Charge config
 Format: Single value (1 byte)
+
+This existing preference control is separate from message opcode `0x59`, whose
+[temporary DEOC-off window parser](airpods-pro3-9b47/evidence/implementation-opportunities/case/FINDINGS.md#2-message-0x59-carries-a-persistent-deoc-window)
+has been traced in 9B47. Its clock contract and physical effect remain unresolved.
 
 ### 0x3C - System Siri message config
 Format: Single value (1 byte)

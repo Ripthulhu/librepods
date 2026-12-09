@@ -1,0 +1,95 @@
+{
+  "commit": "12c7de6763dfa473e0d0afcce3ba94f385272449",
+  "files": [
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/AACPManager.kt",
+      "bytes": 81348,
+      "sha256": "b410dd2507ae31275abfd4c08ad71e9b295c085170baff3f200b49873288a3ae",
+      "excerpts": [
+        {
+          "start_line": 319,
+          "end_line": 335,
+          "sha256": "b9a4fd7c6353143a34ffc97e4f1b2b6fd527ba6d5aa1c33e241858206b512845",
+          "text": "        if (ownsAudioSocket(expected)) {\n            Log.i(TAG, \"initializing connection hearingSupport=${settings.experimentalHearingCapability} \" +\n                \"macSource=${settings.experimentalMacSourceAnnouncement}\")\n\n            if (!connectService4(expected)) return false\n            delay(200.milliseconds)\n            if (!sendSourceFeatureCapabilities(expected, settings.experimentalHearingCapability)) return false\n            if (settings.experimentalMacSourceAnnouncement && !sendPacket(AACPPacket.createUnknownPacket(\n                    MessageOpcode.DEVICE_INFO, macSourceAnnouncementPayload()), expected)) return false\n            delay(200.milliseconds)\n            if (!sendNotificationRequest(expected)) return false\n            if (!sendCapabilitiesRequest(expected)) return false\n            if (!device.configureHoldActions(expected)) return false\n            delay(200.milliseconds)\n            if (!sendCountryCode(expected)) return false\n            delay(200.milliseconds)\n            if (!sendRequestMagicKeys((MagicKeyType.IRK.value + MagicKeyType.ENC_KEY.value).toByte(), expected)) return false\n"
+        },
+        {
+          "start_line": 864,
+          "end_line": 883,
+          "sha256": "dfdec1c5bd05284fb13d8c927c82b4149bbfc9d06e7923760d45964d636025d6",
+          "text": "            MessageOpcode.STEM_PRESS -> {\n                val packet = StemPressPacket.parse(packet)\n\n                publishForTransport(this, sourceSocket, ::captureAudioSocket) {\n                    // Retirement cancels an emission if a subscriber makes it suspend.\n                    connectionScope?.launch(start = CoroutineStart.UNDISPATCHED) {\n                        device.emitEvent(\n                            AppleEvent.StemPress(\n                                pressType = packet.stemPressType,\n                                bud = packet.stemPressBud,\n                                sourceSocket = sourceSocket\n                            )\n                        )\n                    }\n\n                    device.updateState {\n                        it.copy(\n                            aacpPackets = it.aacpPackets + packet\n                        )\n                    }\n"
+        },
+        {
+          "start_line": 1403,
+          "end_line": 1419,
+          "sha256": "fe6559679a8ffda1990116ff1e3dd546f540f3f9592a7222ab67916144a8e567",
+          "text": "    fun sendRawGesturesConfig(\n        singlePressCustomized: Boolean = false,\n        doublePressCustomized: Boolean = false,\n        triplePressCustomized: Boolean = false,\n        longPressCustomized: Boolean = false\n    ): Boolean {\n        val value = (\n            (if (singlePressCustomized) 0x01 else 0) or\n            (if (doublePressCustomized) 0x02 else 0) or\n            (if (triplePressCustomized) 0x04 else 0) or\n            (if (longPressCustomized) 0x08 else 0)\n        ).toByte()\n\n        return sendControlCommand(\n            ControlCommandIdentifier.RAW_GESTURES_CONFIG.value, value\n        )\n    }\n"
+        }
+      ]
+    },
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/devices/AppleDevice.kt",
+      "bytes": 63879,
+      "sha256": "13fcc36ceb5e7f7a8c25ba1c8aa4447c78a209f8dbffdf38fcab1df636992915",
+      "excerpts": [
+        {
+          "start_line": 974,
+          "end_line": 1022,
+          "sha256": "a7c16483d12833894a29072eedfbf4c1d0edb7785a60ef38179151b1c736b1f7",
+          "text": "    private val holdActionLock = Any()\n    private var holdActionSocket: BluetoothSocket? = null\n    private var rawHoldActions = false\n\n    /** 0x39 delegates only holds; normal single/double/triple presses stay native. */\n    fun configureHoldActions(expected: BluetoothSocket): Boolean = synchronized(holdActionLock) {\n        applyHoldActions(expected, settings.value)\n    }\n\n    private fun applyHoldActions(expected: BluetoothSocket, choice: AppleSettings): Boolean {\n        val customized = choice.leftLongPressAction == StemAction.DIGITAL_ASSISTANT ||\n            choice.rightLongPressAction == StemAction.DIGITAL_ASSISTANT\n        if (!aacp.ownsAudioSocket(expected)) return false\n        if (holdActionSocket === expected && rawHoldActions == customized) return true\n        val packet = ControlCommandPacket.create(\n            ControlCommand(\n                ControlCommandIdentifier.RAW_GESTURES_CONFIG, byteArrayOf(if (customized) 8 else 0)))\n        if (!aacp.sendPacket(packet, expected) || !aacp.ownsAudioSocket(expected)) return false\n        holdActionSocket = expected\n        rawHoldActions = customized\n        return true\n    }\n\n    fun setLongPressAction(side: String, action: StemAction,\n                          expectedSocket: BluetoothSocket? = aacp.captureAudioSocket(),\n                          expectedSession: Long = state.value.controlSession): Boolean = synchronized(holdActionLock) {\n        val left = when (side.lowercase(java.util.Locale.ROOT)) { \"left\" -> true; \"right\" -> false; else -> return@synchronized false }\n        if (action !in setOf(StemAction.CYCLE_NOISE_CONTROL_MODES, StemAction.DIGITAL_ASSISTANT)) return@synchronized false\n        val expected = expectedSocket?.takeIf {\n            aacp.ownsAudioSocket(it) && state.value.controlSession == expectedSession\n        } ?: return@synchronized false\n        val choice = if (left) settings.value.copy(leftLongPressAction = action) else settings.value.copy(rightLongPressAction = action)\n        if (!applyHoldActions(expected, choice)) return@synchronized false\n        updateSettings { if (left) it.copy(leftLongPressAction = action) else it.copy(rightLongPressAction = action) }\n        true\n    }\n\n    fun hostHoldAction(event: AppleEvent.StemPress): StemAction? = synchronized(holdActionLock) {\n        if (event.pressType != StemPressType.LONG_PRESS || !rawHoldActions ||\n            holdActionSocket !== event.sourceSocket || !aacp.ownsAudioSocket(event.sourceSocket)) return@synchronized null\n        if (event.bud == StemPressBud.LEFT) settings.value.leftLongPressAction else settings.value.rightLongPressAction\n    }\n\n    fun cycleHoldListeningMode(event: AppleEvent.StemPress): Boolean = synchronized(holdActionLock) {\n        if (hostHoldAction(event) != StemAction.CYCLE_NOISE_CONTROL_MODES) return@synchronized false\n        val mode = state.value.nextHoldListeningMode(settings.value, metadata.value) ?: return@synchronized false\n        aacp.sendPacket(ControlCommandPacket.create(\n            ControlCommand(ControlCommandIdentifier.LISTENING_MODE, byteArrayOf(mode.toByte()))), event.sourceSocket)\n    }\n"
+        }
+      ]
+    },
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/data/StemAction.kt",
+      "bytes": 2002,
+      "sha256": "716d7ab36034a4d4c0131f0bb70607426d2802165e69c70d694b3ddd40cf9890",
+      "excerpts": [
+        {
+          "start_line": 23,
+          "end_line": 58,
+          "sha256": "feeebfbe3010e3f19071199ef35a766016606b74f60d072515aa854190a8f4ec",
+          "text": "// TODO: make DeviceComponent, BatteryComponent, and StemPressBud the same with helpers to parse from byte for specific messages\nenum class StemPressBud(val value: Byte) {\n    LEFT(0x01), RIGHT(0x02);\n\n    companion object {\n        fun fromByte(byte: Byte): StemPressBud? = entries.find { it.value == byte }\n    }\n}\n\nenum class StemPressType(val value: Byte) {\n    SINGLE_PRESS(0x05), DOUBLE_PRESS(0x06), TRIPLE_PRESS(0x07), LONG_PRESS(0x08);\n\n    companion object {\n        fun fromByte(byte: Byte): StemPressType? = entries.find { it.value == byte }\n    }\n}\n\n@Serializable\nenum class StemAction {\n    PLAY_PAUSE,\n    PREVIOUS_TRACK,\n    NEXT_TRACK,\n    DIGITAL_ASSISTANT,\n    CYCLE_NOISE_CONTROL_MODES;\n    companion object {\n        fun fromString(action: String): StemAction? {\n            return entries.find { it.name == action }\n        }\n        val defaultActions: Map<StemPressType, StemAction> = mapOf(\n            StemPressType.SINGLE_PRESS to PLAY_PAUSE,\n            StemPressType.DOUBLE_PRESS to NEXT_TRACK,\n            StemPressType.TRIPLE_PRESS to PREVIOUS_TRACK,\n            StemPressType.LONG_PRESS to CYCLE_NOISE_CONTROL_MODES,\n        )\n    }\n}\n"
+        }
+      ]
+    },
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/packet/StemPressPacket.kt",
+      "bytes": 1333,
+      "sha256": "b80c340a7ddbcae0d9fda9717570543df05ae68085b35a2e1f05fe94b0545f91",
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 36,
+          "sha256": "b80c340a7ddbcae0d9fda9717570543df05ae68085b35a2e1f05fe94b0545f91",
+          "text": "package me.kavishdevar.librepods.core.bluetooth.aacp.packet\n\nimport me.kavishdevar.librepods.core.bluetooth.aacp.types.MessageOpcode\nimport me.kavishdevar.librepods.core.data.StemPressBud\nimport me.kavishdevar.librepods.core.data.StemPressType\nimport me.kavishdevar.librepods.core.devices.PacketDestination\n\ndata class StemPressPacket(\n    val stemPressBud: StemPressBud,\n    val stemPressType: StemPressType,\n    override val payload: ByteArray,\n): AACPPacket {\n    override val destination: PacketDestination = PacketDestination.HOST\n\n    override val type: AACPPacketType = AACPPacketType.MESSAGE\n    override val service: Byte = 0x04\n\n    override val opcode = MessageOpcode.STEM_PRESS\n\n    companion object {\n        fun parse(\n            packet: ByteArray,\n        ): StemPressPacket {\n            if (packet.size != 8) {\n                throw IllegalArgumentException(\"Data array too short to parse Stem Press Response\")\n            }\n\n            val payload = packet.copyOfRange(6, packet.size)\n\n            val bud = StemPressBud.fromByte(payload[1])?: throw IllegalArgumentException(\"Invalid bud value: ${payload[1]}\")\n            val type = StemPressType.fromByte(payload[0])?: throw IllegalArgumentException(\"Invalid type value: ${payload[0]}\")\n\n            return StemPressPacket(bud, type, payload)\n        }\n    }\n}\n"
+        }
+      ]
+    },
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/devices/AppleSettings.kt",
+      "bytes": 2714,
+      "sha256": "44fa96b4939518d13ff1bb056013b2b00d483c7419e0b3221699655cc161d77d",
+      "excerpts": [
+        {
+          "start_line": 31,
+          "end_line": 39,
+          "sha256": "f974e8b2684af4059d9afc7ed4b8095a05b04cacc7cadcb1a5695def64621311",
+          "text": "    val headGesturesHorizontalOffset: Int = 28,\n    val headTrackingInterval: Duration = 40.milliseconds,\n    // Old saved values were never sent to the accessory; keep captured defaults until explicitly changed.\n    val headTrackingIntervalConfigured: Boolean = false,\n\n    val leftLongPressAction: StemAction = StemAction.CYCLE_NOISE_CONTROL_MODES, // left_long_press_action\n    val rightLongPressAction: StemAction = StemAction.CYCLE_NOISE_CONTROL_MODES, // right_long_press_action\n\n    val showIslandPopup: Boolean = true, // show_island_popup\n"
+        }
+      ]
+    },
+    {
+      "path": "android/app/src/main/kotlin/me/kavishdevar/librepods/services/LibrePodsService.kt",
+      "bytes": 107291,
+      "sha256": "239bb19bb27afab80370de2bc22fd89930acdeee713f3d48c3e5feafed5db912",
+      "excerpts": [
+        {
+          "start_line": 1266,
+          "end_line": 1288,
+          "sha256": "64de64883a97a6a0cfb9d63278f9f6b127a7aa603f7be7a03f296eac2585a202",
+          "text": "\n    fun observeStemActions(device: AppleDevice): Job = serviceScope.launch(Dispatchers.IO, start = CoroutineStart.UNDISPATCHED) {\n        device.events.collect { event ->\n            if (event !is AppleEvent.StemPress) return@collect\n            fun current() = !destroying && devices.value[device.macAddress] === device &&\n                isNearbyDeviceAudioConnected(device) && device.aacp.ownsAudioSocket(event.sourceSocket)\n            if (Log.isLoggable(STEM_ACTIONS_TAG, Log.DEBUG))\n                Log.d(STEM_ACTIONS_TAG, \"hold=${event.pressType}/${event.bud} current=${current()} action=${if (current()) device.hostHoldAction(event) else null}\")\n            if (!current()) return@collect\n            when (device.hostHoldAction(event)) {\n                StemAction.DIGITAL_ASSISTANT -> withContext(Dispatchers.Main.immediate) {\n                    if (current() && device.hostHoldAction(event) == StemAction.DIGITAL_ASSISTANT &&\n                        !AssistantLauncher.launch(this@LibrePodsService))\n                        Toast.makeText(this@LibrePodsService, R.string.assistant_launch_failed, Toast.LENGTH_LONG).show()\n                }\n                StemAction.CYCLE_NOISE_CONTROL_MODES -> device.cycleHoldListeningMode(event)\n                else -> Unit\n            }\n        }\n    }\n\n    /** Another host took the audio route through the buds: show the \"Moved to \u2026\" island (upstream parity). */\n    fun observeRoutingEvents(device: AppleDevice): Job = serviceScope.launch(Dispatchers.IO, start = CoroutineStart.UNDISPATCHED) {\n"
+        }
+      ]
+    }
+  ]
+}
