@@ -1,0 +1,558 @@
+{
+  "source": {
+    "image": "AirPods Pro 3 9B47 rkof.bin",
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+    "size": 2546848
+  },
+  "regions": [
+    {
+      "label": "case query obtains DEOC and OBC independently",
+      "start": "0xb161c",
+      "end": "0xb169e",
+      "kind": "code",
+      "sha256": "d8b4d32f03aa01bccaffa4f5adfc3323448e2ef3508316981057ec789baccdf3"
+    },
+    {
+      "label": "session actions CHARGED UNDOCK TIMEOUT OFF",
+      "start": "0xb1a18",
+      "end": "0xb1b18",
+      "kind": "code",
+      "sha256": "66302032efd0cef89650760e9993085b842d6c6217d9c57c570f59fe4d9370d7"
+    },
+    {
+      "label": "session action wrapper",
+      "start": "0xb1b78",
+      "end": "0xb1b82",
+      "kind": "code",
+      "sha256": "8d0c8058497c24dc0afbfb19041471ae9a1e5b5cfe250320244dc2bd188a8576"
+    },
+    {
+      "label": "case target initializes 100 and queries OBC",
+      "start": "0xb1b94",
+      "end": "0xb1bcc",
+      "kind": "code",
+      "sha256": "849f09205fe84ad78535b1143c704981e855291338da71d9524b6c2c6001b772"
+    },
+    {
+      "label": "case target computation including independent policy bits",
+      "start": "0xb1bd4",
+      "end": "0xb1fd8",
+      "kind": "code",
+      "sha256": "76d2e344c7ace6b469627c88b1f16926c41ae0925f3ab28f473ab314cf55b0f9"
+    },
+    {
+      "label": "target table lookup and duration serialization",
+      "start": "0xb1fe8",
+      "end": "0xb2084",
+      "kind": "code",
+      "sha256": "63f50e7c3aab7e8b0001805b6751ae8c714dc17ab3477913500a65adfee347af"
+    },
+    {
+      "label": "normal enable setter returns unchanged immediately",
+      "start": "0xb20ac",
+      "end": "0xb2110",
+      "kind": "code",
+      "sha256": "2b0111f41382608d5e3783758b90d93530f9663f4bd410768b9f27b267cc6364"
+    },
+    {
+      "label": "session latch clearing helper",
+      "start": "0xb21a0",
+      "end": "0xb21b4",
+      "kind": "code",
+      "sha256": "8d6ec99604fd9928755bf34e3a5058656645052f6a098ec7a1d6309f715558d4"
+    },
+    {
+      "label": "transient guard clear callback",
+      "start": "0xb268c",
+      "end": "0xb2698",
+      "kind": "code",
+      "sha256": "a1915708a5dae2b39b0f800197e242cf01b1391758f509aba9606f0db2fb8928"
+    },
+    {
+      "label": "normal preference timer callback",
+      "start": "0xb269c",
+      "end": "0xb26dc",
+      "kind": "code",
+      "sha256": "132b2e3c772f13fe837e81ea4311c87e5f42d2a27876f9b9c9c5211e4149fd10"
+    },
+    {
+      "label": "normal preference and metric persistence",
+      "start": "0xb2744",
+      "end": "0xb2766",
+      "kind": "code",
+      "sha256": "316b0185c82427c09c3f1e94b9ad541c8e57b133d6f49fa7adebd68892f8cbb3"
+    },
+    {
+      "label": "peer 0x7b collection import",
+      "start": "0xb27ac",
+      "end": "0xb2828",
+      "kind": "code",
+      "sha256": "a7d9a752f83b6edf89d7dc9cd73954d9cff4b130e8ad07cf60595f74b9342b4a"
+    },
+    {
+      "label": "complete timed-window consumer",
+      "start": "0xb2848",
+      "end": "0xb2960",
+      "kind": "code",
+      "sha256": "7a32ccbcfa3afbef073fe0559c29f52ffb8d4370392cc63e674540f78a66f210"
+    },
+    {
+      "label": "temporary DEOC suppression from active window",
+      "start": "0xb2b20",
+      "end": "0xb2b6e",
+      "kind": "code",
+      "sha256": "017d1089a7d4f52040fb883a343b12080c7f6b38a67a1af4ddb4ac50be337ee7"
+    },
+    {
+      "label": "broader reset clears window collection",
+      "start": "0xb2b88",
+      "end": "0xb2be2",
+      "kind": "code",
+      "sha256": "3189dec8a7b163e040176e05ec7a7223098c5bbd4ac449e620969ed72ab361c1"
+    },
+    {
+      "label": "normal preference getter",
+      "start": "0xb2bf0",
+      "end": "0xb2c02",
+      "kind": "code",
+      "sha256": "f9580366ef207ea94a1a86b27c1549b18d3db9e96280b53a5265ff49b2bc86f1"
+    },
+    {
+      "label": "normal preference setter",
+      "start": "0xb2c0c",
+      "end": "0xb2c54",
+      "kind": "code",
+      "sha256": "f7c2fca5d1684deaee68b7a5d999eb894e48e613ccf42c8e49d6c64bb19cf398"
+    },
+    {
+      "label": "accepted window storage sync and timer",
+      "start": "0xb2e02",
+      "end": "0xb2e50",
+      "kind": "code",
+      "sha256": "5e7c668fc2b1c619472cf8933ce5b8bb2a3cb5b55f707fe265934dcf8adca625"
+    },
+    {
+      "label": "peer 0x7b export send",
+      "start": "0xb2e84",
+      "end": "0xb2ed6",
+      "kind": "code",
+      "sha256": "a9d7ce4b61942332153d8d876f54d07b520ae22f02e8a9b748546adb8050c859"
+    },
+    {
+      "label": "clear all records",
+      "start": "0xb329c",
+      "end": "0xb32c8",
+      "kind": "code",
+      "sha256": "5e01af5e809c60661fbc28e227004a75d6ef02ad12129600ab14b80b93b3e3bc"
+    },
+    {
+      "label": "actual record replacement sorted insertion and persistence",
+      "start": "0xb32d4",
+      "end": "0xb34c4",
+      "kind": "code",
+      "sha256": "8a21c5bab455fda55852e9928c04d1baf8d5eb49becc676966968d755f1de11b"
+    },
+    {
+      "label": "actual indexed record deletion and persistence",
+      "start": "0xb34d8",
+      "end": "0xb357e",
+      "kind": "code",
+      "sha256": "39ca31d920758ff6a640abb2f0bbecb0d3c3951ef9ec399d755f6498d15493b2"
+    },
+    {
+      "label": "export fixed-size record collection",
+      "start": "0xb358c",
+      "end": "0xb35ae",
+      "kind": "code",
+      "sha256": "0a3e9cbce7bbeba60b00caed21331286d08cc824061fb29f8bca9bf347d3980a"
+    },
+    {
+      "label": "OBC zero request cancellation indication",
+      "start": "0xb3796",
+      "end": "0xb3816",
+      "kind": "code",
+      "sha256": "0b7ff7cd567d1275c7e8ff6a0f30c3279eead5741c11a1ff665e66876b10530f"
+    },
+    {
+      "label": "actual OBC token zeroing",
+      "start": "0xb3864",
+      "end": "0xb3886",
+      "kind": "code",
+      "sha256": "c96de808e7bcd35fe94219a2eb3fca65551b4b39ccdf62823d23cd21830ae432"
+    },
+    {
+      "label": "OBC token persistence under obctknv",
+      "start": "0xb3890",
+      "end": "0xb38ba",
+      "kind": "code",
+      "sha256": "62427caf89f11c3c3362c5362dc61e75c232c1ca924e7e688e9d82eed9b40130"
+    },
+    {
+      "label": "complete OBC remaining-time provider",
+      "start": "0xb38c8",
+      "end": "0xb395c",
+      "kind": "code",
+      "sha256": "d4a3196107d5a0e2a7d4cbedf2add51b7d957744e612f2fbaa0a9ee77bd4fe86"
+    },
+    {
+      "label": "0x3b report obtains normal preference",
+      "start": "0x942b2",
+      "end": "0x942c8",
+      "kind": "code",
+      "sha256": "0e2bfc1117a7524dbffbf475791526da44737689c99c92becab09c261ddaae9d"
+    },
+    {
+      "label": "ordinary setter dispatch leaf",
+      "start": "0x967d8",
+      "end": "0x967e8",
+      "kind": "code",
+      "sha256": "fac0c22bcff0b15bca9d4f73b60908bb26ce94724b993aebfd74374f626d055a"
+    },
+    {
+      "label": "reconnect preference and window synchronization",
+      "start": "0xd9ea8",
+      "end": "0xd9eb0",
+      "kind": "code",
+      "sha256": "fb48e3ec26d532d7ad750aea28064e4a908aaf5c0d2da776ffb66be49feaf2dd"
+    },
+    {
+      "label": "deocOff persistence writer",
+      "start": "0xe9470",
+      "end": "0xe948e",
+      "kind": "code",
+      "sha256": "042aef177fc61ef139f552ddff609dd41fc9b2f453180e1db753c1dd5a1006e6"
+    },
+    {
+      "label": "deocOff persistent load",
+      "start": "0xe9498",
+      "end": "0xe94ec",
+      "kind": "code",
+      "sha256": "e53d21a5ed04842d57399273a037d1113fd3729fad018adeb4c02926a5096b1f"
+    },
+    {
+      "label": "full-charge action invocation",
+      "start": "0x16b056",
+      "end": "0x16b060",
+      "kind": "code",
+      "sha256": "84e42457071ac953833eb007c66b8d50ec0b5f4f4ac5025d551b77a924ecd362"
+    },
+    {
+      "label": "undock action invocation",
+      "start": "0x16a532",
+      "end": "0x16a538",
+      "kind": "code",
+      "sha256": "bfbef502733afca857c294c11ef759476334313df9ee3679afafa768a41b9195"
+    },
+    {
+      "label": "case request decoding and five-byte target response",
+      "start": "0x172b04",
+      "end": "0x172b50",
+      "kind": "code",
+      "sha256": "331ce08486d57af729f667a92102cca08aac5fccd6988e469c6113c1832bc0e3"
+    },
+    {
+      "label": "window status serializer path",
+      "start": "0x17343e",
+      "end": "0x173492",
+      "kind": "code",
+      "sha256": "a77112215acb4ed27d57d3414798b87f3ef626e4bde0e3476d515f1aecb812fa"
+    },
+    {
+      "label": "OBC cancellation indication serializer path",
+      "start": "0x17354e",
+      "end": "0x173564",
+      "kind": "code",
+      "sha256": "e5a807e239a607d707fc6987526d9cad0fc0dff957088d024837868c7f05bc89"
+    },
+    {
+      "label": "boot loads and validates persisted collection",
+      "start": "0x181ebe",
+      "end": "0x181efa",
+      "kind": "code",
+      "sha256": "7c5a8ca21d9f4a2b5a2c9bc7e040610c173ab70a6c7e526c4495f4faf33b17a0"
+    },
+    {
+      "label": "boot recovery and peer registration",
+      "start": "0x181f64",
+      "end": "0x181fb6",
+      "kind": "code",
+      "sha256": "bc5be1d3f6e91afa46d5c18dc4772217db7639c06530ba53ca48150386ad9bb0"
+    },
+    {
+      "label": "target lookup table",
+      "start": "0x2300fd",
+      "end": "0x230101",
+      "kind": "data",
+      "sha256": "828f147c094201ab9e2c32ca4c55e3bc12bb493a99456752bce706ba89e154f6"
+    }
+  ],
+  "literals": [
+    {
+      "address": "0xb20a4",
+      "hex": "fd002300",
+      "label": "target lookup table pointer"
+    },
+    {
+      "address": "0x2300fd",
+      "hex": "fe5064ff",
+      "label": "target table FE 50 64 FF"
+    },
+    {
+      "address": "0xb2770",
+      "hex": "1bfd2400",
+      "label": "deoc key pointer"
+    },
+    {
+      "address": "0x24fd1b",
+      "hex": "64656f6300",
+      "label": "deoc persistence key"
+    },
+    {
+      "address": "0xe9494",
+      "hex": "a10c2500",
+      "label": "deocOff key pointer (writer)"
+    },
+    {
+      "address": "0xe94f0",
+      "hex": "a10c2500",
+      "label": "deocOff key pointer (reader)"
+    },
+    {
+      "address": "0x250ca1",
+      "hex": "64656f634f666600",
+      "label": "deocOff persistence key"
+    },
+    {
+      "address": "0x24fd28",
+      "hex": "6f6263746b6e7600",
+      "label": "obctknv persistence key"
+    },
+    {
+      "address": "0x182354",
+      "hex": "75270b00",
+      "label": "peer 0x7a normal preference callback"
+    },
+    {
+      "address": "0x182358",
+      "hex": "ad270b00",
+      "label": "peer 0x7b window collection callback"
+    },
+    {
+      "address": "0x181f50",
+      "hex": "8d260b00",
+      "label": "200ms transient guard callback"
+    },
+    {
+      "address": "0xb1b38",
+      "hex": "d4002300",
+      "label": "session action names pointer"
+    },
+    {
+      "address": "0x2300d4",
+      "hex": "b2fc2400b9fc2400f6fc2400c1fc2400c9fc2400",
+      "label": "session action name pointers"
+    },
+    {
+      "address": "0x24fcb2",
+      "hex": "464f5243454400",
+      "label": "FORCED"
+    },
+    {
+      "address": "0x24fcb9",
+      "hex": "4348415247454400",
+      "label": "CHARGED"
+    },
+    {
+      "address": "0x24fcf6",
+      "hex": "554e444f434b00",
+      "label": "UNDOCK"
+    },
+    {
+      "address": "0x24fcc1",
+      "hex": "54494d454f555400",
+      "label": "TIMEOUT"
+    },
+    {
+      "address": "0x24fcc9",
+      "hex": "4f464600",
+      "label": "OFF"
+    }
+  ],
+  "direct_calls": [
+    {
+      "address": "0xb1638",
+      "target": "0xb2b20",
+      "kind": "bl",
+      "label": "query learned DEOC with temporary override"
+    },
+    {
+      "address": "0xb1682",
+      "target": "0xb38c8",
+      "kind": "bl",
+      "label": "query OBC duration independently"
+    },
+    {
+      "address": "0xb1bae",
+      "target": "0xb38c8",
+      "kind": "bl",
+      "label": "initial OBC-present flag"
+    },
+    {
+      "address": "0xb1bdc",
+      "target": "0xb161c",
+      "kind": "bl",
+      "label": "case target queries both policies"
+    },
+    {
+      "address": "0xb2b3a",
+      "target": "0xb2848",
+      "kind": "bl",
+      "label": "effective flag consumes window"
+    },
+    {
+      "address": "0xb28fe",
+      "target": "0xb34d8",
+      "kind": "bl",
+      "label": "expired window deletes selected record"
+    },
+    {
+      "address": "0xb2ba2",
+      "target": "0xb329c",
+      "kind": "bl",
+      "label": "broader reset clears all records"
+    },
+    {
+      "address": "0xb3356",
+      "target": "0xb34d8",
+      "kind": "bl",
+      "label": "same host key replaced"
+    },
+    {
+      "address": "0xb337c",
+      "target": "0xb34d8",
+      "kind": "bl",
+      "label": "full collection evicts record"
+    },
+    {
+      "address": "0xb2e2a",
+      "target": "0xb32d4",
+      "kind": "bl",
+      "label": "accepted control stores record"
+    },
+    {
+      "address": "0xb2e38",
+      "target": "0xb2e84",
+      "kind": "bl",
+      "label": "accepted control syncs collection"
+    },
+    {
+      "address": "0xb2eae",
+      "target": "0xb358c",
+      "kind": "bl",
+      "label": "peer message exports collection"
+    },
+    {
+      "address": "0xb26d0",
+      "target": "0xb20ac",
+      "kind": "bl",
+      "label": "delayed preference application"
+    },
+    {
+      "address": "0xb2c44",
+      "target": "0xb2744",
+      "kind": "b.w",
+      "label": "normal setter persists normal state"
+    },
+    {
+      "address": "0x967e4",
+      "target": "0xb2c0c",
+      "kind": "b.w",
+      "label": "AACP setter leaf reaches normal setter"
+    },
+    {
+      "address": "0x172b26",
+      "target": "0xb1b94",
+      "kind": "bl",
+      "label": "case request uses actual target computation"
+    },
+    {
+      "address": "0x16b05c",
+      "target": "0xb1b78",
+      "kind": "bl",
+      "label": "CHARGED invokes session action"
+    },
+    {
+      "address": "0x16a534",
+      "target": "0xb1b78",
+      "kind": "bl",
+      "label": "UNDOCK invokes session action"
+    },
+    {
+      "address": "0xe9456",
+      "target": "0xb1b78",
+      "kind": "bl",
+      "label": "TIMEOUT invokes session action"
+    },
+    {
+      "address": "0xb1b7e",
+      "target": "0xb1a18",
+      "kind": "b.w",
+      "label": "session action wrapper"
+    },
+    {
+      "address": "0x181f6e",
+      "target": "0xb329c",
+      "kind": "bl",
+      "label": "boot resets invalid persisted collection"
+    },
+    {
+      "address": "0xb3812",
+      "target": "0xb3864",
+      "kind": "b.w",
+      "label": "zero token branch clears OBC"
+    },
+    {
+      "address": "0xb3944",
+      "target": "0xb3864",
+      "kind": "bl",
+      "label": "OBC provider retires expired token"
+    },
+    {
+      "address": "0x17345a",
+      "target": "0xb2848",
+      "kind": "bl",
+      "label": "status serialization queries timed window"
+    },
+    {
+      "address": "0x173558",
+      "target": "0xb21a0",
+      "kind": "bl",
+      "label": "OBC cancellation indication clears runtime latch"
+    }
+  ],
+  "complete_direct_reference_sets": {
+    "0xb34d8": [
+      "0xb28fe",
+      "0xb3356",
+      "0xb337c",
+      "0x172690"
+    ],
+    "0xb329c": [
+      "0xb2ba2",
+      "0x181f6e"
+    ],
+    "0xb2b88": [
+      "0x1717ae",
+      "0x172696"
+    ],
+    "0xb1b78": [
+      "0xe9456",
+      "0x16a534",
+      "0x16b05c"
+    ],
+    "0xb2c0c": [
+      "0x967e4",
+      "0x172810"
+    ]
+  }
+}

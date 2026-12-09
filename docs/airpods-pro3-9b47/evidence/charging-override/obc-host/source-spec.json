@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "file": "PowerUISmartChargeClientAudioAccessories.mm",
+      "url": "https://github.com/EthanArbuckle/iPhone18-3_26.1_23B85_Restore/blob/90aa0cfe59d9682b4265e1354c8b19ec3c7823ab/System/Library/PrivateFrameworks/PowerUI.framework/PowerUI/PowerUISmartChargeClientAudioAccessories.mm",
+      "git_commit": "90aa0cfe59d9682b4265e1354c8b19ec3c7823ab",
+      "sha256": "65b80fca2785bbc319807917d33d79489051a7cd68489be68509e41661e2fb4e",
+      "bytes": 33011,
+      "regions": [
+        {
+          "first_line": 292,
+          "last_line": 299,
+          "sha256": "46e8a111b0eb37db69abb12631976bee3a36b976d39adcc8e633a9df75909b56",
+          "label": "temporary API sends XPC state 3"
+        },
+        {
+          "first_line": 301,
+          "last_line": 326,
+          "sha256": "dfb42fc303ad69b457839d1c3b4a47eda69ea2754576855e533f0010d3772291",
+          "label": "enable and temporarily-enable are distinct API states"
+        }
+      ],
+      "git_blob_sha1": "e9e462e8062ba6a39997105ccc329b20c42d9751"
+    },
+    {
+      "file": "PowerUIAudioAccessorySmartChargeManager.mm",
+      "url": "https://github.com/EthanArbuckle/iPhone18-3_26.1_23B85_Restore/blob/90aa0cfe59d9682b4265e1354c8b19ec3c7823ab/System/Library/PrivateFrameworks/PowerUI.framework/PowerUI/PowerUIAudioAccessorySmartChargeManager.mm",
+      "git_commit": "90aa0cfe59d9682b4265e1354c8b19ec3c7823ab",
+      "sha256": "8ee242c74fe6cb2f5af944d7e7e97cd2a597c2436707528c9c0cf242f3c29084",
+      "bytes": 111576,
+      "regions": [
+        {
+          "first_line": 1906,
+          "last_line": 1999,
+          "sha256": "f32e6a329d4ce1e558d890e9259ca8d4f959e414443990ce8a59c4701e2ea5ac",
+          "label": "disable clears nine-byte OBC command with protocol-specific prefix"
+        },
+        {
+          "first_line": 2034,
+          "last_line": 2210,
+          "sha256": "fa4977f9cbe6a3aa609c7f5b714cd392fd3b5c3f2be97e9ce07ac09164c33138",
+          "label": "temporary state chooses legacy or newer protocol"
+        },
+        {
+          "first_line": 2211,
+          "last_line": 2313,
+          "sha256": "80f7bac9dcd9e465cefeb35adf63e1b2984871f3f56a578675700bb7d3a59a15",
+          "label": "newer protocol uses prefix2 state markers"
+        },
+        {
+          "first_line": 2776,
+          "last_line": 2809,
+          "sha256": "f6db59eff7a8abf934917e6016ae011e00f428aaf72b8723de9cfcc2bfc5495d",
+          "label": "legacy temporary-until date uses next local 06:00"
+        },
+        {
+          "first_line": 2811,
+          "last_line": 2857,
+          "sha256": "46f75b14a3eabed5b1c14deac1ef15ca8ded57b90c59d41d9dd50f8de70e6f75",
+          "label": "temporary host state retains enabled preference and clears legacy OBC schedule"
+        },
+        {
+          "first_line": 1609,
+          "last_line": 1643,
+          "sha256": "0396ae014cd93b8e8626fc80637aed108ee3fb29f217f7f3f300ae65d33da344",
+          "label": "ordinary OBC predictions convert seconds to milliseconds and send nine bytes"
+        }
+      ],
+      "git_blob_sha1": "85deb22d66562794286637dcf497f8a9c640b715"
+    },
+    {
+      "file": "PowerUIBluetoothHandler.mm",
+      "url": "https://github.com/EthanArbuckle/iPhone18-3_26.1_23B85_Restore/blob/90aa0cfe59d9682b4265e1354c8b19ec3c7823ab/System/Library/PrivateFrameworks/PowerUI.framework/PowerUI/PowerUIBluetoothHandler.mm",
+      "git_commit": "90aa0cfe59d9682b4265e1354c8b19ec3c7823ab",
+      "sha256": "d9c476e383b0c559bc5696634c87c0a5ce124690d504e8e4b01eac20d2804064",
+      "bytes": 2486,
+      "regions": [
+        {
+          "first_line": 55,
+          "last_line": 105,
+          "sha256": "470ce180ccfae21bb5e5a0bcd3d8321e8ce8267c4b6fe498bc9d3a8252db30fb",
+          "label": "protocol selection depends on device classification and feature flag"
+        }
+      ],
+      "git_blob_sha1": "b50a25bfc6642f8f6787f0755e7886c539e0c6e6"
+    },
+    {
+      "file": "HeadphoneProxService_04.mm",
+      "url": "https://github.com/EthanArbuckle/iPhone18-3_26.1_23B85_Restore/blob/90aa0cfe59d9682b4265e1354c8b19ec3c7823ab/Applications/HeadphoneProxService.app/HeadphoneProxService_04.mm",
+      "git_commit": "90aa0cfe59d9682b4265e1354c8b19ec3c7823ab",
+      "sha256": "9d2b0f862faf31f24a862d75dadd1cb2bb4ab966c261b04dc45ef23a62e17f20",
+      "bytes": 215401,
+      "regions": [
+        {
+          "first_line": 2349,
+          "last_line": 2403,
+          "sha256": "8899413e80a2907f6abd84becce3b2a51ca4ff9e5f58b90f538dabd0c76c5c24",
+          "label": "prox action chooses DEOC or OBC setter; final selector argument lost in decompilation"
+        }
+      ],
+      "git_blob_sha1": "e7502a3b342d9ed808e557f67a39270b09c4ed38"
+    }
+  ],
+  "scope": "Integrity of public iOS 26.1 (23B85) decompilation; not original source or an exact 27.0.1 binary proof. Interpret together with pinned 9B47 firmware and 27.0.1 transport. Full decompilation files are not included in this publication."
+}

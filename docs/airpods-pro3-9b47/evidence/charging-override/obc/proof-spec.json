@@ -1,0 +1,217 @@
+{
+  "source": {
+    "name": "AirPods Pro 3 9B47 RKOF",
+    "size": 2546848,
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+  },
+  "scope": "Pinned static bytes and instruction anchors; see separate bounded runtime replay.",
+  "regions": [
+    {
+      "start": "0x7926a",
+      "end": "0x792a0",
+      "sha256": "623b69cd052a43f5a5adb6df9eb17bddcfd195016d1f1358221f912ca930b874",
+      "label": "Special-case AACP 0x17; protocol value chooses u16 or u32 descriptor"
+    },
+    {
+      "start": "0x793d6",
+      "end": "0x79410",
+      "sha256": "e008d7a8eb91ef6a0d801766f0e8b60a5b44c393f350cd5f7d78f9eedbb4b251",
+      "label": "Read LEu32 descriptor, LEu16 length and body; generic descriptor routing"
+    },
+    {
+      "start": "0x794d8",
+      "end": "0x794ec",
+      "sha256": "c782705bc46026060cc08fd652a0e3ae01b76067186ae741e1e9ba17eec631a6",
+      "label": "Invoke generic custom-message callback slot 0x48"
+    },
+    {
+      "start": "0xe2ab8",
+      "end": "0xe2abc",
+      "sha256": "c80c4c23e337e5f6d7cd929df7be0a219802178acd044bd028f5e5810caf011c",
+      "label": "Install custom-message callback in slot 0x48"
+    },
+    {
+      "start": "0xe3068",
+      "end": "0xe30b2",
+      "sha256": "7f2630b6ed2d4049ad4b3bfa5aba6df211a33522b6b04297d0efc0fbb527228c",
+      "label": "Copy custom body and queue owned-message worker"
+    },
+    {
+      "start": "0x16e014",
+      "end": "0x16e020",
+      "sha256": "42af65e6b509092a61ae498b8a46d55400b53736baf8beddf5ecc82864bc3c82",
+      "label": "Register OBC callback for descriptor bit 0x20000"
+    },
+    {
+      "start": "0x97760",
+      "end": "0x97782",
+      "sha256": "fa68c3e96076ae975be10faa8f1501e6c62adeb7022735ae66cc86f33c194fd1",
+      "label": "Register up to ten descriptor callbacks"
+    },
+    {
+      "start": "0x1ce900",
+      "end": "0x1ce916",
+      "sha256": "5c20f42b89d447b4b9e6837b9634457e9bfc667d94480ae4b40e96cd31e2b845",
+      "label": "Append callback, descriptor mask and context table entry"
+    },
+    {
+      "start": "0xe46fc",
+      "end": "0xe4762",
+      "sha256": "8ae9f8467d774c3fcbd312e4f1bb0e9db1373764a7f60b5fe133dd3d2d28f5e1",
+      "label": "Dispatch owned custom message to every intersecting descriptor mask"
+    },
+    {
+      "start": "0xb3974",
+      "end": "0xb39a6",
+      "sha256": "9858e35a7ca49491462da81f805190a1ed47612e807813a1f5d7e7c405795533",
+      "label": "OBC custom callback accepts prefix 1 only"
+    },
+    {
+      "start": "0xb39b0",
+      "end": "0xb39da",
+      "sha256": "78b6691b836a0f3320fdb2e56d3281a5d76861383a5ccdec303e4c5f2cf9542b",
+      "label": "Role-gated LEu64 body read, peer forward and local token update"
+    },
+    {
+      "start": "0x1cd412",
+      "end": "0x1cd418",
+      "sha256": "15a0c61675850cfae1fce8199e85bb268f43dca5a47a01793036bdd260cbdf70",
+      "label": "Preserve body pointer and tail-call external role gate"
+    },
+    {
+      "start": "0xb39e0",
+      "end": "0xb3a52",
+      "sha256": "e1da3f0320e54479546f5b13f07433483f03e3386e1b340e33a6b6280158c993",
+      "label": "Peer forwarding path uses eight-byte body and event 0xD9"
+    },
+    {
+      "start": "0xb374c",
+      "end": "0xb383e",
+      "sha256": "e0bf40dadaa451a6af62a4cc580b43351d831dd826544377f389d4d5e28e3e8a",
+      "label": "Clamp duration, clear cancellation indication, establish deadline or clear token"
+    },
+    {
+      "start": "0xb3864",
+      "end": "0xb3886",
+      "sha256": "c96de808e7bcd35fe94219a2eb3fca65551b4b39ccdf62823d23cd21830ae432",
+      "label": "Clear all 24 token bytes and persist"
+    },
+    {
+      "start": "0xb3890",
+      "end": "0xb38ba",
+      "sha256": "62427caf89f11c3c3362c5362dc61e75c232c1ca924e7e688e9d82eed9b40130",
+      "label": "Persist 24-byte token under obctknv"
+    },
+    {
+      "start": "0xb36f4",
+      "end": "0xb3744",
+      "sha256": "439b43e4d41c5514d8479e2c0087683b10f5a702032c6ee0013d85a4441f7bd7",
+      "label": "OBC millisecond clock with ordinary UTC microsecond fallback"
+    },
+    {
+      "start": "0x1c9f82",
+      "end": "0x1c9f8c",
+      "sha256": "deefb819ec6981239b88efc0507c252318b25839ee421a08d433f93e7d04a523",
+      "label": "UTC microseconds divided by 1000"
+    },
+    {
+      "start": "0x3cd02",
+      "end": "0x3cd10",
+      "sha256": "b94e610beaa5b13e9650a471b289523c0231790171d554a9af2a0cb3c5c93f5a",
+      "label": "LEu16 body-length reader"
+    },
+    {
+      "start": "0x1cf840",
+      "end": "0x1cf84e",
+      "sha256": "5c18be4ad1413fdae25d03a6bcdee3e967a81bed1033e01038fcbb87b54c8a92",
+      "label": "Copy two bytes for native little-endian u16 read"
+    },
+    {
+      "start": "0x3cd3c",
+      "end": "0x3cd50",
+      "sha256": "15a4824e059b20e7d29d12f57e52fa332e3a96e794407364d4a47c944759a5d6",
+      "label": "LEu32 descriptor reader"
+    },
+    {
+      "start": "0x1cf19c",
+      "end": "0x1cf1a2",
+      "sha256": "72b8aeb311a8843aaf6aaefa242ae76ee6b4b9fdee0cc5651cbb8315166fe004",
+      "label": "Invoke u16 reader using saved stream pointer"
+    },
+    {
+      "start": "0x1ced28",
+      "end": "0x1ced2e",
+      "sha256": "584e20d8736492f03717d98104f4849b2dbb84c56530552a665491ca92e54a47",
+      "label": "Preserve parsed body length and allocate body buffer"
+    }
+  ],
+  "words": [
+    {
+      "offset": "0xe2bb0",
+      "width": 4,
+      "value": 929897,
+      "label": "Thumb custom-message wrapper"
+    },
+    {
+      "offset": "0xe30b4",
+      "width": 4,
+      "value": 935677,
+      "label": "Thumb owned-message worker"
+    },
+    {
+      "offset": "0x16e1c4",
+      "width": 4,
+      "value": 735605,
+      "label": "Thumb OBC callback"
+    },
+    {
+      "offset": "0x9778c",
+      "width": 4,
+      "value": 537267696,
+      "label": "Custom-message callback table"
+    },
+    {
+      "offset": "0xe4764",
+      "width": 4,
+      "value": 537267696,
+      "label": "Worker uses the same callback table"
+    },
+    {
+      "offset": "0xe4768",
+      "width": 4,
+      "value": 538001544,
+      "label": "Global callback count at +0x4b and cancellation byte at +0x5f"
+    },
+    {
+      "offset": "0xb3844",
+      "width": 4,
+      "value": 86400000,
+      "label": "Maximum OBC token duration in milliseconds, 24 hours"
+    },
+    {
+      "offset": "0xb3854",
+      "width": 4,
+      "value": 538011912,
+      "label": "Token state base; 24-byte token at +0x30"
+    },
+    {
+      "offset": "0xb3858",
+      "width": 4,
+      "value": 538001544,
+      "label": "Cancellation/status indication at +0x5f"
+    },
+    {
+      "offset": "0xb38c4",
+      "width": 4,
+      "value": 2424104,
+      "label": "Pointer to obctknv NVRAM key"
+    }
+  ],
+  "strings": [
+    {
+      "offset": "0x24fd28",
+      "bytes_hex": "6f6263746b6e7600",
+      "label": "Persisted OBC token key"
+    }
+  ]
+}

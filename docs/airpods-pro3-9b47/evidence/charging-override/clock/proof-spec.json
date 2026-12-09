@@ -1,0 +1,162 @@
+{
+  "source": {
+    "name": "AirPods Pro 3 9B47 RKOF",
+    "size": 2546848,
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+  },
+  "scope": "Pinned static bytes and instruction anchors; see separate bounded runtime replay.",
+  "regions": [
+    {
+      "start": "0x792b4",
+      "end": "0x792c2",
+      "sha256": "c142c144246914cd13c3ca2927d065d0b53f49a0396d2319f820b97a2d985716",
+      "label": "AACP opcode minus one halfword dispatch"
+    },
+    {
+      "start": "0x79aaa",
+      "end": "0x79afa",
+      "sha256": "7b6c591d772c9a0dacb15c8aafe5759ec03640a775caf750e6ae08c4d467b560",
+      "label": "Opcode 0x1B reads LE seconds, microseconds, text length and text"
+    },
+    {
+      "start": "0x79b5e",
+      "end": "0x79b84",
+      "sha256": "0fd9ae60733b5f59ceb2f6e4d8c8755aa11bff1a113f9c57ac671f01d202c8ba",
+      "label": "Parser calls callback slot 0x50 with the original numeric UTC seconds"
+    },
+    {
+      "start": "0x7a102",
+      "end": "0x7a10a",
+      "sha256": "d6246184a7b9eed47b82f63a7b331837d0fcd27d8db0d9b2fa006c927ce08fc5",
+      "label": "Shared callback invocation"
+    },
+    {
+      "start": "0xe2ab0",
+      "end": "0xe2ab4",
+      "sha256": "af2eba179b60ae047d63c6a7001632d34645a124c73f02a504fbc94c534d98c4",
+      "label": "Install timestamp callback in slot 0x50"
+    },
+    {
+      "start": "0xe3114",
+      "end": "0xe311a",
+      "sha256": "a9c7ebd5aa60bdc6dccf18af3aa32ff08dc0b3073526eb89fe77d3d7d7ca2c1f",
+      "label": "Timestamp callback passes body to clock apply"
+    },
+    {
+      "start": "0x97c18",
+      "end": "0x97c98",
+      "sha256": "5f8a50b5188cfe46b7dd6c4a716fa772c1d8294ef33ad6d9c8ec911f0f8c83b9",
+      "label": "Parse calendar suffix into separate signed timezone offset"
+    },
+    {
+      "start": "0x97c98",
+      "end": "0x97ccc",
+      "sha256": "f366561fcd311eb94c24a7091bff91137a8034a2d35ac271fbea47fca2522aa0",
+      "label": "Require nonzero numeric seconds and text; compute seconds times 1e6 plus micros"
+    },
+    {
+      "start": "0xd8a04",
+      "end": "0xd8a3c",
+      "sha256": "cc61897ace1d3e08fdce055338b1700703e6b36f3bbd6d5d933c9adefad217bd",
+      "label": "Install microsecond epoch base, monotonic snapshot and separate timezone offset"
+    },
+    {
+      "start": "0xd8a88",
+      "end": "0xd8a9e",
+      "sha256": "03a03f745c202957f4e1751102f252d9f3232b6299365dd608e2d1129ae3ffea",
+      "label": "Read and clamp hardware monotonic timer"
+    },
+    {
+      "start": "0xd8b5c",
+      "end": "0xd8ba0",
+      "sha256": "3b99a3a135fd904c3ca21548383cc518d7fdd3961e7be0f5d3ed348d98f185f2",
+      "label": "UTC microseconds equals supplied base plus elapsed monotonic time"
+    },
+    {
+      "start": "0xd8ba8",
+      "end": "0xd8bd2",
+      "sha256": "213870d9a8dc57776aa9958e74291b80e7470d17c16e9abc5edf7cbd784075bf",
+      "label": "DEOC clock seconds; override flag can select separate test value"
+    },
+    {
+      "start": "0xd8c1c",
+      "end": "0xd8c3a",
+      "sha256": "64b55cbebf5847fe2ea285b4ef1f57013376df264f9161d08ff1c640e3b3584f",
+      "label": "Separate local-time getter adds timezone offset"
+    },
+    {
+      "start": "0x1ccb9a",
+      "end": "0x1ccba0",
+      "sha256": "6df1e9b3e5526bed0a9a2a942c38465b601c0c859f5919d0f6155b5f47e4bb0e",
+      "label": "64-bit unsigned division adapter supplies denominator high zero"
+    },
+    {
+      "start": "0x3cd3c",
+      "end": "0x3cd50",
+      "sha256": "15a4824e059b20e7d29d12f57e52fa332e3a96e794407364d4a47c944759a5d6",
+      "label": "Little-endian four-byte reader"
+    },
+    {
+      "start": "0x3cd50",
+      "end": "0x3cd66",
+      "sha256": "a0ed51b9a19f4ebf5d260b99b0b2a2c6dce4c1e707c468f97f812a9c5c587e28",
+      "label": "Distinct big-endian four-byte reader uses REV"
+    },
+    {
+      "start": "0xb2d24",
+      "end": "0xb2e5c",
+      "sha256": "10b73c51fc30e5fa4f2c6eff40f6701942472d37d3659af70a4056eb50f6ed51",
+      "label": "DEOC window validation and accepted-path scheduling"
+    },
+    {
+      "start": "0x1ca096",
+      "end": "0x1ca09e",
+      "sha256": "0a30a5de8754597ee6ac5c409b4fbbc9e10ab7033964ee2635603118ea946a6b",
+      "label": "Window handler shared return only unwinds stack; no guard cleanup"
+    }
+  ],
+  "words": [
+    {
+      "offset": "0x792f6",
+      "width": 2,
+      "value": 1012,
+      "label": "Opcode 0x1B dispatch entry; 0x792C2 + 2 * entry = 0x79AAA"
+    },
+    {
+      "offset": "0xe2ba8",
+      "width": 4,
+      "value": 930069,
+      "label": "Thumb timestamp callback"
+    },
+    {
+      "offset": "0x97ccc",
+      "width": 4,
+      "value": 1000000,
+      "label": "Microseconds per second"
+    },
+    {
+      "offset": "0xd8a7c",
+      "width": 4,
+      "value": 538006264,
+      "label": "64-bit clock state"
+    },
+    {
+      "offset": "0xd8a80",
+      "width": 4,
+      "value": 538004168,
+      "label": "Clock control state"
+    },
+    {
+      "offset": "0xd8bd4",
+      "width": 4,
+      "value": 1000000,
+      "label": "DEOC clock divisor"
+    },
+    {
+      "offset": "0xb2e60",
+      "width": 4,
+      "value": 4298400,
+      "label": "Strict start proximity threshold, seconds"
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "passed": true,
+  "check_count": 22,
+  "scope": "Integrity of public iOS 26.1 (23B85) decompilation; not original source or an exact 27.0.1 binary proof. Interpret together with pinned 9B47 firmware and 27.0.1 transport. Full decompilation files are not included in this publication.",
+  "device_requests_sent": 0,
+  "checks": [
+    {
+      "name": "PowerUISmartChargeClientAudioAccessories.mm byte count",
+      "passed": true,
+      "actual": 33011,
+      "expected": 33011
+    },
+    {
+      "name": "PowerUISmartChargeClientAudioAccessories.mm SHA-256",
+      "passed": true,
+      "actual": "65b80fca2785bbc319807917d33d79489051a7cd68489be68509e41661e2fb4e",
+      "expected": "65b80fca2785bbc319807917d33d79489051a7cd68489be68509e41661e2fb4e"
+    },
+    {
+      "name": "PowerUISmartChargeClientAudioAccessories.mm immutable Git blob",
+      "passed": true,
+      "actual": "e9e462e8062ba6a39997105ccc329b20c42d9751",
+      "expected": "e9e462e8062ba6a39997105ccc329b20c42d9751"
+    },
+    {
+      "name": "temporary API sends XPC state 3",
+      "passed": true,
+      "actual": "46e8a111b0eb37db69abb12631976bee3a36b976d39adcc8e633a9df75909b56",
+      "expected": "46e8a111b0eb37db69abb12631976bee3a36b976d39adcc8e633a9df75909b56"
+    },
+    {
+      "name": "enable and temporarily-enable are distinct API states",
+      "passed": true,
+      "actual": "dfb42fc303ad69b457839d1c3b4a47eda69ea2754576855e533f0010d3772291",
+      "expected": "dfb42fc303ad69b457839d1c3b4a47eda69ea2754576855e533f0010d3772291"
+    },
+    {
+      "name": "PowerUIAudioAccessorySmartChargeManager.mm byte count",
+      "passed": true,
+      "actual": 111576,
+      "expected": 111576
+    },
+    {
+      "name": "PowerUIAudioAccessorySmartChargeManager.mm SHA-256",
+      "passed": true,
+      "actual": "8ee242c74fe6cb2f5af944d7e7e97cd2a597c2436707528c9c0cf242f3c29084",
+      "expected": "8ee242c74fe6cb2f5af944d7e7e97cd2a597c2436707528c9c0cf242f3c29084"
+    },
+    {
+      "name": "PowerUIAudioAccessorySmartChargeManager.mm immutable Git blob",
+      "passed": true,
+      "actual": "85deb22d66562794286637dcf497f8a9c640b715",
+      "expected": "85deb22d66562794286637dcf497f8a9c640b715"
+    },
+    {
+      "name": "disable clears nine-byte OBC command with protocol-specific prefix",
+      "passed": true,
+      "actual": "f32e6a329d4ce1e558d890e9259ca8d4f959e414443990ce8a59c4701e2ea5ac",
+      "expected": "f32e6a329d4ce1e558d890e9259ca8d4f959e414443990ce8a59c4701e2ea5ac"
+    },
+    {
+      "name": "temporary state chooses legacy or newer protocol",
+      "passed": true,
+      "actual": "fa4977f9cbe6a3aa609c7f5b714cd392fd3b5c3f2be97e9ce07ac09164c33138",
+      "expected": "fa4977f9cbe6a3aa609c7f5b714cd392fd3b5c3f2be97e9ce07ac09164c33138"
+    },
+    {
+      "name": "newer protocol uses prefix2 state markers",
+      "passed": true,
+      "actual": "80f7bac9dcd9e465cefeb35adf63e1b2984871f3f56a578675700bb7d3a59a15",
+      "expected": "80f7bac9dcd9e465cefeb35adf63e1b2984871f3f56a578675700bb7d3a59a15"
+    },
+    {
+      "name": "legacy temporary-until date uses next local 06:00",
+      "passed": true,
+      "actual": "f6db59eff7a8abf934917e6016ae011e00f428aaf72b8723de9cfcc2bfc5495d",
+      "expected": "f6db59eff7a8abf934917e6016ae011e00f428aaf72b8723de9cfcc2bfc5495d"
+    },
+    {
+      "name": "temporary host state retains enabled preference and clears legacy OBC schedule",
+      "passed": true,
+      "actual": "46f75b14a3eabed5b1c14deac1ef15ca8ded57b90c59d41d9dd50f8de70e6f75",
+      "expected": "46f75b14a3eabed5b1c14deac1ef15ca8ded57b90c59d41d9dd50f8de70e6f75"
+    },
+    {
+      "name": "ordinary OBC predictions convert seconds to milliseconds and send nine bytes",
+      "passed": true,
+      "actual": "0396ae014cd93b8e8626fc80637aed108ee3fb29f217f7f3f300ae65d33da344",
+      "expected": "0396ae014cd93b8e8626fc80637aed108ee3fb29f217f7f3f300ae65d33da344"
+    },
+    {
+      "name": "PowerUIBluetoothHandler.mm byte count",
+      "passed": true,
+      "actual": 2486,
+      "expected": 2486
+    },
+    {
+      "name": "PowerUIBluetoothHandler.mm SHA-256",
+      "passed": true,
+      "actual": "d9c476e383b0c559bc5696634c87c0a5ce124690d504e8e4b01eac20d2804064",
+      "expected": "d9c476e383b0c559bc5696634c87c0a5ce124690d504e8e4b01eac20d2804064"
+    },
+    {
+      "name": "PowerUIBluetoothHandler.mm immutable Git blob",
+      "passed": true,
+      "actual": "b50a25bfc6642f8f6787f0755e7886c539e0c6e6",
+      "expected": "b50a25bfc6642f8f6787f0755e7886c539e0c6e6"
+    },
+    {
+      "name": "protocol selection depends on device classification and feature flag",
+      "passed": true,
+      "actual": "470ce180ccfae21bb5e5a0bcd3d8321e8ce8267c4b6fe498bc9d3a8252db30fb",
+      "expected": "470ce180ccfae21bb5e5a0bcd3d8321e8ce8267c4b6fe498bc9d3a8252db30fb"
+    },
+    {
+      "name": "HeadphoneProxService_04.mm byte count",
+      "passed": true,
+      "actual": 215401,
+      "expected": 215401
+    },
+    {
+      "name": "HeadphoneProxService_04.mm SHA-256",
+      "passed": true,
+      "actual": "9d2b0f862faf31f24a862d75dadd1cb2bb4ab966c261b04dc45ef23a62e17f20",
+      "expected": "9d2b0f862faf31f24a862d75dadd1cb2bb4ab966c261b04dc45ef23a62e17f20"
+    },
+    {
+      "name": "HeadphoneProxService_04.mm immutable Git blob",
+      "passed": true,
+      "actual": "e7502a3b342d9ed808e557f67a39270b09c4ed38",
+      "expected": "e7502a3b342d9ed808e557f67a39270b09c4ed38"
+    },
+    {
+      "name": "prox action chooses DEOC or OBC setter; final selector argument lost in decompilation",
+      "passed": true,
+      "actual": "8899413e80a2907f6abd84becce3b2a51ca4ff9e5f58b90f538dabd0c76c5c24",
+      "expected": "8899413e80a2907f6abd84becce3b2a51ca4ff9e5f58b90f538dabd0c76c5c24"
+    }
+  ]
+}

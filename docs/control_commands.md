@@ -291,9 +291,14 @@ Values: `0x01` = Temporary, `0x02` = Permanent
 ### 0x3B - Dynamic End of Charge config
 Format: Single value (1 byte)
 
-This existing preference control is separate from message opcode `0x59`, whose
-[temporary DEOC-off window parser](airpods-pro3-9b47/evidence/implementation-opportunities/case/FINDINGS.md#2-message-0x59-carries-a-persistent-deoc-window)
-has been traced in 9B47. Its clock contract and physical effect remain unresolved.
+Values: `0x01` = Enabled, `0x02` = Disabled.
+
+This preference is separate from message opcode `0x59`. The
+[temporary full-charge research](airpods-pro3-9b47/charging-override.md) resolves
+the Unix-seconds window and the separate OBC prediction-clear operation. Actual
+9B47 instruction replays preserve this enabled preference while requesting a
+100% target; physical Android charging validation remains open. Repeating
+`0x01` does not cancel a stored temporary window.
 
 ### 0x3C - System Siri message config
 Format: Single value (1 byte)

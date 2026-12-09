@@ -1,0 +1,519 @@
+BOUNDED HOST PROOF
+Source identity and mappings are pinned in proof-spec.json.
+Addresses are preferred/unslid Mach-O virtual addresses.
+Unknown ARM64e instructions are shown as .byte; no claim depends on their decoding.
+
+## ios_bluetoothd 0x100567e94..0x100567ea4: Timestamp sender calls gettimeofday with timeval output and null timezone
+file offset 0x567e94; sha256 039c24cca9401f47b049a864a1ba2422f72773726173b8b742dd0e4ee8135ab0
+000100567e94 stp        xzr, xzr, [sp, #0x40]
+000100567e98 add        x0, sp, #0x40
+000100567e9c mov        x1, #0
+000100567ea0 bl         #0x1008f8584
+
+## ios_bluetoothd 0x100567ebc..0x100567f78: Timeval seconds/microseconds feed the UNIX log and u32 timestamp structure
+file offset 0x567ebc; sha256 84dda58defbaf4ea770ce0d105cec128d03095f5673655f8f9dd2f8a318f875f
+000100567ebc ldr        x24, [sp, #0x40]
+000100567ec0 tbz        w0, #0, #0x100567f70
+000100567ec4 ldr        w25, [sp, #0x48]
+000100567ec8 ldr        x8, [x22, #8]
+000100567ecc bl         #0x1008f90a4
+000100567ed0 mov        x22, x0
+000100567ed4 adrp       x8, #0x10091e000
+000100567ed8 ldr        d0, [x8, #0x200]
+000100567edc str        s0, [sp]
+000100567ee0 stur       x24, [sp, #4]
+000100567ee4 mov        w8, #0x400
+000100567ee8 strh       w8, [sp, #0xc]
+000100567eec stur       w25, [sp, #0xe]
+000100567ef0 mov        w8, #0x842
+000100567ef4 strh       w8, [sp, #0x12]
+000100567ef8 stur       x0, [sp, #0x14]
+000100567efc adrp       x0, #0x100000000
+000100567f00 add        x0, x0, #0
+000100567f04 adrp       x3, #0x100add000
+000100567f08 add        x3, x3, #0x3fb
+000100567f0c mov        x4, sp
+000100567f10 mov        x1, x21
+000100567f14 mov        w2, #0
+000100567f18 mov        w5, #0x1c
+000100567f1c bl         #0x1008f7b64
+000100567f20 bl         #0x1008f8ea4
+000100567f24 b          #0x100567f74
+000100567f28 adrp       x8, #0x100ca6000
+000100567f2c add        x8, x8, #0x430
+000100567f30 ldr        x19, [x8]
+000100567f34 mov        x0, x19
+000100567f38 mov        w1, #0x10
+000100567f3c bl         #0x1008f9344
+000100567f40 cbnz       w0, #0x100568088
+000100567f44 mov        w0, #0x6f
+000100567f48 b          #0x10056806c
+000100567f4c adrp       x8, #0x100ca6000
+000100567f50 add        x8, x8, #0x430
+000100567f54 ldr        x20, [x8]
+000100567f58 mov        x0, x20
+000100567f5c mov        w1, #0x10
+000100567f60 bl         #0x1008f9344
+000100567f64 cbnz       w0, #0x100568094
+000100567f68 mov        w0, #0x138
+000100567f6c b          #0x10056806c
+000100567f70 ldr        w25, [sp, #0x48]
+000100567f74 stp        w24, w25, [sp, #0x28]
+
+## ios_bluetoothd 0x10056803c..0x100568050: Timestamp structure passes into per-device dispatcher
+file offset 0x56803c; sha256 f31691bcbf5463c51d4c2322694aa62fb4dc35bf34aaf58b6fc664d36fcc1561
+00010056803c adrp       x8, #0x100c13000
+000100568040 ldr        x0, [x8, #0x290]
+000100568044 add        x2, sp, #0x28
+000100568048 mov        x1, x20
+00010056804c bl         #0x10040bcf4
+
+## ios_bluetoothd 0x10040bd8c..0x10040bdb8: Timestamp dispatcher uses the installed object and virtual slot 0x60
+file offset 0x40bd8c; sha256 4d69b8c3c6088d331e1b1eb96f97fc6457d98e05d166510b2ce396311cad957a
+00010040bd8c ldr        x0, [x10, #0x300]
+00010040bd90 ldr        x16, [x0]
+00010040bd94 mov        x17, x0
+00010040bd98 movk       x17, #0xacb3, lsl #48
+00010040bd9c autda      x16, x17
+00010040bda0 ldr        x8, [x16, #0x60]!
+00010040bda4 mov        x1, x19
+00010040bda8 mov        x2, x20
+00010040bdac movk       x16, #0xca1d, lsl #48
+00010040bdb0 blraa      x8, x16
+00010040bdb4 mov        x19, x0
+
+## ios_bluetoothd 0x10042969c..0x1004296bc: Constructor installs vtable 0x100ba2720 in per-device object +0x300
+file offset 0x42969c; sha256 cb71d46897119baa833cb34b5de8675d6e6f6340bc86e94b5974e1b5aa7e33ab
+00010042969c adrp       x16, #0x100ba2000
+0001004296a0 add        x16, x16, #0x710
+0001004296a4 add        x16, x16, #0x10
+0001004296a8 mov        x17, x0
+0001004296ac movk       x17, #0xacb3, lsl #48
+0001004296b0 pacda      x16, x17
+0001004296b4 str        x16, [x0]
+0001004296b8 str        x0, [x19, #0x300]
+
+## ios_bluetoothd 0x10042b448..0x10042b460: Timestamp virtual callback forwards the structure to opcode 0x1B builder
+file offset 0x42b448; sha256 9b30695424eb91f7227fb30b65763269dd7f5b0c242a2feb3c12ec1ddc5957bc
+00010042b448 strb       wzr, [sp, #8]
+00010042b44c add        x0, sp, #8
+00010042b450 bl         #0x100060f7c
+00010042b454 add        x0, x20, #0x80
+00010042b458 mov        x1, x19
+00010042b45c bl         #0x10026272c
+
+## ios_bluetoothd 0x100262740..0x100262834: Opcode 0x1B builder emits u32 LE seconds and microseconds plus u16 text length
+file offset 0x262740; sha256 fc2fe494e5454f26fb05363eb56f7960122e921bf455f47eee04d78a70a48fad
+000100262740 mov        x20, x1
+000100262744 mov        x19, x0
+000100262748 ldrh       w8, [x1, #8]
+00010026274c add        x22, x8, #0xc
+000100262750 mov        x0, x22
+000100262754 mov        w1, #0xdc2
+000100262758 movk       w1, #0x4d5, lsl #16
+00010026275c bl         #0x10000d084
+000100262760 cbz        x0, #0x100262834
+000100262764 and        w8, w22, #0xffff
+000100262768 cmp        w8, #1
+00010026276c b.eq       #0x100262848
+000100262770 cbz        w8, #0x100262860
+000100262774 mov        x21, x0
+000100262778 mov        w9, #0x1b
+00010026277c strh       w9, [x0]
+000100262780 cmp        w8, #5
+000100262784 b.ls       #0x100262878
+000100262788 ldr        w9, [x20]
+00010026278c strb       w9, [x21, #2]
+000100262790 ldr        w9, [x20]
+000100262794 lsr        w9, w9, #8
+000100262798 strb       w9, [x21, #3]
+00010026279c ldrh       w9, [x20, #2]
+0001002627a0 strb       w9, [x21, #4]
+0001002627a4 ldrb       w9, [x20, #3]
+0001002627a8 strb       w9, [x21, #5]
+0001002627ac cmp        w8, #9
+0001002627b0 b.ls       #0x100262890
+0001002627b4 ldr        w9, [x20, #4]
+0001002627b8 strb       w9, [x21, #6]
+0001002627bc ldr        w9, [x20, #4]
+0001002627c0 lsr        w9, w9, #8
+0001002627c4 strb       w9, [x21, #7]
+0001002627c8 ldrh       w9, [x20, #6]
+0001002627cc strb       w9, [x21, #8]
+0001002627d0 ldrb       w9, [x20, #7]
+0001002627d4 strb       w9, [x21, #9]
+0001002627d8 cmp        w8, #0xb
+0001002627dc b.ls       #0x1002628a8
+0001002627e0 ldrb       w9, [x20, #8]
+0001002627e4 strb       w9, [x21, #0xa]
+0001002627e8 ldrb       w9, [x20, #9]
+0001002627ec strb       w9, [x21, #0xb]
+0001002627f0 sub        w8, w8, #0xc
+0001002627f4 ldrh       w2, [x20, #8]
+0001002627f8 cmp        w8, w2
+0001002627fc b.lo       #0x1002628c0
+000100262800 ldr        x1, [x20, #0x10]
+000100262804 add        x0, x21, #0xc
+000100262808 bl         #0x1008f8814
+00010026280c ldrh       w8, [x20, #8]
+000100262810 add        w8, w8, #0xc
+000100262814 and        w2, w8, #0xffff
+000100262818 mov        x0, x19
+00010026281c mov        x1, x21
+000100262820 ldp        x29, x30, [sp, #0x20]
+000100262824 ldp        x20, x19, [sp, #0x10]
+000100262828 ldp        x22, x21, [sp], #0x30
+00010026282c .byte      0x1f, 0x08, 0xa0, 0xf3
+000100262830 b          #0x100189870
+
+## ios_bluetoothd 0x1008f8584..0x1008f8594: gettimeofday authenticated import stub
+file offset 0x8f8584; sha256 0397f7fa38fb2d4cb4b2238e05c7e080a13228804a53cc429f886955c3e30285
+0001008f8584 adrp       x17, #0x100bf3000
+0001008f8588 add        x17, x17, #0
+0001008f858c ldr        x16, [x17]
+0001008f8590 braa       x16, x17
+
+## ios_bluetoothd 0x10022c414..0x10022c468: Audio-accessory event sender retains supplied NSData and reads its length
+file offset 0x22c414; sha256 586d5c5a26ee3dba070714f6945a6c680e9ea3aa27e79eb6286a9bd6b0b6d3f8
+00010022c414 mov        x22, x5
+00010022c418 mov        x20, x4
+00010022c41c mov        x25, x3
+00010022c420 mov        x23, x0
+00010022c424 bl         #0x1008f8fb4
+00010022c428 mov        x19, x0
+00010022c42c bl         #0x1008f8fc4
+00010022c430 mov        x20, x0
+00010022c434 bl         #0x100905e80
+00010022c438 bl         #0x1008f8d24
+00010022c43c mov        x21, x0
+00010022c440 cbz        x0, #0x10022c804
+00010022c444 mov        x0, x23
+00010022c448 mov        x2, x21
+00010022c44c mov        x3, #0
+00010022c450 bl         #0x1008fb180
+00010022c454 mov        x23, x0
+00010022c458 cbz        x0, #0x10022c7a4
+00010022c45c mov        x0, x19
+00010022c460 bl         #0x100907980
+00010022c464 mov        x24, x0
+
+## ios_bluetoothd 0x10022c4ec..0x10022c518: Audio-accessory event dispatch uses type minus two
+file offset 0x22c4ec; sha256 b1ebdbdfd2d6e565bb9d2483d48ce99b38c9796b352c72709fbf5dc4d3749c00
+00010022c4ec sub        w16, w25, #2
+00010022c4f0 cmp        w16, #0xf
+00010022c4f4 b.hi       #0x10022c7d0
+00010022c4f8 cmp        x16, #0xf
+00010022c4fc csel       x16, x16, xzr, ls
+00010022c500 adrp       x17, #0x1001ca000
+00010022c504 add        x17, x17, #0x404
+00010022c508 ldrsw      x16, [x17, x16, lsl #2]
+00010022c50c adr        x17, #0x10022c50c
+00010022c510 add        x16, x17, x16
+00010022c514 br         x16
+
+## ios_bluetoothd 0x10022c6a4..0x10022c6dc: Event type 12 forwards supplied NSData bytes and length to DEOC wrapper
+file offset 0x22c6a4; sha256 547de8667dc15ffd18570137d30b1c11c8d387cdc8f2d468f625ed5ef219c3e1
+00010022c6a4 adrp       x8, #0x100c13000
+00010022c6a8 ldr        x8, [x8, #0x298]
+00010022c6ac cmn        x8, #1
+00010022c6b0 b.ne       #0x10022c89c
+00010022c6b4 adrp       x8, #0x100c13000
+00010022c6b8 ldr        x25, [x8, #0x290]
+00010022c6bc mov        x0, x19
+00010022c6c0 bl         #0x1008f8f54
+00010022c6c4 bl         #0x100901120
+00010022c6c8 mov        x2, x0
+00010022c6cc and        w3, w24, #0xffff
+00010022c6d0 mov        x0, x25
+00010022c6d4 mov        x1, x23
+00010022c6d8 bl         #0x100416e48
+
+## ios_bluetoothd 0x100416f18..0x100416f34: DEOC wrapper passes original payload and length to opcode 0x59 serializer
+file offset 0x416f18; sha256 a6d999460ee34f775d09e158460977c87b373713be781da1da1c99e4cb606614
+000100416f18 strb       wzr, [sp, #0x20]
+000100416f1c add        x0, sp, #0x20
+000100416f20 bl         #0x100060f7c
+000100416f24 add        x0, x21, #0x80
+000100416f28 mov        x1, x20
+000100416f2c mov        x2, x19
+000100416f30 bl         #0x1002646e4
+
+## ios_bluetoothd 0x1002646fc..0x100264798: Opcode 0x59 serializer emits opcode, u16 payload length and opaque body
+file offset 0x2646fc; sha256 a096868a42f0953ac309acb4807d9e9f65f30d9c275778f5abce24dd3e801b4e
+0001002646fc cbz        x0, #0x100264798
+000100264700 mov        x21, x1
+000100264704 cbz        x1, #0x100264798
+000100264708 mov        x20, x2
+00010026470c cbz        w2, #0x100264798
+000100264710 mov        x19, x0
+000100264714 add        w23, w20, #4
+000100264718 mov        x0, x23
+00010026471c mov        w1, #0x260f
+000100264720 movk       w1, #0x352d, lsl #16
+000100264724 bl         #0x10000d084
+000100264728 cbz        x0, #0x1002647b0
+00010026472c and        w8, w23, #0xffff
+000100264730 cmp        w8, #1
+000100264734 b.eq       #0x1002647c8
+000100264738 cbz        w8, #0x1002647e0
+00010026473c mov        x22, x0
+000100264740 mov        w9, #0x59
+000100264744 strh       w9, [x0]
+000100264748 cmp        w8, #3
+00010026474c b.ls       #0x1002647f8
+000100264750 strh       w20, [x22, #2]
+000100264754 sub        w8, w8, #4
+000100264758 cmp        w8, w20
+00010026475c b.lo       #0x100264810
+000100264760 mov        w2, w20
+000100264764 add        x0, x22, #4
+000100264768 mov        x1, x21
+00010026476c bl         #0x1008f8814
+000100264770 add        w8, w20, #4
+000100264774 and        w2, w8, #0xffff
+000100264778 mov        x0, x19
+00010026477c mov        x1, x22
+000100264780 ldp        x29, x30, [sp, #0x30]
+000100264784 ldp        x20, x19, [sp, #0x20]
+000100264788 ldp        x22, x21, [sp, #0x10]
+00010026478c ldp        x24, x23, [sp], #0x40
+000100264790 .byte      0x7f, 0x05, 0xa0, 0xf3
+000100264794 b          #0x100189870
+
+## ios_bluetoothd 0x10074d6a8..0x10074d710: MobileBluetooth custom-message XPC handler reads manager, device, client type and data
+file offset 0x74d6a8; sha256 818453acc939fb4648f5a67c21e10e863de8222376e0b8f011f23cf8beef1907
+00010074d6a8 adrp       x1, #0x100a32000
+00010074d6ac add        x1, x1, #0x30a
+00010074d6b0 mov        x0, x20
+00010074d6b4 bl         #0x1008fa354
+00010074d6b8 mov        x24, x0
+00010074d6bc adrp       x1, #0x100a69000
+00010074d6c0 add        x1, x1, #0x458
+00010074d6c4 bl         #0x1008fa334
+00010074d6c8 mov        x21, x0
+00010074d6cc adrp       x1, #0x100a50000
+00010074d6d0 add        x1, x1, #0xbfb
+00010074d6d4 mov        x0, x24
+00010074d6d8 bl         #0x1008fa334
+00010074d6dc mov        x22, x0
+00010074d6e0 adrp       x1, #0x100a6a000
+00010074d6e4 add        x1, x1, #0x301
+00010074d6e8 mov        x0, x24
+00010074d6ec bl         #0x1008fa334
+00010074d6f0 mov        x23, x0
+00010074d6f4 str        xzr, [sp, #8]
+00010074d6f8 adrp       x1, #0x100a50000
+00010074d6fc add        x1, x1, #0xa4f
+00010074d700 add        x2, sp, #8
+00010074d704 mov        x0, x24
+00010074d708 bl         #0x1008fa2c4
+00010074d70c mov        x24, x0
+
+## ios_bluetoothd 0x10074d72c..0x10074d748: Custom-message XPC handler forwards unchanged client type, data and size
+file offset 0x74d72c; sha256 0ab1cde302cf87dd1d4759bd95b43ebdcae0df490ae050c14eeeff9855883cc4
+00010074d72c cbz        x21, #0x10074d760
+00010074d730 ldr        x4, [sp, #8]
+00010074d734 mov        x0, x21
+00010074d738 mov        x1, x23
+00010074d73c mov        x2, x22
+00010074d740 mov        x3, x24
+00010074d744 bl         #0x1005c4760
+
+## ios_bluetoothd 0x1005c4784..0x1005c4798: Legacy accessory manager retains custom-message arguments
+file offset 0x5c4784; sha256 34a38bafb30100f09340cca5406c59cb62a45398e5833513dc874274b50755c4
+0001005c4784 mov        x21, x4
+0001005c4788 mov        x19, x3
+0001005c478c mov        x22, x2
+0001005c4790 mov        x20, x1
+0001005c4794 mov        x23, x0
+
+## ios_bluetoothd 0x1005c4910..0x1005c492c: Accessory manager forwards client type unchanged into shared custom-message dispatcher
+file offset 0x5c4910; sha256 20b13ad1741cbf6d4c437df23476cef6167d1fc7682c92b377adefb442a0d03b
+0001005c4910 adrp       x8, #0x100c13000
+0001005c4914 ldr        x0, [x8, #0x290]
+0001005c4918 and        w3, w21, #0xffff
+0001005c491c mov        x1, x22
+0001005c4920 mov        x2, x20
+0001005c4924 mov        x4, x19
+0001005c4928 bl         #0x1004086f4
+
+## ios_bluetoothd 0x100408710..0x100408724: Shared custom-message dispatcher retains client type, length and payload
+file offset 0x408710; sha256 151ef60f31867d435bcd24a122c093c3f8f49bd42d9f40648404bff9554c58fa
+000100408710 mov        x20, x4
+000100408714 mov        x21, x3
+000100408718 mov        x22, x2
+00010040871c mov        x19, x1
+000100408720 mov        x23, x0
+
+## ios_bluetoothd 0x10040879c..0x1004087cc: Custom-message dispatcher invokes installed virtual slot 0x10
+file offset 0x40879c; sha256 61f6a3a750489d4e474ecc35e5416c118c9fc8fc31ad5c2bfafd0d4fea552684
+00010040879c ldr        x0, [x10, #0x300]
+0001004087a0 ldr        x16, [x0]
+0001004087a4 mov        x17, x0
+0001004087a8 movk       x17, #0xacb3, lsl #48
+0001004087ac autda      x16, x17
+0001004087b0 ldr        x8, [x16, #0x10]!
+0001004087b4 mov        x1, x19
+0001004087b8 mov        x2, x22
+0001004087bc mov        x3, x21
+0001004087c0 mov        x4, x20
+0001004087c4 movk       x16, #0xbbfd, lsl #48
+0001004087c8 blraa      x8, x16
+
+## ios_bluetoothd 0x1001b54bc..0x1001b54cc: Custom-message callback retains client type, length and payload
+file offset 0x1b54bc; sha256 24a23f451e1821149d459f4a14ebf14d04d786a2b1d4e159c34025fbc787a8d9
+0001001b54bc mov        x19, x4
+0001001b54c0 mov        x20, x3
+0001001b54c4 mov        x21, x2
+0001001b54c8 mov        x23, x1
+
+## ios_bluetoothd 0x1001b54fc..0x1001b5510: Custom-message callback forwards original client type to opcode 0x17 builder
+file offset 0x1b54fc; sha256 eeb5024c70160886095b94224256ce9470d00ba14aa4e178b4dd47e9ec16b4b8
+0001001b54fc add        x0, x23, #0x80
+0001001b5500 mov        x1, x21
+0001001b5504 mov        x2, x20
+0001001b5508 mov        x3, x19
+0001001b550c bl         #0x1002624c4
+
+## ios_bluetoothd 0x100262564..0x1002625a4: Opcode 0x17 header size is selected by peer protocol version
+file offset 0x262564; sha256 5e53bd1a3bba48c04c4bc76fbbfcfe7d7bdc2e480081c12737a77d6dec07d7a9
+000100262564 ldr        w25, [x10, #0x10]
+000100262568 mov        w8, #2
+00010026256c movk       w8, #1, lsl #16
+000100262570 cmp        w25, w8
+000100262574 mov        w8, #8
+000100262578 mov        w9, #6
+00010026257c csel       w8, w9, w8, lo
+000100262580 cmp        w22, #4
+000100262584 b.ne       #0x1002625a0
+000100262588 cmp        w20, #2
+00010026258c b.lo       #0x1002625a0
+000100262590 ldrb       w9, [x21]
+000100262594 sub        w9, w9, #1
+000100262598 cmp        w9, #1
+00010026259c b.hi       #0x100262608
+0001002625a0 add        w24, w8, w20
+
+## ios_bluetoothd 0x1002625b8..0x100262600: Opcode 0x17 and legacy 16-bit client-type header branch
+file offset 0x2625b8; sha256 0ab08429f155075af0527778455063cb8fb43107cb29bcd14c42dac61311c981
+0001002625b8 and        w8, w24, #0xffff
+0001002625bc cmp        w8, #1
+0001002625c0 b.eq       #0x10026269c
+0001002625c4 cbz        w8, #0x1002626b4
+0001002625c8 mov        x23, x0
+0001002625cc mov        w9, #0x17
+0001002625d0 strh       w9, [x0]
+0001002625d4 mov        w9, #0x10001
+0001002625d8 cmp        w25, w9
+0001002625dc b.hi       #0x100262610
+0001002625e0 cmp        w8, #3
+0001002625e4 b.ls       #0x1002626fc
+0001002625e8 mov        w9, #4
+0001002625ec mov        w10, #8
+0001002625f0 mov        w12, #3
+0001002625f4 mov        w13, #2
+0001002625f8 mov        x11, x22
+0001002625fc b          #0x100262630
+
+## ios_bluetoothd 0x100262610..0x10026269c: Modern opcode 0x17 header writes full u32 LE client type, u16 length and opaque body
+file offset 0x262610; sha256 78928418155a529a54e5c60c625357b92da7c09396f0a2894002b470ef364ad2
+000100262610 cmp        w8, #5
+000100262614 b.ls       #0x100262714
+000100262618 lsr        w11, w22, #0x10
+00010026261c strh       w22, [x23, #2]
+000100262620 mov        w9, #6
+000100262624 mov        w10, #0x18
+000100262628 mov        w12, #5
+00010026262c mov        w13, #4
+000100262630 strb       w11, [x23, x13]
+000100262634 lsr        w10, w22, w10
+000100262638 strb       w10, [x23, x12]
+00010026263c sub        w10, w8, w9
+000100262640 cmp        w10, #1
+000100262644 b.le       #0x1002626cc
+000100262648 strh       w20, [x23, w9, uxtw]
+00010026264c add        w22, w9, #2
+000100262650 cbz        w20, #0x100262674
+000100262654 sub        w8, w8, w22
+000100262658 cmp        w8, w20
+00010026265c b.lt       #0x1002626e4
+000100262660 add        x0, x23, w22, uxtw
+000100262664 mov        w2, w20
+000100262668 mov        x1, x21
+00010026266c bl         #0x1008f8814
+000100262670 add        w22, w22, w20
+000100262674 and        w2, w22, #0xffff
+000100262678 mov        x0, x19
+00010026267c mov        x1, x23
+000100262680 ldp        x29, x30, [sp, #0x40]
+000100262684 ldp        x20, x19, [sp, #0x30]
+000100262688 ldp        x22, x21, [sp, #0x20]
+00010026268c ldp        x24, x23, [sp, #0x10]
+000100262690 ldp        x26, x25, [sp], #0x50
+000100262694 .byte      0x9f, 0x0e, 0xa0, 0xf3
+000100262698 b          #0x100189870
+
+## ios_mobilebluetooth 0x1dff50358..0x1dff5036c: BTAccessoryManagerSendCustomMessage retains five arguments
+file offset 0xc358; sha256 febbe3c4b1c960c2f44040fdf7d3068c33fe28d05f293b6ed0ec8ff8f1379d2b
+0001dff50358 mov        x19, x4
+0001dff5035c mov        x20, x3
+0001dff50360 mov        x25, x2
+0001dff50364 mov        x24, x1
+0001dff50368 mov        x21, x0
+
+## ios_mobilebluetooth 0x1dff503c0..0x1dff50410: MobileBluetooth forwards original client type as XPC uint and payload as XPC data
+file offset 0xc3c0; sha256 a69352b7e7680ae1de82189a18687f9a243e48d39eb375953b8e8b9d59e2bc51
+0001dff503c0 adrp       x1, #0x1dff79000
+0001dff503c4 add        x1, x1, #0xaf3
+0001dff503c8 mov        x2, x21
+0001dff503cc bl         #0x1e00fb1f0
+0001dff503d0 adrp       x1, #0x1dff79000
+0001dff503d4 add        x1, x1, #0xbe9
+0001dff503d8 mov        x0, x23
+0001dff503dc mov        x2, x25
+0001dff503e0 bl         #0x1e00fb1f0
+0001dff503e4 mov        w2, w24
+0001dff503e8 adrp       x1, #0x1dff7a000
+0001dff503ec add        x1, x1, #0x316
+0001dff503f0 mov        x0, x23
+0001dff503f4 bl         #0x1e00fb1f0
+0001dff503f8 adrp       x1, #0x1dff7a000
+0001dff503fc add        x1, x1, #0x32a
+0001dff50400 mov        x0, x23
+0001dff50404 mov        x2, x20
+0001dff50408 mov        x3, x19
+0001dff5040c bl         #0x1e00fba00
+
+## ios_mobilebluetooth 0x1dff50470..0x1dff50488: MobileBluetooth sends AccessorySendCustomMessage XPC request
+file offset 0xc470; sha256 5371aa4073ec5ea14a4b89ff41664c1d2b88e7a72678b5fb01e4dbb633c14eff
+0001dff50470 adrp       x1, #0x1dff7a000
+0001dff50474 add        x1, x1, #0x338
+0001dff50478 add        x3, sp, #8
+0001dff5047c mov        x0, x22
+0001dff50480 mov        x2, x23
+0001dff50484 bl         #0x1dff44e9c
+
+## Named strings
+ios_bluetoothd 0x100add3fb: sendTimestamp: Sending UNIX Epoch Time (seconds %ld, useconds %u) to %{public}@
+ios_bluetoothd 0x100a95c54: sendAudioAccessoryEventMessage:eventType:device:error:
+ios_bluetoothd 0x100a8d0c8: bytes
+ios_bluetoothd 0x100a928ed: length
+ios_bluetoothd 0x100a69458: kCBMsgArgAccessoryManagerID
+ios_bluetoothd 0x100a50bfb: kCBMsgArgBTDevice
+ios_bluetoothd 0x100a6a301: kCBMsgArgClientType
+ios_bluetoothd 0x100a50a4f: kCBMsgArgData
+ios_mobilebluetooth 0x1dff79af3: kCBMsgArgAccessoryManagerID
+ios_mobilebluetooth 0x1dff79be9: kCBMsgArgBTDevice
+ios_mobilebluetooth 0x1dff7a316: kCBMsgArgClientType
+ios_mobilebluetooth 0x1dff7a32a: kCBMsgArgData
+ios_mobilebluetooth 0x1dff7a338: kCBMsgIdAccessorySendCustomMessageMsg
+
+## Metadata words
+ios_bluetoothd 0x1ca42c u32 = 0x198: Event type 12 jump-table relative destination
+ios_bluetoothd 0x91a7e0 u32 = 0x2f2938: Relative selector slot for audio-accessory event sender
+ios_bluetoothd 0x91a7e8 u32 = 0xff911c0c: Relative method implementation for audio-accessory event sender
+ios_bluetoothd 0xc0d118 u64 = 0x8000000a95c54: Chained selector pointer for audio-accessory event sender
+ios_bluetoothd 0xc0a6f0 u64 = 0x8000000a8d0c8: Chained selector pointer for NSData bytes
+ios_bluetoothd 0xc0c108 u64 = 0x8000000a928ed: Chained selector pointer for NSData length
+ios_bluetoothd 0xba2730 u64 = 0x8009bbfd001b54a0: Authenticated custom-message callback in vtable slot 0x10
+ios_bluetoothd 0xba2780 u64 = 0x8009ca1d0042b380: Authenticated timestamp callback in vtable slot 0x60

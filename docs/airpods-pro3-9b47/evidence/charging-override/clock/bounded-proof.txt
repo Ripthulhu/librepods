@@ -1,0 +1,410 @@
+9B47 CLOCK AND TEMPORARY CHARGE WINDOW: BOUNDED STATIC PROOF
+
+## 0x792b4..0x792c2: AACP opcode minus one halfword dispatch
+sha256 c142c144246914cd13c3ca2927d065d0b53f49a0396d2319f820b97a2d985716
+000792b4 a9f10100   sub.w      r0, sb, #1
+000792b8 6428       cmp        r0, #0x64
+000792ba 00f26b81   bhi.w      #0x79594
+000792be dfe810f0   tbh        [pc, r0, lsl #1]
+
+## 0x79aaa..0x79afa: Opcode 0x1B reads LE seconds, microseconds, text length and text
+sha256 7b6c591d772c9a0dacb15c8aafe5759ec03640a775caf750e6ae08c4d467b560
+00079aaa 0020       movs       r0, #0
+00079aac 54f196fc   bl         #0x1ce3dc
+00079ab0 0990       str        r0, [sp, #0x24]
+00079ab2 0bac       add        r4, sp, #0x2c
+00079ab4 52f1dfff   bl         #0x1cca76
+00079ab8 4bae       add        r6, sp, #0x12c
+00079aba 3046       mov        r0, r6
+00079abc c3f73ef9   bl         #0x3cd3c
+00079ac0 8046       mov        r8, r0
+00079ac2 0790       str        r0, [sp, #0x1c]
+00079ac4 3046       mov        r0, r6
+00079ac6 c3f739f9   bl         #0x3cd3c
+00079aca 8146       mov        sb, r0
+00079acc 0890       str        r0, [sp, #0x20]
+00079ace 55f165fb   bl         #0x1cf19c
+00079ad2 b0f5807f   cmp.w      r0, #0x100
+00079ad6 adf82400   strh.w     r0, [sp, #0x24]
+00079ada 80f09483   bhs.w      #0x7a206
+00079ade 0646       mov        r6, r0
+00079ae0 2046       mov        r0, r4
+00079ae2 54f17bfc   bl         #0x1ce3dc
+00079ae6 53f1bdfe   bl         #0x1cd864
+00079aea 4ba8       add        r0, sp, #0x12c
+00079aec 2146       mov        r1, r4
+00079aee 3246       mov        r2, r6
+00079af0 c3f793f8   bl         #0x3cc1a
+00079af4 072e       cmp        r6, #7
+00079af6 0a94       str        r4, [sp, #0x28]
+00079af8 31d3       blo        #0x79b5e
+
+## 0x79b5e..0x79b84: Parser calls callback slot 0x50 with the original numeric UTC seconds
+sha256 0fd9ae60733b5f59ceb2f6e4d8c8755aa11bff1a113f9c57ac671f01d202c8ba
+00079b5e 9548       ldr        r0, [pc, #0x254] ; [0x79db4]=0x20001d48
+00079b60 43f1aefb   bl         #0x1bd2c0
+00079b64 944a       ldr        r2, [pc, #0x250] ; [0x79db8]=0x20055d98
+00079b66 9060       str        r0, [r2, #8]
+00079b68 08eb0500   add.w      r0, r8, r5
+00079b6c d160       str        r1, [r2, #0xc]
+00079b6e c2f81490   str.w      sb, [r2, #0x14]
+00079b72 1061       str        r0, [r2, #0x10]
+00079b74 0698       ldr        r0, [sp, #0x18]
+00079b76 0068       ldr        r0, [r0]
+00079b78 026d       ldr        r2, [r0, #0x50]
+00079b7a 002a       cmp        r2, #0
+00079b7c 3ff40aad   beq.w      #0x79594
+00079b80 07a9       add        r1, sp, #0x1c
+00079b82 bee2       b          #0x7a102
+
+## 0x7a102..0x7a10a: Shared callback invocation
+sha256 d6246184a7b9eed47b82f63a7b331837d0fcd27d8db0d9b2fa006c927ce08fc5
+0007a102 5046       mov        r0, sl
+0007a104 9047       blx        r2
+0007a106 fff745ba   b.w        #0x79594
+
+## 0xe2ab0..0xe2ab4: Install timestamp callback in slot 0x50
+sha256 af2eba179b60ae047d63c6a7001632d34645a124c73f02a504fbc94c534d98c4
+000e2ab0 3d49       ldr        r1, [pc, #0xf4] ; [0xe2ba8]=0xe3115
+000e2ab2 0165       str        r1, [r0, #0x50]
+
+## 0xe3114..0xe311a: Timestamp callback passes body to clock apply
+sha256 a9c7ebd5aa60bdc6dccf18af3aa32ff08dc0b3073526eb89fe77d3d7d7ca2c1f
+000e3114 0846       mov        r0, r1
+000e3116 b4f77fbd   b.w        #0x97c18
+
+## 0x97c18..0x97c98: Parse calendar suffix into separate signed timezone offset
+sha256 5f8a50b5188cfe46b7dd6c4a716fa772c1d8294ef33ad6d9c8ec911f0f8c83b9
+00097c18 f0b5       push       {r4, r5, r6, r7, lr}
+00097c1a 03af       add        r7, sp, #0xc
+00097c1c 4df8048d   str        r8, [sp, #-0x4]!
+00097c20 84b0       sub        sp, #0x10
+00097c22 0189       ldrh       r1, [r0, #8]
+00097c24 0729       cmp        r1, #7
+00097c26 37d3       blo        #0x97c98
+00097c28 c268       ldr        r2, [r0, #0xc]
+00097c2a 5418       adds       r4, r2, r1
+00097c2c 0022       movs       r2, #0
+00097c2e 14f8033c   ldrb       r3, [r4, #-0x3]
+00097c32 3a2b       cmp        r3, #0x3a
+00097c34 31d1       bne        #0x97c9a
+00097c36 14f8026c   ldrb       r6, [r4, #-0x2]
+00097c3a 14f804cc   ldrb       ip, [r4, #-0x4]
+00097c3e 14f8068c   ldrb       r8, [r4, #-0x6]
+00097c42 14f805ec   ldrb       lr, [r4, #-0x5]
+00097c46 303e       subs       r6, #0x30
+00097c48 acf13003   sub.w      r3, ip, #0x30
+00097c4c 0a2e       cmp        r6, #0xa
+00097c4e 28bf       it         hs
+00097c50 1646       movhs      r6, r2
+00097c52 14f8014c   ldrb       r4, [r4, #-0x1]
+00097c56 06eb8605   add.w      r5, r6, r6, lsl #2
+00097c5a 303c       subs       r4, #0x30
+00097c5c 0a2c       cmp        r4, #0xa
+00097c5e 38bf       it         lo
+00097c60 04eb4506   addlo.w    r6, r4, r5, lsl #1
+00097c64 aef13004   sub.w      r4, lr, #0x30
+00097c68 0a2c       cmp        r4, #0xa
+00097c6a 28bf       it         hs
+00097c6c 1446       movhs      r4, r2
+00097c6e 04eb8405   add.w      r5, r4, r4, lsl #2
+00097c72 0a2b       cmp        r3, #0xa
+00097c74 38bf       it         lo
+00097c76 03eb4504   addlo.w    r4, r3, r5, lsl #1
+00097c7a c4eb0413   rsb        r3, r4, r4, lsl #4
+00097c7e b8f12b0f   cmp.w      r8, #0x2b
+00097c82 08bf       it         eq
+00097c84 3c22       moveq      r2, #0x3c
+00097c86 06eb8303   add.w      r3, r6, r3, lsl #2
+00097c8a b8f12d0f   cmp.w      r8, #0x2d
+00097c8e 08bf       it         eq
+00097c90 6ff03b02   mvneq      r2, #0x3b
+00097c94 5a43       muls       r2, r3, r2
+00097c96 00e0       b          #0x97c9a
+
+## 0x97c98..0x97ccc: Require nonzero numeric seconds and text; compute seconds times 1e6 plus micros
+sha256 f366561fcd311eb94c24a7091bff91137a8034a2d35ac271fbea47fca2522aa0
+00097c98 0022       movs       r2, #0
+00097c9a 0468       ldr        r4, [r0]
+00097c9c a4b1       cbz        r4, #0x97cc8
+00097c9e 99b1       cbz        r1, #0x97cc8
+00097ca0 4168       ldr        r1, [r0, #4]
+00097ca2 0a48       ldr        r0, [pc, #0x28] ; [0x97ccc]=0xf4240
+00097ca4 0292       str        r2, [sp, #8]
+00097ca6 0023       movs       r3, #0
+00097ca8 cde90033   strd       r3, r3, [sp]
+00097cac 0a46       mov        r2, r1
+00097cae e4fb0023   umlal      r2, r3, r4, r0
+00097cb2 2046       mov        r0, r4
+00097cb4 40f0a6fe   bl         #0xd8a04
+00097cb8 0220       movs       r0, #2
+00097cba 04b0       add        sp, #0x10
+00097cbc 5df8048b   ldr        r8, [sp], #4
+00097cc0 bde8f040   pop.w      {r4, r5, r6, r7, lr}
+00097cc4 2ef032b8   b.w        #0xc5d2c
+00097cc8 32f1b8bb   b.w        #0x1ca43c
+
+## 0xd8a04..0xd8a3c: Install microsecond epoch base, monotonic snapshot and separate timezone offset
+sha256 cc61897ace1d3e08fdce055338b1700703e6b36f3bbd6d5d933c9adefad217bd
+000d8a04 f0b5       push       {r4, r5, r6, r7, lr}
+000d8a06 03af       add        r7, sp, #0xc
+000d8a08 4df804bd   str        fp, [sp, #-0x4]!
+000d8a0c 84b0       sub        sp, #0x10
+000d8a0e 1b4c       ldr        r4, [pc, #0x6c] ; [0xd8a7c]=0x201152f8
+000d8a10 fe68       ldr        r6, [r7, #0xc]
+000d8a12 6361       str        r3, [r4, #0x14]
+000d8a14 2261       str        r2, [r4, #0x10]
+000d8a16 e361       str        r3, [r4, #0x1c]
+000d8a18 a261       str        r2, [r4, #0x18]
+000d8a1a 194d       ldr        r5, [pc, #0x64] ; [0xd8a80]=0x20114ac8
+000d8a1c a862       str        r0, [r5, #0x28]
+000d8a1e 2963       str        r1, [r5, #0x30]
+000d8a20 00f032f8   bl         #0xd8a88
+000d8a24 2062       str        r0, [r4, #0x20]
+000d8a26 0120       movs       r0, #1
+000d8a28 ba68       ldr        r2, [r7, #8]
+000d8a2a e662       str        r6, [r4, #0x2c]
+000d8a2c 6162       str        r1, [r4, #0x24]
+000d8a2e e863       str        r0, [r5, #0x3c]
+000d8a30 3869       ldr        r0, [r7, #0x10]
+000d8a32 a262       str        r2, [r4, #0x28]
+000d8a34 a863       str        r0, [r5, #0x38]
+000d8a36 0020       movs       r0, #0
+000d8a38 00f002f9   bl         #0xd8c40
+
+## 0xd8a88..0xd8a9e: Read and clamp hardware monotonic timer
+sha256 03a03f745c202957f4e1751102f252d9f3232b6299365dd608e2d1129ae3ffea
+000d8a88 80b5       push       {r7, lr}
+000d8a8a 6f46       mov        r7, sp
+000d8a8c 0448       ldr        r0, [pc, #0x10] ; [0xd8aa0]=0x20001d48
+000d8a8e e4f017fc   bl         #0x1bd2c0
+000d8a92 0029       cmp        r1, #0
+000d8a94 21eae171   bic.w      r1, r1, r1, asr #31
+000d8a98 48bf       it         mi
+000d8a9a 0020       movmi      r0, #0
+000d8a9c 80bd       pop        {r7, pc}
+
+## 0xd8b5c..0xd8ba0: UTC microseconds equals supplied base plus elapsed monotonic time
+sha256 3b99a3a135fd904c3ca21548383cc518d7fdd3961e7be0f5d3ed348d98f185f2
+000d8b5c f0b5       push       {r4, r5, r6, r7, lr}
+000d8b5e 03af       add        r7, sp, #0xc
+000d8b60 4df804bd   str        fp, [sp, #-0x4]!
+000d8b64 0e4c       ldr        r4, [pc, #0x38] ; [0xd8ba0]=0x20114ac8
+000d8b66 e06b       ldr        r0, [r4, #0x3c]
+000d8b68 b0b1       cbz        r0, #0xd8b98
+000d8b6a fff78dff   bl         #0xd8a88
+000d8b6e 0d4a       ldr        r2, [pc, #0x34] ; [0xd8ba4]=0x201152f8
+000d8b70 e46b       ldr        r4, [r4, #0x3c]
+000d8b72 166a       ldr        r6, [r2, #0x20]
+000d8b74 1369       ldr        r3, [r2, #0x10]
+000d8b76 5569       ldr        r5, [r2, #0x14]
+000d8b78 526a       ldr        r2, [r2, #0x24]
+000d8b7a 861b       subs       r6, r0, r6
+000d8b7c 61eb0202   sbc.w      r2, r1, r2
+000d8b80 002c       cmp        r4, #0
+000d8b82 04bf       itt        eq
+000d8b84 0a46       moveq      r2, r1
+000d8b86 0646       moveq      r6, r0
+000d8b88 f018       adds       r0, r6, r3
+000d8b8a 42eb0501   adc.w      r1, r2, r5
+000d8b8e 002c       cmp        r4, #0
+000d8b90 04bf       itt        eq
+000d8b92 3046       moveq      r0, r6
+000d8b94 1146       moveq      r1, r2
+000d8b96 01e0       b          #0xd8b9c
+000d8b98 0020       movs       r0, #0
+000d8b9a 0021       movs       r1, #0
+000d8b9c faf08fbe   b.w        #0x1d38be
+
+## 0xd8ba8..0xd8bd2: DEOC clock seconds; override flag can select separate test value
+sha256 213870d9a8dc57776aa9958e74291b80e7470d17c16e9abc5edf7cbd784075bf
+000d8ba8 d0b5       push       {r4, r6, r7, lr}
+000d8baa 02af       add        r7, sp, #8
+000d8bac 0a4c       ldr        r4, [pc, #0x28] ; [0xd8bd8]=0x20114ac8
+000d8bae e06b       ldr        r0, [r4, #0x3c]
+000d8bb0 28b1       cbz        r0, #0xd8bbe
+000d8bb2 fff7d3ff   bl         #0xd8b5c
+000d8bb6 074a       ldr        r2, [pc, #0x1c] ; [0xd8bd4]=0xf4240
+000d8bb8 f3f0efff   bl         #0x1ccb9a
+000d8bbc 00e0       b          #0xd8bc0
+000d8bbe 0020       movs       r0, #0
+000d8bc0 216a       ldr        r1, [r4, #0x20]
+000d8bc2 064a       ldr        r2, [pc, #0x18] ; [0xd8bdc]=0x20114108
+000d8bc4 92f85820   ldrb.w     r2, [r2, #0x58]
+000d8bc8 002a       cmp        r2, #0
+000d8bca 08bf       it         eq
+000d8bcc 0146       moveq      r1, r0
+000d8bce 0846       mov        r0, r1
+000d8bd0 d0bd       pop        {r4, r6, r7, pc}
+
+## 0xd8c1c..0xd8c3a: Separate local-time getter adds timezone offset
+sha256 64b55cbebf5847fe2ea285b4ef1f57013376df264f9161d08ff1c640e3b3584f
+000d8c1c d0b5       push       {r4, r6, r7, lr}
+000d8c1e 02af       add        r7, sp, #8
+000d8c20 064c       ldr        r4, [pc, #0x18] ; [0xd8c3c]=0x20114ac8
+000d8c22 e06b       ldr        r0, [r4, #0x3c]
+000d8c24 38b1       cbz        r0, #0xd8c36
+000d8c26 fff7bfff   bl         #0xd8ba8
+000d8c2a e26b       ldr        r2, [r4, #0x3c]
+000d8c2c a16b       ldr        r1, [r4, #0x38]
+000d8c2e 002a       cmp        r2, #0
+000d8c30 18bf       it         ne
+000d8c32 0844       addne      r0, r1
+000d8c34 d0bd       pop        {r4, r6, r7, pc}
+000d8c36 0020       movs       r0, #0
+000d8c38 d0bd       pop        {r4, r6, r7, pc}
+
+## 0x1ccb9a..0x1ccba0: 64-bit unsigned division adapter supplies denominator high zero
+sha256 6df1e9b3e5526bed0a9a2a942c38465b601c0c859f5919d0f6155b5f47e4bb0e
+001ccb9a 0023       movs       r3, #0
+001ccb9c 4df6b4bc   b.w        #0x1a508
+
+## 0x3cd3c..0x3cd50: Little-endian four-byte reader
+sha256 15a4824e059b20e7d29d12f57e52fa332e3a96e794407364d4a47c944759a5d6
+0003cd3c e0b5       push       {r5, r6, r7, lr}
+0003cd3e 02af       add        r7, sp, #8
+0003cd40 0021       movs       r1, #0
+0003cd42 0422       movs       r2, #4
+0003cd44 0191       str        r1, [sp, #4]
+0003cd46 01a9       add        r1, sp, #4
+0003cd48 fff767ff   bl         #0x3cc1a
+0003cd4c 0198       ldr        r0, [sp, #4]
+0003cd4e 8cbd       pop        {r2, r3, r7, pc}
+
+## 0x3cd50..0x3cd66: Distinct big-endian four-byte reader uses REV
+sha256 a0ed51b9a19f4ebf5d260b99b0b2a2c6dce4c1e707c468f97f812a9c5c587e28
+0003cd50 e0b5       push       {r5, r6, r7, lr}
+0003cd52 02af       add        r7, sp, #8
+0003cd54 0021       movs       r1, #0
+0003cd56 0422       movs       r2, #4
+0003cd58 0191       str        r1, [sp, #4]
+0003cd5a 01a9       add        r1, sp, #4
+0003cd5c fff75dff   bl         #0x3cc1a
+0003cd60 0198       ldr        r0, [sp, #4]
+0003cd62 00ba       rev        r0, r0
+0003cd64 8cbd       pop        {r2, r3, r7, pc}
+
+## 0xb2d24..0xb2e5c: DEOC window validation and accepted-path scheduling
+sha256 10b73c51fc30e5fa4f2c6eff40f6701942472d37d3659af70a4056eb50f6ed51
+000b2d24 f0b5       push       {r4, r5, r6, r7, lr}
+000b2d26 03af       add        r7, sp, #0xc
+000b2d28 2de9000f   push.w     {r8, sb, sl, fp}
+000b2d2c 89b0       sub        sp, #0x24
+000b2d2e 514c       ldr        r4, [pc, #0x144] ; [0xb2e74]=0x201147dc
+000b2d30 8046       mov        r8, r0
+000b2d32 a06d       ldr        r0, [r4, #0x58]
+000b2d34 0028       cmp        r0, #0
+000b2d36 00f08b80   beq.w      #0xb2e50
+000b2d3a 206d       ldr        r0, [r4, #0x50]
+000b2d3c 38b3       cbz        r0, #0xb2d8e
+000b2d3e 102a       cmp        r2, #0x10
+000b2d40 28d1       bne        #0xb2d94
+000b2d42 d1f80090   ldr.w      sb, [r1]
+000b2d46 8d68       ldr        r5, [r1, #8]
+000b2d48 d1f804a0   ldr.w      sl, [r1, #4]
+000b2d4c ce68       ldr        r6, [r1, #0xc]
+000b2d4e 4ff46162   mov.w      r2, #0xe10
+000b2d52 b5eb0900   subs.w     r0, r5, sb
+000b2d56 66eb0a01   sbc.w      r1, r6, sl
+000b2d5a 19f11eff   bl         #0x1ccb9a
+000b2d5e 1ffa80fb   uxth.w     fp, r0
+000b2d62 bbf1000f   cmp.w      fp, #0
+000b2d66 1fd0       beq        #0xb2da8
+000b2d68 25f01eff   bl         #0xd8ba8
+000b2d6c 4249       ldr        r1, [pc, #0x108] ; [0xb2e78]=0x20114088
+000b2d6e 0122       movs       r2, #1
+000b2d70 81f85a20   strb.w     r2, [r1, #0x5a]
+000b2d74 b5eb0901   subs.w     r1, r5, sb
+000b2d78 76eb0a01   sbcs.w     r1, r6, sl
+000b2d7c 1ed2       bhs        #0xb2dbc
+000b2d7e 3948       ldr        r0, [pc, #0xe4] ; [0xb2e64]=0x346c1811
+000b2d80 40f21311   movw       r1, #0x113
+000b2d84 cde90256   strd       r5, r6, [sp, #8]
+000b2d88 cde9009a   strd       sb, sl, [sp]
+000b2d8c 34e0       b          #0xb2df8
+000b2d8e 3748       ldr        r0, [pc, #0xdc] ; [0xb2e6c]=0x156c180e
+000b2d90 0121       movs       r1, #1
+000b2d92 0ce0       b          #0xb2dae
+000b2d94 3148       ldr        r0, [pc, #0xc4] ; [0xb2e5c]=0x256c180f
+000b2d96 1146       mov        r1, r2
+000b2d98 0122       movs       r2, #1
+000b2d9a 09b0       add        sp, #0x24
+000b2d9c bde8000f   pop.w      {r8, sb, sl, fp}
+000b2da0 bde8f040   pop.w      {r4, r5, r6, r7, lr}
+000b2da4 2cf042bd   b.w        #0xdf82c
+000b2da8 3048       ldr        r0, [pc, #0xc0] ; [0xb2e6c]=0x156c180e
+000b2daa 0021       movs       r1, #0
+000b2dac 0230       adds       r0, #2
+000b2dae 09b0       add        sp, #0x24
+000b2db0 bde8000f   pop.w      {r8, sb, sl, fp}
+000b2db4 bde8f040   pop.w      {r4, r5, r6, r7, lr}
+000b2db8 2cf038bd   b.w        #0xdf82c
+000b2dbc b9eb0002   subs.w     r2, sb, r0
+000b2dc0 4ff0000c   mov.w      ip, #0
+000b2dc4 7af10003   sbcs       r3, sl, #0
+000b2dc8 4cf10001   adc        r1, ip, #0
+000b2dcc 81f00101   eor        r1, r1, #1
+000b2dd0 4942       rsbs       r1, r1, #0
+000b2dd2 4b40       eors       r3, r1
+000b2dd4 4a40       eors       r2, r1
+000b2dd6 521a       subs       r2, r2, r1
+000b2dd8 63eb0101   sbc.w      r1, r3, r1
+000b2ddc 204b       ldr        r3, [pc, #0x80] ; [0xb2e60]=0x4196a0
+000b2dde d21a       subs       r2, r2, r3
+000b2de0 71f10001   sbcs       r1, r1, #0
+000b2de4 0dd3       blo        #0xb2e02
+000b2de6 cde9040c   strd       r0, ip, [sp, #0x10]
+000b2dea 1f48       ldr        r0, [pc, #0x7c] ; [0xb2e68]=0x446c1812
+000b2dec cde90256   strd       r5, r6, [sp, #8]
+000b2df0 cde9009a   strd       sb, sl, [sp]
+000b2df4 41f21311   movw       r1, #0x1113
+000b2df8 4246       mov        r2, r8
+000b2dfa 2cf037fd   bl         #0xdf86c
+000b2dfe 17f14ab9   b.w        #0x1ca096
+000b2e02 1848       ldr        r0, [pc, #0x60] ; [0xb2e64]=0x346c1811
+000b2e04 1321       movs       r1, #0x13
+000b2e06 4246       mov        r2, r8
+000b2e08 8de8000e   stm.w      sp, {sb, sl, fp}
+000b2e0c 20f11ffd   bl         #0x1d384e
+000b2e10 b8f80400   ldrh.w     r0, [r8, #4]
+000b2e14 4a46       mov        r2, sb
+000b2e16 5346       mov        r3, sl
+000b2e18 adf82000   strh.w     r0, [sp, #0x20]
+000b2e1c d8f80000   ldr.w      r0, [r8]
+000b2e20 0790       str        r0, [sp, #0x1c]
+000b2e22 206d       ldr        r0, [r4, #0x50]
+000b2e24 cdf800b0   str.w      fp, [sp]
+000b2e28 07a9       add        r1, sp, #0x1c
+000b2e2a 00f053fa   bl         #0xb32d4
+000b2e2e a06d       ldr        r0, [r4, #0x58]
+000b2e30 1249       ldr        r1, [pc, #0x48] ; [0xb2e7c]=0x200cc040
+000b2e32 20f1e5fc   bl         #0x1d3800
+000b2e36 08b1       cbz        r0, #0xb2e3c
+000b2e38 00f024f8   bl         #0xb2e84
+000b2e3c 9020       movs       r0, #0x90
+000b2e3e 26f02bf9   bl         #0xd9098
+000b2e42 0028       cmp        r0, #0
+000b2e44 dbd1       bne        #0xb2dfe
+000b2e46 9020       movs       r0, #0x90
+000b2e48 c821       movs       r1, #0xc8
+000b2e4a 25f0d9ff   bl         #0xd8e00
+000b2e4e d6e7       b          #0xb2dfe
+000b2e50 074c       ldr        r4, [pc, #0x1c] ; [0xb2e70]=0x6c180d
+000b2e52 16f1ebfe   bl         #0x1c9c2c
+000b2e56 0a48       ldr        r0, [pc, #0x28] ; [0xb2e80]=0x250cea
+000b2e58 19f1e2fc   bl         #0x1cc820
+
+## 0x1ca096..0x1ca09e: Window handler shared return only unwinds stack; no guard cleanup
+sha256 0a30a5de8754597ee6ac5c409b4fbbc9e10ab7033964ee2635603118ea946a6b
+001ca096 09b0       add        sp, #0x24
+001ca098 bde8000f   pop.w      {r8, sb, sl, fp}
+001ca09c f0bd       pop        {r4, r5, r6, r7, pc}
+
+## Exact literal/table words
+0x792f6: u16 0x3f4; Opcode 0x1B dispatch entry; 0x792C2 + 2 * entry = 0x79AAA
+0xe2ba8: u32 0xe3115; Thumb timestamp callback
+0x97ccc: u32 0xf4240; Microseconds per second
+0xd8a7c: u32 0x201152f8; 64-bit clock state
+0xd8a80: u32 0x20114ac8; Clock control state
+0xd8bd4: u32 0xf4240; DEOC clock divisor
+0xb2e60: u32 0x4196a0; Strict start proximity threshold, seconds

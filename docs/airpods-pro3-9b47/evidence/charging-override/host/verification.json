@@ -1,0 +1,549 @@
+{
+  "schema": 1,
+  "passed": true,
+  "check_count": 90,
+  "public_sources": "checked",
+  "scope": "Exact static identities and instruction anchors. Public iOS 26.1 decompilation is separately qualified; no device commands or physical charging observations.",
+  "checks": [
+    {
+      "name": "ios_bluetoothd size",
+      "passed": true,
+      "actual": 13058800,
+      "expected": 13058800
+    },
+    {
+      "name": "ios_bluetoothd SHA-256",
+      "passed": true,
+      "actual": "5b90a9cb1f1b79cbc195476f0eeaecf2c9ffb47a7591465d8952693767cbf377",
+      "expected": "5b90a9cb1f1b79cbc195476f0eeaecf2c9ffb47a7591465d8952693767cbf377"
+    },
+    {
+      "name": "ios_mobilebluetooth size",
+      "passed": true,
+      "actual": 466248,
+      "expected": 466248
+    },
+    {
+      "name": "ios_mobilebluetooth SHA-256",
+      "passed": true,
+      "actual": "820a87870bca384a1321c728aa46323f2b3af019e01a697fd17250ef39d63941",
+      "expected": "820a87870bca384a1321c728aa46323f2b3af019e01a697fd17250ef39d63941"
+    },
+    {
+      "name": "Timestamp sender calls gettimeofday with timeval output and null timezone",
+      "passed": true,
+      "actual": "039c24cca9401f47b049a864a1ba2422f72773726173b8b742dd0e4ee8135ab0",
+      "expected": "039c24cca9401f47b049a864a1ba2422f72773726173b8b742dd0e4ee8135ab0"
+    },
+    {
+      "name": "Timeval seconds/microseconds feed the UNIX log and u32 timestamp structure",
+      "passed": true,
+      "actual": "84dda58defbaf4ea770ce0d105cec128d03095f5673655f8f9dd2f8a318f875f",
+      "expected": "84dda58defbaf4ea770ce0d105cec128d03095f5673655f8f9dd2f8a318f875f"
+    },
+    {
+      "name": "Timestamp structure passes into per-device dispatcher",
+      "passed": true,
+      "actual": "f31691bcbf5463c51d4c2322694aa62fb4dc35bf34aaf58b6fc664d36fcc1561",
+      "expected": "f31691bcbf5463c51d4c2322694aa62fb4dc35bf34aaf58b6fc664d36fcc1561"
+    },
+    {
+      "name": "Timestamp dispatcher uses the installed object and virtual slot 0x60",
+      "passed": true,
+      "actual": "4d69b8c3c6088d331e1b1eb96f97fc6457d98e05d166510b2ce396311cad957a",
+      "expected": "4d69b8c3c6088d331e1b1eb96f97fc6457d98e05d166510b2ce396311cad957a"
+    },
+    {
+      "name": "Constructor installs vtable 0x100ba2720 in per-device object +0x300",
+      "passed": true,
+      "actual": "cb71d46897119baa833cb34b5de8675d6e6f6340bc86e94b5974e1b5aa7e33ab",
+      "expected": "cb71d46897119baa833cb34b5de8675d6e6f6340bc86e94b5974e1b5aa7e33ab"
+    },
+    {
+      "name": "Timestamp virtual callback forwards the structure to opcode 0x1B builder",
+      "passed": true,
+      "actual": "9b30695424eb91f7227fb30b65763269dd7f5b0c242a2feb3c12ec1ddc5957bc",
+      "expected": "9b30695424eb91f7227fb30b65763269dd7f5b0c242a2feb3c12ec1ddc5957bc"
+    },
+    {
+      "name": "Opcode 0x1B builder emits u32 LE seconds and microseconds plus u16 text length",
+      "passed": true,
+      "actual": "fc2fe494e5454f26fb05363eb56f7960122e921bf455f47eee04d78a70a48fad",
+      "expected": "fc2fe494e5454f26fb05363eb56f7960122e921bf455f47eee04d78a70a48fad"
+    },
+    {
+      "name": "gettimeofday authenticated import stub",
+      "passed": true,
+      "actual": "0397f7fa38fb2d4cb4b2238e05c7e080a13228804a53cc429f886955c3e30285",
+      "expected": "0397f7fa38fb2d4cb4b2238e05c7e080a13228804a53cc429f886955c3e30285"
+    },
+    {
+      "name": "Audio-accessory event sender retains supplied NSData and reads its length",
+      "passed": true,
+      "actual": "586d5c5a26ee3dba070714f6945a6c680e9ea3aa27e79eb6286a9bd6b0b6d3f8",
+      "expected": "586d5c5a26ee3dba070714f6945a6c680e9ea3aa27e79eb6286a9bd6b0b6d3f8"
+    },
+    {
+      "name": "Audio-accessory event dispatch uses type minus two",
+      "passed": true,
+      "actual": "b1ebdbdfd2d6e565bb9d2483d48ce99b38c9796b352c72709fbf5dc4d3749c00",
+      "expected": "b1ebdbdfd2d6e565bb9d2483d48ce99b38c9796b352c72709fbf5dc4d3749c00"
+    },
+    {
+      "name": "Event type 12 forwards supplied NSData bytes and length to DEOC wrapper",
+      "passed": true,
+      "actual": "547de8667dc15ffd18570137d30b1c11c8d387cdc8f2d468f625ed5ef219c3e1",
+      "expected": "547de8667dc15ffd18570137d30b1c11c8d387cdc8f2d468f625ed5ef219c3e1"
+    },
+    {
+      "name": "DEOC wrapper passes original payload and length to opcode 0x59 serializer",
+      "passed": true,
+      "actual": "a6d999460ee34f775d09e158460977c87b373713be781da1da1c99e4cb606614",
+      "expected": "a6d999460ee34f775d09e158460977c87b373713be781da1da1c99e4cb606614"
+    },
+    {
+      "name": "Opcode 0x59 serializer emits opcode, u16 payload length and opaque body",
+      "passed": true,
+      "actual": "a096868a42f0953ac309acb4807d9e9f65f30d9c275778f5abce24dd3e801b4e",
+      "expected": "a096868a42f0953ac309acb4807d9e9f65f30d9c275778f5abce24dd3e801b4e"
+    },
+    {
+      "name": "MobileBluetooth custom-message XPC handler reads manager, device, client type and data",
+      "passed": true,
+      "actual": "818453acc939fb4648f5a67c21e10e863de8222376e0b8f011f23cf8beef1907",
+      "expected": "818453acc939fb4648f5a67c21e10e863de8222376e0b8f011f23cf8beef1907"
+    },
+    {
+      "name": "Custom-message XPC handler forwards unchanged client type, data and size",
+      "passed": true,
+      "actual": "0ab1cde302cf87dd1d4759bd95b43ebdcae0df490ae050c14eeeff9855883cc4",
+      "expected": "0ab1cde302cf87dd1d4759bd95b43ebdcae0df490ae050c14eeeff9855883cc4"
+    },
+    {
+      "name": "Legacy accessory manager retains custom-message arguments",
+      "passed": true,
+      "actual": "34a38bafb30100f09340cca5406c59cb62a45398e5833513dc874274b50755c4",
+      "expected": "34a38bafb30100f09340cca5406c59cb62a45398e5833513dc874274b50755c4"
+    },
+    {
+      "name": "Accessory manager forwards client type unchanged into shared custom-message dispatcher",
+      "passed": true,
+      "actual": "20b13ad1741cbf6d4c437df23476cef6167d1fc7682c92b377adefb442a0d03b",
+      "expected": "20b13ad1741cbf6d4c437df23476cef6167d1fc7682c92b377adefb442a0d03b"
+    },
+    {
+      "name": "Shared custom-message dispatcher retains client type, length and payload",
+      "passed": true,
+      "actual": "151ef60f31867d435bcd24a122c093c3f8f49bd42d9f40648404bff9554c58fa",
+      "expected": "151ef60f31867d435bcd24a122c093c3f8f49bd42d9f40648404bff9554c58fa"
+    },
+    {
+      "name": "Custom-message dispatcher invokes installed virtual slot 0x10",
+      "passed": true,
+      "actual": "61f6a3a750489d4e474ecc35e5416c118c9fc8fc31ad5c2bfafd0d4fea552684",
+      "expected": "61f6a3a750489d4e474ecc35e5416c118c9fc8fc31ad5c2bfafd0d4fea552684"
+    },
+    {
+      "name": "Custom-message callback retains client type, length and payload",
+      "passed": true,
+      "actual": "24a23f451e1821149d459f4a14ebf14d04d786a2b1d4e159c34025fbc787a8d9",
+      "expected": "24a23f451e1821149d459f4a14ebf14d04d786a2b1d4e159c34025fbc787a8d9"
+    },
+    {
+      "name": "Custom-message callback forwards original client type to opcode 0x17 builder",
+      "passed": true,
+      "actual": "eeb5024c70160886095b94224256ce9470d00ba14aa4e178b4dd47e9ec16b4b8",
+      "expected": "eeb5024c70160886095b94224256ce9470d00ba14aa4e178b4dd47e9ec16b4b8"
+    },
+    {
+      "name": "Opcode 0x17 header size is selected by peer protocol version",
+      "passed": true,
+      "actual": "5e53bd1a3bba48c04c4bc76fbbfcfe7d7bdc2e480081c12737a77d6dec07d7a9",
+      "expected": "5e53bd1a3bba48c04c4bc76fbbfcfe7d7bdc2e480081c12737a77d6dec07d7a9"
+    },
+    {
+      "name": "Opcode 0x17 and legacy 16-bit client-type header branch",
+      "passed": true,
+      "actual": "0ab08429f155075af0527778455063cb8fb43107cb29bcd14c42dac61311c981",
+      "expected": "0ab08429f155075af0527778455063cb8fb43107cb29bcd14c42dac61311c981"
+    },
+    {
+      "name": "Modern opcode 0x17 header writes full u32 LE client type, u16 length and opaque body",
+      "passed": true,
+      "actual": "78928418155a529a54e5c60c625357b92da7c09396f0a2894002b470ef364ad2",
+      "expected": "78928418155a529a54e5c60c625357b92da7c09396f0a2894002b470ef364ad2"
+    },
+    {
+      "name": "BTAccessoryManagerSendCustomMessage retains five arguments",
+      "passed": true,
+      "actual": "febbe3c4b1c960c2f44040fdf7d3068c33fe28d05f293b6ed0ec8ff8f1379d2b",
+      "expected": "febbe3c4b1c960c2f44040fdf7d3068c33fe28d05f293b6ed0ec8ff8f1379d2b"
+    },
+    {
+      "name": "MobileBluetooth forwards original client type as XPC uint and payload as XPC data",
+      "passed": true,
+      "actual": "a69352b7e7680ae1de82189a18687f9a243e48d39eb375953b8e8b9d59e2bc51",
+      "expected": "a69352b7e7680ae1de82189a18687f9a243e48d39eb375953b8e8b9d59e2bc51"
+    },
+    {
+      "name": "MobileBluetooth sends AccessorySendCustomMessage XPC request",
+      "passed": true,
+      "actual": "5371aa4073ec5ea14a4b89ff41664c1d2b88e7a72678b5fb01e4dbb633c14eff",
+      "expected": "5371aa4073ec5ea14a4b89ff41664c1d2b88e7a72678b5fb01e4dbb633c14eff"
+    },
+    {
+      "name": "Timestamp log explicitly names UNIX Epoch Time string",
+      "passed": true,
+      "actual": "73656e6454696d657374616d703a2053656e64696e6720554e49582045706f63682054696d6520287365636f6e647320256c642c20757365636f6e64732025752920746f20257b7075626c69637d4000",
+      "expected": "73656e6454696d657374616d703a2053656e64696e6720554e49582045706f63682054696d6520287365636f6e647320256c642c20757365636f6e64732025752920746f20257b7075626c69637d4000"
+    },
+    {
+      "name": "Audio-accessory event sender Objective-C selector string",
+      "passed": true,
+      "actual": "73656e64417564696f4163636573736f72794576656e744d6573736167653a6576656e74547970653a6465766963653a6572726f723a00",
+      "expected": "73656e64417564696f4163636573736f72794576656e744d6573736167653a6576656e74547970653a6465766963653a6572726f723a00"
+    },
+    {
+      "name": "NSData bytes selector string",
+      "passed": true,
+      "actual": "627974657300",
+      "expected": "627974657300"
+    },
+    {
+      "name": "NSData length selector string",
+      "passed": true,
+      "actual": "6c656e67746800",
+      "expected": "6c656e67746800"
+    },
+    {
+      "name": "Accessory manager XPC argument key string",
+      "passed": true,
+      "actual": "6b43424d73674172674163636573736f72794d616e61676572494400",
+      "expected": "6b43424d73674172674163636573736f72794d616e61676572494400"
+    },
+    {
+      "name": "Bluetooth device XPC argument key string",
+      "passed": true,
+      "actual": "6b43424d7367417267425444657669636500",
+      "expected": "6b43424d7367417267425444657669636500"
+    },
+    {
+      "name": "Custom-message client type XPC argument key string",
+      "passed": true,
+      "actual": "6b43424d7367417267436c69656e745479706500",
+      "expected": "6b43424d7367417267436c69656e745479706500"
+    },
+    {
+      "name": "Custom-message data XPC argument key string",
+      "passed": true,
+      "actual": "6b43424d73674172674461746100",
+      "expected": "6b43424d73674172674461746100"
+    },
+    {
+      "name": "Accessory manager XPC argument key string",
+      "passed": true,
+      "actual": "6b43424d73674172674163636573736f72794d616e61676572494400",
+      "expected": "6b43424d73674172674163636573736f72794d616e61676572494400"
+    },
+    {
+      "name": "Bluetooth device XPC argument key string",
+      "passed": true,
+      "actual": "6b43424d7367417267425444657669636500",
+      "expected": "6b43424d7367417267425444657669636500"
+    },
+    {
+      "name": "Custom-message client type XPC argument key string",
+      "passed": true,
+      "actual": "6b43424d7367417267436c69656e745479706500",
+      "expected": "6b43424d7367417267436c69656e745479706500"
+    },
+    {
+      "name": "Custom-message data XPC argument key string",
+      "passed": true,
+      "actual": "6b43424d73674172674461746100",
+      "expected": "6b43424d73674172674461746100"
+    },
+    {
+      "name": "Custom-message XPC method key string",
+      "passed": true,
+      "actual": "6b43424d736749644163636573736f727953656e64437573746f6d4d6573736167654d736700",
+      "expected": "6b43424d736749644163636573736f727953656e64437573746f6d4d6573736167654d736700"
+    },
+    {
+      "name": "Event type 12 jump-table relative destination",
+      "passed": true,
+      "actual": "0x198",
+      "expected": "0x198"
+    },
+    {
+      "name": "Relative selector slot for audio-accessory event sender",
+      "passed": true,
+      "actual": "0x2f2938",
+      "expected": "0x2f2938"
+    },
+    {
+      "name": "Relative method implementation for audio-accessory event sender",
+      "passed": true,
+      "actual": "0xff911c0c",
+      "expected": "0xff911c0c"
+    },
+    {
+      "name": "Chained selector pointer for audio-accessory event sender",
+      "passed": true,
+      "actual": "0x8000000a95c54",
+      "expected": "0x8000000a95c54"
+    },
+    {
+      "name": "Chained selector pointer for NSData bytes",
+      "passed": true,
+      "actual": "0x8000000a8d0c8",
+      "expected": "0x8000000a8d0c8"
+    },
+    {
+      "name": "Chained selector pointer for NSData length",
+      "passed": true,
+      "actual": "0x8000000a928ed",
+      "expected": "0x8000000a928ed"
+    },
+    {
+      "name": "Authenticated custom-message callback in vtable slot 0x10",
+      "passed": true,
+      "actual": "0x8009bbfd001b54a0",
+      "expected": "0x8009bbfd001b54a0"
+    },
+    {
+      "name": "Authenticated timestamp callback in vtable slot 0x60",
+      "passed": true,
+      "actual": "0x8009ca1d0042b380",
+      "expected": "0x8009ca1d0042b380"
+    },
+    {
+      "name": "Timestamp sender calls gettimeofday BL encoding",
+      "passed": true,
+      "actual": 2483027968,
+      "expected": 2483027968
+    },
+    {
+      "name": "Timestamp sender calls gettimeofday destination",
+      "passed": true,
+      "actual": "0x1008f8584",
+      "expected": "0x1008f8584"
+    },
+    {
+      "name": "Timestamp sender calls device dispatcher BL encoding",
+      "passed": true,
+      "actual": 2483027968,
+      "expected": 2483027968
+    },
+    {
+      "name": "Timestamp sender calls device dispatcher destination",
+      "passed": true,
+      "actual": "0x10040bcf4",
+      "expected": "0x10040bcf4"
+    },
+    {
+      "name": "Timestamp virtual callback calls opcode 0x1B builder BL encoding",
+      "passed": true,
+      "actual": 2483027968,
+      "expected": 2483027968
+    },
+    {
+      "name": "Timestamp virtual callback calls opcode 0x1B builder destination",
+      "passed": true,
+      "actual": "0x10026272c",
+      "expected": "0x10026272c"
+    },
+    {
+      "name": "Event type 12 calls DEOC wrapper BL encoding",
+      "passed": true,
+      "actual": 2483027968,
+      "expected": 2483027968
+    },
+    {
+      "name": "Event type 12 calls DEOC wrapper destination",
+      "passed": true,
+      "actual": "0x100416e48",
+      "expected": "0x100416e48"
+    },
+    {
+      "name": "DEOC wrapper calls opcode 0x59 serializer BL encoding",
+      "passed": true,
+      "actual": 2483027968,
+      "expected": 2483027968
+    },
+    {
+      "name": "DEOC wrapper calls opcode 0x59 serializer destination",
+      "passed": true,
+      "actual": "0x1002646e4",
+      "expected": "0x1002646e4"
+    },
+    {
+      "name": "Legacy XPC custom-message handler calls accessory manager BL encoding",
+      "passed": true,
+      "actual": 2483027968,
+      "expected": 2483027968
+    },
+    {
+      "name": "Legacy XPC custom-message handler calls accessory manager destination",
+      "passed": true,
+      "actual": "0x1005c4760",
+      "expected": "0x1005c4760"
+    },
+    {
+      "name": "Legacy custom-message manager calls shared dispatcher BL encoding",
+      "passed": true,
+      "actual": 2483027968,
+      "expected": 2483027968
+    },
+    {
+      "name": "Legacy custom-message manager calls shared dispatcher destination",
+      "passed": true,
+      "actual": "0x1004086f4",
+      "expected": "0x1004086f4"
+    },
+    {
+      "name": "Custom-message callback calls opcode 0x17 serializer BL encoding",
+      "passed": true,
+      "actual": 2483027968,
+      "expected": 2483027968
+    },
+    {
+      "name": "Custom-message callback calls opcode 0x17 serializer destination",
+      "passed": true,
+      "actual": "0x1002624c4",
+      "expected": "0x1002624c4"
+    },
+    {
+      "name": "Event type 12 jump-table destination",
+      "passed": true,
+      "actual": "0x10022c6a4",
+      "expected": "0x10022c6a4"
+    },
+    {
+      "name": "Objective-C method implementation",
+      "passed": true,
+      "actual": "0x10022c3f4",
+      "expected": "0x10022c3f4"
+    },
+    {
+      "name": "Custom-message vtable slot 0x10 image-relative target",
+      "passed": true,
+      "actual": "0x1b54a0",
+      "expected": "0x1b54a0"
+    },
+    {
+      "name": "Timestamp vtable slot 0x60 image-relative target",
+      "passed": true,
+      "actual": "0x42b380",
+      "expected": "0x42b380"
+    },
+    {
+      "name": "Timestamp source import",
+      "passed": true,
+      "actual": "_gettimeofday",
+      "expected": "_gettimeofday"
+    },
+    {
+      "name": "gettimeofday indirect slot",
+      "passed": true,
+      "actual": 802,
+      "expected": 802
+    },
+    {
+      "name": "gettimeofday symbol index",
+      "passed": true,
+      "actual": 1178,
+      "expected": 1178
+    },
+    {
+      "name": "AAChargingManager.mm size",
+      "passed": true,
+      "actual": 20565,
+      "expected": 20565
+    },
+    {
+      "name": "AAChargingManager.mm SHA-256",
+      "passed": true,
+      "actual": "0387fea4e0f242eff6b1cc3a78dc4594f667cb52fde9e501068c4d400c3d6a35",
+      "expected": "0387fea4e0f242eff6b1cc3a78dc4594f667cb52fde9e501068c4d400c3d6a35"
+    },
+    {
+      "name": "AAChargingManager.mm repository blob identity",
+      "passed": true,
+      "actual": "1ab396eb6f3ee47c16d687f5eee4be1377750298",
+      "expected": "1ab396eb6f3ee47c16d687f5eee4be1377750298"
+    },
+    {
+      "name": "AAController.mm size",
+      "passed": true,
+      "actual": 28583,
+      "expected": 28583
+    },
+    {
+      "name": "AAController.mm SHA-256",
+      "passed": true,
+      "actual": "409922fae34c63ceecb744693422f98e4daae8607c528c047adb30d358e58457",
+      "expected": "409922fae34c63ceecb744693422f98e4daae8607c528c047adb30d358e58457"
+    },
+    {
+      "name": "AAController.mm repository blob identity",
+      "passed": true,
+      "actual": "892c8ff932b7bb6315ec5003c87393287e19f82d",
+      "expected": "892c8ff932b7bb6315ec5003c87393287e19f82d"
+    },
+    {
+      "name": "AADeviceManagerDaemon.mm size",
+      "passed": true,
+      "actual": 54759,
+      "expected": 54759
+    },
+    {
+      "name": "AADeviceManagerDaemon.mm SHA-256",
+      "passed": true,
+      "actual": "c9ac631796bf44712b2114b951c00e3790a8bcdaa76ab95fcddde4aa26c34bdc",
+      "expected": "c9ac631796bf44712b2114b951c00e3790a8bcdaa76ab95fcddde4aa26c34bdc"
+    },
+    {
+      "name": "AADeviceManagerDaemon.mm repository blob identity",
+      "passed": true,
+      "actual": "9f2271c629aea551d6c9bdaa3cc69e6e4ccf8463",
+      "expected": "9f2271c629aea551d6c9bdaa3cc69e6e4ccf8463"
+    },
+    {
+      "name": "NSDate.mm size",
+      "passed": true,
+      "actual": 420,
+      "expected": 420
+    },
+    {
+      "name": "NSDate.mm SHA-256",
+      "passed": true,
+      "actual": "d7de8d614d860b5318ad2d1b4be1546ababeb0b970b57b3dd81c7307f9f7d80d",
+      "expected": "d7de8d614d860b5318ad2d1b4be1546ababeb0b970b57b3dd81c7307f9f7d80d"
+    },
+    {
+      "name": "NSDate.mm repository blob identity",
+      "passed": true,
+      "actual": "2fab45f1a4f6e66ee71e6b98faa5f2e91cb6e708",
+      "expected": "2fab45f1a4f6e66ee71e6b98faa5f2e91cb6e708"
+    },
+    {
+      "name": "audioaccessoryd.mm size",
+      "passed": true,
+      "actual": 203538,
+      "expected": 203538
+    },
+    {
+      "name": "audioaccessoryd.mm SHA-256",
+      "passed": true,
+      "actual": "f550578b2073a664485bff089193e0a9e1bf9ac090e7905f7e34bbe58d3e27ce",
+      "expected": "f550578b2073a664485bff089193e0a9e1bf9ac090e7905f7e34bbe58d3e27ce"
+    },
+    {
+      "name": "audioaccessoryd.mm repository blob identity",
+      "passed": true,
+      "actual": "898fe2ccaaf23212f0a2f9407e6c6be41f1251c4",
+      "expected": "898fe2ccaaf23212f0a2f9407e6c6be41f1251c4"
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "source_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "scope": "Unmodified bounded firmware instructions; external services are hooks. No device or charging-current validation.",
+  "executed": [
+    "0x97c18",
+    "0xd8a04",
+    "0xd8b5c",
+    "0xd8ba8",
+    "0xd8c1c",
+    "0xb2d24",
+    "0x1ccb9a",
+    "0x1a508"
+  ],
+  "hooks": {
+    "0x1bd2c0": "controlled monotonic microsecond timer",
+    "0xdf82c,0xdf86c,0x1d384e": "no-op logging",
+    "0x1ccb8e,0x1cc84a": "no-op calendar formatting for logging",
+    "0xc5d2c": "no-op clock-update notification",
+    "0xb32d4": "record requested persistence parameters; no persistence implementation",
+    "0x1d3800": "secondary peer route unavailable",
+    "0xd9098": "timer not yet scheduled",
+    "0xd8e00": "record requested timer; no timer execution"
+  },
+  "passed": 19,
+  "cases": [
+    {
+      "case": "clock_timezone",
+      "calendar": "2026-12-05T10:41:31+01:00",
+      "utc_seconds": 1796463691,
+      "local_seconds": 1796467291,
+      "after_1250000us": 1796463692,
+      "pass": true
+    },
+    {
+      "case": "clock_timezone",
+      "calendar": "2026-12-05T09:41:31+00:00",
+      "utc_seconds": 1796463691,
+      "local_seconds": 1796463691,
+      "after_1250000us": 1796463692,
+      "pass": true
+    },
+    {
+      "case": "clock_timezone",
+      "calendar": "2026-12-05T04:11:31-05:30",
+      "utc_seconds": 1796463691,
+      "local_seconds": 1796443891,
+      "after_1250000us": 1796463692,
+      "pass": true
+    },
+    {
+      "case": "unset_and_zero_clock",
+      "utc_seconds": 0,
+      "pass": true
+    },
+    {
+      "case": "explicit_clock_override_flag",
+      "utc_seconds": 12345,
+      "pass": true
+    },
+    {
+      "case": "one_hour",
+      "start": 1796463691,
+      "end": 1796467291,
+      "inner_length": 16,
+      "persisted": [
+        {
+          "peer": "a1b2c3d4e5f6",
+          "start": 1796463691,
+          "hours": 1
+        }
+      ],
+      "guard": 1,
+      "timers": [
+        {
+          "id": 144,
+          "delay": 200
+        }
+      ],
+      "pass": true
+    },
+    {
+      "case": "two_hours",
+      "start": 1796463691,
+      "end": 1796470891,
+      "inner_length": 16,
+      "persisted": [
+        {
+          "peer": "a1b2c3d4e5f6",
+          "start": 1796463691,
+          "hours": 2
+        }
+      ],
+      "guard": 1,
+      "timers": [
+        {
+          "id": 144,
+          "delay": 200
+        }
+      ],
+      "pass": true
+    },
+    {
+      "case": "fractional_hour_truncated",
+      "start": 1796463691,
+      "end": 1796470890,
+      "inner_length": 16,
+      "persisted": [
+        {
+          "peer": "a1b2c3d4e5f6",
+          "start": 1796463691,
+          "hours": 1
+        }
+      ],
+      "guard": 1,
+      "timers": [
+        {
+          "id": 144,
+          "delay": 200
+        }
+      ],
+      "pass": true
+    },
+    {
+      "case": "less_than_hour",
+      "start": 1796463691,
+      "end": 1796467290,
+      "inner_length": 16,
+      "persisted": [],
+      "guard": 0,
+      "timers": [],
+      "pass": true
+    },
+    {
+      "case": "equal_start_end",
+      "start": 1796463691,
+      "end": 1796463691,
+      "inner_length": 16,
+      "persisted": [],
+      "guard": 0,
+      "timers": [],
+      "pass": true
+    },
+    {
+      "case": "end_before_start",
+      "start": 1796463691,
+      "end": 1796460091,
+      "inner_length": 16,
+      "persisted": [],
+      "guard": 1,
+      "timers": [],
+      "pass": true
+    },
+    {
+      "case": "start_proximity_last_accepted",
+      "start": 1800762090,
+      "end": 1800765690,
+      "inner_length": 16,
+      "persisted": [
+        {
+          "peer": "a1b2c3d4e5f6",
+          "start": 1800762090,
+          "hours": 1
+        }
+      ],
+      "guard": 1,
+      "timers": [
+        {
+          "id": 144,
+          "delay": 200
+        }
+      ],
+      "pass": true
+    },
+    {
+      "case": "start_proximity_first_rejected",
+      "start": 1800762091,
+      "end": 1800765691,
+      "inner_length": 16,
+      "persisted": [],
+      "guard": 1,
+      "timers": [],
+      "pass": true
+    },
+    {
+      "case": "past_proximity_last_accepted",
+      "start": 1792165292,
+      "end": 1792168892,
+      "inner_length": 16,
+      "persisted": [
+        {
+          "peer": "a1b2c3d4e5f6",
+          "start": 1792165292,
+          "hours": 1
+        }
+      ],
+      "guard": 1,
+      "timers": [
+        {
+          "id": 144,
+          "delay": 200
+        }
+      ],
+      "pass": true
+    },
+    {
+      "case": "past_proximity_first_rejected",
+      "start": 1792165291,
+      "end": 1792168891,
+      "inner_length": 16,
+      "persisted": [],
+      "guard": 1,
+      "timers": [],
+      "pass": true
+    },
+    {
+      "case": "duration_wrap_to_zero",
+      "start": 1796463691,
+      "end": 2032393291,
+      "inner_length": 16,
+      "persisted": [],
+      "guard": 0,
+      "timers": [],
+      "pass": true
+    },
+    {
+      "case": "duration_wrap_to_one",
+      "start": 1796463691,
+      "end": 2032396891,
+      "inner_length": 16,
+      "persisted": [
+        {
+          "peer": "a1b2c3d4e5f6",
+          "start": 1796463691,
+          "hours": 1
+        }
+      ],
+      "guard": 1,
+      "timers": [
+        {
+          "id": 144,
+          "delay": 200
+        }
+      ],
+      "pass": true
+    },
+    {
+      "case": "bad_length",
+      "start": 1796463691,
+      "end": 1796467291,
+      "inner_length": 15,
+      "persisted": [],
+      "guard": 0,
+      "timers": [],
+      "pass": true
+    },
+    {
+      "case": "unix_window_without_clock_sync",
+      "persisted": [],
+      "guard": 1,
+      "timers": [],
+      "pass": true
+    }
+  ]
+}

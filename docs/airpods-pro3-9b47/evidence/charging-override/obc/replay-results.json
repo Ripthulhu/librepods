@@ -1,0 +1,334 @@
+{
+  "source_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "passed": 16,
+  "scope": "Actual 9B47 Thumb instructions with controlled external boundaries; no physical charging test.",
+  "executed": [
+    "0x97760",
+    "0x1ce900",
+    "0xe46fc",
+    "0xb3974",
+    "0xb39b0",
+    "0xb39e0",
+    "0xb374c",
+    "0xb3864",
+    "0xb3890"
+  ],
+  "hooks": {
+    "0xdf82c,0xdf86c,0x1cd86a,0x1d34b2": "logging no-op",
+    "0xdd330": "external role/feature eligibility controlled true/false",
+    "0xdd3a0": "secondary peer route unavailable",
+    "0xb36f4": "controlled OBC millisecond clock",
+    "0x27c54": "record NVRAM write and report success",
+    "0xb1b88": "record request to refresh charging policy",
+    "0xb3648": "no-op diagnostic histogram persistence",
+    "0x1a1334": "record freeing the owned body"
+  },
+  "cases": [
+    {
+      "case": "prefix1_zero_clears_active_token",
+      "duration_ms": 0,
+      "remaining_ms": 0,
+      "deadline_ms": 0,
+      "guard": 1,
+      "persistent_writes": [
+        {
+          "key": "obctknv",
+          "length": 24,
+          "value_hex": "000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "policy_refreshes": 0,
+      "body_seen": [
+        "010000000000000000"
+      ],
+      "preference_and_window_sentinels_unchanged": true,
+      "pass": true
+    },
+    {
+      "case": "repeat_zero_keeps_guard",
+      "duration_ms": 0,
+      "remaining_ms": 0,
+      "deadline_ms": 0,
+      "guard": 1,
+      "persistent_writes": [
+        {
+          "key": "obctknv",
+          "length": 24,
+          "value_hex": "000000000000000000000000000000000000000000000000"
+        },
+        {
+          "key": "obctknv",
+          "length": 24,
+          "value_hex": "000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "policy_refreshes": 0,
+      "body_seen": [
+        "010000000000000000",
+        "010000000000000000"
+      ],
+      "preference_and_window_sentinels_unchanged": true,
+      "pass": true
+    },
+    {
+      "case": "new_prediction_rearms_and_clears_guard",
+      "duration_ms": 7200000,
+      "remaining_ms": 7200000,
+      "deadline_ms": 1796470891000,
+      "guard": 0,
+      "persistent_writes": [
+        {
+          "key": "obctknv",
+          "length": 24,
+          "value_hex": "000000000000000000000000000000000000000000000000"
+        },
+        {
+          "key": "obctknv",
+          "length": 24,
+          "value_hex": "000000000000000000000000000000000000000000000000"
+        },
+        {
+          "key": "obctknv",
+          "length": 24,
+          "value_hex": "00dd6d000000000000dd6d0000000000f8610246a2010000"
+        }
+      ],
+      "policy_refreshes": 1,
+      "body_seen": [
+        "010000000000000000",
+        "010000000000000000",
+        "0100dd6d0000000000"
+      ],
+      "preference_and_window_sentinels_unchanged": true,
+      "pass": true
+    },
+    {
+      "case": "zero_without_prior_token",
+      "duration_ms": 0,
+      "remaining_ms": 0,
+      "deadline_ms": 0,
+      "guard": 0,
+      "persistent_writes": [
+        {
+          "key": "obctknv",
+          "length": 24,
+          "value_hex": "000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "policy_refreshes": 0,
+      "body_seen": [
+        "010000000000000000"
+      ],
+      "preference_and_window_sentinels_unchanged": true,
+      "pass": true
+    },
+    {
+      "case": "unsupported_prefix_0_ignored",
+      "duration_ms": 7200000,
+      "remaining_ms": 3600000,
+      "deadline_ms": 1796467291000,
+      "guard": 0,
+      "persistent_writes": [],
+      "policy_refreshes": 0,
+      "body_seen": [
+        "000000000000000000"
+      ],
+      "preference_and_window_sentinels_unchanged": true,
+      "pass": true
+    },
+    {
+      "case": "unsupported_prefix_2_ignored",
+      "duration_ms": 7200000,
+      "remaining_ms": 3600000,
+      "deadline_ms": 1796467291000,
+      "guard": 0,
+      "persistent_writes": [],
+      "policy_refreshes": 0,
+      "body_seen": [
+        "020000000000000000"
+      ],
+      "preference_and_window_sentinels_unchanged": true,
+      "pass": true
+    },
+    {
+      "case": "unsupported_prefix_255_ignored",
+      "duration_ms": 7200000,
+      "remaining_ms": 3600000,
+      "deadline_ms": 1796467291000,
+      "guard": 0,
+      "persistent_writes": [],
+      "policy_refreshes": 0,
+      "body_seen": [
+        "ff0000000000000000"
+      ],
+      "preference_and_window_sentinels_unchanged": true,
+      "pass": true
+    },
+    {
+      "case": "prediction_duration_1",
+      "duration_ms": 1,
+      "remaining_ms": 1,
+      "deadline_ms": 1796463691001,
+      "guard": 0,
+      "persistent_writes": [
+        {
+          "key": "obctknv",
+          "length": 24,
+          "value_hex": "01000000000000000100000000000000f9849445a2010000"
+        }
+      ],
+      "policy_refreshes": 1,
+      "body_seen": [
+        "010100000000000000"
+      ],
+      "preference_and_window_sentinels_unchanged": true,
+      "pass": true
+    },
+    {
+      "case": "prediction_duration_3600000",
+      "duration_ms": 3600000,
+      "remaining_ms": 3600000,
+      "deadline_ms": 1796467291000,
+      "guard": 0,
+      "persistent_writes": [
+        {
+          "key": "obctknv",
+          "length": 24,
+          "value_hex": "80ee36000000000080ee3600000000007873cb45a2010000"
+        }
+      ],
+      "policy_refreshes": 1,
+      "body_seen": [
+        "0180ee360000000000"
+      ],
+      "preference_and_window_sentinels_unchanged": true,
+      "pass": true
+    },
+    {
+      "case": "prediction_duration_86400000",
+      "duration_ms": 86400000,
+      "remaining_ms": 86400000,
+      "deadline_ms": 1796550091000,
+      "guard": 0,
+      "persistent_writes": [
+        {
+          "key": "obctknv",
+          "length": 24,
+          "value_hex": "005c260500000000005c260500000000f8e0ba4aa2010000"
+        }
+      ],
+      "policy_refreshes": 1,
+      "body_seen": [
+        "01005c260500000000"
+      ],
+      "preference_and_window_sentinels_unchanged": true,
+      "pass": true
+    },
+    {
+      "case": "prediction_duration_86400001",
+      "duration_ms": 86400000,
+      "remaining_ms": 86400000,
+      "deadline_ms": 1796550091000,
+      "guard": 0,
+      "persistent_writes": [
+        {
+          "key": "obctknv",
+          "length": 24,
+          "value_hex": "005c260500000000005c260500000000f8e0ba4aa2010000"
+        }
+      ],
+      "policy_refreshes": 1,
+      "body_seen": [
+        "01015c260500000000"
+      ],
+      "preference_and_window_sentinels_unchanged": true,
+      "pass": true
+    },
+    {
+      "case": "prediction_duration_18446744073709551615",
+      "duration_ms": 86400000,
+      "remaining_ms": 86400000,
+      "deadline_ms": 1796550091000,
+      "guard": 0,
+      "persistent_writes": [
+        {
+          "key": "obctknv",
+          "length": 24,
+          "value_hex": "005c260500000000005c260500000000f8e0ba4aa2010000"
+        }
+      ],
+      "policy_refreshes": 1,
+      "body_seen": [
+        "01ffffffffffffffff"
+      ],
+      "preference_and_window_sentinels_unchanged": true,
+      "pass": true
+    },
+    {
+      "case": "external_role_gate_false_no_token_update",
+      "duration_ms": 7200000,
+      "remaining_ms": 3600000,
+      "deadline_ms": 1796467291000,
+      "guard": 0,
+      "persistent_writes": [],
+      "policy_refreshes": 0,
+      "body_seen": [
+        "010000000000000000"
+      ],
+      "preference_and_window_sentinels_unchanged": true,
+      "pass": true
+    },
+    {
+      "case": "other_descriptor_not_dispatched",
+      "duration_ms": 0,
+      "remaining_ms": 0,
+      "deadline_ms": 0,
+      "guard": 0,
+      "persistent_writes": [],
+      "policy_refreshes": 0,
+      "body_seen": [],
+      "preference_and_window_sentinels_unchanged": true,
+      "pass": true
+    },
+    {
+      "case": "zero_clears_token_even_without_clock",
+      "duration_ms": 0,
+      "remaining_ms": 0,
+      "deadline_ms": 0,
+      "guard": 1,
+      "persistent_writes": [
+        {
+          "key": "obctknv",
+          "length": 24,
+          "value_hex": "000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "policy_refreshes": 0,
+      "body_seen": [
+        "010000000000000000"
+      ],
+      "preference_and_window_sentinels_unchanged": true,
+      "pass": true
+    },
+    {
+      "case": "nonzero_prediction_without_clock_clears_token",
+      "duration_ms": 0,
+      "remaining_ms": 0,
+      "deadline_ms": 0,
+      "guard": 0,
+      "persistent_writes": [
+        {
+          "key": "obctknv",
+          "length": 24,
+          "value_hex": "000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "policy_refreshes": 0,
+      "body_seen": [
+        "0180ee360000000000"
+      ],
+      "preference_and_window_sentinels_unchanged": true,
+      "pass": true
+    }
+  ]
+}

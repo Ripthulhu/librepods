@@ -1,0 +1,485 @@
+9B47 OBC CUSTOM MESSAGE: BOUNDED STATIC PROOF
+
+## 0x7926a..0x792a0: Special-case AACP 0x17; protocol value chooses u16 or u32 descriptor
+sha256 623b69cd052a43f5a5adb6df9eb17bddcfd195016d1f1358221f912ca930b874
+0007926a 55f197ff   bl         #0x1cf19c
+0007926e ad4e       ldr        r6, [pc, #0x2b4] ; [0x79524]=0x20116190
+00079270 1728       cmp        r0, #0x17
+00079272 15d1       bne        #0x792a0
+00079274 d4f80200   ldr.w      r0, [r4, #2]
+00079278 1721       movs       r1, #0x17
+0007927a a6f86e10   strh.w     r1, [r6, #0x6e]
+0007927e 3067       str        r0, [r6, #0x70]
+00079280 a948       ldr        r0, [pc, #0x2a4] ; [0x79528]=0x20001d48
+00079282 44f11df8   bl         #0x1bd2c0
+00079286 c6f86a00   str.w      r0, [r6, #0x6a]
+0007928a 5046       mov        r0, sl
+0007928c 01f000f8   bl         #0x7a290
+00079290 b0f1011f   cmp.w      r0, #0x10001
+00079294 00f29f80   bhi.w      #0x793d6
+00079298 4ba8       add        r0, sp, #0x12c
+0007929a c3f732fd   bl         #0x3cd02
+0007929e 9de0       b          #0x793dc
+
+## 0x793d6..0x79410: Read LEu32 descriptor, LEu16 length and body; generic descriptor routing
+sha256 e008d7a8eb91ef6a0d801766f0e8b60a5b44c393f350cd5f7d78f9eedbb4b251
+000793d6 4ba8       add        r0, sp, #0x12c
+000793d8 c3f7b0fc   bl         #0x3cd3c
+000793dc 4bae       add        r6, sp, #0x12c
+000793de 0446       mov        r4, r0
+000793e0 55f1dcfe   bl         #0x1cf19c
+000793e4 55f1a0fc   bl         #0x1ced28
+000793e8 8046       mov        r8, r0
+000793ea 3046       mov        r0, r6
+000793ec 2a46       mov        r2, r5
+000793ee 4146       mov        r1, r8
+000793f0 c3f713fc   bl         #0x3cc1a
+000793f4 069e       ldr        r6, [sp, #0x18]
+000793f6 082c       cmp        r4, #8
+000793f8 0ad0       beq        #0x79410
+000793fa b4f5001f   cmp.w      r4, #0x200000
+000793fe 47d0       beq        #0x79490
+00079400 b4f5007f   cmp.w      r4, #0x200
+00079404 4ed0       beq        #0x794a4
+00079406 b4f5806f   cmp.w      r4, #0x400
+0007940a 44d0       beq        #0x79496
+0007940c 102c       cmp        r4, #0x10
+0007940e 63d1       bne        #0x794d8
+
+## 0x794d8..0x794ec: Invoke generic custom-message callback slot 0x48
+sha256 c782705bc46026060cc08fd652a0e3ae01b76067186ae741e1e9ba17eec631a6
+000794d8 3068       ldr        r0, [r6]
+000794da 866c       ldr        r6, [r0, #0x48]
+000794dc 002e       cmp        r6, #0
+000794de 56d0       beq        #0x7958e
+000794e0 5046       mov        r0, sl
+000794e2 2146       mov        r1, r4
+000794e4 2a46       mov        r2, r5
+000794e6 4346       mov        r3, r8
+000794e8 b047       blx        r6
+000794ea 50e0       b          #0x7958e
+
+## 0xe2ab8..0xe2abc: Install custom-message callback in slot 0x48
+sha256 c80c4c23e337e5f6d7cd929df7be0a219802178acd044bd028f5e5810caf011c
+000e2ab8 3d49       ldr        r1, [pc, #0xf4] ; [0xe2bb0]=0xe3069
+000e2aba 8164       str        r1, [r0, #0x48]
+
+## 0xe3068..0xe30b2: Copy custom body and queue owned-message worker
+sha256 7f2630b6ed2d4049ad4b3bfa5aba6df211a33522b6b04297d0efc0fbb527228c
+000e3068 10b3       cbz        r0, #0xe30b0
+000e306a b0b5       push       {r4, r5, r7, lr}
+000e306c 02af       add        r7, sp, #8
+000e306e 86b0       sub        sp, #0x18
+000e3070 1546       mov        r5, r2
+000e3072 0022       movs       r2, #0
+000e3074 0391       str        r1, [sp, #0xc]
+000e3076 8188       ldrh       r1, [r0, #4]
+000e3078 0068       ldr        r0, [r0]
+000e307a 1c46       mov        r4, r3
+000e307c 0592       str        r2, [sp, #0x14]
+000e307e adf81220   strh.w     r2, [sp, #0x12]
+000e3082 adf81050   strh.w     r5, [sp, #0x10]
+000e3086 adf80a20   strh.w     r2, [sp, #0xa]
+000e308a adf80810   strh.w     r1, [sp, #8]
+000e308e 0190       str        r0, [sp, #4]
+000e3090 3bb1       cbz        r3, #0xe30a2
+000e3092 2846       mov        r0, r5
+000e3094 f5f7cefa   bl         #0xd8634
+000e3098 2146       mov        r1, r4
+000e309a 2a46       mov        r2, r5
+000e309c 0590       str        r0, [sp, #0x14]
+000e309e 36f759f9   bl         #0x19354
+000e30a2 01a8       add        r0, sp, #4
+000e30a4 0349       ldr        r1, [pc, #0xc] ; [0xe30b4]=0xe46fd
+000e30a6 baf733fc   bl         #0x9d910
+000e30aa 06b0       add        sp, #0x18
+000e30ac bde8b040   pop.w      {r4, r5, r7, lr}
+000e30b0 7047       bx         lr
+
+## 0x16e014..0x16e020: Register OBC callback for descriptor bit 0x20000
+sha256 42af65e6b509092a61ae498b8a46d55400b53736baf8beddf5ecc82864bc3c82
+0016e014 6b48       ldr        r0, [pc, #0x1ac] ; [0x16e1c4]=0xb3975
+0016e016 4ff40031   mov.w      r1, #0x20000
+0016e01a 0022       movs       r2, #0
+0016e01c 29f7a0fb   bl         #0x97760
+
+## 0x97760..0x97782: Register up to ten descriptor callbacks
+sha256 fa68c3e96076ae975be10faa8f1501e6c62adeb7022735ae66cc86f33c194fd1
+00097760 70b5       push       {r4, r5, r6, lr}
+00097762 0346       mov        r3, r0
+00097764 0748       ldr        r0, [pc, #0x1c] ; [0x97784]=0x80000001
+00097766 5bb1       cbz        r3, #0x97780
+00097768 074c       ldr        r4, [pc, #0x1c] ; [0x97788]=0x20114088
+0009776a 94f84b50   ldrb.w     r5, [r4, #0x4b]
+0009776e 092d       cmp        r5, #9
+00097770 84bf       itt        hi
+00097772 0d30       addhi      r0, #0xd
+00097774 70bd       pophi      {r4, r5, r6, pc}
+00097776 054e       ldr        r6, [pc, #0x14] ; [0x9778c]=0x20060df0
+00097778 37f1c2f8   bl         #0x1ce900
+0009777c 84f84b30   strb.w     r3, [r4, #0x4b]
+00097780 70bd       pop        {r4, r5, r6, pc}
+
+## 0x1ce900..0x1ce916: Append callback, descriptor mask and context table entry
+sha256 5c20f42b89d447b4b9e6837b9634457e9bfc667d94480ae4b40e96cd31e2b845
+001ce900 05eb4500   add.w      r0, r5, r5, lsl #1
+001ce904 46f82030   str.w      r3, [r6, r0, lsl #2]
+001ce908 06eb8000   add.w      r0, r6, r0, lsl #2
+001ce90c 6b1c       adds       r3, r5, #1
+001ce90e 8260       str        r2, [r0, #8]
+001ce910 4160       str        r1, [r0, #4]
+001ce912 0020       movs       r0, #0
+001ce914 7047       bx         lr
+
+## 0xe46fc..0xe4762: Dispatch owned custom message to every intersecting descriptor mask
+sha256 8ae9f8467d774c3fcbd312e4f1bb0e9db1373764a7f60b5fe133dd3d2d28f5e1
+000e46fc f0b5       push       {r4, r5, r6, r7, lr}
+000e46fe 03af       add        r7, sp, #0xc
+000e4700 2de9e00f   push.w     {r5, r6, r7, r8, sb, sl, fp}
+000e4704 8246       mov        sl, r0
+000e4706 1748       ldr        r0, [pc, #0x5c] ; [0xe4764]=0x20060df0
+000e4708 0024       movs       r4, #0
+000e470a 061d       adds       r6, r0, #4
+000e470c 1648       ldr        r0, [pc, #0x58] ; [0xe4768]=0x20114088
+000e470e daf808b0   ldr.w      fp, [sl, #8]
+000e4712 daf81080   ldr.w      r8, [sl, #0x10]
+000e4716 baf80c90   ldrh.w     sb, [sl, #0xc]
+000e471a 0290       str        r0, [sp, #8]
+000e471c 90f84b00   ldrb.w     r0, [r0, #0x4b]
+000e4720 8442       cmp        r4, r0
+000e4722 13d2       bhs        #0xe474c
+000e4724 3168       ldr        r1, [r6]
+000e4726 11ea0b0f   tst.w      r1, fp
+000e472a 0cd0       beq        #0xe4746
+000e472c 56f8045c   ldr        r5, [r6, #-0x4]
+000e4730 4db1       cbz        r5, #0xe4746
+000e4732 7068       ldr        r0, [r6, #4]
+000e4734 5946       mov        r1, fp
+000e4736 4a46       mov        r2, sb
+000e4738 4346       mov        r3, r8
+000e473a 0090       str        r0, [sp]
+000e473c 5046       mov        r0, sl
+000e473e a847       blx        r5
+000e4740 0298       ldr        r0, [sp, #8]
+000e4742 90f84b00   ldrb.w     r0, [r0, #0x4b]
+000e4746 0c36       adds       r6, #0xc
+000e4748 0134       adds       r4, #1
+000e474a e9e7       b          #0xe4720
+000e474c daf81000   ldr.w      r0, [sl, #0x10]
+000e4750 0028       cmp        r0, #0
+000e4752 bde80e0f   pop.w      {r1, r2, r3, r8, sb, sl, fp}
+000e4756 14bf       ite        ne
+000e4758 bde8f040   popne.w    {r4, r5, r6, r7, lr}
+000e475c f0bd       popeq      {r4, r5, r6, r7, pc}
+000e475e bcf0e9bd   b.w        #0x1a1334
+
+## 0xb3974..0xb39a6: OBC custom callback accepts prefix 1 only
+sha256 9858e35a7ca49491462da81f805190a1ed47612e807813a1f5d7e7c405795533
+000b3974 b0b5       push       {r4, r5, r7, lr}
+000b3976 02af       add        r7, sp, #8
+000b3978 1978       ldrb       r1, [r3]
+000b397a 0546       mov        r5, r0
+000b397c 0a48       ldr        r0, [pc, #0x28] ; [0xb39a8]=0x458da0c
+000b397e 0129       cmp        r1, #1
+000b3980 0cd1       bne        #0xb399c
+000b3982 1c46       mov        r4, r3
+000b3984 2bf052ff   bl         #0xdf82c
+000b3988 a888       ldrh       r0, [r5, #4]
+000b398a 0849       ldr        r1, [pc, #0x20] ; [0xb39ac]=0x20115098
+000b398c 0882       strh       r0, [r1, #0x10]
+000b398e 2868       ldr        r0, [r5]
+000b3990 c860       str        r0, [r1, #0xc]
+000b3992 601c       adds       r0, r4, #1
+000b3994 bde8b040   pop.w      {r4, r5, r7, lr}
+000b3998 00f00ab8   b.w        #0xb39b0
+000b399c 0130       adds       r0, #1
+000b399e bde8b040   pop.w      {r4, r5, r7, lr}
+000b39a2 2bf043bf   b.w        #0xdf82c
+
+## 0xb39b0..0xb39da: Role-gated LEu64 body read, peer forward and local token update
+sha256 78b6691b836a0f3320fdb2e56d3281a5d76861383a5ccdec303e4c5f2cf9542b
+000b39b0 b0b5       push       {r4, r5, r7, lr}
+000b39b2 02af       add        r7, sp, #8
+000b39b4 19f12dfd   bl         #0x1cd412
+000b39b8 70b1       cbz        r0, #0xb39d8
+000b39ba 0848       ldr        r0, [pc, #0x20] ; [0xb39dc]=0x458da0b
+000b39bc 2568       ldr        r5, [r4]
+000b39be 6468       ldr        r4, [r4, #4]
+000b39c0 2bf034ff   bl         #0xdf82c
+000b39c4 2846       mov        r0, r5
+000b39c6 2146       mov        r1, r4
+000b39c8 00f00af8   bl         #0xb39e0
+000b39cc 2846       mov        r0, r5
+000b39ce 2146       mov        r1, r4
+000b39d0 bde8b040   pop.w      {r4, r5, r7, lr}
+000b39d4 fff7babe   b.w        #0xb374c
+000b39d8 b0bd       pop        {r4, r5, r7, pc}
+
+## 0x1cd412..0x1cd418: Preserve body pointer and tail-call external role gate
+sha256 15a0c61675850cfae1fce8199e85bb268f43dca5a47a01793036bdd260cbdf70
+001cd412 0446       mov        r4, r0
+001cd414 0ff78cbf   b.w        #0xdd330
+
+## 0xb39e0..0xb3a52: Peer forwarding path uses eight-byte body and event 0xD9
+sha256 e1da3f0320e54479546f5b13f07433483f03e3386e1b340e33a6b6280158c993
+000b39e0 f0b5       push       {r4, r5, r6, r7, lr}
+000b39e2 03af       add        r7, sp, #0xc
+000b39e4 4df804bd   str        fp, [sp, #-0x4]!
+000b39e8 88b0       sub        sp, #0x20
+000b39ea 1a4e       ldr        r6, [pc, #0x68] ; [0xb3a54]=0x558da06
+000b39ec 0d46       mov        r5, r1
+000b39ee 19f110fd   bl         #0x1cd412
+000b39f2 08b9       cbnz       r0, #0xb39f8
+000b39f4 1cf1d5fa   bl         #0x1cffa2
+000b39f8 29f0d2fc   bl         #0xdd3a0
+000b39fc 08b3       cbz        r0, #0xb3a42
+000b39fe 2046       mov        r0, r4
+000b3a00 2946       mov        r1, r5
+000b3a02 15f17efe   bl         #0x1c9702
+000b3a06 0146       mov        r1, r0
+000b3a08 1348       ldr        r0, [pc, #0x4c] ; [0xb3a58]=0x1458da07
+000b3a0a 2bf00fff   bl         #0xdf82c
+000b3a0e 6846       mov        r0, sp
+000b3a10 ff21       movs       r1, #0xff
+000b3a12 0822       movs       r2, #8
+000b3a14 65f72cfd   bl         #0x19470
+000b3a18 cde90045   strd       r4, r5, [sp]
+000b3a1c 29f0c0fc   bl         #0xdd3a0
+000b3a20 68b1       cbz        r0, #0xb3a3e
+000b3a22 02ac       add        r4, sp, #8
+000b3a24 0821       movs       r1, #8
+000b3a26 1cf1fbfa   bl         #0x1d0020
+000b3a2a dde90023   ldrd       r2, r3, [sp]
+000b3a2e 0546       mov        r5, r0
+000b3a30 2046       mov        r0, r4
+000b3a32 89f7aafa   bl         #0x3cf8a
+000b3a36 d920       movs       r0, #0xd9
+000b3a38 2946       mov        r1, r5
+000b3a3a 1ff121ff   bl         #0x1d3880
+000b3a3e 16f11fbe   b.w        #0x1ca680
+000b3a42 b01c       adds       r0, r6, #2
+000b3a44 08b0       add        sp, #0x20
+000b3a46 5df804bb   ldr        fp, [sp], #4
+000b3a4a bde8f040   pop.w      {r4, r5, r6, r7, lr}
+000b3a4e 2bf0edbe   b.w        #0xdf82c
+
+## 0xb374c..0xb383e: Clamp duration, clear cancellation indication, establish deadline or clear token
+sha256 e0bf40dadaa451a6af62a4cc580b43351d831dd826544377f389d4d5e28e3e8a
+000b374c f0b5       push       {r4, r5, r6, r7, lr}
+000b374e 03af       add        r7, sp, #0xc
+000b3750 2de9800f   push.w     {r7, r8, sb, sl, fp}
+000b3754 19f1a4f9   bl         #0x1ccaa0
+000b3758 8a46       mov        sl, r1
+000b375a 8346       mov        fp, r0
+000b375c 0024       movs       r4, #0
+000b375e 66f7d3fe   bl         #0x1a508
+000b3762 0146       mov        r1, r0
+000b3764 3648       ldr        r0, [pc, #0xd8] ; [0xb3840]=0x1458da03
+000b3766 8046       mov        r8, r0
+000b3768 1ff1a3fe   bl         #0x1d34b2
+000b376c 394e       ldr        r6, [pc, #0xe4] ; [0xb3854]=0x20116908
+000b376e 354d       ldr        r5, [pc, #0xd4] ; [0xb3844]=0x5265c00
+000b3770 b5eb0b00   subs.w     r0, r5, fp
+000b3774 316c       ldr        r1, [r6, #0x40]
+000b3776 d6f84490   ldr.w      sb, [r6, #0x44]
+000b377a 74eb0a00   sbcs.w     r0, r4, sl
+000b377e 0091       str        r1, [sp]
+000b3780 05d2       bhs        #0xb378e
+000b3782 3149       ldr        r1, [pc, #0xc4] ; [0xb3848]=0x15180
+000b3784 20f151f9   bl         #0x1d3a2a
+000b3788 306c       ldr        r0, [r6, #0x40]
+000b378a 716c       ldr        r1, [r6, #0x44]
+000b378c 03e0       b          #0xb3796
+000b378e 0846       mov        r0, r1
+000b3790 4946       mov        r1, sb
+000b3792 5d46       mov        r5, fp
+000b3794 5446       mov        r4, sl
+000b3796 5bea0a02   orrs.w     r2, fp, sl
+000b379a 3563       str        r5, [r6, #0x30]
+000b379c b563       str        r5, [r6, #0x38]
+000b379e 7463       str        r4, [r6, #0x34]
+000b37a0 f463       str        r4, [r6, #0x3c]
+000b37a2 07d1       bne        #0xb37b4
+000b37a4 50ea0103   orrs.w     r3, r0, r1
+000b37a8 04d0       beq        #0xb37b4
+000b37aa 2b48       ldr        r0, [pc, #0xac] ; [0xb3858]=0x20114088
+000b37ac 0121       movs       r1, #1
+000b37ae 80f85f10   strb.w     r1, [r0, #0x5f]
+000b37b2 2ae0       b          #0xb380a
+000b37b4 40ea0b00   orr.w      r0, r0, fp
+000b37b8 41ea0a01   orr.w      r1, r1, sl
+000b37bc 0843       orrs       r0, r1
+000b37be 24d0       beq        #0xb380a
+000b37c0 0021       movs       r1, #0
+000b37c2 2548       ldr        r0, [pc, #0x94] ; [0xb3858]=0x20114088
+000b37c4 80f85f10   strb.w     r1, [r0, #0x5f]
+000b37c8 fab1       cbz        r2, #0xb380a
+000b37ca fff793ff   bl         #0xb36f4
+000b37ce 0346       mov        r3, r0
+000b37d0 0843       orrs       r0, r1
+000b37d2 17d0       beq        #0xb3804
+000b37d4 306b       ldr        r0, [r6, #0x30]
+000b37d6 0a46       mov        r2, r1
+000b37d8 716b       ldr        r1, [r6, #0x34]
+000b37da 1b18       adds       r3, r3, r0
+000b37dc 3364       str        r3, [r6, #0x40]
+000b37de 4a41       adcs       r2, r1
+000b37e0 7264       str        r2, [r6, #0x44]
+000b37e2 009a       ldr        r2, [sp]
+000b37e4 52ea0902   orrs.w     r2, r2, sb
+000b37e8 21d1       bne        #0xb382e
+000b37ea 184a       ldr        r2, [pc, #0x60] ; [0xb384c]=0x36ee80
+000b37ec 1df1e6ff   bl         #0x1d17bc
+000b37f0 1a49       ldr        r1, [pc, #0x68] ; [0xb385c]=0x23017c
+000b37f2 c0b2       uxtb       r0, r0
+000b37f4 092c       cmp        r4, #9
+000b37f6 0ed0       beq        #0xb3816
+000b37f8 0a5d       ldrb       r2, [r1, r4]
+000b37fa 0134       adds       r4, #1
+000b37fc 8242       cmp        r2, r0
+000b37fe f9d3       blo        #0xb37f4
+000b3800 601e       subs       r0, r4, #1
+000b3802 09e0       b          #0xb3818
+000b3804 1248       ldr        r0, [pc, #0x48] ; [0xb3850]=0x558da0a
+000b3806 2cf011f8   bl         #0xdf82c
+000b380a bde8080f   pop.w      {r3, r8, sb, sl, fp}
+000b380e bde8f040   pop.w      {r4, r5, r6, r7, lr}
+000b3812 00f027b8   b.w        #0xb3864
+000b3816 0920       movs       r0, #9
+000b3818 0828       cmp        r0, #8
+000b381a 28bf       it         hs
+000b381c 0820       movhs      r0, #8
+000b381e 1049       ldr        r1, [pc, #0x40] ; [0xb3860]=0x20118b78
+000b3820 31f81020   ldrh.w     r2, [r1, r0, lsl #1]
+000b3824 0132       adds       r2, #1
+000b3826 21f81020   strh.w     r2, [r1, r0, lsl #1]
+000b382a fff70dff   bl         #0xb3648
+000b382e fef7abf9   bl         #0xb1b88
+000b3832 bde8080f   pop.w      {r3, r8, sb, sl, fp}
+000b3836 bde8f040   pop.w      {r4, r5, r6, r7, lr}
+000b383a 00f029b8   b.w        #0xb3890
+
+## 0xb3864..0xb3886: Clear all 24 token bytes and persist
+sha256 c96de808e7bcd35fe94219a2eb3fca65551b4b39ccdf62823d23cd21830ae432
+000b3864 80b5       push       {r7, lr}
+000b3866 6f46       mov        r7, sp
+000b3868 0748       ldr        r0, [pc, #0x1c] ; [0xb3888]=0x458da13
+000b386a 2bf0dfff   bl         #0xdf82c
+000b386e 0748       ldr        r0, [pc, #0x1c] ; [0xb388c]=0x20116908
+000b3870 0021       movs       r1, #0
+000b3872 4164       str        r1, [r0, #0x44]
+000b3874 0164       str        r1, [r0, #0x40]
+000b3876 c163       str        r1, [r0, #0x3c]
+000b3878 8163       str        r1, [r0, #0x38]
+000b387a 4163       str        r1, [r0, #0x34]
+000b387c 0163       str        r1, [r0, #0x30]
+000b387e bde88040   pop.w      {r7, lr}
+000b3882 00f005b8   b.w        #0xb3890
+
+## 0xb3890..0xb38ba: Persist 24-byte token under obctknv
+sha256 62427caf89f11c3c3362c5362dc61e75c232c1ca924e7e688e9d82eed9b40130
+000b3890 80b5       push       {r7, lr}
+000b3892 6f46       mov        r7, sp
+000b3894 0a48       ldr        r0, [pc, #0x28] ; [0xb38c0]=0x20116908
+000b3896 1821       movs       r1, #0x18
+000b3898 00f13002   add.w      r2, r0, #0x30
+000b389c 0948       ldr        r0, [pc, #0x24] ; [0xb38c4]=0x24fd28
+000b389e 74f7d9f9   bl         #0x27c54
+000b38a2 0649       ldr        r1, [pc, #0x18] ; [0xb38bc]=0x558da04
+000b38a4 0028       cmp        r0, #0
+000b38a6 04bf       itt        eq
+000b38a8 4df60521   movweq     r1, #0xda05
+000b38ac c0f25841   movteq     r1, #0x458
+000b38b0 0846       mov        r0, r1
+000b38b2 bde88040   pop.w      {r7, lr}
+000b38b6 2bf0b9bf   b.w        #0xdf82c
+
+## 0xb36f4..0xb3744: OBC millisecond clock with ordinary UTC microsecond fallback
+sha256 439b43e4d41c5514d8479e2c0087683b10f5a702032c6ee0013d85a4441f7bd7
+000b36f4 f0b5       push       {r4, r5, r6, r7, lr}
+000b36f6 03af       add        r7, sp, #0xc
+000b36f8 4df804bd   str        fp, [sp, #-0x4]!
+000b36fc 124c       ldr        r4, [pc, #0x48] ; [0xb3748]=0x20115208
+000b36fe 206d       ldr        r0, [r4, #0x50]
+000b3700 616d       ldr        r1, [r4, #0x54]
+000b3702 0843       orrs       r0, r1
+000b3704 18d0       beq        #0xb3738
+000b3706 25f0effb   bl         #0xd8ee8
+000b370a 216d       ldr        r1, [r4, #0x50]
+000b370c 0023       movs       r3, #0
+000b370e 626d       ldr        r2, [r4, #0x54]
+000b3710 401a       subs       r0, r0, r1
+000b3712 73eb0200   sbcs.w     r0, r3, r2
+000b3716 02d2       bhs        #0xb371e
+000b3718 0a48       ldr        r0, [pc, #0x28] ; [0xb3744]=0x558da01
+000b371a 2cf087f8   bl         #0xdf82c
+000b371e a56d       ldr        r5, [r4, #0x58]
+000b3720 e66d       ldr        r6, [r4, #0x5c]
+000b3722 25f0e1fb   bl         #0xd8ee8
+000b3726 216d       ldr        r1, [r4, #0x50]
+000b3728 626d       ldr        r2, [r4, #0x54]
+000b372a 691a       subs       r1, r5, r1
+000b372c 66eb0202   sbc.w      r2, r6, r2
+000b3730 4018       adds       r0, r0, r1
+000b3732 42f10001   adc        r1, r2, #0
+000b3736 03e0       b          #0xb3740
+000b3738 25f010fa   bl         #0xd8b5c
+000b373c 16f121fc   bl         #0x1c9f82
+000b3740 20f1bdb8   b.w        #0x1d38be
+
+## 0x1c9f82..0x1c9f8c: UTC microseconds divided by 1000
+sha256 deefb819ec6981239b88efc0507c252318b25839ee421a08d433f93e7d04a523
+001c9f82 4ff47a72   mov.w      r2, #0x3e8
+001c9f86 0023       movs       r3, #0
+001c9f88 50f6beba   b.w        #0x1a508
+
+## 0x3cd02..0x3cd10: LEu16 body-length reader
+sha256 b94e610beaa5b13e9650a471b289523c0231790171d554a9af2a0cb3c5c93f5a
+0003cd02 e0b5       push       {r5, r6, r7, lr}
+0003cd04 02af       add        r7, sp, #8
+0003cd06 92f19bfd   bl         #0x1cf840
+0003cd0a 37f8020c   ldrh       r0, [r7, #-0x2]
+0003cd0e 8cbd       pop        {r2, r3, r7, pc}
+
+## 0x1cf840..0x1cf84e: Copy two bytes for native little-endian u16 read
+sha256 5c18be4ad1413fdae25d03a6bcdee3e967a81bed1033e01038fcbb87b54c8a92
+001cf840 0021       movs       r1, #0
+001cf842 0222       movs       r2, #2
+001cf844 27f8021c   strh       r1, [r7, #-0x2]
+001cf848 b91e       subs       r1, r7, #2
+001cf84a 6df6e6b9   b.w        #0x3cc1a
+
+## 0x3cd3c..0x3cd50: LEu32 descriptor reader
+sha256 15a4824e059b20e7d29d12f57e52fa332e3a96e794407364d4a47c944759a5d6
+0003cd3c e0b5       push       {r5, r6, r7, lr}
+0003cd3e 02af       add        r7, sp, #8
+0003cd40 0021       movs       r1, #0
+0003cd42 0422       movs       r2, #4
+0003cd44 0191       str        r1, [sp, #4]
+0003cd46 01a9       add        r1, sp, #4
+0003cd48 fff767ff   bl         #0x3cc1a
+0003cd4c 0198       ldr        r0, [sp, #4]
+0003cd4e 8cbd       pop        {r2, r3, r7, pc}
+
+## 0x1cf19c..0x1cf1a2: Invoke u16 reader using saved stream pointer
+sha256 72b8aeb311a8843aaf6aaefa242ae76ee6b4b9fdee0cc5651cbb8315166fe004
+001cf19c 3046       mov        r0, r6
+001cf19e 6df6b0bd   b.w        #0x3cd02
+
+## 0x1ced28..0x1ced2e: Preserve parsed body length and allocate body buffer
+sha256 584e20d8736492f03717d98104f4849b2dbb84c56530552a665491ca92e54a47
+001ced28 0546       mov        r5, r0
+001ced2a 6df6d1b9   b.w        #0x3c0d0
+
+## Exact literal words
+0xe2bb0: u32 0xe3069; Thumb custom-message wrapper
+0xe30b4: u32 0xe46fd; Thumb owned-message worker
+0x16e1c4: u32 0xb3975; Thumb OBC callback
+0x9778c: u32 0x20060df0; Custom-message callback table
+0xe4764: u32 0x20060df0; Worker uses the same callback table
+0xe4768: u32 0x20114088; Global callback count at +0x4b and cancellation byte at +0x5f
+0xb3844: u32 0x5265c00; Maximum OBC token duration in milliseconds, 24 hours
+0xb3854: u32 0x20116908; Token state base; 24-byte token at +0x30
+0xb3858: u32 0x20114088; Cancellation/status indication at +0x5f
+0xb38c4: u32 0x24fd28; Pointer to obctknv NVRAM key
+0x24fd28: b'obctknv\x00'; Persisted OBC token key

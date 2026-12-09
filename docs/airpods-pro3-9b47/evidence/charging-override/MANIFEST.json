@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "scope": "Publish only the listed files plus this manifest. Excludes firmware and host binaries, raw captures, full decompilations, dependencies, and scratch preparation helpers. No device requests were sent.",
+  "files": [
+    {
+      "path": "README.md",
+      "size": 2639,
+      "sha256": "98a521a3db99508f9f6961a40186819fba9de612554b618fad716a3f2be82740"
+    },
+    {
+      "path": "capture/FINDINGS.md",
+      "size": 1318,
+      "sha256": "2144bfa9d97459e497b6cee11498d0066790ce3673c2b309e2c8fe5a9e7775fb"
+    },
+    {
+      "path": "capture/calendar-evidence.json",
+      "size": 592,
+      "sha256": "bfd94892f469d861f8cdbd1f3ea70d19bfbe98c16b08f430d8c219f14cf8109f"
+    },
+    {
+      "path": "capture/verify_clock_capture.py",
+      "size": 2857,
+      "sha256": "8a09ab9fa4212df977ffbc7e310b1c9b4ceba9074547b20fd6a3472c5c6fca0e"
+    },
+    {
+      "path": "clock/FINDINGS.md",
+      "size": 7253,
+      "sha256": "2eac36762b334e7e2a070bc63c5029cfc2ed6de7063ba479df0f62c9600ce98a"
+    },
+    {
+      "path": "clock/bounded-proof.txt",
+      "size": 18461,
+      "sha256": "81c939feaaa787f2a4d9f52aed10cb7ecfaae4769d21c4fa167ddcdd92c2f1ca"
+    },
+    {
+      "path": "clock/extract_clock_proof.py",
+      "size": 4592,
+      "sha256": "c1e95401ef04e58fcfb3c9c4a56fcbd008ad1708ceec5e56f48efabf2e873526"
+    },
+    {
+      "path": "clock/proof-spec.json",
+      "size": 5136,
+      "sha256": "cc683c8667a6280c66df54aa9ec282689f57508044aea72709f04a150c247e26"
+    },
+    {
+      "path": "clock/replay-results.json",
+      "size": 5679,
+      "sha256": "2ff18bad6ed5a04ae2d53d217fb622eb4167e6c4093d8cda71ca6278c6405ccf"
+    },
+    {
+      "path": "clock/replay_clock_window.py",
+      "size": 10198,
+      "sha256": "182f1093088dc0b132ee5bae4d91ee059e63565dd07bb541ef670822c5652cb0"
+    },
+    {
+      "path": "host/FINDINGS.md",
+      "size": 11079,
+      "sha256": "888e75360968aa514dff2c732a0c77f9efe2a2bf7a219f16dd3c73c069af32bc"
+    },
+    {
+      "path": "host/bounded-proof.txt",
+      "size": 22308,
+      "sha256": "df50c4f641cf064f1f115f2c298f7d8a21620d771c707f1d4c0f6ba579e37728"
+    },
+    {
+      "path": "host/proof-spec.json",
+      "size": 13694,
+      "sha256": "75d9423c735bb3df7e05c351d331e2479a3d5237070ca179f1e48812158aeae9"
+    },
+    {
+      "path": "host/public-source-manifest.json",
+      "size": 2990,
+      "sha256": "1b4e38e2c1da277b54c6964654614b7f7dd4c15011f6106f3256b79accd455e7"
+    },
+    {
+      "path": "host/verification.json",
+      "size": 20036,
+      "sha256": "b53f024c15f4c6d25cf6367b90acde995a33e33f503449a85454c273015351fb"
+    },
+    {
+      "path": "host/verify_host.py",
+      "size": 7215,
+      "sha256": "a6e606fa8747ff956bc520d4f2581b8d6386bfe1482aeb66d27ecbd0709ab689"
+    },
+    {
+      "path": "obc/FINDINGS.md",
+      "size": 10264,
+      "sha256": "71435e497f9ef46954f2537f589e14a93ac0f078a6c6103d458ee9a61fa50431"
+    },
+    {
+      "path": "obc/bounded-proof.txt",
+      "size": 21845,
+      "sha256": "b4027b472b4e0ea164b2d6f66e62e62b839997059614a6f70b931eb0bd1403f1"
+    },
+    {
+      "path": "obc/extract_obc_proof.py",
+      "size": 5640,
+      "sha256": "c80ae5d4d925f2a1491ad6bf9f86969cfb51805ff55001d65302613d05b6f156"
+    },
+    {
+      "path": "obc/proof-spec.json",
+      "size": 6746,
+      "sha256": "4c17867ad4a02697940842778d6289e26b233051d46db579902535d74c3feef1"
+    },
+    {
+      "path": "obc/replay-results.json",
+      "size": 8844,
+      "sha256": "114fb919650edf17e0b811227ab2346ed21f251075e4160df7bfe9017afd8c4f"
+    },
+    {
+      "path": "obc/replay_obc.py",
+      "size": 10918,
+      "sha256": "29bab8b4452bd5fdba536b5c5e4cc3f1a5185efa6a436f8817d7cb2524be74e0"
+    },
+    {
+      "path": "obc-host/FINDINGS.md",
+      "size": 3832,
+      "sha256": "7ecd088e83ccdce3372c26a62288f91f2242113e60dcbbc5255717f2cc8f2f36"
+    },
+    {
+      "path": "obc-host/source-spec.json",
+      "size": 4944,
+      "sha256": "827c4de9b16e8febc621e0e892c13f731da2c6ae71782a6e0d2c25ca283c5b1b"
+    },
+    {
+      "path": "obc-host/verification.json",
+      "size": 5717,
+      "sha256": "eb8d047aa799453f5c0391ace15dfb5151874a3ab230b7a9c0eeac199afa5b59"
+    },
+    {
+      "path": "obc-host/verify_sources.py",
+      "size": 1977,
+      "sha256": "ec290b86a12cf65e8a98439844f4c9c018403cd9bf99d7acacb4618c143e53cb"
+    },
+    {
+      "path": "offline_plan.py",
+      "size": 5968,
+      "sha256": "659a3158d5ef7436270254111bec16f5e772bbd85772b2174f84848d1df8abf6"
+    },
+    {
+      "path": "policy/FINDINGS.md",
+      "size": 14190,
+      "sha256": "7d5e8cef41ee53ee628eec850f78c813e6e91e5ab39f04f9d61d7a54f7a30bd0"
+    },
+    {
+      "path": "policy/bounded-proof.txt",
+      "size": 78847,
+      "sha256": "4ff24b3c29a22cf6cc07b71f05eb3d730db35ab5f637012b0b01c29e9a7bf679"
+    },
+    {
+      "path": "policy/case-policy-replay.json",
+      "size": 33020,
+      "sha256": "23ea70430bd4a7b739af53a028b598ea5d9ca284b778a0565680913242478d5e"
+    },
+    {
+      "path": "policy/proof-spec.json",
+      "size": 14986,
+      "sha256": "c56d47364cbfb120ec1d56a4b1571218c404b5acd179720ee45c74fc5c9ede09"
+    },
+    {
+      "path": "policy/replay_charge_policy.py",
+      "size": 14171,
+      "sha256": "b3805e2f9005a8d50405797b2165172914a5f38d434907cbef23f529901d8b9f"
+    },
+    {
+      "path": "policy/verification.json",
+      "size": 782,
+      "sha256": "556b8aebea9d116ea51f907dfe092ad5314c7766503ce57ff47c09b5d2c40513"
+    },
+    {
+      "path": "policy/verify_policy.py",
+      "size": 5491,
+      "sha256": "3a8507abc0c96c8c070bfc92f1acbc6380256179e685c7bb6955fb0ab8d71b68"
+    }
+  ]
+}

@@ -10,8 +10,14 @@ several features that an older feature inventory describes as missing.
 The strongest new feature is a general delegated-stem-action owner, with camera
 remote as a consumer. Two smaller correctness improvements are more complete
 charging-state handling and immediate handling of logical service closure.
-The temporary charging override is a useful research lead whose clock and
-physical effect still need confirmation.
+The [temporary charging override follow-up](charging-override.md) subsequently
+resolved the host writer, Unix clock and firmware charge-target effect.
+Physical charging validation remains outstanding.
+
+This page retains the original app audit at the pinned commit above. Camera
+control, custom stem actions and charging-status improvements have since shipped
+in the pixel220–223 builds; the historical implementation gaps below should not
+be read as an inventory of the current APK.
 
 ## Recommended implementation order
 
@@ -22,7 +28,7 @@ physical effect still need confirmation.
 | 3 | General delegated stem actions | Extend customization beyond the existing assistant/hold support to custom clicks and an explicit Do nothing action | Six wire mask bits and native-action bypass are traced; context, multipoint and both-bud behavior must be handled together; swipe replacement needs separate validation |
 | 4 | Camera shutter / record toggle | Reuse the delegated-action owner while a supported camera is active | Foreground detection and dormant UI exist; the Android shutter action and complete session flow are absent |
 | 5 | Retain and display native audio-quality telemetry | Give audio debugging actual PLC/GAP counters when the target record arrives | Transport and schema are documented; the current MTIC reader drops unknown content, and no target audio row has been observed on Android |
-| Research | Temporary DEOC-off window | Potential timed charging-policy override without a permanent preference change | Parser, storage and window consumer are traced; epoch, host writer and physical charging effect remain unresolved |
+| Research | Temporary full-charge request | Timed charging-policy override while preserving the normal preference | Follow-up resolves the Unix clock, host writer and two-policy 100% target; a physical charge trial remains outstanding |
 
 The order favors small lifecycle and reporting fixes before introducing another
 owner of gesture controls. It is an engineering recommendation, not a measured
@@ -241,22 +247,29 @@ row has been obtained from Android. An archive/parser can be implemented now;
 the dashboard must report "no matching record observed" rather than fabricate
 zero errors or label host receive jitter as acoustic latency.
 
-## 6. Temporary DEOC-off window: promising but still experimental
+## 6. Temporary full-charge request: protocol resolved, device trial pending
 
-Opcode `0x59` reaches a real 9B47 parser rather than only a named host string.
-The supported inner subtype is 1 with two little-endian 64-bit values. The
-parser validates ordering and nonzero duration after division by 3600, stores
-a per-peer window under persistent key `deocOff`, and a time-window consumer
-reaches a branch that clears a charging-policy flag while the window applies.
+The subsequent [charging-override investigation](charging-override.md) identifies
+the Apple `0x59` writer and establishes that its two u64 little-endian values
+are Unix-second start/end timestamps. AACP `0x1B` initializes the UTC clock.
+The receiver stores a whole-hour interval under `deocOff`; the normal `0x3B`
+preference stays enabled.
 
-This makes a temporary charging-policy override a credible next experiment.
-The firmware trace does not establish the time epoch, a verified host writer,
-the complete physical charge-policy effect, or a successful "charge to 100%
-now" action. Keep those claims open. The read-only status improvement above
-is independently useful and does not depend on resolving the override.
+The actual firmware case-target routine requests 100% in a controlled replay
+with an active DEOC exception and no remaining OBC prediction. If an OBC
+prediction is present, it can still request 80%. The compatible second operation
+is custom selector `0x20000`, version `01`, followed by eight zero bytes, which
+clears the current prediction without changing the saved DEOC preference.
+The newer prefix-2 OBC state messages found in Apple host code are ignored by
+this exact 9B47 callback.
 
-Exact framing, parser/storage checks and unresolved semantics:
-[charging proof](evidence/implementation-opportunities/case/FINDINGS.md).
+The exception expires by time; the reviewed charge-completion and undock paths
+retain it. This supports a temporary full-charge action, but does not yet prove
+exactly-one-charge behavior or an observed charge to 100% on physical AirPods.
+The candidate device trial, packet planner and reproducible instruction replays
+are in the [new evidence package](evidence/charging-override/README.md).
+The [original charging proof](evidence/implementation-opportunities/case/FINDINGS.md)
+remains the historical baseline.
 
 ## Features excluded from the new-feature shortlist
 
@@ -272,11 +285,11 @@ also remain open leads. No reviewed value mapping in this research establishes
 a "Studio" or "Voice Isolation" selector. A control name alone is insufficient
 for a new microphone-mode setting.
 
-All new findings here come from static firmware/host analysis and source review.
-The companion verifiers check bounded bytes, pointers, layouts and source
-identity. This publication changes protocol documentation and evidence; it
-does not claim a new APK, phone-side experiment or complete hardware validation
-of the proposed features.
+The original findings came from static firmware/host analysis and source review.
+The charging follow-up also executes bounded, unmodified firmware instructions
+with explicit external stubs. The companion verifiers check bounded bytes,
+pointers, layouts and source identity. These documentation publications do not
+by themselves establish physical charging behavior or release a new APK.
 
 [^camera-api]: Apple, [Enhancing your camera experience with capture controls, WWDC25 session 253](https://developer.apple.com/videos/play/wwdc2025/253/), AirPods remote-capture chapter. Consulted 9 December 2026.
 [^camera-settings]: Apple, [Use AirPods with supported camera apps on iPhone or iPad](https://support.apple.com/guide/airpods/use-airpods-with-camera-apps-dev8e2a2ba2e/27/web/27), camera-remote setup and temporary control suppression. Consulted 9 December 2026.

@@ -15,6 +15,7 @@ This directory contains a compact, redacted reference for the [capture findings]
 | [Audio transport evidence](audio-transport/README.md) | Installed MTIC producer/layout, iOS AACP/UARP/XPC bridge, eighteen reconstructed Mac telemetry transfers, provider peer gate, legacy logging controls and gated controller tunnel. |
 | [Audio enablement evidence](audio-enablement/README.md) | Remote SDP source/vendor chain, stream-teardown quality snapshot, logger initialization/queue state, MTIC solicitation and capture ordering, and existing app retention boundaries. |
 | [Implementation-opportunity evidence](implementation-opportunities/README.md) | Gesture mask/ownership and native-dispatch bypass, camera raw-event/XPC boundary, battery charging reasons and temporary DEOC window, plus the current logical-close receive gap. |
+| [Temporary charging evidence](charging-override/README.md) | Apple inner writer and Unix clock, 9B47 DEOC/OBC handlers, actual policy replay retaining the enabled preference, expiry and constructed per-key cancellation; physical charging still untested. |
 
 The [audio runtime reference](../audio-runtime.md) extends the earlier static
 findings with four separate proof bundles: [receiver](audio/receiver/FINDINGS.md),

@@ -1,0 +1,414 @@
+{
+  "schema": 1,
+  "title": "Charging override host: Unix clock, DEOC event sender and opaque custom-message transport",
+  "sources": {
+    "ios_bluetoothd": {
+      "label": "iOS 27.0.1 (24A446) bluetoothd",
+      "size": 13058800,
+      "sha256": "5b90a9cb1f1b79cbc195476f0eeaecf2c9ffb47a7591465d8952693767cbf377"
+    },
+    "ios_mobilebluetooth": {
+      "label": "iOS 27.0.1 (24A446) MobileBluetooth",
+      "size": 466248,
+      "sha256": "820a87870bca384a1321c728aa46323f2b3af019e01a697fd17250ef39d63941"
+    }
+  },
+  "regions": [
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x100567e94",
+      "end_vm": "0x100567ea4",
+      "offset": "0x567e94",
+      "length": 16,
+      "sha256": "039c24cca9401f47b049a864a1ba2422f72773726173b8b742dd0e4ee8135ab0",
+      "label": "Timestamp sender calls gettimeofday with timeval output and null timezone"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x100567ebc",
+      "end_vm": "0x100567f78",
+      "offset": "0x567ebc",
+      "length": 188,
+      "sha256": "84dda58defbaf4ea770ce0d105cec128d03095f5673655f8f9dd2f8a318f875f",
+      "label": "Timeval seconds/microseconds feed the UNIX log and u32 timestamp structure"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x10056803c",
+      "end_vm": "0x100568050",
+      "offset": "0x56803c",
+      "length": 20,
+      "sha256": "f31691bcbf5463c51d4c2322694aa62fb4dc35bf34aaf58b6fc664d36fcc1561",
+      "label": "Timestamp structure passes into per-device dispatcher"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x10040bd8c",
+      "end_vm": "0x10040bdb8",
+      "offset": "0x40bd8c",
+      "length": 44,
+      "sha256": "4d69b8c3c6088d331e1b1eb96f97fc6457d98e05d166510b2ce396311cad957a",
+      "label": "Timestamp dispatcher uses the installed object and virtual slot 0x60"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x10042969c",
+      "end_vm": "0x1004296bc",
+      "offset": "0x42969c",
+      "length": 32,
+      "sha256": "cb71d46897119baa833cb34b5de8675d6e6f6340bc86e94b5974e1b5aa7e33ab",
+      "label": "Constructor installs vtable 0x100ba2720 in per-device object +0x300"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x10042b448",
+      "end_vm": "0x10042b460",
+      "offset": "0x42b448",
+      "length": 24,
+      "sha256": "9b30695424eb91f7227fb30b65763269dd7f5b0c242a2feb3c12ec1ddc5957bc",
+      "label": "Timestamp virtual callback forwards the structure to opcode 0x1B builder"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x100262740",
+      "end_vm": "0x100262834",
+      "offset": "0x262740",
+      "length": 244,
+      "sha256": "fc2fe494e5454f26fb05363eb56f7960122e921bf455f47eee04d78a70a48fad",
+      "label": "Opcode 0x1B builder emits u32 LE seconds and microseconds plus u16 text length"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x1008f8584",
+      "end_vm": "0x1008f8594",
+      "offset": "0x8f8584",
+      "length": 16,
+      "sha256": "0397f7fa38fb2d4cb4b2238e05c7e080a13228804a53cc429f886955c3e30285",
+      "label": "gettimeofday authenticated import stub"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x10022c414",
+      "end_vm": "0x10022c468",
+      "offset": "0x22c414",
+      "length": 84,
+      "sha256": "586d5c5a26ee3dba070714f6945a6c680e9ea3aa27e79eb6286a9bd6b0b6d3f8",
+      "label": "Audio-accessory event sender retains supplied NSData and reads its length"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x10022c4ec",
+      "end_vm": "0x10022c518",
+      "offset": "0x22c4ec",
+      "length": 44,
+      "sha256": "b1ebdbdfd2d6e565bb9d2483d48ce99b38c9796b352c72709fbf5dc4d3749c00",
+      "label": "Audio-accessory event dispatch uses type minus two"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x10022c6a4",
+      "end_vm": "0x10022c6dc",
+      "offset": "0x22c6a4",
+      "length": 56,
+      "sha256": "547de8667dc15ffd18570137d30b1c11c8d387cdc8f2d468f625ed5ef219c3e1",
+      "label": "Event type 12 forwards supplied NSData bytes and length to DEOC wrapper"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x100416f18",
+      "end_vm": "0x100416f34",
+      "offset": "0x416f18",
+      "length": 28,
+      "sha256": "a6d999460ee34f775d09e158460977c87b373713be781da1da1c99e4cb606614",
+      "label": "DEOC wrapper passes original payload and length to opcode 0x59 serializer"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x1002646fc",
+      "end_vm": "0x100264798",
+      "offset": "0x2646fc",
+      "length": 156,
+      "sha256": "a096868a42f0953ac309acb4807d9e9f65f30d9c275778f5abce24dd3e801b4e",
+      "label": "Opcode 0x59 serializer emits opcode, u16 payload length and opaque body"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x10074d6a8",
+      "end_vm": "0x10074d710",
+      "offset": "0x74d6a8",
+      "length": 104,
+      "sha256": "818453acc939fb4648f5a67c21e10e863de8222376e0b8f011f23cf8beef1907",
+      "label": "MobileBluetooth custom-message XPC handler reads manager, device, client type and data"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x10074d72c",
+      "end_vm": "0x10074d748",
+      "offset": "0x74d72c",
+      "length": 28,
+      "sha256": "0ab1cde302cf87dd1d4759bd95b43ebdcae0df490ae050c14eeeff9855883cc4",
+      "label": "Custom-message XPC handler forwards unchanged client type, data and size"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x1005c4784",
+      "end_vm": "0x1005c4798",
+      "offset": "0x5c4784",
+      "length": 20,
+      "sha256": "34a38bafb30100f09340cca5406c59cb62a45398e5833513dc874274b50755c4",
+      "label": "Legacy accessory manager retains custom-message arguments"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x1005c4910",
+      "end_vm": "0x1005c492c",
+      "offset": "0x5c4910",
+      "length": 28,
+      "sha256": "20b13ad1741cbf6d4c437df23476cef6167d1fc7682c92b377adefb442a0d03b",
+      "label": "Accessory manager forwards client type unchanged into shared custom-message dispatcher"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x100408710",
+      "end_vm": "0x100408724",
+      "offset": "0x408710",
+      "length": 20,
+      "sha256": "151ef60f31867d435bcd24a122c093c3f8f49bd42d9f40648404bff9554c58fa",
+      "label": "Shared custom-message dispatcher retains client type, length and payload"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x10040879c",
+      "end_vm": "0x1004087cc",
+      "offset": "0x40879c",
+      "length": 48,
+      "sha256": "61f6a3a750489d4e474ecc35e5416c118c9fc8fc31ad5c2bfafd0d4fea552684",
+      "label": "Custom-message dispatcher invokes installed virtual slot 0x10"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x1001b54bc",
+      "end_vm": "0x1001b54cc",
+      "offset": "0x1b54bc",
+      "length": 16,
+      "sha256": "24a23f451e1821149d459f4a14ebf14d04d786a2b1d4e159c34025fbc787a8d9",
+      "label": "Custom-message callback retains client type, length and payload"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x1001b54fc",
+      "end_vm": "0x1001b5510",
+      "offset": "0x1b54fc",
+      "length": 20,
+      "sha256": "eeb5024c70160886095b94224256ce9470d00ba14aa4e178b4dd47e9ec16b4b8",
+      "label": "Custom-message callback forwards original client type to opcode 0x17 builder"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x100262564",
+      "end_vm": "0x1002625a4",
+      "offset": "0x262564",
+      "length": 64,
+      "sha256": "5e53bd1a3bba48c04c4bc76fbbfcfe7d7bdc2e480081c12737a77d6dec07d7a9",
+      "label": "Opcode 0x17 header size is selected by peer protocol version"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x1002625b8",
+      "end_vm": "0x100262600",
+      "offset": "0x2625b8",
+      "length": 72,
+      "sha256": "0ab08429f155075af0527778455063cb8fb43107cb29bcd14c42dac61311c981",
+      "label": "Opcode 0x17 and legacy 16-bit client-type header branch"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x100262610",
+      "end_vm": "0x10026269c",
+      "offset": "0x262610",
+      "length": 140,
+      "sha256": "78928418155a529a54e5c60c625357b92da7c09396f0a2894002b470ef364ad2",
+      "label": "Modern opcode 0x17 header writes full u32 LE client type, u16 length and opaque body"
+    },
+    {
+      "source": "ios_mobilebluetooth",
+      "vm": "0x1dff50358",
+      "end_vm": "0x1dff5036c",
+      "offset": "0xc358",
+      "length": 20,
+      "sha256": "febbe3c4b1c960c2f44040fdf7d3068c33fe28d05f293b6ed0ec8ff8f1379d2b",
+      "label": "BTAccessoryManagerSendCustomMessage retains five arguments"
+    },
+    {
+      "source": "ios_mobilebluetooth",
+      "vm": "0x1dff503c0",
+      "end_vm": "0x1dff50410",
+      "offset": "0xc3c0",
+      "length": 80,
+      "sha256": "a69352b7e7680ae1de82189a18687f9a243e48d39eb375953b8e8b9d59e2bc51",
+      "label": "MobileBluetooth forwards original client type as XPC uint and payload as XPC data"
+    },
+    {
+      "source": "ios_mobilebluetooth",
+      "vm": "0x1dff50470",
+      "end_vm": "0x1dff50488",
+      "offset": "0xc470",
+      "length": 24,
+      "sha256": "5371aa4073ec5ea14a4b89ff41664c1d2b88e7a72678b5fb01e4dbb633c14eff",
+      "label": "MobileBluetooth sends AccessorySendCustomMessage XPC request"
+    }
+  ],
+  "strings": [
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x100add3fb",
+      "offset": "0xadd3fb",
+      "text": "sendTimestamp: Sending UNIX Epoch Time (seconds %ld, useconds %u) to %{public}@",
+      "label": "Timestamp log explicitly names UNIX Epoch Time"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x100a95c54",
+      "offset": "0xa95c54",
+      "text": "sendAudioAccessoryEventMessage:eventType:device:error:",
+      "label": "Audio-accessory event sender Objective-C selector"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x100a8d0c8",
+      "offset": "0xa8d0c8",
+      "text": "bytes",
+      "label": "NSData bytes selector"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x100a928ed",
+      "offset": "0xa928ed",
+      "text": "length",
+      "label": "NSData length selector"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x100a69458",
+      "offset": "0xa69458",
+      "text": "kCBMsgArgAccessoryManagerID",
+      "label": "Accessory manager XPC argument key"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x100a50bfb",
+      "offset": "0xa50bfb",
+      "text": "kCBMsgArgBTDevice",
+      "label": "Bluetooth device XPC argument key"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x100a6a301",
+      "offset": "0xa6a301",
+      "text": "kCBMsgArgClientType",
+      "label": "Custom-message client type XPC argument key"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "vm": "0x100a50a4f",
+      "offset": "0xa50a4f",
+      "text": "kCBMsgArgData",
+      "label": "Custom-message data XPC argument key"
+    },
+    {
+      "source": "ios_mobilebluetooth",
+      "vm": "0x1dff79af3",
+      "offset": "0x35af3",
+      "text": "kCBMsgArgAccessoryManagerID",
+      "label": "Accessory manager XPC argument key"
+    },
+    {
+      "source": "ios_mobilebluetooth",
+      "vm": "0x1dff79be9",
+      "offset": "0x35be9",
+      "text": "kCBMsgArgBTDevice",
+      "label": "Bluetooth device XPC argument key"
+    },
+    {
+      "source": "ios_mobilebluetooth",
+      "vm": "0x1dff7a316",
+      "offset": "0x36316",
+      "text": "kCBMsgArgClientType",
+      "label": "Custom-message client type XPC argument key"
+    },
+    {
+      "source": "ios_mobilebluetooth",
+      "vm": "0x1dff7a32a",
+      "offset": "0x3632a",
+      "text": "kCBMsgArgData",
+      "label": "Custom-message data XPC argument key"
+    },
+    {
+      "source": "ios_mobilebluetooth",
+      "vm": "0x1dff7a338",
+      "offset": "0x36338",
+      "text": "kCBMsgIdAccessorySendCustomMessageMsg",
+      "label": "Custom-message XPC method key"
+    }
+  ],
+  "words": [
+    {
+      "source": "ios_bluetoothd",
+      "offset": "0x1ca42c",
+      "width": 4,
+      "value": "0x198",
+      "label": "Event type 12 jump-table relative destination"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "offset": "0x91a7e0",
+      "width": 4,
+      "value": "0x2f2938",
+      "label": "Relative selector slot for audio-accessory event sender"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "offset": "0x91a7e8",
+      "width": 4,
+      "value": "0xff911c0c",
+      "label": "Relative method implementation for audio-accessory event sender"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "offset": "0xc0d118",
+      "width": 8,
+      "value": "0x8000000a95c54",
+      "label": "Chained selector pointer for audio-accessory event sender"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "offset": "0xc0a6f0",
+      "width": 8,
+      "value": "0x8000000a8d0c8",
+      "label": "Chained selector pointer for NSData bytes"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "offset": "0xc0c108",
+      "width": 8,
+      "value": "0x8000000a928ed",
+      "label": "Chained selector pointer for NSData length"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "offset": "0xba2730",
+      "width": 8,
+      "value": "0x8009bbfd001b54a0",
+      "label": "Authenticated custom-message callback in vtable slot 0x10"
+    },
+    {
+      "source": "ios_bluetoothd",
+      "offset": "0xba2780",
+      "width": 8,
+      "value": "0x8009ca1d0042b380",
+      "label": "Authenticated timestamp callback in vtable slot 0x60"
+    }
+  ],
+  "public_sources": "public-source-manifest.json",
+  "scope": "Exact static identities and instruction anchors. Public iOS 26.1 decompilation is separately qualified; no device commands or physical charging observations."
+}

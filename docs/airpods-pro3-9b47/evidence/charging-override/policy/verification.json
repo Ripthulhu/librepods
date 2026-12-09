@@ -1,0 +1,38 @@
+{
+  "source": {
+    "image": "AirPods Pro 3 9B47 rkof.bin",
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+    "size": 2546848
+  },
+  "capstone_version": "5.0.7",
+  "status": "PASS",
+  "verified_regions": 40,
+  "verified_literals": 18,
+  "verified_direct_calls": 25,
+  "syntactic_direct_reference_sets": {
+    "0xb34d8": [
+      "0xb28fe",
+      "0xb3356",
+      "0xb337c",
+      "0x172690"
+    ],
+    "0xb329c": [
+      "0xb2ba2",
+      "0x181f6e"
+    ],
+    "0xb2b88": [
+      "0x1717ae",
+      "0x172696"
+    ],
+    "0xb1b78": [
+      "0xe9456",
+      "0x16a534",
+      "0x16b05c"
+    ],
+    "0xb2c0c": [
+      "0x967e4",
+      "0x172810"
+    ]
+  },
+  "scope": "Pinned static evidence; indirect calls and physical charging are not validated"
+}

@@ -32,7 +32,7 @@ delivery as well as before the ordinary-message guard.
 | Opcode | Message | Reference |
 | --- | --- | --- |
 | `0x0001`, `0x0002` | Capabilities request and report | [Connection state and parsing](../android/PROTOCOL.md#connection-state-and-parsing) |
-| `0x0003`, `0x0004` | Battery request and report | [Captured battery format](AAP%20Definitions.md#battery), [5/6 DEOC/OBC mapping and current parser gap](airpods-pro3-9b47/evidence/implementation-opportunities/case/FINDINGS.md) |
+| `0x0003`, `0x0004` | Battery request and report | [Captured battery format](AAP%20Definitions.md#battery), [5/6 DEOC/OBC mapping](airpods-pro3-9b47/evidence/implementation-opportunities/case/FINDINGS.md); status-6 support was implemented in pixel220 |
 | `0x0005`, `0x0006` | Ear-detection request and report | [Captured ear-detection format](AAP%20Definitions.md#ear-detection) |
 | `0x0007`, `0x0008` | Primary-bud role request and report | [Primary bud and handover](../android/PROTOCOL.md#primary-bud-and-coordinated-handover) |
 | `0x0009` | Control command | [Command identifiers and payloads](control_commands.md) |
@@ -40,10 +40,10 @@ delivery as well as before the ordinary-message guard.
 | `0x000F` | Request notifications | [Captured subscription packets](AAP%20Definitions.md#requesting-notifications) |
 | `0x0010`, `0x0011` | Smart-routing relay and response | [Relay validation](../android/PROTOCOL.md#connection-state-and-parsing) |
 | `0x0014` | Connection-priority list | Android opcode enum |
-| `0x0017` | RTBuddy/debug multiplex: WX/RemoteHID, legacy logging and a gated controller tunnel | [Sensor framing](../android/SENSOR-PROTOCOL.md), [9B47 stem input](airpods-pro3-9b47/stem-input.md), [IED diagnostics](airpods-pro3-9b47/ied-diagnostics.md), [separate logging/tunnel selectors](airpods-pro3-9b47/audio-transport.md) |
+| `0x0017` | RTBuddy/debug multiplex: WX/RemoteHID, OBC, legacy logging and a gated controller tunnel | [Sensor framing](../android/SENSOR-PROTOCOL.md), [9B47 stem input](airpods-pro3-9b47/stem-input.md), [OBC selector 0x20000 and prefix-1 token](airpods-pro3-9b47/evidence/charging-override/obc/FINDINGS.md), [IED diagnostics](airpods-pro3-9b47/ied-diagnostics.md), [separate logging/tunnel selectors](airpods-pro3-9b47/audio-transport.md) |
 | `0x0019` | Classified stem action: press, hold or swipe | [Press and Hold](../android/PROTOCOL.md#press-and-hold), [captured action mapping](airpods-pro3-9b47/stem-input.md), [delegation and native-action bypass](airpods-pro3-9b47/evidence/implementation-opportunities/gestures/FINDINGS.md) |
 | `0x001A` | Rename device | [Device name](../android/PROTOCOL.md#device-name) |
-| `0x001B` | Host timestamp | [Host clock and sensors](../android/PROTOCOL.md#host-clock-and-sensors) |
+| `0x001B` | Host timestamp | [Host clock and sensors](../android/PROTOCOL.md#host-clock-and-sensors), [Unix clock used by temporary charging windows](airpods-pro3-9b47/evidence/charging-override/clock/FINDINGS.md) |
 | `0x001D` | Accessory information | [Device information](device-info.md) |
 | `0x0022`, `0x0023` | Case information request and report | Android opcode enum |
 | `0x0024` | Host device information | [Host identity experiments](../android/PROTOCOL.md#host-identity-experiments) |
@@ -58,7 +58,7 @@ delivery as well as before the ordinary-message guard.
 | `0x0050` | Performance statistics (`PERF_STATS`) | [iOS connection/boot/A2DP/SCO setup records; 9B47 incoming default case, no established PLC getter](airpods-pro3-9b47/audio-transport.md#6-controller-diagnostics-and-perf_stats-remain-separate) |
 | `0x0053` | Headphone Accommodations | [Preset and readback behavior](../android/PROTOCOL.md#headphone-accommodations) |
 | `0x0058` | Microphone stream | [Call audio and microphone routing](../android/HQ-COMMUNICATION.md), [9B47 native AMP body and batching](airpods-pro3-9b47/audio-runtime.md) |
-| `0x0059` | Dynamic End of Charge message | [Length-prefixed framing, subtype-1 persistent time window and unresolved clock/effect](airpods-pro3-9b47/evidence/implementation-opportunities/case/FINDINGS.md#2-message-0x59-carries-a-persistent-deoc-window) |
+| `0x0059` | Dynamic End of Charge message | [Unix-seconds temporary window, independent OBC clear, retained preference and expiry](airpods-pro3-9b47/charging-override.md); offline firmware policy replay, physical charging test pending |
 | `0x0063` | Custom EQ | Android opcode enum |
 
 AACP capability entry `0x23` inside the `0x0002` response maps to Apple's

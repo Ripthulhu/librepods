@@ -1,5 +1,13 @@
 # Case and charging feature research
 
+**Historical baseline:** this pass audited commit `12c7de6`. Status-6 decoding
+and distinct charging labels subsequently shipped in pixel220. The
+[temporary full-charge follow-up](../../charging-override/README.md)
+resolves the host payload, Unix clock and two-policy firmware effect with
+bounded instruction replay. The original findings and evidence below remain
+as the record of what was known at this pass; physical charging validation is
+still outstanding.
+
 ## Result and priority
 
 Two useful gaps survive comparison with the current Android app:

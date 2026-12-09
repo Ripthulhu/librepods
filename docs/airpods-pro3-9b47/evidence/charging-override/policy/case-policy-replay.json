@@ -1,0 +1,1268 @@
+{
+  "source": {
+    "image": "AirPods Pro 3 9B47 rkof.bin",
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+    "size": 2546848
+  },
+  "unicorn_version": "2.1.4",
+  "scope": "Bounded actual Thumb function replay; no device or physical charging validation",
+  "raw_case_inputs": {
+    "current": 0,
+    "previous": 0,
+    "third_argument": 0
+  },
+  "memory_fixture": "RAM starts zero, then explicitly seeded local policy, records and OBC token fields; no host connection is synthesized",
+  "external_stubs": {
+    "0xdf82c": "diagnostic logger",
+    "0xdf86c": "diagnostic logger",
+    "0xb21d8": "learned algorithm diagnostic dump",
+    "0xb1918": "case-state diagnostic dump",
+    "0xb18f0": "publish computed case state",
+    "0xb18b8": "case timer side effect",
+    "0xb3648": "persist metrics",
+    "0xb3890": "persist OBC token state",
+    "0x1d16a0": "hardware timer cancellation",
+    "0xb2744": "persist normal DEOC preference and metrics",
+    "0x2f0100": "fake persistence vtable entry for deocOff collection",
+    "0x29008": "format peer key for diagnostics",
+    "0x20d84": "format insertion index for diagnostics",
+    "0x27468": "append diagnostic string",
+    "0xd8e00": "schedule normal-preference timer",
+    "0x2f0200": "fake hardware vtable session callback",
+    "0x1d27f8": "publish runtime session latch to hardware"
+  },
+  "controlled_providers": {
+    "0xd8ba8": "controlled current seconds",
+    "0xb36f4": "controlled OBC clock (64-bit milliseconds)",
+    "0x1ccc58": "hardware status query, controlled zero",
+    "0x1cc88e": "hardware status query, controlled zero",
+    "0x1d3800": "ordinary-preference peer-send eligibility, controlled false",
+    "0xd9098": "ordinary-preference timer pending query, controlled false",
+    "0xd8ee8": "controlled elapsed-time clock for session metrics",
+    "0x8d040": "environmental metrics input, controlled 300"
+  },
+  "verified_case_count": 19,
+  "cases": [
+    {
+      "case": "window_False_obc_0",
+      "input": {
+        "active_window": false,
+        "obc_ms": 0
+      },
+      "result": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 0,
+        "records": [],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ],
+        "returned_target_byte": 80,
+        "returned_duration_ms": 0,
+        "effective_deoc": 1,
+        "scheduled_deoc": 0,
+        "obc_present": 0
+      },
+      "replay": {
+        "instructions": 936,
+        "controlled_calls": {
+          "0xb36f4": 2,
+          "0xdf82c": 17,
+          "0xb3890": 2,
+          "0xb21d8": 1,
+          "0xd8ba8": 2,
+          "0x1ccc58": 1,
+          "0x1cc88e": 1,
+          "0xdf86c": 1,
+          "0xb18b8": 1,
+          "0xb18f0": 1,
+          "0xb1918": 1
+        },
+        "record_persistence_calls": []
+      }
+    },
+    {
+      "case": "window_False_obc_10800000",
+      "input": {
+        "active_window": false,
+        "obc_ms": 10800000
+      },
+      "result": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 0,
+        "records": [],
+        "obc_fields": [
+          10800000,
+          10800000,
+          1010800000
+        ],
+        "returned_target_byte": 80,
+        "returned_duration_ms": 0,
+        "effective_deoc": 1,
+        "scheduled_deoc": 0,
+        "obc_present": 1
+      },
+      "replay": {
+        "instructions": 901,
+        "controlled_calls": {
+          "0xb36f4": 2,
+          "0xb21d8": 1,
+          "0xd8ba8": 2,
+          "0xdf82c": 13,
+          "0x1ccc58": 1,
+          "0x1cc88e": 1,
+          "0xdf86c": 1,
+          "0xb18b8": 1,
+          "0xb18f0": 1,
+          "0xb1918": 1
+        },
+        "record_persistence_calls": []
+      }
+    },
+    {
+      "case": "window_True_obc_0",
+      "input": {
+        "active_window": true,
+        "obc_ms": 0
+      },
+      "result": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 1,
+        "records": [
+          {
+            "key_hex": "616263",
+            "start": 1796825540,
+            "hours": 8
+          }
+        ],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ],
+        "returned_target_byte": 100,
+        "returned_duration_ms": 0,
+        "effective_deoc": 0,
+        "scheduled_deoc": 0,
+        "obc_present": 0
+      },
+      "replay": {
+        "instructions": 960,
+        "controlled_calls": {
+          "0xb36f4": 2,
+          "0xdf82c": 18,
+          "0xb3890": 2,
+          "0xb21d8": 1,
+          "0xd8ba8": 2,
+          "0xdf86c": 2,
+          "0x1ccc58": 1,
+          "0x1cc88e": 1,
+          "0xb18b8": 1,
+          "0xb18f0": 1,
+          "0xb1918": 1
+        },
+        "record_persistence_calls": []
+      }
+    },
+    {
+      "case": "window_True_obc_10800000",
+      "input": {
+        "active_window": true,
+        "obc_ms": 10800000
+      },
+      "result": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 1,
+        "records": [
+          {
+            "key_hex": "616263",
+            "start": 1796825540,
+            "hours": 8
+          }
+        ],
+        "obc_fields": [
+          10800000,
+          10800000,
+          1010800000
+        ],
+        "returned_target_byte": 80,
+        "returned_duration_ms": 10800000,
+        "effective_deoc": 0,
+        "scheduled_deoc": 0,
+        "obc_present": 1
+      },
+      "replay": {
+        "instructions": 929,
+        "controlled_calls": {
+          "0xb36f4": 2,
+          "0xb21d8": 1,
+          "0xd8ba8": 2,
+          "0xdf86c": 2,
+          "0xdf82c": 14,
+          "0x1ccc58": 1,
+          "0x1cc88e": 1,
+          "0xb18b8": 1,
+          "0xb18f0": 1,
+          "0xb1918": 1
+        },
+        "record_persistence_calls": []
+      }
+    },
+    {
+      "case": "one_second_before_start",
+      "input": {
+        "now": 1796825539,
+        "start": 1796825540,
+        "end": 1796854340
+      },
+      "result": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 1,
+        "records": [
+          {
+            "key_hex": "616263",
+            "start": 1796825540,
+            "hours": 8
+          }
+        ],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ],
+        "returned_target_byte": 100,
+        "returned_duration_ms": 0,
+        "effective_deoc": 0,
+        "scheduled_deoc": 0,
+        "obc_present": 0
+      },
+      "replay": {
+        "instructions": 988,
+        "controlled_calls": {
+          "0xb36f4": 2,
+          "0xdf82c": 18,
+          "0xb3890": 2,
+          "0xb21d8": 1,
+          "0xd8ba8": 2,
+          "0xdf86c": 2,
+          "0x1ccc58": 1,
+          "0x1cc88e": 1,
+          "0xb18b8": 1,
+          "0xb18f0": 1,
+          "0xb1918": 1
+        },
+        "record_persistence_calls": []
+      }
+    },
+    {
+      "case": "one_hour_before_start",
+      "input": {
+        "now": 1796821940,
+        "start": 1796825540,
+        "end": 1796854340
+      },
+      "result": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 1,
+        "records": [
+          {
+            "key_hex": "616263",
+            "start": 1796825540,
+            "hours": 8
+          }
+        ],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ],
+        "returned_target_byte": 80,
+        "returned_duration_ms": 0,
+        "effective_deoc": 1,
+        "scheduled_deoc": 0,
+        "obc_present": 0
+      },
+      "replay": {
+        "instructions": 986,
+        "controlled_calls": {
+          "0xb36f4": 2,
+          "0xdf82c": 17,
+          "0xb3890": 2,
+          "0xb21d8": 1,
+          "0xd8ba8": 2,
+          "0xdf86c": 2,
+          "0x1ccc58": 1,
+          "0x1cc88e": 1,
+          "0xb18b8": 1,
+          "0xb18f0": 1,
+          "0xb1918": 1
+        },
+        "record_persistence_calls": []
+      }
+    },
+    {
+      "case": "end_inclusive",
+      "input": {
+        "now": 1796854340,
+        "start": 1796825540,
+        "end": 1796854340
+      },
+      "result": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 1,
+        "records": [
+          {
+            "key_hex": "616263",
+            "start": 1796825540,
+            "hours": 8
+          }
+        ],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ],
+        "returned_target_byte": 100,
+        "returned_duration_ms": 0,
+        "effective_deoc": 0,
+        "scheduled_deoc": 0,
+        "obc_present": 0
+      },
+      "replay": {
+        "instructions": 960,
+        "controlled_calls": {
+          "0xb36f4": 2,
+          "0xdf82c": 18,
+          "0xb3890": 2,
+          "0xb21d8": 1,
+          "0xd8ba8": 2,
+          "0xdf86c": 2,
+          "0x1ccc58": 1,
+          "0x1cc88e": 1,
+          "0xb18b8": 1,
+          "0xb18f0": 1,
+          "0xb1918": 1
+        },
+        "record_persistence_calls": []
+      }
+    },
+    {
+      "case": "expired_one_second",
+      "input": {
+        "now": 1796854341,
+        "start": 1796825540,
+        "end": 1796854340
+      },
+      "result": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 0,
+        "records": [],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ],
+        "returned_target_byte": 80,
+        "returned_duration_ms": 0,
+        "effective_deoc": 1,
+        "scheduled_deoc": 0,
+        "obc_present": 0
+      },
+      "replay": {
+        "instructions": 1088,
+        "controlled_calls": {
+          "0xb36f4": 2,
+          "0xdf82c": 19,
+          "0xb3890": 2,
+          "0xb21d8": 1,
+          "0xd8ba8": 2,
+          "0xdf86c": 2,
+          "0x2f0100": 1,
+          "0xb2744": 1,
+          "0x1ccc58": 1,
+          "0x1cc88e": 1,
+          "0xb18b8": 1,
+          "0xb18f0": 1,
+          "0xb1918": 1
+        },
+        "record_persistence_calls": [
+          {
+            "kind": "deocOff",
+            "bytes": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "case": "actual_obc_clear_then_case_requery",
+      "before": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 1,
+        "records": [
+          {
+            "key_hex": "616263",
+            "start": 1796825540,
+            "hours": 8
+          }
+        ],
+        "obc_fields": [
+          10800000,
+          10800000,
+          1010800000
+        ],
+        "returned_target_byte": 80,
+        "returned_duration_ms": 10800000,
+        "effective_deoc": 0,
+        "scheduled_deoc": 0,
+        "obc_present": 1
+      },
+      "result": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 1,
+        "records": [
+          {
+            "key_hex": "616263",
+            "start": 1796825540,
+            "hours": 8
+          }
+        ],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ],
+        "returned_target_byte": 100,
+        "returned_duration_ms": 0,
+        "effective_deoc": 0,
+        "scheduled_deoc": 0,
+        "obc_present": 0
+      },
+      "replay": {
+        "instructions": 1905,
+        "controlled_calls": {
+          "0xb36f4": 4,
+          "0xb21d8": 2,
+          "0xd8ba8": 4,
+          "0xdf86c": 4,
+          "0xdf82c": 33,
+          "0x1ccc58": 2,
+          "0x1cc88e": 2,
+          "0xb18b8": 2,
+          "0xb18f0": 2,
+          "0xb1918": 2,
+          "0xb3890": 3
+        },
+        "record_persistence_calls": []
+      }
+    },
+    {
+      "case": "repeat_0x3b_enabled_does_not_cancel",
+      "before": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 1,
+        "records": [
+          {
+            "key_hex": "616263",
+            "start": 1796825540,
+            "hours": 8
+          }
+        ],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ]
+      },
+      "result": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 1,
+        "records": [
+          {
+            "key_hex": "616263",
+            "start": 1796825540,
+            "hours": 8
+          }
+        ],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ],
+        "returned_target_byte": 100,
+        "returned_duration_ms": 0,
+        "effective_deoc": 0,
+        "scheduled_deoc": 0,
+        "obc_present": 0
+      },
+      "replay": {
+        "instructions": 1037,
+        "controlled_calls": {
+          "0xdf82c": 19,
+          "0x1d3800": 1,
+          "0xd9098": 1,
+          "0xd8e00": 1,
+          "0xb2744": 2,
+          "0xd8ba8": 3,
+          "0xb36f4": 2,
+          "0xb3890": 2,
+          "0xb21d8": 1,
+          "0xdf86c": 2,
+          "0x1ccc58": 1,
+          "0x1cc88e": 1,
+          "0xb18b8": 1,
+          "0xb18f0": 1,
+          "0xb1918": 1
+        },
+        "record_persistence_calls": []
+      }
+    },
+    {
+      "case": "session_action_CHARGED_retains_window",
+      "before": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 1,
+        "records": [
+          {
+            "key_hex": "616263",
+            "start": 1796825540,
+            "hours": 8
+          }
+        ],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ]
+      },
+      "after_actual_action": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 1,
+        "records": [
+          {
+            "key_hex": "616263",
+            "start": 1796825540,
+            "hours": 8
+          }
+        ],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ]
+      },
+      "result": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 1,
+        "records": [
+          {
+            "key_hex": "616263",
+            "start": 1796825540,
+            "hours": 8
+          }
+        ],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ],
+        "returned_target_byte": 100,
+        "returned_duration_ms": 0,
+        "effective_deoc": 0,
+        "scheduled_deoc": 0,
+        "obc_present": 0
+      },
+      "replay": {
+        "instructions": 1080,
+        "controlled_calls": {
+          "0xd8ee8": 1,
+          "0xdf82c": 20,
+          "0x8d040": 1,
+          "0xb3648": 1,
+          "0x1d16a0": 1,
+          "0x2f0200": 1,
+          "0xb18f0": 2,
+          "0xdf86c": 3,
+          "0xb36f4": 2,
+          "0xb3890": 2,
+          "0xb21d8": 1,
+          "0xd8ba8": 2,
+          "0x1ccc58": 1,
+          "0x1cc88e": 1,
+          "0xb18b8": 1,
+          "0xb1918": 1
+        },
+        "record_persistence_calls": []
+      }
+    },
+    {
+      "case": "session_action_UNDOCK_retains_window",
+      "before": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 1,
+        "records": [
+          {
+            "key_hex": "616263",
+            "start": 1796825540,
+            "hours": 8
+          }
+        ],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ]
+      },
+      "after_actual_action": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 1,
+        "records": [
+          {
+            "key_hex": "616263",
+            "start": 1796825540,
+            "hours": 8
+          }
+        ],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ]
+      },
+      "result": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 1,
+        "records": [
+          {
+            "key_hex": "616263",
+            "start": 1796825540,
+            "hours": 8
+          }
+        ],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ],
+        "returned_target_byte": 100,
+        "returned_duration_ms": 0,
+        "effective_deoc": 0,
+        "scheduled_deoc": 0,
+        "obc_present": 0
+      },
+      "replay": {
+        "instructions": 1024,
+        "controlled_calls": {
+          "0x1d16a0": 1,
+          "0x2f0200": 1,
+          "0xb18f0": 2,
+          "0xdf86c": 3,
+          "0xb36f4": 2,
+          "0xdf82c": 18,
+          "0xb3890": 2,
+          "0xb21d8": 1,
+          "0xd8ba8": 2,
+          "0x1ccc58": 1,
+          "0x1cc88e": 1,
+          "0xb18b8": 1,
+          "0xb1918": 1
+        },
+        "record_persistence_calls": []
+      }
+    },
+    {
+      "case": "session_action_TIMEOUT_retains_window",
+      "before": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 1,
+        "records": [
+          {
+            "key_hex": "616263",
+            "start": 1796825540,
+            "hours": 8
+          }
+        ],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ]
+      },
+      "after_actual_action": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 1,
+        "records": [
+          {
+            "key_hex": "616263",
+            "start": 1796825540,
+            "hours": 8
+          }
+        ],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ]
+      },
+      "result": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 1,
+        "records": [
+          {
+            "key_hex": "616263",
+            "start": 1796825540,
+            "hours": 8
+          }
+        ],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ],
+        "returned_target_byte": 100,
+        "returned_duration_ms": 0,
+        "effective_deoc": 0,
+        "scheduled_deoc": 0,
+        "obc_present": 0
+      },
+      "replay": {
+        "instructions": 1029,
+        "controlled_calls": {
+          "0x1d16a0": 1,
+          "0x2f0200": 1,
+          "0x1d27f8": 1,
+          "0xb18f0": 2,
+          "0xdf86c": 3,
+          "0xb36f4": 2,
+          "0xdf82c": 18,
+          "0xb3890": 2,
+          "0xb21d8": 1,
+          "0xd8ba8": 2,
+          "0x1ccc58": 1,
+          "0x1cc88e": 1,
+          "0xb18b8": 1,
+          "0xb1918": 1
+        },
+        "record_persistence_calls": []
+      }
+    },
+    {
+      "case": "expired_same_key_replacement",
+      "classification": "constructed cancellation experiment",
+      "before": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 1,
+        "records": [
+          {
+            "key_hex": "616263",
+            "start": 1796825540,
+            "hours": 8
+          }
+        ],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ]
+      },
+      "after_actual_store": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 1,
+        "records": [
+          {
+            "key_hex": "616263",
+            "start": 1796818400,
+            "hours": 1
+          }
+        ],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ]
+      },
+      "result": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 0,
+        "records": [],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ],
+        "returned_target_byte": 80,
+        "returned_duration_ms": 0,
+        "effective_deoc": 1,
+        "scheduled_deoc": 0,
+        "obc_present": 0
+      },
+      "replay": {
+        "instructions": 1362,
+        "controlled_calls": {
+          "0xdf82c": 23,
+          "0x2f0100": 4,
+          "0x29008": 1,
+          "0x27468": 2,
+          "0x20d84": 1,
+          "0xb36f4": 2,
+          "0xb3890": 2,
+          "0xb21d8": 1,
+          "0xd8ba8": 2,
+          "0xdf86c": 2,
+          "0xb2744": 1,
+          "0x1ccc58": 1,
+          "0x1cc88e": 1,
+          "0xb18b8": 1,
+          "0xb18f0": 1,
+          "0xb1918": 1
+        },
+        "record_persistence_calls": [
+          {
+            "kind": "deocOff",
+            "bytes": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "kind": "deocOff",
+            "bytes": "0100616263e045196b000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "kind": "deocOff",
+            "bytes": "0101616263e045196b000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "kind": "deocOff",
+            "bytes": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "case": "expired_same_key_with_other_active_host",
+      "classification": "constructed cancellation experiment",
+      "before": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 2,
+        "records": [
+          {
+            "key_hex": "616263",
+            "start": 1796825540,
+            "hours": 8
+          },
+          {
+            "key_hex": "646566",
+            "start": 1796825480,
+            "hours": 8
+          }
+        ],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ]
+      },
+      "after_actual_store": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 2,
+        "records": [
+          {
+            "key_hex": "646566",
+            "start": 1796825480,
+            "hours": 8
+          },
+          {
+            "key_hex": "616263",
+            "start": 1796818400,
+            "hours": 1
+          }
+        ],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ]
+      },
+      "result": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 1,
+        "records": [
+          {
+            "key_hex": "646566",
+            "start": 1796825480,
+            "hours": 8
+          }
+        ],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ],
+        "returned_target_byte": 100,
+        "returned_duration_ms": 0,
+        "effective_deoc": 0,
+        "scheduled_deoc": 0,
+        "obc_present": 0
+      },
+      "replay": {
+        "instructions": 1458,
+        "controlled_calls": {
+          "0xdf82c": 25,
+          "0x2f0100": 4,
+          "0x29008": 1,
+          "0x27468": 2,
+          "0x20d84": 1,
+          "0xb36f4": 2,
+          "0xb3890": 2,
+          "0xb21d8": 1,
+          "0xd8ba8": 2,
+          "0xdf86c": 3,
+          "0xb2744": 1,
+          "0x1ccc58": 1,
+          "0x1cc88e": 1,
+          "0xb18b8": 1,
+          "0xb18f0": 1,
+          "0xb1918": 1
+        },
+        "record_persistence_calls": [
+          {
+            "kind": "deocOff",
+            "bytes": "01016465668861196b000000000800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "kind": "deocOff",
+            "bytes": "01016465668861196b000000000800616263e045196b0000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "kind": "deocOff",
+            "bytes": "01026465668861196b000000000800616263e045196b0000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "kind": "deocOff",
+            "bytes": "01016465668861196b000000000800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "case": "expired_different_key_keeps_original",
+      "classification": "constructed cancellation experiment",
+      "before": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 1,
+        "records": [
+          {
+            "key_hex": "616263",
+            "start": 1796825540,
+            "hours": 8
+          }
+        ],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ]
+      },
+      "after_actual_store": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 2,
+        "records": [
+          {
+            "key_hex": "616263",
+            "start": 1796825540,
+            "hours": 8
+          },
+          {
+            "key_hex": "646566",
+            "start": 1796818400,
+            "hours": 1
+          }
+        ],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ]
+      },
+      "result": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 1,
+        "records": [
+          {
+            "key_hex": "616263",
+            "start": 1796825540,
+            "hours": 8
+          }
+        ],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ],
+        "returned_target_byte": 100,
+        "returned_duration_ms": 0,
+        "effective_deoc": 0,
+        "scheduled_deoc": 0,
+        "obc_present": 0
+      },
+      "replay": {
+        "instructions": 1256,
+        "controlled_calls": {
+          "0x29008": 1,
+          "0x27468": 2,
+          "0x20d84": 1,
+          "0x2f0100": 3,
+          "0xdf82c": 21,
+          "0xb36f4": 2,
+          "0xb3890": 2,
+          "0xb21d8": 1,
+          "0xd8ba8": 2,
+          "0xdf86c": 3,
+          "0xb2744": 1,
+          "0x1ccc58": 1,
+          "0x1cc88e": 1,
+          "0xb18b8": 1,
+          "0xb18f0": 1,
+          "0xb1918": 1
+        },
+        "record_persistence_calls": [
+          {
+            "kind": "deocOff",
+            "bytes": "0101616263c461196b000000000800646566e045196b0000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "kind": "deocOff",
+            "bytes": "0102616263c461196b000000000800646566e045196b0000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "kind": "deocOff",
+            "bytes": "0101616263c461196b000000000800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "case": "peer_0x7b_version_1_length_132",
+      "after_import": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 1,
+        "records": [
+          {
+            "key_hex": "616263",
+            "start": 1796825540,
+            "hours": 8
+          }
+        ],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ]
+      },
+      "result": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 1,
+        "records": [
+          {
+            "key_hex": "616263",
+            "start": 1796825540,
+            "hours": 8
+          }
+        ],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ],
+        "returned_target_byte": 100,
+        "returned_duration_ms": 0,
+        "effective_deoc": 0,
+        "scheduled_deoc": 0,
+        "obc_present": 0
+      },
+      "replay": {
+        "instructions": 1050,
+        "controlled_calls": {
+          "0xdf82c": 19,
+          "0x2f0100": 1,
+          "0xb36f4": 2,
+          "0xb3890": 2,
+          "0xb21d8": 1,
+          "0xd8ba8": 2,
+          "0xdf86c": 2,
+          "0x1ccc58": 1,
+          "0x1cc88e": 1,
+          "0xb18b8": 1,
+          "0xb18f0": 1,
+          "0xb1918": 1
+        },
+        "record_persistence_calls": [
+          {
+            "kind": "deocOff",
+            "bytes": "0101616263c461196b000000000800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "case": "peer_0x7b_version_2_length_132",
+      "after_import": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 0,
+        "records": [],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ]
+      },
+      "result": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 0,
+        "records": [],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ],
+        "returned_target_byte": 80,
+        "returned_duration_ms": 0,
+        "effective_deoc": 1,
+        "scheduled_deoc": 0,
+        "obc_present": 0
+      },
+      "replay": {
+        "instructions": 959,
+        "controlled_calls": {
+          "0xdf82c": 19,
+          "0xb36f4": 2,
+          "0xb3890": 2,
+          "0xb21d8": 1,
+          "0xd8ba8": 2,
+          "0x1ccc58": 1,
+          "0x1cc88e": 1,
+          "0xdf86c": 1,
+          "0xb18b8": 1,
+          "0xb18f0": 1,
+          "0xb1918": 1
+        },
+        "record_persistence_calls": []
+      }
+    },
+    {
+      "case": "peer_0x7b_version_1_length_131",
+      "after_import": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 0,
+        "records": [],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ]
+      },
+      "result": {
+        "normal_control_0x3b": 1,
+        "effective_enable_preference": 1,
+        "learned_deoc": 1,
+        "record_count": 0,
+        "records": [],
+        "obc_fields": [
+          0,
+          0,
+          0
+        ],
+        "returned_target_byte": 80,
+        "returned_duration_ms": 0,
+        "effective_deoc": 1,
+        "scheduled_deoc": 0,
+        "obc_present": 0
+      },
+      "replay": {
+        "instructions": 958,
+        "controlled_calls": {
+          "0xdf82c": 19,
+          "0xb36f4": 2,
+          "0xb3890": 2,
+          "0xb21d8": 1,
+          "0xd8ba8": 2,
+          "0x1ccc58": 1,
+          "0x1cc88e": 1,
+          "0xdf86c": 1,
+          "0xb18b8": 1,
+          "0xb18f0": 1,
+          "0xb1918": 1
+        },
+        "record_persistence_calls": []
+      }
+    }
+  ]
+}
