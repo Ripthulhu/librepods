@@ -109,7 +109,13 @@ class StemControlsRenderingTest {
         compose.onNodeWithTag("stem-left-SINGLE_PRESS").assertIsDisplayed()
         compose.onNodeWithTag("stem-gesture-settings").performScrollTo().assertIsDisplayed()
         assertNoDiagnostics()
-        compose.onNodeWithTag("stem-left-TRIPLE_PRESS").performScrollTo().performClick()
+        // Bring the group into view first: a direct upward scroll can put the target beneath the toolbar.
+        compose.onNodeWithTag("stem-left-SINGLE_PRESS").performScrollTo()
+        val triplePress = compose.onNodeWithTag("stem-left-TRIPLE_PRESS").assertIsDisplayed().assertIsEnabled()
+        val toolbarTextBottom = compose.onNodeWithText("Stem controls").fetchSemanticsNode().boundsInRoot.bottom
+        assertTrue("The physical press target clears the toolbar", triplePress.fetchSemanticsNode().boundsInRoot.top > toolbarTextBottom)
+        triplePress.performClick()
+        compose.runOnIdle { assertEquals(Page.PRESS, page.value) }
         val choice = compose.onNodeWithTag("stem-action-TOGGLE_CONVERSATION_AWARENESS")
             .performScrollTo().assertIsDisplayed().assertIsEnabled().assertIsSelected()
         val bounds = choice.fetchSemanticsNode().boundsInRoot

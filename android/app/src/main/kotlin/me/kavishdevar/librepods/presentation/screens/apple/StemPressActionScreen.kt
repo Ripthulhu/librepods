@@ -75,9 +75,11 @@ private fun StemPressActionSession(
     var writing by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<Int?>(null) }
     val appName by rememberStemAppName(packageName)
-    val submit: (StemAction?) -> Unit = { action ->
-        if (!writing && side != null && type != null && connected &&
-            device.state.value.controlSession == session && device.connectionState.value == ConnectionState.CONNECTED) {
+    val submit: (StemAction?) -> Unit = submit@ { action ->
+        if (side == null || type == null) return@submit
+        val currentSession = device.state.value.controlSession == session &&
+            device.connectionState.value == ConnectionState.CONNECTED
+        if (!writing && connected && currentSession) {
             val socket = device.aacp.captureAudioSocket()
             writing = true
             error = null
@@ -161,7 +163,9 @@ internal fun StemPressActionContent(
                 val global = settings.stemClickAction(side, type)
                 val saved = if (packageName == null) global else settings.stemAppRules[packageName].stemRuleAction(side, type)
                 val selected = saved?.let { displayedStemAction(it, type) }
-                StyledList {
+                // This list's composable builder must rebuild when a choice appears or changes selection.
+                StyledList(key = listOf(side, type, packageName, global, saved,
+                    supportsConversationAwareness, connected, writing)) {
                     if (packageName != null) styledListItem(modifier = Modifier.testTag("stem-action-INHERIT"),
                         contentText = stringResource(R.string.stem_app_rule_default),
                         supportingText = stringResource(displayedStemAction(global, type).stemActionLabel()),

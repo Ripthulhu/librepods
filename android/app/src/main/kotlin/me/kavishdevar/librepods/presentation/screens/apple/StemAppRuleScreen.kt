@@ -51,8 +51,9 @@ fun StemAppRuleScreen(
             connected, writing, supportsStemSwipeScrolling(metadata), service != null, error, navigateBack,
             navigateToPressAction, navigateToSwipeAction, setup,
             onRemove = {
-                if (!writing && connected && device.state.value.controlSession == session &&
-                    device.connectionState.value == ConnectionState.CONNECTED) {
+                val currentSession = device.state.value.controlSession == session &&
+                    device.connectionState.value == ConnectionState.CONNECTED
+                if (!writing && connected && currentSession) {
                     val socket = device.aacp.captureAudioSocket()
                     writing = true
                     error = null
@@ -81,7 +82,7 @@ internal fun StemAppRuleContent(
     StemRulesPage(appName, navigateBack) {
         StemRulesStatus(connected, writing, error)
         for ((side, title) in listOf("left" to R.string.left, "right" to R.string.right)) {
-            StyledList(title = stringResource(title)) {
+            StyledList(title = stringResource(title), key = Triple(settings, side, writing)) {
                 for (type in stemClickTypes) {
                     val overrideAction = rule.stemRuleAction(side, type)
                     val action = overrideAction ?: settings.stemClickAction(side, type)
@@ -93,7 +94,8 @@ internal fun StemAppRuleContent(
                 }
             }
         }
-        if (supportsSwipeActions || rule?.swipeAction != null) StyledList {
+        if (supportsSwipeActions || rule?.swipeAction != null) StyledList(
+            key = Triple(rule?.swipeAction, settings.stemSwipeAction, writing)) {
             val label = stringResource((rule?.swipeAction ?: settings.stemSwipeAction).stemSwipeLabel())
             styledListItem(modifier = Modifier.testTag("stem-app-swipe"),
                 contentText = stringResource(R.string.stem_swipe_action_title),
@@ -103,7 +105,7 @@ internal fun StemAppRuleContent(
         if (!accessibilityAvailable) StemAppAccessSetup(onAccessibility)
         Text(stringResource(R.string.stem_app_rule_scope, appName), style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
-        if (rule != null) StyledList {
+        if (rule != null) StyledList(key = connected && !writing) {
             styledListItem(modifier = Modifier.testTag("stem-app-remove"),
                 contentText = stringResource(R.string.stem_app_rule_remove), enabled = connected && !writing, onClick = onRemove)
         }

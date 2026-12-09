@@ -127,16 +127,19 @@ class StemAppRulesScreenTest {
     }
 
     @Test fun scrollingRequiresSupportedHardwareAndAccessButVolumeResetRemainsAvailable() {
+        var settings by mutableStateOf(AppleSettings())
         var supports by mutableStateOf(false)
         var access by mutableStateOf(false)
         var connected by mutableStateOf(true)
         val changes = mutableListOf<StemSwipeAction?>()
         var setup = 0
         compose.setContent { LibrePodsTheme(designSystem = DesignSystem.Apple) {
-            StemSwipeActionContent(AppleSettings(stemSwipeAction = StemSwipeAction.SCROLL_SCREEN),
+            StemSwipeActionContent(settings,
                 connected, writing = false, supportsScrolling = supports, accessibilityAvailable = access,
                 error = null, navigateBack = {}, onAction = { changes += it }, onAccessibility = { setup++ })
         } }
+        compose.onNodeWithTag("stem-swipe-SCROLL_SCREEN").assertDoesNotExist()
+        compose.runOnIdle { settings = settings.copy(stemSwipeAction = StemSwipeAction.SCROLL_SCREEN) }
         compose.onNodeWithTag("stem-swipe-SCROLL_SCREEN").assertIsSelected().assertIsNotEnabled()
         compose.onNodeWithTag("stem-swipe-VOLUME").assertIsEnabled()
         compose.runOnIdle { supports = true }

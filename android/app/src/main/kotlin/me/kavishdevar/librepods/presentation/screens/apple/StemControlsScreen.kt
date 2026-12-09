@@ -148,7 +148,7 @@ internal fun StemControlsContent(
                 StemSideControls(settings, side, title, supportsConversationAwareness,
                     navigateToPressAction, navigateToLongPress)
             }
-            StyledList {
+            StyledList(key = settings to supportsSwipeActions) {
                 styledListItem(modifier = Modifier.testTag("stem-app-rules"),
                     contentText = stringResource(R.string.stem_app_rules_title),
                     supportingText = if (settings.stemAppRules.isEmpty()) stringResource(R.string.stem_app_rules_none)
@@ -189,7 +189,7 @@ private fun StemSideControls(
     navigateToPressAction: (String, StemPressType) -> Unit,
     navigateToLongPress: (String) -> Unit,
 ) {
-    StyledList(title = stringResource(title)) {
+    StyledList(title = stringResource(title), key = Triple(settings, side, supportsConversationAwareness)) {
         for (type in stemClickTypes) {
             val action = displayedStemAction(settings.stemClickAction(side, type), type)
             val label = stringResource(action.stemActionLabel())

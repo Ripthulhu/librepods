@@ -44,6 +44,7 @@ internal data class CameraShutterCheck(val packageName: String, val available: B
 @SuppressLint("AccessibilityPolicy")
 class LibrePodsAccessibilityService: AccessibilityService() {
     companion object {
+        private const val CAMERA_SHUTTER_TAG = "CameraShutter"
         val instance = MutableStateFlow(null as LibrePodsAccessibilityService?)
         private val _foregroundPackage = MutableStateFlow<String?>(null)
         val foregroundPackage: StateFlow<String?> = _foregroundPackage.asStateFlow()
@@ -135,8 +136,8 @@ class LibrePodsAccessibilityService: AccessibilityService() {
     private fun rememberCameraCheck(check: CameraShutterCheck) {
         if (_lastCameraCheck.value == check) return
         _lastCameraCheck.value = check
-        if (Log.isLoggable("CameraShutter", Log.DEBUG))
-            Log.d("CameraShutter", "package=${check.packageName} available=${check.available}")
+        if (Log.isLoggable(CAMERA_SHUTTER_TAG, Log.DEBUG))
+            Log.d(CAMERA_SHUTTER_TAG, "package=${check.packageName} available=${check.available}")
     }
 
     private fun clearForeground(clearLastCheck: Boolean = false) {
@@ -181,8 +182,8 @@ class LibrePodsAccessibilityService: AccessibilityService() {
 
     private fun performScreenSwipe(direction: ScreenScrollDirection, bounds: ScreenScrollBounds,
                                    displayId: Int, stillCurrent: () -> Boolean): Boolean {
-        if (screenSwipeInProgress || !canControlScreen() || !stillCurrent() ||
-            serviceInfo.capabilities and AccessibilityServiceInfo.CAPABILITY_CAN_PERFORM_GESTURES == 0) return false
+        if (screenSwipeInProgress || !canControlScreen() || !stillCurrent()) return false
+        if (serviceInfo.capabilities and AccessibilityServiceInfo.CAPABILITY_CAN_PERFORM_GESTURES == 0) return false
         val x = bounds.left + bounds.width * 0.5f
         val upper = bounds.top + bounds.height * 0.3f
         val lower = bounds.top + bounds.height * 0.75f

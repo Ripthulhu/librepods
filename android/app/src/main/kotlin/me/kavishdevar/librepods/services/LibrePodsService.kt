@@ -1310,8 +1310,8 @@ class LibrePodsService: Service() {
 
     private suspend fun applyStemContext(device: AppleDevice, socket: BluetoothSocket, session: Long) {
         repeat(3) { attempt ->
-            if (destroying || devices.value[device.macAddress] !== device || device.state.value.controlSession != session ||
-                !device.aacp.ownsAudioSocket(socket)) return
+            val currentDevice = !destroying && devices.value[device.macAddress] === device
+            if (!currentDevice || device.state.value.controlSession != session || !device.aacp.ownsAudioSocket(socket)) return
             // Recompute after a failed write; a retry must not restore the app or call state from an old emission.
             val app = LibrePodsAccessibilityService.foregroundPackage.value
             val camera = LibrePodsAccessibilityService.readyCameraPackage.value?.takeIf { it == app }

@@ -58,7 +58,7 @@ internal fun StemAppRulesContent(
             styledListItem(modifier = Modifier.testTag("stem-app-add"),
                 contentText = stringResource(R.string.stem_app_rules_add), onClick = onAddApp)
         }
-        if (apps.isNotEmpty()) StyledList {
+        if (apps.isNotEmpty()) StyledList(key = apps) {
             for (app in apps) styledListItem(modifier = Modifier.testTag("stem-rule-${app.packageName}"),
                 contentText = app.label,
                 supportingText = if (app.available) null else stringResource(R.string.stem_app_rules_app_missing),

@@ -12,10 +12,14 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.Implementation
+import org.robolectric.annotation.Implements
+import org.robolectric.shadows.ShadowAccessibilityNodeInfo
 import org.robolectric.util.ReflectionHelpers
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35], application = Application::class)
+@Config(sdk = [35], application = Application::class,
+    shadows = [AndroidScrollActionsTest.OwnedWindowNodeShadow::class])
 class AndroidScrollActionsTest {
     @Suppress("DEPRECATION")
     @Test fun aLongPageScrollsItsViewportWithoutWalkingAllOffscreenItems() {
@@ -32,10 +36,18 @@ class AndroidScrollActionsTest {
             root.setBoundsInScreen(Rect(0, 0, 1080, 2400))
             root.addAction(AccessibilityAction.ACTION_SCROLL_DOWN)
             shadowOf(window).setId(7)
+            shadowOf(window).setDisplayId(4)
             shadowOf(root).setAccessibilityWindowInfo(window)
             shadowOf(root).setOnPerformActionListener { action, _ -> actions += action; true }
             ReflectionHelpers.setField(shadowOf(root), "children", List(600) { item })
             ReflectionHelpers.setField(root, "mSealed", true)
+            AndroidScrollWindow(AccessibilityNodeInfo.obtain(root)).use { target ->
+                repeat(2) {
+                    assertEquals(4, target.displayId)
+                    assertEquals(7, target.windowId)
+                    assertEquals(ScreenScrollBounds(0, 0, 1080, 2400), target.bounds)
+                }
+            }
             val adapter = ScreenScrollAdapter({ app }, { AndroidScrollWindow(AccessibilityNodeInfo.obtain(root)) },
                 { _, _, _, _ -> error("A semantic viewport must not dispatch a touch fallback") })
             assertTrue(adapter.perform(app, ScreenScrollDirection.DOWN) { true })
@@ -68,5 +80,14 @@ class AndroidScrollActionsTest {
         assertEquals(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD, node.scrollAction(ScreenScrollDirection.DOWN))
         assertEquals(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD, node.scrollAction(ScreenScrollDirection.UP))
         node.recycle()
+    }
+
+    /** Android returns an owned window snapshot; Robolectric 4.17 returns its attached fixture directly. */
+    @Implements(AccessibilityNodeInfo::class)
+    class OwnedWindowNodeShadow : ShadowAccessibilityNodeInfo() {
+        @Implementation
+        @Suppress("DEPRECATION")
+        protected override fun getWindow(): AccessibilityWindowInfo? =
+            super.getWindow()?.let { AccessibilityWindowInfo.obtain(it) }
     }
 }

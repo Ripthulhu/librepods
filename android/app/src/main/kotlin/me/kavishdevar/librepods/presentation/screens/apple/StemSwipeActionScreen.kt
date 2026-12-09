@@ -53,8 +53,9 @@ fun StemSwipeActionScreen(device: AppleDevice, navigateBack: (() -> Unit)?, pack
         StemSwipeActionContent(settings, connected, writing, supportsStemSwipeScrolling(metadata), service != null,
             error, navigateBack, onAccessibility = setup, packageName = packageName, appName = appName,
             onAction = { action ->
-                if (!writing && connected && device.state.value.controlSession == session &&
-                    device.connectionState.value == ConnectionState.CONNECTED) {
+                val currentSession = device.state.value.controlSession == session &&
+                    device.connectionState.value == ConnectionState.CONNECTED
+                if (!writing && connected && currentSession) {
                     val socket = device.aacp.captureAudioSocket()
                     writing = true
                     error = null
@@ -88,7 +89,8 @@ internal fun StemSwipeActionContent(
         if (appName != null) Text(stringResource(R.string.stem_app_rule_scope, appName),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         StemRulesStatus(connected, writing, error)
-        StyledList(description = stringResource(R.string.stem_swipe_scope)) {
+        StyledList(description = stringResource(R.string.stem_swipe_scope),
+            key = listOf(packageName, saved, settings.stemSwipeAction, editable, supportsScrolling, accessibilityAvailable)) {
             if (packageName != null) styledListItem(modifier = Modifier.testTag("stem-swipe-INHERIT"),
                 contentText = stringResource(R.string.stem_app_rule_default),
                 supportingText = stringResource(settings.stemSwipeAction.stemSwipeLabel()),

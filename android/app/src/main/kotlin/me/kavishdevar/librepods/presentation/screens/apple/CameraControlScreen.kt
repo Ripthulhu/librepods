@@ -58,8 +58,9 @@ fun CameraControlScreen(device: AppleDevice, navigateBack: (() -> Unit)?) {
         CameraControlContent(settings, connected,
             writing, accessibility != null, error, navigateBack,
             onCameraAction = { action ->
-                if (!writing && connected && device.state.value.controlSession == session &&
-                    device.connectionState.value == ConnectionState.CONNECTED) {
+                val currentConnection = device.state.value.controlSession == session &&
+                    device.connectionState.value == ConnectionState.CONNECTED
+                if (!writing && connected && currentConnection) {
                     val socket = device.aacp.captureAudioSocket()
                     writing = true
                     error = null
