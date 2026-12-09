@@ -1,11 +1,8 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 package me.kavishdevar.librepods.presentation.overlays
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,23 +13,23 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import com.kyant.backdrop.Backdrop
 import me.kavishdevar.librepods.R
-import me.kavishdevar.librepods.presentation.components.primitives.appleGlassSurface
+import me.kavishdevar.librepods.presentation.design.DesignSystem
+import me.kavishdevar.librepods.presentation.design.LocalDesignSystem
 import me.kavishdevar.librepods.presentation.icons.LocalIcons
 import androidx.compose.ui.unit.dp
 
@@ -44,34 +41,36 @@ internal val quickSettingsOrder = listOf(QuickSetting.CONVERSATION_AWARENESS, Qu
 /** Presentation preferences only: these callbacks never change the AirPods settings. */
 @Composable
 internal fun QuickSettingsChoices(settings: List<QuickSetting>, hiddenSettings: Set<QuickSetting>,
-    onVisibilityChanged: (QuickSetting, Boolean) -> Unit, backdrop: Backdrop, modifier: Modifier = Modifier) {
+    onVisibilityChanged: (QuickSetting, Boolean) -> Unit, modifier: Modifier = Modifier) {
     val foreground = MaterialTheme.colorScheme.onSurface
-    val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        for (setting in settings) {
+    Column(modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp))
+        .background(MaterialTheme.colorScheme.surfaceContainerHigh)) {
+        settings.forEachIndexed { index, setting ->
             val visible = setting !in hiddenSettings
-            val interactions = remember(setting) { MutableInteractionSource() }
-            val pressed by interactions.collectIsPressedAsState()
-            val pressProgress by animateFloatAsState(if (pressed) 1f else 0f,
-                spring(dampingRatio = 0.9f, stiffness = 700f), label = "quickVisibilityPress")
-            Row(Modifier.fillMaxWidth().heightIn(min = 64.dp)
-                .appleGlassSurface(backdrop, surfaceColor = MaterialTheme.colorScheme.surfaceContainerHigh
-                    .copy(alpha = if (dark) 0.24f else 0.36f), pressProgress = pressProgress, pressScale = 0.018f)
-                .toggleable(visible, interactionSource = interactions, indication = null, role = Role.Checkbox,
+            Row(Modifier.fillMaxWidth().heightIn(min = 58.dp)
+                .toggleable(visible, role = Role.Checkbox,
                     onValueChange = { onVisibilityChanged(setting, it) })
                 .testTag("quick-setting-choice-${setting.name}")
-                .padding(horizontal = 16.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Box(Modifier.size(36.dp).clip(CircleShape).background(foreground.copy(alpha = 0.08f)),
-                    contentAlignment = Alignment.Center) {
-                    Icon(quickSettingIcon(setting), null, Modifier.size(20.dp), tint = foreground)
-                }
+                .padding(horizontal = 16.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Icon(quickSettingIcon(setting), null, Modifier.size(24.dp), tint = foreground)
                 Text(stringResource(quickSettingLabel(setting)), Modifier.weight(1f),
-                    style = MaterialTheme.typography.labelLarge, color = foreground)
-                Box(Modifier.size(28.dp).clip(CircleShape).background(if (visible) MaterialTheme.colorScheme.primary
-                    else foreground.copy(alpha = 0.08f)), contentAlignment = Alignment.Center) {
-                    if (visible) Icon(LocalIcons.current.Check, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onPrimary)
+                    style = MaterialTheme.typography.bodyMedium, color = foreground)
+                if (LocalDesignSystem.current == DesignSystem.Material) {
+                    Checkbox(checked = visible, onCheckedChange = null)
+                } else {
+                    Box(Modifier.size(26.dp).clip(CircleShape)
+                        .then(if (visible) Modifier.background(MaterialTheme.colorScheme.primary)
+                            else Modifier.border(1.5.dp, MaterialTheme.colorScheme.outline, CircleShape)),
+                        contentAlignment = Alignment.Center) {
+                        if (visible) Icon(LocalIcons.current.Check, null, Modifier.size(17.dp),
+                            tint = MaterialTheme.colorScheme.onPrimary)
+                    }
                 }
+            }
+            if (index != settings.lastIndex) {
+                HorizontalDivider(Modifier.padding(start = 52.dp, end = 16.dp),
+                    color = MaterialTheme.colorScheme.outlineVariant)
             }
         }
     }

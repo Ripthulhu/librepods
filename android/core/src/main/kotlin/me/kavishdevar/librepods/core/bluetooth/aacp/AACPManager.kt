@@ -35,6 +35,8 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import me.kavishdevar.librepods.core.bluetooth.aacp.packet.AACPPacket
@@ -53,6 +55,7 @@ import me.kavishdevar.librepods.core.bluetooth.aacp.packet.MagicKeyResponsePacke
 import me.kavishdevar.librepods.core.bluetooth.aacp.packet.RenamePacket
 import me.kavishdevar.librepods.core.bluetooth.aacp.packet.StemPressPacket
 import me.kavishdevar.librepods.core.bluetooth.aacp.packet.hostClockPacket
+import me.kavishdevar.librepods.core.bluetooth.aacp.packet.chargeToFullPlan
 import me.kavishdevar.librepods.core.bluetooth.aacp.types.AppleEvent
 import me.kavishdevar.librepods.core.bluetooth.aacp.types.Capability
 import me.kavishdevar.librepods.core.bluetooth.aacp.types.CapabilityEntry
@@ -77,6 +80,9 @@ import me.kavishdevar.librepods.core.devices.HearingMode
 import me.kavishdevar.librepods.core.devices.AccommodationsRequestState
 import me.kavishdevar.librepods.core.devices.QuietListeningModeReport
 import me.kavishdevar.librepods.core.devices.SettingsReadStatus
+import me.kavishdevar.librepods.core.devices.ChargeToFullOutcome
+import me.kavishdevar.librepods.core.devices.ChargeToFullResult
+import me.kavishdevar.librepods.core.devices.chargeToFullAvailability
 import me.kavishdevar.librepods.core.devices.cachedControlStates
 import me.kavishdevar.librepods.core.devices.withControlReport
 import me.kavishdevar.librepods.core.devices.withControlRequest
@@ -86,6 +92,8 @@ import me.kavishdevar.librepods.core.devices.normalizedControl
 import me.kavishdevar.librepods.core.utils.HeadTracking
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.time.Instant
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.ConcurrentHashMap
 import java.util.function.LongSupplier
@@ -111,6 +119,11 @@ class AACPManager(private val device: AppleDevice,
     private val connectLock = java.util.concurrent.locks.ReentrantLock()
     private val connectionEpoch = AtomicLong()
     private var hostClockEpoch: Long? = null
+    private val chargeToFullBusy = AtomicBoolean()
+    private val lastChargeToFullRequest = MutableStateFlow<ChargeToFullResult?>(null)
+    /** Host request history survives socket retirement; it is never an accessory status report. */
+    val chargeToFullRequest = lastChargeToFullRequest.asStateFlow()
+    private var chargeToFullSentAt: Long? = null
     private class SettingsStartup(val socket: BluetoothSocket, val session: Long) {
         @Volatile var sent = false
         @Volatile var received = false
@@ -227,6 +240,73 @@ class AACPManager(private val device: AppleDevice,
     internal fun captureSettingsSocket(): BluetoothSocket? = settingsStartup?.takeIf {
         it.sent && it.received && ownsAudioSocket(it.socket) && device.state.value.controlSession == it.session
     }?.socket
+
+    /** Blocking transport operation. The caller captures its UI session before dispatching to IO. */
+    fun requestChargeToFull(expectedSession: Long): ChargeToFullResult {
+        if (!chargeToFullBusy.compareAndSet(false, true)) return ChargeToFullResult(ChargeToFullOutcome.BUSY)
+        try {
+            val expected = captureSettingsSocket() ?: return ChargeToFullResult(ChargeToFullOutcome.NOT_READY)
+            // Hold only the socket lock during I/O so retirement can still close a blocked socket.
+            return synchronized(expected) { sendChargeToFullRequest(expected, expectedSession) }
+        } finally {
+            chargeToFullBusy.set(false)
+        }
+    }
+
+    private fun chargeToFullUnavailable(expected: BluetoothSocket, session: Long): ChargeToFullOutcome? = synchronized(this) {
+        if (captureSettingsSocket() !== expected || device.state.value.controlSession != session)
+            ChargeToFullOutcome.NOT_READY
+        else chargeToFullAvailability(device.state.value)
+    }
+
+    private fun sendChargeToFullRequest(expected: BluetoothSocket, session: Long): ChargeToFullResult {
+        chargeToFullUnavailable(expected, session)?.let { return ChargeToFullResult(it) }
+        val now = Instant.now()
+        recentChargeToFullRequest(now)?.let { return it }
+        val plan = chargeToFullPlan(now) ?: return ChargeToFullResult(ChargeToFullOutcome.INVALID_CLOCK)
+        var written = 0
+        for (packet in plan.packets) {
+            val unavailable = chargeToFullUnavailable(expected, session)
+            if (unavailable != null) return ChargeToFullResult(
+                if (written == 0) unavailable else ChargeToFullOutcome.WRITE_FAILED, packetsWritten = written)
+            val sent = sendAudioPacket(expected, packet.rawPacket) {
+                check(chargeToFullUnavailable(expected, session) == null)
+            }
+            if (!sent) return ChargeToFullResult(ChargeToFullOutcome.WRITE_FAILED, packetsWritten = written)
+            written++
+            if (!recordChargeToFullPacket(expected, session, packet))
+                return ChargeToFullResult(ChargeToFullOutcome.WRITE_FAILED, packetsWritten = written)
+        }
+        val result = ChargeToFullResult(ChargeToFullOutcome.SENT, plan.expiresAtSeconds, written)
+        return publishChargeToFullRequest(expected, session, result)
+    }
+
+    private fun publishChargeToFullRequest(expected: BluetoothSocket, session: Long, result: ChargeToFullResult): ChargeToFullResult {
+        var published = false
+        publishForTransport(this, expected, ::captureSettingsSocket) {
+            if (chargeToFullUnavailable(expected, session) == null) {
+                lastChargeToFullRequest.value = result
+                chargeToFullSentAt = SystemClock.elapsedRealtime()
+                published = true
+            }
+        }
+        return if (published) result else ChargeToFullResult(ChargeToFullOutcome.WRITE_FAILED, packetsWritten = result.packetsWritten)
+    }
+
+    private fun recentChargeToFullRequest(now: Instant): ChargeToFullResult? {
+        val previous = lastChargeToFullRequest.value ?: return null
+        val sentAt = chargeToFullSentAt ?: return null
+        val elapsed = SystemClock.elapsedRealtime() - sentAt
+        if (elapsed !in 0L until 5_000L || (previous.expiresAtSeconds ?: 0) <= now.epochSecond) return null
+        return ChargeToFullResult(ChargeToFullOutcome.ALREADY_REQUESTED, previous.expiresAtSeconds)
+    }
+
+    private fun recordChargeToFullPacket(expected: BluetoothSocket, session: Long, packet: AACPPacket): Boolean {
+        return publishForTransport(this, expected, ::captureSettingsSocket) {
+            if (device.state.value.controlSession != session) return false
+            device.updateState { it.copy(aacpPackets = it.aacpPackets + packet) }
+        }
+    }
 
     private fun settingsStartup(expected: BluetoothSocket): SettingsStartup? = synchronized(this) {
         val session = device.state.value.controlSession

@@ -1008,6 +1008,77 @@ fix passed all 234 core tests. Both app builds passed lint, retained the signing
 key and had byte-identical native libraries. Other communication apps and
 long-term stability remain separate checks.
 
+## Temporary full charge
+
+Pixel224 adds **Battery Health → Charging settings → Charge to Full Now** for
+direct AirPods Pro 3 connections whose current firmware report is **9B47**.
+It uses the separate temporary DEOC record and OBC prediction clear established
+by the [firmware and Apple-host investigation](../docs/airpods-pro3-9b47/charging-override.md).
+The ordinary `0x3B` preference must already be enabled and is never written by
+this action. The button describes a **four-hour exception**, not an exact
+one-charge-cycle command.
+
+### Sequence and wire contract
+
+The packet plan takes one fresh phone clock sample and sends these operations
+in order on the captured accepted settings connection:
+
+| Step | Complete frame or field layout | Purpose |
+| --- | --- | --- |
+| 1 | `04 00 04 00 1B 00` + u32 LE Unix seconds + u32 LE microseconds + u16 LE text length + UTC calendar text | Synchronize the UTC comparison clock; reuse `HostClockPacket` |
+| 2 | `04 00 04 00 17 00 00 00 02 00 09 00 01 00 00 00 00 00 00 00 00` | Modern selector `0x20000`, nine-byte version-1 body, zero u64 millisecond duration; clear the current OBC prediction |
+| 3 | `04 00 04 00 59 00 11 00 01` + u64 LE start Unix seconds + u64 LE end Unix seconds | Start at the clock sample's whole second; end exactly 14,400 seconds later |
+
+The modern selector width and prefix `01` are deliberate. The investigated
+9B47 callback ignores the newer prefix-2 state-command generation. A fresh
+nonzero OBC prediction from another host can rearm its independent hold.
+The final DEOC request schedules policy reevaluation after the prediction clear.
+This is not an atomic accessory transaction, and no response decoder establishes
+acceptance of the full sequence.
+
+The encoder rejects an unset/negative or out-of-range clock, including a window
+whose end exceeds the firmware's u32 Unix clock. A four-hour integer duration
+avoids the receiver's whole-hour truncation and u16 wrap. The current action does
+not send an expired cancellation record or alter firmware.
+
+### Readiness, ownership and result handling
+
+Before each write, the manager requires the same accepted socket and captured
+control session, a fresh supported firmware report, a live `0x3B = 1` report,
+and no pending write to that preference. Cached metadata can determine whether
+the screen shows the control; cached settings cannot authorize the operation.
+If the Battery page lacks the current charging-setting report, it requests one
+notification snapshot for the session, without changing preferences.
+
+Only one full-charge sequence can run at a time. A successful request suppresses
+duplicate taps for five monotonic seconds. A later explicit tap may send a new
+four-hour request, including after another host has supplied a prediction.
+Opening the screen or reconnecting does not resend a previous charging action.
+Connection replacement, preference changes and failed writes stop the remaining
+steps. A failed write can have partial effects and is not reported as success;
+the UI says the request was interrupted and permits retry when ready.
+
+`SENT` means all three local transport writes completed while the captured
+session was still eligible. The UI shows **Full charge requested until …**,
+never a synthetic charging state or 100% reading. The last successful request
+receipt survives navigation and socket reconnection in the per-device manager;
+it is not stored as a device preference or restored after process restart.
+Expiry removes the receipt from the screen without sending a preference write.
+This UI timer is not responsible for the accessory's native window expiry.
+
+Completed frames enter the existing bounded AACP packet history only for their
+owning connection. Explicit settings diagnostics include the fresh normal
+preference and a request receipt with expiry and completed-write count, marked
+`device_acceptance=unconfirmed`; ordinary controls do not show protocol logs.
+
+Packet and transport regression checks cover exact framing/order, unchanged
+normal preference, fresh identity and settings, failed/partial writes, session
+replacement, concurrent requests, connection retirement and retry. UI checks
+cover enabled/disabled states, progress, failure, request expiry presentation
+and the separation from the normal toggle. The offline firmware replay already
+demonstrates a 100% computed target with these two policy inputs. A physical
+charge to 100%, closed-case behavior and natural expiry remain to be tested.
+
 ## Host clock and sensors
 
 The mirrored [sensor contract v1](SENSOR-PROTOCOL.md) is shared with NTPods:

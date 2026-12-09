@@ -10,8 +10,11 @@ charge-limit preference remains enabled. This has been checked by executing
 bounded, unmodified firmware instructions offline. **It has not yet been
 validated by charging physical AirPods from Android.**
 
-The product goal is a **Charge to Full Now** button alongside the existing
-Optimized Charge Limit setting. The existing setting should stay enabled.
+Pixel224 implements a **Charge to Full Now** button alongside the existing
+Optimized Charge Limit setting, using an explicit four-hour request. The
+[Android implementation contract](../../android/PROTOCOL.md#temporary-full-charge)
+documents readiness, retries, retained request receipts and failure handling.
+The existing setting stays enabled.
 The native exception is a **timed window**, not a proven instruction to stop
 overriding immediately after one full charge or one removal from the case.
 
@@ -211,4 +214,6 @@ that charging finishes in four hours. The planner permits 1–24 integral hours,
 rejects clock wrap and omits any permanent `0x3B` write. Its output is a
 candidate trial plan, never an accessory acknowledgment.
 
-No app controls, firmware or device settings were changed by this research.
+The initial research did not change app controls or send device commands.
+Pixel224 subsequently adds the user-triggered Android action described above;
+the physical charging validation boundary remains unchanged.

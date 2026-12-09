@@ -217,7 +217,7 @@ class ListeningModePanelTest {
                     QuickSettingsChoices(quickSettingsOrder, hidden.value, { setting, visible ->
                         choices += setting to visible
                         hidden.value = if (visible) hidden.value - setting else hidden.value + setting
-                    }, backdrop)
+                    })
                 }
             }
         }

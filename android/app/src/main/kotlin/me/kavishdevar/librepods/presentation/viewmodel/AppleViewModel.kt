@@ -52,6 +52,8 @@ import me.kavishdevar.librepods.core.bluetooth.att.types.parseTransparencySettin
 import me.kavishdevar.librepods.core.bluetooth.att.types.parseHearingAidSettingsResponse
 import me.kavishdevar.librepods.core.bluetooth.att.types.hearingAidSettingsWritable
 import me.kavishdevar.librepods.core.devices.ConnectionState
+import me.kavishdevar.librepods.core.devices.ChargeToFullOutcome
+import me.kavishdevar.librepods.core.devices.supportsChargeToFull
 import me.kavishdevar.librepods.core.devices.AirPodsModel
 import me.kavishdevar.librepods.data.accommodationsPairKey
 import me.kavishdevar.librepods.data.LiveRecordEditor
@@ -142,6 +144,48 @@ class AppleViewModel(
     private val _writingCallControls = MutableStateFlow(false)
     val writingCallControls = _writingCallControls.asStateFlow()
     private val writingLoudSoundReduction = MutableStateFlow(false)
+    private val _requestingFullCharge = MutableStateFlow(false)
+    val requestingFullCharge = _requestingFullCharge.asStateFlow()
+    private val _fullChargeFailure = MutableStateFlow<ChargeToFullOutcome?>(null)
+    val fullChargeFailure = _fullChargeFailure.asStateFlow()
+    val fullChargeRequest get() = device.aacp.chargeToFullRequest
+    private var chargingReportRefreshSession: Long? = null
+
+    fun refreshChargingReport() {
+        val state = device.state.value
+        val socket = device.aacp.captureAudioSocket() ?: return
+        if (state.controlSession <= 0 || state.liveFirmwareMetadata?.supportsChargeToFull != true) return
+        if (ControlCommandIdentifier.DYNAMIC_END_OF_CHARGE in state.liveControlReports ||
+            chargingReportRefreshSession == state.controlSession) return
+        chargingReportRefreshSession = state.controlSession
+        viewModelScope.launch {
+            val sent = withContext(Dispatchers.IO) {
+                device.state.value.controlSession == state.controlSession && device.aacp.captureAudioSocket() === socket &&
+                    device.aacp.sendNotificationRequest(socket)
+            }
+            if (!sent && chargingReportRefreshSession == state.controlSession) chargingReportRefreshSession = null
+        }
+    }
+
+    fun requestChargeToFull() {
+        if (!_requestingFullCharge.compareAndSet(false, true)) return
+        val session = device.state.value.controlSession
+        _fullChargeFailure.value = null
+        viewModelScope.launch {
+            try {
+                val result = withContext(Dispatchers.IO) { device.aacp.requestChargeToFull(session) }
+                _fullChargeFailure.value = result.outcome.takeUnless {
+                    it == ChargeToFullOutcome.SENT || it == ChargeToFullOutcome.ALREADY_REQUESTED
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (expected: Exception) {
+                _fullChargeFailure.value = ChargeToFullOutcome.WRITE_FAILED
+            } finally {
+                _requestingFullCharge.value = false
+            }
+        }
+    }
 
     fun refreshDeviceSettings(refresh: suspend (AppleDevice) -> DeviceSettingsRefreshResult) {
         if (device.state.value.hearingModes.pending != null || device.state.value.accommodationsRequest.pending) return

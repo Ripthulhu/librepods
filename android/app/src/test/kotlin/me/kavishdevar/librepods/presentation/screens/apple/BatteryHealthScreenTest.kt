@@ -10,10 +10,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -27,6 +30,7 @@ import me.kavishdevar.librepods.core.data.apple.BatteryHealthTemperature
 import me.kavishdevar.librepods.core.devices.Battery
 import me.kavishdevar.librepods.core.devices.BatteryComponent
 import me.kavishdevar.librepods.core.devices.BatteryStatus
+import me.kavishdevar.librepods.core.devices.ChargeToFullOutcome
 import me.kavishdevar.librepods.presentation.design.DesignSystem
 import me.kavishdevar.librepods.presentation.design.LibrePodsTheme
 import org.junit.Assert.assertEquals
@@ -45,6 +49,63 @@ import org.robolectric.annotation.LooperMode
 @LooperMode(LooperMode.Mode.PAUSED)
 class BatteryHealthScreenTest {
     @get:Rule val compose = createComposeRule()
+
+    @Test fun fullChargeActionKeepsTheSavedSettingAndShowsRequestProgressAndFailure() {
+        val action = mutableStateOf(ChargeToFullUiState())
+        val dark = mutableStateOf(false)
+        val chargeEdits = mutableListOf<Boolean>()
+        var requests = 0
+        compose.setContent {
+            LibrePodsTheme(darkTheme = dark.value, designSystem = DesignSystem.Apple) {
+                BatteryHealthScreen(BatteryHealth(), emptySet(), onBack = {}) {
+                    ChargingSettings(true, true, { chargeEdits += it },
+                        chargeToFull = action.value,
+                        onChargeToFull = { requests++; action.value = action.value.copy(requesting = true) })
+                }
+            }
+        }
+        compose.onNodeWithTag("charge-to-full").assertIsEnabled().performScrollTo().assertIsDisplayed()
+        savePreview("full-charge-light")
+        compose.onNodeWithTag("charge-to-full").performClick()
+        compose.onNodeWithText("Sending request…").assertIsDisplayed()
+        compose.onNodeWithTag("charge-to-full").assertIsNotEnabled()
+        compose.runOnIdle {
+            assertEquals(1, requests)
+            assertTrue(chargeEdits.isEmpty())
+            action.value = ChargeToFullUiState(requestedUntilSeconds = 1_796_889_600)
+            dark.value = true
+        }
+        compose.onNodeWithText("Full charge requested until", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("charge-to-full").assertIsEnabled()
+        savePreview("full-charge-dark")
+        compose.runOnIdle { action.value = ChargeToFullUiState(failure = ChargeToFullOutcome.WRITE_FAILED) }
+        compose.onNodeWithText("Request interrupted. Reconnect your AirPods and try again.")
+            .performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Full charge requested until", substring = true).assertDoesNotExist()
+        compose.onNodeWithTag("charge-to-full").assertIsEnabled()
+        compose.runOnIdle { assertTrue(chargeEdits.isEmpty()) }
+    }
+
+    @Test fun fullChargeActionRequiresLiveEnabledChargingSettings() {
+        val action = mutableStateOf(ChargeToFullUiState(unavailableReason = ChargeToFullOutcome.NOT_READY))
+        var requests = 0
+        compose.setContent {
+            LibrePodsTheme(designSystem = DesignSystem.Material) {
+                BatteryHealthScreen(BatteryHealth(), emptySet(), onBack = {}) {
+                    ChargingSettings(false, true, {}, chargeToFull = action.value, onChargeToFull = { requests++ })
+                }
+            }
+        }
+        compose.onNodeWithText("Connect your AirPods and wait for their charging settings to load.")
+            .performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("charge-to-full").assertIsNotEnabled().performClick()
+        compose.runOnIdle { action.value = ChargeToFullUiState(unavailableReason = ChargeToFullOutcome.CHARGE_LIMIT_NOT_ENABLED) }
+        compose.onNodeWithText("Turn on Optimized Charge Limit to request a temporary full charge.")
+            .performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("charge-to-full").assertIsNotEnabled()
+        compose.runOnIdle { assertEquals(0, requests) }
+        savePreview("full-charge-unavailable-material")
+    }
 
     @Test fun distinguishesDynamicAndOptimizedChargingWithoutRelabelingUnknownOrUnavailableReports() {
         val now = System.currentTimeMillis()
@@ -191,7 +252,7 @@ class BatteryHealthScreenTest {
     private fun savePreview(theme: String) {
         compose.mainClock.advanceTimeBy(1500)
         compose.waitForIdle()
-        val file = File("build/apple-glass-previews/battery-health-$theme.png")
+        val file = File("build/overlay-previews/battery-health-$theme.png")
         file.parentFile?.mkdirs()
         file.outputStream().use { stream ->
             assertTrue(compose.onRoot().captureToImage().asAndroidBitmap()

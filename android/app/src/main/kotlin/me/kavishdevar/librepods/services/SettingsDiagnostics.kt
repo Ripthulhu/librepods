@@ -10,6 +10,7 @@ import me.kavishdevar.librepods.core.bluetooth.att.types.parseTransparencySettin
 import me.kavishdevar.librepods.core.devices.AppleDevice
 import me.kavishdevar.librepods.core.devices.DeviceComponent
 import me.kavishdevar.librepods.core.devices.SettingsReadStatus
+import me.kavishdevar.librepods.core.devices.chargeToFullAvailability
 import me.kavishdevar.librepods.core.devices.effectiveControl
 import me.kavishdevar.librepods.core.devices.effectiveEarDetection
 import me.kavishdevar.librepods.utils.NativeGameModeController
@@ -37,12 +38,16 @@ internal fun dumpNativeSettings(writer: PrintWriter, index: Int, device: AppleDe
     writer.println("settings_control device_index=$index control=LISTENING_MODE received=${mode(state.controlStates[listening])} " +
         "live_report=${listening in state.liveControlReports} requested=${mode(state.requestedControls[listening])}")
     for (id in listOf(ControlCommandIdentifier.CONVERSATION_DETECT_CONFIG, ControlCommandIdentifier.EAR_DETECTION_CONFIG,
-        ControlCommandIdentifier.ADAPTIVE_VOLUME_CONFIG)) {
+        ControlCommandIdentifier.ADAPTIVE_VOLUME_CONFIG, ControlCommandIdentifier.DYNAMIC_END_OF_CHARGE)) {
         val preferred = if (id == ControlCommandIdentifier.EAR_DETECTION_CONFIG) state.effectiveEarDetection(settings)
             else id.decodeBoolean(state.effectiveControl(id, settings))
         writer.println("settings_control device_index=$index control=${id.name} received=${flag(id.decodeBoolean(state.controlStates[id]))} " +
             "live_report=${id in state.liveControlReports} requested=${flag(id.decodeBoolean(state.requestedControls[id]))} preferred=${flag(preferred)}")
     }
+    val fullChargeRequest = device.aacp.chargeToFullRequest.value
+    writer.println("settings_full_charge device_index=$index readiness=${chargeToFullAvailability(state)?.name ?: "READY"} " +
+        "last_sent_expires_at_unix_s=${fullChargeRequest?.expiresAtSeconds ?: 0} " +
+        "last_sent_packets=${fullChargeRequest?.packetsWritten ?: 0} device_acceptance=unconfirmed")
     val modes = state.hearingModes
     dumpGameSettings(writer, index, settings.nativeGameModeEnabled, game)
     writer.println("settings_game_automatic device_index=$index enabled=${flag(settings.nativeGameAdaptiveBuffer)} " +

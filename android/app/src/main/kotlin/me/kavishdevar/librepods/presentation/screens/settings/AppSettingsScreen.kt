@@ -24,14 +24,11 @@ import android.content.Intent
 import android.provider.Settings
 import android.widget.Toast
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -42,11 +39,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
@@ -56,8 +50,6 @@ import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import me.kavishdevar.librepods.R
 import me.kavishdevar.librepods.presentation.components.common.AppInfoCard
 import me.kavishdevar.librepods.presentation.components.common.DeviceInfoCard
-import me.kavishdevar.librepods.presentation.components.primitives.StyledBottomSheet
-import me.kavishdevar.librepods.presentation.components.primitives.StyledButton
 import me.kavishdevar.librepods.presentation.components.primitives.StyledConfirmationDialog
 import me.kavishdevar.librepods.presentation.components.primitives.StyledList
 import me.kavishdevar.librepods.presentation.components.primitives.StyledListItem
@@ -66,8 +58,6 @@ import me.kavishdevar.librepods.presentation.components.primitives.StyledScaffol
 import me.kavishdevar.librepods.presentation.components.primitives.styledListItem
 import me.kavishdevar.librepods.presentation.components.primitives.styledToggle
 import me.kavishdevar.librepods.presentation.overlays.QuickSetting
-import me.kavishdevar.librepods.presentation.overlays.QuickSettingsChoices
-import me.kavishdevar.librepods.presentation.overlays.quickSettingsOrder
 import me.kavishdevar.librepods.presentation.viewmodel.AppSettingsViewModel
 import me.kavishdevar.librepods.services.FirmwareUpdateNotifications
 import me.kavishdevar.librepods.utils.XposedState
@@ -349,28 +339,13 @@ fun AppSettingsScreen(
         backdrop = backdrop
     )
 
-    StyledBottomSheet(
+    QuickSettingsConfigurationSheet(
         visible = quickSettingsSheet.value,
+        hiddenSettings = QuickSetting.entries.filter { it.name in hiddenQuickSettings }.toSet(),
+        onVisibilityChanged = { setting, visible ->
+            QuickSettingsPreferences.setHidden(context, setting.name, !visible)
+        },
         onDismiss = { quickSettingsSheet.value = false },
-        backdrop = backdrop
-    ) { innerBackdrop, _ ->
-        val maximumHeight = (LocalConfiguration.current.screenHeightDp.dp - 96.dp).coerceAtLeast(160.dp)
-        Column(Modifier.fillMaxWidth().heightIn(max = maximumHeight).testTag("quick-settings-configuration").verticalScroll(rememberScrollState())
-            .padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(stringResource(R.string.quick_settings_title), Modifier.weight(1f),
-                    style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
-                StyledButton(onClick = { quickSettingsSheet.value = false }, backdrop = innerBackdrop) {
-                    Text(stringResource(R.string.quick_settings_done), color = MaterialTheme.colorScheme.onSurface)
-                }
-            }
-            Text(stringResource(R.string.quick_settings_visibility_description),
-                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            QuickSettingsChoices(quickSettingsOrder, QuickSetting.entries.filter { it.name in hiddenQuickSettings }.toSet(),
-                onVisibilityChanged = { setting, visible -> QuickSettingsPreferences.setHidden(context, setting.name, !visible) },
-                backdrop = innerBackdrop)
-        }
-    }
+    )
 
 }

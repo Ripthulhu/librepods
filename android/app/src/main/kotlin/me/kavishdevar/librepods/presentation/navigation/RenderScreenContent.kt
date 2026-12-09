@@ -16,9 +16,6 @@ import me.kavishdevar.librepods.audio.nativeSpatialVersion
 import me.kavishdevar.librepods.LibrePodsApplication
 import me.kavishdevar.librepods.bluetooth.DeviceSettingsRefreshResult
 import me.kavishdevar.librepods.core.bluetooth.MacAddress
-import me.kavishdevar.librepods.core.bluetooth.aacp.types.ControlCommandIdentifier
-import me.kavishdevar.librepods.core.devices.ConnectionState
-import me.kavishdevar.librepods.core.devices.effectiveControl
 import me.kavishdevar.librepods.data.updates.updates
 import me.kavishdevar.librepods.core.devices.AppleDevice
 import me.kavishdevar.librepods.core.devices.Device
@@ -41,8 +38,7 @@ import me.kavishdevar.librepods.presentation.screens.apple.StemSwipeActionScreen
 import me.kavishdevar.librepods.presentation.screens.apple.StemGestureSettingsScreen
 import me.kavishdevar.librepods.presentation.screens.apple.CameraControlScreen
 import me.kavishdevar.librepods.presentation.screens.apple.CameraDiagnosticsScreen
-import me.kavishdevar.librepods.presentation.screens.apple.BatteryHealthScreen
-import me.kavishdevar.librepods.presentation.screens.apple.ChargingSettings
+import me.kavishdevar.librepods.presentation.screens.apple.BatteryHealthRoute
 import me.kavishdevar.librepods.presentation.screens.apple.CallControlScreen
 import me.kavishdevar.librepods.presentation.screens.apple.DebugRoute
 import me.kavishdevar.librepods.presentation.screens.apple.EqualizerRoute
@@ -566,21 +562,12 @@ fun RenderScreenContent(
 
         is Screen.BatteryHealth -> {
             val device = devices[screen.macAddress] as? AppleDevice ?: return
-            val state by device.state.collectAsState()
-            val settings by device.settings.collectAsState()
-            val connection by device.connectionState.collectAsState()
-            val chargeLimit = ControlCommandIdentifier.DYNAMIC_END_OF_CHARGE
-            BatteryHealthScreen(health = state.batteryHealth, battery = state.battery, onBack = navigateBack) {
-                ChargingSettings(
-                    optimizedCharge = state.effectiveControl(chargeLimit, settings)?.firstOrNull() == 1.toByte(),
-                    optimizedChargeEnabled = connection == ConnectionState.CONNECTED,
-                    onOptimizedChargeChanged = { device.setControlCommand(chargeLimit, it) },
-                    cacheDisconnectedBattery = settings.cacheDisconnectedComponentBattery,
-                    onCacheDisconnectedBatteryChanged = { enabled ->
-                        device.updateSettings { it.copy(cacheDisconnectedComponentBattery = enabled) }
-                    },
-                )
-            }
+            val factory = createAppleViewModelFactory(device, appDataRepository, recordingRepository, heartRateRepository)
+            val appleViewModel: AppleViewModel = viewModel(
+                key = "${screen.macAddress.value}:${device.connectionNumber}",
+                factory = factory,
+            )
+            BatteryHealthRoute(viewModel = appleViewModel, navigateBack = navigateBack)
         }
 
         is Screen.HeartRate -> {

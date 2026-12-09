@@ -75,10 +75,19 @@ app's root helper and Android 17 Device ID module. See the
   The Apple theme uses glass on supported Android versions. The slider remains
   legible when system blur is unavailable. Adjusting the on-screen slider
   leaves the Dynamic Island quiet. Stem-initiated mode changes can still show it.
+  The visibility editor uses an opaque sheet with a fixed **Done** button and
+  a scrolling grouped list, so the settings page underneath stays out of the text.
 - **Battery, ear detection and Conversation Awareness.** Availability depends
   on the AirPods and connection. The island can show battery reports from a
   case opening before the phone connects. Changes made automatically by
   Conversation Awareness stay quiet in the island.
+- **Temporary full charge.** On directly connected AirPods Pro 3 running 9B47,
+  open **Battery Health → Charging settings → Charge to Full Now**. With
+  Optimized Charge Limit enabled, it requests a four-hour exception while
+  preserving that setting. The app shows the requested expiry and lets you
+  retry. Physical charging and return to normal policy still need validation;
+  the button reports a request, not confirmed accessory acceptance. See the
+  [temporary charging protocol](PROTOCOL.md#temporary-full-charge).
 - **Headphone Accommodations and hearing settings.** Custom Transparency, Loud
   Sound Reduction, Hearing Aid and Media Assist have separate model and
   current-session checks. An accepted write alone cannot establish that the

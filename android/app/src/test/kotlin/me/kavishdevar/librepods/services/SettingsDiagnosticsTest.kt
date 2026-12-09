@@ -57,6 +57,7 @@ class SettingsDiagnosticsTest {
         `when`(device.settingsSocketReady).thenReturn(true)
         `when`(device.settingsOperationPending).thenReturn(true)
         `when`(aacp.captureAudioSocket()).thenReturn(mock(BluetoothSocket::class.java))
+        `when`(aacp.chargeToFullRequest).thenReturn(MutableStateFlow<ChargeToFullResult?>(null))
         @Suppress("UNCHECKED_CAST")
         val devices = LibrePodsService::class.java.getDeclaredField("_devices").apply { isAccessible = true }
             .get(service) as MutableStateFlow<Map<MacAddress, Device<*, *, *>>>
@@ -76,10 +77,13 @@ class SettingsDiagnosticsTest {
         assertTrue(output.contains("pending=HEARING_AID"))
         assertTrue(output.contains("settings_game device_index=0 desired_preference=off controller_present=false desired_controller=unknown active=unknown"))
         assertTrue(output.contains("settings_route device_index=0 bridge_connected=false route_matches=false"))
+        assertTrue(output.contains("settings_full_charge device_index=0 readiness=NOT_READY last_sent_expires_at_unix_s=0 " +
+            "last_sent_packets=0 device_acceptance=unconfirmed"))
         assertFalse(output.contains("AA:BB:CC:DD:EE:FF"))
         assertFalse(output.contains("PRIVATE_AIRPODS_NAME"))
         assertFalse(output.contains("PRIVATE_HEARING_PROFILE"))
-        assertTrue(mockingDetails(aacp).invocations.all { it.method.name in setOf("captureAudioSocket", "isMicrophoneRequested") })
+        assertTrue(mockingDetails(aacp).invocations.all {
+            it.method.name in setOf("captureAudioSocket", "isMicrophoneRequested", "getChargeToFullRequest") })
         verify(device, never()).metadata
     }
 
@@ -102,7 +106,8 @@ class SettingsDiagnosticsTest {
         assertTrue(output.contains("restoring=off remote_restore_pending=on issue=WAITING_FOR_AUDIO"))
         assertFalse(output.contains("AA:BB:CC:DD:EE:FF"))
         assertFalse(output.contains("PRIVATE_HEARING_PROFILE"))
-        assertTrue(mockingDetails(aacp).invocations.all { it.method.name in setOf("captureAudioSocket", "isMicrophoneRequested") })
+        assertTrue(mockingDetails(aacp).invocations.all {
+            it.method.name in setOf("captureAudioSocket", "isMicrophoneRequested", "getChargeToFullRequest") })
         assertTrue(mockingDetails(device).invocations.none { it.method.name.startsWith("set") || it.method.name.startsWith("update") })
     }
 
