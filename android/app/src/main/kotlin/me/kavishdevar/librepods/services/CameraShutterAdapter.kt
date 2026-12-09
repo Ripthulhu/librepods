@@ -5,10 +5,12 @@ package me.kavishdevar.librepods.services
 internal object CameraShutterAdapters {
     const val PIXEL_CAMERA_PACKAGE = "com.google.android.GoogleCamera"
 
-    // Historical AOSP GoogleCameraHelperImpl identifies these exact Camera2 resource names.
-    // Current camera builds must expose a matching node; otherwise the adapter is unavailable.
+    // Physical Pixel Camera uses its own resource namespace, unlike the AOSP Camera2 app.
+    // https://github.com/leancodepl/patrol/blob/7e0d175f2373801b9546c4b309539da5b9d30050/packages/patrol/android/src/main/kotlin/pl/leancode/patrol/AutomatorConstants.kt
+    // Retain the historical GoogleCameraHelperImpl IDs for older camera layouts.
     // https://android.googlesource.com/platform/platform_testing/+/366c27f32fad711a687c46a0154abac163e933cd/
     private val shutterIds = mapOf(PIXEL_CAMERA_PACKAGE to setOf(
+        "$PIXEL_CAMERA_PACKAGE:id/shutter_button",
         "com.android.camera2:id/shutter_button",
         "com.android.camera2:id/photo_video_button",
     ))

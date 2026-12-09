@@ -45,6 +45,7 @@ import me.kavishdevar.librepods.presentation.components.primitives.StyledList
 import me.kavishdevar.librepods.presentation.components.primitives.StyledScaffold
 import me.kavishdevar.librepods.presentation.components.primitives.styledListItem
 import me.kavishdevar.librepods.services.CameraShutterAdapters
+import me.kavishdevar.librepods.services.CameraShutterCheck
 import me.kavishdevar.librepods.services.LibrePodsAccessibilityService
 
 @Composable
@@ -56,6 +57,7 @@ fun StemControlsScreen(device: AppleDevice, navigateBack: (() -> Unit)?) {
     val accessibility by LibrePodsAccessibilityService.instance.collectAsState()
     val foreground by LibrePodsAccessibilityService.foregroundPackage.collectAsState()
     val readyCamera by LibrePodsAccessibilityService.readyCameraPackage.collectAsState()
+    val lastCameraCheck by LibrePodsAccessibilityService.lastCameraCheck.collectAsState()
     val lastShutterAccepted by LibrePodsAccessibilityService.cameraShutterRequestAccepted.collectAsState()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -78,6 +80,7 @@ fun StemControlsScreen(device: AppleDevice, navigateBack: (() -> Unit)?) {
             connected = connection == ConnectionState.CONNECTED && state.controlSession > 0,
             writing = writing, accessibilityAvailable = accessibility != null,
             foreground = foreground, readyCamera = readyCamera, lastShutterAccepted = lastShutterAccepted,
+            lastCameraCheck = lastCameraCheck,
             error = error, navigateBack = navigateBack,
             onAction = { side, type, action ->
                 val socket = device.aacp.captureAudioSocket()
@@ -148,6 +151,7 @@ internal fun StemControlsContent(
     @StringRes error: Int?, navigateBack: (() -> Unit)?,
     onAction: (String, StemPressType, StemAction) -> Unit,
     onCamera: (StemCameraAction, String?) -> Unit, onAccessibility: () -> Unit,
+    lastCameraCheck: CameraShutterCheck? = null,
 ) {
     var choice by remember { mutableStateOf<StemChoice?>(null) }
     var cameraDialog by remember { mutableStateOf(false) }
@@ -204,6 +208,9 @@ internal fun StemControlsContent(
                 foreground == selectedPackage -> R.string.stem_camera_no_match
                 else -> R.string.stem_camera_waiting
             })
+            lastCameraCheck?.takeIf { it.packageName == selectedPackage }?.let {
+                StemNote(if (it.available) R.string.stem_camera_last_ready else R.string.stem_camera_last_no_match)
+            }
             if (control.cameraActive) StemNote(R.string.stem_camera_context_active)
             lastShutterAccepted?.let { StemNote(if (it) R.string.stem_camera_request_accepted
                 else R.string.stem_camera_unavailable_feedback) }

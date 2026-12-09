@@ -32,6 +32,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import me.kavishdevar.librepods.R
 
+/** Last inspection of a supported camera, independent of the current foreground app. */
+internal data class CameraShutterCheck(val packageName: String, val available: Boolean)
+
 @SuppressLint("AccessibilityPolicy")
 class LibrePodsAccessibilityService: AccessibilityService() {
     companion object {
@@ -41,6 +44,9 @@ class LibrePodsAccessibilityService: AccessibilityService() {
         private val _readyCameraPackage = MutableStateFlow<String?>(null)
         /** Null when the exact adapter cannot currently find one actionable shutter. */
         val readyCameraPackage: StateFlow<String?> = _readyCameraPackage.asStateFlow()
+        private val _lastCameraCheck = MutableStateFlow<CameraShutterCheck?>(null)
+        /** Retained when returning to LibrePods; this does not indicate current readiness. */
+        internal val lastCameraCheck: StateFlow<CameraShutterCheck?> = _lastCameraCheck.asStateFlow()
         private val _isCameraOpen = MutableStateFlow(false)
         val isCameraOpen: StateFlow<Boolean> = _isCameraOpen.asStateFlow()
         val supportedCameraPackages: Set<String> = CameraShutterAdapters.packages
@@ -57,6 +63,7 @@ class LibrePodsAccessibilityService: AccessibilityService() {
     override fun onServiceConnected() {
         super.onServiceConnected()
         instance.value = this
+        clearForeground(clearLastCheck = true)
         runCatching { refreshForeground() }.onFailure {
             clearForeground()
             Log.w("OptionalAccessibility", "Cannot inspect active window (${it.javaClass.simpleName})")
@@ -84,16 +91,26 @@ class LibrePodsAccessibilityService: AccessibilityService() {
         val rootPackage = try { root?.packageName?.toString() } finally { recycleNode(root) }
         val current = rootPackage?.takeIf { eventPackage == null || eventPackage == it }
         _foregroundPackage.value = current
-        _isCameraOpen.value = current in supportedCameraPackages
-        _readyCameraPackage.value = current?.takeIf { it in supportedCameraPackages && shutterAdapter.isAvailable(it) }
+        val camera = current?.takeIf { it in supportedCameraPackages }
+        _isCameraOpen.value = camera != null
+        val available = camera?.let(shutterAdapter::isAvailable) == true
+        _readyCameraPackage.value = camera?.takeIf { available }
+        camera?.let { rememberCameraCheck(CameraShutterCheck(it, available)) }
     }
 
-    private fun clearForeground() {
+    private fun rememberCameraCheck(check: CameraShutterCheck) {
+        if (_lastCameraCheck.value == check) return
+        _lastCameraCheck.value = check
+        Log.i("CameraShutter", "package=${check.packageName} available=${check.available}")
+    }
+
+    private fun clearForeground(clearLastCheck: Boolean = false) {
         if (instance.value !== this) return
         _foregroundPackage.value = null
         _readyCameraPackage.value = null
         _isCameraOpen.value = false
         _cameraShutterRequestAccepted.value = null
+        if (clearLastCheck) _lastCameraCheck.value = null
     }
 
     /** Request a supported foreground shutter click. This cannot confirm a captured/saved photo. */
@@ -115,16 +132,16 @@ class LibrePodsAccessibilityService: AccessibilityService() {
         return accepted
     }
 
-    override fun onInterrupt() { clearForeground() }
+    override fun onInterrupt() { clearForeground(clearLastCheck = true) }
 
     override fun onUnbind(intent: Intent?): Boolean {
-        clearForeground()
+        clearForeground(clearLastCheck = true)
         if (instance.value === this) instance.value = null
         return super.onUnbind(intent)
     }
 
     override fun onDestroy() {
-        clearForeground()
+        clearForeground(clearLastCheck = true)
         if (instance.value === this) instance.value = null
         super.onDestroy()
     }

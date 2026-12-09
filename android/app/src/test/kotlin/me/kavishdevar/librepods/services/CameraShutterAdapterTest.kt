@@ -6,7 +6,7 @@ import org.junit.Test
 
 class CameraShutterAdapterTest {
     private val camera = CameraShutterAdapters.PIXEL_CAMERA_PACKAGE
-    private val shutterId = "com.android.camera2:id/shutter_button"
+    private val shutterId = "$camera:id/shutter_button"
 
     private inner class Node(
         override var packageName: String? = camera,
@@ -30,7 +30,7 @@ class CameraShutterAdapterTest {
         override fun findByResourceId(id: String): List<CameraShutterNode> = nodes.filter { it.resourceId == id }
     }
 
-    @Test fun exactSupportedForegroundShutterGetsOneClickAndTrueOnlyMeansAccepted() {
+    @Test fun pixelCameraNamespaceShutterGetsOneClickAndTrueOnlyMeansAccepted() {
         val node = Node()
         val adapter = CameraShutterAdapter({ camera }, { Window(listOf(node)) })
         assertTrue(adapter.isAvailable(camera))
@@ -38,6 +38,16 @@ class CameraShutterAdapterTest {
         assertTrue(adapter.perform(camera) { true })
         assertEquals(1, node.clicks)
         assertEquals(3, node.closed) // Availability tree, first action tree, final action tree.
+    }
+
+    @Test fun historicalCamera2NamespaceShuttersRemainSupported() {
+        for (resourceId in listOf("com.android.camera2:id/shutter_button", "com.android.camera2:id/photo_video_button")) {
+            val node = Node(resourceId = resourceId)
+            val adapter = CameraShutterAdapter({ camera }, { Window(listOf(node)) })
+            assertTrue(adapter.isAvailable(camera))
+            assertTrue(adapter.perform(camera) { true })
+            assertEquals(1, node.clicks)
+        }
     }
 
     @Test fun aRejectedClickHasNoSecondAttemptOrFallback() {
@@ -71,7 +81,8 @@ class CameraShutterAdapterTest {
 
     @Test fun hiddenDisabledNonclickableForeignOrUnrecognizedNodesAreUnavailable() {
         for (node in listOf(Node(visible = false), Node(enabled = false), Node(supportsClick = false),
-            Node(packageName = "other.app"), Node(windowId = 8), Node(resourceId = "other:id/shutter_button"))) {
+            Node(packageName = "other.app"), Node(windowId = 8), Node(resourceId = "other:id/shutter_button"),
+            Node(resourceId = "$camera:id/photo_video_paginator"))) {
             val adapter = CameraShutterAdapter({ camera }, { Window(listOf(node)) })
             assertFalse(adapter.isAvailable(camera))
             assertFalse(adapter.perform(camera) { true })

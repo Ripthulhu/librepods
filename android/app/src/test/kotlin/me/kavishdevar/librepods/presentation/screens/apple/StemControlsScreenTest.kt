@@ -20,6 +20,7 @@ import me.kavishdevar.librepods.core.devices.StemGestureControlState
 import me.kavishdevar.librepods.presentation.design.DesignSystem
 import me.kavishdevar.librepods.presentation.design.LibrePodsTheme
 import me.kavishdevar.librepods.services.CameraShutterAdapters
+import me.kavishdevar.librepods.services.CameraShutterCheck
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -93,5 +94,24 @@ class StemControlsScreenTest {
         compose.onNodeWithTag("stem-camera-package").performScrollTo().assertIsNotEnabled()
         compose.onNodeWithTag("stem-camera-trigger").assertIsNotEnabled()
         compose.onNodeWithTag("stem-accessibility").performScrollTo().assertIsEnabled()
+    }
+
+    @Test fun lastCameraNoMatchRemainsVisibleAfterReturningToLibrePods() {
+        val camera = CameraShutterAdapters.PIXEL_CAMERA_PACKAGE
+        compose.setContent {
+            LibrePodsTheme(designSystem = DesignSystem.Apple) {
+                StemControlsContent(AppleSettings(cameraAction = StemCameraAction.SINGLE, cameraPackage = camera),
+                    StemGestureControlState(eligible = true), connected = true, writing = false,
+                    accessibilityAvailable = true, foreground = "me.kavishdevar.librepods", readyCamera = null,
+                    lastShutterAccepted = null, error = null, navigateBack = {}, onAction = { _, _, _ -> },
+                    onCamera = { _, _ -> }, onAccessibility = {}, lastCameraCheck = CameraShutterCheck(camera, false))
+            }
+        }
+        compose.onNodeWithText("Open the selected camera to make its shutter available.")
+            .performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Last camera check: no recognized, actionable shutter was found.")
+            .performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Recognized shutter available").assertDoesNotExist()
+        compose.onNodeWithText("Camera control requested for both stems").assertDoesNotExist()
     }
 }
