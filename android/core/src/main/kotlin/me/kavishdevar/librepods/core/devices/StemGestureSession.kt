@@ -95,7 +95,11 @@ internal class StemGestureSession<T : Any> {
     }
 
     private fun publishExecution(plan: StemGesturePlan) {
-        execution = if (ready && context.eligible && session > 0 && plan.mask != 0) {
+        if (!ready || !context.eligible) {
+            execution = null
+            return
+        }
+        execution = if (session > 0 && plan.mask != 0) {
             transport?.let { ExecutionSnapshot(it, session, plan) }
         } else null
     }
