@@ -9,6 +9,7 @@ import java.io.IOException
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.concurrent.thread
 import kotlinx.coroutines.CoroutineScope
@@ -121,7 +122,10 @@ class AacpServiceDisconnectTest {
         replacementShadow.onClose = { closes.incrementAndGet() }
         try {
             bind(manager, replacement)
-            fixture.device.updateState { it.copy(controlSession = 2) }
+            (AACPManager::class.java.getDeclaredField("connectionEpoch").apply { isAccessible = true }
+                .get(manager) as AtomicLong).set(1)
+            reportInitialMode(manager, replacement)
+            assertEquals(2L, fixture.device.state.value.controlSession)
             accept(manager, replacement, completed = true)
             val before = fixture.device.state.value
             manager.processPacket(request, fixture.socket)
@@ -213,7 +217,8 @@ class AacpServiceDisconnectTest {
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
         bind(device.aacp, socket)
         AACPManager::class.java.getDeclaredField("connectionScope").apply { isAccessible = true }.set(device.aacp, scope)
-        device.updateState { it.copy(controlSession = 1) }
+        reportInitialMode(device.aacp, socket)
+        assertEquals(1L, device.state.value.controlSession)
         accept(device.aacp, socket, accepted)
         try { test(Fixture(device, socket, scope)) }
         finally { device.aacp.disconnect(); socket.close(); scope.cancel() }
@@ -227,6 +232,10 @@ class AacpServiceDisconnectTest {
     }
 
     private fun socket(): BluetoothSocket = Shadow.newInstanceOf(BluetoothSocket::class.java).also { it.connect() }
+    private fun reportInitialMode(manager: AACPManager, socket: BluetoothSocket) {
+        // A genuine accepted control report establishes epoch + 1. Mode 2 remains a distinct pending write in its test.
+        manager.processPacket(byteArrayOf(4, 0, 4, 0, 9, 0, 0x0d, 1, 0, 0, 0), socket)
+    }
     private fun bind(manager: AACPManager, socket: BluetoothSocket) {
         AACPManager::class.java.getDeclaredField("socket").apply { isAccessible = true }.set(manager, socket)
     }

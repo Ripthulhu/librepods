@@ -71,6 +71,7 @@ import me.kavishdevar.librepods.core.devices.AirPodsModel
 import me.kavishdevar.librepods.core.devices.AirPodsSpecs
 import me.kavishdevar.librepods.core.devices.BaseCapability
 import me.kavishdevar.librepods.core.devices.BatteryStatus
+import me.kavishdevar.librepods.core.devices.Battery
 import me.kavishdevar.librepods.core.devices.HearingModes
 import me.kavishdevar.librepods.core.devices.HearingMode
 import me.kavishdevar.librepods.core.devices.AccommodationsRequestState
@@ -1461,14 +1462,7 @@ class AACPManager(private val device: AppleDevice,
         var retiredSensors: RTBuddyManager? = null
         var finalPacket: ByteArray? = null
         val retired = retireForTransport(this, expected, { socket }) {
-            val accepted = expected != null && settingsStartup?.let {
-                it.socket === expected && it.sent && it.received && it.session == device.state.value.controlSession
-            } == true
-            finalPacket = when {
-                accepted && peerServiceClose -> settingsDisconnectResponse()
-                accepted && clearStemDelegation -> stemGestureReleasePacket()
-                else -> null
-            }
+            finalPacket = finalServicePacket(expected, peerServiceClose, clearStemDelegation)
             device.audioDiagnostics.retireSession(device.state.value.controlSession)
             val preserveNearbyBattery = pendingConnect?.takeIf { it.socket === expected }?.preserveNearbyBattery == true
             retiredSensors = rtBuddyManager
@@ -1493,17 +1487,8 @@ class AACPManager(private val device: AppleDevice,
             eqTimeout?.cancel()
             eqTimeout = null
             device.updateState {
-                val knownBatteries = it.battery.filter { battery ->
-                    battery.level in 0..100 && battery.observedAt != null && battery.observedAt >= 0 &&
-                        battery.status != BatteryStatus.UNKNOWN
-                }
-                val retainedBatteries = when {
-                    preserveNearbyBattery || (preserveControlState && !notifyDevice) -> knownBatteries.toSet()
-                    device.settings.value.cacheDisconnectedComponentBattery -> knownBatteries.map { battery ->
-                        battery.copy(status = BatteryStatus.DISCONNECTED, present = false)
-                    }.toSet()
-                    else -> emptySet()
-                }
+                val retainedBatteries = batteryAfterDisconnect(it.battery,
+                    preserveNearbyBattery || (preserveControlState && !notifyDevice))
                 it.copy(battery = retainedBatteries, connectedDevices = emptyList(), capabilities = emptySet(), budRoleRaw = emptyList(), caseInfo = null,
                     conversationAwarenessState = 0, conversationAwarenessSequence = 0, lastListeningModeRequest = null,
                     quietListeningModeReport = null,
@@ -1522,13 +1507,46 @@ class AACPManager(private val device: AppleDevice,
             }
         }
         if (!retired) return false
+        closeRetiredTransport(expected, finalPacket)
+        // Outside the manager monitor and after close releases any in-flight gesture writer.
+        device.retireStemGestures(expected)
+        retiredSensors?.close()
+        Log.i(TAG, "disconnected")
+        return true
+    }
+
+    private fun batteryAfterDisconnect(battery: Set<Battery>, preserveReports: Boolean): Set<Battery> {
+        val known = battery.filter {
+            it.level in 0..100 && it.observedAt != null && it.observedAt >= 0 && it.status != BatteryStatus.UNKNOWN
+        }
+        return when {
+            preserveReports -> known.toSet()
+            device.settings.value.cacheDisconnectedComponentBattery -> known.map {
+                it.copy(status = BatteryStatus.DISCONNECTED, present = false)
+            }.toSet()
+            else -> emptySet()
+        }
+    }
+
+    /** Called under retirement's publication guard, before readiness is cleared. */
+    private fun finalServicePacket(expected: BluetoothSocket?, peerServiceClose: Boolean,
+        clearStemDelegation: Boolean): ByteArray? {
+        if (expected == null || captureSettingsSocket() !== expected) return null
+        return when {
+            peerServiceClose -> settingsDisconnectResponse()
+            clearStemDelegation -> stemGestureReleasePacket()
+            else -> null
+        }
+    }
+
+    /** Only the captured terminal packet may be written after retirement; ordinary sends are already disabled. */
+    private fun closeRetiredTransport(expected: BluetoothSocket?, closingPacket: ByteArray?) {
         val closeSocket = {
             runCatching { expected?.close() }.onFailure { error ->
                 Log.e(TAG, "Error closing socket: ${error.javaClass.simpleName}")
             }
             Unit
         }
-        val closingPacket = finalPacket
         if (closingPacket != null && expected != null) {
             runCatching {
                 finishLogicalServiceClose(writeResponse = {
@@ -1543,11 +1561,6 @@ class AACPManager(private val device: AppleDevice,
                 Log.w(TAG, "Final service write failed: ${error.javaClass.simpleName}")
             }
         } else closeSocket()
-        // Outside the manager monitor and after close releases any in-flight gesture writer.
-        device.retireStemGestures(expected)
-        retiredSensors?.close()
-        Log.i(TAG, "disconnected")
-        return true
     }
 
     fun setCustomEq(customEq: CustomEq, expectedSocket: BluetoothSocket? = captureAudioSocket(),

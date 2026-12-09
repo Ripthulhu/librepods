@@ -1077,9 +1077,11 @@ class AppleDevice(
                           expectedSession: Long = state.value.controlSession): Boolean =
         setStemAction(side, StemPressType.LONG_PRESS, action, expectedSocket, expectedSession)
 
-    fun hostStemAction(event: AppleEvent.StemPress): StemAction? = synchronized(stemGestureLock) {
-        if (!ownsStemSession(event.sourceSocket, event.sourceSession)) return@synchronized null
-        stemGestures.action(event.sourceSocket, event.sourceSession, event.pressType, event.bud)
+    /** Safe for Main-thread callbacks even while a gesture control write is blocked. */
+    fun hostStemAction(event: AppleEvent.StemPress): StemAction? {
+        if (!ownsStemSession(event.sourceSocket, event.sourceSession)) return null
+        val action = stemGestures.action(event.sourceSocket, event.sourceSession, event.pressType, event.bud)
+        return if (ownsStemSession(event.sourceSocket, event.sourceSession)) action else null
     }
 
     fun hostHoldAction(event: AppleEvent.StemPress): StemAction? =

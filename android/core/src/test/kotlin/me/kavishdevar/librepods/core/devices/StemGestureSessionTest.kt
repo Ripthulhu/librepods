@@ -102,4 +102,26 @@ class StemGestureSessionTest {
         assertNull(owner.action(socket, 1, StemPressType.LONG_PRESS, StemPressBud.LEFT))
         assertFalse(owner.updateSettings(socket, 1, choice, write))
     }
+
+    @Test fun retiredWriteCompletionCannotReplaceTheNextSessionsExecutionPolicy() {
+        val owner = StemGestureSession<Any>()
+        owner.updateContext(socket, 1, local, choice, write)
+        owner.configure(socket, 1, choice, write)
+        val replacement = Any()
+        val nextChoice = choice.copy(leftSinglePressAction = StemAction.DIGITAL_ASSISTANT)
+        assertFalse(owner.updateContext(socket, 1, local.copy(callActive = true), choice) { mask ->
+            assertEquals(0, mask)
+            assertNull(owner.action(socket, 1, StemPressType.SINGLE_PRESS, StemPressBud.LEFT))
+            owner.retire(socket)
+            owner.updateContext(replacement, 2, local, nextChoice, write)
+            assertTrue(owner.configure(replacement, 2, nextChoice, write))
+            true
+        })
+        assertNull(owner.action(socket, 1, StemPressType.SINGLE_PRESS, StemPressBud.LEFT))
+        assertEquals(15, owner.state.requestedMask)
+        assertEquals(StemAction.DIGITAL_ASSISTANT,
+            owner.action(replacement, 2, StemPressType.SINGLE_PRESS, StemPressBud.LEFT))
+        assertTrue(owner.retire(replacement))
+        assertNull(owner.action(replacement, 2, StemPressType.SINGLE_PRESS, StemPressBud.LEFT))
+    }
 }

@@ -619,7 +619,7 @@ class FirmwareUpdateSession(
     private fun startMtic(peer: FirmwareUpdatePeer, repeatOffer: Boolean = false) {
         val mtic = peer.mtic ?: return
         val root = peers[0] ?: return
-        if (!canReadMticFrom(peer) || (asset == null && onBatteryHealth == null && mtic.diagnosticToken == null)) return
+        if (!canReadMticFrom(peer) || !hasMticTransferConsumer(mtic)) return
         if (root.model !in firmwareBudModels || !root.transferProtocol) return
         val firstAcknowledgement = !mtic.acknowledged
         if (!mtic.acknowledged || repeatOffer) {
@@ -630,6 +630,9 @@ class FirmwareUpdateSession(
         requestMticRange(peer, mtic)
         if (!closed && firstAcknowledgement && asset == null) watchPassiveMtic(peer, mtic)
     }
+
+    private fun hasMticTransferConsumer(mtic: CaseMtic): Boolean =
+        asset != null || onBatteryHealth != null || mtic.diagnosticToken != null
 
     private fun watchPassiveMtic(peer: FirmwareUpdatePeer, mtic: CaseMtic) {
         val before = peer.mticProgress

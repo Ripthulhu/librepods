@@ -7,6 +7,10 @@ internal data class MticCaptureContext(
     val token: Long, val sessionId: String, val sequence: Long, val routeGeneration: Long, val offeredAtMillis: Long,
 )
 
+internal data class MticSourcePeer(
+    val endpointId: Int, val model: String?, val activeFirmware: String?, val protocolVersion: Int,
+)
+
 /** Observes CaseMtic's validated traversal. It does not choose ranges or change protocol validation. */
 internal class MticDiagnosticCollector(private val context: MticCaptureContext) {
     private val header = ByteArray(44)
@@ -76,15 +80,14 @@ internal class MticDiagnosticCollector(private val context: MticCaptureContext) 
         payload = null
     }
 
-    fun finish(announcement: ByteArray, endpointId: Int,
-        peerModel: String?, activeFirmware: String?, protocolVersion: Int, completedAtMillis: Long): MticDiagnosticAsset {
+    fun finish(announcement: ByteArray, source: MticSourcePeer, completedAtMillis: Long): MticDiagnosticAsset {
         val offer = ByteBuffer.wrap(announcement)
         val id = offer.getShort(6).toInt() and 0xffff
         val size = offer.getInt(24)
         val parts = offer.getShort(28).toInt() and 0xffff
         return MticDiagnosticAsset(
             context.token, context.sessionId, context.sequence, context.routeGeneration,
-            endpointId, peerModel, activeFirmware, protocolVersion, id, size,
+            source.endpointId, source.model, source.activeFirmware, source.protocolVersion, id, size,
             List(4) { offer.getInt(8 + it * 4).toLong() and 0xffff_ffffL },
             context.offeredAtMillis, completedAtMillis, parts, rows.toList(), parts - rows.size,
             globalMetadataOmitted, announcement.copyOf(), header, globalMetadata,

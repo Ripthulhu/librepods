@@ -1306,28 +1306,34 @@ class LibrePodsService: Service() {
     fun observeStemActions(device: AppleDevice): Job = serviceScope.launch(Dispatchers.IO, start = CoroutineStart.UNDISPATCHED) {
         device.events.collect { event ->
             if (event !is AppleEvent.StemPress) return@collect
-            fun current() = currentStemEvent(device, event)
             if (Log.isLoggable(STEM_ACTIONS_TAG, Log.DEBUG))
-                Log.d(STEM_ACTIONS_TAG, "stem=${event.pressType}/${event.bud} current=${current()}")
-            if (!current()) return@collect
-            when (val action = device.hostStemAction(event)) {
-                StemAction.DIGITAL_ASSISTANT -> withContext(Dispatchers.Main.immediate) {
-                    if (current() && device.hostStemAction(event) == action &&
-                        !AssistantLauncher.launch(this@LibrePodsService))
-                        Toast.makeText(this@LibrePodsService, R.string.assistant_launch_failed, Toast.LENGTH_LONG).show()
-                }
-                StemAction.CYCLE_NOISE_CONTROL_MODES -> if (current()) device.cycleStemListeningMode(event)
-                StemAction.PLAY_PAUSE, StemAction.NEXT_TRACK, StemAction.PREVIOUS_TRACK -> {
-                    if (current() && device.hostStemAction(event) == action) dispatchStemMediaKey(action)
-                }
-                StemAction.CAMERA_SHUTTER -> withContext(Dispatchers.Main.immediate) {
-                    val camera = device.settings.value.cameraPackage ?: return@withContext
-                    LibrePodsAccessibilityService.instance.value?.performCameraShutter(camera) {
-                        current() && device.settings.value.cameraPackage == camera && device.hostStemAction(event) == action
-                    }
-                }
-                else -> Unit
+                Log.d(STEM_ACTIONS_TAG, "stem=${event.pressType}/${event.bud} current=${currentStemEvent(device, event)}")
+            if (currentStemEvent(device, event)) performStemAction(device, event)
+        }
+    }
+
+    private fun currentStemAction(device: AppleDevice, event: AppleEvent.StemPress, action: StemAction): Boolean =
+        currentStemEvent(device, event) && device.hostStemAction(event) == action
+
+    private suspend fun performStemAction(device: AppleDevice, event: AppleEvent.StemPress) {
+        when (val action = device.hostStemAction(event)) {
+            StemAction.DIGITAL_ASSISTANT -> withContext(Dispatchers.Main.immediate) {
+                if (currentStemAction(device, event, action) && !AssistantLauncher.launch(this@LibrePodsService))
+                    Toast.makeText(this@LibrePodsService, R.string.assistant_launch_failed, Toast.LENGTH_LONG).show()
             }
+            StemAction.CYCLE_NOISE_CONTROL_MODES -> if (currentStemEvent(device, event)) device.cycleStemListeningMode(event)
+            StemAction.PLAY_PAUSE, StemAction.NEXT_TRACK, StemAction.PREVIOUS_TRACK -> {
+                if (currentStemAction(device, event, action)) dispatchStemMediaKey(action)
+            }
+            StemAction.CAMERA_SHUTTER -> requestCameraShutter(device, event)
+            else -> Unit
+        }
+    }
+
+    private suspend fun requestCameraShutter(device: AppleDevice, event: AppleEvent.StemPress) = withContext(Dispatchers.Main.immediate) {
+        val camera = device.settings.value.cameraPackage ?: return@withContext
+        LibrePodsAccessibilityService.instance.value?.performCameraShutter(camera) {
+            device.settings.value.cameraPackage == camera && currentStemAction(device, event, StemAction.CAMERA_SHUTTER)
         }
     }
 

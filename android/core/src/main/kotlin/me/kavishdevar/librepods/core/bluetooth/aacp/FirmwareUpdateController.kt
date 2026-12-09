@@ -240,10 +240,8 @@ class FirmwareUpdateController(
             onBatteryHealth = onBatteryHealth?.let { publish ->
                 { reading -> if (current === run) publish(run.socket, reading) }
             },
-            diagnosticsCapture = { if (current === run) diagnosticsCapture() else null },
-            onMticDiagnostics = onMticDiagnostics?.let { publish ->
-                { record -> if (current === run) publish(run.socket, record) }
-            },
+            diagnosticsCapture = { captureDiagnostics(run) },
+            onMticDiagnostics = mticDiagnosticsPublisher(run),
             shouldExpirePassiveMtic = { current === run && !run.install.isCompleted },
             onCaseRouteEnded = {
                 synchronized(this) { if (current === run) history.caseRouteEnded() }
@@ -257,6 +255,12 @@ class FirmwareUpdateController(
                     }
                 }
             })
+
+    private fun captureDiagnostics(run: Run): Long? = if (current === run) diagnosticsCapture() else null
+
+    private fun mticDiagnosticsPublisher(run: Run): ((MticDiagnosticAsset) -> Unit)? = onMticDiagnostics?.let { publish ->
+        { record -> if (current === run) publish(run.socket, record) }
+    }
 
     private fun recordProgress(run: Run, update: FirmwareEndpointUpdate) {
         val progress = attempt.value ?: return

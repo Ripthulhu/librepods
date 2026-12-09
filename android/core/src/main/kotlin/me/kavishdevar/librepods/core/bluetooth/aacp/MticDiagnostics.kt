@@ -19,6 +19,7 @@ object MticDiagnosticLimits {
 enum class MticOmission { METADATA_LIMIT, PAYLOAD_LIMIT, ASSET_LIMIT }
 
 /** Bytes are owned by the collector, never exposed as mutable arrays outside the core module. */
+@ConsistentCopyVisibility
 data class MticDiagnosticRow internal constructor(
     val index: Int,
     val tag: Int,
@@ -76,8 +77,7 @@ object MticAudioQualityParser {
     /** 9B47 proof: docs/airpods-pro3-9b47/audio-transport.md, “A concrete decoder target”. */
     fun parse(row: MticDiagnosticRow, peerModel: String?, activeFirmware: String?,
         assetVersion: List<Long>): MticAudioQuality? {
-        if (row.tag != CaseMtic.TAG || peerModel !in firmwareBudModels || activeFirmware != "9B47" ||
-            assetVersion != listOf(9L, 1L, 47L, 0L)) return null
+        if (row.tag != CaseMtic.TAG || !reviewedFirmware(peerModel, activeFirmware, assetVersion)) return null
         val identity = row.identity ?: return null
         if (identity.model != "A3064" || identity.event != EVENT || row.payloadLength != PAYLOAD_SIZE) return null
         val payload = row.payloadBytes?.takeIf { it.size == PAYLOAD_SIZE } ?: return null
@@ -85,9 +85,13 @@ object MticAudioQualityParser {
         // The fifth slots at 0x5d/0x67 and scalar counters have no established meaning here.
         return MticAudioQuality(List(4) { bin(0x55 + it * 2) }, List(4) { bin(0x5f + it * 2) })
     }
+
+    private fun reviewedFirmware(peerModel: String?, activeFirmware: String?, assetVersion: List<Long>): Boolean =
+        peerModel in firmwareBudModels && activeFirmware == "9B47" && assetVersion == listOf(9L, 1L, 47L, 0L)
 }
 
 /** A fully validated asset; rows omitted by a diagnostic cap do not change transfer success. */
+@ConsistentCopyVisibility
 data class MticDiagnosticAsset internal constructor(
     val captureToken: Long,
     val sessionId: String,
@@ -153,9 +157,8 @@ class MticDiagnosticsArchive {
     /** Call within the current-socket publication guard, using that accepted control session. */
     @Synchronized fun retain(connectionGeneration: Long, asset: MticDiagnosticAsset): Boolean {
         val prior = mutableState.value
-        if (!prior.enabled || asset.captureToken != token || connectionGeneration <= retiredThrough ||
-            asset.retainedBytes > MticDiagnosticLimits.MAX_ASSET_BYTES || asset.rows.size > MticDiagnosticLimits.MAX_ROWS)
-            return false
+        if (!prior.enabled || asset.captureToken != token || connectionGeneration <= retiredThrough) return false
+        if (asset.retainedBytes > MticDiagnosticLimits.MAX_ASSET_BYTES || asset.rows.size > MticDiagnosticLimits.MAX_ROWS) return false
         if (prior.assets.any { it.asset.sessionId == asset.sessionId && it.asset.sequence == asset.sequence }) return false
         val kept = prior.assets.toMutableList()
         var bytes = prior.retainedBytes

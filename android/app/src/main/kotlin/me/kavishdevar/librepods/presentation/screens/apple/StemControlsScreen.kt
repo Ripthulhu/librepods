@@ -138,6 +138,9 @@ private fun AppleSettings.action(side: String, type: StemPressType): StemAction 
     }.takeIf { it in StemAction.clickActions } ?: StemAction.NATIVE
 }
 
+private fun canUseCameraAction(action: StemCameraAction, accessibilityAvailable: Boolean, supported: Boolean): Boolean =
+    action == StemCameraAction.OFF || accessibilityAvailable && supported
+
 @Composable
 internal fun StemControlsContent(
     settings: AppleSettings, control: StemGestureControlState, connected: Boolean, writing: Boolean,
@@ -230,7 +233,7 @@ internal fun StemControlsContent(
             for (action in StemCameraAction.entries) {
                 styledListItem(modifier = Modifier.testTag("stem-camera-${action.name}"),
                     contentText = stringResource(action.label()), selected = settings.cameraAction == action,
-                    enabled = editable && (action == StemCameraAction.OFF || accessibilityAvailable && supported),
+                    enabled = editable && canUseCameraAction(action, accessibilityAvailable, supported),
                     onClick = { cameraDialog = false; onCamera(action, selectedPackage) })
             }
         }

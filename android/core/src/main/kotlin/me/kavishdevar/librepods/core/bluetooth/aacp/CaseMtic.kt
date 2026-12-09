@@ -36,7 +36,7 @@ internal class CaseMtic private constructor(
         if (result != 1) return null
         val collected = diagnostics ?: return null
         diagnostics = null
-        return collected.finish(announcement, endpointId, peerModel, activeFirmware, protocolVersion, completedAtMillis)
+        return collected.finish(announcement, MticSourcePeer(endpointId, peerModel, activeFirmware, protocolVersion), completedAtMillis)
     }
 
     var offset = 0

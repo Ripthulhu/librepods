@@ -634,6 +634,51 @@ class AacpProtocolReportsTest {
         } finally { replacement.close() }
     }
 
+    @Test fun hostActionLookupDoesNotWaitForABlockedGestureWriteOrKeepItsPreviousPolicy() = withTransport { device, socket ->
+        prepareGestures(device, socket)
+        assertTrue(device.setLongPressAction("left", StemAction.DIGITAL_ASSISTANT))
+        val saved = device.settings.value
+        val event = stemEvent(device, socket, StemPressType.LONG_PRESS, StemPressBud.LEFT)
+        assertEquals(StemAction.DIGITAL_ASSISTANT, device.hostStemAction(event))
+        val entered = CountDownLatch(1)
+        val release = CountDownLatch(1)
+        val resolved = CountDownLatch(1)
+        val written = AtomicReference<Boolean?>()
+        val action = AtomicReference<StemAction?>(StemAction.DIGITAL_ASSISTANT)
+        Shadow.extract<ProtocolReportSocketShadow>(socket).output.beforeWrite = {
+            entered.countDown()
+            release.await(10, TimeUnit.SECONDS)
+            throw IOException("Test blocked gesture write failure")
+        }
+        val writer = thread(isDaemon = true) {
+            written.set(device.setStemAction("left", StemPressType.SINGLE_PRESS, StemAction.DO_NOTHING,
+                socket, event.sourceSession))
+        }
+        var resolver: Thread? = null
+        try {
+            assertTrue(entered.await(2, TimeUnit.SECONDS))
+            resolver = thread(isDaemon = true) {
+                try { action.set(device.hostStemAction(event)) }
+                finally { resolved.countDown() }
+            }
+            assertTrue("Action lookup must finish before the socket write is released",
+                resolved.await(2, TimeUnit.SECONDS))
+            assertNull("The old assistant policy must be inactive during the write", action.get())
+            assertNull("The control write must still be blocked", written.get())
+        } finally {
+            release.countDown()
+            writer.join(2_000)
+            resolver?.join(2_000)
+        }
+        assertFalse(writer.isAlive)
+        assertEquals(false, written.get())
+        assertEquals(saved, device.settings.value)
+        assertNull(device.stemGestureControlState.value.requestedMask)
+        assertNull(device.hostStemAction(event))
+        device.retireStemGestures(socket)
+        assertNull(device.hostStemAction(event))
+    }
+
     @Test fun aGestureWriteQueuedOnTheSameSocketCannotCrossItsCapturedSession() = withTransport { device, socket ->
         prepareGestures(device, socket)
         val saved = device.settings.value

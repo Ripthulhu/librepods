@@ -42,7 +42,7 @@ internal class CameraShutterAdapter(
 ) {
     fun isAvailable(expectedPackage: String): Boolean =
         inspect(expectedPackage) { window, node ->
-            node.refresh() && matches(node, expectedPackage, window.windowId) && foregroundPackage() == expectedPackage
+            refreshedMatch(node, expectedPackage, window.windowId)
         } ?: false
 
     fun perform(expectedPackage: String, stillCurrent: () -> Boolean): Boolean {
@@ -51,17 +51,23 @@ internal class CameraShutterAdapter(
         if (!stillCurrent()) return false
         // Reacquire the active tree, including its unique candidate, just before the click.
         return inspect(expectedPackage) { window, node ->
-            if (window.windowId != firstWindow || !node.refresh() ||
-                !matches(node, expectedPackage, window.windowId) ||
-                foregroundPackage() != expectedPackage || !stillCurrent()) false
+            if (window.windowId != firstWindow || !refreshedMatch(node, expectedPackage, window.windowId) ||
+                !stillCurrent()) false
             else node.click() // Exactly one attempt. A false result must never trigger a fallback.
         } ?: false
     }
 
+    private fun refreshedMatch(node: CameraShutterNode, expectedPackage: String, windowId: Int): Boolean =
+        node.refresh() && matches(node, expectedPackage, windowId) && foregroundPackage() == expectedPackage
+
     private fun matches(node: CameraShutterNode, expectedPackage: String, windowId: Int): Boolean =
+        matchesIdentity(node, expectedPackage, windowId) && isActionable(node)
+
+    private fun matchesIdentity(node: CameraShutterNode, expectedPackage: String, windowId: Int): Boolean =
         node.packageName == expectedPackage && node.windowId == windowId &&
-            node.resourceId in (CameraShutterAdapters.ids(expectedPackage) ?: emptySet()) &&
-            node.visible && node.enabled && node.supportsClick
+            node.resourceId in (CameraShutterAdapters.ids(expectedPackage) ?: emptySet())
+
+    private fun isActionable(node: CameraShutterNode): Boolean = node.visible && node.enabled && node.supportsClick
 
     private fun <T> inspect(expectedPackage: String,
                             action: (CameraAccessibilityWindow, CameraShutterNode) -> T): T? {
