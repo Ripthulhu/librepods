@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="charge_to_full">Charge to Full Now</string>
-    <string name="charge_to_full_description">Allow a full charge for %1$d hours while keeping Optimized Charge Limit on. Place your AirPods in the case to charge.</string>
+    <plurals name="charge_to_full_description">
+        <item quantity="one">Allow a full charge for %1$d hour while keeping Optimized Charge Limit on. Place your AirPods in the case to charge.</item>
+        <item quantity="other">Allow a full charge for %1$d hours while keeping Optimized Charge Limit on. Place your AirPods in the case to charge.</item>
+    </plurals>
     <string name="charge_to_full_sending">Sending request…</string>
     <string name="charge_to_full_requested">Full charge requested until %1$s at %2$s.</string>
     <string name="charge_to_full_enable_limit">Turn on Optimized Charge Limit to request a temporary full charge.</string>

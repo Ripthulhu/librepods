@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -41,7 +42,8 @@ internal fun ChargeToFullControl(state: ChargeToFullUiState, onRequest: () -> Un
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(
-            stringResource(R.string.charge_to_full_description, CHARGE_TO_FULL_WINDOW_HOURS),
+            pluralStringResource(R.plurals.charge_to_full_description,
+                CHARGE_TO_FULL_WINDOW_HOURS, CHARGE_TO_FULL_WINDOW_HOURS),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

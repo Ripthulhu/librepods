@@ -16,7 +16,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -34,8 +35,9 @@ internal fun QuickSettingsConfigurationSheet(
     onDismiss: () -> Unit,
 ) {
     StyledBottomSheet(visible = visible, onDismiss = onDismiss) {
-        val maximumHeight = (LocalConfiguration.current.screenHeightDp.dp - 80.dp)
-            .coerceAtLeast(160.dp)
+        val containerSize = LocalWindowInfo.current.containerSize
+        val windowHeight = with(LocalDensity.current) { containerSize.height.toDp() }
+        val maximumHeight = (windowHeight - 80.dp).coerceAtLeast(160.dp)
         Column(
             Modifier.fillMaxWidth()
                 .heightIn(max = maximumHeight)
