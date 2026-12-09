@@ -25,6 +25,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
@@ -800,7 +801,9 @@ fun StyledSlider(
                                                     chromaticAberration = true
                                                 )
                                             }
-                                        ) else Modifier.background(Color.White, RoundedCornerShape(28.dp)))
+                                        ) else Modifier
+                                            .background(Color.White, RoundedCornerShape(28.dp))
+                                            .border(0.65.dp, Color.Black.copy(alpha = 0.18f), RoundedCornerShape(28.dp)))
                                 } else {
                                     Modifier.background(trackColor, RoundedCornerShape(28.dp))
                                 }

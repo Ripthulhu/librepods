@@ -55,7 +55,8 @@ them.
 Idle sliders and the ordinary noise-control selection also avoid their backdrop
 capture and refraction path. Their gesture handling and active feedback remain
 available. Resting controls no longer require their glass effects to follow
-every scrolling frame.
+every scrolling frame. The resting white slider thumb retains a subtle static
+outline so it stays visible against light settings cards.
 
 The overview keeps its dedicated display-state flow. `NativeSpatialAudioRow`
 previously collected the complete `AppleViewModel.uiState` merely to read
