@@ -9,8 +9,9 @@ import me.kavishdevar.librepods.core.data.apple.BatteryHealthReading
 internal class CaseMtic private constructor(
     val announcement: ByteArray, val id: Int, private val size: Int, private val parts: Int,
     private val readBatteryHealth: Boolean,
+    private val diagnosticContext: MticCaptureContext?,
 ) {
-    private enum class Section { HEADER, GLOBAL_METADATA, DESCRIPTOR, METADATA, PAYLOAD }
+    internal enum class Section { HEADER, GLOBAL_METADATA, DESCRIPTOR, METADATA, PAYLOAD }
     private var section = Section.HEADER
     private val structure = ByteArray(44)
     private var readHealthMetadata = false
@@ -24,6 +25,19 @@ internal class CaseMtic private constructor(
     private var payloadLength = 0
     private val tableEnd = 44 + 40 * parts
     private val dataSections = BitSet()
+    private var diagnostics = diagnosticContext?.let(::MticDiagnosticCollector)
+
+    val diagnosticToken: Long? get() = diagnosticContext?.token
+
+    fun discardDiagnostics() { diagnostics = null }
+
+    fun takeDiagnostics(endpointId: Int, peerModel: String?, activeFirmware: String?, protocolVersion: Int,
+        completedAtMillis: Long): MticDiagnosticAsset? {
+        if (result != 1) return null
+        val collected = diagnostics ?: return null
+        diagnostics = null
+        return collected.finish(announcement, endpointId, peerModel, activeFirmware, protocolVersion, completedAtMillis)
+    }
 
     var offset = 0
         private set
@@ -40,6 +54,7 @@ internal class CaseMtic private constructor(
         result = 2
         readings.clear()
         healthFields.fill(0)
+        discardDiagnostics()
     }
 
     fun consume(data: ByteBuffer) {
@@ -48,6 +63,7 @@ internal class CaseMtic private constructor(
             reject()
             return
         }
+        diagnostics?.collect(section, data, offset - start)
         if (section == Section.HEADER || section == Section.DESCRIPTOR ||
             section == Section.METADATA && readHealthMetadata) {
             data.get(structure, offset - start, count)
@@ -93,6 +109,7 @@ internal class CaseMtic private constructor(
                 dataSection(Section.PAYLOAD, payloadOffset, payloadLength)
             }
             Section.PAYLOAD -> {
+                diagnostics?.finishRow()
                 healthLayout?.reading(healthFields)?.let { reading ->
                     val prior = readings[reading.budSide]
                     readings[reading.budSide] = reading.copy(
@@ -135,11 +152,13 @@ internal class CaseMtic private constructor(
         start = pos
         offset = pos
         end = pos + length
+        diagnostics?.select(next, part, structure, length)
     }
 
     companion object {
         const val TAG = 0x4d544943
-        fun from(body: ByteArray, readBatteryHealth: Boolean = false): CaseMtic? {
+        fun from(body: ByteArray, readBatteryHealth: Boolean = false,
+            diagnosticContext: MticCaptureContext? = null): CaseMtic? {
             if (body.size != 30) return null
             val fields = ByteBuffer.wrap(body)
             val id = fields.getShort(6).toInt() and 0xffff
@@ -147,7 +166,7 @@ internal class CaseMtic private constructor(
             val parts = fields.getShort(28).toInt() and 0xffff
             if (fields.int != TAG || fields.short.toInt() != 10 || id !in 1..65534) return null
             if (parts == 0 || size !in (44 + 40 * parts)..(1024 * 1024)) return null
-            return CaseMtic(body, id, size, parts, readBatteryHealth)
+            return CaseMtic(body.copyOf(), id, size, parts, readBatteryHealth, diagnosticContext)
         }
     }
 }

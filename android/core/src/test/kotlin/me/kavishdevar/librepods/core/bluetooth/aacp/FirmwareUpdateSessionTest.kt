@@ -37,11 +37,13 @@ class FirmwareUpdateSessionTest {
         caseOnly: Boolean = false,
         packageBytes: ByteArray = image,
         readBatteryHealth: Boolean = false,
+        diagnosticsArchive: MticDiagnosticsArchive? = null,
         personalize: (ByteArray, Int, (ByteArray?) -> Unit) -> Unit = { _, _, done -> done(null) },
     ) {
         val updates = mutableListOf<FirmwareEndpointUpdate>()
         val identities = mutableListOf<FirmwareEndpointIdentity>()
         val batteryHealth = mutableListOf<BatteryHealthReading>()
+        val diagnostics = mutableListOf<MticDiagnosticAsset>()
         var rootResets = 0
         val writes = mutableListOf<Message>()
         val retries = mutableListOf<() -> Unit>()
@@ -66,6 +68,12 @@ class FirmwareUpdateSessionTest {
             }, personalize, { identities.add(it) }, { rootResets++ }, caseOnly = caseOnly,
             onCaseRouteEnded = { caseRouteEnds++ }, scheduleReadRetry = { retries.add(it) },
             onBatteryHealth = if (readBatteryHealth) { reading -> batteryHealth.add(reading) } else null,
+            diagnosticsCapture = { diagnosticsArchive?.captureToken },
+            onMticDiagnostics = if (diagnosticsArchive != null) { record ->
+                diagnostics.add(record)
+                diagnosticsArchive.retain(1, record)
+            } else null,
+            diagnosticsClock = { 1000L + seq },
         ).also { assertTrue(it.start()) }
 
         fun send(id: Int, type: Int, data: ByteArray = byteArrayOf()) {
@@ -97,6 +105,17 @@ class FirmwareUpdateSessionTest {
         fun range(peer: Int, assetId: Int, offset: Int, len: Int) = send(peer, 6,
             ByteBuffer.allocate(8).putShort(assetId.toShort()).putInt(offset).putShort(len.toShort()).array())
         fun phase(id: Int) = updates.last { it.endpointId == id }.phase
+
+        fun completeMtic(id: Int, bytes: ByteArray) {
+            while (true) {
+                val request = writes.last { it.peer == id && it.type in setOf(6, 9) }
+                if (request.type == 9) return
+                val fields = ByteBuffer.wrap(request.body)
+                val offset = fields.getInt(2)
+                val requested = fields.getShort(6).toInt() and 0xffff
+                send(id, 7, words(0) + request.body + words(requested) + bytes.copyOfRange(offset, offset + requested))
+            }
+        }
     }
 
     @Test fun readOnlySessionReportsLaterBudVersionWithoutAnOffer() {
@@ -557,6 +576,86 @@ class FirmwareUpdateSessionTest {
         assertEquals(listOf(23, 23, 23), f.batteryHealth.map { it.cycleCount })
         assertEquals(listOf(480, 480, 480), f.batteryHealth.map { it.capacityDeciMah })
         assertTrue(f.writes.none { it.type in setOf(5, 7, 0x0a) })
+    }
+
+    @Test fun optedInDiagnosticsUseTheExistingPassiveSessionAndPublishOnlyAfterValidation() {
+        val archive = MticDiagnosticsArchive().apply { setEnabled(true) }
+        val f = Fixture(readOnly = true, readBatteryHealth = true, diagnosticsArchive = archive)
+        f.info(0, "A3063", 47)
+        val source = MticDiagnosticTestData.asset(listOf(MticDiagnosticTestData.audio(),
+            MticDiagnosticTestData.Row(byteArrayOf(7, 8), byteArrayOf(9, 10))))
+        f.send(0, 5, source.offer)
+        assertTrue(f.diagnostics.isEmpty())
+        // An unrelated range cannot advance or publish the current transfer.
+        val first = f.writes.last { it.type == 6 }
+        val wrong = first.body.copyOf().also { ByteBuffer.wrap(it).putInt(2, 1) }
+        f.send(0, 7, words(0) + wrong + words(44) + source.bytes.copyOfRange(0, 44))
+        assertTrue(f.diagnostics.isEmpty())
+        assertSame(first, f.writes.last())
+        f.completeMtic(0, source.bytes)
+        assertEquals(1, f.diagnostics.size)
+        val record = f.diagnostics.single()
+        assertEquals("A3063", record.peerModel)
+        assertEquals("9B47", record.activeFirmware)
+        assertTrue(record.completedAtMillis >= record.offeredAtMillis)
+        assertEquals(1, record.audioRecordCount)
+        assertEquals(2, record.rows.size)
+        assertEquals(1, archive.state.value.audioRecordCount)
+        // Re-announcement retries protocol status, not diagnostic publication.
+        f.send(0, 5, source.offer)
+        assertEquals(1, f.diagnostics.size)
+        assertTrue(f.writes.none { it.type in setOf(5, 0x11, 0x0a) })
+    }
+
+    @Test fun optOutDuringTransferKeepsBatteryReadingsAndDiscardsRawStaging() {
+        val archive = MticDiagnosticsArchive().apply { setEnabled(true) }
+        val f = Fixture(readOnly = true, readBatteryHealth = true, diagnosticsArchive = archive)
+        f.info(0, "A3064", 47)
+        val bytes = batteryMtic("A3064", 1)
+        f.send(0, 5, caseMticOffer(bytes.size, 1))
+        val headerRequest = f.writes.last { it.type == 6 }
+        f.send(0, 7, words(0) + headerRequest.body + words(44) + bytes.copyOfRange(0, 44))
+        archive.setEnabled(false)
+        archive.setEnabled(true) // A new opt-in must not revive the old collector.
+        f.completeMtic(0, bytes)
+        assertEquals(23, f.batteryHealth.single().cycleCount)
+        assertTrue(f.diagnostics.isEmpty())
+        assertTrue(archive.state.value.assets.isEmpty())
+    }
+
+    @Test fun disconnectAndRootReplacementCannotPublishAnIncompleteOldAsset() {
+        for (close in listOf(true, false)) {
+            val archive = MticDiagnosticsArchive().apply { setEnabled(true) }
+            val f = Fixture(readOnly = true, readBatteryHealth = true, diagnosticsArchive = archive)
+            f.info(0, "A3064", 47)
+            val source = MticDiagnosticTestData.asset(listOf(MticDiagnosticTestData.audio()))
+            f.send(0, 5, source.offer)
+            val request = f.writes.last { it.type == 6 }
+            if (close) { f.session.close(); archive.retireSession(1) }
+            else { f.session.primaryChanged(); f.info(0, "A3063", 47) }
+            f.send(0, 7, words(0) + request.body + words(44) + source.bytes.copyOfRange(0, 44))
+            assertTrue(f.diagnostics.isEmpty())
+            assertTrue(archive.state.value.assets.isEmpty())
+            if (!close) {
+                f.send(0, 5, source.offer)
+                f.completeMtic(0, source.bytes)
+                assertEquals(1L, f.diagnostics.single().routeGeneration)
+                assertEquals(2L, f.diagnostics.single().sequence)
+            }
+        }
+    }
+
+    @Test fun malformedAssetNeverPublishesEvenAfterAnEarlierValidAudioRow() {
+        val archive = MticDiagnosticsArchive().apply { setEnabled(true) }
+        val f = Fixture(readOnly = true, readBatteryHealth = true, diagnosticsArchive = archive)
+        f.info(0, "A3064", 47)
+        val source = MticDiagnosticTestData.asset(List(2) { MticDiagnosticTestData.audio() })
+        ByteBuffer.wrap(source.bytes).putInt(84 + 32, 124)
+        f.send(0, 5, source.offer)
+        f.completeMtic(0, source.bytes)
+        assertArrayEquals(words(1, 2), f.writes.last { it.type == 9 }.body)
+        assertTrue(f.diagnostics.isEmpty())
+        assertTrue(archive.state.value.assets.isEmpty())
     }
 
     @Test fun stalledPassiveMticYieldsToANewAssetOnTheSamePeer() {

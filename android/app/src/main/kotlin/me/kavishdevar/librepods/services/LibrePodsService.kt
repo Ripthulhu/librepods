@@ -44,6 +44,7 @@ import android.telecom.VideoProfile
 import android.telephony.TelephonyCallback
 import android.telephony.TelephonyManager
 import android.util.Log
+import android.view.KeyEvent
 import android.view.View
 import android.widget.RemoteViews
 import android.widget.Toast
@@ -68,6 +69,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.map
@@ -104,7 +106,6 @@ import me.kavishdevar.librepods.core.devices.offListeningModeAvailable
 import me.kavishdevar.librepods.core.devices.effectiveEarDetection
 import me.kavishdevar.librepods.core.devices.Battery
 import me.kavishdevar.librepods.core.devices.BatteryComponent
-import me.kavishdevar.librepods.core.devices.BatteryStatus
 import me.kavishdevar.librepods.core.devices.hasSameDisplayValues
 import me.kavishdevar.librepods.core.devices.ComponentStatus
 import me.kavishdevar.librepods.core.devices.ConnectionState
@@ -236,6 +237,8 @@ class LibrePodsService: Service() {
     private var nearbyPairing: NearbyPairingController? = null
     @Volatile private var bleCaptureBlocked = false
     private val connectionHaptics by lazy { ConnectionHaptics(this) }
+    private val stemContextRevision = MutableStateFlow(0L)
+    private val audioModeListener = AudioManager.OnModeChangedListener { refreshStemContexts() }
     private val nativeAudioCallback = object : AudioDeviceCallback() {
         override fun onAudioDevicesAdded(addedDevices: Array<out AudioDeviceInfo>) {
             retireWearMediaForOtherRoute()
@@ -256,7 +259,10 @@ class LibrePodsService: Service() {
     private fun retireWearMediaForOtherRoute() {
         dongleControls.mediaRouteChanged()
         wearMedia.retireForOtherRoute()
+        refreshStemContexts()
     }
+
+    private fun refreshStemContexts() { stemContextRevision.update { it + 1 } }
 
     private val appleRepository by lazy {
         (application as LibrePodsApplication).appleRepository
@@ -311,6 +317,7 @@ class LibrePodsService: Service() {
     private val telephonyCallback = object: TelephonyCallback(), TelephonyCallback.CallStateListener {
         override fun onCallStateChanged(state: Int) {
             telephonyCallState = state
+            refreshStemContexts()
             dongleControls.callStateChanged(state != TelephonyManager.CALL_STATE_IDLE)
             if (state != TelephonyManager.CALL_STATE_IDLE) wearMedia.retireAll()
             if (state != TelephonyManager.CALL_STATE_IDLE) nearbyConnector.retireIntent()
@@ -376,6 +383,7 @@ class LibrePodsService: Service() {
         registerBluetoothReceivers()
         updateConnectedAudioOutputs(initial = true)
         getSystemService(AudioManager::class.java).registerAudioDeviceCallback(nativeAudioCallback, bleHandler)
+        getSystemService(AudioManager::class.java).addOnModeChangedListener(mainExecutor, audioModeListener)
 
         nearbyPairing = NearbyPairingController(this, onInteractionChanged = {
             pairingModel = it
@@ -407,6 +415,7 @@ class LibrePodsService: Service() {
             while (isActive) {
                 delay(5.seconds)
                 checkBluetoothVolumeSync()
+                refreshStemContexts()
                 batteryTracker.expireProximity(SystemClock.elapsedRealtimeNanos())
                 nearbyVisits.expire(SystemClock.elapsedRealtime(), pairingModel).forEach { nearbyPairing?.onNearbyDevice(it) }
                 devices.value.values.filterIsInstance<AppleDevice>().forEach { it.expireNearbyBattery(System.currentTimeMillis()) }
@@ -508,6 +517,7 @@ class LibrePodsService: Service() {
         runCatching { getSystemService(TelephonyManager::class.java).unregisterTelephonyCallback(telephonyCallback) }
         serviceScope.cancel()
         getSystemService(AudioManager::class.java).unregisterAudioDeviceCallback(nativeAudioCallback)
+        getSystemService(AudioManager::class.java).removeOnModeChangedListener(audioModeListener)
         bleHandler.removeCallbacksAndMessages(null)
         unregisterBluetoothReceivers()
         stopBleScanner()
@@ -1220,7 +1230,7 @@ class LibrePodsService: Service() {
                     if (destroying || devices.value[address] !== device || bluetoothDevice.bondState != BluetoothDevice.BOND_BONDED) false
                     else {
                         attachExperimentalAudio(device)
-                        deviceJobs[address] = listOf(observeConversationAwareness(device), observeStemActions(device), observeRoutingEvents(device), observeAppleState(device), observeAppleSettings(device), observeAppleMetadata(device),
+                        deviceJobs[address] = listOf(observeConversationAwareness(device), observeStemActions(device), observeStemContext(device), observeRoutingEvents(device), observeAppleState(device), observeAppleSettings(device), observeAppleMetadata(device),
                             serviceScope.launch {
                                 firmwareNotifications.observe(device) { !destroying && devices.value[address] === device }
                             },
@@ -1264,24 +1274,73 @@ class LibrePodsService: Service() {
         }
     }
 
+    private fun stemPeerPermitsControl(state: AppleState): Boolean =
+        state.owns || ControlCommandIdentifier.OWNS_CONNECTION !in state.liveControlReports
+
+    private fun ownsStemMediaRoute(device: AppleDevice): Boolean = stemPeerPermitsControl(device.state.value) &&
+        isNearbyDeviceAudioConnected(device) && runCatching {
+        getSystemService(AudioManager::class.java).getAudioDevicesForAttributes(
+            AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).build()
+        ).singleOrNull()?.let { route ->
+            route.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP && route.address.equals(device.macAddress.value, true)
+        } == true
+    }.getOrDefault(false)
+
+    private fun observeStemContext(device: AppleDevice): Job = serviceScope.launch(Dispatchers.IO) {
+        combine(device.settings, device.state.map { it.controlSession to stemPeerPermitsControl(it) }.distinctUntilChanged(),
+            device.connectionState, LibrePodsAccessibilityService.readyCameraPackage, stemContextRevision
+        ) { _, _, _, foreground, _ -> foreground }.collect { foreground ->
+            if (destroying || devices.value[device.macAddress] !== device) return@collect
+            val socket = device.aacp.captureAudioSocket() ?: return@collect
+            val session = device.state.value.controlSession
+            device.updateStemGestureContext(ownsStemMediaRoute(device), callBlocksSettingsRefresh(),
+                foreground, socket, session)
+        }
+    }
+
+    private fun currentStemEvent(device: AppleDevice, event: AppleEvent.StemPress): Boolean =
+        !destroying && devices.value[device.macAddress] === device && event.sourceSession > 0 &&
+            device.state.value.controlSession == event.sourceSession && device.aacp.ownsAudioSocket(event.sourceSocket) &&
+            ownsStemMediaRoute(device) && !callBlocksSettingsRefresh()
+
     fun observeStemActions(device: AppleDevice): Job = serviceScope.launch(Dispatchers.IO, start = CoroutineStart.UNDISPATCHED) {
         device.events.collect { event ->
             if (event !is AppleEvent.StemPress) return@collect
-            fun current() = !destroying && devices.value[device.macAddress] === device &&
-                isNearbyDeviceAudioConnected(device) && device.aacp.ownsAudioSocket(event.sourceSocket)
+            fun current() = currentStemEvent(device, event)
             if (Log.isLoggable(STEM_ACTIONS_TAG, Log.DEBUG))
-                Log.d(STEM_ACTIONS_TAG, "hold=${event.pressType}/${event.bud} current=${current()} action=${if (current()) device.hostHoldAction(event) else null}")
+                Log.d(STEM_ACTIONS_TAG, "stem=${event.pressType}/${event.bud} current=${current()}")
             if (!current()) return@collect
-            when (device.hostHoldAction(event)) {
+            when (val action = device.hostStemAction(event)) {
                 StemAction.DIGITAL_ASSISTANT -> withContext(Dispatchers.Main.immediate) {
-                    if (current() && device.hostHoldAction(event) == StemAction.DIGITAL_ASSISTANT &&
+                    if (current() && device.hostStemAction(event) == action &&
                         !AssistantLauncher.launch(this@LibrePodsService))
                         Toast.makeText(this@LibrePodsService, R.string.assistant_launch_failed, Toast.LENGTH_LONG).show()
                 }
-                StemAction.CYCLE_NOISE_CONTROL_MODES -> device.cycleHoldListeningMode(event)
+                StemAction.CYCLE_NOISE_CONTROL_MODES -> if (current()) device.cycleStemListeningMode(event)
+                StemAction.PLAY_PAUSE, StemAction.NEXT_TRACK, StemAction.PREVIOUS_TRACK -> {
+                    if (current() && device.hostStemAction(event) == action) dispatchStemMediaKey(action)
+                }
+                StemAction.CAMERA_SHUTTER -> withContext(Dispatchers.Main.immediate) {
+                    val camera = device.settings.value.cameraPackage ?: return@withContext
+                    LibrePodsAccessibilityService.instance.value?.performCameraShutter(camera) {
+                        current() && device.settings.value.cameraPackage == camera && device.hostStemAction(event) == action
+                    }
+                }
                 else -> Unit
             }
         }
+    }
+
+    private fun dispatchStemMediaKey(action: StemAction) {
+        val code = when (action) {
+            StemAction.PLAY_PAUSE -> KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE
+            StemAction.NEXT_TRACK -> KeyEvent.KEYCODE_MEDIA_NEXT
+            StemAction.PREVIOUS_TRACK -> KeyEvent.KEYCODE_MEDIA_PREVIOUS
+            else -> return
+        }
+        val audio = getSystemService(AudioManager::class.java)
+        audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, code))
+        audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_UP, code))
     }
 
     /** Another host took the audio route through the buds: show the "Moved to …" island (upstream parity). */
@@ -1476,8 +1535,7 @@ class LibrePodsService: Service() {
                 shizuku.setMetadata(
                     device.macAddress.value,
                     BluetoothMetadata.METADATA_UNTETHERED_CASE_CHARGING,
-                    (if (state.battery.find { it.component == BatteryComponent.CASE }?.status == BatteryStatus.CHARGING
-                        || state.battery.find { it.component == BatteryComponent.CASE }?.status == BatteryStatus.OPTIMIZED_CHARGING
+                    (if (state.battery.find { it.component == BatteryComponent.CASE }?.status?.isChargingOrManaged == true
                     ) "1" else "0").toByteArray()
                 )
                 shizuku.setMetadata(
@@ -1489,8 +1547,7 @@ class LibrePodsService: Service() {
                 shizuku.setMetadata(
                     device.macAddress.value,
                     BluetoothMetadata.METADATA_UNTETHERED_LEFT_CHARGING,
-                    (if (state.battery.find { it.component == BatteryComponent.LEFT }?.status == BatteryStatus.CHARGING
-                        || state.battery.find { it.component == BatteryComponent.LEFT }?.status == BatteryStatus.OPTIMIZED_CHARGING
+                    (if (state.battery.find { it.component == BatteryComponent.LEFT }?.status?.isChargingOrManaged == true
                     ) "1" else "0").toByteArray()
                 )
                 shizuku.setMetadata(
@@ -1502,8 +1559,7 @@ class LibrePodsService: Service() {
                 shizuku.setMetadata(
                     device.macAddress.value,
                     BluetoothMetadata.METADATA_UNTETHERED_RIGHT_CHARGING,
-                    (if (state.battery.find { it.component == BatteryComponent.RIGHT }?.status == BatteryStatus.CHARGING
-                        || state.battery.find { it.component == BatteryComponent.RIGHT }?.status == BatteryStatus.OPTIMIZED_CHARGING
+                    (if (state.battery.find { it.component == BatteryComponent.RIGHT }?.status?.isChargingOrManaged == true
                     ) "1" else "0").toByteArray()
                 ) */
             }
@@ -1858,7 +1914,7 @@ class LibrePodsService: Service() {
             )
             it.setViewVisibility(
                 R.id.left_charging_icon,
-                if (leftBattery?.status == BatteryStatus.CHARGING || leftBattery?.status == BatteryStatus.OPTIMIZED_CHARGING) View.VISIBLE else View.GONE
+                if (leftBattery?.status?.isChargingOrManaged == true) View.VISIBLE else View.GONE
             )
 
             it.setTextViewText(R.id.right_battery_widget, rightBattery?.let {
@@ -1869,7 +1925,7 @@ class LibrePodsService: Service() {
             )
             it.setViewVisibility(
                 R.id.right_charging_icon,
-                if (rightBattery?.status == BatteryStatus.CHARGING || rightBattery?.status == BatteryStatus.OPTIMIZED_CHARGING) View.VISIBLE else View.GONE
+                if (rightBattery?.status?.isChargingOrManaged == true) View.VISIBLE else View.GONE
             )
 
             it.setTextViewText(R.id.case_battery_widget, caseBattery?.let {
@@ -1880,7 +1936,7 @@ class LibrePodsService: Service() {
             )
             it.setViewVisibility(
                 R.id.case_charging_icon,
-                if (caseBattery?.status == BatteryStatus.CHARGING || caseBattery?.status == BatteryStatus.OPTIMIZED_CHARGING) View.VISIBLE else View.GONE
+                if (caseBattery?.status?.isChargingOrManaged == true) View.VISIBLE else View.GONE
             )
 
             it.setViewVisibility(

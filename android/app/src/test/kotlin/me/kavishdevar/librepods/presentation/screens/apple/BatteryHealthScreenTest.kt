@@ -46,6 +46,40 @@ import org.robolectric.annotation.LooperMode
 class BatteryHealthScreenTest {
     @get:Rule val compose = createComposeRule()
 
+    @Test fun distinguishesDynamicAndOptimizedChargingWithoutRelabelingUnknownOrUnavailableReports() {
+        val now = System.currentTimeMillis()
+        val battery = mutableStateOf(setOf(
+            Battery(BatteryComponent.LEFT, 84, BatteryStatus.OPTIMIZED_CHARGING, now, rawAacpStatus = 5),
+            Battery(BatteryComponent.RIGHT, 79, BatteryStatus.OPTIMIZED_BATTERY_CHARGING, now, rawAacpStatus = 6),
+            Battery(BatteryComponent.CASE, 61, BatteryStatus.NOT_CHARGING, now),
+        ))
+        compose.setContent {
+            LibrePodsTheme(designSystem = DesignSystem.Apple) {
+                BatteryHealthScreen(health = BatteryHealth(), battery = battery.value, onBack = {})
+            }
+        }
+        compose.onNodeWithText("Dynamic charging active").assertIsDisplayed()
+        compose.onNodeWithText("Optimized charging active").assertIsDisplayed()
+        compose.onNodeWithText("84%").assertIsDisplayed()
+        compose.onNodeWithText("79%").assertIsDisplayed()
+
+        compose.runOnIdle {
+            battery.value = battery.value.map {
+                when (it.component) {
+                    BatteryComponent.LEFT -> it.copy(status = BatteryStatus.UNKNOWN, rawAacpStatus = 0)
+                    BatteryComponent.RIGHT -> it.copy(status = BatteryStatus.DISCONNECTED, present = false)
+                    else -> it
+                }
+            }.toSet()
+        }
+        compose.onNodeWithText("Dynamic charging active").assertDoesNotExist()
+        compose.onNodeWithText("Optimized charging active").assertDoesNotExist()
+        compose.onNodeWithText("Unavailable").assertIsDisplayed()
+        compose.onNodeWithText("Last seen").assertIsDisplayed()
+        compose.onNodeWithText("84%").assertDoesNotExist()
+        compose.onNodeWithText("79%").assertIsDisplayed()
+    }
+
     @Test fun showsChargeAndHealthForAllThreeComponents() {
         val left = BatteryHealthReport(
             cycleCount = 58,

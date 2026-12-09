@@ -106,6 +106,7 @@ import me.kavishdevar.librepods.core.devices.BatteryComponent
 import me.kavishdevar.librepods.data.app.resolve
 import me.kavishdevar.librepods.presentation.components.apple.NoiseControlSettings
 import me.kavishdevar.librepods.presentation.icons.LocalIcons
+import me.kavishdevar.librepods.presentation.utils.chargingStateLabel
 import java.util.concurrent.TimeUnit
 
 private val islandBatteryLabelLineHeight = 16.sp
@@ -827,8 +828,9 @@ private fun Modifier.islandBatterySemantics(cell: IslandBatteryCell, label: Stri
         else -> R.string.island_battery_cached
     })
     val percentage = cell.level?.let { "$it%" } ?: "\u2014"
+    val chargingLabel = cell.chargingStatus?.chargingStateLabel() ?: R.string.island_battery_charging
     val description = "$label, $percentage, $freshness" + (age?.let { ", ${stringResource(R.string.island_battery_last_seen, it)}" } ?: "") +
-        if (cell.charging) ", ${stringResource(R.string.island_battery_charging)}" else ""
+        if (cell.charging) ", ${stringResource(chargingLabel)}" else ""
     return clearAndSetSemantics { contentDescription = description }
 }
 

@@ -1,0 +1,97 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+package me.kavishdevar.librepods.presentation.screens.apple
+
+import android.app.Application
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import me.kavishdevar.librepods.core.data.StemAction
+import me.kavishdevar.librepods.core.data.StemCameraAction
+import me.kavishdevar.librepods.core.data.StemPressType
+import me.kavishdevar.librepods.core.devices.AppleSettings
+import me.kavishdevar.librepods.core.devices.StemGestureControlState
+import me.kavishdevar.librepods.presentation.design.DesignSystem
+import me.kavishdevar.librepods.presentation.design.LibrePodsTheme
+import me.kavishdevar.librepods.services.CameraShutterAdapters
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.annotation.LooperMode
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], application = Application::class, qualifiers = "en-rUS-w448dp-h998dp-mdpi")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@LooperMode(LooperMode.Mode.PAUSED)
+class StemControlsScreenTest {
+    @get:Rule val compose = createComposeRule()
+
+    @Test fun sixSummaryRowsOpenAChoiceDialogAndKeepSideAndPressType() {
+        val choices = mutableListOf<Triple<String, StemPressType, StemAction>>()
+        compose.setContent {
+            LibrePodsTheme(designSystem = DesignSystem.Apple) {
+                StemControlsContent(AppleSettings(), StemGestureControlState(7, 7, eligible = true),
+                    connected = true, writing = false, accessibilityAvailable = false,
+                    foreground = null, readyCamera = null, lastShutterAccepted = null, error = null,
+                    navigateBack = {}, onAction = { side, type, action -> choices += Triple(side, type, action) },
+                    onCamera = { _, _ -> }, onAccessibility = {})
+            }
+        }
+        compose.onAllNodesWithText("AirPods default").assertCountEquals(6)
+        compose.onNodeWithText("Do nothing").assertDoesNotExist()
+        compose.onNodeWithText("Host control requested").assertIsDisplayed()
+        compose.onNodeWithTag("stem-left-SINGLE_PRESS").performClick()
+        compose.onNodeWithText("Do nothing").performClick()
+        compose.runOnIdle { assertEquals(listOf(Triple("left", StemPressType.SINGLE_PRESS, StemAction.DO_NOTHING)), choices) }
+        compose.onNodeWithTag("stem-right-DOUBLE_PRESS").performScrollTo().performClick()
+        compose.onNodeWithText("Next track").performClick()
+        compose.runOnIdle { assertEquals(Triple("right", StemPressType.DOUBLE_PRESS, StemAction.NEXT_TRACK), choices.last()) }
+    }
+
+    @Test fun cameraTriggerRequiresAccessAndExactPackageWhileOffRemainsAvailable() {
+        var accessibilityClicks = 0
+        compose.setContent {
+            LibrePodsTheme(designSystem = DesignSystem.Apple) {
+                StemControlsContent(AppleSettings(cameraPackage = CameraShutterAdapters.PIXEL_CAMERA_PACKAGE),
+                    StemGestureControlState(), connected = true, writing = false, accessibilityAvailable = false,
+                    foreground = null, readyCamera = null, lastShutterAccepted = null, error = null,
+                    navigateBack = {}, onAction = { _, _, _ -> }, onCamera = { _, _ -> },
+                    onAccessibility = { accessibilityClicks++ })
+            }
+        }
+        compose.onNodeWithText(CameraShutterAdapters.PIXEL_CAMERA_PACKAGE).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("stem-camera-trigger").performScrollTo().performClick()
+        compose.onNodeWithTag("stem-camera-OFF").assertIsEnabled()
+        compose.onNodeWithTag("stem-camera-SINGLE").assertIsNotEnabled()
+        compose.onNodeWithTag("stem-camera-HOLD").assertIsNotEnabled()
+        compose.onNodeWithText("Close").performClick()
+        compose.onNodeWithTag("stem-accessibility").performScrollTo().performClick()
+        compose.runOnIdle { assertEquals(1, accessibilityClicks) }
+    }
+
+    @Test fun disconnectedDeviceCannotChangeActionsButCanOpenAccessibilitySettings() {
+        compose.setContent {
+            LibrePodsTheme(designSystem = DesignSystem.Apple) {
+                StemControlsContent(AppleSettings(cameraAction = StemCameraAction.OFF), StemGestureControlState(),
+                    connected = false, writing = false, accessibilityAvailable = false,
+                    foreground = null, readyCamera = null, lastShutterAccepted = null, error = null,
+                    navigateBack = {}, onAction = { _, _, _ -> error("Must stay disabled") },
+                    onCamera = { _, _ -> error("Must stay disabled") }, onAccessibility = {})
+            }
+        }
+        compose.onNodeWithTag("stem-left-SINGLE_PRESS").assertIsNotEnabled()
+        compose.onNodeWithTag("stem-camera-package").performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithTag("stem-camera-trigger").assertIsNotEnabled()
+        compose.onNodeWithTag("stem-accessibility").performScrollTo().assertIsEnabled()
+    }
+}

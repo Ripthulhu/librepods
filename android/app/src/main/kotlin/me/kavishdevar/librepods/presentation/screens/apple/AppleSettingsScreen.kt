@@ -117,6 +117,8 @@ fun AppleSettingsRoute(
     navigateToDebugScreen: () -> Unit,
     navigateToHeartRateScreen: () -> Unit,
     navigateToSpatialCalibration: () -> Unit = {},
+    navigateToStemControls: () -> Unit = {},
+    navigateToAudioDiagnostics: () -> Unit = {},
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val gameMode by (viewModel.gameModeController?.state ?:
@@ -156,6 +158,8 @@ fun AppleSettingsRoute(
         navigateToAccessibility = navigateToAccessibility,
         navigateToVersion = navigateToVersion,
         navigateToBatteryHealth = navigateToBatteryHealth,
+        navigateToStemControls = navigateToStemControls,
+        navigateToAudioDiagnostics = navigateToAudioDiagnostics,
         navigateToCallControlScreen = navigateToCallControlScreen,
         navigateToMicrophoneSettings = navigateToMicrophoneSettings,
         navigateToRecordingScreen = navigateToRecordingScreen,
@@ -219,6 +223,8 @@ fun AppleSettingsScreen(
     navigateToDongleSettings: (() -> Unit)? = null,
     spatialAudioContent: (@Composable StyledListScope.() -> Unit)? = null,
     navigateToBatteryHealth: (() -> Unit)? = null,
+    navigateToStemControls: (() -> Unit)? = null,
+    navigateToAudioDiagnostics: (() -> Unit)? = null,
 ) {
     val state = uiState.state
     val settings = uiState.settings
@@ -445,6 +451,12 @@ fun AppleSettingsScreen(
                         navigateToRightLongPress = navigateToRightLongPress
                     )
                 }
+                if (!dongle && navigateToStemControls != null) {
+                    item(key = "stem_controls") {
+                        StyledListItem(contentText = stringResource(R.string.stem_controls_title),
+                            onClick = navigateToStemControls)
+                    }
+                }
             }
 
             if (uiState.metadata.supportsCallControls()) {
@@ -569,6 +581,13 @@ fun AppleSettingsScreen(
             }
 
             if (!dongle) {
+            if (navigateToAudioDiagnostics != null) {
+                item(key = "spacer_audio_diagnostics") { Spacer(modifier = Modifier.height(16.dp)) }
+                item(key = "audio_diagnostics") {
+                    StyledListItem(contentText = stringResource(R.string.audio_diagnostics_title),
+                        onClick = navigateToAudioDiagnostics)
+                }
+            }
             item(key = "spacer_disconnect") { Spacer(modifier = Modifier.height(16.dp)) }
             item(key = "disconnect_button") {
                 StyledButton(

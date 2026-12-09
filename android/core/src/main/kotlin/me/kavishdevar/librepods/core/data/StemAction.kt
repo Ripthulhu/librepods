@@ -30,7 +30,8 @@ enum class StemPressBud(val value: Byte) {
 }
 
 enum class StemPressType(val value: Byte) {
-    SINGLE_PRESS(0x05), DOUBLE_PRESS(0x06), TRIPLE_PRESS(0x07), LONG_PRESS(0x08);
+    SINGLE_PRESS(0x05), DOUBLE_PRESS(0x06), TRIPLE_PRESS(0x07), LONG_PRESS(0x08),
+    SWIPE_UP(0x03), SWIPE_DOWN(0x04);
 
     companion object {
         fun fromByte(byte: Byte): StemPressType? = entries.find { it.value == byte }
@@ -43,7 +44,11 @@ enum class StemAction {
     PREVIOUS_TRACK,
     NEXT_TRACK,
     DIGITAL_ASSISTANT,
-    CYCLE_NOISE_CONTROL_MODES;
+    CYCLE_NOISE_CONTROL_MODES,
+    NATIVE,
+    DO_NOTHING,
+    /** Resolved temporary camera context; never a persisted click choice. */
+    CAMERA_SHUTTER;
     companion object {
         fun fromString(action: String): StemAction? {
             return entries.find { it.name == action }
@@ -54,5 +59,12 @@ enum class StemAction {
             StemPressType.TRIPLE_PRESS to PREVIOUS_TRACK,
             StemPressType.LONG_PRESS to CYCLE_NOISE_CONTROL_MODES,
         )
+        val clickActions: Set<StemAction> = setOf(
+            NATIVE, DO_NOTHING, PLAY_PAUSE, PREVIOUS_TRACK, NEXT_TRACK,
+            DIGITAL_ASSISTANT, CYCLE_NOISE_CONTROL_MODES,
+        )
     }
 }
+
+@Serializable
+enum class StemCameraAction { OFF, SINGLE, HOLD }

@@ -44,10 +44,12 @@ data class BatteryInfoPacket(
                     else when (statusByte) {
                         1 -> BatteryStatus.CHARGING
                         5 -> BatteryStatus.OPTIMIZED_CHARGING
+                        6 -> BatteryStatus.OPTIMIZED_BATTERY_CHARGING
                         2 -> BatteryStatus.NOT_CHARGING
                         else -> BatteryStatus.UNKNOWN
                     }
-                batteries.add(Battery(component, if (level == 255) 0 else level, status))
+                batteries.add(Battery(component, if (level == 255) 0 else level, status,
+                    rawAacpStatus = statusByte))
             }
 
             return BatteryInfoPacket(batteries, payload)

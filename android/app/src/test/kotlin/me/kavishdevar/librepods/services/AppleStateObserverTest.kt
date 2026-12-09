@@ -145,19 +145,19 @@ class AppleStateObserverTest {
     @Test fun hostHoldEventsReachTheHandlerWithALocalAudioOutput() = runBlocking<Unit> {
         val events = stemEvents()
         val socket = mock(BluetoothSocket::class.java)
-        val event = AppleEvent.StemPress(StemPressType.LONG_PRESS, StemPressBud.RIGHT, socket)
+        val event = AppleEvent.StemPress(StemPressType.LONG_PRESS, StemPressBud.RIGHT, socket, states.value.controlSession)
         `when`(device.aacp.ownsAudioSocket(socket)).thenReturn(true)
-        `when`(device.hostHoldAction(event)).thenReturn(StemAction.CYCLE_NOISE_CONTROL_MODES)
+        `when`(device.hostStemAction(event)).thenReturn(StemAction.CYCLE_NOISE_CONTROL_MODES)
         jobs += service.observeStemActions(device)
         events.emit(event)
-        await { calls(device, "cycleHoldListeningMode") == 1 }
-        verify(device).cycleHoldListeningMode(event)
+        await { calls(device, "cycleStemListeningMode") == 1 }
+        verify(device).cycleStemListeningMode(event)
     }
 
     @Test fun retiredHoldEventsCannotLaunchAnAssistantOrChangeModes() = runBlocking<Unit> {
         val events = stemEvents()
         val socket = mock(BluetoothSocket::class.java)
-        val event = AppleEvent.StemPress(StemPressType.LONG_PRESS, StemPressBud.LEFT, socket)
+        val event = AppleEvent.StemPress(StemPressType.LONG_PRESS, StemPressBud.LEFT, socket, states.value.controlSession)
         `when`(device.aacp.ownsAudioSocket(socket)).thenReturn(false)
         jobs += service.observeStemActions(device)
         withTimeout(2_000) {
@@ -167,17 +167,67 @@ class AppleStateObserverTest {
             events.emit(event)
         }
         verify(device.aacp, atLeastOnce()).ownsAudioSocket(socket)
-        verify(device, never()).hostHoldAction(any(AppleEvent.StemPress::class.java) ?: event)
-        verify(device, never()).cycleHoldListeningMode(any(AppleEvent.StemPress::class.java) ?: event)
+        verify(device, never()).hostStemAction(any(AppleEvent.StemPress::class.java) ?: event)
+        verify(device, never()).cycleStemListeningMode(any(AppleEvent.StemPress::class.java) ?: event)
+    }
+
+    @Test fun customClicksDispatchExactlyOneMediaKeyPair() = runBlocking<Unit> {
+        val events = stemEvents()
+        val socket = mock(BluetoothSocket::class.java)
+        `when`(device.aacp.ownsAudioSocket(socket)).thenReturn(true)
+        jobs += service.observeStemActions(device)
+        val actions = listOf(StemAction.PLAY_PAUSE to KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE,
+            StemAction.NEXT_TRACK to KeyEvent.KEYCODE_MEDIA_NEXT, StemAction.PREVIOUS_TRACK to KeyEvent.KEYCODE_MEDIA_PREVIOUS)
+        actions.forEachIndexed { index, (action, _) ->
+            val event = AppleEvent.StemPress(StemPressType.entries[index], StemPressBud.LEFT, socket, states.value.controlSession)
+            `when`(device.hostStemAction(event)).thenReturn(action)
+            events.emit(event)
+            await { calls(audio, "dispatchMediaKeyEvent") == (index + 1) * 2 }
+        }
+        val keys = org.mockito.ArgumentCaptor.forClass(KeyEvent::class.java)
+        verify(audio, times(6)).dispatchMediaKeyEvent(keys.capture())
+        assertEquals(actions.flatMap { (_, code) -> listOf(code, code) }, keys.allValues.map { it.keyCode })
+        assertEquals(List(3) { listOf(KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP) }.flatten(), keys.allValues.map { it.action })
+    }
+
+    @Test fun callsForeignRoutesAndOldSessionsCannotExecuteStemActions() = runBlocking<Unit> {
+        val events = stemEvents()
+        val socket = mock(BluetoothSocket::class.java)
+        `when`(device.aacp.ownsAudioSocket(socket)).thenReturn(true)
+        val event = AppleEvent.StemPress(StemPressType.SINGLE_PRESS, StemPressBud.LEFT, socket, states.value.controlSession)
+        `when`(device.hostStemAction(event)).thenReturn(StemAction.PLAY_PAUSE)
+        jobs += service.observeStemActions(device)
+        suspend fun deliver() = withTimeout(2_000) {
+            events.emit(event)
+            events.emit(event) // Wait for the first handler to finish without sleeping.
+        }
+        `when`(audio.mode).thenReturn(AudioManager.MODE_IN_COMMUNICATION)
+        deliver()
+        states.value = states.value.copy(owns = false, liveControlReports = setOf(ControlCommandIdentifier.OWNS_CONNECTION))
+        `when`(audio.mode).thenReturn(AudioManager.MODE_NORMAL)
+        deliver() // Android can still select A2DP while the earbuds report ownership on another host.
+        val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).build()
+        `when`(audio.getAudioDevicesForAttributes(any(AudioAttributes::class.java) ?: attributes)).thenReturn(emptyList())
+        states.value = states.value.copy(owns = true)
+        deliver()
+        states.value = states.value.copy(controlSession = event.sourceSession + 1)
+        val output = audio.getDevices(AudioManager.GET_DEVICES_OUTPUTS).single()
+        `when`(audio.getAudioDevicesForAttributes(any(AudioAttributes::class.java) ?: attributes)).thenReturn(listOf(output))
+        deliver()
+        verify(audio, never()).dispatchMediaKeyEvent(any(KeyEvent::class.java))
+        verify(device, never()).hostStemAction(event)
     }
 
     private fun stemEvents(): MutableSharedFlow<AppleEvent> {
+        states.value = states.value.copy(controlSession = 1)
         val events = MutableSharedFlow<AppleEvent>()
         `when`(device.events).thenReturn(events)
         val output = mock(AudioDeviceInfo::class.java)
         `when`(output.type).thenReturn(AudioDeviceInfo.TYPE_BLUETOOTH_A2DP)
         `when`(output.address).thenReturn(address.value)
         `when`(audio.getDevices(AudioManager.GET_DEVICES_OUTPUTS)).thenReturn(arrayOf(output))
+        val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).build()
+        `when`(audio.getAudioDevicesForAttributes(any(AudioAttributes::class.java) ?: attributes)).thenReturn(listOf(output))
         Shadow.extract<ShadowContextImpl>(service.baseContext).setSystemService(Context.AUDIO_SERVICE, audio)
         return events
     }

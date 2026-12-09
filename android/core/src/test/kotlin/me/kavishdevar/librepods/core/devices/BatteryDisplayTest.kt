@@ -18,12 +18,21 @@ class BatteryDisplayTest {
     @Test fun everyVisibleChangeAndComponentAdditionOrRemovalRequiresAnUpdate() {
         val first = setOf(left, right)
         for (changed in listOf(left.copy(level = 79), left.copy(level = 0),
-            left.copy(status = BatteryStatus.OPTIMIZED_CHARGING), left.copy(present = false),
+            left.copy(status = BatteryStatus.OPTIMIZED_CHARGING),
+            left.copy(status = BatteryStatus.OPTIMIZED_BATTERY_CHARGING), left.copy(present = false),
             left.copy(status = BatteryStatus.DISCONNECTED, present = false),
             left.copy(observedAt = null), left.copy(component = BatteryComponent.CASE))) {
             assertFalse(first.hasSameDisplayValues(setOf(changed, right)))
         }
         assertFalse(first.hasSameDisplayValues(setOf(left)))
         assertFalse(first.hasSameDisplayValues(first + left.copy(component = BatteryComponent.CASE)))
+    }
+
+    @Test fun chargingModeChangesRefreshTheDisplayButRawProvenanceAloneDoesNot() {
+        val deoc = left.copy(status = BatteryStatus.OPTIMIZED_CHARGING, rawAacpStatus = 5)
+        val obc = deoc.copy(status = BatteryStatus.OPTIMIZED_BATTERY_CHARGING, rawAacpStatus = 6)
+        assertFalse(setOf(deoc).hasSameDisplayValues(setOf(obc)))
+        assertTrue(setOf(left).hasSameDisplayValues(setOf(left.copy(rawAacpStatus = 1))))
+        assertNull(left.rawAacpStatus)
     }
 }

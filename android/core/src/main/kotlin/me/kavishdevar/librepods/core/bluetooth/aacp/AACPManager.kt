@@ -133,6 +133,15 @@ class AACPManager(private val device: AppleDevice,
     val firmwareHistory by lazy { FirmwareUpdateHistory(device.context, device.macAddress.value) }
     private val updateController = lazy {
         FirmwareUpdateController(firmwareHistory, ::sendAudioPacket, resumeDevice = device.bluetoothDevice,
+            diagnosticsCapture = { device.audioDiagnostics.captureToken },
+            onMticDiagnostics = { expected, asset ->
+                val session = device.state.value.controlSession
+                connectionScope?.launch {
+                    publishForTransport(this@AACPManager, expected, ::captureSettingsSocket) {
+                        if (device.state.value.controlSession == session) device.audioDiagnostics.retain(session, asset)
+                    }
+                }
+            },
             onBatteryHealth = { expected, reading ->
                 connectionScope?.launch {
                     publishForTransport(this@AACPManager, expected, ::captureSettingsSocket) {
@@ -677,6 +686,13 @@ class AACPManager(private val device: AppleDevice,
     @OptIn(ExperimentalStdlibApi::class)
     fun processPacket(packet: ByteArray, sourceSocket: BluetoothSocket? = captureAudioSocket(), readAtNanos: Long = 0) {
         if (sourceSocket == null || !ownsAudioSocket(sourceSocket)) return
+        // A logical close is terminal even while the physical socket survives. Do this before
+        // sensor reconciliation, which can itself send ordinary start/stop commands.
+        if (settingsDisconnectRequest(packet)) {
+            disconnectInternal(sourceSocket, notifyDevice = true, temporaryFirmwareLoss = true,
+                peerServiceClose = true)
+            return
+        }
         // A protobuf record can span reads; feed continuation bytes before the AACP header guard.
         val sensors = synchronized(this) {
             if (ownsAudioSocket(sourceSocket)) rtBuddyManager else null
@@ -863,24 +879,22 @@ class AACPManager(private val device: AppleDevice,
 
             MessageOpcode.STEM_PRESS -> {
                 val packet = StemPressPacket.parse(packet)
-
+                var eventScope: CoroutineScope? = null
+                var sourceSession = 0L
                 publishForTransport(this, sourceSocket, ::captureAudioSocket) {
-                    // Retirement cancels an emission if a subscriber makes it suspend.
-                    connectionScope?.launch(start = CoroutineStart.UNDISPATCHED) {
-                        device.emitEvent(
-                            AppleEvent.StemPress(
-                                pressType = packet.stemPressType,
-                                bud = packet.stemPressBud,
-                                sourceSocket = sourceSocket
-                            )
-                        )
-                    }
-
+                    sourceSession = device.state.value.controlSession
+                    eventScope = connectionScope
                     device.updateState {
                         it.copy(
                             aacpPackets = it.aacpPackets + packet
                         )
                     }
+                }
+                // Subscriber callbacks may acquire the stem owner. Never invoke them under the manager monitor.
+                // Capturing the old scope also lets retirement cancel a suspended emission.
+                eventScope?.launch(start = CoroutineStart.UNDISPATCHED) {
+                    device.emitEvent(AppleEvent.StemPress(packet.stemPressType, packet.stemPressBud,
+                        sourceSocket, sourceSession))
                 }
             }
 
@@ -1435,14 +1449,27 @@ class AACPManager(private val device: AppleDevice,
     }
 
     fun disconnect(expected: BluetoothSocket? = socket, notifyDevice: Boolean = false,
-        preserveControlState: Boolean = false, temporaryFirmwareLoss: Boolean = false): Boolean =
-        disconnectInternal(expected, notifyDevice, preserveControlState, temporaryFirmwareLoss = temporaryFirmwareLoss)
+        preserveControlState: Boolean = false, temporaryFirmwareLoss: Boolean = false,
+        clearStemDelegation: Boolean = false): Boolean =
+        disconnectInternal(expected, notifyDevice, preserveControlState, temporaryFirmwareLoss = temporaryFirmwareLoss,
+            clearStemDelegation = clearStemDelegation)
 
     private fun disconnectInternal(expected: BluetoothSocket?, notifyDevice: Boolean = false,
         preserveControlState: Boolean = false, hearingRefresh: ControlSessionRefresh? = null,
-        temporaryFirmwareLoss: Boolean = false): Boolean {
+        temporaryFirmwareLoss: Boolean = false, peerServiceClose: Boolean = false,
+        clearStemDelegation: Boolean = false): Boolean {
         var retiredSensors: RTBuddyManager? = null
+        var finalPacket: ByteArray? = null
         val retired = retireForTransport(this, expected, { socket }) {
+            val accepted = expected != null && settingsStartup?.let {
+                it.socket === expected && it.sent && it.received && it.session == device.state.value.controlSession
+            } == true
+            finalPacket = when {
+                accepted && peerServiceClose -> settingsDisconnectResponse()
+                accepted && clearStemDelegation -> stemGestureReleasePacket()
+                else -> null
+            }
+            device.audioDiagnostics.retireSession(device.state.value.controlSession)
             val preserveNearbyBattery = pendingConnect?.takeIf { it.socket === expected }?.preserveNearbyBattery == true
             retiredSensors = rtBuddyManager
             if (hearingRefresh == null || hearingRefresh.cancelled) {
@@ -1495,9 +1522,29 @@ class AACPManager(private val device: AppleDevice,
             }
         }
         if (!retired) return false
-        try { expected?.close() } catch (error: Exception) {
-            Log.e(TAG, "Error closing socket: ${error.javaClass.simpleName}")
+        val closeSocket = {
+            runCatching { expected?.close() }.onFailure { error ->
+                Log.e(TAG, "Error closing socket: ${error.javaClass.simpleName}")
+            }
+            Unit
         }
+        val closingPacket = finalPacket
+        if (closingPacket != null && expected != null) {
+            runCatching {
+                finishLogicalServiceClose(writeResponse = {
+                    synchronized(expected) {
+                        if (expected.isConnected) {
+                            expected.outputStream.write(closingPacket)
+                            expected.outputStream.flush()
+                        }
+                    }
+                }, close = closeSocket)
+            }.onFailure { error ->
+                Log.w(TAG, "Final service write failed: ${error.javaClass.simpleName}")
+            }
+        } else closeSocket()
+        // Outside the manager monitor and after close releases any in-flight gesture writer.
+        device.retireStemGestures(expected)
         retiredSensors?.close()
         Log.i(TAG, "disconnected")
         return true

@@ -31,6 +31,8 @@ import me.kavishdevar.librepods.presentation.screens.apple.DongleAccommodationsS
 import me.kavishdevar.librepods.presentation.screens.apple.DongleTransparencyScreen
 import me.kavishdevar.librepods.presentation.screens.apple.AccessibilitySettingsScreen
 import me.kavishdevar.librepods.presentation.screens.apple.AppleSettingsRoute
+import me.kavishdevar.librepods.presentation.screens.apple.AudioDiagnosticsScreen
+import me.kavishdevar.librepods.presentation.screens.apple.StemControlsScreen
 import me.kavishdevar.librepods.presentation.screens.apple.BatteryHealthScreen
 import me.kavishdevar.librepods.presentation.screens.apple.ChargingSettings
 import me.kavishdevar.librepods.presentation.screens.apple.CallControlScreen
@@ -167,6 +169,8 @@ fun RenderScreenContent(
                 navigateToAccessibility = { navigate(Screen.Accessibility(screen.macAddress)) },
                 navigateToVersion = { navigate(Screen.VersionInfo(screen.macAddress)) },
                 navigateToBatteryHealth = { navigate(Screen.BatteryHealth(screen.macAddress)) },
+                navigateToStemControls = { navigate(Screen.StemControls(screen.macAddress)) },
+                navigateToAudioDiagnostics = { navigate(Screen.AudioDiagnostics(screen.macAddress)) },
                 navigateToCallControlScreen = { navigate(Screen.CallControl(screen.macAddress, it)) },
                 navigateToMicrophoneSettings = { navigate(Screen.MicrophoneSettings(screen.macAddress)) },
                 navigateToRecordingScreen = { navigate(Screen.Recording(screen.macAddress)) },
@@ -383,6 +387,16 @@ fun RenderScreenContent(
                 viewModel = appleViewModel,
                 navigateBack = navigateBack
             )
+        }
+
+        is Screen.StemControls -> {
+            val device = devices[screen.macAddress] as? AppleDevice ?: return
+            StemControlsScreen(device = device, navigateBack = navigateBack)
+        }
+
+        is Screen.AudioDiagnostics -> {
+            val device = devices[screen.macAddress] as? AppleDevice ?: return
+            AudioDiagnosticsScreen(archive = device.audioDiagnostics, navigateBack = navigateBack)
         }
 
         is Screen.LongPress -> {

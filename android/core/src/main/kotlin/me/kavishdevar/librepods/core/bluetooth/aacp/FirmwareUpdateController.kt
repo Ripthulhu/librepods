@@ -47,6 +47,8 @@ class FirmwareUpdateController(
         AirPodsPro3OfferPackage::checkCaseSigning,
     private val onSigningRetry: (FirmwareSigningRetry) -> Unit = {},
     private val onBatteryHealth: ((BluetoothSocket, BatteryHealthReading) -> Unit)? = null,
+    private val diagnosticsCapture: () -> Long? = { null },
+    private val onMticDiagnostics: ((BluetoothSocket, MticDiagnosticAsset) -> Unit)? = null,
 ) {
     private class Run(val socket: BluetoothSocket) {
         val install = CompletableDeferred<RequestedUpdate>()
@@ -237,6 +239,10 @@ class FirmwareUpdateController(
             onIdentity = { identity -> if (current === run) onIdentity(identity) },
             onBatteryHealth = onBatteryHealth?.let { publish ->
                 { reading -> if (current === run) publish(run.socket, reading) }
+            },
+            diagnosticsCapture = { if (current === run) diagnosticsCapture() else null },
+            onMticDiagnostics = onMticDiagnostics?.let { publish ->
+                { record -> if (current === run) publish(run.socket, record) }
             },
             shouldExpirePassiveMtic = { current === run && !run.install.isCompleted },
             onCaseRouteEnded = {

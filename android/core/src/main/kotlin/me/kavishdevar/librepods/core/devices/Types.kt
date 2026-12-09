@@ -38,7 +38,14 @@ enum class BatteryStatus {
     CHARGING,
     NOT_CHARGING,
     DISCONNECTED,
-    OPTIMIZED_CHARGING;
+    // Historical enum name retained for compatibility: AACP status 5 is DEOC, not OBC.
+    OPTIMIZED_CHARGING,
+    // AACP status 6: Optimized Battery Charging engaged.
+    OPTIMIZED_BATTERY_CHARGING;
+
+    /** A reported charging/management state; this does not assert that current is flowing. */
+    val isChargingOrManaged: Boolean
+        get() = this == CHARGING || this == OPTIMIZED_CHARGING || this == OPTIMIZED_BATTERY_CHARGING
 
     companion object {
         fun fromAirPodsByte(value: Byte): BatteryStatus {
@@ -48,6 +55,7 @@ enum class BatteryStatus {
                 2 -> NOT_CHARGING
                 4 -> DISCONNECTED
                 5 -> OPTIMIZED_CHARGING
+                6 -> OPTIMIZED_BATTERY_CHARGING
                 else -> throw IllegalArgumentException("Unknown battery status value: $value")
             }
         }
@@ -60,7 +68,9 @@ data class Battery(
     val level: Int,
     val status: BatteryStatus,
     val observedAt: Long? = if (status == BatteryStatus.DISCONNECTED) null else System.currentTimeMillis(),
-    val present: Boolean = status != BatteryStatus.DISCONNECTED
+    val present: Boolean = status != BatteryStatus.DISCONNECTED,
+    /** Original AACP status for this observation; null for sources that only report a charging bit. */
+    val rawAacpStatus: Int? = null,
 ): Parcelable {
     fun isLive(now: Long = System.currentTimeMillis()): Boolean = present && observedAt != null &&
         now >= observedAt && now - observedAt < 90_000

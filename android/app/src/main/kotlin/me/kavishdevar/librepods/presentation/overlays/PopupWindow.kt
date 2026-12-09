@@ -64,6 +64,7 @@ import me.kavishdevar.librepods.core.devices.Battery
 import me.kavishdevar.librepods.core.devices.BatteryComponent
 import me.kavishdevar.librepods.core.devices.BatteryStatus
 import me.kavishdevar.librepods.presentation.design.NightTheme
+import me.kavishdevar.librepods.presentation.utils.chargingStateLabel
 import kotlin.math.min
 
 /** A single invitation; Bluetooth work belongs to NearbyPairingController. */
@@ -316,11 +317,11 @@ class PopupWindow(private val context: Context, private val onCloseCallback: () 
             ?.let { handler.postDelayed(expireBattery, it.coerceAtLeast(1)) }
     }
 
-    private fun charging(battery: Battery?) = battery?.status in setOf(BatteryStatus.CHARGING, BatteryStatus.OPTIMIZED_CHARGING)
+    private fun charging(battery: Battery?) = battery?.status?.isChargingOrManaged == true
 
     private fun batteryDescription(battery: Battery?, label: String): String = "$label, " +
         (battery?.let { "${it.level}%" } ?: context.getString(R.string.island_battery_unavailable)) +
-        if (charging(battery)) ", ${context.getString(R.string.island_battery_charging)}" else ""
+        (battery?.status?.chargingStateLabel()?.let { ", ${context.getString(it)}" } ?: "")
 
     private fun batteryText(view: TextView, battery: Battery?, labelRes: Int, showLabel: Boolean) {
         val label = context.getString(labelRes)

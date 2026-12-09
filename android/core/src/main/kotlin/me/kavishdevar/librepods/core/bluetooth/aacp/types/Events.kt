@@ -14,7 +14,8 @@ sealed interface AppleEvent {
     data class StemPress(
         val pressType: StemPressType,
         val bud: StemPressBud,
-        val sourceSocket: BluetoothSocket
+        val sourceSocket: BluetoothSocket,
+        val sourceSession: Long
     ): AppleEvent
 
     data class ShowNearbyUi(

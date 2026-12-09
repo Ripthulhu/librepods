@@ -14,6 +14,7 @@ import me.kavishdevar.librepods.core.bluetooth.aacp.FirmwareUpdateWire.u16
 import me.kavishdevar.librepods.core.bluetooth.aacp.FirmwareUpdateWire.words
 import me.kavishdevar.librepods.core.data.apple.BatteryHealthReading
 import java.nio.ByteBuffer
+import java.util.UUID
 import java.util.concurrent.atomic.AtomicInteger
 
 enum class FirmwareUpdatePhase {
@@ -62,6 +63,9 @@ class FirmwareUpdateSession(
     private val scheduleReadRetry: (() -> Unit) -> Unit = {},
     private val onBatteryHealth: ((BatteryHealthReading) -> Unit)? = null,
     private val shouldExpirePassiveMtic: () -> Boolean = { true },
+    private val diagnosticsCapture: () -> Long? = { null },
+    private val onMticDiagnostics: ((MticDiagnosticAsset) -> Unit)? = null,
+    private val diagnosticsClock: () -> Long = System::currentTimeMillis,
 ) {
     private val peers = mutableMapOf<Int, FirmwareUpdatePeer>()
     private val finishedModels = completedModels.toMutableSet()
@@ -72,6 +76,9 @@ class FirmwareUpdateSession(
     private var caseRouteRecoveries = 0
     private var closed = false
     private val discovering get() = started && !closed && asset == null
+    private val diagnosticSessionId = UUID.randomUUID().toString()
+    private var diagnosticSequence = 0L
+    private var diagnosticRouteGeneration = 0L
 
     val transferPending: Boolean
         @Synchronized get() = started && !closed && peers.values.any { it.phase == null || it.phase in transferring }
@@ -133,6 +140,7 @@ class FirmwareUpdateSession(
 
     private fun resetRoot() {
         for (old in peers.values.toList()) retire(old)
+        diagnosticRouteGeneration++
         peers.clear()
         routesToProbe.clear()
         priorRootModel = null
@@ -152,6 +160,7 @@ class FirmwareUpdateSession(
     }
 
     private fun retire(peer: FirmwareUpdatePeer) {
+        peer.mtic?.discardDiagnostics()
         if (peer.phase in transferring) publish(peer, FirmwareUpdatePhase.INTERRUPTED, finished = false)
     }
 
@@ -303,6 +312,7 @@ class FirmwareUpdateSession(
             0x0b -> applyResult(peer, data)
             0x0c -> if (data.remaining() == 2 && peer.mtic?.id == data.u16()) {
                 val mtic = requireNotNull(peer.mtic)
+                mtic.discardDiagnostics()
                 peer.mtic = null
                 if (mtic.acknowledged) send(peer, 0x10, words(mtic.id))
             }
@@ -576,11 +586,14 @@ class FirmwareUpdateSession(
     }
 
     private fun incomingMtic(peer: FirmwareUpdatePeer, body: ByteArray) {
-        if (!peer.transferProtocol || (peer.id == 0 && onBatteryHealth == null)) return
+        if (!peer.transferProtocol || (peer.id == 0 && !hasBudMticConsumer(peer))) return
         if (peer.model != null && !canReadMticFrom(peer)) return
         val mtic = peer.mtic
         if (mtic == null) {
-            val incoming = CaseMtic.from(body, readBatteryHealth = onBatteryHealth != null) ?: return
+            val context = if (onMticDiagnostics != null) diagnosticsCapture()?.let { token ->
+                MticCaptureContext(token, diagnosticSessionId, ++diagnosticSequence, diagnosticRouteGeneration, diagnosticsClock())
+            } else null
+            val incoming = CaseMtic.from(body, readBatteryHealth = onBatteryHealth != null, diagnosticContext = context) ?: return
             if (peer.challenge?.id == incoming.id) return
             peer.mtic = incoming
         } else if (!mtic.announcement.contentEquals(body)) return
@@ -588,7 +601,10 @@ class FirmwareUpdateSession(
     }
 
     private fun canReadMticFrom(peer: FirmwareUpdatePeer): Boolean =
-        (peer.id != 0 && peer.model == CASE) || (onBatteryHealth != null && peer.model in firmwareBudModels)
+        (peer.id != 0 && peer.model == CASE) || (hasBudMticConsumer(peer) && peer.model in firmwareBudModels)
+
+    private fun hasBudMticConsumer(peer: FirmwareUpdatePeer): Boolean = onBatteryHealth != null ||
+        (onMticDiagnostics != null && (peer.mtic?.diagnosticToken != null || diagnosticsCapture() != null))
 
     private fun finishMtic(peer: FirmwareUpdatePeer, data: ByteBuffer) {
         val mtic = peer.mtic ?: return
@@ -603,7 +619,7 @@ class FirmwareUpdateSession(
     private fun startMtic(peer: FirmwareUpdatePeer, repeatOffer: Boolean = false) {
         val mtic = peer.mtic ?: return
         val root = peers[0] ?: return
-        if (!canReadMticFrom(peer) || (asset == null && onBatteryHealth == null)) return
+        if (!canReadMticFrom(peer) || (asset == null && onBatteryHealth == null && mtic.diagnosticToken == null)) return
         if (root.model !in firmwareBudModels || !root.transferProtocol) return
         val firstAcknowledgement = !mtic.acknowledged
         if (!mtic.acknowledged || repeatOffer) {
@@ -625,6 +641,7 @@ class FirmwareUpdateSession(
                     watchPassiveMtic(peer, mtic)
                 } else {
                     peer.mtic = null
+                    mtic.discardDiagnostics()
                     if (mtic.result == 0) send(peer, 9, words(mtic.id, 2))
                 }
             }
@@ -649,6 +666,7 @@ class FirmwareUpdateSession(
         val count = data.u16()
         if (!mtic.awaiting || offset != mtic.offset.toLong() || requested != mtic.requested) return true
         mtic.awaiting = false
+        if (mtic.diagnosticToken != diagnosticsCapture()) mtic.discardDiagnostics()
         if (status != 0 || count != data.remaining() || count !in 1..requested) mtic.reject() else mtic.consume(data)
         noteProgress(peer)
         peer.mticProgress++
@@ -661,6 +679,10 @@ class FirmwareUpdateSession(
                     val matchingModel = reading.model == peer.model ||
                         (reading.model in firmwareBudModels && peer.model in firmwareBudModels)
                     if (matchingModel) onBatteryHealth?.invoke(reading)
+                }
+                if (!closed && peers[peer.id] === peer) {
+                    mtic.takeDiagnostics(peer.id, peer.model, peer.active?.displayVersion(), peer.protocolVersion,
+                        diagnosticsClock())?.let { onMticDiagnostics?.invoke(it) }
                 }
             }
         }

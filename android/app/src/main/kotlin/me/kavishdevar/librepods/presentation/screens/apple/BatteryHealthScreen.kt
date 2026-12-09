@@ -51,6 +51,7 @@ import me.kavishdevar.librepods.presentation.components.primitives.StyledList
 import me.kavishdevar.librepods.presentation.components.primitives.StyledScaffold
 import me.kavishdevar.librepods.presentation.components.primitives.styledToggle
 import me.kavishdevar.librepods.presentation.icons.LocalIcons
+import me.kavishdevar.librepods.presentation.utils.chargingStateLabel
 import java.text.NumberFormat
 import java.util.Date
 
@@ -143,9 +144,7 @@ private fun ChargeRow(name: String, icon: ImageVector, battery: Battery?) {
     val hint = when {
         known == null -> null
         !known.present || known.status == BatteryStatus.DISCONNECTED -> R.string.battery_health_charge_last_seen
-        known.status == BatteryStatus.CHARGING -> R.string.battery_health_charge_charging
-        known.status == BatteryStatus.OPTIMIZED_CHARGING -> R.string.battery_health_charge_optimized
-        else -> null
+        else -> known.status.chargingStateLabel()
     }
     Row(
         Modifier.fillMaxWidth().padding(vertical = 8.dp).semantics(mergeDescendants = true) {},

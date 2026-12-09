@@ -8,7 +8,7 @@ import me.kavishdevar.librepods.core.devices.BatteryStatus
 import java.util.concurrent.TimeUnit
 
 internal data class IslandBatteryCell(val component: BatteryComponent, val level: Int?, val live: Boolean,
-    val charging: Boolean, val ageSeconds: Long?)
+    val charging: Boolean, val ageSeconds: Long?, val chargingStatus: BatteryStatus? = null)
 
 internal fun islandAgeBucket(seconds: Long): Pair<Long, TimeUnit> = when {
     seconds < 60 -> 0L to TimeUnit.SECONDS
@@ -33,7 +33,8 @@ internal fun islandBatteryCells(model: AirPodsModel, batteries: Set<Battery>, no
         // A recently silent case keeps its percentage current, but cannot claim charging.
         val live = present || (component == BatteryComponent.CASE && battery?.copy(present = true)?.isLive(now) == true)
         IslandBatteryCell(component, battery?.level?.takeIf { it in 0..100 && battery.observedAt != null }, live,
-            present && battery.status in setOf(BatteryStatus.CHARGING, BatteryStatus.OPTIMIZED_CHARGING),
-            battery?.observedAt?.takeIf { now >= it }?.let { (now - it) / 1000 })
+            present && battery.status.isChargingOrManaged,
+            battery?.observedAt?.takeIf { now >= it }?.let { (now - it) / 1000 },
+            battery?.status?.takeIf { present && it.isChargingOrManaged })
     }
 }

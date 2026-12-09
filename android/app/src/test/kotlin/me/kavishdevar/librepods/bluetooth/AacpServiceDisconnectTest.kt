@@ -1,0 +1,240 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+package me.kavishdevar.librepods.bluetooth
+
+import android.Manifest
+import android.app.Application
+import android.bluetooth.BluetoothManager
+import android.bluetooth.BluetoothSocket
+import java.io.IOException
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicReference
+import kotlin.concurrent.thread
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.isActive
+import me.kavishdevar.librepods.core.bluetooth.aacp.AACPManager
+import me.kavishdevar.librepods.core.bluetooth.aacp.types.ControlCommandIdentifier
+import me.kavishdevar.librepods.core.devices.AppleDevice
+import me.kavishdevar.librepods.core.devices.ConnectionState
+import org.junit.Assert.*
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.shadow.api.Shadow
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [37], application = Application::class, shadows = [ProtocolReportSocketShadow::class])
+class AacpServiceDisconnectTest {
+    private val request = byteArrayOf(2, 0, 4, 0, 0, 0)
+    private val response = byteArrayOf(3, 0, 4, 0, 0, 0)
+
+    @Test fun acceptedServiceRetiresBeforeTheExactAckAndPhysicalClose() = withTransport { fixture ->
+        val manager = fixture.device.aacp
+        val closes = AtomicInteger()
+        fixture.shadow.onClose = { closes.incrementAndGet() }
+        fixture.shadow.output.beforeWrite = {
+            assertNull(manager.captureAudioSocket())
+            assertNull(settingsSocket(manager))
+            assertEquals(0L, fixture.device.state.value.controlSession)
+            assertFalse(fixture.scope.isActive)
+            assertFalse("Socket I/O must not hold the manager monitor", Thread.holdsLock(manager))
+        }
+        // The final word is opaque. It must not be echoed as the response status.
+        manager.processPacket(request.copyOf().also { it[4] = 0xbe.toByte(); it[5] = 0xef.toByte() }, fixture.socket)
+        assertArrayEquals(response, fixture.shadow.output.bytes.toByteArray())
+        assertEquals(1, closes.get())
+        assertFalse(fixture.socket.isConnected)
+        assertEquals(ConnectionState.DISCONNECTED, fixture.device.connectionState.value)
+        assertFalse(manager.sendAudioPacket(fixture.socket, byteArrayOf(4, 0, 4, 0, 1, 0)))
+        manager.processPacket(request, fixture.socket)
+        assertEquals(1, closes.get())
+        assertArrayEquals(response, fixture.shadow.output.bytes.toByteArray())
+    }
+
+    @Test fun responseWriteFailureStillClosesAndRetiresTheAcceptedSession() = withTransport { fixture ->
+        val closes = AtomicInteger()
+        fixture.shadow.onClose = { closes.incrementAndGet() }
+        fixture.shadow.output.failWrites = true
+        fixture.device.aacp.processPacket(request, fixture.socket)
+        assertEquals(1, closes.get())
+        assertFalse(fixture.socket.isConnected)
+        assertNull(fixture.device.aacp.captureAudioSocket())
+        assertNull(settingsSocket(fixture.device.aacp))
+        assertEquals(0L, fixture.device.state.value.controlSession)
+        assertFalse(fixture.scope.isActive)
+        assertEquals(0, fixture.shadow.output.bytes.size())
+    }
+
+    @Test fun closeBeforeCompletedInitializationDoesNotInventServiceAcceptance() = withTransport(accepted = false) { fixture ->
+        // A peer connect response was received, but the host's initialization pass is not complete.
+        assertNull(settingsSocket(fixture.device.aacp))
+        fixture.device.aacp.processPacket(request, fixture.socket)
+        assertNull(fixture.device.aacp.captureAudioSocket())
+        assertEquals(0L, fixture.device.state.value.controlSession)
+        assertFalse(fixture.socket.isConnected)
+        assertEquals(0, fixture.shadow.output.bytes.size())
+    }
+
+    @Test fun explicitDisconnectCanClearDelegationOnlyOnTheAcceptedRetiredSocket() = withTransport { fixture ->
+        val manager = fixture.device.aacp
+        val closes = AtomicInteger()
+        fixture.shadow.onClose = { closes.incrementAndGet() }
+        fixture.shadow.output.beforeWrite = {
+            assertNull(manager.captureAudioSocket())
+            assertNull(settingsSocket(manager))
+            assertEquals(0L, fixture.device.state.value.controlSession)
+            assertFalse(fixture.scope.isActive)
+            assertFalse(Thread.holdsLock(manager))
+        }
+        assertTrue(manager.disconnect(fixture.socket, clearStemDelegation = true))
+        assertArrayEquals(byteArrayOf(4, 0, 4, 0, 9, 0, 0x39, 0, 0, 0, 0), fixture.shadow.output.bytes.toByteArray())
+        assertEquals(1, closes.get())
+        assertFalse(fixture.socket.isConnected)
+        assertFalse(manager.sendAudioPacket(fixture.socket, byteArrayOf(4, 0, 4, 0, 1, 0)))
+    }
+
+    @Test fun explicitDisconnectDoesNotClearDelegationBeforeServiceAcceptance() = withTransport(accepted = false) { fixture ->
+        val closes = AtomicInteger()
+        fixture.shadow.onClose = { closes.incrementAndGet() }
+        assertNull(settingsSocket(fixture.device.aacp))
+        assertTrue(fixture.device.aacp.disconnect(fixture.socket, clearStemDelegation = true))
+        assertEquals(0, fixture.shadow.output.bytes.size())
+        assertEquals(1, closes.get())
+        assertFalse(fixture.socket.isConnected)
+        assertNull(fixture.device.aacp.captureAudioSocket())
+        assertEquals(0L, fixture.device.state.value.controlSession)
+    }
+
+    @Test fun aCloseFromAStaleSocketCannotRetireOrAcknowledgeAReplacement() = withTransport { fixture ->
+        val manager = fixture.device.aacp
+        val replacement = socket()
+        val replacementShadow = Shadow.extract<ProtocolReportSocketShadow>(replacement)
+        val closes = AtomicInteger()
+        replacementShadow.onClose = { closes.incrementAndGet() }
+        try {
+            bind(manager, replacement)
+            fixture.device.updateState { it.copy(controlSession = 2) }
+            accept(manager, replacement, completed = true)
+            val before = fixture.device.state.value
+            manager.processPacket(request, fixture.socket)
+            assertSame(before, fixture.device.state.value)
+            assertSame(replacement, manager.captureAudioSocket())
+            assertSame(replacement, settingsSocket(manager))
+            assertTrue(replacement.isConnected)
+            assertEquals(0, closes.get())
+            assertEquals(0, fixture.shadow.output.bytes.size())
+            assertEquals(0, replacementShadow.output.bytes.size())
+        } finally { manager.disconnect(replacement); replacement.close() }
+    }
+
+    @Test fun logicalCloseCancelsPendingControlsAndTheirTimeoutJobs() = withTransport { fixture ->
+        val manager = fixture.device.aacp
+        val id = ControlCommandIdentifier.LISTENING_MODE
+        assertTrue(manager.sendControlCommand(id.value, byteArrayOf(2), expectedSocket = fixture.socket))
+        assertTrue(fixture.device.state.value.requestedControls.containsKey(id))
+        val pending = timeouts(manager).values.toList()
+        assertTrue(pending.isNotEmpty())
+        assertTrue(pending.all { it.isActive })
+        fixture.shadow.output.bytes.reset()
+        manager.processPacket(request, fixture.socket)
+        assertTrue(fixture.device.state.value.requestedControls.isEmpty())
+        assertNull(fixture.device.state.value.lastListeningModeRequest)
+        assertTrue(timeouts(manager).isEmpty())
+        assertTrue(pending.all { !it.isActive })
+        assertArrayEquals(response, fixture.shadow.output.bytes.toByteArray())
+    }
+
+    @Test fun closeAbortsABlockedGestureWriterBeforeWaitingForItsOwnerLock() = withTransport { fixture ->
+        val manager = fixture.device.aacp
+        val ownerLock = AppleDevice::class.java.getDeclaredField("stemGestureLock").apply { isAccessible = true }
+            .get(fixture.device)
+        val entered = CountDownLatch(1)
+        val socketClosing = CountDownLatch(1)
+        val closes = AtomicInteger()
+        fixture.shadow.onClose = { closes.incrementAndGet(); socketClosing.countDown() }
+        val writeResult = AtomicReference<Boolean?>()
+        val workerFailure = AtomicReference<Throwable?>()
+        val writer = thread {
+            try {
+                synchronized(ownerLock) {
+                    writeResult.set(manager.sendAudioPacket(fixture.socket, byteArrayOf(4, 0, 4, 0, 9, 0)) {
+                        entered.countDown()
+                        check(socketClosing.await(2, TimeUnit.SECONDS)) { "Close did not abort the held write" }
+                        throw IOException("Simulated socket closure aborts the write")
+                    })
+                }
+            } catch (failure: Throwable) { workerFailure.set(failure) }
+        }
+        val closingFailure = AtomicReference<Throwable?>()
+        val closer = thread(start = false) {
+            try { manager.processPacket(request, fixture.socket) }
+            catch (failure: Throwable) { closingFailure.set(failure) }
+        }
+        try {
+            assertTrue(entered.await(2, TimeUnit.SECONDS))
+            closer.start()
+            writer.join(2_000)
+            closer.join(2_000)
+            assertFalse(writer.isAlive)
+            assertFalse(closer.isAlive)
+            assertNull(workerFailure.get())
+            assertNull(closingFailure.get())
+            assertEquals(false, writeResult.get())
+            assertEquals(1, closes.get())
+            assertNull(manager.captureAudioSocket())
+            assertFalse(fixture.socket.isConnected)
+            val written = fixture.shadow.output.bytes.toByteArray()
+            assertTrue(written.isEmpty() || written.contentEquals(response))
+        } finally {
+            socketClosing.countDown()
+            writer.join(2_000)
+            if (closer.state != Thread.State.NEW) closer.join(2_000)
+        }
+    }
+
+    private class Fixture(val device: AppleDevice, val socket: BluetoothSocket, val scope: CoroutineScope) {
+        val shadow: ProtocolReportSocketShadow get() = Shadow.extract(socket)
+    }
+
+    private fun withTransport(accepted: Boolean = true, test: (Fixture) -> Unit) {
+        val context = RuntimeEnvironment.getApplication()
+        shadowOf(context).grantPermissions(Manifest.permission.BLUETOOTH_CONNECT)
+        val adapter = context.getSystemService(BluetoothManager::class.java).adapter
+        val device = AppleDevice(context, adapter, adapter.getRemoteDevice("00:11:22:33:44:55"), ConnectionState.CONNECTED)
+        val socket = socket()
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
+        bind(device.aacp, socket)
+        AACPManager::class.java.getDeclaredField("connectionScope").apply { isAccessible = true }.set(device.aacp, scope)
+        device.updateState { it.copy(controlSession = 1) }
+        accept(device.aacp, socket, accepted)
+        try { test(Fixture(device, socket, scope)) }
+        finally { device.aacp.disconnect(); socket.close(); scope.cancel() }
+    }
+
+    /** The fixture skips timed initialization; acceptance itself still enters through the real receive path. */
+    private fun accept(manager: AACPManager, socket: BluetoothSocket, completed: Boolean) {
+        manager.processPacket(byteArrayOf(1, 0, 4, 0, 0, 0, 1, 0, 3, 0) + ByteArray(8), socket)
+        val startup = AACPManager::class.java.getDeclaredField("settingsStartup").apply { isAccessible = true }.get(manager)
+        startup.javaClass.getDeclaredField("sent").apply { isAccessible = true }.setBoolean(startup, completed)
+    }
+
+    private fun socket(): BluetoothSocket = Shadow.newInstanceOf(BluetoothSocket::class.java).also { it.connect() }
+    private fun bind(manager: AACPManager, socket: BluetoothSocket) {
+        AACPManager::class.java.getDeclaredField("socket").apply { isAccessible = true }.set(manager, socket)
+    }
+    private fun settingsSocket(manager: AACPManager): BluetoothSocket? = AACPManager::class.java.declaredMethods
+        .single { it.name.startsWith("captureSettingsSocket") && it.parameterCount == 0 }.invoke(manager) as BluetoothSocket?
+
+    @Suppress("UNCHECKED_CAST")
+    private fun timeouts(manager: AACPManager): Map<ControlCommandIdentifier, Job> =
+        AACPManager::class.java.getDeclaredField("controlTimeouts").apply { isAccessible = true }.get(manager)
+            as Map<ControlCommandIdentifier, Job>
+}

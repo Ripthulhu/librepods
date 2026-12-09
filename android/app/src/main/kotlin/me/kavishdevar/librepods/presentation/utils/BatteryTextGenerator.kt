@@ -40,7 +40,8 @@ fun createAirPodsBatteryRichText(
         val leftBatteryText =
             if (left != null && leftLevel > 0) {
                 val statusIcon = when (left.status) {
-                    BatteryStatus.CHARGING, BatteryStatus.OPTIMIZED_CHARGING -> "\\icon{BoltCircle}"
+                    BatteryStatus.CHARGING, BatteryStatus.OPTIMIZED_CHARGING,
+                    BatteryStatus.OPTIMIZED_BATTERY_CHARGING -> "\\icon{BoltCircle}"
                     BatteryStatus.NOT_CHARGING -> "\\icon{Circle}"
                     BatteryStatus.UNKNOWN, BatteryStatus.DISCONNECTED -> "\\icon{CircleDotted}"
                 }
@@ -50,7 +51,8 @@ fun createAirPodsBatteryRichText(
         val rightBatteryText =
             if (right != null && rightLevel > 0) {
                 val statusIcon = when (right.status) {
-                    BatteryStatus.CHARGING, BatteryStatus.OPTIMIZED_CHARGING -> "\\icon{BoltCircle}"
+                    BatteryStatus.CHARGING, BatteryStatus.OPTIMIZED_CHARGING,
+                    BatteryStatus.OPTIMIZED_BATTERY_CHARGING -> "\\icon{BoltCircle}"
                     BatteryStatus.NOT_CHARGING -> "\\icon{Circle}"
                     BatteryStatus.UNKNOWN, BatteryStatus.DISCONNECTED -> "\\icon{CircleDotted}"
                 }
@@ -61,7 +63,7 @@ fun createAirPodsBatteryRichText(
         "$leftBatteryText  $rightBatteryText"
     } else {
         val statusIcon = when {
-            left?.status == BatteryStatus.CHARGING || left?.status == BatteryStatus.OPTIMIZED_CHARGING -> "\\icon{BoltCircle}"
+            left?.status?.isChargingOrManaged == true -> "\\icon{BoltCircle}"
             left != null && (left.status == BatteryStatus.DISCONNECTED) -> "\\icon{CircleDotted}"
             else -> "\\icon{Circle}"
         }
@@ -74,7 +76,8 @@ fun createAirPodsBatteryRichText(
 
     val caseBatteryText = if (case != null && caseLevel > 0) {
         val statusIcon = when (case.status) {
-            BatteryStatus.CHARGING, BatteryStatus.OPTIMIZED_CHARGING -> "\\icon{BoltCircle}"
+            BatteryStatus.CHARGING, BatteryStatus.OPTIMIZED_CHARGING,
+            BatteryStatus.OPTIMIZED_BATTERY_CHARGING -> "\\icon{BoltCircle}"
             BatteryStatus.NOT_CHARGING -> "\\icon{Circle}"
             BatteryStatus.UNKNOWN, BatteryStatus.DISCONNECTED -> "\\icon{CircleDotted}"
         }
@@ -87,7 +90,8 @@ fun createAirPodsBatteryRichText(
         } else {
             if (headset != null) {
                 val statusIcon = when (headset.status) {
-                    BatteryStatus.CHARGING, BatteryStatus.OPTIMIZED_CHARGING -> "\\icon{BoltCircle}"
+                    BatteryStatus.CHARGING, BatteryStatus.OPTIMIZED_CHARGING,
+                    BatteryStatus.OPTIMIZED_BATTERY_CHARGING -> "\\icon{BoltCircle}"
                     BatteryStatus.NOT_CHARGING -> "\\icon{Circle}"
                     BatteryStatus.UNKNOWN, BatteryStatus.DISCONNECTED -> "\\icon{CircleDotted}"
                 }

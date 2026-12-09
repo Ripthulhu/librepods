@@ -23,6 +23,7 @@ import me.kavishdevar.librepods.core.devices.ComponentStatus
 import me.kavishdevar.librepods.core.devices.DeviceComponent
 import me.kavishdevar.librepods.core.devices.DeviceComponentState
 import me.kavishdevar.librepods.core.data.StemAction
+import me.kavishdevar.librepods.core.data.StemCameraAction
 import me.kavishdevar.librepods.core.data.StemPressBud
 import me.kavishdevar.librepods.core.data.StemPressType
 import me.kavishdevar.librepods.core.bluetooth.aacp.types.AppleEvent
@@ -40,6 +41,7 @@ import java.io.IOException
 import java.io.PipedOutputStream
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.concurrent.thread
 
@@ -414,24 +416,26 @@ class AacpProtocolReportsTest {
     }
 
     @Test fun assistantChoiceDelegatesOnlyHoldsAndPreservesTheOtherBudWithoutANativeReport() = withTransport { device, socket ->
+        prepareGestures(device, socket)
         val bytes = Shadow.extract<ProtocolReportSocketShadow>(socket).output.bytes
         assertTrue(device.setLongPressAction("left", StemAction.DIGITAL_ASSISTANT))
         assertArrayEquals(byteArrayOf(4, 0, 4, 0, 9, 0, 0x39, 8, 0, 0, 0), bytes.toByteArray())
         assertEquals(StemAction.DIGITAL_ASSISTANT, device.settings.value.leftLongPressAction)
         assertEquals(StemAction.CYCLE_NOISE_CONTROL_MODES, device.settings.value.rightLongPressAction)
-        assertEquals(StemAction.DIGITAL_ASSISTANT, device.hostHoldAction(AppleEvent.StemPress(StemPressType.LONG_PRESS, StemPressBud.LEFT, socket)))
-        assertEquals(StemAction.CYCLE_NOISE_CONTROL_MODES, device.hostHoldAction(AppleEvent.StemPress(StemPressType.LONG_PRESS, StemPressBud.RIGHT, socket)))
-        assertNull(device.hostHoldAction(AppleEvent.StemPress(StemPressType.SINGLE_PRESS, StemPressBud.LEFT, socket)))
+        assertEquals(StemAction.DIGITAL_ASSISTANT, device.hostHoldAction(stemEvent(device, socket, StemPressType.LONG_PRESS, StemPressBud.LEFT)))
+        assertEquals(StemAction.CYCLE_NOISE_CONTROL_MODES, device.hostHoldAction(stemEvent(device, socket, StemPressType.LONG_PRESS, StemPressBud.RIGHT)))
+        assertNull(device.hostHoldAction(stemEvent(device, socket, StemPressType.SINGLE_PRESS, StemPressBud.LEFT)))
         assertTrue(device.setLongPressAction("right", StemAction.DIGITAL_ASSISTANT))
         assertEquals(11, bytes.size())
         assertTrue(device.setLongPressAction("left", StemAction.CYCLE_NOISE_CONTROL_MODES))
         assertEquals(11, bytes.size())
         assertTrue(device.setLongPressAction("right", StemAction.CYCLE_NOISE_CONTROL_MODES))
         assertArrayEquals(byteArrayOf(4, 0, 4, 0, 9, 0, 0x39, 0, 0, 0, 0), bytes.toByteArray().takeLast(11).toByteArray())
-        assertNull(device.hostHoldAction(AppleEvent.StemPress(StemPressType.LONG_PRESS, StemPressBud.RIGHT, socket)))
+        assertNull(device.hostHoldAction(stemEvent(device, socket, StemPressType.LONG_PRESS, StemPressBud.RIGHT)))
     }
 
     @Test fun failedDisconnectedAndInvalidHoldChangesCannotAlterTheSavedChoice() = withTransport { device, socket ->
+        prepareGestures(device, socket)
         val output = Shadow.extract<ProtocolReportSocketShadow>(socket).output
         val original = device.settings.value
         output.failWrites = true
@@ -447,12 +451,14 @@ class AacpProtocolReportsTest {
     }
 
     @Test fun reconnectReappliesSavedHoldChoicesAndRejectsRetiredGestures() = withTransport { device, socket ->
+        prepareGestures(device, socket)
         assertTrue(device.setLongPressAction("left", StemAction.DIGITAL_ASSISTANT))
-        val oldEvent = AppleEvent.StemPress(StemPressType.LONG_PRESS, StemPressBud.LEFT, socket)
+        val oldEvent = stemEvent(device, socket, StemPressType.LONG_PRESS, StemPressBud.LEFT)
         val replacement = socket()
         try {
             bind(device.aacp, replacement)
             assertNull(device.hostHoldAction(oldEvent))
+            assertTrue(device.updateStemGestureContext(true, false, null, replacement, device.state.value.controlSession))
             assertTrue(device.configureHoldActions(replacement))
             assertArrayEquals(byteArrayOf(4, 0, 4, 0, 9, 0, 0x39, 8, 0, 0, 0),
                 Shadow.extract<ProtocolReportSocketShadow>(replacement).output.bytes.toByteArray())
@@ -463,6 +469,7 @@ class AacpProtocolReportsTest {
     }
 
     @Test fun queuedHoldPreferencesCannotCrossTheirCapturedSocketOrSession() = withTransport { device, socket ->
+        prepareGestures(device, socket)
         val original = device.settings.value
         val session = device.state.value.controlSession
         val replacement = socket()
@@ -472,6 +479,7 @@ class AacpProtocolReportsTest {
             assertFalse(device.setLongPressAction("left", StemAction.DIGITAL_ASSISTANT, replacement, session + 1))
             assertEquals(original, device.settings.value)
             assertEquals(0, Shadow.extract<ProtocolReportSocketShadow>(replacement).output.bytes.size())
+            prepareGestures(device, replacement)
             assertTrue(device.setLongPressAction("left", StemAction.DIGITAL_ASSISTANT, replacement, session))
             assertEquals(11, Shadow.extract<ProtocolReportSocketShadow>(replacement).output.bytes.size())
         } finally { replacement.close() }
@@ -480,9 +488,10 @@ class AacpProtocolReportsTest {
     @Test fun otherBudsHoldCyclesNoiseControlOnTheCapturedTransport() = withTransport { device, socket ->
         device.loadInitialState(AppleState(), AppleSettings(), AppleMetadata(model = AirPodsModel.AIRPODS_PRO_3,
             modelNumber = "A3063", version1 = "9A348"))
+        prepareGestures(device, socket)
         assertTrue(device.setLongPressAction("left", StemAction.DIGITAL_ASSISTANT))
         device.aacp.processPacket(byteArrayOf(4, 0, 4, 0, 9, 0, 0x0d, 2, 0, 0, 0), socket)
-        val event = AppleEvent.StemPress(StemPressType.LONG_PRESS, StemPressBud.RIGHT, socket)
+        val event = stemEvent(device, socket, StemPressType.LONG_PRESS, StemPressBud.RIGHT)
         assertTrue(device.cycleHoldListeningMode(event))
         val bytes = Shadow.extract<ProtocolReportSocketShadow>(socket).output.bytes
         assertArrayEquals(byteArrayOf(4, 0, 4, 0, 9, 0, 0x0d, 3, 0, 0, 0), bytes.toByteArray().takeLast(11).toByteArray())
@@ -517,12 +526,13 @@ class AacpProtocolReportsTest {
             ControlCommandIdentifier.LISTENING_MODE to byteArrayOf(2))),
             AppleSettings(leftLongPressAction = StemAction.DIGITAL_ASSISTANT), metadata)
         device.aacp.processPacket(byteArrayOf(4, 0, 4, 0, 9, 0, 0x0d, 2, 0, 0, 0), socket)
+        assertTrue(device.updateStemGestureContext(true, false, null, socket, device.state.value.controlSession))
         assertTrue(device.configureHoldActions(socket))
         val output = Shadow.extract<ProtocolReportSocketShadow>(socket).output.bytes
         output.reset()
         assertTrue(device.setListeningModeCycle(11, metadata, socket))
         assertNull(device.state.value.controlStates[ControlCommandIdentifier.LISTENING_MODE_CONFIGS])
-        assertTrue(device.cycleHoldListeningMode(AppleEvent.StemPress(StemPressType.LONG_PRESS, StemPressBud.RIGHT, socket)))
+        assertTrue(device.cycleHoldListeningMode(stemEvent(device, socket, StemPressType.LONG_PRESS, StemPressBud.RIGHT)))
         assertArrayEquals(byteArrayOf(4, 0, 4, 0, 9, 0, 0x1a, 11, 0, 0, 0,
             4, 0, 4, 0, 9, 0, 0x0d, 4, 0, 0, 0), output.toByteArray())
         assertEquals(StemAction.DIGITAL_ASSISTANT, device.settings.value.leftLongPressAction)
@@ -553,7 +563,7 @@ class AacpProtocolReportsTest {
         val settings = AppleSettings(leftLongPressAction = StemAction.DIGITAL_ASSISTANT,
             rightLongPressAction = StemAction.CYCLE_NOISE_CONTROL_MODES)
         device.loadInitialState(AppleState(controlStates = mapOf(ControlCommandIdentifier.LISTENING_MODE_CONFIGS to byteArrayOf(11))), settings, metadata)
-        assertTrue(device.configureHoldActions(socket))
+        prepareGestures(device, socket, clearWrites = false)
         device.aacp.processPacket(byteArrayOf(4, 0, 4, 0, 9, 0, 0x24, 0, 3, 0, 0), socket)
         val output = Shadow.extract<ProtocolReportSocketShadow>(socket).output.bytes
         assertArrayEquals(byteArrayOf(4, 0, 4, 0, 9, 0, 0x39, 8, 0, 0, 0), output.toByteArray())
@@ -569,12 +579,113 @@ class AacpProtocolReportsTest {
             4, 0, 4, 0, 9, 0, 0x24, 0, 3, 0, 0), output.toByteArray())
         assertTrue(device.configureHoldActions(socket))
         assertEquals("Call preferences never reconfigure raw hold delegation", 22, output.size())
-        assertEquals(StemAction.DIGITAL_ASSISTANT, device.hostHoldAction(AppleEvent.StemPress(StemPressType.LONG_PRESS, StemPressBud.LEFT, socket)))
-        assertEquals(StemAction.CYCLE_NOISE_CONTROL_MODES, device.hostHoldAction(AppleEvent.StemPress(StemPressType.LONG_PRESS, StemPressBud.RIGHT, socket)))
+        assertEquals(StemAction.DIGITAL_ASSISTANT, device.hostHoldAction(stemEvent(device, socket, StemPressType.LONG_PRESS, StemPressBud.LEFT)))
+        assertEquals(StemAction.CYCLE_NOISE_CONTROL_MODES, device.hostHoldAction(stemEvent(device, socket, StemPressType.LONG_PRESS, StemPressBud.RIGHT)))
         for (press in listOf(StemPressType.SINGLE_PRESS, StemPressType.DOUBLE_PRESS, StemPressType.TRIPLE_PRESS))
-            assertNull(device.hostHoldAction(AppleEvent.StemPress(press, StemPressBud.LEFT, socket)))
+            assertNull(device.hostHoldAction(stemEvent(device, socket, press, StemPressBud.LEFT)))
         assertArrayEquals(byteArrayOf(11), device.state.value.controlStates[ControlCommandIdentifier.LISTENING_MODE_CONFIGS])
         assertEquals(settings, device.settings.value)
+    }
+
+    @Test fun clicksHoldsAndCameraUseOneMaskAndCallsSuspendEveryHostAction() = withTransport { device, socket ->
+        prepareGestures(device, socket)
+        val output = Shadow.extract<ProtocolReportSocketShadow>(socket).output.bytes
+        assertTrue(device.setLongPressAction("left", StemAction.DIGITAL_ASSISTANT))
+        assertTrue(device.setStemAction("left", StemPressType.SINGLE_PRESS, StemAction.DO_NOTHING))
+        assertTrue(device.setCameraControl(StemCameraAction.SINGLE, "example.camera"))
+        val left = stemEvent(device, socket, StemPressType.SINGLE_PRESS, StemPressBud.LEFT)
+        val right = left.copy(bud = StemPressBud.RIGHT)
+        assertEquals(StemAction.DO_NOTHING, device.hostStemAction(left))
+        assertEquals(StemAction.PLAY_PAUSE, device.hostStemAction(right))
+        assertEquals(StemAction.NEXT_TRACK, device.hostStemAction(right.copy(pressType = StemPressType.DOUBLE_PRESS)))
+        assertTrue(device.updateStemGestureContext(true, false, "example.camera", socket, left.sourceSession))
+        assertEquals(StemAction.CAMERA_SHUTTER, device.hostStemAction(left))
+        assertEquals(StemAction.CAMERA_SHUTTER, device.hostStemAction(right))
+        assertTrue(device.stemGestureControlState.value.cameraActive)
+        assertEquals(22, output.size())
+        val saved = device.settings.value
+        assertTrue(device.updateStemGestureContext(true, true, "example.camera", socket, left.sourceSession))
+        assertNull(device.hostStemAction(left))
+        assertNull(device.hostStemAction(left.copy(pressType = StemPressType.LONG_PRESS)))
+        assertEquals(0, device.stemGestureControlState.value.requestedMask)
+        assertEquals(saved, device.settings.value)
+        assertTrue(device.updateStemGestureContext(true, false, null, socket, left.sourceSession))
+        assertEquals(StemAction.DO_NOTHING, device.hostStemAction(left))
+        val packets = output.toByteArray().toList().chunked(11)
+        assertEquals(listOf(8, 15, 0, 15), packets.map { it[7].toInt() })
+        assertTrue(packets.all { it[6] == 0x39.toByte() })
+        assertFalse(ControlCommandIdentifier.RAW_GESTURES_CONFIG in device.state.value.liveControlReports)
+        assertNull(device.state.value.controlStates[ControlCommandIdentifier.RAW_GESTURES_CONFIG])
+    }
+
+    @Test fun aGestureWriteRetiredInsideTheSocketCannotSaveOrActivateItsChoice() = withTransport { device, socket ->
+        prepareGestures(device, socket)
+        val saved = device.settings.value
+        val event = stemEvent(device, socket, StemPressType.SINGLE_PRESS, StemPressBud.LEFT)
+        val replacement = socket()
+        try {
+            Shadow.extract<ProtocolReportSocketShadow>(socket).output.beforeWrite = { bind(device.aacp, replacement) }
+            assertFalse(device.setStemAction("left", StemPressType.SINGLE_PRESS, StemAction.DO_NOTHING,
+                socket, event.sourceSession))
+            assertEquals(saved, device.settings.value)
+            assertNull(device.stemGestureControlState.value.requestedMask)
+            assertNull(device.hostStemAction(event))
+            assertEquals(0, Shadow.extract<ProtocolReportSocketShadow>(replacement).output.bytes.size())
+        } finally { replacement.close() }
+    }
+
+    @Test fun aGestureWriteQueuedOnTheSameSocketCannotCrossItsCapturedSession() = withTransport { device, socket ->
+        prepareGestures(device, socket)
+        val saved = device.settings.value
+        val session = device.state.value.controlSession
+        val result = AtomicReference<Boolean?>()
+        val writer = thread(start = false) {
+            result.set(device.setStemAction("left", StemPressType.SINGLE_PRESS, StemAction.DO_NOTHING, socket, session))
+        }
+        try {
+            synchronized(socket) {
+                writer.start()
+                val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(2)
+                while (writer.state != Thread.State.BLOCKED && System.nanoTime() < deadline) Thread.yield()
+                assertEquals(Thread.State.BLOCKED, writer.state)
+                (AACPManager::class.java.getDeclaredField("connectionEpoch").apply { isAccessible = true }
+                    .get(device.aacp) as AtomicLong).incrementAndGet()
+                device.aacp.processPacket(byteArrayOf(4, 0, 4, 0, 9, 0, 0x0d, 2, 0, 0, 0), socket)
+                assertNotEquals(session, device.state.value.controlSession)
+            }
+            writer.join(2_000)
+            assertFalse(writer.isAlive)
+            assertEquals(false, result.get())
+            assertEquals(saved, device.settings.value)
+            assertEquals(0, Shadow.extract<ProtocolReportSocketShadow>(socket).output.bytes.size())
+        } finally { writer.join(2_000) }
+    }
+
+    @Test fun anUnconfinedStemSubscriberNeverRunsInsideTheManagerPublicationMonitor() = withTransport { device, socket ->
+        prepareGestures(device, socket)
+        assertTrue(device.setLongPressAction("left", StemAction.DIGITAL_ASSISTANT))
+        val transportScope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
+        val subscriber = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
+        val monitorHeld = mutableListOf<Boolean>()
+        val actions = mutableListOf<StemAction?>()
+        val sessions = mutableListOf<Long>()
+        AACPManager::class.java.getDeclaredField("connectionScope").apply { isAccessible = true }
+            .set(device.aacp, transportScope)
+        subscriber.launch(start = CoroutineStart.UNDISPATCHED) {
+            device.events.collect { event ->
+                if (event is AppleEvent.StemPress) {
+                    monitorHeld += Thread.holdsLock(device.aacp)
+                    sessions += event.sourceSession
+                    actions += device.hostStemAction(event)
+                }
+            }
+        }
+        try {
+            device.aacp.processPacket(byteArrayOf(4, 0, 4, 0, 0x19, 0, 8, 1), socket)
+            assertEquals(listOf(false), monitorHeld)
+            assertEquals(listOf(device.state.value.controlSession), sessions)
+            assertEquals(listOf(StemAction.DIGITAL_ASSISTANT), actions)
+        } finally { subscriber.cancel(); transportScope.cancel() }
     }
 
     @Test fun failedOrRetiredNativeCallRequestCannotPublishChoiceOrUseReplacementSocket() = withTransport { device, socket ->
@@ -768,6 +879,18 @@ class AacpProtocolReportsTest {
 
     private fun writeGuardedSetting(device: AppleDevice, socket: BluetoothSocket, metadata: AppleMetadata, callControls: Boolean) =
         if (callControls) device.setCallControls(true, metadata, socket) else device.setListeningModeCycle(11, metadata, socket)
+
+    private fun prepareGestures(device: AppleDevice, socket: BluetoothSocket, clearWrites: Boolean = true) {
+        // Establish a current control epoch without inventing a native hold-setting echo.
+        if (device.state.value.controlSession <= 0)
+            device.aacp.processPacket(byteArrayOf(4, 0, 4, 0, 9, 0, 0x0d, 2, 0, 0, 0), socket)
+        assertTrue(device.updateStemGestureContext(true, false, null, socket, device.state.value.controlSession))
+        assertTrue(device.configureHoldActions(socket))
+        if (clearWrites) Shadow.extract<ProtocolReportSocketShadow>(socket).output.bytes.reset()
+    }
+
+    private fun stemEvent(device: AppleDevice, socket: BluetoothSocket, type: StemPressType, bud: StemPressBud) =
+        AppleEvent.StemPress(type, bud, socket, device.state.value.controlSession)
 
     private fun device(): AppleDevice {
         val context = RuntimeEnvironment.getApplication()

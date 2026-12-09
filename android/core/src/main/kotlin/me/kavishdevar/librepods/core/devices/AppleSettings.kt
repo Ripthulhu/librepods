@@ -3,6 +3,7 @@ package me.kavishdevar.librepods.core.devices
 import androidx.annotation.IntRange
 import kotlinx.serialization.Serializable
 import me.kavishdevar.librepods.core.data.StemAction
+import me.kavishdevar.librepods.core.data.StemCameraAction
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -35,6 +36,15 @@ data class AppleSettings(
 
     val leftLongPressAction: StemAction = StemAction.CYCLE_NOISE_CONTROL_MODES, // left_long_press_action
     val rightLongPressAction: StemAction = StemAction.CYCLE_NOISE_CONTROL_MODES, // right_long_press_action
+
+    val leftSinglePressAction: StemAction = StemAction.NATIVE,
+    val rightSinglePressAction: StemAction = StemAction.NATIVE,
+    val leftDoublePressAction: StemAction = StemAction.NATIVE,
+    val rightDoublePressAction: StemAction = StemAction.NATIVE,
+    val leftTriplePressAction: StemAction = StemAction.NATIVE,
+    val rightTriplePressAction: StemAction = StemAction.NATIVE,
+    val cameraAction: StemCameraAction = StemCameraAction.OFF,
+    val cameraPackage: String? = null,
 
     val showIslandPopup: Boolean = true, // show_island_popup
     val showBottomSheetPopup: Boolean = true, // show_bottom_sheet_popup

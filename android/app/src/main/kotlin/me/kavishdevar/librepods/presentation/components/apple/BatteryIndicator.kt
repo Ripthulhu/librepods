@@ -41,26 +41,23 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import me.kavishdevar.librepods.core.devices.BatteryStatus
 import me.kavishdevar.librepods.presentation.design.DesignSystem
 import me.kavishdevar.librepods.presentation.design.LibrePodsTheme
 import me.kavishdevar.librepods.presentation.icons.LocalIcons
 import me.kavishdevar.librepods.presentation.icons.richText
-import kotlin.math.cos
-import kotlin.math.min
-import kotlin.math.sin
-import kotlin.math.sqrt
+import me.kavishdevar.librepods.presentation.utils.chargingStateLabel
 
 @Composable
 fun BatteryIndicator(
@@ -79,7 +76,8 @@ fun BatteryIndicator(
 
     val initialScale = if (previousCharging) 1f else 0f
     val scaleAnim = remember { Animatable(initialScale) }
-    val charging = status == BatteryStatus.CHARGING || status == BatteryStatus.OPTIMIZED_CHARGING
+    val charging = status.isChargingOrManaged
+    val chargingLabel = status.chargingStateLabel()?.let { stringResource(it) }
     val targetScale = if (charging) 1f else 0f
 
     LaunchedEffect(previousCharging, charging) {
@@ -90,7 +88,8 @@ fun BatteryIndicator(
         modifier = Modifier
             .background(MaterialTheme.colorScheme.surfaceContainer) // just for haze to work
             .padding(4.dp)
-            .visible(batteryPercentage > 0),
+            .visible(batteryPercentage > 0)
+            .semantics { chargingLabel?.let { stateDescription = it } },
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Box(
@@ -98,87 +97,28 @@ fun BatteryIndicator(
             contentAlignment = Alignment.Center
         ) {
             val strokeWidthPx = with(LocalDensity.current) { 4.dp.toPx() }
-            val gapFromCenterPx = with(LocalDensity.current) { 8.sp.toPx() }
-
             val trackColor = MaterialTheme.colorScheme.surfaceContainerLow
-            val optimizedLimit = 0.8f
-            val progress = batteryPercentage / 100f
+            // Managed-charging status does not report a percentage limit.
+            val progress = batteryPercentage.coerceIn(0, 100) / 100f
 
             Canvas(modifier = Modifier.size(34.dp)) {
                 val startAngle = -90f
                 val stroke = Stroke(width = strokeWidthPx, cap = StrokeCap.Round)
-                val inset = strokeWidthPx / 2
-                Rect(
-                    left = inset,
-                    top = inset,
-                    right = size.width - inset,
-                    bottom = size.height - inset
+                drawArc(
+                    color = trackColor,
+                    startAngle = 0f,
+                    sweepAngle = 360f,
+                    useCenter = false,
+                    style = stroke
                 )
-                val radius = size.minDimension / 2
 
-                if (status == BatteryStatus.OPTIMIZED_CHARGING) {
-                    drawArc(
-                        color = trackColor,
-                        startAngle = startAngle,
-                        sweepAngle = 360f * optimizedLimit,
-                        useCenter = false,
-                        style = stroke
-                    )
-
-                    val sweep = 360f * min(progress, optimizedLimit)
-                    drawArc(
-                        color = batteryFillColor,
-                        startAngle = startAngle,
-                        sweepAngle = sweep,
-                        useCenter = false,
-                        style = stroke
-                    )
-
-                    val angleDeg = startAngle + 360f * optimizedLimit
-                    val angleRad = Math.toRadians(angleDeg.toDouble())
-
-                    val arcRadius = radius - strokeWidthPx
-
-                    val outerX = center.x + arcRadius * cos(angleRad).toFloat()
-                    val outerY = center.y + arcRadius * sin(angleRad).toFloat()
-
-                    val dirX = center.x - outerX
-                    val dirY = center.y - outerY
-                    val length = sqrt(dirX * dirX + dirY * dirY)
-
-                    val normX = dirX / length
-                    val normY = dirY / length
-
-                    val startX = outerX - normX * strokeWidthPx / 2
-                    val startY = outerY - normY * strokeWidthPx / 2
-
-                    val endX = center.x - normX * gapFromCenterPx
-                    val endY = center.y - normY * gapFromCenterPx
-
-                    drawLine(
-                        color = if (batteryPercentage >= 80) batteryFillColor else trackColor,
-                        start = Offset(startX, startY),
-                        end = Offset(endX, endY),
-                        strokeWidth = strokeWidthPx,
-                        cap = StrokeCap.Round
-                    )
-                } else {
-                    drawArc(
-                        color = trackColor,
-                        startAngle = 0f,
-                        sweepAngle = 360f,
-                        useCenter = false,
-                        style = stroke
-                    )
-
-                    drawArc(
-                        color = batteryFillColor,
-                        startAngle = startAngle,
-                        sweepAngle = 360f * progress,
-                        useCenter = false,
-                        style = stroke
-                    )
-                }
+                drawArc(
+                    color = batteryFillColor,
+                    startAngle = startAngle,
+                    sweepAngle = 360f * progress,
+                    useCenter = false,
+                    style = stroke
+                )
             }
 
             Icon(
