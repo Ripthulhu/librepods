@@ -21,6 +21,8 @@ import me.kavishdevar.librepods.presentation.design.DesignSystem
 import me.kavishdevar.librepods.presentation.design.LibrePodsTheme
 import me.kavishdevar.librepods.services.CameraShutterAdapters
 import me.kavishdevar.librepods.services.CameraShutterCheck
+import me.kavishdevar.librepods.services.CameraDiagnosticReport
+import me.kavishdevar.librepods.services.CameraDiagnosticsState
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -113,5 +115,36 @@ class StemControlsScreenTest {
             .performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Recognized shutter available").assertDoesNotExist()
         compose.onNodeWithText("Camera control requested for both stems").assertDoesNotExist()
+    }
+
+    @Test fun diagnosticsStartOnlyAfterExplicitCapture() {
+        var captures = 0
+        compose.setContent {
+            LibrePodsTheme(designSystem = DesignSystem.Apple) {
+                CameraDiagnosticsContent(CameraDiagnosticsState(), canCapture = true, exporting = false,
+                    message = null, onCapture = { captures++ }, onStop = {}, onExport = {}, onClear = {})
+            }
+        }
+        compose.runOnIdle { assertEquals(0, captures) }
+        compose.onNodeWithTag("camera-diagnostics-capture").assertIsEnabled().performClick()
+        compose.runOnIdle { assertEquals(1, captures) }
+        compose.onNodeWithTag("camera-diagnostics-export").assertDoesNotExist()
+    }
+
+    @Test fun completedDiagnosticReportCanBeExportedAndClearedWithoutServiceAccess() {
+        var exports = 0
+        var clears = 0
+        compose.setContent {
+            LibrePodsTheme(designSystem = DesignSystem.Apple) {
+                CameraDiagnosticsContent(CameraDiagnosticsState(sampleCount = 4,
+                    report = CameraDiagnosticReport(123L, "completed", "{}")), canCapture = false,
+                    exporting = false, message = null, onCapture = { error("No service") }, onStop = {},
+                    onExport = { exports++ }, onClear = { clears++ })
+            }
+        }
+        compose.onNodeWithTag("camera-diagnostics-capture").assertIsNotEnabled()
+        compose.onNodeWithTag("camera-diagnostics-export").assertIsEnabled().performClick()
+        compose.onNodeWithTag("camera-diagnostics-clear").assertIsEnabled().performClick()
+        compose.runOnIdle { assertEquals(1, exports); assertEquals(1, clears) }
     }
 }

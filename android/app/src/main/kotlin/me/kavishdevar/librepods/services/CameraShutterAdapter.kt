@@ -4,12 +4,17 @@ package me.kavishdevar.librepods.services
 /** An explicit adapter list, not a heuristic for every app with "camera" in its name. */
 internal object CameraShutterAdapters {
     const val PIXEL_CAMERA_PACKAGE = "com.google.android.GoogleCamera"
+    const val PIXEL_COMPOSE_SHUTTER_ID = "ComposeShutter"
 
-    // Physical Pixel Camera uses its own resource namespace, unlike the AOSP Camera2 app.
+    // Pixel Camera 10.4.117.936816638.14 exposes this raw Compose tag on Pixel 8 Pro:
+    // https://github.com/po4yka/Lenswake/blob/0d612baf7056531a0c5bc116a50c5bfe5b4d2ced/docs/research/pixel-8-pro-night-sight-time-lapse-2026-09-07.md
+    // This is a version-pinned observation, not a guarantee about every device or camera state.
+    // Other Pixel configurations use the traditional resource namespace:
     // https://github.com/leancodepl/patrol/blob/7e0d175f2373801b9546c4b309539da5b9d30050/packages/patrol/android/src/main/kotlin/pl/leancode/patrol/AutomatorConstants.kt
     // Retain the historical GoogleCameraHelperImpl IDs for older camera layouts.
     // https://android.googlesource.com/platform/platform_testing/+/366c27f32fad711a687c46a0154abac163e933cd/
     private val shutterIds = mapOf(PIXEL_CAMERA_PACKAGE to setOf(
+        PIXEL_COMPOSE_SHUTTER_ID,
         "$PIXEL_CAMERA_PACKAGE:id/shutter_button",
         "com.android.camera2:id/shutter_button",
         "com.android.camera2:id/photo_video_button",
@@ -33,7 +38,8 @@ internal interface CameraShutterNode : AutoCloseable {
 internal interface CameraAccessibilityWindow : AutoCloseable {
     val packageName: String?
     val windowId: Int
-    fun findByResourceId(id: String): List<CameraShutterNode>
+    /** One complete tree search. Null means incomplete; only returned nodes belong to the caller. */
+    fun findByResourceIds(ids: Set<String>): List<CameraShutterNode>?
     override fun close() {}
 }
 
@@ -77,9 +83,9 @@ internal class CameraShutterAdapter(
         if (foregroundPackage() != expectedPackage) return null
         return activeWindow()?.use { window ->
             if (window.packageName != expectedPackage || window.windowId < 0) return@use null
-            val nodes = mutableListOf<CameraShutterNode>()
+            val nodes = window.findByResourceIds(ids) ?: return@use null
             try {
-                ids.forEach { nodes += window.findByResourceId(it) }
+                if (window.packageName != expectedPackage || window.windowId < 0) return@use null
                 val node = nodes.filter { matches(it, expectedPackage, window.windowId) }.singleOrNull()
                     ?: return@use null
                 action(window, node)

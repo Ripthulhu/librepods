@@ -47,4 +47,19 @@
     <string name="stem_accessibility_note">Camera control uses accessibility to identify and click the selected app’s shutter.</string>
     <string name="stem_accessibility_failed">Could not open Accessibility settings.</string>
     <string name="stem_controls_close">Close</string>
+    <string name="camera_diagnostics_title">Camera diagnostics</string>
+    <string name="camera_diagnostics_description">Opens Pixel Camera and checks its controls for about 8 seconds. Keep the shutter visible, then return here to export the report.</string>
+    <string name="camera_diagnostics_contents">The report includes camera control labels, accessibility actions, and device and app versions. It does not include photos or preview images. Capture stops automatically within 30 seconds.</string>
+    <string name="camera_diagnostics_setup">Choose Pixel Camera and enable LibrePods accessibility access to capture a report.</string>
+    <string name="camera_diagnostics_capture">Capture camera report</string>
+    <string name="camera_diagnostics_recording">Keep Pixel Camera open with the shutter visible. Collected %1$d of 4 snapshots.</string>
+    <string name="camera_diagnostics_ready">Camera snapshots: %1$d. Report ready.</string>
+    <string name="camera_diagnostics_empty">No camera snapshot was captured. The report still includes service and app details.</string>
+    <string name="camera_diagnostics_stop">Finish capture</string>
+    <string name="camera_diagnostics_export">Export camera report</string>
+    <string name="camera_diagnostics_clear">Clear report</string>
+    <string name="camera_diagnostics_start_failed">Could not start capture. Check LibrePods accessibility access and the selected camera.</string>
+    <string name="camera_diagnostics_open_failed">Could not open Pixel Camera automatically. Open it yourself within 30 seconds to capture its controls.</string>
+    <string name="camera_diagnostics_exported">Camera report saved. Attach the JSON file when reporting the problem.</string>
+    <string name="camera_diagnostics_export_failed">Could not save the camera report. Try exporting it again.</string>
 </resources>

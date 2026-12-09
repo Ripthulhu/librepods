@@ -81,6 +81,7 @@ fun StemControlsScreen(device: AppleDevice, navigateBack: (() -> Unit)?) {
             writing = writing, accessibilityAvailable = accessibility != null,
             foreground = foreground, readyCamera = readyCamera, lastShutterAccepted = lastShutterAccepted,
             lastCameraCheck = lastCameraCheck,
+            cameraDiagnostics = { CameraDiagnosticsPanel(accessibility, settings.cameraPackage) },
             error = error, navigateBack = navigateBack,
             onAction = { side, type, action ->
                 val socket = device.aacp.captureAudioSocket()
@@ -152,6 +153,7 @@ internal fun StemControlsContent(
     onAction: (String, StemPressType, StemAction) -> Unit,
     onCamera: (StemCameraAction, String?) -> Unit, onAccessibility: () -> Unit,
     lastCameraCheck: CameraShutterCheck? = null,
+    cameraDiagnostics: @Composable () -> Unit = {},
 ) {
     var choice by remember { mutableStateOf<StemChoice?>(null) }
     var cameraDialog by remember { mutableStateOf(false) }
@@ -214,6 +216,7 @@ internal fun StemControlsContent(
             if (control.cameraActive) StemNote(R.string.stem_camera_context_active)
             lastShutterAccepted?.let { StemNote(if (it) R.string.stem_camera_request_accepted
                 else R.string.stem_camera_unavailable_feedback) }
+            cameraDiagnostics()
             StemNote(R.string.stem_camera_scope)
             StemNote(R.string.stem_camera_note)
             StemNote(R.string.stem_controls_request_note)

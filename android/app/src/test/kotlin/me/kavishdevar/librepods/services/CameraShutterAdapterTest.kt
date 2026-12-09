@@ -27,7 +27,7 @@ class CameraShutterAdapterTest {
 
     private inner class Window(val nodes: List<Node>, override val packageName: String? = camera,
                                override val windowId: Int = 7) : CameraAccessibilityWindow {
-        override fun findByResourceId(id: String): List<CameraShutterNode> = nodes.filter { it.resourceId == id }
+        override fun findByResourceIds(ids: Set<String>): List<CameraShutterNode> = nodes.filter { it.resourceId in ids }
     }
 
     @Test fun pixelCameraNamespaceShutterGetsOneClickAndTrueOnlyMeansAccepted() {
@@ -48,6 +48,38 @@ class CameraShutterAdapterTest {
             assertTrue(adapter.perform(camera) { true })
             assertEquals(1, node.clicks)
         }
+    }
+
+    @Test fun rawComposeShutterTagGetsOneSemanticClick() {
+        val node = Node(resourceId = CameraShutterAdapters.PIXEL_COMPOSE_SHUTTER_ID)
+        val adapter = CameraShutterAdapter({ camera }, { Window(listOf(node)) })
+        assertTrue(adapter.isAvailable(camera))
+        assertTrue(adapter.perform(camera) { true })
+        assertEquals(1, node.clicks)
+    }
+
+    @Test fun composeAndLegacyShuttersInTheSameTreeAreAmbiguous() {
+        val compose = Node(resourceId = CameraShutterAdapters.PIXEL_COMPOSE_SHUTTER_ID)
+        val legacy = Node()
+        val adapter = CameraShutterAdapter({ camera }, { Window(listOf(compose, legacy)) })
+        assertFalse(adapter.isAvailable(camera))
+        assertFalse(adapter.perform(camera) { true })
+        assertEquals(0, compose.clicks + legacy.clicks)
+    }
+
+    @Test fun incompleteSearchCannotArmOrClick() {
+        var closed = 0
+        val adapter = CameraShutterAdapter({ camera }, {
+            object : CameraAccessibilityWindow {
+                override val packageName = camera
+                override val windowId = 7
+                override fun findByResourceIds(ids: Set<String>): List<CameraShutterNode>? = null
+                override fun close() { closed++ }
+            }
+        })
+        assertFalse(adapter.isAvailable(camera))
+        assertFalse(adapter.perform(camera) { true })
+        assertEquals(2, closed)
     }
 
     @Test fun aRejectedClickHasNoSecondAttemptOrFallback() {

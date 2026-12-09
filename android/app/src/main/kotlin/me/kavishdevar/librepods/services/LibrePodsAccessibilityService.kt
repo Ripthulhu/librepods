@@ -22,6 +22,7 @@ import android.accessibilityservice.AccessibilityService
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Looper
+import android.os.SystemClock
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
@@ -47,6 +48,16 @@ class LibrePodsAccessibilityService: AccessibilityService() {
         private val _lastCameraCheck = MutableStateFlow<CameraShutterCheck?>(null)
         /** Retained when returning to LibrePods; this does not indicate current readiness. */
         internal val lastCameraCheck: StateFlow<CameraShutterCheck?> = _lastCameraCheck.asStateFlow()
+        private val _cameraDiagnostics = MutableStateFlow(CameraDiagnosticsState())
+        internal val cameraDiagnostics: StateFlow<CameraDiagnosticsState> = _cameraDiagnostics.asStateFlow()
+
+        @MainThread
+        internal fun clearCameraDiagnosticReport() {
+            if (Looper.myLooper() != Looper.getMainLooper()) return
+            val service = instance.value
+            if (service != null) service.clearCameraDiagnostics()
+            else _cameraDiagnostics.value = CameraDiagnosticsState()
+        }
         private val _isCameraOpen = MutableStateFlow(false)
         val isCameraOpen: StateFlow<Boolean> = _isCameraOpen.asStateFlow()
         val supportedCameraPackages: Set<String> = CameraShutterAdapters.packages
@@ -57,12 +68,19 @@ class LibrePodsAccessibilityService: AccessibilityService() {
 
     private val shutterAdapter = CameraShutterAdapter(
         foregroundPackage = { foregroundPackage.value },
-        activeWindow = { rootInActiveWindow?.let(::AndroidCameraWindow) },
+        activeWindow = { rootInActiveWindow?.let { AndroidCameraWindow(it) } },
     )
+    private var lastDiagnosticEvent: CameraDiagnosticEvent? = null
+    private val diagnosticCapture by lazy {
+        CameraDiagnostics(AndroidCameraDiagnosticSource(this, { foregroundPackage.value },
+            { readyCameraPackage.value }, { lastDiagnosticEvent }), { instance.value === this },
+            { if (instance.value === this) _cameraDiagnostics.value = it })
+    }
 
     override fun onServiceConnected() {
         super.onServiceConnected()
         instance.value = this
+        diagnosticCapture.clear()
         clearForeground(clearLastCheck = true)
         runCatching { refreshForeground() }.onFailure {
             clearForeground()
@@ -72,6 +90,8 @@ class LibrePodsAccessibilityService: AccessibilityService() {
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         val observed = event ?: return
+        lastDiagnosticEvent = CameraDiagnosticEvent(observed.eventType, observed.windowId,
+            observed.packageName?.toString()?.take(256), SystemClock.elapsedRealtime())
         runCatching {
             when (observed.eventType) {
                 AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED -> refreshForeground(observed.packageName?.toString())
@@ -96,6 +116,7 @@ class LibrePodsAccessibilityService: AccessibilityService() {
         val available = camera?.let(shutterAdapter::isAvailable) == true
         _readyCameraPackage.value = camera?.takeIf { available }
         camera?.let { rememberCameraCheck(CameraShutterCheck(it, available)) }
+        diagnosticCapture.onForeground(current)
     }
 
     private fun rememberCameraCheck(check: CameraShutterCheck) {
@@ -111,7 +132,22 @@ class LibrePodsAccessibilityService: AccessibilityService() {
         _isCameraOpen.value = false
         _cameraShutterRequestAccepted.value = null
         if (clearLastCheck) _lastCameraCheck.value = null
+        diagnosticCapture.onForeground(null)
     }
+
+    @MainThread
+    internal fun startCameraDiagnostics(expectedPackage: String): Boolean {
+        if (Looper.myLooper() != Looper.getMainLooper() || instance.value !== this) return false
+        val started = diagnosticCapture.start(expectedPackage)
+        if (started) diagnosticCapture.onForeground(foregroundPackage.value)
+        return started
+    }
+
+    @MainThread
+    internal fun stopCameraDiagnostics() { diagnosticCapture.stop() }
+
+    @MainThread
+    internal fun clearCameraDiagnostics() { diagnosticCapture.clear() }
 
     /** Request a supported foreground shutter click. This cannot confirm a captured/saved photo. */
     @MainThread
@@ -132,15 +168,20 @@ class LibrePodsAccessibilityService: AccessibilityService() {
         return accepted
     }
 
-    override fun onInterrupt() { clearForeground(clearLastCheck = true) }
+    override fun onInterrupt() {
+        diagnosticCapture.stop("service_interrupted")
+        clearForeground(clearLastCheck = true)
+    }
 
     override fun onUnbind(intent: Intent?): Boolean {
+        diagnosticCapture.stop("service_disconnected")
         clearForeground(clearLastCheck = true)
         if (instance.value === this) instance.value = null
         return super.onUnbind(intent)
     }
 
     override fun onDestroy() {
+        diagnosticCapture.stop("service_destroyed")
         clearForeground(clearLastCheck = true)
         if (instance.value === this) instance.value = null
         super.onDestroy()
@@ -149,24 +190,3 @@ class LibrePodsAccessibilityService: AccessibilityService() {
 
 @Suppress("DEPRECATION")
 private fun recycleNode(node: AccessibilityNodeInfo?) { node?.recycle() }
-
-private class AndroidCameraWindow(private val root: AccessibilityNodeInfo) : CameraAccessibilityWindow {
-    override val packageName: String? get() = root.packageName?.toString()
-    override val windowId: Int get() = root.windowId
-    override fun findByResourceId(id: String): List<CameraShutterNode> =
-        root.findAccessibilityNodeInfosByViewId(id).map(::AndroidCameraShutter)
-    override fun close() { recycleNode(root) }
-}
-
-private class AndroidCameraShutter(private val node: AccessibilityNodeInfo) : CameraShutterNode {
-    override val packageName: String? get() = node.packageName?.toString()
-    override val resourceId: String? get() = node.viewIdResourceName
-    override val windowId: Int get() = node.windowId
-    override val visible: Boolean get() = node.isVisibleToUser
-    override val enabled: Boolean get() = node.isEnabled
-    override val supportsClick: Boolean
-        get() = node.actionList.any { it.id == AccessibilityNodeInfo.ACTION_CLICK }
-    override fun refresh(): Boolean = node.refresh()
-    override fun click(): Boolean = node.performAction(AccessibilityNodeInfo.ACTION_CLICK)
-    override fun close() { recycleNode(node) }
-}
