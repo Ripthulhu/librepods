@@ -101,6 +101,29 @@ established by these checks. A successful SET or GET is insufficient to
 declare the override active or restored.
 [C0-clear replay](evidence/off-ear/neo/verified/replay.json).
 
+### Bounded restoration follow-up
+
+A separate static pass narrows several possible restoration paths without
+establishing a host-accessible natural-state refresh. Its 13 instruction anchors
+and 13 bounded regions pass against the same pinned RTPF/RKOF images.
+[Findings](evidence/off-ear/resync/FINDINGS.md) and
+[bounded proof](evidence/off-ear/resync/verified/bounded-proof.txt).
+
+| Inspected path | Established behavior | Restoration limit |
+| --- | --- | --- |
+| RTPF listener registration `0x1660c` and worker `0x16480` | Registration links a callback; the worker later distributes queued payloads | Registration itself does not query current state or replay an event; a pending event need not describe the current situation |
+| RTPF internal selector `0x81`, handler `0x15a28` | Validates and queues the caller-supplied ten-byte event to internal service 5, `aprelay` | This is an event receiver, not an established fresh-state request or ordinary host AACP/WX operation |
+| RKOF `0xc5994` → `0xc57f0` | Reads and translates the cached per-side wear byte | The bounded getter performs no sensor refresh or event emission, and supplies no validated Neo DE restore mapping |
+| Neo policy reapply `0x26f94` → selector `0x26a94` | Reapplies policy using the existing DE byte | It can retain the value left stale during C0 inhibition |
+
+The upstream natural-event producer, an operation that reasserts the current
+event, and a production-host route to invoke it remain unresolved. The ordinary
+Ear Detection `0x0A` enable path reaches RKOF `0x17c9a8(1,1)`, but all downstream
+side effects have not been traced. This pass therefore neither establishes
+`0x0A` as a resynchronization command nor rules out such behavior elsewhere.
+It is a bounded negative result, not a claim that the firmware has no possible
+restoration mechanism. No new native replay or hardware test was performed.
+
 ## IED D9 is state injection, not a keep-awake mode
 
 IED accepts a two-byte `d9 state` SET for states 0–9. The setter changes the
@@ -155,5 +178,6 @@ intended product input.
 The [evidence index](evidence/off-ear/README.md) contains the reproduction
 commands, input hashes, 33-anchor Neo verification with 18 replay cases,
 22-anchor IED verification with six replay cases, 21-anchor motion verification,
-and the T018 cadence audit. The original firmware and private captures are not
-included. These checks do not constitute a hardware test of an off-ear override.
+13-anchor restoration follow-up, and the T018 cadence audit. The original
+firmware and private captures are not included. These checks do not constitute
+a hardware test of an off-ear override.

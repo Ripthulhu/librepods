@@ -1,0 +1,225 @@
+{
+  "scope": "Bounded native paths only; no host-accessible natural-state query or replay is proved",
+  "images": {
+    "rtpf": {
+      "bytes": 238176,
+      "sha256": "5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb"
+    },
+    "rkof": {
+      "bytes": 2546848,
+      "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+    }
+  },
+  "checks": [
+    {
+      "image": "rtpf",
+      "name": "command_selector",
+      "offset": "0x1590e",
+      "bytes": "11f8080fa0f18002152a34d9",
+      "pass": true
+    },
+    {
+      "image": "rtpf",
+      "name": "event_exact_length10",
+      "offset": "0x15a30",
+      "bytes": "b8f802000a2840f00f84",
+      "pass": true
+    },
+    {
+      "image": "rtpf",
+      "name": "supplied_event_copy",
+      "offset": "0x15a3a",
+      "bytes": "03a80a22eaf74bfd",
+      "pass": true
+    },
+    {
+      "image": "rtpf",
+      "name": "event_family_range",
+      "offset": "0x15a42",
+      "bytes": "ddf80e000728",
+      "pass": true
+    },
+    {
+      "image": "rtpf",
+      "name": "aprelay_queue",
+      "offset": "0x162f4",
+      "bytes": "03a905200a2200f04ff9",
+      "pass": true
+    },
+    {
+      "image": "rtpf",
+      "name": "command_direction_check",
+      "offset": "0x2f1ec",
+      "bytes": "98f8000080287047",
+      "pass": true
+    },
+    {
+      "image": "rtpf",
+      "name": "registration_links_listener",
+      "offset": "0x1662c",
+      "bytes": "46600560c4ebc401084a02ebc1018a6888608260",
+      "pass": true
+    },
+    {
+      "image": "rtpf",
+      "name": "worker_calls_listeners",
+      "offset": "0x164d2",
+      "bytes": "2a68696830469047ad68f7e7",
+      "pass": true
+    },
+    {
+      "image": "rtpf",
+      "name": "selector_reads_cached_DE",
+      "offset": "0x26aa6",
+      "bytes": "90f8bb010149085c7047",
+      "pass": true
+    },
+    {
+      "image": "rkof",
+      "name": "wear_getter_wrapper",
+      "offset": "0xc5994",
+      "bytes": "01460848406e18b1084a126892691047",
+      "pass": true
+    },
+    {
+      "image": "rkof",
+      "name": "wear_getter_reads_cached_byte",
+      "offset": "0xc57f0",
+      "bytes": "022907da01eb410100eb011090f87c00fff7e8bb",
+      "pass": true
+    },
+    {
+      "image": "rkof",
+      "name": "wear_enum_map",
+      "offset": "0xc4fd4",
+      "bytes": "c0b20b283ebf074951f820007047",
+      "pass": true
+    },
+    {
+      "image": "rkof",
+      "name": "install_specific_vtable",
+      "offset": "0x1cd6ec",
+      "bytes": "0830206004f130007047",
+      "pass": true
+    }
+  ],
+  "regions": [
+    {
+      "image": "rtpf",
+      "name": "command_dispatch_prefix",
+      "start": "0x15900",
+      "end_exclusive": "0x1591a",
+      "sha256": "373e6f4fbc998d82815378fa1560de71f41fb1864773c99c86c1ab7401f11365"
+    },
+    {
+      "image": "rtpf",
+      "name": "supplied_aprelay_event",
+      "start": "0x15a28",
+      "end_exclusive": "0x15a6a",
+      "sha256": "b794e52b77abcabffa1fcac3dd8a631a10cf96d897acc36e1d2a531797e01eed"
+    },
+    {
+      "image": "rtpf",
+      "name": "enqueue_aprelay_service5",
+      "start": "0x162f4",
+      "end_exclusive": "0x1630c",
+      "sha256": "eb117d6943e8ef216a3da7271049ce6db23e76a148abd503d5d2092d4e6cc784"
+    },
+    {
+      "image": "rtpf",
+      "name": "command_direction",
+      "start": "0x2f1ec",
+      "end_exclusive": "0x2f1f4",
+      "sha256": "99bd10d7de21af14d1388624cf2fb59eba9fe74bf6a918f86e6fc64e3c684a8e"
+    },
+    {
+      "image": "rtpf",
+      "name": "listener_registration",
+      "start": "0x1660c",
+      "end_exclusive": "0x16656",
+      "sha256": "be690e04566ecbd3afa66c2f6aa14fd23b28cf5f63df2316a9bbc0bc49cc4a8c"
+    },
+    {
+      "image": "rtpf",
+      "name": "queued_event_worker",
+      "start": "0x16480",
+      "end_exclusive": "0x164e8",
+      "sha256": "a13e0a19112e4436e925e3b15b017414de85f1b945f8d0fd1f74e1495ae255d9"
+    },
+    {
+      "image": "rtpf",
+      "name": "normal_policy_selector",
+      "start": "0x26a94",
+      "end_exclusive": "0x26ab0",
+      "sha256": "ef2848630639b2d8c5e44e4e51a8e420ce68203382c52c4bfaf2199df1807f93"
+    },
+    {
+      "image": "rtpf",
+      "name": "reapply_policy_callback",
+      "start": "0x26f94",
+      "end_exclusive": "0x26fae",
+      "sha256": "0f5888c13ee6fcc2ce92a5028d2b366e612790685c37d0b119d91fa47dc6f311"
+    },
+    {
+      "image": "rkof",
+      "name": "wear_getter_dispatch",
+      "start": "0xc5994",
+      "end_exclusive": "0xc59a4",
+      "sha256": "576df0ae846eb42aa14a35cd8261d2922d156601e965b535004ce842ce28c38c"
+    },
+    {
+      "image": "rkof",
+      "name": "cached_wear_getter",
+      "start": "0xc57f0",
+      "end_exclusive": "0xc5804",
+      "sha256": "8f5c669a3e959b8e264cd29e25ea7d9775aa2adec1adcfddaafae29d33285fa9"
+    },
+    {
+      "image": "rkof",
+      "name": "cached_enum_translation",
+      "start": "0xc4fd4",
+      "end_exclusive": "0xc4fe2",
+      "sha256": "e179808be03a06c97ad67c6db58137f66bcd2af2ac2f7cc37b1512345b2000d6"
+    },
+    {
+      "image": "rkof",
+      "name": "wear_object_vtable_binding",
+      "start": "0x17e7b2",
+      "end_exclusive": "0x17e7d2",
+      "sha256": "4e40b775261074df0e70b73a61186658dec1b452d9d21bad2119a15e4246be2a"
+    },
+    {
+      "image": "rkof",
+      "name": "binding_helper",
+      "start": "0x1cd6ec",
+      "end_exclusive": "0x1cd6f6",
+      "sha256": "084b5a2d328d5b8989ba17d952ddf62610e4e206937bd6355162846b2f1aa11c"
+    }
+  ],
+  "bindings": {
+    "RTPF_selector_0x81": "0x15a28",
+    "RTPF_aprelay_internal_service": 5,
+    "RKOF_wear_vtable": "0x231460",
+    "RKOF_wear_getter": "0xc57f0",
+    "cached_wear_translation": [
+      8,
+      8,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "limits": [
+    "No accessory commands, sensor simulation or native instruction replay performed",
+    "Internal selector 0x81 is not established as an ordinary AACP opcode or a host WX feature",
+    "Queueing a supplied event does not request the current natural state",
+    "Reapplying Neo policy uses the existing mapped DE state",
+    "RKOF-to-RTPF natural event producer and host-triggerable reassertion remain unresolved"
+  ]
+}

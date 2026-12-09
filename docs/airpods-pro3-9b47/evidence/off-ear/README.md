@@ -11,10 +11,12 @@ findings. No keep-awake/off-ear override is implemented or hardware-validated.
 | [IED](ied/FINDINGS.md) | 22 instruction-byte anchors, four dispatch routes and initialized source rows; six unchanged-instruction replay cases for the native D9 setter/getter and adapter requests |
 | [Neo](neo/FINDINGS.md) | 33 instruction anchors, ten feature routes, state/mode mappings and timer defaults; 18 replay cases for C0, DE/D0, activation/output gates and timer application |
 | [Motion](motion/FINDINGS.md) | 21 instruction-byte anchors, 11 set-report targets and vtable facts separating source demand from output eligibility; static proof only |
+| [Restoration follow-up](resync/FINDINGS.md) | 13 instruction anchors and 13 bounded regions: listener registration, the caller-supplied APRelay event receiver, cached wear getter and cached-DE policy reapply; no established host refresh operation |
 
 The original captures and full firmware are not included. The allowlist contains
 only these findings, offline scripts, bounded JSON receipts and selected
-disassembly. `MANIFEST.json` records every published file's size and SHA-256.
+disassembly: **24 files plus the manifest**. `MANIFEST.json` records each
+allowlisted file's size and SHA-256.
 
 ## Pinned firmware
 
@@ -33,7 +35,7 @@ runtime RAM fields. Initialized RTPF DATA maps file `0x38000` to RAM
 ## Reproduction
 
 Run from this directory with the matching private inputs. The capture checker
-and basic IED verifier use only Python's standard library. The bounded
+and basic IED/restoration verifiers use only Python's standard library. The bounded
 disassembly was regenerated with **Capstone 5.0.7**; the instruction replays
 use **Unicorn 2.1.4**. Install these dependencies in your own analysis
 environment. Every script performs offline reads and writes local evidence;
@@ -49,13 +51,17 @@ python3 neo/verify_neo_operation.py --rtpf /path/to/rtpf.bin --out /tmp/offear-n
 python3 neo/replay_neo_policy.py --rtpf /path/to/rtpf.bin --out /tmp/offear-neo/replay.json
 
 python3 motion/verify_motion_demand.py --rkof /path/to/rkof.bin --aopf /path/to/aopf.bin --out /tmp/offear-motion
+
+python3 resync/verify_resync_followup.py --rtpf /path/to/rtpf.bin --rkof /path/to/rkof.bin --out /tmp/offear-resync --disassemble
 ```
 
 The publication check independently reran the Neo verifier and all 18 Neo
 replay cases, and the motion verifier; their generated receipts/proofs match
 the retained originals byte-for-byte. The IED verifier/six replay cases and
-T018 hash/cadence audit were also rerun before integration. Motion verification
-is static, not an instruction replay.
+T018 hash/cadence audit were also rerun before integration. The restoration
+follow-up was independently rerun with all 13 anchors/regions passing and
+byte-identical receipts/proof. Motion and restoration verification are static,
+not instruction replays.
 
 ## Interpretation limits
 
@@ -72,3 +78,10 @@ injection does not add a persistent override latch. A retained request or a
 successful feature reply is distinct from fresh telemetry, ordinary AACP
 gesture delivery and restoration. These distinctions are part of the proof
 scope, not additional features supplied by the offline scripts.
+
+The restoration follow-up identifies an internal receiver of supplied APRelay
+events, not a host request for a fresh natural state. Listener registration and
+the inspected cached-state getters/reapply paths do not supply that missing
+operation. The upstream producer, host-triggerable reassertion and full ordinary
+Ear Detection `0x0A` side effects remain unresolved; this does not establish a
+global absence of restoration paths.

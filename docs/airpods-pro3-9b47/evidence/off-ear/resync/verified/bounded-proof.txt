@@ -1,0 +1,204 @@
+
+rtpf command_dispatch_prefix [0x15900, 0x1591a) sha256 373e6f4fbc998d82815378fa1560de71f41fb1864773c99c86c1ab7401f11365
+00015900 f0b5       push       {r4, r5, r6, r7, lr}
+00015902 03af       add        r7, sp, #0xc
+00015904 2de9000f   push.w     {r8, sb, sl, fp}
+00015908 93b0       sub        sp, #0x4c
+0001590a 0146       mov        r1, r0
+0001590c 8046       mov        r8, r0
+0001590e 11f8080f   ldrb       r0, [r1, #8]!
+00015912 a0f18002   sub.w      r2, r0, #0x80
+00015916 152a       cmp        r2, #0x15
+00015918 34d9       bls        #0x15984
+
+rtpf supplied_aprelay_event [0x15a28, 0x15a6a) sha256 b794e52b77abcabffa1fcac3dd8a631a10cf96d897acc36e1d2a531797e01eed
+00015a28 19f0e0fb   bl         #0x2f1ec
+00015a2c 40f04282   bne.w      #0x15eb4
+00015a30 b8f80200   ldrh.w     r0, [r8, #2]
+00015a34 0a28       cmp        r0, #0xa
+00015a36 40f00f84   bne.w      #0x16258
+00015a3a 03a8       add        r0, sp, #0xc
+00015a3c 0a22       movs       r2, #0xa
+00015a3e eaf74bfd   bl         #0x4d8
+00015a42 ddf80e00   ldr.w      r0, [sp, #0xe]
+00015a46 0728       cmp        r0, #7
+00015a48 00f20684   bhi.w      #0x16258
+00015a4c af4a       ldr        r2, [pc, #0x2bc]
+00015a4e 1178       ldrb       r1, [r2]
+00015a50 0029       cmp        r1, #0
+00015a52 00f04f84   beq.w      #0x162f4
+00015a56 0132       adds       r2, #1
+00015a58 0029       cmp        r1, #0
+00015a5a 00f04b84   beq.w      #0x162f4
+00015a5e 52f8043b   ldr        r3, [r2], #4
+00015a62 0139       subs       r1, #1
+00015a64 8342       cmp        r3, r0
+00015a66 f7d1       bne        #0x15a58
+00015a68 1ee2       b          #0x15ea8
+
+rtpf enqueue_aprelay_service5 [0x162f4, 0x1630c) sha256 eb117d6943e8ef216a3da7271049ce6db23e76a148abd503d5d2092d4e6cc784
+000162f4 03a9       add        r1, sp, #0xc
+000162f6 0520       movs       r0, #5
+000162f8 0a22       movs       r2, #0xa
+000162fa 00f04ff9   bl         #0x1659c
+000162fe 0121       movs       r1, #1
+00016300 a8f80210   strh.w     r1, [r8, #2]
+00016304 a0bb       cbnz       r0, #0x16370
+00016306 3148       ldr        r0, [pc, #0xc4]
+00016308 1630       adds       r0, #0x16
+0001630a 32e0       b          #0x16372
+
+rtpf command_direction [0x2f1ec, 0x2f1f4) sha256 99bd10d7de21af14d1388624cf2fb59eba9fe74bf6a918f86e6fc64e3c684a8e
+0002f1ec 98f80000   ldrb.w     r0, [r8]
+0002f1f0 8028       cmp        r0, #0x80
+0002f1f2 7047       bx         lr
+
+rtpf listener_registration [0x1660c, 0x16656) sha256 be690e04566ecbd3afa66c2f6aa14fd23b28cf5f63df2316a9bbc0bc49cc4a8c
+0001660c f0b5       push       {r4, r5, r6, r7, lr}
+0001660e 03af       add        r7, sp, #0xc
+00016610 4df804bd   str        fp, [sp, #-0x4]!
+00016614 82b0       sub        sp, #8
+00016616 0446       mov        r4, r0
+00016618 0020       movs       r0, #0
+0001661a 072c       cmp        r4, #7
+0001661c 19d8       bhi        #0x16652
+0001661e 0d46       mov        r5, r1
+00016620 b9b1       cbz        r1, #0x16652
+00016622 0c20       movs       r0, #0xc
+00016624 1646       mov        r6, r2
+00016626 f2f74dfe   bl         #0x92c4
+0001662a 58b1       cbz        r0, #0x16644
+0001662c 4660       str        r6, [r0, #4]
+0001662e 0560       str        r5, [r0]
+00016630 c4ebc401   rsb        r1, r4, r4, lsl #3
+00016634 084a       ldr        r2, [pc, #0x20]
+00016636 02ebc101   add.w      r1, r2, r1, lsl #3
+0001663a 8a68       ldr        r2, [r1, #8]
+0001663c 8860       str        r0, [r1, #8]
+0001663e 8260       str        r2, [r0, #8]
+00016640 0120       movs       r0, #1
+00016642 06e0       b          #0x16652
+00016644 6d46       mov        r5, sp
+00016646 18f0dafa   bl         #0x2ebfe
+0001664a 0449       ldr        r1, [pc, #0x10]
+0001664c 18f04efa   bl         #0x2eaec
+00016650 0020       movs       r0, #0
+00016652 18f0aaba   b.w        #0x2ebaa
+
+rtpf queued_event_worker [0x16480, 0x164e8) sha256 a13e0a19112e4436e925e3b15b017414de85f1b945f8d0fd1f74e1495ae255d9
+00016480 f8b5       push       {r3, r4, r5, r6, r7, lr}
+00016482 04af       add        r7, sp, #0x10
+00016484 1848       ldr        r0, [pc, #0x60]
+00016486 2c30       adds       r0, #0x2c
+00016488 0090       str        r0, [sp]
+0001648a 1848       ldr        r0, [pc, #0x60]
+0001648c 0190       str        r0, [sp, #4]
+0001648e 1848       ldr        r0, [pc, #0x60]
+00016490 02ae       add        r6, sp, #8
+00016492 8346       mov        fp, r0
+00016494 0098       ldr        r0, [sp]
+00016496 fcf7c5fa   bl         #0x12a24
+0001649a 4ff00009   mov.w      sb, #0
+0001649e b9f1080f   cmp.w      sb, #8
+000164a2 f7d0       beq        #0x16494
+000164a4 0199       ldr        r1, [sp, #4]
+000164a6 c9ebc900   rsb        r0, sb, sb, lsl #3
+000164aa 01ebc00a   add.w      sl, r1, r0, lsl #3
+000164ae 0af10c04   add.w      r4, sl, #0xc
+000164b2 2046       mov        r0, r4
+000164b4 fcf776f9   bl         #0x127a4
+000164b8 88b9       cbnz       r0, #0x164de
+000164ba 2046       mov        r0, r4
+000164bc 5946       mov        r1, fp
+000164be fcf706f9   bl         #0x126ce
+000164c2 5846       mov        r0, fp
+000164c4 daf80850   ldr.w      r5, [sl, #8]
+000164c8 02c8       ldm        r0!, {r1}
+000164ca cde90201   strd       r0, r1, [sp, #8]
+000164ce 002d       cmp        r5, #0
+000164d0 efd0       beq        #0x164b2
+000164d2 2a68       ldr        r2, [r5]
+000164d4 6968       ldr        r1, [r5, #4]
+000164d6 3046       mov        r0, r6
+000164d8 9047       blx        r2
+000164da ad68       ldr        r5, [r5, #8]
+000164dc f7e7       b          #0x164ce
+000164de fdf78ffa   bl         #0x13a00
+000164e2 09f10109   add.w      sb, sb, #1
+000164e6 dae7       b          #0x1649e
+
+rtpf normal_policy_selector [0x26a94, 0x26ab0) sha256 ef2848630639b2d8c5e44e4e51a8e420ce68203382c52c4bfaf2199df1807f93
+00026a94 09b1       cbz        r1, #0x26a9a
+00026a96 0120       movs       r0, #1
+00026a98 7047       bx         lr
+00026a9a c068       ldr        r0, [r0, #0xc]
+00026a9c 90f8bc11   ldrb.w     r1, [r0, #0x1bc]
+00026aa0 09b1       cbz        r1, #0x26aa6
+00026aa2 0020       movs       r0, #0
+00026aa4 7047       bx         lr
+00026aa6 90f8bb01   ldrb.w     r0, [r0, #0x1bb]
+00026aaa 0149       ldr        r1, [pc, #4]
+00026aac 085c       ldrb       r0, [r1, r0]
+00026aae 7047       bx         lr
+
+rtpf reapply_policy_callback [0x26f94, 0x26fae) sha256 0f5888c13ee6fcc2ce92a5028d2b366e612790685c37d0b119d91fa47dc6f311
+00026f94 d0b5       push       {r4, r6, r7, lr}
+00026f96 02af       add        r7, sp, #8
+00026f98 0446       mov        r4, r0
+00026f9a 0068       ldr        r0, [r0]
+00026f9c 0021       movs       r1, #0
+00026f9e c269       ldr        r2, [r0, #0x1c]
+00026fa0 2046       mov        r0, r4
+00026fa2 9047       blx        r2
+00026fa4 08f0e2fc   bl         #0x2f96c
+00026fa8 9047       blx        r2
+00026faa 0020       movs       r0, #0
+00026fac d0bd       pop        {r4, r6, r7, pc}
+
+rkof wear_getter_dispatch [0xc5994, 0xc59a4) sha256 576df0ae846eb42aa14a35cd8261d2922d156601e965b535004ce842ce28c38c
+000c5994 0146       mov        r1, r0
+000c5996 0848       ldr        r0, [pc, #0x20]
+000c5998 406e       ldr        r0, [r0, #0x64]
+000c599a 18b1       cbz        r0, #0xc59a4
+000c599c 084a       ldr        r2, [pc, #0x20]
+000c599e 1268       ldr        r2, [r2]
+000c59a0 9269       ldr        r2, [r2, #0x18]
+000c59a2 1047       bx         r2
+
+rkof cached_wear_getter [0xc57f0, 0xc5804) sha256 8f5c669a3e959b8e264cd29e25ea7d9775aa2adec1adcfddaafae29d33285fa9
+000c57f0 0229       cmp        r1, #2
+000c57f2 07da       bge        #0xc5804
+000c57f4 01eb4101   add.w      r1, r1, r1, lsl #1
+000c57f8 00eb0110   add.w      r0, r0, r1, lsl #4
+000c57fc 90f87c00   ldrb.w     r0, [r0, #0x7c]
+000c5800 fff7e8bb   b.w        #0xc4fd4
+
+rkof cached_enum_translation [0xc4fd4, 0xc4fe2) sha256 e179808be03a06c97ad67c6db58137f66bcd2af2ac2f7cc37b1512345b2000d6
+000c4fd4 c0b2       uxtb       r0, r0
+000c4fd6 0b28       cmp        r0, #0xb
+000c4fd8 3ebf       ittt       lo
+000c4fda 0749       ldrlo      r1, [pc, #0x1c]
+000c4fdc 51f82000   ldrlo.w    r0, [r1, r0, lsl #2]
+000c4fe0 7047       bxlo       lr
+
+rkof wear_object_vtable_binding [0x17e7b2, 0x17e7d2) sha256 4e40b775261074df0e70b73a61186658dec1b452d9d21bad2119a15e4246be2a
+0017e7b2 794c       ldr        r4, [pc, #0x1e4]
+0017e7b4 794a       ldr        r2, [pc, #0x1e4]
+0017e7b6 419d       ldr        r5, [sp, #0x104]
+0017e7b8 2a99       ldr        r1, [sp, #0xa8]
+0017e7ba 409e       ldr        r6, [sp, #0x100]
+0017e7bc 2046       mov        r0, r4
+0017e7be 2b46       mov        r3, r5
+0017e7c0 b047       blx        r6
+0017e7c2 7748       ldr        r0, [pc, #0x1dc]
+0017e7c4 3d9b       ldr        r3, [sp, #0xf4]
+0017e7c6 5946       mov        r1, fp
+0017e7c8 44f64f42   movw       r2, #0x4c4f
+0017e7cc 4ef08eff   bl         #0x1cd6ec
+0017e7d0 9847       blx        r3
+
+rkof binding_helper [0x1cd6ec, 0x1cd6f6) sha256 084b5a2d328d5b8989ba17d952ddf62610e4e206937bd6355162846b2f1aa11c
+001cd6ec 0830       adds       r0, #8
+001cd6ee 2060       str        r0, [r4]
+001cd6f0 04f13000   add.w      r0, r4, #0x30
+001cd6f4 7047       bx         lr
