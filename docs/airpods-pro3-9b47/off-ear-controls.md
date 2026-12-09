@@ -13,6 +13,14 @@ scrolling and other assignments. It does not make firmware generate a gesture
 that it suppresses outside the ear. The exact connection, session, ownership
 and call guards are in the [implemented contract](../../android/PROTOCOL.md#stem-controls-without-media-playback).
 
+Apple's [camera-remote guide](https://support.apple.com/nl-nl/guide/airpods/dev8e2a2ba2e/27/web/27),
+checked on 9 December 2026, instructs users to wear and connect their AirPods
+for both setup and taking photos/videos. Music playback is not a step in that
+workflow. This supports treating worn, playback-independent controls as the
+normal baseline, while off-ear recognition would be an additional capability.
+The documented workflow is consistent with the observed firmware gating; it
+does not establish that an off-ear override is impossible.
+
 ## The tabletop capture did not become completely silent
 
 T018 is the previously recorded session with both buds reported on the table.
