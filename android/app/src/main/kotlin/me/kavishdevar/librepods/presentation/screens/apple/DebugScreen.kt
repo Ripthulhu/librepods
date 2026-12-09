@@ -59,7 +59,9 @@ import me.kavishdevar.librepods.utils.nonScaledSp
 @Composable
 fun DebugRoute(
     viewModel: AppleViewModel,
-    navigateBack: (() -> Unit)?
+    navigateBack: (() -> Unit)?,
+    navigateToCameraDiagnostics: (() -> Unit)? = null,
+    navigateToAudioDiagnostics: (() -> Unit)? = null,
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -69,6 +71,8 @@ fun DebugRoute(
         sendPacket = viewModel::sendRawPacket,
         updateSettings = viewModel::updateSettings,
         recoverAudio = viewModel.gameModeController?.let { it::recoverAudio },
+        navigateToCameraDiagnostics = navigateToCameraDiagnostics,
+        navigateToAudioDiagnostics = navigateToAudioDiagnostics,
     )
 }
 
@@ -79,6 +83,8 @@ fun DebugScreen(
     sendPacket: (ByteArray) -> Boolean,
     updateSettings: ((AppleSettings) -> AppleSettings) -> Unit,
     recoverAudio: (suspend () -> AudioRecoveryResult)? = null,
+    navigateToCameraDiagnostics: (() -> Unit)? = null,
+    navigateToAudioDiagnostics: (() -> Unit)? = null,
 ) {
     val state = uiState.state
 
@@ -95,6 +101,17 @@ fun DebugScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Spacer(modifier = Modifier.height(topPadding))
+
+            if (navigateToCameraDiagnostics != null || navigateToAudioDiagnostics != null) {
+                StyledList {
+                    navigateToCameraDiagnostics?.let { open ->
+                        styledListItem(contentText = stringResource(R.string.camera_diagnostics_title), onClick = open)
+                    }
+                    navigateToAudioDiagnostics?.let { open ->
+                        styledListItem(contentText = stringResource(R.string.audio_diagnostics_title), onClick = open)
+                    }
+                }
+            }
 
             if (recoverAudio != null) {
                 val scope = rememberCoroutineScope()

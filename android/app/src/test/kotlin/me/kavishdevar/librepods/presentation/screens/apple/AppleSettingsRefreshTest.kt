@@ -4,6 +4,7 @@ import android.app.Application
 import android.graphics.Bitmap
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
@@ -14,7 +15,9 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onRoot
@@ -56,6 +59,61 @@ import java.io.File
 @LooperMode(LooperMode.Mode.PAUSED)
 class AppleSettingsRefreshTest {
     @get:Rule val compose = createComposeRule()
+
+    @GraphicsMode(GraphicsMode.Mode.LEGACY)
+    @Test fun directStemDevicesOfferOneMenuInsteadOfSeparateHoldAndCallSections() {
+        val navigation = mutableListOf<String>()
+        var writes = 0
+        compose.setContent {
+            LibrePodsTheme(designSystem = DesignSystem.Apple) {
+                SettingsScreen(navigateToStemControls = { navigation += "stem" },
+                    navigateToLeftLongPress = { navigation += "left" },
+                    navigateToCallControl = { navigation += it }, setBoolean = { _, _ -> writes++ })
+            }
+        }
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasTestTag("stem-controls-entry"))
+        compose.onAllNodesWithText(text(R.string.stem_controls_title)).assertCountEquals(1)
+        compose.onNodeWithText(text(R.string.press_and_hold_airpods)).assertDoesNotExist()
+        compose.onNodeWithText(text(R.string.call_controls)).assertDoesNotExist()
+        compose.runOnIdle { assertTrue(navigation.isEmpty()); assertEquals(0, writes) }
+        compose.onNodeWithTag("stem-controls-entry").assertIsDisplayed().assertIsEnabled().performTouchInput { click() }
+        compose.runOnIdle { assertEquals(listOf("stem"), navigation); assertEquals(0, writes) }
+    }
+
+    @GraphicsMode(GraphicsMode.Mode.LEGACY)
+    @Test fun donglesNonStemModelsAndMissingRoutesKeepTheirExistingControlsReachable() {
+        data class DeviceCase(val model: AirPodsModel, val dongle: Boolean, val hasStemRoute: Boolean)
+        val cases = listOf(DeviceCase(AirPodsModel.AIRPODS_PRO_3, true, true),
+            DeviceCase(AirPodsModel.AIRPODS_MAX_USBC, false, true),
+            DeviceCase(AirPodsModel.AIRPODS_PRO_3, false, false))
+        val current = mutableStateOf(cases.first())
+        val navigation = mutableListOf<String>()
+        compose.setContent {
+            val device = current.value
+            key(device) {
+                LibrePodsTheme(designSystem = DesignSystem.Apple) {
+                    SettingsScreen(model = device.model, dongle = device.dongle,
+                        navigateToStemControls = if (device.hasStemRoute) ({ navigation += "stem" }) else null,
+                        navigateToLeftLongPress = { navigation += "left" },
+                        navigateToCallControl = { navigation += it })
+                }
+            }
+        }
+        for (device in cases) {
+            compose.runOnIdle { current.value = device; navigation.clear() }
+            if (device.model == AirPodsModel.AIRPODS_PRO_3) {
+                compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(text(R.string.press_and_hold_airpods)))
+                compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(text(R.string.left)))
+                compose.onNodeWithText(text(R.string.left)).assertIsDisplayed().performTouchInput { click() }
+            }
+            compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(text(R.string.hang_up)))
+            compose.onNodeWithTag("stem-controls-entry").assertDoesNotExist()
+            compose.onNodeWithText(text(R.string.hang_up)).assertIsDisplayed().assertIsEnabled().performTouchInput { click() }
+            compose.runOnIdle {
+                assertEquals(if (device.model == AirPodsModel.AIRPODS_PRO_3) listOf("left", "hang_up") else listOf("hang_up"), navigation)
+            }
+        }
+    }
 
     @Test fun batteryHeaderDoesNotReserveAnEmptyReadout() {
         val state = mutableStateOf(AppleState())
@@ -328,6 +386,9 @@ class AppleSettingsRefreshTest {
         updateSettings: ((AppleSettings) -> AppleSettings) -> Unit = {},
         model: AirPodsModel = AirPodsModel.AIRPODS_PRO_3,
         dongle: Boolean = false,
+        navigateToStemControls: (() -> Unit)? = null,
+        navigateToLeftLongPress: () -> Unit = {},
+        navigateToCallControl: (String) -> Unit = {},
     ) {
         AppleSettingsScreen(
             uiState = AppleUiState(state = state, settings = settings, metadata = AppleMetadata(name = "AirPods Pro 3",
@@ -343,14 +404,15 @@ class AppleSettingsRefreshTest {
             navigateToRename = {},
             navigateToHearingProtection = {},
             navigateToHearingAid = navigateToHearingAid,
-            navigateToLeftLongPress = {},
+            navigateToLeftLongPress = navigateToLeftLongPress,
             navigateToRightLongPress = {},
             navigateToEqualizer = {},
             navigateToHeadTracking = {},
             navigateToAccessibility = {},
             navigateToVersion = navigateToVersion,
             navigateToBatteryHealth = {},
-            navigateToCallControlScreen = {},
+            navigateToStemControls = navigateToStemControls,
+            navigateToCallControlScreen = navigateToCallControl,
             navigateToMicrophoneSettings = {},
             navigateToRecordingScreen = navigateToRecording,
             navigateToHeartRateScreen = {},

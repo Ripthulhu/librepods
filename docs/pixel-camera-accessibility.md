@@ -30,6 +30,25 @@ prepending `package:id/`. The
 documents a fully qualified resource-name argument and limitations for embedded hierarchies.
 Consequently, appending `ComposeShutter` to the old lookup calls is insufficient.
 
+## Confirmed on the reporting device
+
+On 9 December 2026, the reporting user confirmed that camera control works with LibrePods
+**2.0.0-alpha.1-pixel222** on a **Pixel 10 Pro XL**, Android **17 / CP4A.261105.040.A1**,
+and Pixel Camera **10.4.117.936816638.14** (versionCode **69481630**).
+
+Their diagnostic report contains three complete, error-free camera trees. Each exposes
+**`ComposeShutter`** as a visible, enabled button with `ACTION_CLICK`; refreshing it succeeds.
+Direct view-ID lookup returns **zero** matches for that raw tag. The qualified
+`com.google.android.GoogleCamera:id/shutter_button` identifies a parent container without a
+click action. This confirms why traversing to the Compose child fixes this camera version.
+The service is operating with `isAccessibilityTool=false`.
+
+The adapter readiness checks are **true, true, false** across the three samples. The separate
+read-only tree capture still finds a valid Compose button in the final sample, so these
+observations do not establish continuous readiness. The diagnostic does not click or verify
+saved media; the successful operation is the user's independent confirmation. The raw report
+is not included in the repository.
+
 ## Implementation
 
 LibrePods traverses the active camera accessibility tree and compares raw `viewIdResourceName`
@@ -45,8 +64,8 @@ requires AirPods to own the current media route, no call, and a valid control se
 
 ## Capturing a report
 
-1. In **Stem controls**, choose Pixel Camera and enable LibrePods accessibility access.
-2. Under **Camera diagnostics**, press **Capture camera report**. Pixel Camera opens.
+1. In **Stem controls → Camera shutter**, enable LibrePods accessibility access if needed.
+2. Open **Debug → Camera diagnostics** and press **Capture camera report**. Pixel Camera opens.
 3. Leave the normal shutter visible for about eight seconds, then return to LibrePods.
 4. Press **Export camera report** and save the JSON file. Attach it with whether the stem
    paused music, attempted a shutter action, or captured media.

@@ -34,14 +34,14 @@ fun PressAndHoldSettings(
 ) {
     val leftActionText = when (leftAction) {
         StemAction.CYCLE_NOISE_CONTROL_MODES -> stringResource(R.string.noise_control)
-        StemAction.DIGITAL_ASSISTANT -> "Digital Assistant"
-        else -> "INVALID!!"
+        StemAction.DIGITAL_ASSISTANT -> stringResource(R.string.digital_assistant)
+        else -> stringResource(R.string.default_option)
     }
 
     val rightActionText = when (rightAction) {
         StemAction.CYCLE_NOISE_CONTROL_MODES -> stringResource(R.string.noise_control)
-        StemAction.DIGITAL_ASSISTANT -> "Digital Assistant"
-        else -> "INVALID!!"
+        StemAction.DIGITAL_ASSISTANT -> stringResource(R.string.digital_assistant)
+        else -> stringResource(R.string.default_option)
     }
 
     StyledList(

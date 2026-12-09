@@ -1460,9 +1460,9 @@ class AACPManager(private val device: AppleDevice,
         temporaryFirmwareLoss: Boolean = false, peerServiceClose: Boolean = false,
         clearStemDelegation: Boolean = false): Boolean {
         var retiredSensors: RTBuddyManager? = null
-        var finalPacket: ByteArray? = null
+        var finalPackets: List<ByteArray> = emptyList()
         val retired = retireForTransport(this, expected, { socket }) {
-            finalPacket = finalServicePacket(expected, peerServiceClose, clearStemDelegation)
+            finalPackets = finalServicePackets(expected, peerServiceClose, clearStemDelegation)
             device.audioDiagnostics.retireSession(device.state.value.controlSession)
             val preserveNearbyBattery = pendingConnect?.takeIf { it.socket === expected }?.preserveNearbyBattery == true
             retiredSensors = rtBuddyManager
@@ -1507,7 +1507,7 @@ class AACPManager(private val device: AppleDevice,
             }
         }
         if (!retired) return false
-        closeRetiredTransport(expected, finalPacket)
+        closeRetiredTransport(expected, finalPackets)
         // Outside the manager monitor and after close releases any in-flight gesture writer.
         if (expected != null) device.retireStemGestures(expected)
         retiredSensors?.close()
@@ -1529,31 +1529,36 @@ class AACPManager(private val device: AppleDevice,
     }
 
     /** Called under retirement's publication guard, before readiness is cleared. */
-    private fun finalServicePacket(expected: BluetoothSocket?, peerServiceClose: Boolean,
-        clearStemDelegation: Boolean): ByteArray? {
-        if (expected == null || captureSettingsSocket() !== expected) return null
+    private fun finalServicePackets(expected: BluetoothSocket?, peerServiceClose: Boolean,
+        clearStemDelegation: Boolean): List<ByteArray> {
+        if (expected == null || captureSettingsSocket() !== expected) return emptyList()
         return when {
-            peerServiceClose -> settingsDisconnectResponse()
-            clearStemDelegation -> stemGestureReleasePacket()
-            else -> null
+            peerServiceClose -> listOf(settingsDisconnectResponse())
+            clearStemDelegation -> buildList {
+                if (device.needsStemButtonSendCleanup(expected)) add(stemButtonSendReleasePacket())
+                add(stemGestureReleasePacket())
+            }
+            else -> emptyList()
         }
     }
 
-    /** Only the captured terminal packet may be written after retirement; ordinary sends are already disabled. */
-    private fun closeRetiredTransport(expected: BluetoothSocket?, closingPacket: ByteArray?) {
+    /** Only captured terminal packets may be written after retirement; ordinary sends are already disabled. */
+    private fun closeRetiredTransport(expected: BluetoothSocket?, closingPackets: List<ByteArray>) {
         val closeSocket = {
             runCatching { expected?.close() }.onFailure { error ->
                 Log.e(TAG, "Error closing socket: ${error.javaClass.simpleName}")
             }
             Unit
         }
-        if (closingPacket != null && expected != null) {
+        if (closingPackets.isNotEmpty() && expected != null) {
             runCatching {
                 finishLogicalServiceClose(writeResponse = {
                     synchronized(expected) {
                         if (expected.isConnected) {
-                            expected.outputStream.write(closingPacket)
-                            expected.outputStream.flush()
+                            for (packet in closingPackets) {
+                                expected.outputStream.write(packet)
+                                expected.outputStream.flush()
+                            }
                         }
                     }
                 }, close = closeSocket)

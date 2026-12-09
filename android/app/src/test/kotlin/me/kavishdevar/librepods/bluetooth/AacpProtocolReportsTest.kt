@@ -22,6 +22,7 @@ import me.kavishdevar.librepods.core.devices.ConnectionState
 import me.kavishdevar.librepods.core.devices.ComponentStatus
 import me.kavishdevar.librepods.core.devices.DeviceComponent
 import me.kavishdevar.librepods.core.devices.DeviceComponentState
+import me.kavishdevar.librepods.core.devices.effectiveControl
 import me.kavishdevar.librepods.core.data.StemAction
 import me.kavishdevar.librepods.core.data.StemCameraAction
 import me.kavishdevar.librepods.core.data.StemPressBud
@@ -41,6 +42,7 @@ import java.io.IOException
 import java.io.PipedOutputStream
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.concurrent.thread
@@ -566,7 +568,8 @@ class AacpProtocolReportsTest {
         prepareGestures(device, socket, clearWrites = false)
         device.aacp.processPacket(byteArrayOf(4, 0, 4, 0, 9, 0, 0x24, 0, 3, 0, 0), socket)
         val output = Shadow.extract<ProtocolReportSocketShadow>(socket).output.bytes
-        assertArrayEquals(byteArrayOf(4, 0, 4, 0, 9, 0, 0x39, 8, 0, 0, 0), output.toByteArray())
+        assertArrayEquals(byteArrayOf(4, 0, 4, 0, 9, 0, 5, 0, 0, 0, 0,
+            4, 0, 4, 0, 9, 0, 0x39, 8, 0, 0, 0), output.toByteArray())
         output.reset()
         assertTrue(device.setCallControls(true, metadata, socket))
         assertArrayEquals(byteArrayOf(4, 0, 4, 0, 9, 0, 0x24, 0, 2, 0, 0), output.toByteArray())
@@ -731,6 +734,110 @@ class AacpProtocolReportsTest {
             assertEquals(listOf(device.state.value.controlSession), sessions)
             assertEquals(listOf(StemAction.DIGITAL_ASSISTANT), actions)
         } finally { subscriber.cancel(); transportScope.cancel() }
+    }
+
+    @Test fun conversationAwarenessTriplePressAlternatesPendingRequestsAndFollowsFreshReports() = withTransport { device, socket ->
+        val event = prepareConversationAwarenessStem(device, socket)
+        val id = ControlCommandIdentifier.CONVERSATION_DETECT_CONFIG
+        val output = Shadow.extract<ProtocolReportSocketShadow>(socket).output.bytes
+        for (value in listOf(1, 2, 1)) {
+            assertTrue(device.toggleStemConversationAwareness(event) { true })
+            assertArrayEquals(byteArrayOf(value.toByte()), device.state.value.requestedControls[id])
+            assertArrayEquals(byteArrayOf(value.toByte()), device.state.value.effectiveControl(id, device.settings.value))
+            assertArrayEquals(byteArrayOf(2), device.state.value.controlStates[id])
+        }
+        conversationAwarenessReport(device, socket, 1)
+        assertFalse(id in device.state.value.requestedControls)
+        assertTrue(device.toggleStemConversationAwareness(event) { true })
+        assertArrayEquals(byteArrayOf(2), device.state.value.requestedControls[id])
+        val packets = output.toByteArray().toList().chunked(11)
+        assertEquals(listOf(1, 2, 1, 2), packets.map { it[7].toInt() })
+        assertTrue(packets.all { it[6] == id.value })
+        assertEquals(StemAction.TOGGLE_CONVERSATION_AWARENESS, device.settings.value.leftTriplePressAction)
+    }
+
+    @Test fun conversationAwarenessStemCannotInferUnknownCachedOrMalformedValues() {
+        val id = ControlCommandIdentifier.CONVERSATION_DETECT_CONFIG
+        val unknown = listOf(AppleState(),
+            AppleState(controlStates = mapOf(id to byteArrayOf(2)), requestedControls = mapOf(id to byteArrayOf(1))),
+            AppleState(controlStates = mapOf(id to byteArrayOf(3)), liveControlReports = setOf(id)),
+            AppleState(controlStates = mapOf(id to byteArrayOf(2)), liveControlReports = setOf(id),
+                requestedControls = mapOf(id to byteArrayOf(3))))
+        for (snapshot in unknown) withTransport { device, socket ->
+            val event = prepareConversationAwarenessStem(device, socket, baseline = null, initial = snapshot)
+            val before = device.state.value
+            assertFalse(device.toggleStemConversationAwareness(event) { true })
+            assertSame(before, device.state.value)
+            assertEquals(0, Shadow.extract<ProtocolReportSocketShadow>(socket).output.bytes.size())
+        }
+    }
+
+    @Test fun unsupportedConversationAwarenessModelCannotAssignOrRunTheSavedAction() = withTransport { device, socket ->
+        val event = prepareConversationAwarenessStem(device, socket, model = AirPodsModel.AIRPODS_PRO_1)
+        val saved = device.settings.value
+        val before = device.state.value
+        assertFalse(device.setStemAction("right", StemPressType.TRIPLE_PRESS, StemAction.TOGGLE_CONVERSATION_AWARENESS))
+        assertFalse(device.toggleStemConversationAwareness(event) { true })
+        assertEquals(saved, device.settings.value)
+        assertSame(before, device.state.value)
+        assertEquals(0, Shadow.extract<ProtocolReportSocketShadow>(socket).output.bytes.size())
+    }
+
+    @Test fun failedOrRetiredConversationAwarenessStemCannotPublishARequest() = withTransport { device, socket ->
+        val event = prepareConversationAwarenessStem(device, socket)
+        val output = Shadow.extract<ProtocolReportSocketShadow>(socket).output
+        val before = device.state.value
+        output.failWrites = true
+        assertFalse(device.toggleStemConversationAwareness(event) { true })
+        assertSame(before, device.state.value)
+        output.failWrites = false
+        assertFalse(device.toggleStemConversationAwareness(event) { false })
+        assertFalse(device.toggleStemConversationAwareness(event.copy(sourceSession = event.sourceSession + 1)) { true })
+        assertEquals(0, output.bytes.size())
+        assertSame(before, device.state.value)
+        val replacement = socket()
+        try {
+            output.beforeWrite = { bind(device.aacp, replacement) }
+            assertFalse(device.toggleStemConversationAwareness(event) { true })
+            assertSame(before, device.state.value)
+            assertEquals(0, Shadow.extract<ProtocolReportSocketShadow>(replacement).output.bytes.size())
+            assertFalse(device.toggleStemConversationAwareness(event) { true })
+        } finally { replacement.close() }
+    }
+
+    @Test fun conversationAwarenessStemRechecksEligibilityAfterWaitingForTheSocket() = withTransport { device, socket ->
+        val event = prepareConversationAwarenessStem(device, socket)
+        val eligible = AtomicBoolean(true)
+        val result = AtomicReference<Boolean?>()
+        val before = device.state.value
+        val writer = thread(start = false) {
+            result.set(device.toggleStemConversationAwareness(event, eligible::get))
+        }
+        try {
+            synchronized(socket) {
+                writer.start()
+                val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(2)
+                while (writer.state != Thread.State.BLOCKED && System.nanoTime() < deadline) Thread.yield()
+                assertEquals(Thread.State.BLOCKED, writer.state)
+                eligible.set(false)
+            }
+            writer.join(2_000)
+            assertFalse(writer.isAlive)
+            assertEquals(false, result.get())
+            assertSame(before, device.state.value)
+            assertEquals(0, Shadow.extract<ProtocolReportSocketShadow>(socket).output.bytes.size())
+        } finally { writer.join(2_000) }
+    }
+
+    @Test fun aFreshConversationReportDuringTheStemWriteRemainsAuthoritative() = withTransport { device, socket ->
+        val event = prepareConversationAwarenessStem(device, socket)
+        val id = ControlCommandIdentifier.CONVERSATION_DETECT_CONFIG
+        val output = Shadow.extract<ProtocolReportSocketShadow>(socket).output
+        output.beforeWrite = { conversationAwarenessReport(device, socket, 2) }
+        assertFalse(device.toggleStemConversationAwareness(event) { true })
+        assertArrayEquals(byteArrayOf(2), device.state.value.controlStates[id])
+        assertFalse(id in device.state.value.requestedControls)
+        assertEquals(11, output.bytes.size())
     }
 
     @Test fun failedOrRetiredNativeCallRequestCannotPublishChoiceOrUseReplacementSocket() = withTransport { device, socket ->
@@ -933,6 +1040,18 @@ class AacpProtocolReportsTest {
         assertTrue(device.configureHoldActions(socket))
         if (clearWrites) Shadow.extract<ProtocolReportSocketShadow>(socket).output.bytes.reset()
     }
+
+    private fun prepareConversationAwarenessStem(device: AppleDevice, socket: BluetoothSocket, baseline: Int? = 2,
+                                                initial: AppleState = AppleState(), model: AirPodsModel = AirPodsModel.AIRPODS_PRO_3): AppleEvent.StemPress {
+        device.loadInitialState(initial, AppleSettings(leftTriplePressAction = StemAction.TOGGLE_CONVERSATION_AWARENESS),
+            AppleMetadata(model = model))
+        prepareGestures(device, socket)
+        baseline?.let { conversationAwarenessReport(device, socket, it) }
+        return stemEvent(device, socket, StemPressType.TRIPLE_PRESS, StemPressBud.LEFT)
+    }
+
+    private fun conversationAwarenessReport(device: AppleDevice, socket: BluetoothSocket, value: Int) =
+        device.aacp.processPacket(byteArrayOf(4, 0, 4, 0, 9, 0, 0x28, value.toByte(), 0, 0, 0), socket)
 
     private fun stemEvent(device: AppleDevice, socket: BluetoothSocket, type: StemPressType, bud: StemPressBud) =
         AppleEvent.StemPress(type, bud, socket, device.state.value.controlSession)

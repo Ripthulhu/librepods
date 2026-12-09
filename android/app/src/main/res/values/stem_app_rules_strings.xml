@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="stem_app_rules_title">App rules</string>
+    <string name="stem_app_rules_add">Add app</string>
+    <string name="stem_app_rules_choose">Choose an app</string>
+    <string name="stem_app_rules_search">Search apps</string>
+    <string name="stem_app_rules_empty">Choose an app to give it different stem controls.</string>
+    <string name="stem_app_rules_none">None</string>
+    <string name="stem_app_rules_loading">Loading apps…</string>
+    <string name="stem_app_rules_no_results">No apps found.</string>
+    <string name="stem_app_rules_existing">Rule added</string>
+    <string name="stem_app_rules_unavailable_app">Unavailable app</string>
+    <string name="stem_app_rules_app_missing">Not available on this device</string>
+    <string name="stem_app_rules_scope">Rules apply while the selected app is open. Other controls use your defaults. Calls keep their usual controls.</string>
+    <string name="stem_app_rule_scope">Only while %1$s is open. Unchanged controls use your defaults.</string>
+    <string name="stem_app_rule_default">Use default</string>
+    <string name="stem_app_rule_inherited">Default · %1$s</string>
+    <string name="stem_app_rule_remove">Remove app rule</string>
+    <string name="stem_app_rule_access_title">Set up app access</string>
+    <string name="stem_app_rule_access_description">Allow LibrePods to detect the app on screen and use its controls.</string>
+    <string name="stem_swipe_action_title">Swipe action</string>
+    <string name="stem_swipe_volume">Volume</string>
+    <string name="stem_swipe_scroll">Scroll screen</string>
+    <string name="stem_swipe_scroll_up">Scroll up</string>
+    <string name="stem_swipe_scroll_down">Scroll down</string>
+    <string name="stem_swipe_experimental">Experimental</string>
+    <string name="stem_swipe_scope">Swipe either stem up or down to adjust volume or scroll in the same direction.</string>
+    <string name="stem_swipe_experimental_note">Scrolling is experimental and may not work in every app. It requires LibrePods accessibility access.</string>
+    <string name="stem_swipe_unavailable">Screen scrolling is not available on these AirPods.</string>
+    <plurals name="stem_app_rules_count">
+        <item quantity="one">%d app</item>
+        <item quantity="other">%d apps</item>
+    </plurals>
+</resources>

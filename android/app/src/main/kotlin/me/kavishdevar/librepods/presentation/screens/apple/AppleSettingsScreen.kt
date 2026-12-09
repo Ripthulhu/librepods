@@ -40,6 +40,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -118,7 +119,6 @@ fun AppleSettingsRoute(
     navigateToHeartRateScreen: () -> Unit,
     navigateToSpatialCalibration: () -> Unit = {},
     navigateToStemControls: () -> Unit = {},
-    navigateToAudioDiagnostics: () -> Unit = {},
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val gameMode by (viewModel.gameModeController?.state ?:
@@ -159,7 +159,6 @@ fun AppleSettingsRoute(
         navigateToVersion = navigateToVersion,
         navigateToBatteryHealth = navigateToBatteryHealth,
         navigateToStemControls = navigateToStemControls,
-        navigateToAudioDiagnostics = navigateToAudioDiagnostics,
         navigateToCallControlScreen = navigateToCallControlScreen,
         navigateToMicrophoneSettings = navigateToMicrophoneSettings,
         navigateToRecordingScreen = navigateToRecordingScreen,
@@ -224,7 +223,6 @@ fun AppleSettingsScreen(
     spatialAudioContent: (@Composable StyledListScope.() -> Unit)? = null,
     navigateToBatteryHealth: (() -> Unit)? = null,
     navigateToStemControls: (() -> Unit)? = null,
-    navigateToAudioDiagnostics: (() -> Unit)? = null,
 ) {
     val state = uiState.state
     val settings = uiState.settings
@@ -439,7 +437,19 @@ fun AppleSettingsScreen(
                 }
             }
 
-            if (baseCapabilities.contains(BaseCapability.STEM_CONFIG)) {
+            val useStemControlsMenu = !dongle && BaseCapability.STEM_CONFIG in baseCapabilities && navigateToStemControls != null
+            if (useStemControlsMenu) {
+                item(key = "spacer_stem_controls") {
+                    Spacer(modifier = Modifier.height(16.dp))
+                }
+                item(key = "stem_controls") {
+                    StyledListItem(modifier = Modifier.testTag("stem-controls-entry"),
+                        contentText = stringResource(R.string.stem_controls_title),
+                        supportingText = stringResource(R.string.stem_controls_entry_summary),
+                        orientation = StyledListItemOrientation.Vertical,
+                        onClick = navigateToStemControls)
+                }
+            } else if (baseCapabilities.contains(BaseCapability.STEM_CONFIG)) {
                 item(key = "spacer_press_hold") {
                     Spacer(modifier = Modifier.height(16.dp))
                 }
@@ -451,15 +461,9 @@ fun AppleSettingsScreen(
                         navigateToRightLongPress = navigateToRightLongPress
                     )
                 }
-                if (!dongle && navigateToStemControls != null) {
-                    item(key = "stem_controls") {
-                        StyledListItem(contentText = stringResource(R.string.stem_controls_title),
-                            onClick = navigateToStemControls)
-                    }
-                }
             }
 
-            if (uiState.metadata.supportsCallControls()) {
+            if (!useStemControlsMenu && uiState.metadata.supportsCallControls()) {
                 item(key = "spacer_call") {
                     Spacer(modifier = Modifier.height(16.dp))
                 }
@@ -581,13 +585,6 @@ fun AppleSettingsScreen(
             }
 
             if (!dongle) {
-            if (navigateToAudioDiagnostics != null) {
-                item(key = "spacer_audio_diagnostics") { Spacer(modifier = Modifier.height(16.dp)) }
-                item(key = "audio_diagnostics") {
-                    StyledListItem(contentText = stringResource(R.string.audio_diagnostics_title),
-                        onClick = navigateToAudioDiagnostics)
-                }
-            }
             item(key = "spacer_disconnect") { Spacer(modifier = Modifier.height(16.dp)) }
             item(key = "disconnect_button") {
                 StyledButton(

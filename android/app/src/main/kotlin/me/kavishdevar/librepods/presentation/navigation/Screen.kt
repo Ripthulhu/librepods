@@ -81,6 +81,31 @@ sealed interface Screen: NavKey {
     data class StemControls(override val macAddress: MacAddress): DeviceScreen
 
     @Serializable
+    data class StemPressAction(override val macAddress: MacAddress, val bud: String, val press: String,
+        val packageName: String? = null): DeviceScreen
+
+    @Serializable
+    data class StemAppRules(override val macAddress: MacAddress): DeviceScreen
+
+    @Serializable
+    data class StemAppPicker(override val macAddress: MacAddress): DeviceScreen
+
+    @Serializable
+    data class StemAppRule(override val macAddress: MacAddress, val packageName: String): DeviceScreen
+
+    @Serializable
+    data class StemSwipeAction(override val macAddress: MacAddress, val packageName: String? = null): DeviceScreen
+
+    @Serializable
+    data class CameraControl(override val macAddress: MacAddress): DeviceScreen
+
+    @Serializable
+    data class StemGestureSettings(override val macAddress: MacAddress): DeviceScreen
+
+    @Serializable
+    data class CameraDiagnostics(override val macAddress: MacAddress): DeviceScreen
+
+    @Serializable
     data class AudioDiagnostics(override val macAddress: MacAddress): DeviceScreen
 
     @Serializable

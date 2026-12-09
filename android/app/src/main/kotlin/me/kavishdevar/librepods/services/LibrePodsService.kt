@@ -1010,6 +1010,11 @@ class LibrePodsService: Service() {
                     }
                     Intent.ACTION_SCREEN_ON, Intent.ACTION_SCREEN_OFF -> {
                         bleScan.onScreenChanged(intent.action == Intent.ACTION_SCREEN_ON)
+                        refreshStemContexts()
+                        return
+                    }
+                    Intent.ACTION_USER_PRESENT -> {
+                        refreshStemContexts()
                         return
                     }
                     BluetoothAdapter.ACTION_STATE_CHANGED -> {
@@ -1109,6 +1114,7 @@ class LibrePodsService: Service() {
             addAction(A2DP_ACTIVE_DEVICE_CHANGED)
             addAction(Intent.ACTION_SCREEN_ON)
             addAction(Intent.ACTION_SCREEN_OFF)
+            addAction(Intent.ACTION_USER_PRESENT)
         }
 
         registerReceiver(bluetoothReceiver, intentFilter, RECEIVER_EXPORTED)
@@ -1287,14 +1293,32 @@ class LibrePodsService: Service() {
     }.getOrDefault(false)
 
     private fun observeStemContext(device: AppleDevice): Job = serviceScope.launch(Dispatchers.IO) {
-        combine(device.settings, device.state.map { it.controlSession to stemPeerPermitsControl(it) }.distinctUntilChanged(),
-            device.connectionState, LibrePodsAccessibilityService.readyCameraPackage, stemContextRevision
-        ) { _, _, _, foreground, _ -> foreground }.collect { foreground ->
+        val settingsContext = combine(device.settings, device.metadata.map { it.model }.distinctUntilChanged()) {
+            settings, model -> settings to model
+        }
+        val foregroundContext = combine(LibrePodsAccessibilityService.readyCameraPackage,
+            LibrePodsAccessibilityService.foregroundPackage) { camera, app -> camera?.takeIf { it == app } to app }
+        combine(settingsContext, device.state.map { it.controlSession to stemPeerPermitsControl(it) }.distinctUntilChanged(),
+            device.connectionState, foregroundContext, stemContextRevision
+        ) { _, _, _, _, _ -> Unit }.collect {
             if (destroying || devices.value[device.macAddress] !== device) return@collect
             val socket = device.aacp.captureAudioSocket() ?: return@collect
             val session = device.state.value.controlSession
-            device.updateStemGestureContext(ownsStemMediaRoute(device), callBlocksSettingsRefresh(),
-                foreground, socket, session)
+            applyStemContext(device, socket, session)
+        }
+    }
+
+    private suspend fun applyStemContext(device: AppleDevice, socket: BluetoothSocket, session: Long) {
+        repeat(3) { attempt ->
+            if (destroying || devices.value[device.macAddress] !== device || device.state.value.controlSession != session ||
+                !device.aacp.ownsAudioSocket(socket)) return
+            // Recompute after a failed write; a retry must not restore the app or call state from an old emission.
+            val app = LibrePodsAccessibilityService.foregroundPackage.value
+            val camera = LibrePodsAccessibilityService.readyCameraPackage.value?.takeIf { it == app }
+            if (device.updateStemGestureContext(ownsStemMediaRoute(device), callBlocksSettingsRefresh(), camera,
+                    socket, session, foregroundAppPackage = app,
+                    scrollingAvailable = LibrePodsAccessibilityService.instance.value?.canControlScreen() == true)) return
+            if (attempt < 2) delay(150L * (attempt + 1))
         }
     }
 
@@ -1312,28 +1336,48 @@ class LibrePodsService: Service() {
         }
     }
 
-    private fun currentStemAction(device: AppleDevice, event: AppleEvent.StemPress, action: StemAction): Boolean =
-        currentStemEvent(device, event) && device.hostStemAction(event) == action
+    private fun currentStemAction(device: AppleDevice, event: AppleEvent.StemPress, action: StemAction,
+                                  foregroundPackage: String?): Boolean =
+        currentStemEvent(device, event) && LibrePodsAccessibilityService.foregroundPackage.value == foregroundPackage &&
+            device.hostStemAction(event, foregroundPackage) == action
 
     private suspend fun performStemAction(device: AppleDevice, event: AppleEvent.StemPress) {
-        when (val action = device.hostStemAction(event)) {
+        val foregroundPackage = LibrePodsAccessibilityService.foregroundPackage.value
+        when (val action = device.hostStemAction(event, foregroundPackage)) {
             StemAction.DIGITAL_ASSISTANT -> withContext(Dispatchers.Main.immediate) {
-                if (currentStemAction(device, event, action) && !AssistantLauncher.launch(this@LibrePodsService))
+                if (currentStemAction(device, event, action, foregroundPackage) && !AssistantLauncher.launch(this@LibrePodsService))
                     Toast.makeText(this@LibrePodsService, R.string.assistant_launch_failed, Toast.LENGTH_LONG).show()
             }
-            StemAction.CYCLE_NOISE_CONTROL_MODES -> if (currentStemEvent(device, event)) device.cycleStemListeningMode(event)
-            StemAction.PLAY_PAUSE, StemAction.NEXT_TRACK, StemAction.PREVIOUS_TRACK -> {
-                if (currentStemAction(device, event, action)) dispatchStemMediaKey(action)
+            StemAction.CYCLE_NOISE_CONTROL_MODES -> device.cycleStemListeningMode(event) {
+                currentStemAction(device, event, action, foregroundPackage)
             }
-            StemAction.CAMERA_SHUTTER -> requestCameraShutter(device, event)
+            StemAction.TOGGLE_CONVERSATION_AWARENESS -> device.toggleStemConversationAwareness(event) {
+                currentStemAction(device, event, action, foregroundPackage)
+            }
+            StemAction.PLAY_PAUSE, StemAction.NEXT_TRACK, StemAction.PREVIOUS_TRACK -> {
+                if (currentStemAction(device, event, action, foregroundPackage)) dispatchStemMediaKey(action)
+            }
+            StemAction.CAMERA_SHUTTER -> requestCameraShutter(device, event, foregroundPackage)
+            StemAction.SCROLL_UP, StemAction.SCROLL_DOWN -> requestScreenScroll(device, event, action, foregroundPackage)
             else -> Unit
         }
     }
 
-    private suspend fun requestCameraShutter(device: AppleDevice, event: AppleEvent.StemPress) = withContext(Dispatchers.Main.immediate) {
+    private suspend fun requestCameraShutter(device: AppleDevice, event: AppleEvent.StemPress,
+                                             foregroundPackage: String?) = withContext(Dispatchers.Main.immediate) {
         val camera = device.settings.value.cameraPackage ?: return@withContext
         LibrePodsAccessibilityService.instance.value?.performCameraShutter(camera) {
-            device.settings.value.cameraPackage == camera && currentStemAction(device, event, StemAction.CAMERA_SHUTTER)
+            device.settings.value.cameraPackage == camera &&
+                currentStemAction(device, event, StemAction.CAMERA_SHUTTER, foregroundPackage)
+        }
+    }
+
+    private suspend fun requestScreenScroll(device: AppleDevice, event: AppleEvent.StemPress, action: StemAction,
+                                             foregroundPackage: String?) = withContext(Dispatchers.Main.immediate) {
+        val app = foregroundPackage ?: return@withContext
+        val direction = if (action == StemAction.SCROLL_UP) ScreenScrollDirection.UP else ScreenScrollDirection.DOWN
+        LibrePodsAccessibilityService.instance.value?.performScreenScroll(app, direction) {
+            currentStemAction(device, event, action, app)
         }
     }
 

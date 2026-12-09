@@ -78,9 +78,17 @@ class AppleStateObserverTest {
     private var previousAudio: Any? = null
     private var previousPaused = false
     private var previousPlayed = false
+    private val foreground = ReflectionHelpers.getStaticField<MutableStateFlow<String?>>(
+        LibrePodsAccessibilityService::class.java, "_foregroundPackage")
+    private var previousForeground: String? = null
+    private var previousAccessibility: LibrePodsAccessibilityService? = null
     private val sample = HeartRateSample(180, Instant.parse("2026-10-18T18:00:00Z"))
 
     @Before fun setup() {
+        previousForeground = foreground.value
+        previousAccessibility = LibrePodsAccessibilityService.instance.value
+        foreground.value = null
+        LibrePodsAccessibilityService.instance.value = null
         Dispatchers.setMain(UnconfinedTestDispatcher())
         service = Robolectric.buildService(LibrePodsService::class.java).get()
         ReflectionHelpers.setField(service, "mApplication", LibrePodsApplication())
@@ -123,6 +131,8 @@ class AppleStateObserverTest {
         MediaController.iPausedTheMedia = previousPaused
         MediaController.userPlayedTheMedia = previousPlayed
         ShadowSettings.setCanDrawOverlays(false)
+        foreground.value = previousForeground
+        LibrePodsAccessibilityService.instance.value = previousAccessibility
         Dispatchers.resetMain()
     }
 
@@ -147,11 +157,11 @@ class AppleStateObserverTest {
         val socket = mock(BluetoothSocket::class.java)
         val event = AppleEvent.StemPress(StemPressType.LONG_PRESS, StemPressBud.RIGHT, socket, states.value.controlSession)
         `when`(device.aacp.ownsAudioSocket(socket)).thenReturn(true)
-        `when`(device.hostStemAction(event)).thenReturn(StemAction.CYCLE_NOISE_CONTROL_MODES)
+        `when`(device.hostStemAction(event, null)).thenReturn(StemAction.CYCLE_NOISE_CONTROL_MODES)
         jobs += service.observeStemActions(device)
         events.emit(event)
         await { calls(device, "cycleStemListeningMode") == 1 }
-        verify(device).cycleStemListeningMode(event)
+        verify(device).cycleStemListeningMode(eq(event) ?: event, any<() -> Boolean>() ?: { false })
     }
 
     @Test fun retiredHoldEventsCannotLaunchAnAssistantOrChangeModes() = runBlocking<Unit> {
@@ -167,8 +177,35 @@ class AppleStateObserverTest {
             events.emit(event)
         }
         verify(device.aacp, atLeastOnce()).ownsAudioSocket(socket)
-        verify(device, never()).hostStemAction(any(AppleEvent.StemPress::class.java) ?: event)
-        verify(device, never()).cycleStemListeningMode(any(AppleEvent.StemPress::class.java) ?: event)
+        assertEquals(0, calls(device, "hostStemAction"))
+        assertEquals(0, calls(device, "cycleStemListeningMode"))
+    }
+
+    @Test fun conversationAwarenessTriplePressPassesALiveRouteAndSessionGuardToTheDevice() = runBlocking<Unit> {
+        val events = stemEvents()
+        val socket = mock(BluetoothSocket::class.java)
+        val event = AppleEvent.StemPress(StemPressType.TRIPLE_PRESS, StemPressBud.LEFT, socket, states.value.controlSession)
+        val guard = CompletableDeferred<() -> Boolean>()
+        `when`(device.aacp.ownsAudioSocket(socket)).thenReturn(true)
+        `when`(device.hostStemAction(event, null)).thenReturn(StemAction.TOGGLE_CONVERSATION_AWARENESS)
+        doAnswer { invocation ->
+            assertEquals(event, invocation.getArgument<AppleEvent.StemPress>(0))
+            guard.complete(invocation.getArgument<() -> Boolean>(1))
+            true
+        }.`when`(device).toggleStemConversationAwareness(any(AppleEvent.StemPress::class.java) ?: event,
+            any<() -> Boolean>() ?: { false })
+        jobs += service.observeStemActions(device)
+        events.emit(event)
+        val current = withTimeout(2_000) { guard.await() }
+        assertTrue(current())
+        `when`(audio.mode).thenReturn(AudioManager.MODE_IN_COMMUNICATION)
+        assertFalse(current())
+        `when`(audio.mode).thenReturn(AudioManager.MODE_NORMAL)
+        states.value = states.value.copy(owns = false, liveControlReports = setOf(ControlCommandIdentifier.OWNS_CONNECTION))
+        assertFalse(current())
+        states.value = states.value.copy(owns = true, controlSession = event.sourceSession + 1)
+        assertFalse(current())
+        verify(audio, never()).dispatchMediaKeyEvent(any(KeyEvent::class.java))
     }
 
     @Test fun customClicksDispatchExactlyOneMediaKeyPair() = runBlocking<Unit> {
@@ -180,7 +217,7 @@ class AppleStateObserverTest {
             StemAction.NEXT_TRACK to KeyEvent.KEYCODE_MEDIA_NEXT, StemAction.PREVIOUS_TRACK to KeyEvent.KEYCODE_MEDIA_PREVIOUS)
         actions.forEachIndexed { index, (action, _) ->
             val event = AppleEvent.StemPress(StemPressType.entries[index], StemPressBud.LEFT, socket, states.value.controlSession)
-            `when`(device.hostStemAction(event)).thenReturn(action)
+            `when`(device.hostStemAction(event, null)).thenReturn(action)
             events.emit(event)
             await { calls(audio, "dispatchMediaKeyEvent") == (index + 1) * 2 }
         }
@@ -190,12 +227,43 @@ class AppleStateObserverTest {
         assertEquals(List(3) { listOf(KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP) }.flatten(), keys.allValues.map { it.action })
     }
 
+    @Test fun swipeScrollReachesTheForegroundAppAndRetiresWhenTheAppChanges() = runBlocking<Unit> {
+        val events = stemEvents()
+        val socket = mock(BluetoothSocket::class.java)
+        val app = "com.example.reader"
+        val event = AppleEvent.StemPress(StemPressType.SWIPE_UP, StemPressBud.RIGHT, socket, states.value.controlSession)
+        val accessibility = mock(LibrePodsAccessibilityService::class.java)
+        val guard = CompletableDeferred<() -> Boolean>()
+        foreground.value = app
+        LibrePodsAccessibilityService.instance.value = accessibility
+        `when`(device.aacp.ownsAudioSocket(socket)).thenReturn(true)
+        `when`(device.hostStemAction(event, app)).thenReturn(StemAction.SCROLL_UP)
+        doAnswer { invocation ->
+            assertEquals(app, invocation.getArgument<String>(0))
+            assertEquals(ScreenScrollDirection.UP, invocation.getArgument<ScreenScrollDirection>(1))
+            guard.complete(invocation.getArgument<() -> Boolean>(2))
+            true
+        }.`when`(accessibility).performScreenScroll(any(String::class.java) ?: app,
+            any(ScreenScrollDirection::class.java) ?: ScreenScrollDirection.UP, any<() -> Boolean>() ?: { false })
+        jobs += service.observeStemActions(device)
+        events.emit(event)
+        val current = withTimeout(2_000) { guard.await() }
+        assertTrue(current())
+        foreground.value = "com.example.other"
+        assertFalse(current())
+        foreground.value = app
+        `when`(audio.mode).thenReturn(AudioManager.MODE_IN_COMMUNICATION)
+        assertFalse(current())
+        verify(audio, never()).dispatchMediaKeyEvent(any(KeyEvent::class.java))
+        verify(audio, never()).adjustStreamVolume(anyInt(), anyInt(), anyInt())
+    }
+
     @Test fun callsForeignRoutesAndOldSessionsCannotExecuteStemActions() = runBlocking<Unit> {
         val events = stemEvents()
         val socket = mock(BluetoothSocket::class.java)
         `when`(device.aacp.ownsAudioSocket(socket)).thenReturn(true)
         val event = AppleEvent.StemPress(StemPressType.SINGLE_PRESS, StemPressBud.LEFT, socket, states.value.controlSession)
-        `when`(device.hostStemAction(event)).thenReturn(StemAction.PLAY_PAUSE)
+        `when`(device.hostStemAction(event, null)).thenReturn(StemAction.PLAY_PAUSE)
         suspend fun deliver() {
             val observer = service.observeStemActions(device)
             try {
@@ -220,7 +288,7 @@ class AppleStateObserverTest {
         `when`(audio.getAudioDevicesForAttributes(any(AudioAttributes::class.java) ?: attributes)).thenReturn(listOf(output))
         deliver()
         verify(audio, never()).dispatchMediaKeyEvent(any(KeyEvent::class.java))
-        verify(device, never()).hostStemAction(event)
+        assertEquals(0, calls(device, "hostStemAction"))
     }
 
     private fun stemEvents(): MutableSharedFlow<AppleEvent> {

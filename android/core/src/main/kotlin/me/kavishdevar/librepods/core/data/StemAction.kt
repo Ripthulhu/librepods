@@ -48,7 +48,11 @@ enum class StemAction {
     NATIVE,
     DO_NOTHING,
     /** Resolved temporary camera context; never a persisted click choice. */
-    CAMERA_SHUTTER;
+    CAMERA_SHUTTER,
+    TOGGLE_CONVERSATION_AWARENESS,
+    /** Runtime-only swipe actions, never saved as click choices. */
+    SCROLL_UP,
+    SCROLL_DOWN;
     companion object {
         fun fromString(action: String): StemAction? {
             return entries.find { it.name == action }
@@ -61,7 +65,7 @@ enum class StemAction {
         )
         val clickActions: Set<StemAction> = setOf(
             NATIVE, DO_NOTHING, PLAY_PAUSE, PREVIOUS_TRACK, NEXT_TRACK,
-            DIGITAL_ASSISTANT, CYCLE_NOISE_CONTROL_MODES,
+            DIGITAL_ASSISTANT, CYCLE_NOISE_CONTROL_MODES, TOGGLE_CONVERSATION_AWARENESS,
         )
     }
 }

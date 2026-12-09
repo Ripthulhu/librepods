@@ -4,6 +4,10 @@ import me.kavishdevar.librepods.core.data.StemAction
 import me.kavishdevar.librepods.core.data.StemCameraAction
 import me.kavishdevar.librepods.core.data.StemPressBud
 import me.kavishdevar.librepods.core.data.StemPressType
+import me.kavishdevar.librepods.core.data.StemSwipeAction
+
+/** Classified swipe forwarding has been captured on Pro 3; other families remain unverified. */
+fun supportsStemSwipeScrolling(metadata: AppleMetadata): Boolean = metadata.model == AirPodsModel.AIRPODS_PRO_3
 
 /** Host policy only: a completed write is not accessory readback or an acknowledgement. */
 data class StemGestureControlState(
@@ -11,12 +15,17 @@ data class StemGestureControlState(
     val requestedMask: Int? = null,
     val eligible: Boolean = false,
     val cameraActive: Boolean = false,
+    val desiredButtonSend: Boolean = false,
+    val requestedButtonSend: Boolean? = null,
+    val scrollingActive: Boolean = false,
 )
 
 internal data class StemGestureContext(
     val localAudioRoute: Boolean = false,
     val callActive: Boolean = false,
     val foregroundCameraPackage: String? = null,
+    val foregroundAppPackage: String? = null,
+    val scrollingAvailable: Boolean = false,
 ) {
     val eligible: Boolean get() = localAudioRoute && !callActive
 }
@@ -25,6 +34,7 @@ internal data class StemGesturePlan(
     val mask: Int = 0,
     val actions: Map<Pair<StemPressType, StemPressBud>, StemAction> = emptyMap(),
     val cameraActive: Boolean = false,
+    val buttonSend: Boolean = false,
 ) {
     fun action(type: StemPressType, bud: StemPressBud): StemAction? = actions[type to bud]
 }
@@ -85,6 +95,7 @@ private fun StemPressType.wireBit(): Int = when (this) {
 
 private fun AppleSettings.cameraTrigger(context: StemGestureContext): StemPressType? {
     if (cameraPackage.isNullOrBlank() || cameraPackage != context.foregroundCameraPackage) return null
+    if (context.foregroundAppPackage != null && cameraPackage != context.foregroundAppPackage) return null
     return when (cameraAction) {
         StemCameraAction.OFF -> null
         StemCameraAction.SINGLE -> StemPressType.SINGLE_PRESS
@@ -96,25 +107,42 @@ private fun AppleSettings.cameraTrigger(context: StemGestureContext): StemPressT
 internal fun AppleSettings.stemGesturePlan(context: StemGestureContext): StemGesturePlan {
     if (!context.eligible) return StemGesturePlan()
     val camera = cameraTrigger(context)
+    val scrolling = context.scrollingAvailable && context.foregroundAppPackage != null &&
+        effectiveStemSwipeAction(context.foregroundAppPackage) == StemSwipeAction.SCROLL_SCREEN
+    val mask = gestureMask(context.foregroundAppPackage, camera)
+    val actions = delegatedActions(mask, scrolling, context.foregroundAppPackage, camera)
+    // Button Send replaces the general dispatch as well as the separate swipe path.
+    return StemGesturePlan(if (scrolling) 0 else mask, actions, camera != null, scrolling)
+}
+
+private fun AppleSettings.gestureMask(foregroundAppPackage: String?, camera: StemPressType?): Int {
     var mask = camera?.delegationMask() ?: 0
     for (type in clickPressTypes) {
-        if (StemPressBud.entries.any { clickAction(type, it) != StemAction.NATIVE })
+        if (StemPressBud.entries.any { stemClickAction(type, it, foregroundAppPackage) != StemAction.NATIVE })
             mask = mask or type.delegationMask()
     }
     if (StemPressBud.entries.any { holdAction(it) == StemAction.DIGITAL_ASSISTANT }) mask = mask or 0x08
-    val actions = buildMap {
+    return mask
+}
+
+private fun AppleSettings.delegatedActions(mask: Int, scrolling: Boolean, foregroundAppPackage: String?,
+                                          camera: StemPressType?): Map<Pair<StemPressType, StemPressBud>, StemAction> =
+    buildMap {
         for (type in clickPressTypes + StemPressType.LONG_PRESS) {
-            if (mask and type.wireBit() == 0) continue
+            if (!scrolling && mask and type.wireBit() == 0) continue
             for (bud in StemPressBud.entries) {
-                val choice = if (type == StemPressType.LONG_PRESS) holdAction(bud) else clickAction(type, bud)
-                val action = when {
-                    type == camera -> StemAction.CAMERA_SHUTTER
-                    choice == StemAction.NATIVE -> StemAction.defaultActions.getValue(type)
-                    else -> choice
-                }
-                put(type to bud, action)
+                put(type to bud, delegatedAction(type, bud, foregroundAppPackage, camera))
             }
         }
+        if (scrolling) for (bud in StemPressBud.entries) {
+            put(StemPressType.SWIPE_UP to bud, StemAction.SCROLL_UP)
+            put(StemPressType.SWIPE_DOWN to bud, StemAction.SCROLL_DOWN)
+        }
     }
-    return StemGesturePlan(mask, actions, camera != null)
+
+private fun AppleSettings.delegatedAction(type: StemPressType, bud: StemPressBud,
+                                         foregroundAppPackage: String?, camera: StemPressType?): StemAction {
+    if (type == camera) return StemAction.CAMERA_SHUTTER
+    val choice = if (type == StemPressType.LONG_PRESS) holdAction(bud) else stemClickAction(type, bud, foregroundAppPackage)
+    return if (choice == StemAction.NATIVE) StemAction.defaultActions.getValue(type) else choice
 }

@@ -50,6 +50,7 @@ import me.kavishdevar.librepods.core.data.StemAction
 import me.kavishdevar.librepods.core.data.StemCameraAction
 import me.kavishdevar.librepods.core.data.StemPressBud
 import me.kavishdevar.librepods.core.data.StemPressType
+import me.kavishdevar.librepods.core.data.StemSwipeAction
 import me.kavishdevar.librepods.core.data.apple.BatteryHealthReading
 import me.kavishdevar.librepods.core.data.audio.MicrophoneFrame
 import me.kavishdevar.librepods.core.data.audio.MicrophoneState
@@ -981,11 +982,13 @@ class AppleDevice(
     // Never call these owner operations while holding the AACPManager monitor: writes may
     // acquire the socket lock and then briefly publish through the manager's monitor.
     private val stemGestureLock = Any()
-    private val stemGestures = StemGestureSession<BluetoothSocket>()
+    private val stemGestures = StemGestureSession<BluetoothSocket>(
+        writeButtonSend = { socket, session, enabled -> requestStemButtonSend(socket, session, enabled) },
+        supportsScrolling = { supportsStemSwipeScrolling(metadata.value) })
     private val _stemGestureControlState = MutableStateFlow(StemGestureControlState())
     val stemGestureControlState = _stemGestureControlState.asStateFlow()
 
-    /** Compatibility entry point; all click, hold and temporary camera owners share 0x39. */
+    /** Compatibility entry point; click, hold, camera and swipe controls share one owner. */
     fun configureHoldActions(expected: BluetoothSocket): Boolean = synchronized(stemGestureLock) {
         val session = state.value.controlSession
         if (!ownsStemSession(expected, session)) return@synchronized false
@@ -1006,27 +1009,39 @@ class AppleDevice(
         return sendStemControl(packet, expected, session)
     }
 
-    private fun sendStemControl(packet: ControlCommandPacket, expected: BluetoothSocket, session: Long): Boolean {
+    private fun requestStemButtonSend(expected: BluetoothSocket, session: Long, enabled: Boolean): Boolean {
+        if (enabled && !supportsStemSwipeScrolling(metadata.value)) return false
+        // Unlike other Boolean controls, Button Send is zero/nonzero; 2 does not disable it.
+        val packet = ControlCommandPacket.create(ControlCommand(ControlCommandIdentifier.BUTTON_SEND_MODE,
+            byteArrayOf(if (enabled) 1 else 0)))
+        return sendStemControl(packet, expected, session)
+    }
+
+    private fun sendStemControl(packet: ControlCommandPacket, expected: BluetoothSocket, session: Long,
+                                stillCurrent: () -> Boolean = { true }): Boolean {
         if (!aacp.sendAudioPacket(expected, packet.rawPacket) {
-                check(ownsStemSession(expected, session)) { "Stem control session retired" }
+                check(ownsStemSession(expected, session) && stillCurrent()) { "Stem control session retired" }
             }) return false
         var published = false
         publishForTransport(aacp, expected, aacp::captureAudioSocket) {
-            if (ownsStemSession(expected, session)) {
+            if (ownsStemSession(expected, session) && stillCurrent()) {
                 updateState { it.copy(aacpPackets = it.aacpPackets + packet) }
                 published = true
             }
         }
-        return published && ownsStemSession(expected, session)
+        return published && ownsStemSession(expected, session) && stillCurrent()
     }
 
     /** Request state reflects socket writes only; no gesture-control readback is assumed. */
     fun updateStemGestureContext(localAudioRoute: Boolean, callActive: Boolean,
                                  foregroundCameraPackage: String?,
                                  expectedSocket: BluetoothSocket? = aacp.captureAudioSocket(),
-                                 expectedSession: Long = state.value.controlSession): Boolean = synchronized(stemGestureLock) {
+                                 expectedSession: Long = state.value.controlSession,
+                                 foregroundAppPackage: String? = null,
+                                 scrollingAvailable: Boolean = false): Boolean = synchronized(stemGestureLock) {
         val expected = expectedSocket?.takeIf { ownsStemSession(it, expectedSession) } ?: return@synchronized false
-        val context = StemGestureContext(localAudioRoute, callActive, foregroundCameraPackage)
+        val context = StemGestureContext(localAudioRoute, callActive, foregroundCameraPackage,
+            foregroundAppPackage, scrollingAvailable && supportsStemSwipeScrolling(metadata.value))
         val requested = stemGestures.updateContext(expected, expectedSession, context, settings.value) {
             requestStemGestureMask(expected, expectedSession, it)
         }
@@ -1038,6 +1053,10 @@ class AppleDevice(
     fun retireStemGestures(expectedSocket: BluetoothSocket? = null) = synchronized(stemGestureLock) {
         if (stemGestures.retire(expectedSocket)) _stemGestureControlState.value = stemGestures.state
     }
+
+    /** Lock-free: the terminal disconnect path may be aborting a writer holding stemGestureLock. */
+    fun needsStemButtonSendCleanup(expectedSocket: BluetoothSocket): Boolean =
+        stemGestures.needsButtonSendCleanup(expectedSocket) || supportsStemSwipeScrolling(metadata.value)
 
     private fun changeStemSettings(expectedSocket: BluetoothSocket?, expectedSession: Long,
                                    transform: (AppleSettings) -> AppleSettings): Boolean {
@@ -1060,6 +1079,9 @@ class AppleDevice(
             else -> return@synchronized false
         }
         if (!validStemAction(pressType, action)) return@synchronized false
+        if (action == StemAction.TOGGLE_CONVERSATION_AWARENESS &&
+            BaseCapability.CONVERSATION_AWARENESS !in AirPodsSpecs.getSpec(metadata.value.model).baseCapabilities)
+            return@synchronized false
         changeStemSettings(expectedSocket, expectedSession) { it.withStemAction(pressType, bud, action) }
     }
 
@@ -1070,6 +1092,42 @@ class AppleDevice(
         if (selected != null && (selected.length > 255 || selected.any { it.isWhitespace() })) return@synchronized false
         if (action != StemCameraAction.OFF && selected == null) return@synchronized false
         changeStemSettings(expectedSocket, expectedSession) { it.copy(cameraAction = action, cameraPackage = selected) }
+    }
+
+    fun setStemAppAction(packageName: String, side: String, pressType: StemPressType, action: StemAction?,
+                         expectedSocket: BluetoothSocket? = aacp.captureAudioSocket(),
+                         expectedSession: Long = state.value.controlSession): Boolean = synchronized(stemGestureLock) {
+        if (!validStemAppPackage(packageName) || pressType !in clickPressTypes) return@synchronized false
+        val bud = when (side.lowercase(java.util.Locale.ROOT)) {
+            "left" -> StemPressBud.LEFT
+            "right" -> StemPressBud.RIGHT
+            else -> return@synchronized false
+        }
+        if (action != null && !validStemAction(pressType, action)) return@synchronized false
+        if (action == StemAction.TOGGLE_CONVERSATION_AWARENESS &&
+            BaseCapability.CONVERSATION_AWARENESS !in AirPodsSpecs.getSpec(metadata.value.model).baseCapabilities)
+            return@synchronized false
+        changeStemSettings(expectedSocket, expectedSession) { it.withStemAppAction(packageName, pressType, bud, action) }
+    }
+
+    fun removeStemAppRule(packageName: String, expectedSocket: BluetoothSocket? = aacp.captureAudioSocket(),
+                          expectedSession: Long = state.value.controlSession): Boolean = synchronized(stemGestureLock) {
+        if (!validStemAppPackage(packageName)) return@synchronized false
+        changeStemSettings(expectedSocket, expectedSession) { it.copy(stemAppRules = it.stemAppRules - packageName) }
+    }
+
+    fun setStemSwipeAction(action: StemSwipeAction, expectedSocket: BluetoothSocket? = aacp.captureAudioSocket(),
+                           expectedSession: Long = state.value.controlSession): Boolean = synchronized(stemGestureLock) {
+        if (action == StemSwipeAction.SCROLL_SCREEN && !supportsStemSwipeScrolling(metadata.value)) return@synchronized false
+        changeStemSettings(expectedSocket, expectedSession) { it.copy(stemSwipeAction = action) }
+    }
+
+    fun setStemAppSwipeAction(packageName: String, action: StemSwipeAction?,
+                              expectedSocket: BluetoothSocket? = aacp.captureAudioSocket(),
+                              expectedSession: Long = state.value.controlSession): Boolean = synchronized(stemGestureLock) {
+        if (!validStemAppPackage(packageName)) return@synchronized false
+        if (action == StemSwipeAction.SCROLL_SCREEN && !supportsStemSwipeScrolling(metadata.value)) return@synchronized false
+        changeStemSettings(expectedSocket, expectedSession) { it.withStemAppSwipeAction(packageName, action) }
     }
 
     fun setLongPressAction(side: String, action: StemAction,
@@ -1084,19 +1142,59 @@ class AppleDevice(
         return if (ownsStemSession(event.sourceSocket, event.sourceSession)) action else null
     }
 
+    /** A foreground change invalidates the old policy even before its replacement write completes. */
+    fun hostStemAction(event: AppleEvent.StemPress, expectedForegroundPackage: String?): StemAction? {
+        if (!ownsStemSession(event.sourceSocket, event.sourceSession)) return null
+        val action = stemGestures.action(event.sourceSocket, event.sourceSession, event.pressType, event.bud,
+            expectedForegroundPackage)
+        return if (ownsStemSession(event.sourceSocket, event.sourceSession)) action else null
+    }
+
     fun hostHoldAction(event: AppleEvent.StemPress): StemAction? =
         if (event.pressType == StemPressType.LONG_PRESS) hostStemAction(event) else null
 
-    fun cycleStemListeningMode(event: AppleEvent.StemPress): Boolean = synchronized(stemGestureLock) {
-        if (hostStemAction(event) != StemAction.CYCLE_NOISE_CONTROL_MODES) return@synchronized false
+    fun cycleStemListeningMode(event: AppleEvent.StemPress, stillCurrent: () -> Boolean = { true }): Boolean = synchronized(stemGestureLock) {
+        if (hostStemAction(event) != StemAction.CYCLE_NOISE_CONTROL_MODES || !stillCurrent()) return@synchronized false
         val mode = state.value.nextHoldListeningMode(settings.value, metadata.value) ?: return@synchronized false
         sendStemControl(ControlCommandPacket.create(
             ControlCommand(ControlCommandIdentifier.LISTENING_MODE, byteArrayOf(mode.toByte()))),
-            event.sourceSocket, event.sourceSession)
+            event.sourceSocket, event.sourceSession) {
+            hostStemAction(event) == StemAction.CYCLE_NOISE_CONTROL_MODES && stillCurrent()
+        }
     }
 
     fun cycleHoldListeningMode(event: AppleEvent.StemPress): Boolean =
         event.pressType == StemPressType.LONG_PRESS && cycleStemListeningMode(event)
+
+    /** A toggle needs a fresh baseline; a sent request supplies the next rapid toggle's value. */
+    fun toggleStemConversationAwareness(event: AppleEvent.StemPress, stillCurrent: () -> Boolean): Boolean =
+        synchronized(stemGestureLock) {
+            val snapshot = state.value
+            val expectedMetadata = metadata.value
+            val id = ControlCommandIdentifier.CONVERSATION_DETECT_CONFIG
+            if (id !in snapshot.liveControlReports || id.decodeBoolean(snapshot.controlStates[id]) == null)
+                return@synchronized false
+            val enabled = id.decodeBoolean(snapshot.requestedControls[id] ?: snapshot.controlStates[id])
+                ?: return@synchronized false
+            fun current() = currentConversationAwarenessStem(event, expectedMetadata, snapshot) && stillCurrent()
+            aacp.sendControlCommand(id.value, byteArrayOf(id.encodeBoolean(!enabled)),
+                expectedSocket = event.sourceSocket,
+                beforeWrite = { check(current()) { "Conversation Awareness stem action retired" } },
+                isValid = ::current)
+        }
+
+    private fun currentConversationAwarenessStem(event: AppleEvent.StemPress, expectedMetadata: AppleMetadata,
+                                                snapshot: AppleState): Boolean {
+        if (metadata.value !== expectedMetadata ||
+            BaseCapability.CONVERSATION_AWARENESS !in AirPodsSpecs.getSpec(expectedMetadata.model).baseCapabilities)
+            return false
+        val current = state.value
+        val id = ControlCommandIdentifier.CONVERSATION_DETECT_CONFIG
+        return connectionState.value == ConnectionState.CONNECTED &&
+            hostStemAction(event) == StemAction.TOGGLE_CONVERSATION_AWARENESS &&
+            id in current.liveControlReports && current.controlStates[id] === snapshot.controlStates[id] &&
+            current.requestedControls[id] === snapshot.requestedControls[id]
+    }
 
     fun renameDevice(newName: String, expected: BluetoothSocket? = aacp.captureAudioSocket()): Boolean =
         aacp.sendRename(newName, expected)

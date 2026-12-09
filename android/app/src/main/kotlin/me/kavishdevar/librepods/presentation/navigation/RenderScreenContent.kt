@@ -33,6 +33,14 @@ import me.kavishdevar.librepods.presentation.screens.apple.AccessibilitySettings
 import me.kavishdevar.librepods.presentation.screens.apple.AppleSettingsRoute
 import me.kavishdevar.librepods.presentation.screens.apple.AudioDiagnosticsScreen
 import me.kavishdevar.librepods.presentation.screens.apple.StemControlsScreen
+import me.kavishdevar.librepods.presentation.screens.apple.StemPressActionScreen
+import me.kavishdevar.librepods.presentation.screens.apple.StemAppRulesScreen
+import me.kavishdevar.librepods.presentation.screens.apple.StemAppPickerScreen
+import me.kavishdevar.librepods.presentation.screens.apple.StemAppRuleScreen
+import me.kavishdevar.librepods.presentation.screens.apple.StemSwipeActionScreen
+import me.kavishdevar.librepods.presentation.screens.apple.StemGestureSettingsScreen
+import me.kavishdevar.librepods.presentation.screens.apple.CameraControlScreen
+import me.kavishdevar.librepods.presentation.screens.apple.CameraDiagnosticsScreen
 import me.kavishdevar.librepods.presentation.screens.apple.BatteryHealthScreen
 import me.kavishdevar.librepods.presentation.screens.apple.ChargingSettings
 import me.kavishdevar.librepods.presentation.screens.apple.CallControlScreen
@@ -170,7 +178,6 @@ fun RenderScreenContent(
                 navigateToVersion = { navigate(Screen.VersionInfo(screen.macAddress)) },
                 navigateToBatteryHealth = { navigate(Screen.BatteryHealth(screen.macAddress)) },
                 navigateToStemControls = { navigate(Screen.StemControls(screen.macAddress)) },
-                navigateToAudioDiagnostics = { navigate(Screen.AudioDiagnostics(screen.macAddress)) },
                 navigateToCallControlScreen = { navigate(Screen.CallControl(screen.macAddress, it)) },
                 navigateToMicrophoneSettings = { navigate(Screen.MicrophoneSettings(screen.macAddress)) },
                 navigateToRecordingScreen = { navigate(Screen.Recording(screen.macAddress)) },
@@ -273,7 +280,8 @@ fun RenderScreenContent(
                 navigateBack = navigateBack,
                 navigateToHeadphoneAccommodations = {
                     navigate(Screen.HeadphoneAccommodations(screen.macAddress))
-                }
+                },
+                navigateToStemGestureSettings = { navigate(Screen.StemGestureSettings(screen.macAddress)) },
             )
         }
 
@@ -391,7 +399,69 @@ fun RenderScreenContent(
 
         is Screen.StemControls -> {
             val device = devices[screen.macAddress] as? AppleDevice ?: return
-            StemControlsScreen(device = device, navigateBack = navigateBack)
+            StemControlsScreen(device = device, navigateBack = navigateBack,
+                navigateToPressAction = { bud, press -> navigate(Screen.StemPressAction(screen.macAddress, bud, press.name)) },
+                navigateToLongPress = { navigate(Screen.LongPress(screen.macAddress, it)) },
+                navigateToCameraControl = { navigate(Screen.CameraControl(screen.macAddress)) },
+                navigateToCallControl = { navigate(Screen.CallControl(screen.macAddress, it)) },
+                navigateToGestureSettings = { navigate(Screen.StemGestureSettings(screen.macAddress)) },
+                navigateToAppRules = { navigate(Screen.StemAppRules(screen.macAddress)) },
+                navigateToSwipeAction = { navigate(Screen.StemSwipeAction(screen.macAddress)) })
+        }
+
+        is Screen.StemPressAction -> {
+            val device = devices[screen.macAddress] as? AppleDevice ?: return
+            val factory = createAppleViewModelFactory(device, appDataRepository, recordingRepository, heartRateRepository)
+            val appleViewModel: AppleViewModel = viewModel(
+                key = "${screen.macAddress.value}:${device.connectionNumber}", factory = factory)
+            StemPressActionScreen(device, appleViewModel, screen.bud, screen.press, navigateBack, screen.packageName)
+        }
+
+        is Screen.StemAppRules -> {
+            val device = devices[screen.macAddress] as? AppleDevice ?: return
+            StemAppRulesScreen(device, navigateBack,
+                navigateToAddApp = { navigate(Screen.StemAppPicker(screen.macAddress)) },
+                navigateToAppRule = { navigate(Screen.StemAppRule(screen.macAddress, it)) })
+        }
+
+        is Screen.StemAppPicker -> {
+            val device = devices[screen.macAddress] as? AppleDevice ?: return
+            StemAppPickerScreen(device, navigateBack) { packageName ->
+                backStack.remove(screen)
+                navigate(Screen.StemAppRule(screen.macAddress, packageName))
+            }
+        }
+
+        is Screen.StemAppRule -> {
+            val device = devices[screen.macAddress] as? AppleDevice ?: return
+            StemAppRuleScreen(device, screen.packageName, navigateBack,
+                navigateToPressAction = { bud, press ->
+                    navigate(Screen.StemPressAction(screen.macAddress, bud, press.name, screen.packageName))
+                },
+                navigateToSwipeAction = { navigate(Screen.StemSwipeAction(screen.macAddress, screen.packageName)) })
+        }
+
+        is Screen.StemSwipeAction -> {
+            val device = devices[screen.macAddress] as? AppleDevice ?: return
+            StemSwipeActionScreen(device, navigateBack, screen.packageName)
+        }
+
+        is Screen.CameraControl -> {
+            val device = devices[screen.macAddress] as? AppleDevice ?: return
+            CameraControlScreen(device, navigateBack)
+        }
+
+        is Screen.StemGestureSettings -> {
+            val device = devices[screen.macAddress] as? AppleDevice ?: return
+            val factory = createAppleViewModelFactory(device, appDataRepository, recordingRepository, heartRateRepository)
+            val appleViewModel: AppleViewModel = viewModel(
+                key = "${screen.macAddress.value}:${device.connectionNumber}", factory = factory)
+            StemGestureSettingsScreen(appleViewModel, navigateBack)
+        }
+
+        is Screen.CameraDiagnostics -> {
+            val device = devices[screen.macAddress] as? AppleDevice ?: return
+            CameraDiagnosticsScreen(device, navigateBack)
         }
 
         is Screen.AudioDiagnostics -> {
@@ -477,7 +547,9 @@ fun RenderScreenContent(
             )
             DebugRoute(
                 viewModel = appleViewModel,
-                navigateBack = navigateBack
+                navigateBack = navigateBack,
+                navigateToCameraDiagnostics = { navigate(Screen.CameraDiagnostics(screen.macAddress)) },
+                navigateToAudioDiagnostics = { navigate(Screen.AudioDiagnostics(screen.macAddress)) },
             )
         }
 

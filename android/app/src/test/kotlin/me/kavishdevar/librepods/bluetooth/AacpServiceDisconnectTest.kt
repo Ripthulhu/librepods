@@ -22,6 +22,10 @@ import me.kavishdevar.librepods.core.bluetooth.aacp.AACPManager
 import me.kavishdevar.librepods.core.bluetooth.aacp.types.ControlCommandIdentifier
 import me.kavishdevar.librepods.core.devices.AppleDevice
 import me.kavishdevar.librepods.core.devices.ConnectionState
+import me.kavishdevar.librepods.core.devices.AirPodsModel
+import me.kavishdevar.librepods.core.devices.AppleMetadata
+import me.kavishdevar.librepods.core.devices.AppleSettings
+import me.kavishdevar.librepods.core.data.StemSwipeAction
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -112,6 +116,50 @@ class AacpServiceDisconnectTest {
         assertFalse(fixture.socket.isConnected)
         assertNull(fixture.device.aacp.captureAudioSocket())
         assertEquals(0L, fixture.device.state.value.controlSession)
+    }
+
+    @Test fun scrollingDisconnectClearsButtonSendBeforeTheMaskOnTheAcceptedTerminalSocket() = withTransport { fixture ->
+        startScrolling(fixture)
+        fixture.shadow.output.beforeWrite = {
+            assertNull(fixture.device.aacp.captureAudioSocket())
+            assertFalse(Thread.holdsLock(fixture.device.aacp))
+        }
+        assertTrue(fixture.device.aacp.disconnect(fixture.socket, clearStemDelegation = true))
+        assertArrayEquals(byteArrayOf(4, 0, 4, 0, 9, 0, 5, 0, 0, 0, 0,
+            4, 0, 4, 0, 9, 0, 0x39, 0, 0, 0, 0), fixture.shadow.output.bytes.toByteArray())
+        assertFalse(fixture.socket.isConnected)
+        assertFalse(fixture.device.stemGestureControlState.value.scrollingActive)
+    }
+
+    @Test fun aPeerCloseDuringScrollingSendsOnlyItsCloseResponse() = withTransport { fixture ->
+        startScrolling(fixture)
+        fixture.device.aacp.processPacket(request, fixture.socket)
+        assertArrayEquals(response, fixture.shadow.output.bytes.toByteArray())
+        assertFalse(fixture.socket.isConnected)
+        assertFalse(fixture.device.stemGestureControlState.value.scrollingActive)
+    }
+
+    @Test fun failedScrollingTerminalClearStillRetiresAndClosesWithoutClaimingRestoration() = withTransport { fixture ->
+        startScrolling(fixture)
+        fixture.shadow.output.failWrites = true
+        assertTrue(fixture.device.aacp.disconnect(fixture.socket, clearStemDelegation = true))
+        assertEquals(0, fixture.shadow.output.bytes.size())
+        assertFalse(fixture.socket.isConnected)
+        assertFalse(fixture.device.stemGestureControlState.value.scrollingActive)
+        assertNull(fixture.device.stemGestureControlState.value.requestedButtonSend)
+        assertNull(fixture.device.stemGestureControlState.value.requestedMask)
+    }
+
+    private fun startScrolling(fixture: Fixture) {
+        val device = fixture.device
+        device.loadInitialState(device.state.value, AppleSettings(stemSwipeAction = StemSwipeAction.SCROLL_SCREEN),
+            AppleMetadata(model = AirPodsModel.AIRPODS_PRO_3))
+        reportInitialMode(device.aacp, fixture.socket)
+        assertTrue(device.updateStemGestureContext(true, false, null, fixture.socket, device.state.value.controlSession,
+            foregroundAppPackage = "reader.app", scrollingAvailable = true))
+        assertTrue(device.configureHoldActions(fixture.socket))
+        assertTrue(device.stemGestureControlState.value.scrollingActive)
+        fixture.shadow.output.bytes.reset()
     }
 
     @Test fun aCloseFromAStaleSocketCannotRetireOrAcknowledgeAReplacement() = withTransport { fixture ->

@@ -229,6 +229,10 @@
 
     </application>
     <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
         <package android:name="com.google.android.GoogleCamera" />
         <package android:name="com.google.android.bluetooth" />
         <package android:name="com.android.bluetooth" />

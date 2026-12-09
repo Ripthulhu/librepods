@@ -4,6 +4,7 @@ import me.kavishdevar.librepods.core.data.StemAction
 import me.kavishdevar.librepods.core.data.StemCameraAction
 import me.kavishdevar.librepods.core.data.StemPressBud
 import me.kavishdevar.librepods.core.data.StemPressType
+import me.kavishdevar.librepods.core.data.StemSwipeAction
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -123,5 +124,171 @@ class StemGestureSessionTest {
             owner.action(replacement, 2, StemPressType.SINGLE_PRESS, StemPressBud.LEFT))
         assertTrue(owner.retire(replacement))
         assertNull(owner.action(replacement, 2, StemPressType.SINGLE_PRESS, StemPressBud.LEFT))
+    }
+
+    private val reader = local.copy(foregroundAppPackage = "reader.app", scrollingAvailable = true)
+    private val scrolling = choice.copy(stemSwipeAction = StemSwipeAction.SCROLL_SCREEN)
+
+    @Test fun buttonSendEntryAndExitUseOrderedSeparateWritesAndPublishOnlyTheCompletePlan() {
+        val requests = mutableListOf<Pair<Int, Int>>()
+        lateinit var owner: StemGestureSession<Any>
+        owner = StemGestureSession(writeButtonSend = { token, epoch, enabled ->
+            assertSame(socket, token); assertEquals(1L, epoch)
+            assertNull(owner.action(socket, 1, StemPressType.SWIPE_UP, StemPressBud.LEFT))
+            requests += 5 to if (enabled) 1 else 0
+            true
+        })
+        val mask: (Int) -> Boolean = { requests += 0x39 to it; true }
+        owner.updateContext(socket, 1, reader, scrolling, mask)
+        assertTrue(owner.configure(socket, 1, scrolling, mask))
+        assertEquals(listOf(5 to 0, 0x39 to 0, 5 to 1), requests)
+        assertEquals(true, owner.state.requestedButtonSend)
+        assertTrue(owner.state.scrollingActive)
+        assertEquals(StemAction.SCROLL_UP, owner.action(socket, 1, StemPressType.SWIPE_UP, StemPressBud.LEFT, "reader.app"))
+        assertTrue(owner.updateContext(socket, 1, reader.copy(scrollingAvailable = false), scrolling, mask))
+        assertEquals(listOf(5 to 0, 0x39 to 0, 5 to 1, 5 to 0, 0x39 to 15), requests)
+        assertEquals(false, owner.state.requestedButtonSend)
+        assertFalse(owner.state.scrollingActive)
+        assertEquals(StemAction.DO_NOTHING, owner.action(socket, 1, StemPressType.SINGLE_PRESS, StemPressBud.LEFT, "reader.app"))
+    }
+
+    @Test fun aFailedButtonSendEntryStaysUnknownAndRetriesWithoutReplayingTheSuccessfulMask() {
+        val requests = mutableListOf<Pair<Int, Int>>()
+        var fail = true
+        val owner = StemGestureSession<Any>(writeButtonSend = { _, _, enabled ->
+            requests += 5 to if (enabled) 1 else 0
+            !enabled || !fail
+        })
+        val mask: (Int) -> Boolean = { requests += 0x39 to it; true }
+        owner.updateContext(socket, 1, reader, scrolling, mask)
+        assertFalse(owner.configure(socket, 1, scrolling, mask))
+        assertEquals(0, owner.state.requestedMask)
+        assertNull(owner.state.requestedButtonSend)
+        assertFalse(owner.state.scrollingActive)
+        assertTrue(owner.needsButtonSendCleanup(socket))
+        assertNull(owner.action(socket, 1, StemPressType.SINGLE_PRESS, StemPressBud.LEFT))
+        fail = false
+        assertTrue(owner.updateContext(socket, 1, reader, scrolling, mask))
+        assertEquals(listOf(5 to 0, 0x39 to 0, 5 to 1, 5 to 1), requests)
+        assertTrue(owner.state.scrollingActive)
+    }
+
+    @Test fun failedButtonClearCannotRestoreTheMaskOrKeepAnyActionAlive() {
+        val requests = mutableListOf<Pair<Int, Int>>()
+        var failClear = false
+        val owner = StemGestureSession<Any>(writeButtonSend = { _, _, enabled ->
+            requests += 5 to if (enabled) 1 else 0
+            enabled || !failClear
+        })
+        val mask: (Int) -> Boolean = { requests += 0x39 to it; true }
+        owner.updateContext(socket, 1, reader, scrolling, mask)
+        owner.configure(socket, 1, scrolling, mask)
+        failClear = true
+        assertFalse(owner.updateContext(socket, 1, reader.copy(callActive = true), scrolling, mask))
+        assertEquals(listOf(5 to 0, 0x39 to 0, 5 to 1, 5 to 0), requests)
+        assertNull(owner.state.requestedButtonSend)
+        assertNull(owner.action(socket, 1, StemPressType.SWIPE_UP, StemPressBud.LEFT))
+        assertNull(owner.action(socket, 1, StemPressType.LONG_PRESS, StemPressBud.RIGHT))
+        failClear = false
+        assertTrue(owner.updateContext(socket, 1, reader.copy(scrollingAvailable = false), scrolling, mask))
+        assertEquals(listOf(5 to 0, 0x39 to 0, 5 to 1, 5 to 0, 5 to 0, 0x39 to 15), requests)
+    }
+
+    @Test fun failedMaskRestorationRetainsTheSuccessfulButtonClearForRetry() {
+        val requests = mutableListOf<Pair<Int, Int>>()
+        val owner = StemGestureSession<Any>(writeButtonSend = { _, _, enabled -> requests += 5 to if (enabled) 1 else 0; true })
+        var failMask = false
+        val mask: (Int) -> Boolean = { requests += 0x39 to it; !failMask }
+        owner.updateContext(socket, 1, reader, scrolling, mask)
+        owner.configure(socket, 1, scrolling, mask)
+        failMask = true
+        assertFalse(owner.updateContext(socket, 1, reader.copy(scrollingAvailable = false), scrolling, mask))
+        assertEquals(false, owner.state.requestedButtonSend)
+        assertNull(owner.state.requestedMask)
+        assertNull(owner.action(socket, 1, StemPressType.SINGLE_PRESS, StemPressBud.LEFT))
+        failMask = false
+        assertTrue(owner.updateContext(socket, 1, reader.copy(scrollingAvailable = false), scrolling, mask))
+        assertEquals(listOf(5 to 0, 0x39 to 0, 5 to 1, 5 to 0, 0x39 to 15, 0x39 to 15), requests)
+    }
+
+    @Test fun aNewSessionClearsConfiguredScrollingBeforeItHasFreshForegroundContext() {
+        val requests = mutableListOf<Pair<Int, Int>>()
+        val owner = StemGestureSession<Any>(writeButtonSend = { _, _, enabled -> requests += 5 to if (enabled) 1 else 0; true })
+        val mask: (Int) -> Boolean = { requests += 0x39 to it; true }
+        owner.updateContext(socket, 1, reader, scrolling, mask)
+        owner.configure(socket, 1, scrolling, mask)
+        val replacement = Any()
+        assertTrue(owner.configure(replacement, 2, scrolling, mask))
+        assertEquals(listOf(5 to 0, 0x39 to 0, 5 to 1, 5 to 0, 0x39 to 0), requests)
+        assertNull(owner.action(socket, 1, StemPressType.SWIPE_UP, StemPressBud.LEFT))
+        assertNull(owner.action(replacement, 2, StemPressType.SWIPE_UP, StemPressBud.LEFT))
+        assertFalse(owner.needsButtonSendCleanup(socket))
+        assertTrue(owner.needsButtonSendCleanup(replacement))
+    }
+
+    @Test fun foregroundGuardRejectsOldAppEvenWhenTheDelegationMaskDoesNotChange() {
+        val settings = AppleSettings(leftSinglePressAction = StemAction.DO_NOTHING,
+            stemAppRules = mapOf("reader.app" to StemAppRule(leftSinglePressAction = StemAction.NEXT_TRACK),
+                "other.app" to StemAppRule(leftSinglePressAction = StemAction.PREVIOUS_TRACK)))
+        val owner = StemGestureSession<Any>()
+        owner.updateContext(socket, 1, reader, settings, write)
+        owner.configure(socket, 1, settings, write)
+        assertEquals(StemAction.NEXT_TRACK, owner.action(socket, 1, StemPressType.SINGLE_PRESS, StemPressBud.LEFT, "reader.app"))
+        assertNull(owner.action(socket, 1, StemPressType.SINGLE_PRESS, StemPressBud.LEFT, "other.app"))
+        owner.updateContext(socket, 1, reader.copy(foregroundAppPackage = "other.app"), settings, write)
+        assertEquals(listOf(7), writes)
+        assertNull(owner.action(socket, 1, StemPressType.SINGLE_PRESS, StemPressBud.LEFT, "reader.app"))
+        assertEquals(StemAction.PREVIOUS_TRACK, owner.action(socket, 1, StemPressType.SINGLE_PRESS, StemPressBud.LEFT, "other.app"))
+    }
+
+    @Test fun retiringInsideButtonWriteCannotPublishAnOldPolicyOverTheReplacement() {
+        val replacement = Any()
+        lateinit var owner: StemGestureSession<Any>
+        owner = StemGestureSession(writeButtonSend = { _, _, enabled ->
+            if (enabled) {
+                owner.retire(socket)
+                owner.updateContext(replacement, 2, local, choice, write)
+                assertTrue(owner.configure(replacement, 2, choice, write))
+            }
+            true
+        })
+        owner.updateContext(socket, 1, reader, scrolling, write)
+        assertFalse(owner.configure(socket, 1, scrolling, write))
+        assertEquals(15, owner.state.requestedMask)
+        assertEquals(false, owner.state.requestedButtonSend)
+        assertNull(owner.action(socket, 1, StemPressType.SWIPE_UP, StemPressBud.LEFT))
+        assertEquals(StemAction.DO_NOTHING, owner.action(replacement, 2, StemPressType.SINGLE_PRESS, StemPressBud.LEFT))
+    }
+
+    @Test fun unsupportedScrollingRemainsInertWithoutTouchingButtonSendOrBreakingClicks() {
+        val owner = StemGestureSession<Any>(writeButtonSend = { _, _, _ -> error("Unsupported Button Send write") },
+            supportsScrolling = { false })
+        owner.updateContext(socket, 1, reader, scrolling, write)
+        assertTrue(owner.configure(socket, 1, scrolling, write))
+        assertEquals(listOf(15), writes)
+        assertFalse(owner.state.scrollingActive)
+        assertNull(owner.state.requestedButtonSend)
+        assertFalse(owner.needsButtonSendCleanup(socket))
+        assertEquals(StemAction.DO_NOTHING, owner.action(socket, 1, StemPressType.SINGLE_PRESS, StemPressBud.LEFT))
+    }
+
+    @Test fun aFailedReconnectBaselineMustSucceedBeforeAnyPolicyWrite() {
+        val requests = mutableListOf<Pair<Int, Int>>()
+        var fail = true
+        val owner = StemGestureSession<Any>(writeButtonSend = { _, _, enabled ->
+            requests += 5 to if (enabled) 1 else 0
+            !fail
+        })
+        val mask: (Int) -> Boolean = { requests += 0x39 to it; true }
+        owner.updateContext(socket, 1, reader, scrolling, mask)
+        assertFalse(owner.configure(socket, 1, scrolling, mask))
+        assertEquals(listOf(5 to 0), requests)
+        assertNull(owner.state.requestedMask)
+        assertNull(owner.state.requestedButtonSend)
+        assertNull(owner.action(socket, 1, StemPressType.SWIPE_UP, StemPressBud.LEFT))
+        fail = false
+        assertTrue(owner.updateContext(socket, 1, reader, scrolling, mask))
+        assertEquals(listOf(5 to 0, 5 to 0, 0x39 to 0, 5 to 1), requests)
+        assertTrue(owner.state.scrollingActive)
     }
 }

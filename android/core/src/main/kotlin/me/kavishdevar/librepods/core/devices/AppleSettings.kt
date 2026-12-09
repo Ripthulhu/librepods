@@ -4,6 +4,7 @@ import androidx.annotation.IntRange
 import kotlinx.serialization.Serializable
 import me.kavishdevar.librepods.core.data.StemAction
 import me.kavishdevar.librepods.core.data.StemCameraAction
+import me.kavishdevar.librepods.core.data.StemSwipeAction
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -65,4 +66,7 @@ data class AppleSettings(
 
     val hrmAlertEnabled: Boolean = false,
     @IntRange(from = 120, to = 200) val hrmAlertThreshold: Int = 150,
+
+    val stemAppRules: Map<String, StemAppRule> = emptyMap(),
+    val stemSwipeAction: StemSwipeAction = StemSwipeAction.VOLUME,
 ): DeviceSettings
