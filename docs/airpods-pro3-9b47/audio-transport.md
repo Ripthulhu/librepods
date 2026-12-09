@@ -1,0 +1,298 @@
+# Audio telemetry: the 9B47 MTIC route to the host
+
+The installed AirPods Pro 3 / **9B47** audio-quality exporter packages decoder
+histograms as a **MTIC telemetry asset over UARP**. The supplied **iOS 27.0.1 /
+24A446** `bluetoothd` carries UARP bidirectionally over **AACP opcode `0x4f`**
+and forwards it across an XPC boundary. The existing **Tahoe 25G342** capture
+contains **18 complete MTIC transfers on the normal paired AACP connection**.
+
+The particular audio-quality record is **native metric `0x11`, version `1`**,
+combined metadata **`0x00110001`**, with a **451-byte payload**. That record is
+**absent from the supplied capture**. The firmware producer, phone transport
+and actual Mac MTIC exchange are established separately; successful delivery
+of the audio-quality record on Android remains to be demonstrated.
+
+This reference records the **9 December 2026** transport follow-up. It extends
+[audio runtime](audio-runtime.md) and supplies an implementation target without
+changing the app, building an APK, sending diagnostic commands or measuring new
+audio behavior. The [evidence bundle](evidence/audio-transport/README.md)
+contains pinned inputs, bounded code, sanitized transfer receipts and offline
+verifiers. Original binaries, full telemetry payloads and private captures are
+not published.
+
+## 1. The route and its evidence boundaries
+
+| Stage | Established evidence | Remaining boundary |
+| --- | --- | --- |
+| DSP to quality snapshot | SBD1 downlink properties reach the RKOF collector; four PLC and four GAP bins are copied | Collection modes 4/5 take separate branches; scalar counters are not copied by this callback |
+| Quality snapshot to asset | The installed provider uses native ID `0x11`/version `1`; scheduler and UARP read callback define a 451-byte MTIC payload | Report timing and all runtime eligibility conditions are not fully mapped |
+| Earbud to Apple host | Existing Mac capture has 18 complete MTIC transfers over AACP `0x4f` | None has native type `0x00110001` |
+| iPhone transport | iOS `bluetoothd` receives and sends `0x4f`, bridging UARP bytes to XPC | The MTIC decoder beyond that XPC boundary is not traced |
+| LibrePods reuse | Current `FirmwareUpdateSession` and `CaseMtic` already consume MTIC assets for battery health | The app does not retain/decode this audio-quality record |
+
+The data path supported by those pieces is:
+
+```mermaid
+flowchart TD
+  A["DSP PLC and GAP histograms"] --> B["RKOF audio-quality snapshot"]
+  B --> C["Native 0x11 / version 1 MTIC asset"]
+  C --> D["UARP over AACP 0x4f"]
+  D --> E["iOS bluetoothd"]
+  E --> F["UARPDataOverAACP XPC event"]
+```
+
+The diagram combines static producer/host evidence with captured transport.
+It does not represent a newly captured end-to-end audio-quality report.
+
+## 2. A concrete decoder target
+
+SBD1 proxies `0x1b3` and `0x1b4` forward to decoder properties `0x262` and
+`0x263`. RKOF collector `0x135cec` reads eight bytes from each in its `dwn0`
+branch. Callback `0x10a8bc` copies those two four-bin arrays into a 72-byte
+native audio-quality snapshot. Its request and completion are internal events,
+not commands an Android app can send directly.
+
+Provider `0xe00c8` copies that snapshot into an intermediate report. The
+installed adapter `0xe00be` removes 29 bytes of intermediate prefix and submits
+a **370-byte body**, using its own registered native ID `0x11`. Parent logger
+`0xd1f3c` supplies version 1 and creates a 461-byte queued native entry. The
+UARP asset reader `0xd4a1c` returns bytes starting ten bytes into that entry:
+
+```text
+MTIC payload length = 370-byte body + 91-byte native prefix - 10 skipped bytes
+                    = 451 bytes
+Quality body offset = 91 - 10 = 81 = 0x51
+```
+
+The MTIC metadata TLV `0x20158201` carries combined type/version as big-endian
+bytes **`00 11 00 01`**. The native histogram values themselves are
+**little-endian unsigned 16-bit integers**. Container and payload endianness
+must be handled separately.
+
+| Field | Offset within the decoded 451-byte payload | Representation |
+| --- | --- | --- |
+| Native quality body | `+0x51` | Start of the 370-byte body |
+| PLC bins 0–3 | `+0x55`, `+0x57`, `+0x59`, `+0x5b` | Four `uint16le` values |
+| Following PLC structure slot | `+0x5d` | Not populated by the traced DSP histogram copy |
+| GAP bins 0–3 | `+0x5f`, `+0x61`, `+0x63`, `+0x65` | Four `uint16le` values |
+| Following GAP structure slot | `+0x67` | Not populated by the traced DSP histogram copy |
+
+These are offsets into **one descriptor's decoded payload**. They are not
+offsets into a Bluetooth packet, the UARP range-response body or the complete
+SuperBinary asset. Require the firmware/model scope, MTIC tag, native type,
+version and payload length together before decoding.
+
+The collector also reads scalar PLC/GAP counters, but the callback above does
+not copy them. This proves export of the histograms, not of those scalar
+counters. The adjacent fifth slots must remain unassigned; their appearance in
+an older host schema is insufficient to identify their meaning or every writer.
+
+The [previous decoder analysis](audio-runtime.md#plc-histogram-bucket-3-is-ambiguous-without-its-input)
+still governs interpretation: bins represent run lengths `1`, `2–3`, `4–7`,
+and `0 or 8+`. The GAP path excludes zero; the PLC path can reach the last bin
+with zero attempts. The words saturate, and the traced local `prme → runn`
+transition resets the statistics. These are not simple counts of lost Bluetooth
+packets, and a future UI should not turn them into a loss percentage without a denominator
+and a proven collection interval.
+
+The assembler accepts event halfword `0x4153` and subtype byte `0x15` or `0x17`.
+Their semantic names and emission cadence remain unproven. Do not equate them
+with every pause, stream stop or disconnect.
+
+**Proof:** [DSP-to-MTIC findings](evidence/audio-transport/dsp-route/FINDINGS.md),
+[bounded code](evidence/audio-transport/dsp-route/bounded-proof.txt),
+[layout receipt](evidence/audio-transport/dsp-route/verification.json).
+
+## 3. How the host actually fetches an MTIC asset
+
+The capture establishes L2CAP PSM **`0x1001`** for the paired AACP channel.
+Its CIDs are negotiated session-local values, not constants for a new client.
+The AACP envelope contains type 4, service 4, little-endian opcode `0x4f`,
+a little-endian UARP byte length, then the opaque UARP message.
+
+Inside that envelope, the UARP header has big-endian 16-bit type, body length
+and sequence fields. Downstream type `0x1b` adds a big-endian endpoint number
+and another complete UARP message. The observed exchange is:
+
+| UARP type | Direction | Captured operation |
+| --- | --- | --- |
+| `0x05` | Accessory to host | Offer a MTIC asset, including asset ID, version, byte size and number of parts |
+| `0x0d` | Host to accessory | Echo/accept the offered asset |
+| `0x06` | Host to accessory | Read an asset range by ID, byte offset and requested length |
+| `0x07` | Accessory to host | Return status, matching range information and bytes |
+| `0x09` | Host to accessory | Complete the asset, result 1 |
+| `0x0f` | Accessory to host | Acknowledge completion, result 1 |
+
+This is an asset transfer. The host pulls ranges after an accessory offer; the
+capture does not establish a command that requests a fresh PLC measurement.
+
+The reconstructed files use a 44-byte SuperBinary header and 40-byte payload
+descriptors. Each observed descriptor has model/type metadata followed by its
+native payload. The verifier checks all lengths, descriptor bounds, section
+overlaps, matching requests, complete coverage and completion exchanges.
+
+### Captured inventory
+
+There are **12 root-endpoint assets and six through downstream endpoint 2**,
+with **74 range responses** covering all **5,127 asset bytes**. Every asset has
+one MTIC payload with model metadata `A3064`. No physical side is inferred from
+endpoint 2 alone.
+
+| Native event type | Native payload bytes | Count |
+| --- | ---: | ---: |
+| `0x00010000` | 595 | 2 |
+| `0x00140000` | 141 | 2 |
+| `0x00160000` | 90 | 1 |
+| `0x00170000` | 111 | 11 |
+| `0x001e0000` | 191 | 2 |
+| **Target `0x00110001`** | **451** | **0** |
+
+The root endpoint's first asset is offered in frame 3222, accepted in 3340,
+completed by the host in 3484 and acknowledged in 3500. These are frames from
+the existing supplied Mac recording. They establish real transport behavior,
+not iPhone runtime behavior or delivery of the missing audio row.
+
+The same capture has no controller-tunnel selectors `8/16`, legacy analytics
+selector `0x400`, or AACP opcode `0x50` on the established type-4/service-4
+channel. Its normal WX traffic uses another selector entirely.
+
+**Proof:** [capture findings](evidence/audio-transport/capture/FINDINGS.md),
+[per-asset/range receipt](evidence/audio-transport/capture/mtic-evidence.json),
+[metadata-only reproducer](evidence/audio-transport/capture/verify_mtic.py).
+
+## 4. The compiled iPhone bridge
+
+The iOS AACP receive switch passes opcode `0x4f` data through its registered
+callback, a queued receive event and a device-UUID lookup. The concrete bridge
+then sends XPC event **`UARPDataOverAACP`**, with fields **`kUARPDeviceUUID`** and
+**`kUARPData`**. The reverse XPC handler consumes those fields and calls the
+AACP `0x4f` serializer. This is a bidirectional transport, not merely a logger
+string that happens to mention UARP.
+
+The bridge is connected to the endpoint named `com.apple.BTServer.le`; reverse
+path errors refer to BTLEServer. That endpoint name does not make this outer
+transport BLE GATT: the observed outer transport is the paired AACP L2CAP
+channel. The process which interprets MTIC beyond the XPC boundary remains
+outside this trace.
+
+The iOS transport-support predicate requires the OS feature
+`BluetoothFeatures/AACPTransportForUARP` and a device-object validity/bit test:
+byte `+0x4ed == 1`, then bit 3 of byte `+0x50e`. These are **object offsets**.
+The wire field that populates them was not traced, so they are not documented
+as a DID packet offset or a new advertised capability bit. The predicate is
+shown gating the transport-change notification; this trace does not establish
+that it guards every individual send or receive operation.
+
+This evidence comes from an iOS binary. It does not depend on assuming that
+the Intel Mac capture exposes every Apple-silicon feature.
+
+**Proof:** [iOS host findings](evidence/audio-transport/host-route/FINDINGS.md)
+and [bounded bridge instructions](evidence/audio-transport/host-route/bounded-proof.txt).
+
+## 5. Runtime eligibility and older logging controls
+
+The audio provider's eligibility callback reads global RAM byte `0x2000b393`.
+Its initialized value is one, but a peer-property update can replace it. The
+traced predicate accepts these exact pairs:
+
+| Peer-structure source byte | Vendor halfword | Result |
+| ---: | ---: | ---: |
+| 1 | `0x004c` | 1 |
+| 2 | `0x05ac` | 1 |
+| Other combinations | Other values | 0 |
+
+An existing positive classification cached in the peer record bypasses that
+re-evaluation. The predicate is an **Apple-pattern peer-vendor test**. The
+numeric tests and flow to the provider gate are proved; the complete remote
+Device-ID/SDP parser chain, cache reset and multipoint ownership are not.
+Consequently, a host-profile label, negotiated AACP feature mask or successful
+battery-health transfer alone does not establish eligibility for this audio
+provider. The live value under the user's Android connection is unknown.
+
+### The legacy audio logger is a different representation
+
+iOS also retains a parser for AACP `0x17`, selector `0x400`, record type 4,
+subtype `0x1e`. It names PLC, GAP, malformed-packet and overwait histograms,
+with five unsigned halfwords in each host structure. The intermediate 9B47
+assembly buffer has matching PLC/GAP offsets, which makes this a useful
+cross-check. However, the installed adapter discards the old subtype argument,
+removes the prefix and selects native metric `0x11` for MTIC. The legacy layout
+does not define the current asset payload.
+
+Normal legacy log controls use selector **`0x200`** and a six-byte body
+`[command, device, module, submodule, type, level]`. Command 8 is named
+**Enable Limited Logging**, and command 9 **Disable Limited Logging**.
+Firmware confirms that command 8, when its production-related predicate
+permits this path, enters state 2 and writes **`log_stat`**; command 9 clears
+state 2 to 0. The selector dispatcher also treats body byte-4 values 5 and 8
+specially, so the command number alone is not a universal six-byte activation
+packet. Initialization reads the setting back.
+Lifecycle cleanup depends on additional conditions and an owner identity.
+These controls must not be presented as automatically temporary subscriptions.
+
+No causal link proves that command 8 activates the current MTIC audio metric.
+Likewise, control ID `0x09`, sometimes named Debug Get Data, reaches the default
+return path in the installed 9B47 handler. No tested “enable audio stats”
+packet follows from either name.
+
+**Proof:** [peer gate and logging state](evidence/audio-transport/normal-subscription/FINDINGS.md),
+[host logging parser and command names](evidence/audio-transport/host-route/FINDINGS.md).
+
+## 6. Controller diagnostics and PERF_STATS remain separate
+
+The compiled firmware has a bidirectional controller-command tunnel in AACP
+`0x17`, accepting selectors **8 or 16** and responding on selector **8**. Those
+values differ from RemoteHID `0x800` and WX `0x100000`. The tunnel can represent
+the internal controller statistics commands already identified as vendor HCI
+`0xfe09` and `0xfe0b`, and their successful responses can be serialized back
+onto the AACP connection.
+
+A production-related predicate runs before request parsing and blocks the
+tunnel when nonzero. Its value on the user's retail buds is unobserved, and
+no override or request was attempted. This establishes a compiled bridge,
+not an ordinary retail-phone statistics API. The commands retain their
+[consuming read semantics](audio-runtime.md#4-controller-statistics-reads-can-clear-or-consume-state).
+
+The phone's AACP **`0x50` / PERF_STATS** receiver instead decodes connection,
+boot, A2DP setup and SCO setup records. Their payload sizes are 9, 11, 8 and
+8 bytes respectively. They are not the decoder PLC histograms; timing units
+and a request which triggers them were not established. The prior 9B47 incoming
+default case still rules out calling a bare `0x50` request a proven getter.
+
+**Proof:** [controller tunnel](evidence/audio-transport/controller-route/FINDINGS.md)
+and [phone PERF_STATS decoder](evidence/audio-transport/host-route/FINDINGS.md).
+
+## 7. Implementation direction
+
+The fork already has the transport work needed to begin observation:
+
+- [`FirmwareUpdateSession.kt`](../../android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/FirmwareUpdateSession.kt)
+  handles MTIC offers, root/downstream UARP messages, range requests and transfer
+  completion during a normal paired session.
+- [`CaseMtic.kt`](../../android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/CaseMtic.kt)
+  validates the SuperBinary structure and consumes its sections.
+- [`MticBatteryHealth.kt`](../../android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/MticBatteryHealth.kt)
+  selects known battery layouts. Unknown layouts are traversed without retaining
+  their native payload as a new diagnostic record.
+
+Those observations refer to repository base commit `150717eda6f5e29bbfdaef02c5042b67518174be`.
+The existing [paired MTIC contract](../../android/PROTOCOL.md) describes the
+battery-health behavior. The present contribution changes none of that code.
+
+A useful next implementation is a bounded diagnostic sink attached to the
+existing MTIC reader: retain descriptor/model/native type/version/length,
+connection generation, offer/completion times and the complete privately
+exportable payload. Recognize `0x00110001` only with the verified 451-byte
+layout; preserve unknown records without guessing names. Keep the existing
+asset-size, range, generation and lifecycle checks.
+
+The first device experiment should establish **whether the audio row appears
+and under what connection/stream conditions**. Correlate any received row with
+stream transitions and the decoder's reset semantics before treating multiple
+reports as deltas. A missing row does not imply zero PLC or zero gaps. The
+native producer's peer gate and trigger condition are the next focused RE
+targets if passive collection produces only other MTIC records.
+
+This gives a concrete path toward receiver-side evidence during long listening
+sessions. It does not yet establish a continuous jitter feed, a measured audio
+latency, or a new crackle fix.

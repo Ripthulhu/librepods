@@ -1,0 +1,1639 @@
+{
+  "capture_sha256": "7399ceda2b62d7224ffdc2462bd5534d1ec84afe05d5297aaa9909ec787123d2",
+  "capture_bytes": 3337232,
+  "capture_provenance": "Supplied Tahoe 26.7.3 / 25G342 and AirPods Pro 3 / 9B47 session; not an iPhone capture",
+  "packet_numbering": "Packaged pcapng frame numbers",
+  "l2cap": {
+    "psm": "0x1001",
+    "host_cid": "0x080a",
+    "remote_cid": "0x0e0a",
+    "request_frame": 2519,
+    "successful_response_frame": 2560,
+    "cids_are_session_local": true
+  },
+  "transport": "AACP opcode 0x4f; UARP MTIC SuperBinary assets",
+  "all_passed": true,
+  "complete_assets": 18,
+  "assets_per_endpoint": {
+    "0": 12,
+    "2": 6
+  },
+  "asset_bytes_reconstructed": 5127,
+  "range_responses": 74,
+  "event_inventory": [
+    {
+      "native_event_type": "0x00010000",
+      "payload_bytes": 595,
+      "count": 2
+    },
+    {
+      "native_event_type": "0x00140000",
+      "payload_bytes": 141,
+      "count": 2
+    },
+    {
+      "native_event_type": "0x00160000",
+      "payload_bytes": 90,
+      "count": 1
+    },
+    {
+      "native_event_type": "0x00170000",
+      "payload_bytes": 111,
+      "count": 11
+    },
+    {
+      "native_event_type": "0x001e0000",
+      "payload_bytes": 191,
+      "count": 2
+    }
+  ],
+  "target_audio_event": "0x00110001",
+  "target_audio_event_count": 0,
+  "uarp_message_counts": [
+    {
+      "direction": "in",
+      "endpoint": 0,
+      "type": "0x00",
+      "count": 1
+    },
+    {
+      "direction": "in",
+      "endpoint": 0,
+      "type": "0x02",
+      "count": 1
+    },
+    {
+      "direction": "in",
+      "endpoint": 0,
+      "type": "0x04",
+      "count": 7
+    },
+    {
+      "direction": "in",
+      "endpoint": 0,
+      "type": "0x05",
+      "count": 14
+    },
+    {
+      "direction": "in",
+      "endpoint": 0,
+      "type": "0x06",
+      "count": 4
+    },
+    {
+      "direction": "in",
+      "endpoint": 0,
+      "type": "0x07",
+      "count": 58
+    },
+    {
+      "direction": "in",
+      "endpoint": 0,
+      "type": "0x09",
+      "count": 1
+    },
+    {
+      "direction": "in",
+      "endpoint": 0,
+      "type": "0x0d",
+      "count": 1
+    },
+    {
+      "direction": "in",
+      "endpoint": 0,
+      "type": "0x0f",
+      "count": 14
+    },
+    {
+      "direction": "in",
+      "endpoint": 0,
+      "type": "0x12",
+      "count": 2
+    },
+    {
+      "direction": "in",
+      "endpoint": 0,
+      "type": "0x17",
+      "count": 1
+    },
+    {
+      "direction": "in",
+      "endpoint": 0,
+      "type": "0xffff",
+      "count": 2
+    },
+    {
+      "direction": "in",
+      "endpoint": 2,
+      "type": "0x00",
+      "count": 1
+    },
+    {
+      "direction": "in",
+      "endpoint": 2,
+      "type": "0x02",
+      "count": 1
+    },
+    {
+      "direction": "in",
+      "endpoint": 2,
+      "type": "0x04",
+      "count": 7
+    },
+    {
+      "direction": "in",
+      "endpoint": 2,
+      "type": "0x05",
+      "count": 6
+    },
+    {
+      "direction": "in",
+      "endpoint": 2,
+      "type": "0x07",
+      "count": 24
+    },
+    {
+      "direction": "in",
+      "endpoint": 2,
+      "type": "0x0f",
+      "count": 6
+    },
+    {
+      "direction": "in",
+      "endpoint": 2,
+      "type": "0xffff",
+      "count": 2
+    },
+    {
+      "direction": "out",
+      "endpoint": 0,
+      "type": "0x00",
+      "count": 1
+    },
+    {
+      "direction": "out",
+      "endpoint": 0,
+      "type": "0x01",
+      "count": 1
+    },
+    {
+      "direction": "out",
+      "endpoint": 0,
+      "type": "0x03",
+      "count": 7
+    },
+    {
+      "direction": "out",
+      "endpoint": 0,
+      "type": "0x05",
+      "count": 1
+    },
+    {
+      "direction": "out",
+      "endpoint": 0,
+      "type": "0x06",
+      "count": 58
+    },
+    {
+      "direction": "out",
+      "endpoint": 0,
+      "type": "0x07",
+      "count": 4
+    },
+    {
+      "direction": "out",
+      "endpoint": 0,
+      "type": "0x09",
+      "count": 14
+    },
+    {
+      "direction": "out",
+      "endpoint": 0,
+      "type": "0x0d",
+      "count": 14
+    },
+    {
+      "direction": "out",
+      "endpoint": 0,
+      "type": "0x0f",
+      "count": 1
+    },
+    {
+      "direction": "out",
+      "endpoint": 0,
+      "type": "0x11",
+      "count": 2
+    },
+    {
+      "direction": "out",
+      "endpoint": 0,
+      "type": "0x18",
+      "count": 1
+    },
+    {
+      "direction": "out",
+      "endpoint": 0,
+      "type": "0xffff",
+      "count": 2
+    },
+    {
+      "direction": "out",
+      "endpoint": 2,
+      "type": "0x00",
+      "count": 1
+    },
+    {
+      "direction": "out",
+      "endpoint": 2,
+      "type": "0x01",
+      "count": 1
+    },
+    {
+      "direction": "out",
+      "endpoint": 2,
+      "type": "0x03",
+      "count": 7
+    },
+    {
+      "direction": "out",
+      "endpoint": 2,
+      "type": "0x06",
+      "count": 24
+    },
+    {
+      "direction": "out",
+      "endpoint": 2,
+      "type": "0x09",
+      "count": 6
+    },
+    {
+      "direction": "out",
+      "endpoint": 2,
+      "type": "0x0d",
+      "count": 6
+    },
+    {
+      "direction": "out",
+      "endpoint": 2,
+      "type": "0xffff",
+      "count": 2
+    }
+  ],
+  "assets": [
+    {
+      "endpoint": 0,
+      "asset_id": 1,
+      "asset_bytes": 300,
+      "covered_bytes": 300,
+      "parts": 1,
+      "offer_frames": [
+        3222
+      ],
+      "acceptance_frames": [
+        3340
+      ],
+      "ranges": [
+        {
+          "request_frame": 3342,
+          "response_frame": 3380,
+          "response_end_frame": 3380,
+          "offset": 0,
+          "requested_bytes": 44,
+          "returned_bytes": 44
+        },
+        {
+          "request_frame": 3398,
+          "response_frame": 3418,
+          "response_end_frame": 3418,
+          "offset": 44,
+          "requested_bytes": 40,
+          "returned_bytes": 40
+        },
+        {
+          "request_frame": 3426,
+          "response_frame": 3450,
+          "response_end_frame": 3450,
+          "offset": 84,
+          "requested_bytes": 25,
+          "returned_bytes": 25
+        },
+        {
+          "request_frame": 3454,
+          "response_frame": 3472,
+          "response_end_frame": 3472,
+          "offset": 109,
+          "requested_bytes": 191,
+          "returned_bytes": 191
+        }
+      ],
+      "completion": [
+        {
+          "frame": 3484,
+          "uarp_type": "0x09",
+          "direction": "out",
+          "status": 1
+        },
+        {
+          "frame": 3500,
+          "uarp_type": "0x0f",
+          "direction": "in",
+          "status": 1
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "tag": "MTIC",
+          "model": "A3064",
+          "metadata_offset": 84,
+          "metadata_bytes": 25,
+          "payload_offset": 109,
+          "payload_bytes": 191,
+          "native_event_type": "0x001e0000",
+          "payload_sha256": "0ccda03778863766a4ab892eaf6d17eca76663425902dedca27112b106b752b5"
+        }
+      ]
+    },
+    {
+      "endpoint": 0,
+      "asset_id": 4,
+      "asset_bytes": 250,
+      "covered_bytes": 250,
+      "parts": 1,
+      "offer_frames": [
+        3516
+      ],
+      "acceptance_frames": [
+        3524
+      ],
+      "ranges": [
+        {
+          "request_frame": 3526,
+          "response_frame": 3535,
+          "response_end_frame": 3535,
+          "offset": 0,
+          "requested_bytes": 44,
+          "returned_bytes": 44
+        },
+        {
+          "request_frame": 3544,
+          "response_frame": 3563,
+          "response_end_frame": 3563,
+          "offset": 44,
+          "requested_bytes": 40,
+          "returned_bytes": 40
+        },
+        {
+          "request_frame": 3582,
+          "response_frame": 3596,
+          "response_end_frame": 3596,
+          "offset": 84,
+          "requested_bytes": 25,
+          "returned_bytes": 25
+        },
+        {
+          "request_frame": 3600,
+          "response_frame": 3608,
+          "response_end_frame": 3608,
+          "offset": 109,
+          "requested_bytes": 141,
+          "returned_bytes": 141
+        }
+      ],
+      "completion": [
+        {
+          "frame": 3616,
+          "uarp_type": "0x09",
+          "direction": "out",
+          "status": 1
+        },
+        {
+          "frame": 3635,
+          "uarp_type": "0x0f",
+          "direction": "in",
+          "status": 1
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "tag": "MTIC",
+          "model": "A3064",
+          "metadata_offset": 84,
+          "metadata_bytes": 25,
+          "payload_offset": 109,
+          "payload_bytes": 141,
+          "native_event_type": "0x00140000",
+          "payload_sha256": "ed2b310b28426b10da9f50c7e0eec2385a736069e7e7e02fc518942bf184d304"
+        }
+      ]
+    },
+    {
+      "endpoint": 2,
+      "asset_id": 1,
+      "asset_bytes": 300,
+      "covered_bytes": 300,
+      "parts": 1,
+      "offer_frames": [
+        3553
+      ],
+      "acceptance_frames": [
+        3760
+      ],
+      "ranges": [
+        {
+          "request_frame": 3762,
+          "response_frame": 3776,
+          "response_end_frame": 3776,
+          "offset": 0,
+          "requested_bytes": 44,
+          "returned_bytes": 44
+        },
+        {
+          "request_frame": 3778,
+          "response_frame": 3792,
+          "response_end_frame": 3792,
+          "offset": 44,
+          "requested_bytes": 40,
+          "returned_bytes": 40
+        },
+        {
+          "request_frame": 3794,
+          "response_frame": 3814,
+          "response_end_frame": 3814,
+          "offset": 84,
+          "requested_bytes": 25,
+          "returned_bytes": 25
+        },
+        {
+          "request_frame": 3816,
+          "response_frame": 3832,
+          "response_end_frame": 3832,
+          "offset": 109,
+          "requested_bytes": 191,
+          "returned_bytes": 191
+        }
+      ],
+      "completion": [
+        {
+          "frame": 3834,
+          "uarp_type": "0x09",
+          "direction": "out",
+          "status": 1
+        },
+        {
+          "frame": 3846,
+          "uarp_type": "0x0f",
+          "direction": "in",
+          "status": 1
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "tag": "MTIC",
+          "model": "A3064",
+          "metadata_offset": 84,
+          "metadata_bytes": 25,
+          "payload_offset": 109,
+          "payload_bytes": 191,
+          "native_event_type": "0x001e0000",
+          "payload_sha256": "36aab0c1c6e7a225f78e3353ae04f6ad34a88243bc3965962c915d0b7f84d8dc"
+        }
+      ]
+    },
+    {
+      "endpoint": 0,
+      "asset_id": 5,
+      "asset_bytes": 704,
+      "covered_bytes": 704,
+      "parts": 1,
+      "offer_frames": [
+        3637
+      ],
+      "acceptance_frames": [
+        3644
+      ],
+      "ranges": [
+        {
+          "request_frame": 3646,
+          "response_frame": 3656,
+          "response_end_frame": 3656,
+          "offset": 0,
+          "requested_bytes": 44,
+          "returned_bytes": 44
+        },
+        {
+          "request_frame": 3658,
+          "response_frame": 3668,
+          "response_end_frame": 3668,
+          "offset": 44,
+          "requested_bytes": 40,
+          "returned_bytes": 40
+        },
+        {
+          "request_frame": 3672,
+          "response_frame": 3680,
+          "response_end_frame": 3680,
+          "offset": 84,
+          "requested_bytes": 25,
+          "returned_bytes": 25
+        },
+        {
+          "request_frame": 3682,
+          "response_frame": 3690,
+          "response_end_frame": 3692,
+          "offset": 109,
+          "requested_bytes": 595,
+          "returned_bytes": 475
+        },
+        {
+          "request_frame": 3694,
+          "response_frame": 3704,
+          "response_end_frame": 3704,
+          "offset": 584,
+          "requested_bytes": 120,
+          "returned_bytes": 120
+        }
+      ],
+      "completion": [
+        {
+          "frame": 3706,
+          "uarp_type": "0x09",
+          "direction": "out",
+          "status": 1
+        },
+        {
+          "frame": 3718,
+          "uarp_type": "0x0f",
+          "direction": "in",
+          "status": 1
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "tag": "MTIC",
+          "model": "A3064",
+          "metadata_offset": 84,
+          "metadata_bytes": 25,
+          "payload_offset": 109,
+          "payload_bytes": 595,
+          "native_event_type": "0x00010000",
+          "payload_sha256": "37a27b7ff036c919cb2e02640ae8dda5111d7b98cba5c27c5feddaf0052c0f13"
+        }
+      ]
+    },
+    {
+      "endpoint": 2,
+      "asset_id": 2,
+      "asset_bytes": 250,
+      "covered_bytes": 250,
+      "parts": 1,
+      "offer_frames": [
+        3848
+      ],
+      "acceptance_frames": [
+        3850
+      ],
+      "ranges": [
+        {
+          "request_frame": 3852,
+          "response_frame": 3864,
+          "response_end_frame": 3864,
+          "offset": 0,
+          "requested_bytes": 44,
+          "returned_bytes": 44
+        },
+        {
+          "request_frame": 3866,
+          "response_frame": 3880,
+          "response_end_frame": 3880,
+          "offset": 44,
+          "requested_bytes": 40,
+          "returned_bytes": 40
+        },
+        {
+          "request_frame": 3882,
+          "response_frame": 3890,
+          "response_end_frame": 3890,
+          "offset": 84,
+          "requested_bytes": 25,
+          "returned_bytes": 25
+        },
+        {
+          "request_frame": 3892,
+          "response_frame": 3904,
+          "response_end_frame": 3904,
+          "offset": 109,
+          "requested_bytes": 141,
+          "returned_bytes": 141
+        }
+      ],
+      "completion": [
+        {
+          "frame": 3908,
+          "uarp_type": "0x09",
+          "direction": "out",
+          "status": 1
+        },
+        {
+          "frame": 3922,
+          "uarp_type": "0x0f",
+          "direction": "in",
+          "status": 1
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "tag": "MTIC",
+          "model": "A3064",
+          "metadata_offset": 84,
+          "metadata_bytes": 25,
+          "payload_offset": 109,
+          "payload_bytes": 141,
+          "native_event_type": "0x00140000",
+          "payload_sha256": "4bf8c5f692e365484554606f39aeb99735bd652b79302fd568fd6e68629a13ad"
+        }
+      ]
+    },
+    {
+      "endpoint": 0,
+      "asset_id": 6,
+      "asset_bytes": 220,
+      "covered_bytes": 220,
+      "parts": 1,
+      "offer_frames": [
+        4206
+      ],
+      "acceptance_frames": [
+        4208
+      ],
+      "ranges": [
+        {
+          "request_frame": 4210,
+          "response_frame": 4216,
+          "response_end_frame": 4216,
+          "offset": 0,
+          "requested_bytes": 44,
+          "returned_bytes": 44
+        },
+        {
+          "request_frame": 4218,
+          "response_frame": 4222,
+          "response_end_frame": 4222,
+          "offset": 44,
+          "requested_bytes": 40,
+          "returned_bytes": 40
+        },
+        {
+          "request_frame": 4224,
+          "response_frame": 4228,
+          "response_end_frame": 4228,
+          "offset": 84,
+          "requested_bytes": 25,
+          "returned_bytes": 25
+        },
+        {
+          "request_frame": 4230,
+          "response_frame": 4234,
+          "response_end_frame": 4234,
+          "offset": 109,
+          "requested_bytes": 111,
+          "returned_bytes": 111
+        }
+      ],
+      "completion": [
+        {
+          "frame": 4236,
+          "uarp_type": "0x09",
+          "direction": "out",
+          "status": 1
+        },
+        {
+          "frame": 4240,
+          "uarp_type": "0x0f",
+          "direction": "in",
+          "status": 1
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "tag": "MTIC",
+          "model": "A3064",
+          "metadata_offset": 84,
+          "metadata_bytes": 25,
+          "payload_offset": 109,
+          "payload_bytes": 111,
+          "native_event_type": "0x00170000",
+          "payload_sha256": "8afbd6f815aa0b2ecf574f83f1f5f94918aa446270f16e78aec722e4244f71e7"
+        }
+      ]
+    },
+    {
+      "endpoint": 0,
+      "asset_id": 7,
+      "asset_bytes": 220,
+      "covered_bytes": 220,
+      "parts": 1,
+      "offer_frames": [
+        4242
+      ],
+      "acceptance_frames": [
+        4244
+      ],
+      "ranges": [
+        {
+          "request_frame": 4246,
+          "response_frame": 4252,
+          "response_end_frame": 4252,
+          "offset": 0,
+          "requested_bytes": 44,
+          "returned_bytes": 44
+        },
+        {
+          "request_frame": 4254,
+          "response_frame": 4258,
+          "response_end_frame": 4258,
+          "offset": 44,
+          "requested_bytes": 40,
+          "returned_bytes": 40
+        },
+        {
+          "request_frame": 4260,
+          "response_frame": 4264,
+          "response_end_frame": 4264,
+          "offset": 84,
+          "requested_bytes": 25,
+          "returned_bytes": 25
+        },
+        {
+          "request_frame": 4266,
+          "response_frame": 4270,
+          "response_end_frame": 4270,
+          "offset": 109,
+          "requested_bytes": 111,
+          "returned_bytes": 111
+        }
+      ],
+      "completion": [
+        {
+          "frame": 4272,
+          "uarp_type": "0x09",
+          "direction": "out",
+          "status": 1
+        },
+        {
+          "frame": 4276,
+          "uarp_type": "0x0f",
+          "direction": "in",
+          "status": 1
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "tag": "MTIC",
+          "model": "A3064",
+          "metadata_offset": 84,
+          "metadata_bytes": 25,
+          "payload_offset": 109,
+          "payload_bytes": 111,
+          "native_event_type": "0x00170000",
+          "payload_sha256": "2231523bb9d5c0e454fff503bb09483ea73a9328f66217ae3cc412ad3fdea8b8"
+        }
+      ]
+    },
+    {
+      "endpoint": 0,
+      "asset_id": 8,
+      "asset_bytes": 220,
+      "covered_bytes": 220,
+      "parts": 1,
+      "offer_frames": [
+        4278
+      ],
+      "acceptance_frames": [
+        4280
+      ],
+      "ranges": [
+        {
+          "request_frame": 4282,
+          "response_frame": 4288,
+          "response_end_frame": 4288,
+          "offset": 0,
+          "requested_bytes": 44,
+          "returned_bytes": 44
+        },
+        {
+          "request_frame": 4290,
+          "response_frame": 4296,
+          "response_end_frame": 4296,
+          "offset": 44,
+          "requested_bytes": 40,
+          "returned_bytes": 40
+        },
+        {
+          "request_frame": 4298,
+          "response_frame": 4306,
+          "response_end_frame": 4306,
+          "offset": 84,
+          "requested_bytes": 25,
+          "returned_bytes": 25
+        },
+        {
+          "request_frame": 4308,
+          "response_frame": 4312,
+          "response_end_frame": 4312,
+          "offset": 109,
+          "requested_bytes": 111,
+          "returned_bytes": 111
+        }
+      ],
+      "completion": [
+        {
+          "frame": 4314,
+          "uarp_type": "0x09",
+          "direction": "out",
+          "status": 1
+        },
+        {
+          "frame": 4318,
+          "uarp_type": "0x0f",
+          "direction": "in",
+          "status": 1
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "tag": "MTIC",
+          "model": "A3064",
+          "metadata_offset": 84,
+          "metadata_bytes": 25,
+          "payload_offset": 109,
+          "payload_bytes": 111,
+          "native_event_type": "0x00170000",
+          "payload_sha256": "af047aff2b2c1b1d5ec2cf0018eb2770a368894622e7ebb14ab297473676a420"
+        }
+      ]
+    },
+    {
+      "endpoint": 0,
+      "asset_id": 9,
+      "asset_bytes": 220,
+      "covered_bytes": 220,
+      "parts": 1,
+      "offer_frames": [
+        4320
+      ],
+      "acceptance_frames": [
+        4322
+      ],
+      "ranges": [
+        {
+          "request_frame": 4324,
+          "response_frame": 4330,
+          "response_end_frame": 4330,
+          "offset": 0,
+          "requested_bytes": 44,
+          "returned_bytes": 44
+        },
+        {
+          "request_frame": 4332,
+          "response_frame": 4336,
+          "response_end_frame": 4336,
+          "offset": 44,
+          "requested_bytes": 40,
+          "returned_bytes": 40
+        },
+        {
+          "request_frame": 4338,
+          "response_frame": 4342,
+          "response_end_frame": 4342,
+          "offset": 84,
+          "requested_bytes": 25,
+          "returned_bytes": 25
+        },
+        {
+          "request_frame": 4344,
+          "response_frame": 4348,
+          "response_end_frame": 4348,
+          "offset": 109,
+          "requested_bytes": 111,
+          "returned_bytes": 111
+        }
+      ],
+      "completion": [
+        {
+          "frame": 4350,
+          "uarp_type": "0x09",
+          "direction": "out",
+          "status": 1
+        },
+        {
+          "frame": 4358,
+          "uarp_type": "0x0f",
+          "direction": "in",
+          "status": 1
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "tag": "MTIC",
+          "model": "A3064",
+          "metadata_offset": 84,
+          "metadata_bytes": 25,
+          "payload_offset": 109,
+          "payload_bytes": 111,
+          "native_event_type": "0x00170000",
+          "payload_sha256": "343eaead08e4b394074adebe9944cc09bdac451bc13e7a51dd955419189ba7ab"
+        }
+      ]
+    },
+    {
+      "endpoint": 0,
+      "asset_id": 10,
+      "asset_bytes": 220,
+      "covered_bytes": 220,
+      "parts": 1,
+      "offer_frames": [
+        4370
+      ],
+      "acceptance_frames": [
+        4372
+      ],
+      "ranges": [
+        {
+          "request_frame": 4374,
+          "response_frame": 4380,
+          "response_end_frame": 4380,
+          "offset": 0,
+          "requested_bytes": 44,
+          "returned_bytes": 44
+        },
+        {
+          "request_frame": 4382,
+          "response_frame": 4386,
+          "response_end_frame": 4386,
+          "offset": 44,
+          "requested_bytes": 40,
+          "returned_bytes": 40
+        },
+        {
+          "request_frame": 4388,
+          "response_frame": 4392,
+          "response_end_frame": 4392,
+          "offset": 84,
+          "requested_bytes": 25,
+          "returned_bytes": 25
+        },
+        {
+          "request_frame": 4394,
+          "response_frame": 4398,
+          "response_end_frame": 4398,
+          "offset": 109,
+          "requested_bytes": 111,
+          "returned_bytes": 111
+        }
+      ],
+      "completion": [
+        {
+          "frame": 4400,
+          "uarp_type": "0x09",
+          "direction": "out",
+          "status": 1
+        },
+        {
+          "frame": 4404,
+          "uarp_type": "0x0f",
+          "direction": "in",
+          "status": 1
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "tag": "MTIC",
+          "model": "A3064",
+          "metadata_offset": 84,
+          "metadata_bytes": 25,
+          "payload_offset": 109,
+          "payload_bytes": 111,
+          "native_event_type": "0x00170000",
+          "payload_sha256": "baea1b68185b0fc7e51bc0fa1a5e5f3cd60c2b1a2a13df4a937b2e0cea171927"
+        }
+      ]
+    },
+    {
+      "endpoint": 0,
+      "asset_id": 11,
+      "asset_bytes": 220,
+      "covered_bytes": 220,
+      "parts": 1,
+      "offer_frames": [
+        4414
+      ],
+      "acceptance_frames": [
+        4416
+      ],
+      "ranges": [
+        {
+          "request_frame": 4418,
+          "response_frame": 4424,
+          "response_end_frame": 4424,
+          "offset": 0,
+          "requested_bytes": 44,
+          "returned_bytes": 44
+        },
+        {
+          "request_frame": 4426,
+          "response_frame": 4430,
+          "response_end_frame": 4430,
+          "offset": 44,
+          "requested_bytes": 40,
+          "returned_bytes": 40
+        },
+        {
+          "request_frame": 4432,
+          "response_frame": 4438,
+          "response_end_frame": 4438,
+          "offset": 84,
+          "requested_bytes": 25,
+          "returned_bytes": 25
+        },
+        {
+          "request_frame": 4440,
+          "response_frame": 4444,
+          "response_end_frame": 4444,
+          "offset": 109,
+          "requested_bytes": 111,
+          "returned_bytes": 111
+        }
+      ],
+      "completion": [
+        {
+          "frame": 4446,
+          "uarp_type": "0x09",
+          "direction": "out",
+          "status": 1
+        },
+        {
+          "frame": 4450,
+          "uarp_type": "0x0f",
+          "direction": "in",
+          "status": 1
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "tag": "MTIC",
+          "model": "A3064",
+          "metadata_offset": 84,
+          "metadata_bytes": 25,
+          "payload_offset": 109,
+          "payload_bytes": 111,
+          "native_event_type": "0x00170000",
+          "payload_sha256": "eaf9992871ea546b29de42af88d6944c627c19cbe7fc781b5020a5eb12e89dae"
+        }
+      ]
+    },
+    {
+      "endpoint": 0,
+      "asset_id": 12,
+      "asset_bytes": 220,
+      "covered_bytes": 220,
+      "parts": 1,
+      "offer_frames": [
+        4452
+      ],
+      "acceptance_frames": [
+        4454
+      ],
+      "ranges": [
+        {
+          "request_frame": 4456,
+          "response_frame": 4462,
+          "response_end_frame": 4462,
+          "offset": 0,
+          "requested_bytes": 44,
+          "returned_bytes": 44
+        },
+        {
+          "request_frame": 4464,
+          "response_frame": 4468,
+          "response_end_frame": 4468,
+          "offset": 44,
+          "requested_bytes": 40,
+          "returned_bytes": 40
+        },
+        {
+          "request_frame": 4470,
+          "response_frame": 4474,
+          "response_end_frame": 4474,
+          "offset": 84,
+          "requested_bytes": 25,
+          "returned_bytes": 25
+        },
+        {
+          "request_frame": 4476,
+          "response_frame": 4480,
+          "response_end_frame": 4480,
+          "offset": 109,
+          "requested_bytes": 111,
+          "returned_bytes": 111
+        }
+      ],
+      "completion": [
+        {
+          "frame": 4482,
+          "uarp_type": "0x09",
+          "direction": "out",
+          "status": 1
+        },
+        {
+          "frame": 4490,
+          "uarp_type": "0x0f",
+          "direction": "in",
+          "status": 1
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "tag": "MTIC",
+          "model": "A3064",
+          "metadata_offset": 84,
+          "metadata_bytes": 25,
+          "payload_offset": 109,
+          "payload_bytes": 111,
+          "native_event_type": "0x00170000",
+          "payload_sha256": "4f2a00e770bd0c33b36f8b6316ec19b79d0caf68c375308fc72c9dc855e461ec"
+        }
+      ]
+    },
+    {
+      "endpoint": 2,
+      "asset_id": 3,
+      "asset_bytes": 220,
+      "covered_bytes": 220,
+      "parts": 1,
+      "offer_frames": [
+        4502
+      ],
+      "acceptance_frames": [
+        4504
+      ],
+      "ranges": [
+        {
+          "request_frame": 4506,
+          "response_frame": 4512,
+          "response_end_frame": 4512,
+          "offset": 0,
+          "requested_bytes": 44,
+          "returned_bytes": 44
+        },
+        {
+          "request_frame": 4514,
+          "response_frame": 4518,
+          "response_end_frame": 4518,
+          "offset": 44,
+          "requested_bytes": 40,
+          "returned_bytes": 40
+        },
+        {
+          "request_frame": 4520,
+          "response_frame": 4528,
+          "response_end_frame": 4528,
+          "offset": 84,
+          "requested_bytes": 25,
+          "returned_bytes": 25
+        },
+        {
+          "request_frame": 4530,
+          "response_frame": 4546,
+          "response_end_frame": 4546,
+          "offset": 109,
+          "requested_bytes": 111,
+          "returned_bytes": 111
+        }
+      ],
+      "completion": [
+        {
+          "frame": 4548,
+          "uarp_type": "0x09",
+          "direction": "out",
+          "status": 1
+        },
+        {
+          "frame": 4556,
+          "uarp_type": "0x0f",
+          "direction": "in",
+          "status": 1
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "tag": "MTIC",
+          "model": "A3064",
+          "metadata_offset": 84,
+          "metadata_bytes": 25,
+          "payload_offset": 109,
+          "payload_bytes": 111,
+          "native_event_type": "0x00170000",
+          "payload_sha256": "e8b7304875ba418a5a652e76f3188b34e44a87264b32861e1513c1f777ab5e72"
+        }
+      ]
+    },
+    {
+      "endpoint": 2,
+      "asset_id": 4,
+      "asset_bytes": 220,
+      "covered_bytes": 220,
+      "parts": 1,
+      "offer_frames": [
+        4558
+      ],
+      "acceptance_frames": [
+        4560
+      ],
+      "ranges": [
+        {
+          "request_frame": 4562,
+          "response_frame": 4572,
+          "response_end_frame": 4572,
+          "offset": 0,
+          "requested_bytes": 44,
+          "returned_bytes": 44
+        },
+        {
+          "request_frame": 4574,
+          "response_frame": 4598,
+          "response_end_frame": 4598,
+          "offset": 44,
+          "requested_bytes": 40,
+          "returned_bytes": 40
+        },
+        {
+          "request_frame": 4600,
+          "response_frame": 4604,
+          "response_end_frame": 4604,
+          "offset": 84,
+          "requested_bytes": 25,
+          "returned_bytes": 25
+        },
+        {
+          "request_frame": 4606,
+          "response_frame": 4620,
+          "response_end_frame": 4620,
+          "offset": 109,
+          "requested_bytes": 111,
+          "returned_bytes": 111
+        }
+      ],
+      "completion": [
+        {
+          "frame": 4622,
+          "uarp_type": "0x09",
+          "direction": "out",
+          "status": 1
+        },
+        {
+          "frame": 4630,
+          "uarp_type": "0x0f",
+          "direction": "in",
+          "status": 1
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "tag": "MTIC",
+          "model": "A3064",
+          "metadata_offset": 84,
+          "metadata_bytes": 25,
+          "payload_offset": 109,
+          "payload_bytes": 111,
+          "native_event_type": "0x00170000",
+          "payload_sha256": "3e914666c0cdb3c360b2d2800a012cb4ae74d72f7f62e9c67b309d561dadf5a6"
+        }
+      ]
+    },
+    {
+      "endpoint": 2,
+      "asset_id": 5,
+      "asset_bytes": 220,
+      "covered_bytes": 220,
+      "parts": 1,
+      "offer_frames": [
+        4632
+      ],
+      "acceptance_frames": [
+        4634
+      ],
+      "ranges": [
+        {
+          "request_frame": 4636,
+          "response_frame": 4678,
+          "response_end_frame": 4678,
+          "offset": 0,
+          "requested_bytes": 44,
+          "returned_bytes": 44
+        },
+        {
+          "request_frame": 4680,
+          "response_frame": 4684,
+          "response_end_frame": 4684,
+          "offset": 44,
+          "requested_bytes": 40,
+          "returned_bytes": 40
+        },
+        {
+          "request_frame": 4686,
+          "response_frame": 4690,
+          "response_end_frame": 4690,
+          "offset": 84,
+          "requested_bytes": 25,
+          "returned_bytes": 25
+        },
+        {
+          "request_frame": 4692,
+          "response_frame": 4698,
+          "response_end_frame": 4698,
+          "offset": 109,
+          "requested_bytes": 111,
+          "returned_bytes": 111
+        }
+      ],
+      "completion": [
+        {
+          "frame": 4700,
+          "uarp_type": "0x09",
+          "direction": "out",
+          "status": 1
+        },
+        {
+          "frame": 4704,
+          "uarp_type": "0x0f",
+          "direction": "in",
+          "status": 1
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "tag": "MTIC",
+          "model": "A3064",
+          "metadata_offset": 84,
+          "metadata_bytes": 25,
+          "payload_offset": 109,
+          "payload_bytes": 111,
+          "native_event_type": "0x00170000",
+          "payload_sha256": "79918d105a12f1b35b90e3951d54fa8d9aae5e51683143e612c748a7bd238476"
+        }
+      ]
+    },
+    {
+      "endpoint": 2,
+      "asset_id": 6,
+      "asset_bytes": 220,
+      "covered_bytes": 220,
+      "parts": 1,
+      "offer_frames": [
+        4706
+      ],
+      "acceptance_frames": [
+        4708
+      ],
+      "ranges": [
+        {
+          "request_frame": 4710,
+          "response_frame": 4716,
+          "response_end_frame": 4716,
+          "offset": 0,
+          "requested_bytes": 44,
+          "returned_bytes": 44
+        },
+        {
+          "request_frame": 4718,
+          "response_frame": 4738,
+          "response_end_frame": 4738,
+          "offset": 44,
+          "requested_bytes": 40,
+          "returned_bytes": 40
+        },
+        {
+          "request_frame": 4740,
+          "response_frame": 4744,
+          "response_end_frame": 4744,
+          "offset": 84,
+          "requested_bytes": 25,
+          "returned_bytes": 25
+        },
+        {
+          "request_frame": 4746,
+          "response_frame": 4764,
+          "response_end_frame": 4764,
+          "offset": 109,
+          "requested_bytes": 111,
+          "returned_bytes": 111
+        }
+      ],
+      "completion": [
+        {
+          "frame": 4766,
+          "uarp_type": "0x09",
+          "direction": "out",
+          "status": 1
+        },
+        {
+          "frame": 4786,
+          "uarp_type": "0x0f",
+          "direction": "in",
+          "status": 1
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "tag": "MTIC",
+          "model": "A3064",
+          "metadata_offset": 84,
+          "metadata_bytes": 25,
+          "payload_offset": 109,
+          "payload_bytes": 111,
+          "native_event_type": "0x00170000",
+          "payload_sha256": "5972bc58a323e2328b337253424455ea4fd1d7edcad617c375a9bb81f79ec928"
+        }
+      ]
+    },
+    {
+      "endpoint": 0,
+      "asset_id": 13,
+      "asset_bytes": 704,
+      "covered_bytes": 704,
+      "parts": 1,
+      "offer_frames": [
+        5150
+      ],
+      "acceptance_frames": [
+        5155
+      ],
+      "ranges": [
+        {
+          "request_frame": 5159,
+          "response_frame": 5174,
+          "response_end_frame": 5174,
+          "offset": 0,
+          "requested_bytes": 44,
+          "returned_bytes": 44
+        },
+        {
+          "request_frame": 5176,
+          "response_frame": 5186,
+          "response_end_frame": 5186,
+          "offset": 44,
+          "requested_bytes": 40,
+          "returned_bytes": 40
+        },
+        {
+          "request_frame": 5190,
+          "response_frame": 5198,
+          "response_end_frame": 5198,
+          "offset": 84,
+          "requested_bytes": 25,
+          "returned_bytes": 25
+        },
+        {
+          "request_frame": 5201,
+          "response_frame": 5210,
+          "response_end_frame": 5212,
+          "offset": 109,
+          "requested_bytes": 595,
+          "returned_bytes": 475
+        },
+        {
+          "request_frame": 5214,
+          "response_frame": 5222,
+          "response_end_frame": 5222,
+          "offset": 584,
+          "requested_bytes": 120,
+          "returned_bytes": 120
+        }
+      ],
+      "completion": [
+        {
+          "frame": 5224,
+          "uarp_type": "0x09",
+          "direction": "out",
+          "status": 1
+        },
+        {
+          "frame": 5232,
+          "uarp_type": "0x0f",
+          "direction": "in",
+          "status": 1
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "tag": "MTIC",
+          "model": "A3064",
+          "metadata_offset": 84,
+          "metadata_bytes": 25,
+          "payload_offset": 109,
+          "payload_bytes": 595,
+          "native_event_type": "0x00010000",
+          "payload_sha256": "dbcc63e900939a44bc966f0b52d19da9161c74a7f83e176fb0e1cadbdfd81b6a"
+        }
+      ]
+    },
+    {
+      "endpoint": 0,
+      "asset_id": 14,
+      "asset_bytes": 199,
+      "covered_bytes": 199,
+      "parts": 1,
+      "offer_frames": [
+        8408
+      ],
+      "acceptance_frames": [
+        8513
+      ],
+      "ranges": [
+        {
+          "request_frame": 8517,
+          "response_frame": 8528,
+          "response_end_frame": 8528,
+          "offset": 0,
+          "requested_bytes": 44,
+          "returned_bytes": 44
+        },
+        {
+          "request_frame": 8530,
+          "response_frame": 8542,
+          "response_end_frame": 8542,
+          "offset": 44,
+          "requested_bytes": 40,
+          "returned_bytes": 40
+        },
+        {
+          "request_frame": 8546,
+          "response_frame": 8552,
+          "response_end_frame": 8552,
+          "offset": 84,
+          "requested_bytes": 25,
+          "returned_bytes": 25
+        },
+        {
+          "request_frame": 8554,
+          "response_frame": 8560,
+          "response_end_frame": 8560,
+          "offset": 109,
+          "requested_bytes": 90,
+          "returned_bytes": 90
+        }
+      ],
+      "completion": [
+        {
+          "frame": 8562,
+          "uarp_type": "0x09",
+          "direction": "out",
+          "status": 1
+        },
+        {
+          "frame": 8572,
+          "uarp_type": "0x0f",
+          "direction": "in",
+          "status": 1
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "tag": "MTIC",
+          "model": "A3064",
+          "metadata_offset": 84,
+          "metadata_bytes": 25,
+          "payload_offset": 109,
+          "payload_bytes": 90,
+          "native_event_type": "0x00160000",
+          "payload_sha256": "3b60f11dd349ab6ce08047bbc1f6d8ee301ce78dae6647a0f857fb210baa8729"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "This is a Mac session, not an iPhone capture.",
+    "The transport is captured, but the firmware-derived audio-quality event is absent.",
+    "Native event identifiers are not AACP opcodes or legacy logger subtypes.",
+    "Unknown native telemetry payloads are reconstructed privately and not published."
+  ],
+  "device_requests_sent": 0
+}

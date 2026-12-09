@@ -1,0 +1,1201 @@
+9B47 receiver diagnostics transport — bounded static code/data proof
+All addresses are image-relative file offsets. No firmware execution or device writes.
+RKOF Thumb instruction pointers carry bit0 in table entries; code addresses here are even.
+SBD1 disassembly uses file offsets, not runtime VM addresses.
+Source image identities:
+{
+  "rkof": {
+    "bytes": 2546848,
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+  },
+  "sbd1": {
+    "bytes": 1582080,
+    "sha256": "c8db94988a85b38004b9700ecd1c1e4042c05d25fcf9722ce34ead9727fd55bf"
+  }
+}
+
+## sbd1 proxy switch [0x899c8,0x899f4)
+000899c8 28400651   sub        w8, w1, #0x190
+000899cc 1fb10071   cmp        w8, #0x2c
+000899d0 482a0054   b.hi       #0x89f18
+000899d4 d3598052   mov        w19, #0x2ce
+000899d8 1300bc72   movk       w19, #0xe000, lsl #16
+000899dc c90300d0   adrp       x9, #0x103000
+000899e0 29312f91   add        x9, x9, #0xbcc
+000899e4 8a000010   adr        x10, #0x899f4
+000899e8 2b796878   ldrh       w11, [x9, x8, lsl #1]
+000899ec 4a090b8b   add        x10, x10, x11, lsl #2
+000899f0 40011fd6   br         x10
+
+## sbd1 proxy PLC scalar [0x89cbc,0x89ccc)
+00089cbc c04e40f9   ldr        x0, [x22, #0x98]
+00089cc0 438e0194   bl         #0xed5cc
+00089cc4 814b8052   mov        w1, #0x25c
+00089cc8 32880194   bl         #0xebd90
+
+## sbd1 proxy GAP scalar [0x89e8c,0x89e9c)
+00089e8c c04e40f9   ldr        x0, [x22, #0x98]
+00089e90 cf8d0194   bl         #0xed5cc
+00089e94 a14b8052   mov        w1, #0x25d
+00089e98 be870194   bl         #0xebd90
+
+## sbd1 proxy PLC histogram [0x89dcc,0x89ddc)
+00089dcc c04e40f9   ldr        x0, [x22, #0x98]
+00089dd0 ff8d0194   bl         #0xed5cc
+00089dd4 414c8052   mov        w1, #0x262
+00089dd8 ee870194   bl         #0xebd90
+
+## sbd1 proxy GAP histogram [0x89a44,0x89a54)
+00089a44 c04e40f9   ldr        x0, [x22, #0x98]
+00089a48 e18e0194   bl         #0xed5cc
+00089a4c 614c8052   mov        w1, #0x263
+00089a50 d0880194   bl         #0xebd90
+
+## sbd1 decoder selected virtual getter [0xed5cc,0xed5e0)
+000ed5cc 080040f9   ldr        x8, [x0]
+000ed5d0 082940f9   ldr        x8, [x8, #0x50]
+000ed5d4 c0035fd6   ret
+000ed5d8 000000bd   str        s0, [x0]
+000ed5dc 014000f8   stur       x1, [x0, #4]
+
+## sbd1 property call helper [0xebd90,0xebda0)
+000ebd90 e20315aa   mov        x2, x21
+000ebd94 e30314aa   mov        x3, x20
+000ebd98 00011fd6   br         x8
+000ebd9c 080040f9   ldr        x8, [x0]
+
+## sbd1 decoder histogram binding [0x9bea4,0x9bec8)
+0009bea4 eb570194   bl         #0xf1e50
+0009bea8 61220c91   add        x1, x19, #0x308
+0009beac eb480194   bl         #0xee258
+0009beb0 d9570194   bl         #0xf1e14
+0009beb4 61420c91   add        x1, x19, #0x310
+0009beb8 02018052   mov        w2, #8
+0009bebc 23008052   mov        w3, #1
+0009bec0 fd7b41a9   ldp        x29, x30, [sp, #0x10]
+0009bec4 f2500114   b          #0xf028c
+
+## sbd1 GAP property identifier [0xf1e14,0xf1e20)
+000f1e14 600e40f9   ldr        x0, [x19, #0x18]
+000f1e18 614c8052   mov        w1, #0x263
+000f1e1c 2ca9fc17   b          #0x1c2cc
+
+## sbd1 PLC property identifier [0xf1e50,0xf1e5c)
+000f1e50 600e40f9   ldr        x0, [x19, #0x18]
+000f1e54 414c8052   mov        w1, #0x262
+000f1e58 1da9fc17   b          #0x1c2cc
+
+## sbd1 eight byte property helper [0xee258,0xee268)
+000ee258 02018052   mov        w2, #8
+000ee25c 23008052   mov        w3, #1
+000ee260 30b7fc17   b          #0x1bf20
+000ee264 f30300aa   mov        x19, x0
+
+## rkof collector mode guard [0x135cec,0x135d48)
+00135cec f0b5       push       {r4, r5, r6, r7, lr}
+00135cee 03af       add        r7, sp, #0xc
+00135cf0 2de9000f   push.w     {r8, sb, sl, fp}
+00135cf4 99b0       sub        sp, #0x64
+00135cf6 8146       mov        sb, r0
+00135cf8 0424       movs       r4, #4
+00135cfa d0f87401   ldr.w      r0, [r0, #0x174]
+00135cfe 8a46       mov        sl, r1
+00135d00 f04e       ldr        r6, [pc, #0x3c0]
+00135d02 0df14408   add.w      r8, sp, #0x44
+00135d06 4ff40272   mov.w      r2, #0x208
+00135d0a 1194       str        r4, [sp, #0x44]
+00135d0c 5346       mov        r3, sl
+00135d0e 95f049f8   bl         #0x1cada4
+00135d12 0028       cmp        r0, #0
+00135d14 40f00381   bne.w      #0x135f1e
+00135d18 d9f87401   ldr.w      r0, [sb, #0x174]
+00135d1c 1194       str        r4, [sp, #0x44]
+00135d1e 0af10403   add.w      r3, sl, #4
+00135d22 40f20922   movw       r2, #0x209
+00135d26 93f058ff   bl         #0x1c9bda
+00135d2a 0028       cmp        r0, #0
+00135d2c 40f00581   bne.w      #0x135f3a
+00135d30 12a8       add        r0, sp, #0x48
+00135d32 06f045f8   bl         #0x13bdc0
+00135d36 0028       cmp        r0, #0
+00135d38 40f00d81   bne.w      #0x135f56
+00135d3c 1298       ldr        r0, [sp, #0x48]
+00135d3e 0528       cmp        r0, #5
+00135d40 45d0       beq        #0x135dce
+00135d42 0428       cmp        r0, #4
+00135d44 40f08f80   bne.w      #0x135e66
+
+## rkof collector four diagnostics reads [0x135e66,0x135ec6)
+00135e66 d9f87401   ldr.w      r0, [sb, #0x174]
+00135e6a ae4e       ldr        r6, [pc, #0x2b8]
+00135e6c 0af11003   add.w      r3, sl, #0x10
+00135e70 4ff4d072   mov.w      r2, #0x1a0
+00135e74 97f006fa   bl         #0x1cd284
+00135e78 0028       cmp        r0, #0
+00135e7a 40f09680   bne.w      #0x135faa
+00135e7e d9f87401   ldr.w      r0, [sb, #0x174]
+00135e82 0af11403   add.w      r3, sl, #0x14
+00135e86 40f29f12   movw       r2, #0x19f
+00135e8a 97f0fbf9   bl         #0x1cd284
+00135e8e 0028       cmp        r0, #0
+00135e90 40f0b580   bne.w      #0x135ffe
+00135e94 0824       movs       r4, #8
+00135e96 d9f87401   ldr.w      r0, [sb, #0x174]
+00135e9a 0af11803   add.w      r3, sl, #0x18
+00135e9e 4ff4da72   mov.w      r2, #0x1b4
+00135ea2 1194       str        r4, [sp, #0x44]
+00135ea4 94f07eff   bl         #0x1cada4
+00135ea8 0028       cmp        r0, #0
+00135eaa 40f0d280   bne.w      #0x136052
+00135eae d9f87401   ldr.w      r0, [sb, #0x174]
+00135eb2 1194       str        r4, [sp, #0x44]
+00135eb4 0af12003   add.w      r3, sl, #0x20
+00135eb8 40f2b312   movw       r2, #0x1b3
+00135ebc 93f08dfe   bl         #0x1c9bda
+00135ec0 0028       cmp        r0, #0
+00135ec2 40f0f080   bne.w      #0x1360a6
+
+## rkof scalar virtual getter helper [0x1cd284,0x1cd28e)
+001cd284 0168       ldr        r1, [r0]
+001cd286 0c6b       ldr        r4, [r1, #0x30]
+001cd288 3146       mov        r1, r6
+001cd28a 2047       bx         r4
+001cd28c 0168       ldr        r1, [r0]
+
+## rkof block virtual getter helper A [0x1cada4,0x1cadb2)
+001cada4 0168       ldr        r1, [r0]
+001cada6 cd6a       ldr        r5, [r1, #0x2c]
+001cada8 3146       mov        r1, r6
+001cadaa cdf80080   str.w      r8, [sp]
+001cadae 2847       bx         r5
+001cadb0 0168       ldr        r1, [r0]
+
+## rkof block virtual getter helper B [0x1c9bda,0x1c9be8)
+001c9bda 0168       ldr        r1, [r0]
+001c9bdc cc6a       ldr        r4, [r1, #0x2c]
+001c9bde 3146       mov        r1, r6
+001c9be0 cdf80080   str.w      r8, [sp]
+001c9be4 2047       bx         r4
+001c9be6 0168       ldr        r1, [r0]
+
+## rkof sequence singleton initialization [0x1d540a,0x1d5422)
+001d540a 594c       ldr        r4, [pc, #0x164]
+001d540c 5949       ldr        r1, [pc, #0x164]
+001d540e 2161       str        r1, [r4, #0x10]
+001d5410 5949       ldr        r1, [pc, #0x164]
+001d5412 1f91       str        r1, [sp, #0x7c]
+001d5414 3c31       adds       r1, #0x3c
+001d5416 a160       str        r1, [r4, #8]
+001d5418 5849       ldr        r1, [pc, #0x160]
+001d541a 6160       str        r1, [r4, #4]
+001d541c 5849       ldr        r1, [pc, #0x160]
+001d541e 0831       adds       r1, #8
+001d5420 2160       str        r1, [r4]
+
+## rkof sequence final vtable binding [0x1d5506,0x1d550e)
+001d5506 2248       ldr        r0, [pc, #0x88]
+001d5508 2794       str        r4, [sp, #0x9c]
+001d550a 0830       adds       r0, #8
+001d550c 2060       str        r0, [r4]
+
+## rkof audio quality async request [0x10a898,0x10a8b8)
+0010a898 f8b5       push       {r3, r4, r5, r6, r7, lr}
+0010a89a 04af       add        r7, sp, #0x10
+0010a89c cdf80a00   str.w      r0, [sp, #0xa]
+0010a8a0 4068       ldr        r0, [r0, #4]
+0010a8a2 adf80830   strh.w     r3, [sp, #8]
+0010a8a6 cde90012   strd       r1, r2, [sp]
+0010a8aa 6a46       mov        r2, sp
+0010a8ac 0e23       movs       r3, #0xe
+0010a8ae 406b       ldr        r0, [r0, #0x34]
+0010a8b0 0149       ldr        r1, [pc, #4]
+0010a8b2 76f7fdfb   bl         #0x810b0
+0010a8b6 8fbd       pop        {r0, r1, r2, r3, r7, pc}
+
+## rkof audio quality callback [0x10a8bc,0x10a940)
+0010a8bc f0b5       push       {r4, r5, r6, r7, lr}
+0010a8be 03af       add        r7, sp, #0xc
+0010a8c0 4df804bd   str        fp, [sp, #-0x4]!
+0010a8c4 90b0       sub        sp, #0x40
+0010a8c6 01ac       add        r4, sp, #4
+0010a8c8 0546       mov        r5, r0
+0010a8ca 0021       movs       r1, #0
+0010a8cc 3422       movs       r2, #0x34
+0010a8ce c2f082f9   bl         #0x1ccbd6
+0010a8d2 2648       ldr        r0, [pc, #0x98]
+0010a8d4 0168       ldr        r1, [r0]
+0010a8d6 d1f84c22   ldr.w      r2, [r1, #0x24c]
+0010a8da 2146       mov        r1, r4
+0010a8dc 9047       blx        r2
+0010a8de 78bb       cbnz       r0, #0x10a940
+0010a8e0 2c68       ldr        r4, [r5]
+0010a8e2 c2f049fa   bl         #0x1ccd78
+0010a8e6 6868       ldr        r0, [r5, #4]
+0010a8e8 09ae       add        r6, sp, #0x24
+0010a8ea 4ece       ldm        r6, {r1, r2, r3, r6}
+0010a8ec 8260       str        r2, [r0, #8]
+0010a8ee 0663       str        r6, [r0, #0x30]
+0010a8f0 c362       str        r3, [r0, #0x2c]
+0010a8f2 4160       str        r1, [r0, #4]
+0010a8f4 6868       ldr        r0, [r5, #4]
+0010a8f6 dde90712   ldrd       r1, r2, [sp, #0x1c]
+0010a8fa c0f81220   str.w      r2, [r0, #0x12]
+0010a8fe c0f80e10   str.w      r1, [r0, #0xe]
+0010a902 d5f80a00   ldr.w      r0, [r5, #0xa]
+0010a906 2989       ldrh       r1, [r5, #8]
+0010a908 8068       ldr        r0, [r0, #8]
+0010a90a c4f0c0f9   bl         #0x1cec8e
+0010a90e 50b1       cbz        r0, #0x10a926
+0010a910 c3f090fd   bl         #0x1ce434
+0010a914 58b1       cbz        r0, #0x10a92e
+0010a916 0246       mov        r2, r0
+0010a918 40f22110   movw       r0, #0x121
+0010a91c 9080       strh       r0, [r2, #4]
+0010a91e 1448       ldr        r0, [pc, #0x50]
+0010a920 bef072f9   bl         #0x1c8c08
+0010a924 05e0       b          #0x10a932
+0010a926 1048       ldr        r0, [pc, #0x40]
+0010a928 02f020fd   bl         #0x10d36c
+0010a92c 01e0       b          #0x10a932
+0010a92e c0f00cf8   bl         #0x1ca94a
+0010a932 c2f0fcfc   bl         #0x1cd32e
+0010a936 0020       movs       r0, #0
+0010a938 10b0       add        sp, #0x40
+0010a93a 5df804bb   ldr        fp, [sp], #4
+0010a93e f0bd       pop        {r4, r5, r6, r7, pc}
+
+## rkof audio root global local binding [0x1103e8,0x1103f0)
+001103e8 7048       ldr        r0, [pc, #0x1c0]
+001103ea 2090       str        r0, [sp, #0x80]
+001103ec 00f10801   add.w      r1, r0, #8
+
+## rkof metrics manager and interface initialization [0x111942,0x1119a8)
+00111942 de4d       ldr        r5, [pc, #0x378]
+00111944 c5f814a0   str.w      sl, [r5, #0x14]
+00111948 c5f810a0   str.w      sl, [r5, #0x10]
+0011194c 6e60       str        r6, [r5, #4]
+0011194e dc48       ldr        r0, [pc, #0x370]
+00111950 0830       adds       r0, #8
+00111952 2860       str        r0, [r5]
+00111954 db48       ldr        r0, [pc, #0x36c]
+00111956 189c       ldr        r4, [sp, #0x60]
+00111958 ddf880a0   ldr.w      sl, [sp, #0x80]
+0011195c b168       ldr        r1, [r6, #8]
+0011195e 0830       adds       r0, #8
+00111960 44f8600f   str        r0, [r4, #0x60]!
+00111964 daf86400   ldr.w      r0, [sl, #0x64]
+00111968 c4f80880   str.w      r8, [r4, #8]
+0011196c 6060       str        r0, [r4, #4]
+0011196e 2846       mov        r0, r5
+00111970 40f808bf   str        fp, [r0, #8]!
+00111974 0d60       str        r5, [r1]
+00111976 e960       str        r1, [r5, #0xc]
+00111978 0021       movs       r1, #0
+0011197a b060       str        r0, [r6, #8]
+0011197c 05f11800   add.w      r0, r5, #0x18
+00111980 90f0eefb   bl         #0x1a2160
+00111984 2598       ldr        r0, [sp, #0x94]
+00111986 ac67       str        r4, [r5, #0x78]
+00111988 c5f87080   str.w      r8, [r5, #0x70]
+0011198c 2a46       mov        r2, r5
+0011198e 1695       str        r5, [sp, #0x58]
+00111990 e866       str        r0, [r5, #0x6c]
+00111992 6868       ldr        r0, [r5, #4]
+00111994 b8f02cf9   bl         #0x1c9bf0
+00111998 05f12400   add.w      r0, r5, #0x24
+0011199c 0021       movs       r1, #0
+0011199e 4822       movs       r2, #0x48
+001119a0 07f766fd   bl         #0x19470
+001119a4 c5f820b0   str.w      fp, [r5, #0x20]
+
+## rkof metrics manager published in audio root [0x111b4e,0x111b54)
+00111b4e 1698       ldr        r0, [sp, #0x58]
+00111b50 caf82800   str.w      r0, [sl, #0x28]
+
+## rkof stream shared collector call [0x1cceb2,0x1ccecc)
+001cceb2 438d       ldrh       r3, [r0, #0x2a]
+001cceb4 906f       ldr        r0, [r2, #0x78]
+001cceb6 0168       ldr        r1, [r0]
+001cceb8 d1f800c0   ldr.w      ip, [r1]
+001ccebc 02f11801   add.w      r1, r2, #0x18
+001ccec0 2432       adds       r2, #0x24
+001ccec2 6047       bx         ip
+001ccec4 9822       movs       r2, #0x98
+001ccec6 11fb0203   smlabb     r3, r1, r2, r0
+001cceca 9c68       ldr        r4, [r3, #8]
+
+## rkof provider metric copy [0xe00c8,0xe00f8)
+000e00c8 f0b5       push       {r4, r5, r6, r7, lr}
+000e00ca 03af       add        r7, sp, #0xc
+000e00cc 4df804bd   str        fp, [sp, #-0x4]!
+000e00d0 0b48       ldr        r0, [pc, #0x2c]
+000e00d2 0d46       mov        r5, r1
+000e00d4 866a       ldr        r6, [r0, #0x28]
+000e00d6 06f11804   add.w      r4, r6, #0x18
+000e00da ecf04dfe   bl         #0x1ccd78
+000e00de 5db1       cbz        r5, #0xe00f8
+000e00e0 06f12401   add.w      r1, r6, #0x24
+000e00e4 2846       mov        r0, r5
+000e00e6 eff02dfc   bl         #0x1cf944
+000e00ea 2046       mov        r0, r4
+000e00ec 5df804bb   ldr        fp, [sp], #4
+000e00f0 bde8f040   pop.w      {r4, r5, r6, r7, lr}
+000e00f4 c4f07fb9   b.w        #0x1a43f6
+
+## rkof metric copy helper [0x1cf944,0x1cf94c)
+001cf944 4822       movs       r2, #0x48
+001cf946 49f605bd   b.w        #0x19354
+001cf94a 1c22       movs       r2, #0x1c
+
+## rkof quality assembly event filter and allocation [0x8fe7c,0x8fea8)
+0008fe7c b0b5       push       {r4, r5, r7, lr}
+0008fe7e 02af       add        r7, sp, #8
+0008fe80 0a88       ldrh       r2, [r1]
+0008fe82 44f24433   movw       r3, #0x4344
+0008fe86 9a42       cmp        r2, r3
+0008fe88 56d0       beq        #0x8ff38
+0008fe8a 44f25313   movw       r3, #0x4153
+0008fe8e 9a42       cmp        r2, r3
+0008fe90 62d1       bne        #0x8ff58
+0008fe92 8978       ldrb       r1, [r1, #2]
+0008fe94 41f00201   orr        r1, r1, #2
+0008fe98 1729       cmp        r1, #0x17
+0008fe9a 4cd1       bne        #0x8ff36
+0008fe9c 8469       ldr        r4, [r0, #0x18]
+0008fe9e 0021       movs       r1, #0
+0008fea0 40f28f12   movw       r2, #0x18f
+0008fea4 3cf197fe   bl         #0x1ccbd6
+
+## rkof quality assembly collects provider fields [0x8fea8,0x8fef4)
+0008fea8 41f135fd   bl         #0x1d1916
+0008feac 0a6a       ldr        r2, [r1, #0x20]
+0008feae 304d       ldr        r5, [pc, #0xc0]
+0008feb0 a96b       ldr        r1, [r5, #0x38]
+0008feb2 6d31       adds       r1, #0x6d
+0008feb4 9047       blx        r2
+0008feb6 41f12efd   bl         #0x1d1916
+0008feba ca69       ldr        r2, [r1, #0x1c]
+0008febc a96b       ldr        r1, [r5, #0x38]
+0008febe 6931       adds       r1, #0x69
+0008fec0 9047       blx        r2
+0008fec2 41f128fd   bl         #0x1d1916
+0008fec6 8a69       ldr        r2, [r1, #0x18]
+0008fec8 a96b       ldr        r1, [r5, #0x38]
+0008feca 6531       adds       r1, #0x65
+0008fecc 9047       blx        r2
+0008fece 41f122fd   bl         #0x1d1916
+0008fed2 4a69       ldr        r2, [r1, #0x14]
+0008fed4 a96b       ldr        r1, [r5, #0x38]
+0008fed6 6531       adds       r1, #0x65
+0008fed8 9047       blx        r2
+0008feda 41f11cfd   bl         #0x1d1916
+0008fede ca68       ldr        r2, [r1, #0xc]
+0008fee0 a96b       ldr        r1, [r5, #0x38]
+0008fee2 1d31       adds       r1, #0x1d
+0008fee4 9047       blx        r2
+0008fee6 41f116fd   bl         #0x1d1916
+0008feea 4a6a       ldr        r2, [r1, #0x24]
+0008feec a96b       ldr        r1, [r5, #0x38]
+0008feee 01f27d11   addw       r1, r1, #0x17d
+0008fef2 9047       blx        r2
+
+## rkof quality assembly gate and dispatch [0x8fef4,0x8ff36)
+0008fef4 a96b       ldr        r1, [r5, #0x38]
+0008fef6 1f4c       ldr        r4, [pc, #0x7c]
+0008fef8 d4f8b001   ldr.w      r0, [r4, #0x1b0]
+0008fefc 0268       ldr        r2, [r0]
+0008fefe 1268       ldr        r2, [r2]
+0008ff00 9047       blx        r2
+0008ff02 c0b1       cbz        r0, #0x8ff36
+0008ff04 41f107fd   bl         #0x1d1916
+0008ff08 4a68       ldr        r2, [r1, #4]
+0008ff0a a96b       ldr        r1, [r5, #0x38]
+0008ff0c 0f31       adds       r1, #0xf
+0008ff0e 9047       blx        r2
+0008ff10 1448       ldr        r0, [pc, #0x50]
+0008ff12 40f28f11   movw       r1, #0x18f
+0008ff16 4ff089fc   bl         #0xdf82c
+0008ff1a d4f8b001   ldr.w      r0, [r4, #0x1b0]
+0008ff1e aa6b       ldr        r2, [r5, #0x38]
+0008ff20 40f28f13   movw       r3, #0x18f
+0008ff24 0168       ldr        r1, [r0]
+0008ff26 8c68       ldr        r4, [r1, #8]
+0008ff28 1e21       movs       r1, #0x1e
+0008ff2a a047       blx        r4
+0008ff2c 0e4c       ldr        r4, [pc, #0x38]
+0008ff2e 0546       mov        r5, r0
+0008ff30 3df128fa   bl         #0x1cd384
+0008ff34 5db1       cbz        r5, #0x8ff4e
+
+## rkof provider virtual table helper [0x1d1916,0x1d191e)
+001d1916 d4f8b001   ldr.w      r0, [r4, #0x1b0]
+001d191a 0168       ldr        r1, [r0]
+001d191c 7047       bx         lr
+
+## rkof installed provider gate and adaptation [0xe00a4,0xe00c8)
+000e00a4 0029       cmp        r1, #0
+000e00a6 18bf       it         ne
+000e00a8 0121       movne      r1, #1
+000e00aa 0248       ldr        r0, [pc, #8]
+000e00ac c07d       ldrb       r0, [r0, #0x17]
+000e00ae 0840       ands       r0, r1
+000e00b0 7047       bx         lr
+000e00b2 00bf       nop
+000e00b4 7cb3       cbz        r4, #0xe0116
+000e00b6 0020       movs       r0, #0
+000e00b8 0846       mov        r0, r1
+000e00ba e7f771b8   b.w        #0xc71a0
+000e00be 0430       adds       r0, #4
+000e00c0 02f11d01   add.w      r1, r2, #0x1d
+000e00c4 fff7d9bf   b.w        #0xe007a
+
+## rkof native quality logger copy [0xe007a,0xe00a4)
+000e007a d0b5       push       {r4, r6, r7, lr}
+000e007c 02af       add        r7, sp, #8
+000e007e deb0       sub        sp, #0x178
+000e0080 0446       mov        r4, r0
+000e0082 01a8       add        r0, sp, #4
+000e0084 21b1       cbz        r1, #0xe0090
+000e0086 4ff4b972   mov.w      r2, #0x172
+000e008a 39f763f9   bl         #0x19354
+000e008e 04e0       b          #0xe009a
+000e0090 0021       movs       r1, #0
+000e0092 4ff4b972   mov.w      r2, #0x172
+000e0096 39f7ebf9   bl         #0x19470
+000e009a 01a9       add        r1, sp, #4
+000e009c ecf0b9fe   bl         #0x1cce12
+000e00a0 5eb0       add        sp, #0x178
+000e00a2 d0bd       pop        {r4, r6, r7, pc}
+
+## rkof native logger forwarding helper [0x1cce12,0x1cce18)
+001cce12 2046       mov        r0, r4
+001cce14 04f7e2bd   b.w        #0xd19dc
+
+## rkof native logger constructor [0xd19a8,0xd19d4)
+000d19a8 d0b5       push       {r4, r6, r7, lr}
+000d19aa 02af       add        r7, sp, #8
+000d19ac 0446       mov        r4, r0
+000d19ae 0020       movs       r0, #0
+000d19b0 2181       strh       r1, [r4, #8]
+000d19b2 2061       str        r0, [r4, #0x10]
+000d19b4 e360       str        r3, [r4, #0xc]
+000d19b6 6260       str        r2, [r4, #4]
+000d19b8 2146       mov        r1, r4
+000d19ba 0748       ldr        r0, [pc, #0x1c]
+000d19bc 0830       adds       r0, #8
+000d19be 2060       str        r0, [r4]
+000d19c0 02f15800   add.w      r0, r2, #0x58
+000d19c4 00f016f8   bl         #0xd19f4
+000d19c8 2189       ldrh       r1, [r4, #8]
+000d19ca 0248       ldr        r0, [pc, #8]
+000d19cc 0df02eff   bl         #0xdf82c
+000d19d0 2046       mov        r0, r4
+000d19d2 d0bd       pop        {r4, r6, r7, pc}
+
+## rkof native logger parent virtual emit [0xd19dc,0xd19f4)
+000d19dc bcb5       push       {r2, r3, r4, r5, r7, lr}
+000d19de 04af       add        r7, sp, #0x10
+000d19e0 4468       ldr        r4, [r0, #4]
+000d19e2 0a46       mov        r2, r1
+000d19e4 0189       ldrh       r1, [r0, #8]
+000d19e6 c368       ldr        r3, [r0, #0xc]
+000d19e8 2568       ldr        r5, [r4]
+000d19ea 6d69       ldr        r5, [r5, #0x14]
+000d19ec 0090       str        r0, [sp]
+000d19ee 2046       mov        r0, r4
+000d19f0 a847       blx        r5
+000d19f2 bcbd       pop        {r2, r3, r4, r5, r7, pc}
+
+## rkof provider ID17 body370 registration [0x17f0a6,0x17f12c)
+0017f0a6 1121       movs       r1, #0x11
+0017f0a8 5246       mov        r2, sl
+0017f0aa 4ff4b973   mov.w      r3, #0x172
+0017f0ae 3998       ldr        r0, [sp, #0xe4]
+0017f0b0 8460       str        r4, [r0, #8]
+0017f0b2 b348       ldr        r0, [pc, #0x2cc]
+0017f0b4 0830       adds       r0, #8
+0017f0b6 2060       str        r0, [r4]
+0017f0b8 b248       ldr        r0, [pc, #0x2c8]
+0017f0ba ddf80891   ldr.w      sb, [sp, #0x108]
+0017f0be 0830       adds       r0, #8
+0017f0c0 49f8480f   str        r0, [sb, #0x48]!
+0017f0c4 09f10400   add.w      r0, sb, #4
+0017f0c8 b047       blx        r6
+0017f0ca af4d       ldr        r5, [pc, #0x2bc]
+0017f0cc 0020       movs       r0, #0
+0017f0ce c5f89801   str.w      r0, [r5, #0x198]
+0017f0d2 c5f8a401   str.w      r0, [r5, #0x1a4]
+0017f0d6 c5f8a001   str.w      r0, [r5, #0x1a0]
+0017f0da 3498       ldr        r0, [sp, #0xd0]
+0017f0dc 05f5c876   add.w      r6, r5, #0x190
+0017f0e0 05f5cc72   add.w      r2, r5, #0x198
+0017f0e4 c5f89401   str.w      r0, [r5, #0x194]
+0017f0e8 a849       ldr        r1, [pc, #0x2a0]
+0017f0ea 0831       adds       r1, #8
+0017f0ec c9f80410   str.w      r1, [sb, #4]
+0017f0f0 a749       ldr        r1, [pc, #0x29c]
+0017f0f2 0368       ldr        r3, [r0]
+0017f0f4 0831       adds       r1, #8
+0017f0f6 c5f89011   str.w      r1, [r5, #0x190]
+0017f0fa 8168       ldr        r1, [r0, #8]
+0017f0fc 0e60       str        r6, [r1]
+0017f0fe 8260       str        r2, [r0, #8]
+0017f100 c5f89c11   str.w      r1, [r5, #0x19c]
+0017f104 c5f8a851   str.w      r5, [r5, #0x1a8]
+0017f108 44f25311   movw       r1, #0x4153
+0017f10c 3246       mov        r2, r6
+0017f10e 5b68       ldr        r3, [r3, #4]
+0017f110 9847       blx        r3
+0017f112 d5f89401   ldr.w      r0, [r5, #0x194]
+0017f116 4df078fe   bl         #0x1cce0a
+0017f11a 44f24431   movw       r1, #0x4344
+0017f11e 9847       blx        r3
+0017f120 3898       ldr        r0, [sp, #0xe0]
+0017f122 0021       movs       r1, #0
+0017f124 40f28f12   movw       r2, #0x18f
+0017f128 c5f8b091   str.w      sb, [r5, #0x1b0]
+
+## rkof native logger constructor pointer [0x17efc6,0x17efd8)
+0017efc6 e04d       ldr        r5, [pc, #0x380]
+0017efc8 e04e       ldr        r6, [pc, #0x380]
+0017efca 0221       movs       r1, #2
+0017efcc 5246       mov        r2, sl
+0017efce 1223       movs       r3, #0x12
+0017efd0 05f16404   add.w      r4, r5, #0x64
+0017efd4 2046       mov        r0, r4
+0017efd6 b047       blx        r6
+
+## rkof parent logger singleton and transport binding [0x17ed76,0x17edda)
+0017ed76 6048       ldr        r0, [pc, #0x180]
+0017ed78 369c       ldr        r4, [sp, #0xd8]
+0017ed7a 2f99       ldr        r1, [sp, #0xbc]
+0017ed7c 0830       adds       r0, #8
+0017ed7e c4f80490   str.w      sb, [r4, #4]
+0017ed82 0867       str        r0, [r1, #0x70]
+0017ed84 5d48       ldr        r0, [pc, #0x174]
+0017ed86 0830       adds       r0, #8
+0017ed88 2060       str        r0, [r4]
+0017ed8a cde90099   strd       sb, sb, [sp]
+0017ed8e 5c4e       ldr        r6, [pc, #0x170]
+0017ed90 5c4a       ldr        r2, [pc, #0x170]
+0017ed92 ddf81881   ldr.w      r8, [sp, #0x118]
+0017ed96 2a99       ldr        r1, [sp, #0xa8]
+0017ed98 3046       mov        r0, r6
+0017ed9a 4346       mov        r3, r8
+0017ed9c 01f772fc   bl         #0x80684
+0017eda0 4798       ldr        r0, [sp, #0x11c]
+0017eda2 c6f84c90   str.w      sb, [r6, #0x4c]
+0017eda6 c6f84890   str.w      sb, [r6, #0x48]
+0017edaa c6f83cb0   str.w      fp, [r6, #0x3c]
+0017edae f462       str        r4, [r6, #0x2c]
+0017edb0 3246       mov        r2, r6
+0017edb2 3063       str        r0, [r6, #0x30]
+0017edb4 3046       mov        r0, r6
+0017edb6 40f8409f   str        sb, [r0, #0x40]!
+0017edba 5349       ldr        r1, [pc, #0x14c]
+0017edbc 51f0f2fc   bl         #0x1d07a4
+0017edc0 42f8381f   str        r1, [r2, #0x38]!
+0017edc4 4bf071fa   bl         #0x1ca2aa
+0017edc8 7364       str        r3, [r6, #0x44]
+0017edca 5048       ldr        r0, [pc, #0x140]
+0017edcc 3665       str        r6, [r6, #0x50]
+0017edce 51f04afb   bl         #0x1d0466
+0017edd2 3060       str        r0, [r6]
+0017edd4 5846       mov        r0, fp
+0017edd6 9847       blx        r3
+0017edd8 c6f8       .byte      0xc6, 0xf8
+
+## rkof parent vtable install helper [0x1d0466,0x1d0470)
+001d0466 4b68       ldr        r3, [r1, #4]
+001d0468 44f64f41   movw       r1, #0x4c4f
+001d046c 0830       adds       r0, #8
+001d046e 7047       bx         lr
+
+## rkof parent register preservation into sl [0x17ef4c,0x17ef8c)
+0017ef4c 269c       ldr        r4, [sp, #0x98]
+0017ef4e 4ff00008   mov.w      r8, #0
+0017ef52 0821       movs       r1, #8
+0017ef54 3046       mov        r0, r6
+0017ef56 2a96       str        r6, [sp, #0xa8]
+0017ef58 c6f8dc11   str.w      r1, [r6, #0x1dc]
+0017ef5c c6f8d881   str.w      r8, [r6, #0x1d8]
+0017ef60 c4f82c80   str.w      r8, [r4, #0x2c]
+0017ef64 a662       str        r6, [r4, #0x28]
+0017ef66 01f713fc   bl         #0x80790
+0017ef6a 0b48       ldr        r0, [pc, #0x2c]
+0017ef6c 0b4a       ldr        r2, [pc, #0x2c]
+0017ef6e 0830       adds       r0, #8
+0017ef70 2392       str        r2, [sp, #0x8c]
+0017ef72 42f8480f   str        r0, [r2, #0x48]!
+0017ef76 2a98       ldr        r0, [sp, #0xa8]
+0017ef78 9060       str        r0, [r2, #8]
+0017ef7a 2f98       ldr        r0, [sp, #0xbc]
+0017ef7c 50f8701f   ldr        r1, [r0, #0x70]!
+0017ef80 5060       str        r0, [r2, #4]
+0017ef82 0b68       ldr        r3, [r1]
+0017ef84 8b21       movs       r1, #0x8b
+0017ef86 9847       blx        r3
+0017ef88 ddf8a8a0   ldr.w      sl, [sp, #0xa8]
+
+## rkof parent field self binding [0x17ee24,0x17ee3e)
+0017ee24 3e48       ldr        r0, [pc, #0xf8]
+0017ee26 a847       blx        r5
+0017ee28 86f83091   strb.w     sb, [r6, #0x130]
+0017ee2c c6f8f440   str.w      r4, [r6, #0xf4]
+0017ee30 ab46       mov        fp, r5
+0017ee32 3c48       ldr        r0, [pc, #0xf0]
+0017ee34 c6f8f060   str.w      r6, [r6, #0xf0]
+0017ee38 0830       adds       r0, #8
+0017ee3a c6f8ec00   str.w      r0, [r6, #0xec]
+
+## rkof parent native record creation and queue [0xd1f3c,0xd202c)
+000d1f3c f0b5       push       {r4, r5, r6, r7, lr}
+000d1f3e 03af       add        r7, sp, #0xc
+000d1f40 2de9800f   push.w     {r7, r8, sb, sl, fp}
+000d1f44 0446       mov        r4, r0
+000d1f46 90f86001   ldrb.w     r0, [r0, #0x160]
+000d1f4a 0028       cmp        r0, #0
+000d1f4c 73d0       beq        #0xd2036
+000d1f4e 002a       cmp        r2, #0
+000d1f50 73d0       beq        #0xd203a
+000d1f52 9b46       mov        fp, r3
+000d1f54 002b       cmp        r3, #0
+000d1f56 73d0       beq        #0xd2040
+000d1f58 0092       str        r2, [sp]
+000d1f5a c8b2       uxtb       r0, r1
+000d1f5c 414a       ldr        r2, [pc, #0x104]
+000d1f5e 32f81000   ldrh.w     r0, [r2, r0, lsl #1]
+000d1f62 40ea0148   orr.w      r8, r0, r1, lsl #16
+000d1f66 3b48       ldr        r0, [pc, #0xec]
+000d1f68 fbf048fe   bl         #0x1cdbfc
+000d1f6c 04f17809   add.w      sb, r4, #0x78
+000d1f70 94f860a1   ldrb.w     sl, [r4, #0x160]
+000d1f74 fff09dfa   bl         #0x1d14b2
+000d1f78 d4f88000   ldr.w      r0, [r4, #0x80]
+000d1f7c 0bf15b05   add.w      r5, fp, #0x5b
+000d1f80 fbf092f9   bl         #0x1cd2a8
+000d1f84 0646       mov        r6, r0
+000d1f86 3448       ldr        r0, [pc, #0xd0]
+000d1f88 5eb3       cbz        r6, #0xd1fe2
+000d1f8a 3046       mov        r0, r6
+000d1f8c 0021       movs       r1, #0
+000d1f8e 2a46       mov        r2, r5
+000d1f90 47f76efa   bl         #0x19470
+000d1f94 b868       ldr        r0, [r7, #8]
+000d1f96 3580       strh       r5, [r6]
+000d1f98 c6f85680   str.w      r8, [r6, #0x56]
+000d1f9c c6f80600   str.w      r0, [r6, #6]
+000d1fa0 b4f88c00   ldrh.w     r0, [r4, #0x8c]
+000d1fa4 0130       adds       r0, #1
+000d1fa6 baf1000f   cmp.w      sl, #0
+000d1faa a4f88c00   strh.w     r0, [r4, #0x8c]
+000d1fae 04d0       beq        #0xd1fba
+000d1fb0 606f       ldr        r0, [r4, #0x74]
+000d1fb2 06f10a01   add.w      r1, r6, #0xa
+000d1fb6 00f045f9   bl         #0xd2244
+000d1fba 0099       ldr        r1, [sp]
+000d1fbc 06f15b00   add.w      r0, r6, #0x5b
+000d1fc0 fef075ff   bl         #0x1d0eae
+000d1fc4 0020       movs       r0, #0
+000d1fc6 244d       ldr        r5, [pc, #0x90]
+000d1fc8 c6f80200   str.w      r0, [r6, #2]
+000d1fcc d4f88800   ldr.w      r0, [r4, #0x88]
+000d1fd0 80b1       cbz        r0, #0xd1ff4
+000d1fd2 0146       mov        r1, r0
+000d1fd4 d0f80200   ldr.w      r0, [r0, #2]
+000d1fd8 0028       cmp        r0, #0
+000d1fda fad1       bne        #0xd1fd2
+000d1fdc c1f80260   str.w      r6, [r1, #2]
+000d1fe0 0ae0       b          #0xd1ff8
+000d1fe2 0446       mov        r4, r0
+000d1fe4 fdf02afd   bl         #0x1cfa3c
+000d1fe8 601c       adds       r0, r4, #1
+000d1fea 4146       mov        r1, r8
+000d1fec 5a46       mov        r2, fp
+000d1fee 0df01dfc   bl         #0xdf82c
+000d1ff2 1be0       b          #0xd202c
+000d1ff4 c4f88860   str.w      r6, [r4, #0x88]
+000d1ff8 b4f88e00   ldrh.w     r0, [r4, #0x8e]
+000d1ffc 0130       adds       r0, #1
+000d1ffe a4f88e00   strh.w     r0, [r4, #0x8e]
+000d2002 fdf01bfd   bl         #0x1cfa3c
+000d2006 1548       ldr        r0, [pc, #0x54]
+000d2008 4146       mov        r1, r8
+000d200a 3246       mov        r2, r6
+000d200c 5b46       mov        r3, fp
+000d200e 0df00dfc   bl         #0xdf82c
+000d2012 b4f88e20   ldrh.w     r2, [r4, #0x8e]
+000d2016 d6f85610   ldr.w      r1, [r6, #0x56]
+000d201a 01f1dcff   bl         #0x1d3fd6
+000d201e faf011fc   bl         #0x1cc844
+000d2022 f8f051fa   bl         #0x1ca4c8
+000d2026 1048       ldr        r0, [pc, #0x40]
+000d2028 f6f069fd   bl         #0x1c8afe
+
+## rkof body copy length helper [0x1d0eae,0x1d0eb4)
+001d0eae 5a46       mov        r2, fp
+001d0eb0 48f650ba   b.w        #0x19354
+
+## rkof MTIC scheduler asset initialization [0xf8a86,0xf8b40)
+000f8a86 4ff0ff30   mov.w      r0, #-1
+000f8a8a 0890       str        r0, [sp, #0x20]
+000f8a8c d8f8f000   ldr.w      r0, [r8, #0xf0]
+000f8a90 c06a       ldr        r0, [r0, #0x2c]
+000f8a92 0168       ldr        r1, [r0]
+000f8a94 8a6b       ldr        r2, [r1, #0x38]
+000f8a96 08a9       add        r1, sp, #0x20
+000f8a98 9047       blx        r2
+000f8a9a 0028       cmp        r0, #0
+000f8a9c 00f02981   beq.w      #0xf8cf2
+000f8aa0 af48       ldr        r0, [pc, #0x2bc]
+000f8aa2 0899       ldr        r1, [sp, #0x20]
+000f8aa4 d6f067ff   bl         #0x1cf976
+000f8aa8 98f83001   ldrb.w     r0, [r8, #0x130]
+000f8aac 0128       cmp        r0, #1
+000f8aae 1ad1       bne        #0xf8ae6
+000f8ab0 af48       ldr        r0, [pc, #0x2bc]
+000f8ab2 e6f7bbfe   bl         #0xdf82c
+000f8ab6 1ce1       b          #0xf8cf2
+000f8ab8 a748       ldr        r0, [pc, #0x29c]
+000f8aba d7f0edf9   bl         #0x1cfe98
+000f8abe d8f84c01   ldr.w      r0, [r8, #0x14c]
+000f8ac2 0168       ldr        r1, [r0]
+000f8ac4 ca68       ldr        r2, [r1, #0xc]
+000f8ac6 4ef66021   movw       r1, #0xea60
+000f8aca 09b0       add        sp, #0x24
+000f8acc bde8000f   pop.w      {r8, sb, sl, fp}
+000f8ad0 bde8f040   pop.w      {r4, r5, r6, r7, lr}
+000f8ad4 1047       bx         r2
+000f8ad6 a81d       adds       r0, r5, #6
+000f8ad8 09b0       add        sp, #0x24
+000f8ada bde8000f   pop.w      {r8, sb, sl, fp}
+000f8ade bde8f040   pop.w      {r4, r5, r6, r7, lr}
+000f8ae2 e6f7a3be   b.w        #0xdf82c
+000f8ae6 08f1ec00   add.w      r0, r8, #0xec
+000f8aea 0290       str        r0, [sp, #8]
+000f8aec 0898       ldr        r0, [sp, #0x20]
+000f8aee 0190       str        r0, [sp, #4]
+000f8af0 0120       movs       r0, #1
+000f8af2 88f83001   strb.w     r0, [r8, #0x130]
+000f8af6 d8f8f000   ldr.w      r0, [r8, #0xf0]
+000f8afa c06a       ldr        r0, [r0, #0x2c]
+000f8afc 0168       ldr        r1, [r0]
+000f8afe ca6a       ldr        r2, [r1, #0x2c]
+000f8b00 08f1f801   add.w      r1, r8, #0xf8
+000f8b04 0491       str        r1, [sp, #0x10]
+000f8b06 9047       blx        r2
+000f8b08 0220       movs       r0, #2
+000f8b0a 974c       ldr        r4, [pc, #0x25c]
+000f8b0c 0021       movs       r1, #0
+000f8b0e 4ff0000a   mov.w      sl, #0
+000f8b12 0025       movs       r5, #0
+000f8b14 c8f82001   str.w      r0, [r8, #0x120]
+000f8b18 4ff0ff30   mov.w      r0, #-1
+000f8b1c c8f82c11   str.w      r1, [r8, #0x12c]
+000f8b20 c8f82411   str.w      r1, [r8, #0x124]
+000f8b24 c8f81011   str.w      r1, [r8, #0x110]
+000f8b28 c8f80c11   str.w      r1, [r8, #0x10c]
+000f8b2c c8f81401   str.w      r0, [r8, #0x114]
+000f8b30 8c48       ldr        r0, [pc, #0x230]
+000f8b32 c8f80801   str.w      r0, [r8, #0x108]
+000f8b36 0020       movs       r0, #0
+000f8b38 0790       str        r0, [sp, #0x1c]
+000f8b3a 4046       mov        r0, r8
+000f8b3c cdf80c80   str.w      r8, [sp, #0xc]
+
+## rkof MTIC scheduler payload metadata [0xf8bf4,0xf8c42)
+000f8bf4 002e       cmp        r6, #0
+000f8bf6 00f09880   beq.w      #0xf8d2a
+000f8bfa 5846       mov        r0, fp
+000f8bfc 4946       mov        r1, sb
+000f8bfe d3f02eff   bl         #0x1cca5e
+000f8c02 d4f8f000   ldr.w      r0, [r4, #0xf0]
+000f8c06 ddf81ca0   ldr.w      sl, [sp, #0x1c]
+000f8c0a 0522       movs       r2, #5
+000f8c0c c06a       ldr        r0, [r0, #0x2c]
+000f8c0e cbf810a0   str.w      sl, [fp, #0x10]
+000f8c12 0168       ldr        r1, [r0]
+000f8c14 4b6b       ldr        r3, [r1, #0x34]
+000f8c16 0bf11401   add.w      r1, fp, #0x14
+000f8c1a 9847       blx        r3
+000f8c1c 0120       movs       r0, #1
+000f8c1e d8f85610   ldr.w      r1, [r8, #0x56]
+000f8c22 0025       movs       r5, #0
+000f8c24 8bf82800   strb.w     r0, [fp, #0x28]
+000f8c28 b8f80000   ldrh.w     r0, [r8]
+000f8c2c cbf82450   str.w      r5, [fp, #0x24]
+000f8c30 cbf81c10   str.w      r1, [fp, #0x1c]
+000f8c34 a0f10a02   sub.w      r2, r0, #0xa
+000f8c38 4f48       ldr        r0, [pc, #0x13c]
+000f8c3a cbf82020   str.w      r2, [fp, #0x20]
+000f8c3e e6f7f5fd   bl         #0xdf82c
+
+## rkof MTIC scheduler data description [0xf8c54,0xf8c88)
+000f8c54 d4f8f000   ldr.w      r0, [r4, #0xf0]
+000f8c58 01f10108   add.w      r8, r1, #1
+000f8c5c 0791       str        r1, [sp, #0x1c]
+000f8c5e c06a       ldr        r0, [r0, #0x2c]
+000f8c60 0168       ldr        r1, [r0]
+000f8c62 0a6b       ldr        r2, [r1, #0x30]
+000f8c64 3146       mov        r1, r6
+000f8c66 9047       blx        r2
+000f8c68 3046       mov        r0, r6
+000f8c6a 4946       mov        r1, sb
+000f8c6c d3f0f7fe   bl         #0x1cca5e
+000f8c70 dbf82000   ldr.w      r0, [fp, #0x20]
+000f8c74 7561       str        r5, [r6, #0x14]
+000f8c76 2146       mov        r1, r4
+000f8c78 3061       str        r0, [r6, #0x10]
+000f8c7a d4f80801   ldr.w      r0, [r4, #0x108]
+000f8c7e f561       str        r5, [r6, #0x1c]
+000f8c80 b061       str        r0, [r6, #0x18]
+000f8c82 4ff0ff30   mov.w      r0, #-1
+000f8c86 3062       str        r0, [r6, #0x20]
+
+## rkof MTIC scheduler virtual send [0xf8cb0,0xf8ce0)
+000f8cb0 0799       ldr        r1, [sp, #0x1c]
+000f8cb2 dde90384   ldrd       r8, r4, [sp, #0xc]
+000f8cb6 99b1       cbz        r1, #0xf8ce0
+000f8cb8 294e       ldr        r6, [pc, #0xa4]
+000f8cba c8f81c11   str.w      r1, [r8, #0x11c]
+000f8cbe 3046       mov        r0, r6
+000f8cc0 e6f7b4fd   bl         #0xdf82c
+000f8cc4 d8f8f000   ldr.w      r0, [r8, #0xf0]
+000f8cc8 2246       mov        r2, r4
+000f8cca 069c       ldr        r4, [sp, #0x18]
+000f8ccc c06a       ldr        r0, [r0, #0x2c]
+000f8cce 2346       mov        r3, r4
+000f8cd0 0168       ldr        r1, [r0]
+000f8cd2 0d6c       ldr        r5, [r1, #0x40]
+000f8cd4 0199       ldr        r1, [sp, #4]
+000f8cd6 a847       blx        r5
+000f8cd8 1f4d       ldr        r5, [pc, #0x7c]
+000f8cda e0b1       cbz        r0, #0xf8d16
+000f8cdc 2548       ldr        r0, [pc, #0x94]
+000f8cde 02e0       b          #0xf8ce6
+
+## rkof native UARP transport validation [0xeea2c,0xeeaa0)
+000eea2c f0b5       push       {r4, r5, r6, r7, lr}
+000eea2e 03af       add        r7, sp, #0xc
+000eea30 2de9000f   push.w     {r8, sb, sl, fp}
+000eea34 a7b0       sub        sp, #0x9c
+000eea36 0020       movs       r0, #0
+000eea38 8946       mov        sb, r1
+000eea3a 2690       str        r0, [sp, #0x98]
+000eea3c a2b1       cbz        r2, #0xeea68
+000eea3e 106b       ldr        r0, [r2, #0x30]
+000eea40 7c49       ldr        r1, [pc, #0x1f0]
+000eea42 1446       mov        r4, r2
+000eea44 8842       cmp        r0, r1
+000eea46 15d1       bne        #0xeea74
+000eea48 606a       ldr        r0, [r4, #0x24]
+000eea4a c8b1       cbz        r0, #0xeea80
+000eea4c 1d46       mov        r5, r3
+000eea4e ebb1       cbz        r3, #0xeea8c
+000eea50 26a9       add        r1, sp, #0x98
+000eea52 4846       mov        r0, sb
+000eea54 94f73afd   bl         #0x834cc
+000eea58 58b3       cbz        r0, #0xeeab2
+000eea5a 7f49       ldr        r1, [pc, #0x1fc]
+000eea5c 0646       mov        r6, r0
+000eea5e 0520       movs       r0, #5
+000eea60 4a46       mov        r2, sb
+000eea62 e7f7edff   bl         #0xd6a40
+000eea66 1be0       b          #0xeeaa0
+000eea68 40f28620   movw       r0, #0x286
+000eea6c 0090       str        r0, [sp]
+000eea6e 7449       ldr        r1, [pc, #0x1d0]
+000eea70 744a       ldr        r2, [pc, #0x1d0]
+000eea72 10e0       b          #0xeea96
+000eea74 40f28720   movw       r0, #0x287
+000eea78 0090       str        r0, [sp]
+000eea7a 7149       ldr        r1, [pc, #0x1c4]
+000eea7c 734a       ldr        r2, [pc, #0x1cc]
+000eea7e 0ae0       b          #0xeea96
+000eea80 40f28920   movw       r0, #0x289
+000eea84 0090       str        r0, [sp]
+000eea86 6e49       ldr        r1, [pc, #0x1b8]
+000eea88 714a       ldr        r2, [pc, #0x1c4]
+000eea8a 04e0       b          #0xeea96
+000eea8c 40f28a20   movw       r0, #0x28a
+000eea90 0090       str        r0, [sp]
+000eea92 6b49       ldr        r1, [pc, #0x1ac]
+000eea94 6f4a       ldr        r2, [pc, #0x1bc]
+000eea96 6c4b       ldr        r3, [pc, #0x1b0]
+000eea98 e8f71af8   bl         #0xd6ad0
+000eea9c 4ff00046   mov.w      r6, #-0x80000000
+
+## rkof UARP default reader selection [0xeeace,0xeeae4)
+000eeace e06a       ldr        r0, [r4, #0x2c]
+000eead0 c8f83c10   str.w      r1, [r8, #0x3c]
+000eead4 c8f804a0   str.w      sl, [r8, #4]
+000eead8 6149       ldr        r1, [pc, #0x184]
+000eeada 0028       cmp        r0, #0
+000eeadc 18bf       it         ne
+000eeade 0146       movne      r1, r0
+000eeae0 c8f84410   str.w      r1, [r8, #0x44]
+
+## rkof MTIC serializer selection [0xeeb6a,0xeeb90)
+000eeb6a 079e       ldr        r6, [sp, #0x1c]
+000eeb6c 3f49       ldr        r1, [pc, #0xfc]
+000eeb6e 5846       mov        r0, fp
+000eeb70 33f045f8   bl         #0x121bfe
+000eeb74 60b1       cbz        r0, #0xeeb90
+000eeb76 0498       ldr        r0, [sp, #0x10]
+000eeb78 626a       ldr        r2, [r4, #0x24]
+000eeb7a 2946       mov        r1, r5
+000eeb7c 3346       mov        r3, r6
+000eeb7e 0290       str        r0, [sp, #8]
+000eeb80 0598       ldr        r0, [sp, #0x14]
+000eeb82 0190       str        r0, [sp, #4]
+000eeb84 0698       ldr        r0, [sp, #0x18]
+000eeb86 0090       str        r0, [sp]
+000eeb88 4046       mov        r0, r8
+000eeb8a 31f017f9   bl         #0x11fdbc
+000eeb8e 0fe0       b          #0xeebb0
+
+## rkof UARP asset final registration and offer [0xeebb4,0xeebe0)
+000eebb4 089c       ldr        r4, [sp, #0x20]
+000eebb6 0120       movs       r0, #1
+000eebb8 4146       mov        r1, r8
+000eebba c8f85000   str.w      r0, [r8, #0x50]
+000eebbe 2046       mov        r0, r4
+000eebc0 31f0f3fb   bl         #0x1203aa
+000eebc4 c8f80000   str.w      r0, [r8]
+000eebc8 d4f89c03   ldr.w      r0, [r4, #0x39c]
+000eebcc 5146       mov        r1, sl
+000eebce 4246       mov        r2, r8
+000eebd0 c4f89c83   str.w      r8, [r4, #0x39c]
+000eebd4 c8f84c00   str.w      r0, [r8, #0x4c]
+000eebd8 2046       mov        r0, r4
+000eebda 31f0cffc   bl         #0x12057c
+000eebde 18b3       cbz        r0, #0xeec28
+
+## rkof MTIC asset builder and metadata encoding [0x11fdbc,0x11fe8c)
+0011fdbc f0b5       push       {r4, r5, r6, r7, lr}
+0011fdbe 03af       add        r7, sp, #0xc
+0011fdc0 2de9000f   push.w     {r8, sb, sl, fp}
+0011fdc4 89b0       sub        sp, #0x24
+0011fdc6 8946       mov        sb, r1
+0011fdc8 0146       mov        r1, r0
+0011fdca 3248       ldr        r0, [pc, #0xc8]
+0011fdcc 1446       mov        r4, r2
+0011fdce 0122       movs       r2, #1
+0011fdd0 1e46       mov        r6, r3
+0011fdd2 00f0fefa   bl         #0x1203d2
+0011fdd6 0028       cmp        r0, #0
+0011fdd8 4dd0       beq        #0x11fe76
+0011fdda 8246       mov        sl, r0
+0011fddc 3869       ldr        r0, [r7, #0x10]
+0011fdde fb68       ldr        r3, [r7, #0xc]
+0011fde0 ba68       ldr        r2, [r7, #8]
+0011fde2 2d49       ldr        r1, [pc, #0xb4]
+0011fde4 294d       ldr        r5, [pc, #0xa4]
+0011fde6 0791       str        r1, [sp, #0x1c]
+0011fde8 0d60       str        r5, [r1]
+0011fdea cde90005   strd       r0, r5, [sp]
+0011fdee 5046       mov        r0, sl
+0011fdf0 3146       mov        r1, r6
+0011fdf2 01f0fbfc   bl         #0x1217ec
+0011fdf6 2648       ldr        r0, [pc, #0x98]
+0011fdf8 09f11406   add.w      r6, sb, #0x14
+0011fdfc 651c       adds       r5, r4, #1
+0011fdfe 00f10109   add.w      sb, r0, #1
+0011fe02 013d       subs       r5, #1
+0011fe04 3ad0       beq        #0x11fe7c
+0011fe06 2148       ldr        r0, [pc, #0x84]
+0011fe08 8046       mov        r8, r0
+0011fe0a 0798       ldr        r0, [sp, #0x1c]
+0011fe0c c0f80080   str.w      r8, [r0]
+0011fe10 56f808bc   ldr        fp, [r6, #-0x8]
+0011fe14 3069       ldr        r0, [r6, #0x10]
+0011fe16 f268       ldr        r2, [r6, #0xc]
+0011fe18 347d       ldrb       r4, [r6, #0x14]
+0011fe1a 56f8041c   ldr        r1, [r6, #-0x4]
+0011fe1e 56f8143c   ldr        r3, [r6, #-0x14]
+0011fe22 56f810cc   ldr        ip, [r6, #-0x10]
+0011fe26 56f80cec   ldr        lr, [r6, #-0xc]
+0011fe2a cde90424   strd       r2, r4, [sp, #0x10]
+0011fe2e cde902b0   strd       fp, r0, [sp, #8]
+0011fe32 5046       mov        r0, sl
+0011fe34 4246       mov        r2, r8
+0011fe36 cde900ce   strd       ip, lr, [sp]
+0011fe3a 01f027fd   bl         #0x12188c
+0011fe3e b068       ldr        r0, [r6, #8]
+0011fe40 b6f7f8fd   bl         #0xd6a34
+0011fe44 0890       str        r0, [sp, #0x20]
+0011fe46 56f8041c   ldr        r1, [r6, #-0x4]
+0011fe4a 08a8       add        r0, sp, #0x20
+0011fe4c 4a46       mov        r2, sb
+0011fe4e 0423       movs       r3, #4
+0011fe50 0090       str        r0, [sp]
+0011fe52 5046       mov        r0, sl
+0011fe54 01f06efd   bl         #0x121934
+0011fe58 70b9       cbnz       r0, #0x11fe78
+0011fe5a 56f8041c   ldr        r1, [r6, #-0x4]
+0011fe5e 0c4a       ldr        r2, [pc, #0x30]
+0011fe60 5046       mov        r0, sl
+0011fe62 0523       movs       r3, #5
+0011fe64 06f12c04   add.w      r4, r6, #0x2c
+0011fe68 0096       str        r6, [sp]
+0011fe6a 01f063fd   bl         #0x121934
+0011fe6e 0028       cmp        r0, #0
+0011fe70 2646       mov        r6, r4
+0011fe72 c6d0       beq        #0x11fe02
+0011fe74 00e0       b          #0x11fe78
+0011fe76 0b20       movs       r0, #0xb
+0011fe78 aaf0c5b8   b.w        #0x1ca006
+0011fe7c 5046       mov        r0, sl
+0011fe7e 09b0       add        sp, #0x24
+0011fe80 bde8000f   pop.w      {r8, sb, sl, fp}
+0011fe84 bde8f040   pop.w      {r4, r5, r6, r7, lr}
+0011fe88 01f0d4bd   b.w        #0x121a34
+
+## rkof u32 endian conversion helper [0xd6a34,0xd6a38)
+000d6a34 00ba       rev        r0, r0
+000d6a36 7047       bx         lr
+
+## rkof UARP default reader argument binding [0xd4a1c,0xd4a42)
+000d4a1c f0b5       push       {r4, r5, r6, r7, lr}
+000d4a1e 03af       add        r7, sp, #0xc
+000d4a20 2de9e00f   push.w     {r5, r6, r7, r8, sb, sl, fp}
+000d4a24 0546       mov        r5, r0
+000d4a26 4ff00040   mov.w      r0, #-0x80000000
+000d4a2a 002d       cmp        r5, #0
+000d4a2c 57d0       beq        #0xd4ade
+000d4a2e 1646       mov        r6, r2
+000d4a30 002a       cmp        r2, #0
+000d4a32 54d0       beq        #0xd4ade
+000d4a34 1c46       mov        r4, r3
+000d4a36 002b       cmp        r3, #0
+000d4a38 51d0       beq        #0xd4ade
+000d4a3a 8a46       mov        sl, r1
+000d4a3c 6449       ldr        r1, [pc, #0x190]
+000d4a3e fef089fa   bl         #0x1d2f54
+
+## rkof UARP reader MTIC branch [0xd4ae2,0xd4b30)
+000d4ae2 4149       ldr        r1, [pc, #0x104]
+000d4ae4 faf060fb   bl         #0x1cf1a8
+000d4ae8 10b3       cbz        r0, #0xd4b30
+000d4aea 3348       ldr        r0, [pc, #0xcc]
+000d4aec 0af09efe   bl         #0xdf82c
+000d4af0 fdf762fb   bl         #0xd21b8
+000d4af4 d0f8f460   ldr.w      r6, [r0, #0xf4]
+000d4af8 8346       mov        fp, r0
+000d4afa 06f10805   add.w      r5, r6, #8
+000d4afe f8f058f9   bl         #0x1ccdb2
+000d4b02 baf1000f   cmp.w      sl, #0
+000d4b06 05d0       beq        #0xd4b14
+000d4b08 b9f1000f   cmp.w      sb, #0
+000d4b0c 02d1       bne        #0xd4b14
+000d4b0e 2b48       ldr        r0, [pc, #0xac]
+000d4b10 0af08cfe   bl         #0xdf82c
+000d4b14 7669       ldr        r6, [r6, #0x14]
+000d4b16 4eb1       cbz        r6, #0xd4b2c
+000d4b18 3188       ldrh       r1, [r6]
+000d4b1a 09eb0800   add.w      r0, sb, r8
+000d4b1e 8842       cmp        r0, r1
+000d4b20 1bd9       bls        #0xd4b5a
+000d4b22 d6f85610   ldr.w      r1, [r6, #0x56]
+000d4b26 2748       ldr        r0, [pc, #0x9c]
+000d4b28 0af080fe   bl         #0xdf82c
+000d4b2c 0026       movs       r6, #0
+000d4b2e 1fe0       b          #0xd4b70
+
+## rkof UARP reader native payload source [0xd4b5a,0xd4b80)
+000d4b5a d6f85630   ldr.w      r3, [r6, #0x56]
+000d4b5e 1848       ldr        r0, [pc, #0x60]
+000d4b60 4146       mov        r1, r8
+000d4b62 4a46       mov        r2, sb
+000d4b64 0af062fe   bl         #0xdf82c
+000d4b68 06eb0900   add.w      r0, r6, sb
+000d4b6c 00f10a06   add.w      r6, r0, #0xa
+000d4b70 f8f05afe   bl         #0x1cd828
+000d4b74 26b1       cbz        r6, #0xd4b80
+000d4b76 2046       mov        r0, r4
+000d4b78 3146       mov        r1, r6
+000d4b7a faf0d9fa   bl         #0x1cf130
+000d4b7e ade7       b          #0xd4adc
+
+## rkof UARP reader length and offset helper [0x1d2f54,0x1d2f5e)
+001d2f54 d7f80c90   ldr.w      sb, [r7, #0xc]
+001d2f58 d7f80880   ldr.w      r8, [r7, #8]
+001d2f5c 7047       bx         lr
+
+## rkof UARP reader copy helper [0x1cf130,0x1cf136)
+001cf130 4246       mov        r2, r8
+001cf132 4af60fb9   b.w        #0x19354
+
+## rkof UARP adapter descriptor initializer [0xee9a6,0xee9ac)
+000ee9a6 0846       mov        r0, r1
+000ee9a8 93f7d4b8   b.w        #0x81b54
+
+## rkof UARP asset descriptor zero initialization [0x81b54,0x81b76)
+00081b54 70b1       cbz        r0, #0x81b74
+00081b56 d0b5       push       {r4, r6, r7, lr}
+00081b58 02af       add        r7, sp, #8
+00081b5a 0021       movs       r1, #0
+00081b5c 3822       movs       r2, #0x38
+00081b5e 4cf16ffc   bl         #0x1ce440
+00081b62 0548       ldr        r0, [pc, #0x14]
+00081b64 2063       str        r0, [r4, #0x30]
+00081b66 0220       movs       r0, #2
+00081b68 a062       str        r0, [r4, #0x28]
+00081b6a 4ff0ff30   mov.w      r0, #-1
+00081b6e e061       str        r0, [r4, #0x1c]
+00081b70 bde8d040   pop.w      {r4, r6, r7, lr}
+00081b74 7047       bx         lr
+
+## rkof UARP descriptor memset helper [0x1ce440,0x1ce446)
+001ce440 0446       mov        r4, r0
+001ce442 4bf615b8   b.w        #0x19470
+
+## Pointer words / table slots
+00136124 -> 64776e30  dwn0 numeric selector
+001d5570 -> 20076388  sequence singleton address
+001d5590 -> 0023c190  final sequence vtable storage
+0023c3e4 -> 00135ced  final sequence vtable slot24c
+0010a96c -> 20076388  quality callback sequence singleton
+0010a8b8 -> 0010a8bd  quality queued callback
+001105ac -> 20114cb8  audio root global
+00111cbc -> 20074e10  metrics manager singleton
+00111cc4 -> 00238abc  quality request interface vtable base
+00238ac4 -> 0010a899  quality request interface first slot
+000e0100 -> 20114cb8  provider audio root
+0008ff70 -> 20114668  legacy-shaped report global
+0008ff74 -> 200cdbe0  provider owner global
+0017f384 -> 00232684  provider installed vtable base
+0017f388 -> 200cdbe0  provider owner during registration
+0023268c -> 000e00a5  provider gate slot0
+00232694 -> 000e00bf  provider adaptation slot8
+00232698 -> 000e00c9  provider metrics read slotc
+0017f34c -> 000d19a9  native logger constructor callback
+0017ef00 -> 200cda00  parent logger singleton
+0017ef0c -> 00231c84  parent logger installed vtable base
+00231ca0 -> 000d1f3d  parent logger vtable slot14
+0017eefc -> 00242e2c  UARP transport installed vtable base
+00242e74 -> 000eea2d  UARP transport virtual send slot40
+000d2064 -> 0024282c  native metric version table
+000f8d64 -> 4349544d  MTIC asset tag LE integer
+000eec60 -> 000d4a1d  default UARP asset reader
+000eec6c -> 00250978  MTIC comparison string
+000eec48 -> 0024e105  UARPL3 source filename
+0011fe8c -> 4349544d  MTIC builder tag LE integer
+000d4be8 -> 00250978  UARP reader MTIC branch string
+00242e60 -> 000ee9a7  UARP transport descriptor initialization slot2c
+
+## Native version-table row
+RKOF u16[0x24282c + 2 * 0x11] = 1. Parent combines (ID <<16) | version.
+
+## DownLinkClientMgr property switch
+proxy 0x19f: halfword 0xb2 -> 0x89cbc; decoder property 0x25c
+proxy 0x1a0: halfword 0x126 -> 0x89e8c; decoder property 0x25d
+proxy 0x1b3: halfword 0xf6 -> 0x89dcc; decoder property 0x262
+proxy 0x1b4: halfword 0x14 -> 0x89a44; decoder property 0x263
+
+## Referenced source strings
+00252a78: HeadsetSequenceManager.cpp
+002513e0: audio_quality_impl_rtk.cpp
+0025103b: metrics.cpp
+0024e105: UARPL3Accessory.c
+00250978: MTIC

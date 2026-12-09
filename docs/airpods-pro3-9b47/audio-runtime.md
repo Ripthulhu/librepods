@@ -210,15 +210,20 @@ The histogram words saturate at 16 bits. The scalar PLC counter follows a
 different condition involving nonzero output and codec status 5; it is not the
 same measurement as the attempt-run histogram or a count of lost radio packets.
 
-### There is a local statistics log, but no demonstrated phone route
+### Local statistics logging and the later MTIC export trace
 
 The downward transition out of `pwrd` produces notification `0x6b`. When codec
 state and library handle are valid, the decoder reads the scalar GAP/PLC values
 and all eight histogram words and sends them to an internal formatter/logger.
 This branch does not clear the values it reads.
 
-That path helps identify where statistics are consumed inside the DSP. A
-Bluetooth/AACP bridge carrying those values to Android remains unestablished.
+That path identifies one consumer inside the DSP. The later
+[audio telemetry transport trace](audio-transport.md) establishes a separate
+collector which copies the four-bin histograms into native MTIC event
+`0x00110001`, exported over UARP. Apple host code implements UARP over AACP
+`0x4f`, and an existing Mac capture contains real MTIC transfers. The specific
+audio-quality record has not yet been observed in a capture. Scalar counters
+are read by the collector but are not copied by its audio-quality callback.
 
 **Proof:** [decoder findings](evidence/audio/diagnostics/FINDINGS.md),
 [bounded instructions](evidence/audio/diagnostics/bounded-proof.txt),
@@ -255,8 +260,11 @@ error log. The eight-byte record fields are documented structurally without
 inventing error names or timestamp units.
 
 These are **earbud-internal controller commands**. They are not instructions
-to send these numbers as AACP commands or to Android's own controller. A working
-phone-to-earbud bridge remains to be demonstrated.
+to send these numbers as AACP commands or to Android's own controller. The
+[later transport trace](audio-transport.md#6-controller-diagnostics-and-perf_stats-remain-separate)
+connects them to a compiled AACP `0x17` command/reply tunnel behind a
+production-related gate. Acceptance on retail buds and ordinary phone use
+remain unobserved.
 
 ### AACP `0x50` is not an established statistics query
 
@@ -264,7 +272,10 @@ Although the opcode is named `PERF_STATS`, its entry in the reviewed incoming
 RKOF AACP dispatcher goes to the default cleanup/return case. That rules out
 calling a bare `0x50` request an established getter through this receiver.
 It does not rule out an outgoing report, another service or an engineering
-route elsewhere in the firmware.
+route elsewhere in the firmware. The
+[later iOS host trace](evidence/audio-transport/host-route/FINDINGS.md)
+identifies incoming `0x50` as connection, boot, A2DP setup and SCO setup records,
+separate from the PLC/GAP metric.
 
 **Proof:** [controller findings](evidence/audio/controller/FINDINGS.md),
 [bounded instructions](evidence/audio/controller/bounded-proof.txt),
@@ -272,11 +283,12 @@ route elsewhere in the firmware.
 
 ## Next investigation targets
 
-The highest-value missing link is a proven phone-accessible transport for the
-decoder or controller statistics, including whether collection is active for
-the actual Classic AAC-ELD stream. Once available, log each source's reset or
-consumption boundary along with the exact returned bytes before combining its
-numbers with packet-arrival and listening observations.
+The [transport follow-up](audio-transport.md) now identifies the decoder's
+installed MTIC exporter and a gated controller-command tunnel. The next missing
+link is an actual audio-quality asset from the user's stream, with its runtime
+eligibility and emission conditions. Preserve each source's reset or consuming
+read boundary and the exact returned bytes before combining its numbers with
+packet-arrival and listening observations.
 
 For microphone work, complete the incoming configuration and downstream
 transport traces, locate the external caller of the one-shot position setter,

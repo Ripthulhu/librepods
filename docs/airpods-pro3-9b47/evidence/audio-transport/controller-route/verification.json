@@ -1,0 +1,37 @@
+{
+  "all_passed": true,
+  "images_verified": [
+    "rkof",
+    "acib"
+  ],
+  "bounded_regions_verified": 45,
+  "direct_branches_verified": 143,
+  "literal_words_verified": 8,
+  "command_descriptors_verified": 2,
+  "gate_anchors_verified": 6,
+  "source_derived_packet_examples": [
+    {
+      "opcode": "0xfe09",
+      "internal_id": "0x209",
+      "modern_aacp_request_without_lower_transport_header": "17000800000005000109fe0000",
+      "modern_aacp_response_prefix_without_lower_transport_header": "1700080000004f000209fe4a00",
+      "returned_data_bytes": 74,
+      "response_inner_body_bytes": 79,
+      "response_aacp_bytes_without_lower_transport_header": 87,
+      "captured_or_transmitted": false
+    },
+    {
+      "opcode": "0xfe0b",
+      "internal_id": "0x20b",
+      "modern_aacp_request_without_lower_transport_header": "1700080000000500010bfe0000",
+      "modern_aacp_response_prefix_without_lower_transport_header": "170008000000f900020bfef400",
+      "returned_data_bytes": 244,
+      "response_inner_body_bytes": 249,
+      "response_aacp_bytes_without_lower_transport_header": 257,
+      "captured_or_transmitted": false
+    }
+  ],
+  "retail_acceptance_established": false,
+  "firmware_emulated_or_executed": false,
+  "device_requests_sent": 0
+}

@@ -1,0 +1,797 @@
+{
+  "schema_version": 1,
+  "scope": "static 9B47 DSP receiver diagnostics to installed MTIC UARP asset route",
+  "images": {
+    "rkof": {
+      "bytes": 2546848,
+      "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+    },
+    "sbd1": {
+      "bytes": 1582080,
+      "sha256": "c8db94988a85b38004b9700ecd1c1e4042c05d25fcf9722ce34ead9727fd55bf"
+    }
+  },
+  "regions": [
+    {
+      "image": "sbd1",
+      "label": "proxy switch",
+      "start": "0x899c8",
+      "end_exclusive": "0x899f4",
+      "sha256": "e3066f1615d56c63043e1997a6b1eff838c56a569846c1492a755cf67ec4ab71"
+    },
+    {
+      "image": "sbd1",
+      "label": "proxy PLC scalar",
+      "start": "0x89cbc",
+      "end_exclusive": "0x89ccc",
+      "sha256": "8fd3a03149c419eeb7b7109ba26c5a1bb9f22884498511a0509ee78640e708e7"
+    },
+    {
+      "image": "sbd1",
+      "label": "proxy GAP scalar",
+      "start": "0x89e8c",
+      "end_exclusive": "0x89e9c",
+      "sha256": "d875fb7eb2fd9f8727a21de16c8452baca9c91a3cfea04e925cb59d2c0ad74fa"
+    },
+    {
+      "image": "sbd1",
+      "label": "proxy PLC histogram",
+      "start": "0x89dcc",
+      "end_exclusive": "0x89ddc",
+      "sha256": "05eee4cae195ccc5b55249d5133145defa6a598b3ac5035b0a4f2d534a378127"
+    },
+    {
+      "image": "sbd1",
+      "label": "proxy GAP histogram",
+      "start": "0x89a44",
+      "end_exclusive": "0x89a54",
+      "sha256": "4248b8053cb60731e7e492824748d779378bb14833a07ac3f75096c1d611658c"
+    },
+    {
+      "image": "sbd1",
+      "label": "decoder selected virtual getter",
+      "start": "0xed5cc",
+      "end_exclusive": "0xed5e0",
+      "sha256": "94af5e3056b084f2318d5ada143d4545022b7dedef2011585ea7fedbeff86e87"
+    },
+    {
+      "image": "sbd1",
+      "label": "property call helper",
+      "start": "0xebd90",
+      "end_exclusive": "0xebda0",
+      "sha256": "2a4d8a49fd2bc7082fa6c1e43eb1bd00654e40510d11fd5a7592bc3b327ac02c"
+    },
+    {
+      "image": "sbd1",
+      "label": "decoder histogram binding",
+      "start": "0x9bea4",
+      "end_exclusive": "0x9bec8",
+      "sha256": "4348230bc8bdc2fe92d4b3e49d41d8e62629234d0a362b862a3187977c2d508d"
+    },
+    {
+      "image": "sbd1",
+      "label": "GAP property identifier",
+      "start": "0xf1e14",
+      "end_exclusive": "0xf1e20",
+      "sha256": "c870c5ed930beb1d9c4ca660f11850f9186393053a19023696b269f264d124bf"
+    },
+    {
+      "image": "sbd1",
+      "label": "PLC property identifier",
+      "start": "0xf1e50",
+      "end_exclusive": "0xf1e5c",
+      "sha256": "13a37c2c00d848b0448f3652bd0155c456fa7741586cc0287859359ff5d1ae8f"
+    },
+    {
+      "image": "sbd1",
+      "label": "eight byte property helper",
+      "start": "0xee258",
+      "end_exclusive": "0xee268",
+      "sha256": "d9bc80aca34cccae307867474a39cdeb1767547e08704a41ce84790399bd14f0"
+    },
+    {
+      "image": "rkof",
+      "label": "collector mode guard",
+      "start": "0x135cec",
+      "end_exclusive": "0x135d48",
+      "sha256": "2e85582cb1cdf4f7a2ed9937daf795bbb743f12e24b1d1a51f00e8d8807cdf8c"
+    },
+    {
+      "image": "rkof",
+      "label": "collector four diagnostics reads",
+      "start": "0x135e66",
+      "end_exclusive": "0x135ec6",
+      "sha256": "68195cf5c341770c2fb8232b02e09c0bba9bd9f5c88bd227f2d88d177e16a9b9"
+    },
+    {
+      "image": "rkof",
+      "label": "scalar virtual getter helper",
+      "start": "0x1cd284",
+      "end_exclusive": "0x1cd28e",
+      "sha256": "bcd78a06a515f78e32cb869146a32bd11970bcb1116ce9a0223d47db0e6a8bdd"
+    },
+    {
+      "image": "rkof",
+      "label": "block virtual getter helper A",
+      "start": "0x1cada4",
+      "end_exclusive": "0x1cadb2",
+      "sha256": "e5a5ec14cce71bf91bf635a87cbc25d1d58cf933f2c2691ed00e240b3e8569df"
+    },
+    {
+      "image": "rkof",
+      "label": "block virtual getter helper B",
+      "start": "0x1c9bda",
+      "end_exclusive": "0x1c9be8",
+      "sha256": "3ab7dc68c2e3e6cd808d99d821bf9b321e28d24c000bb4f394c85b92e9d20a7e"
+    },
+    {
+      "image": "rkof",
+      "label": "sequence singleton initialization",
+      "start": "0x1d540a",
+      "end_exclusive": "0x1d5422",
+      "sha256": "ff237e41373c741146d8e52b5faef165b58b191897200cc92fc3a01312e631ce"
+    },
+    {
+      "image": "rkof",
+      "label": "sequence final vtable binding",
+      "start": "0x1d5506",
+      "end_exclusive": "0x1d550e",
+      "sha256": "1ce7caab3816eb60621ac6e3be80b81457fa1a90db24b80f7e09d76ff2465fce"
+    },
+    {
+      "image": "rkof",
+      "label": "audio quality async request",
+      "start": "0x10a898",
+      "end_exclusive": "0x10a8b8",
+      "sha256": "afe53984c05b06d1eb959525b7acbc8edf4542419f0f53aaf861d41b34118584"
+    },
+    {
+      "image": "rkof",
+      "label": "audio quality callback",
+      "start": "0x10a8bc",
+      "end_exclusive": "0x10a940",
+      "sha256": "82c249af4c1182947378866c63f3e9e6bd82bd4d5044781627ac0173d0b6ea73"
+    },
+    {
+      "image": "rkof",
+      "label": "audio root global local binding",
+      "start": "0x1103e8",
+      "end_exclusive": "0x1103f0",
+      "sha256": "b2a902e7c37a9893d39524c9a0e77546a12e2080be24f8eb0cda112cb073ee03"
+    },
+    {
+      "image": "rkof",
+      "label": "metrics manager and interface initialization",
+      "start": "0x111942",
+      "end_exclusive": "0x1119a8",
+      "sha256": "c2ee637e3bbbc8abb84b6034d5264b65dceee62e0499e7da05cb82f1cf77fd42"
+    },
+    {
+      "image": "rkof",
+      "label": "metrics manager published in audio root",
+      "start": "0x111b4e",
+      "end_exclusive": "0x111b54",
+      "sha256": "86e9630993f15848d0d6198e5a9ae7f49507651edc2fd8988adcbab07cce5d63"
+    },
+    {
+      "image": "rkof",
+      "label": "stream shared collector call",
+      "start": "0x1cceb2",
+      "end_exclusive": "0x1ccecc",
+      "sha256": "a866c2edae5f2c0588124026bc129d106504b2c8b559ffedc84e9ba184e43975"
+    },
+    {
+      "image": "rkof",
+      "label": "provider metric copy",
+      "start": "0xe00c8",
+      "end_exclusive": "0xe00f8",
+      "sha256": "70a82301bb5ce8bc9eea73f4f5788f3c921a552421dc30a1d991347662c95eaa"
+    },
+    {
+      "image": "rkof",
+      "label": "metric copy helper",
+      "start": "0x1cf944",
+      "end_exclusive": "0x1cf94c",
+      "sha256": "f0c72ebae2f40d2ea17e20fb4edcad50a29f4cf9ede16040df6a7383045a3223"
+    },
+    {
+      "image": "rkof",
+      "label": "quality assembly event filter and allocation",
+      "start": "0x8fe7c",
+      "end_exclusive": "0x8fea8",
+      "sha256": "4fc4239d66363e01368dada228d3f9452caae23eb173856911ca0494cc29e8cd"
+    },
+    {
+      "image": "rkof",
+      "label": "quality assembly collects provider fields",
+      "start": "0x8fea8",
+      "end_exclusive": "0x8fef4",
+      "sha256": "794032f3386168d41a89f7b6514f3539e62021a95109af1c5e2c8796310c478b"
+    },
+    {
+      "image": "rkof",
+      "label": "quality assembly gate and dispatch",
+      "start": "0x8fef4",
+      "end_exclusive": "0x8ff36",
+      "sha256": "9c6a774444cf3a97b12fcff2c78f1a86eeff15874d781c5e8b3b9fda31f9f1af"
+    },
+    {
+      "image": "rkof",
+      "label": "provider virtual table helper",
+      "start": "0x1d1916",
+      "end_exclusive": "0x1d191e",
+      "sha256": "05a1006c230eeb5c1bad1675bb5755391ac947b2f8fd23cbcc52980362b54514"
+    },
+    {
+      "image": "rkof",
+      "label": "installed provider gate and adaptation",
+      "start": "0xe00a4",
+      "end_exclusive": "0xe00c8",
+      "sha256": "f5b517dedef5772db08b2f7baca1bf94f5647d7aee827219e29cf066ea1d75d2"
+    },
+    {
+      "image": "rkof",
+      "label": "native quality logger copy",
+      "start": "0xe007a",
+      "end_exclusive": "0xe00a4",
+      "sha256": "cc12799324db2ccab19197b86887d136f168dcaaa11710607afdbe1d1e4496ae"
+    },
+    {
+      "image": "rkof",
+      "label": "native logger forwarding helper",
+      "start": "0x1cce12",
+      "end_exclusive": "0x1cce18",
+      "sha256": "b98a4dfe38c9ac484841d59e1ec1d42b00063e5f41fe3e58b54ee80b54f15820"
+    },
+    {
+      "image": "rkof",
+      "label": "native logger constructor",
+      "start": "0xd19a8",
+      "end_exclusive": "0xd19d4",
+      "sha256": "c6896a800f2d0ee4f78c5a643d40d4c761b0833721fdb5c86c70d3e8d5141935"
+    },
+    {
+      "image": "rkof",
+      "label": "native logger parent virtual emit",
+      "start": "0xd19dc",
+      "end_exclusive": "0xd19f4",
+      "sha256": "58ae36afd4404f50f7f78223db8fe6c931bf443aa5281cbeaf0148ec23eadb31"
+    },
+    {
+      "image": "rkof",
+      "label": "provider ID17 body370 registration",
+      "start": "0x17f0a6",
+      "end_exclusive": "0x17f12c",
+      "sha256": "e9f05460816b1f89f7ef584ae5b02f20101d6ce47b81f80d33ad6ae301021406"
+    },
+    {
+      "image": "rkof",
+      "label": "native logger constructor pointer",
+      "start": "0x17efc6",
+      "end_exclusive": "0x17efd8",
+      "sha256": "a265616358d311fef0c63b2624a37efe1ed77c9b1dbbf0dbd86d573914cf6fa6"
+    },
+    {
+      "image": "rkof",
+      "label": "parent logger singleton and transport binding",
+      "start": "0x17ed76",
+      "end_exclusive": "0x17edda",
+      "sha256": "ba475d0e87da9e7f871b3b06ded06e6d712110ea97786954953f60175f1a74e9"
+    },
+    {
+      "image": "rkof",
+      "label": "parent vtable install helper",
+      "start": "0x1d0466",
+      "end_exclusive": "0x1d0470",
+      "sha256": "7ad2c019965b4a6e58ba2741dd01f3469f23e2b2ec7e649481edf6a091fce55e"
+    },
+    {
+      "image": "rkof",
+      "label": "parent register preservation into sl",
+      "start": "0x17ef4c",
+      "end_exclusive": "0x17ef8c",
+      "sha256": "bb1a37332f897d1f598a4530fa2e6217985898babe60f23c14a9d251dd246f58"
+    },
+    {
+      "image": "rkof",
+      "label": "parent field self binding",
+      "start": "0x17ee24",
+      "end_exclusive": "0x17ee3e",
+      "sha256": "fc3cad29530e8a0c10b56607e206480902f85887aba1a51bfe191aae29c8607d"
+    },
+    {
+      "image": "rkof",
+      "label": "parent native record creation and queue",
+      "start": "0xd1f3c",
+      "end_exclusive": "0xd202c",
+      "sha256": "096ac5978a3e5123c13eeceffb58f83cbe00aae691b103fa1080f12256fce35c"
+    },
+    {
+      "image": "rkof",
+      "label": "body copy length helper",
+      "start": "0x1d0eae",
+      "end_exclusive": "0x1d0eb4",
+      "sha256": "7e323ec76f384e4bb6e9f8341a550539cd166b1bb2011f925dd699e9897a8d87"
+    },
+    {
+      "image": "rkof",
+      "label": "MTIC scheduler asset initialization",
+      "start": "0xf8a86",
+      "end_exclusive": "0xf8b40",
+      "sha256": "cc43a698813f47807f59a8a48ef4a3d0843af81bd0393f9e79f2f1c4f83cfbfa"
+    },
+    {
+      "image": "rkof",
+      "label": "MTIC scheduler payload metadata",
+      "start": "0xf8bf4",
+      "end_exclusive": "0xf8c42",
+      "sha256": "6885f6b98a3e52cc51d6e207436655c52f8a128c993047000efd382849dfd29a"
+    },
+    {
+      "image": "rkof",
+      "label": "MTIC scheduler data description",
+      "start": "0xf8c54",
+      "end_exclusive": "0xf8c88",
+      "sha256": "113b722f36418a4e3732dcd4a3ed8bbaa952f0b079173501776c80ab20c27f34"
+    },
+    {
+      "image": "rkof",
+      "label": "MTIC scheduler virtual send",
+      "start": "0xf8cb0",
+      "end_exclusive": "0xf8ce0",
+      "sha256": "6d5ee85196f835530c496d186272220b28d96661a7062656b82749843d1fec9b"
+    },
+    {
+      "image": "rkof",
+      "label": "native UARP transport validation",
+      "start": "0xeea2c",
+      "end_exclusive": "0xeeaa0",
+      "sha256": "1fb125e6d74e684c2a9cd12584b6424be5b0d92d0e923f0c6e56c6d0e3cca5e3"
+    },
+    {
+      "image": "rkof",
+      "label": "UARP default reader selection",
+      "start": "0xeeace",
+      "end_exclusive": "0xeeae4",
+      "sha256": "ce237b4511e9a8f925217ba56979aebbf9b82b2dd20dd237f989ab2b9280c046"
+    },
+    {
+      "image": "rkof",
+      "label": "MTIC serializer selection",
+      "start": "0xeeb6a",
+      "end_exclusive": "0xeeb90",
+      "sha256": "78ecfbf5c04e2389314e894f1415fe51ec7070f2f98bf6966cdd5d421e158771"
+    },
+    {
+      "image": "rkof",
+      "label": "UARP asset final registration and offer",
+      "start": "0xeebb4",
+      "end_exclusive": "0xeebe0",
+      "sha256": "8371964b4b44ee6e8ee99b403d9fe4ad3399337c688c6e61f701ad0882dea10c"
+    },
+    {
+      "image": "rkof",
+      "label": "MTIC asset builder and metadata encoding",
+      "start": "0x11fdbc",
+      "end_exclusive": "0x11fe8c",
+      "sha256": "da94125235f9a0e6b3e770e44ed2d176370cdcadb50826bb791389e8398b49ec"
+    },
+    {
+      "image": "rkof",
+      "label": "u32 endian conversion helper",
+      "start": "0xd6a34",
+      "end_exclusive": "0xd6a38",
+      "sha256": "7a8f0cc1ae130c65908d3dbd4e89f7c7bd898743a4ee62deced9203383df3d11"
+    },
+    {
+      "image": "rkof",
+      "label": "UARP default reader argument binding",
+      "start": "0xd4a1c",
+      "end_exclusive": "0xd4a42",
+      "sha256": "7b2ec999dd18bfd07a3620179db11a6efdc8360048ae97e2b308573a019d1e40"
+    },
+    {
+      "image": "rkof",
+      "label": "UARP reader MTIC branch",
+      "start": "0xd4ae2",
+      "end_exclusive": "0xd4b30",
+      "sha256": "d68bb5df3bad62eda6f8d4b6570f48ed9c5076d5619867296c55c8b139d09885"
+    },
+    {
+      "image": "rkof",
+      "label": "UARP reader native payload source",
+      "start": "0xd4b5a",
+      "end_exclusive": "0xd4b80",
+      "sha256": "a614e872d6916edc1603cbdd130068b0220333bbbcedb22cf897c1b97f2af077"
+    },
+    {
+      "image": "rkof",
+      "label": "UARP reader length and offset helper",
+      "start": "0x1d2f54",
+      "end_exclusive": "0x1d2f5e",
+      "sha256": "713cfaadb8680dab06398088cefcda9f0058dc50fcc73415353f13de8209b5c1"
+    },
+    {
+      "image": "rkof",
+      "label": "UARP reader copy helper",
+      "start": "0x1cf130",
+      "end_exclusive": "0x1cf136",
+      "sha256": "e39f2e54ce8cf23b6a959632ab2f94bd96fd2cdd2a92b82794f5fbab7388377b"
+    },
+    {
+      "image": "rkof",
+      "label": "UARP adapter descriptor initializer",
+      "start": "0xee9a6",
+      "end_exclusive": "0xee9ac",
+      "sha256": "5ae317cc44adb175524aeb80499e33fb8ccd5045168134ef23832307f56baf02"
+    },
+    {
+      "image": "rkof",
+      "label": "UARP asset descriptor zero initialization",
+      "start": "0x81b54",
+      "end_exclusive": "0x81b76",
+      "sha256": "f116db254f6ec8d18d6b08e26d4ce74eeae7a763b478c8cc8668b737dc0f0c12"
+    },
+    {
+      "image": "rkof",
+      "label": "UARP descriptor memset helper",
+      "start": "0x1ce440",
+      "end_exclusive": "0x1ce446",
+      "sha256": "320a5883145165901f0ab0311c31abf33d10f029aaecefbd0442d73d0e9110a9"
+    }
+  ],
+  "words": [
+    {
+      "offset": "0x136124",
+      "value": "0x64776e30",
+      "label": "dwn0 numeric selector"
+    },
+    {
+      "offset": "0x1d5570",
+      "value": "0x20076388",
+      "label": "sequence singleton address"
+    },
+    {
+      "offset": "0x1d5590",
+      "value": "0x23c190",
+      "label": "final sequence vtable storage"
+    },
+    {
+      "offset": "0x23c3e4",
+      "value": "0x135ced",
+      "label": "final sequence vtable slot24c"
+    },
+    {
+      "offset": "0x10a96c",
+      "value": "0x20076388",
+      "label": "quality callback sequence singleton"
+    },
+    {
+      "offset": "0x10a8b8",
+      "value": "0x10a8bd",
+      "label": "quality queued callback"
+    },
+    {
+      "offset": "0x1105ac",
+      "value": "0x20114cb8",
+      "label": "audio root global"
+    },
+    {
+      "offset": "0x111cbc",
+      "value": "0x20074e10",
+      "label": "metrics manager singleton"
+    },
+    {
+      "offset": "0x111cc4",
+      "value": "0x238abc",
+      "label": "quality request interface vtable base"
+    },
+    {
+      "offset": "0x238ac4",
+      "value": "0x10a899",
+      "label": "quality request interface first slot"
+    },
+    {
+      "offset": "0xe0100",
+      "value": "0x20114cb8",
+      "label": "provider audio root"
+    },
+    {
+      "offset": "0x8ff70",
+      "value": "0x20114668",
+      "label": "legacy-shaped report global"
+    },
+    {
+      "offset": "0x8ff74",
+      "value": "0x200cdbe0",
+      "label": "provider owner global"
+    },
+    {
+      "offset": "0x17f384",
+      "value": "0x232684",
+      "label": "provider installed vtable base"
+    },
+    {
+      "offset": "0x17f388",
+      "value": "0x200cdbe0",
+      "label": "provider owner during registration"
+    },
+    {
+      "offset": "0x23268c",
+      "value": "0xe00a5",
+      "label": "provider gate slot0"
+    },
+    {
+      "offset": "0x232694",
+      "value": "0xe00bf",
+      "label": "provider adaptation slot8"
+    },
+    {
+      "offset": "0x232698",
+      "value": "0xe00c9",
+      "label": "provider metrics read slotc"
+    },
+    {
+      "offset": "0x17f34c",
+      "value": "0xd19a9",
+      "label": "native logger constructor callback"
+    },
+    {
+      "offset": "0x17ef00",
+      "value": "0x200cda00",
+      "label": "parent logger singleton"
+    },
+    {
+      "offset": "0x17ef0c",
+      "value": "0x231c84",
+      "label": "parent logger installed vtable base"
+    },
+    {
+      "offset": "0x231ca0",
+      "value": "0xd1f3d",
+      "label": "parent logger vtable slot14"
+    },
+    {
+      "offset": "0x17eefc",
+      "value": "0x242e2c",
+      "label": "UARP transport installed vtable base"
+    },
+    {
+      "offset": "0x242e74",
+      "value": "0xeea2d",
+      "label": "UARP transport virtual send slot40"
+    },
+    {
+      "offset": "0xd2064",
+      "value": "0x24282c",
+      "label": "native metric version table"
+    },
+    {
+      "offset": "0xf8d64",
+      "value": "0x4349544d",
+      "label": "MTIC asset tag LE integer"
+    },
+    {
+      "offset": "0xeec60",
+      "value": "0xd4a1d",
+      "label": "default UARP asset reader"
+    },
+    {
+      "offset": "0xeec6c",
+      "value": "0x250978",
+      "label": "MTIC comparison string"
+    },
+    {
+      "offset": "0xeec48",
+      "value": "0x24e105",
+      "label": "UARPL3 source filename"
+    },
+    {
+      "offset": "0x11fe8c",
+      "value": "0x4349544d",
+      "label": "MTIC builder tag LE integer"
+    },
+    {
+      "offset": "0xd4be8",
+      "value": "0x250978",
+      "label": "UARP reader MTIC branch string"
+    },
+    {
+      "offset": "0x242e60",
+      "value": "0xee9a7",
+      "label": "UARP transport descriptor initialization slot2c"
+    }
+  ],
+  "thumb_branches": [
+    {
+      "offset": "0x135e74",
+      "target": "0x1cd284"
+    },
+    {
+      "offset": "0x135e8a",
+      "target": "0x1cd284"
+    },
+    {
+      "offset": "0x135ea4",
+      "target": "0x1cada4"
+    },
+    {
+      "offset": "0x135ebc",
+      "target": "0x1c9bda"
+    },
+    {
+      "offset": "0x10a8b2",
+      "target": "0x810b0"
+    },
+    {
+      "offset": "0x10a8ce",
+      "target": "0x1ccbd6"
+    },
+    {
+      "offset": "0x10a8e2",
+      "target": "0x1ccd78"
+    },
+    {
+      "offset": "0xe00e6",
+      "target": "0x1cf944"
+    },
+    {
+      "offset": "0x8feda",
+      "target": "0x1d1916"
+    },
+    {
+      "offset": "0xe00c4",
+      "target": "0xe007a"
+    },
+    {
+      "offset": "0xe008a",
+      "target": "0x19354"
+    },
+    {
+      "offset": "0xe009c",
+      "target": "0x1cce12"
+    },
+    {
+      "offset": "0x1cce14",
+      "target": "0xd19dc"
+    },
+    {
+      "offset": "0xd1fc0",
+      "target": "0x1d0eae"
+    },
+    {
+      "offset": "0x1d0eb0",
+      "target": "0x19354"
+    },
+    {
+      "offset": "0x17ed9c",
+      "target": "0x80684"
+    },
+    {
+      "offset": "0x17edce",
+      "target": "0x1d0466"
+    },
+    {
+      "offset": "0xeeb8a",
+      "target": "0x11fdbc"
+    },
+    {
+      "offset": "0xeebda",
+      "target": "0x12057c"
+    },
+    {
+      "offset": "0x11fe40",
+      "target": "0xd6a34"
+    },
+    {
+      "offset": "0x11fe54",
+      "target": "0x121934"
+    },
+    {
+      "offset": "0x11fe6a",
+      "target": "0x121934"
+    },
+    {
+      "offset": "0xd4a3e",
+      "target": "0x1d2f54"
+    },
+    {
+      "offset": "0xd4af0",
+      "target": "0xd21b8"
+    },
+    {
+      "offset": "0xd4b7a",
+      "target": "0x1cf130"
+    },
+    {
+      "offset": "0x1cf132",
+      "target": "0x19354"
+    },
+    {
+      "offset": "0xee9a8",
+      "target": "0x81b54"
+    },
+    {
+      "offset": "0x81b5e",
+      "target": "0x1ce440"
+    },
+    {
+      "offset": "0x1ce442",
+      "target": "0x19470"
+    }
+  ],
+  "strings": [
+    {
+      "offset": "0x252a78",
+      "value": "HeadsetSequenceManager.cpp"
+    },
+    {
+      "offset": "0x2513e0",
+      "value": "audio_quality_impl_rtk.cpp"
+    },
+    {
+      "offset": "0x25103b",
+      "value": "metrics.cpp"
+    },
+    {
+      "offset": "0x24e105",
+      "value": "UARPL3Accessory.c"
+    },
+    {
+      "offset": "0x250978",
+      "value": "MTIC"
+    }
+  ],
+  "proxy_switch": {
+    "table": "0x103bcc",
+    "base_id": "0x190",
+    "target_base": "0x899f4",
+    "entries": [
+      {
+        "proxy": "0x19f",
+        "target": "0x89cbc",
+        "decoder_property": "0x25c"
+      },
+      {
+        "proxy": "0x1a0",
+        "target": "0x89e8c",
+        "decoder_property": "0x25d"
+      },
+      {
+        "proxy": "0x1b3",
+        "target": "0x89dcc",
+        "decoder_property": "0x262"
+      },
+      {
+        "proxy": "0x1b4",
+        "target": "0x89a44",
+        "decoder_property": "0x263"
+      }
+    ]
+  },
+  "observations": {
+    "legacy_assembly_prefix": 29,
+    "native_quality_record_bytes": 72,
+    "native_metric_id": 17,
+    "native_metric_version": 1,
+    "metric_body_bytes": 370,
+    "native_entry_prefix_bytes": 91,
+    "serialized_entry_skip_bytes": 10,
+    "mtic_payload_bytes": 451,
+    "mtic_quality_body_offset": 81,
+    "plc_histogram_offset": 85,
+    "gap_histogram_offset": 95,
+    "copied_histogram_bins": 4,
+    "histogram_element_bytes": 2,
+    "reserved_fifth_bin_written_by_callback": false,
+    "assembly_event_code": 16723,
+    "assembly_event_low_byte_variants": [
+      21,
+      23
+    ],
+    "lower_aacp_opcode_proven_in_this_artifact": false,
+    "hardware_executed": false,
+    "default_reader_optional_field_offset": 44,
+    "scheduler_optional_reader_value": 0
+  }
+}

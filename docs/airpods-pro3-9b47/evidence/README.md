@@ -12,6 +12,7 @@ This directory contains a compact, redacted reference for the [capture findings]
 | [plot-swipe-trajectories.py](plot-swipe-trajectories.py) | Portable figure reproducer using only the CSV and Matplotlib. |
 | [Diagnostic evidence](diagnostics/README.md) | E018/T018 native IED state/interval and ring fixtures; bounded state-hint, input-policy and segment-mapping proofs; offline verification. |
 | [Audio runtime evidence](audio/) | Bounded source-clock PI/reset, decoder lifecycle/histogram, AMP microphone batching and ACIB controller-statistics proofs; pinned firmware identities and offline verifiers. |
+| [Audio transport evidence](audio-transport/README.md) | Installed MTIC producer/layout, iOS AACP/UARP/XPC bridge, eighteen reconstructed Mac telemetry transfers, provider peer gate, legacy logging controls and gated controller tunnel. |
 
 The [audio runtime reference](../audio-runtime.md) extends the earlier static
 findings with four separate proof bundles: [receiver](audio/receiver/FINDINGS.md),
@@ -19,7 +20,10 @@ findings with four separate proof bundles: [receiver](audio/receiver/FINDINGS.md
 [microphone](audio/microphone/FINDINGS.md), and
 [controller](audio/controller/FINDINGS.md). Their arithmetic examples are
 source-derived models, not new hardware captures or whole-firmware execution.
-The internal DSP/controller diagnostic paths are not demonstrated phone APIs.
+The [transport follow-up](../audio-transport.md) establishes the installed DSP
+histogram exporter and Apple host transport; the particular audio-quality row
+remains absent from the capture. The separate controller tunnel is compiled
+but is not a demonstrated retail-phone API.
 
 ## Capture IDs and source boundaries
 

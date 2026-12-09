@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-09",
+  "scope": "Independent static/transport reviews; no new device capture, firmware execution or APK build",
+  "reviews": [
+    {
+      "group": "dsp-route",
+      "reviewer": "host-route analyst",
+      "result": "Calibrated pass",
+      "focus": [
+        "Installed native provider versus intermediate legacy logger arguments",
+        "Descriptor reader selection, ten-byte skip and 451-byte payload",
+        "PLC/GAP four-bin offsets, unresolved fifth slots",
+        "Raw trigger and runtime gate limits"
+      ],
+      "publication_refinements": [
+        "Included optional-reader load and descriptor zeroing in bounded proof",
+        "Verifier rejects optimization and in-package output"
+      ]
+    },
+    {
+      "group": "host-route",
+      "reviewer": "controller-route analyst",
+      "result": "Calibrated pass",
+      "focus": [
+        "Bidirectional AACP 0x4f callback/queue/XPC bridge",
+        "Reverse UUID resolution and send chain",
+        "Notification support predicate; no universal I/O gating claim",
+        "Legacy 0x400, logging 0x200 and PERF_STATS 0x50 remain separate"
+      ],
+      "publication_refinements": [
+        "Included UUID-resolution and feature-result context in bounded proof",
+        "Verifier rejects optimization and in-package output"
+      ]
+    },
+    {
+      "group": "capture",
+      "reviewer": "dsp-route analyst",
+      "result": "Pass",
+      "focus": [
+        "Pinned source hash, USB/ACL/L2CAP channel and envelope lengths",
+        "Downstream endpoint separation, matched range responses and complete coverage",
+        "SuperBinary/TLV bounds and completion exchanges",
+        "Metadata-only export without payloads or device identifiers"
+      ],
+      "confirmed": {
+        "complete_assets": 18,
+        "root_assets": 12,
+        "downstream_endpoint_2_assets": 6,
+        "range_responses": 74,
+        "asset_bytes": 5127,
+        "target_audio_event_count": 0
+      }
+    },
+    {
+      "group": "controller-route",
+      "reviewer": "integrating analyst",
+      "result": "Calibrated pass",
+      "focus": [
+        "Gate polarity and cached production-related helper",
+        "Opcode namespace round trip and callback response",
+        "Consuming reads and missing retail acceptance"
+      ],
+      "publication_refinements": [
+        "Corrected descriptor labels to RemoteHID 0x800 / WX 0x100000"
+      ]
+    },
+    {
+      "group": "normal-subscription",
+      "reviewer": "integrating analyst",
+      "result": "Calibrated pass",
+      "focus": [
+        "Command 8/9 dispatch and opposite gate polarity to controller tunnel",
+        "Stored log_stat read/write and conditional lifecycle",
+        "Initialized versus peer-updated audio-provider gate",
+        "Bounded control ID 9 default case"
+      ]
+    },
+    {
+      "group": "audio-transport.md",
+      "reviewer": "controller-route analyst",
+      "result": "Calibrated pass after qualifications",
+      "publication_refinements": [
+        "Named exact prme-to-runn reset transition",
+        "Kept command 8 production-related gate and type-byte interception",
+        "Clarified iOS predicate is shown gating transport notification"
+      ]
+    }
+  ],
+  "scope_limits": [
+    "Compiled support does not establish feature enablement or retail acceptance",
+    "Captured MTIC assets do not include the audio-quality event",
+    "No claimed acoustic latency, crackle cause or stability fix",
+    "Unknown raw telemetry remains private"
+  ],
+  "publication_files": [
+    {
+      "path": "dsp-route/FINDINGS.md",
+      "sha256": "d102c2acf27a67b2b0bb1a6185a48426696d27e870aa3dcb1d8a923fa70b42d0"
+    },
+    {
+      "path": "host-route/FINDINGS.md",
+      "sha256": "7cdc51a05e46511ac9e3eef6f6a6d759667dbc3506055e9a15dc3b1fb6dee581"
+    },
+    {
+      "path": "controller-route/FINDINGS.md",
+      "sha256": "e1894a18b3573557d78b9727edb3d6ad7104efb6694461fb09f982e19214728f"
+    },
+    {
+      "path": "normal-subscription/FINDINGS.md",
+      "sha256": "de6fcc7cbfa4623d25cf7ec14b5097de616a8beb0b3df719dbc52e586042c6a6"
+    },
+    {
+      "path": "capture/FINDINGS.md",
+      "sha256": "fbb74939cc951cdfdceeade1ba697cacd91abcd2573088f289d31fe37c1c0513"
+    }
+  ]
+}

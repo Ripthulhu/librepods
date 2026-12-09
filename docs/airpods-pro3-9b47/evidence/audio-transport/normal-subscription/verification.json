@@ -1,0 +1,37 @@
+{
+  "all_passed": true,
+  "images_verified": [
+    "rkof"
+  ],
+  "bounded_regions_verified": 45,
+  "bounded_code_bytes_verified": 2466,
+  "direct_branches_verified": 101,
+  "literal_words_verified": 115,
+  "strings_verified": 3,
+  "branch_tables_verified": 3,
+  "data_anchors_verified": 5,
+  "semantic_anchors_verified": 15,
+  "derived_facts": {
+    "logging_command_8_case": "0xc5f92",
+    "logging_command_9_case": "0xc5fdc",
+    "logging_state_setting_name": "log_stat",
+    "audio_provider_gate_initialized_byte": 1,
+    "audio_provider_gate_ram": "0x2000b393",
+    "audio_provider_gate_file": "0x26b393",
+    "accepted_numeric_peer_source_vendor_pairs": [
+      [
+        1,
+        "0x004c"
+      ],
+      [
+        2,
+        "0x05ac"
+      ]
+    ],
+    "control_id_9_target": "0x97050"
+  },
+  "logging_commands_proven_to_activate_current_mtic_audio_metric": false,
+  "runtime_peer_identity_or_logging_state_observed": false,
+  "firmware_emulated_or_executed": false,
+  "device_requests_sent": 0
+}

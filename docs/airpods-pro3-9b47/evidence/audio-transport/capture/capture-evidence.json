@@ -1,0 +1,237 @@
+{
+  "capture_sha256": "7399ceda2b62d7224ffdc2462bd5534d1ec84afe05d5297aaa9909ec787123d2",
+  "capture_bytes": 3337232,
+  "capture_provenance": "Supplied Tahoe 26.7.3 / 25G342 and AirPods Pro 3 / 9B47 session; not an iPhone capture",
+  "packet_numbering": "Packaged pcapng frame numbers",
+  "l2cap": {
+    "psm": "0x1001",
+    "host_cid": "0x080a",
+    "remote_cid": "0x0e0a",
+    "request_frame": 2519,
+    "successful_response_frame": 2560,
+    "cids_are_session_local": true
+  },
+  "aacp_opcode_counts": [
+    {
+      "direction": "in",
+      "opcode": "0x2",
+      "count": 1
+    },
+    {
+      "direction": "in",
+      "opcode": "0x4",
+      "count": 2
+    },
+    {
+      "direction": "in",
+      "opcode": "0x6",
+      "count": 2
+    },
+    {
+      "direction": "in",
+      "opcode": "0x8",
+      "count": 2
+    },
+    {
+      "direction": "in",
+      "opcode": "0x9",
+      "count": 22
+    },
+    {
+      "direction": "in",
+      "opcode": "0xc",
+      "count": 4
+    },
+    {
+      "direction": "in",
+      "opcode": "0xe",
+      "count": 4
+    },
+    {
+      "direction": "in",
+      "opcode": "0x17",
+      "count": 1073
+    },
+    {
+      "direction": "in",
+      "opcode": "0x1d",
+      "count": 2
+    },
+    {
+      "direction": "in",
+      "opcode": "0x23",
+      "count": 1
+    },
+    {
+      "direction": "in",
+      "opcode": "0x2b",
+      "count": 1
+    },
+    {
+      "direction": "in",
+      "opcode": "0x2e",
+      "count": 4
+    },
+    {
+      "direction": "in",
+      "opcode": "0x31",
+      "count": 1
+    },
+    {
+      "direction": "in",
+      "opcode": "0x4c",
+      "count": 2
+    },
+    {
+      "direction": "in",
+      "opcode": "0x4e",
+      "count": 1
+    },
+    {
+      "direction": "in",
+      "opcode": "0x4f",
+      "count": 153
+    },
+    {
+      "direction": "in",
+      "opcode": "0x52",
+      "count": 1
+    },
+    {
+      "direction": "in",
+      "opcode": "0x53",
+      "count": 1
+    },
+    {
+      "direction": "in",
+      "opcode": "0x55",
+      "count": 2
+    },
+    {
+      "direction": "in",
+      "opcode": "0x63",
+      "count": 1
+    },
+    {
+      "direction": "out",
+      "opcode": "0x1",
+      "count": 1
+    },
+    {
+      "direction": "out",
+      "opcode": "0x9",
+      "count": 18
+    },
+    {
+      "direction": "out",
+      "opcode": "0xd",
+      "count": 1
+    },
+    {
+      "direction": "out",
+      "opcode": "0xf",
+      "count": 2
+    },
+    {
+      "direction": "out",
+      "opcode": "0x17",
+      "count": 12
+    },
+    {
+      "direction": "out",
+      "opcode": "0x1b",
+      "count": 1
+    },
+    {
+      "direction": "out",
+      "opcode": "0x22",
+      "count": 1
+    },
+    {
+      "direction": "out",
+      "opcode": "0x24",
+      "count": 1
+    },
+    {
+      "direction": "out",
+      "opcode": "0x29",
+      "count": 1
+    },
+    {
+      "direction": "out",
+      "opcode": "0x30",
+      "count": 1
+    },
+    {
+      "direction": "out",
+      "opcode": "0x4d",
+      "count": 1
+    },
+    {
+      "direction": "out",
+      "opcode": "0x4f",
+      "count": 153
+    },
+    {
+      "direction": "out",
+      "opcode": "0x53",
+      "count": 1
+    },
+    {
+      "direction": "out",
+      "opcode": "0x54",
+      "count": 1
+    }
+  ],
+  "rtbuddy_selector_counts": [
+    {
+      "direction": "in",
+      "selector": "0x100000",
+      "count": 1073
+    },
+    {
+      "direction": "out",
+      "selector": "0x800",
+      "count": 1
+    },
+    {
+      "direction": "out",
+      "selector": "0x100000",
+      "count": 11
+    }
+  ],
+  "representative_envelopes": [
+    {
+      "packaged_frame": 2929,
+      "end_frame": 2929,
+      "direction": "out",
+      "selector": "0x800",
+      "body_bytes": 8
+    },
+    {
+      "packaged_frame": 2933,
+      "end_frame": 2933,
+      "direction": "out",
+      "selector": "0x100000",
+      "body_bytes": 4
+    },
+    {
+      "packaged_frame": 3132,
+      "end_frame": 3134,
+      "direction": "in",
+      "selector": "0x100000",
+      "body_bytes": 508
+    }
+  ],
+  "type4_service4_perf_stats_count": 0,
+  "controller_tunnel_selector_08_or_10_count": 0,
+  "accessory_logging_selector_0400_count": 0,
+  "non_type4_service4_sdu_count": 2,
+  "limitations": [
+    "A single supplied Mac session cannot establish all normal iPhone behavior.",
+    "No observed controller-tunnel request or response; this does not prove that the route is unavailable.",
+    "Normal WX traffic is a different selector from the controller tunnel.",
+    "Absence of opcode 0x50 says nothing about telemetry on other routes."
+  ],
+  "device_requests_sent": 0
+}
