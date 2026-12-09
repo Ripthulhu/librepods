@@ -1,0 +1,314 @@
+{
+  "source_sha256": "5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb",
+  "pass": true,
+  "cases": [
+    {
+      "case": "C0_normalizes_c000",
+      "set": "c000",
+      "result": 0,
+      "state": {
+        "C0": 0,
+        "D0": 3,
+        "DE": 1,
+        "algorithm_mapped_state": 1,
+        "algorithm_active": 0
+      },
+      "writes": [],
+      "get": {
+        "result": 0,
+        "length": 2,
+        "hex": "c000"
+      },
+      "pass": true
+    },
+    {
+      "case": "C0_normalizes_c001",
+      "set": "c001",
+      "result": 0,
+      "state": {
+        "C0": 1,
+        "D0": 3,
+        "DE": 1,
+        "algorithm_mapped_state": 1,
+        "algorithm_active": 0
+      },
+      "writes": [],
+      "get": {
+        "result": 0,
+        "length": 2,
+        "hex": "c001"
+      },
+      "pass": true
+    },
+    {
+      "case": "C0_normalizes_c002",
+      "set": "c002",
+      "result": 0,
+      "state": {
+        "C0": 1,
+        "D0": 3,
+        "DE": 1,
+        "algorithm_mapped_state": 1,
+        "algorithm_active": 0
+      },
+      "writes": [],
+      "get": {
+        "result": 0,
+        "length": 2,
+        "hex": "c001"
+      },
+      "pass": true
+    },
+    {
+      "case": "C0_normalizes_c0ff",
+      "set": "c0ff",
+      "result": 0,
+      "state": {
+        "C0": 1,
+        "D0": 3,
+        "DE": 1,
+        "algorithm_mapped_state": 1,
+        "algorithm_active": 0
+      },
+      "writes": [],
+      "get": {
+        "result": 0,
+        "length": 2,
+        "hex": "c001"
+      },
+      "pass": true
+    },
+    {
+      "case": "invalid_c0",
+      "set": "c0",
+      "result": 706,
+      "state": {
+        "C0": 1,
+        "D0": 3,
+        "DE": 1,
+        "algorithm_mapped_state": 1,
+        "algorithm_active": 0
+      },
+      "writes": [],
+      "pass": true
+    },
+    {
+      "case": "invalid_c00100",
+      "set": "c00100",
+      "result": 706,
+      "state": {
+        "C0": 1,
+        "D0": 3,
+        "DE": 1,
+        "algorithm_mapped_state": 1,
+        "algorithm_active": 0
+      },
+      "writes": [],
+      "pass": true
+    },
+    {
+      "case": "invalid_d0",
+      "set": "d0",
+      "result": 706,
+      "state": {
+        "C0": 1,
+        "D0": 3,
+        "DE": 1,
+        "algorithm_mapped_state": 1,
+        "algorithm_active": 0
+      },
+      "writes": [],
+      "pass": true
+    },
+    {
+      "case": "invalid_d00400",
+      "set": "d00400",
+      "result": 706,
+      "state": {
+        "C0": 1,
+        "D0": 3,
+        "DE": 1,
+        "algorithm_mapped_state": 1,
+        "algorithm_active": 0
+      },
+      "writes": [],
+      "pass": true
+    },
+    {
+      "case": "invalid_d006",
+      "set": "d006",
+      "result": 706,
+      "state": {
+        "C0": 1,
+        "D0": 3,
+        "DE": 1,
+        "algorithm_mapped_state": 1,
+        "algorithm_active": 0
+      },
+      "writes": [],
+      "pass": true
+    },
+    {
+      "case": "invalid_de",
+      "set": "de",
+      "result": 706,
+      "state": {
+        "C0": 1,
+        "D0": 3,
+        "DE": 1,
+        "algorithm_mapped_state": 1,
+        "algorithm_active": 0
+      },
+      "writes": [],
+      "pass": true
+    },
+    {
+      "case": "invalid_de0200",
+      "set": "de0200",
+      "result": 706,
+      "state": {
+        "C0": 1,
+        "D0": 3,
+        "DE": 1,
+        "algorithm_mapped_state": 1,
+        "algorithm_active": 0
+      },
+      "writes": [],
+      "pass": true
+    },
+    {
+      "case": "invalid_de08",
+      "set": "de08",
+      "result": 706,
+      "state": {
+        "C0": 1,
+        "D0": 3,
+        "DE": 1,
+        "algorithm_mapped_state": 1,
+        "algorithm_active": 0
+      },
+      "writes": [],
+      "pass": true
+    },
+    {
+      "case": "D0_mode4_does_not_activate_classifier",
+      "set": "d004",
+      "result": 0,
+      "state": {
+        "C0": 0,
+        "D0": 4,
+        "DE": 1,
+        "algorithm_mapped_state": 1,
+        "algorithm_active": 0
+      },
+      "writes": [
+        {
+          "provider": "0x1234",
+          "report": 233,
+          "hex": "e904"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "case": "DE2_selects_mode4_and_allows_edge_classifier_outputs",
+      "set": "de02",
+      "result": 0,
+      "state": {
+        "C0": 0,
+        "D0": 4,
+        "DE": 2,
+        "algorithm_mapped_state": 2,
+        "algorithm_active": 0
+      },
+      "writes": [
+        {
+          "provider": "0x1234",
+          "report": 233,
+          "hex": "e904"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "case": "C0_suppresses_update_and_clear_does_not_resync",
+      "frozen": {
+        "event": 0,
+        "state": {
+          "C0": 1,
+          "D0": 4,
+          "DE": 2,
+          "algorithm_mapped_state": 2,
+          "algorithm_active": 1
+        },
+        "writes": []
+      },
+      "cleared": {
+        "set": "c000",
+        "result": 0,
+        "state": {
+          "C0": 0,
+          "D0": 4,
+          "DE": 2,
+          "algorithm_mapped_state": 2,
+          "algorithm_active": 1
+        },
+        "writes": []
+      },
+      "pass": true
+    },
+    {
+      "case": "fresh_aprelay_event_restores_mapped_policy",
+      "event": 0,
+      "state": {
+        "C0": 0,
+        "D0": 3,
+        "DE": 1,
+        "algorithm_mapped_state": 1,
+        "algorithm_active": 1
+      },
+      "writes": [
+        {
+          "provider": "0x1234",
+          "report": 233,
+          "hex": "e903"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "case": "Mando_mode3_timer_interval",
+      "mode": 3,
+      "result": 0,
+      "timers": [
+        {
+          "function": "0x13e1c",
+          "timer": "0x20a1c060",
+          "period_us": 1000000
+        }
+      ],
+      "pass": true
+    },
+    {
+      "case": "Mando_mode4_timer_interval",
+      "mode": 4,
+      "result": 0,
+      "timers": [
+        {
+          "function": "0x13e1c",
+          "timer": "0x20a1c060",
+          "period_us": 16666
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "boundaries": [
+    "Unchanged instructions in synthetic initialized runtime objects; not a device test.",
+    "Native writes, timers, watchdog, clock, diagnostic logs, memcpy and mutex are hooked as documented.",
+    "Frame replay executes the actual activation gate only, with filter reset helpers hooked.",
+    "Classifier-output replay injects already-computed edge=1 and classifier=5, then executes the actual output gate.",
+    "No claim that real touch/force classifications occur off-ear or that RKOF/Android forward them.",
+    "No tested automatic cleanup on disconnect, role change, case insertion, process crash or timeout."
+  ]
+}

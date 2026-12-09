@@ -1283,13 +1283,13 @@ class LibrePodsService: Service() {
     private fun stemPeerPermitsControl(state: AppleState): Boolean =
         state.owns || ControlCommandIdentifier.OWNS_CONNECTION !in state.liveControlReports
 
-    private fun ownsStemMediaRoute(device: AppleDevice): Boolean = stemPeerPermitsControl(device.state.value) &&
-        isNearbyDeviceAudioConnected(device) && runCatching {
-        getSystemService(AudioManager::class.java).getAudioDevicesForAttributes(
-            AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).build()
-        ).singleOrNull()?.let { route ->
-            route.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP && route.address.equals(device.macAddress.value, true)
-        } == true
+    private fun ownsStemControlConnection(device: AppleDevice): Boolean = runCatching {
+        if (destroying || devices.value[device.macAddress] !== device) return@runCatching false
+        if (device.connectionState.value != ConnectionState.CONNECTED ||
+            device.bluetoothDevice.bondState != BluetoothDevice.BOND_BONDED) return@runCatching false
+        val state = device.state.value
+        // Stem actions use the live control connection even when media is paused or routed elsewhere.
+        state.controlSession > 0 && device.aacp.captureAudioSocket() != null && stemPeerPermitsControl(state)
     }.getOrDefault(false)
 
     private fun observeStemContext(device: AppleDevice): Job = serviceScope.launch(Dispatchers.IO) {
@@ -1315,7 +1315,7 @@ class LibrePodsService: Service() {
             // Recompute after a failed write; a retry must not restore the app or call state from an old emission.
             val app = LibrePodsAccessibilityService.foregroundPackage.value
             val camera = LibrePodsAccessibilityService.readyCameraPackage.value?.takeIf { it == app }
-            if (device.updateStemGestureContext(ownsStemMediaRoute(device), callBlocksSettingsRefresh(), camera,
+            if (device.updateStemGestureContext(ownsStemControlConnection(device), callBlocksSettingsRefresh(), camera,
                     socket, session, foregroundAppPackage = app,
                     scrollingAvailable = LibrePodsAccessibilityService.instance.value?.canControlScreen() == true)) return
             if (attempt < 2) delay(150L * (attempt + 1))
@@ -1325,7 +1325,7 @@ class LibrePodsService: Service() {
     private fun currentStemEvent(device: AppleDevice, event: AppleEvent.StemPress): Boolean =
         !destroying && devices.value[device.macAddress] === device && event.sourceSession > 0 &&
             device.state.value.controlSession == event.sourceSession && device.aacp.ownsAudioSocket(event.sourceSocket) &&
-            ownsStemMediaRoute(device) && !callBlocksSettingsRefresh()
+            ownsStemControlConnection(device) && !callBlocksSettingsRefresh()
 
     fun observeStemActions(device: AppleDevice): Job = serviceScope.launch(Dispatchers.IO, start = CoroutineStart.UNDISPATCHED) {
         device.events.collect { event ->

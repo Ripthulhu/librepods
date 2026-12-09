@@ -10,7 +10,7 @@ import org.junit.Test
 
 class StemGestureSessionTest {
     private val socket = Any()
-    private val local = StemGestureContext(localAudioRoute = true)
+    private val local = StemGestureContext(localControlConnection = true)
     private val choice = AppleSettings(leftSinglePressAction = StemAction.DO_NOTHING,
         leftLongPressAction = StemAction.DIGITAL_ASSISTANT)
     private val writes = mutableListOf<Int>()
@@ -69,7 +69,7 @@ class StemGestureSessionTest {
         assertEquals(listOf(15, 0), writes)
         assertTrue(owner.updateContext(socket, 1, local, choice, write))
         assertEquals(listOf(15, 0, 15), writes)
-        assertTrue(owner.updateContext(socket, 1, local.copy(localAudioRoute = false), choice, write))
+        assertTrue(owner.updateContext(socket, 1, local.copy(localControlConnection = false), choice, write))
         assertEquals(listOf(15, 0, 15, 0), writes)
         assertNull(owner.action(socket, 1, StemPressType.LONG_PRESS, StemPressBud.LEFT))
     }

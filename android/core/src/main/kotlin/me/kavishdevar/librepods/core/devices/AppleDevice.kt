@@ -1033,14 +1033,14 @@ class AppleDevice(
     }
 
     /** Request state reflects socket writes only; no gesture-control readback is assumed. */
-    fun updateStemGestureContext(localAudioRoute: Boolean, callActive: Boolean,
+    fun updateStemGestureContext(localControlConnection: Boolean, callActive: Boolean,
                                  foregroundCameraPackage: String?,
                                  expectedSocket: BluetoothSocket? = aacp.captureAudioSocket(),
                                  expectedSession: Long = state.value.controlSession,
                                  foregroundAppPackage: String? = null,
                                  scrollingAvailable: Boolean = false): Boolean = synchronized(stemGestureLock) {
         val expected = expectedSocket?.takeIf { ownsStemSession(it, expectedSession) } ?: return@synchronized false
-        val context = StemGestureContext(localAudioRoute, callActive, foregroundCameraPackage,
+        val context = StemGestureContext(localControlConnection, callActive, foregroundCameraPackage,
             foregroundAppPackage, scrollingAvailable && supportsStemSwipeScrolling(metadata.value))
         val requested = stemGestures.updateContext(expected, expectedSession, context, settings.value) {
             requestStemGestureMask(expected, expectedSession, it)

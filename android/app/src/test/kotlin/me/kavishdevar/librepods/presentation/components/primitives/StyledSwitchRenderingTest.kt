@@ -83,12 +83,37 @@ class StyledSwitchRenderingTest {
             val endpoint = endpoints.getOrPut(current.checked) { thumb.left }
             assertEquals("Visual/accessibility states cannot shift the thumb", endpoint, thumb.left, 1f)
             val bitmap = compose.onNodeWithTag("switch-preview").captureToImage().asAndroidBitmap()
-            val output = File("build/shared-controls-previews/switch-" + current.label + ".png")
+            val output = File("build/overlay-previews/shared-controls/switch-" + current.label + ".png")
             output.parentFile.mkdirs()
             output.outputStream().use { assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)) }
         }
         assertTrue("On and off need distinct thumb positions", endpoints.getValue(true) > endpoints.getValue(false))
         assertEquals("Rendering and accessibility preferences cannot change the setting", 0, writes)
+    }
+
+    @Test fun thumbReturnsFromInteractionGlassToTheSameRestingGeometryWithoutWriting() {
+        val checked = mutableStateOf(false)
+        var writes = 0
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            LibrePodsTheme(darkTheme = true, designSystem = DesignSystem.Apple) {
+                Box(Modifier.requiredSize(180.dp, 96.dp), contentAlignment = Alignment.Center) {
+                    StyledSwitch(checked.value, { writes++ })
+                }
+            }
+        }
+        val thumb = compose.onNodeWithTag("styled-switch-thumb", useUnmergedTree = true)
+        val resting = thumb.assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+        compose.runOnIdle { checked.value = true }
+        compose.mainClock.advanceTimeBy(100)
+        val interacting = thumb.assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+        assertTrue("The existing press effect stays within its scale limit", interacting.width <= resting.width * 1.13f)
+        compose.mainClock.advanceTimeBy(2000)
+        val settled = thumb.assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+        assertEquals("Returning to the idle drawing must retain width", resting.width, settled.width, 1f)
+        assertEquals("Returning to the idle drawing must retain height", resting.height, settled.height, 1f)
+        assertTrue("The checked endpoint must remain on the right", settled.left > resting.left)
+        assertEquals("A reported setting change does not send another command", 0, writes)
     }
 
     // API33 is used only for Espresso's input bridge; native API35 captures exercise the actual glass.

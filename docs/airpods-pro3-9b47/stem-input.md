@@ -94,7 +94,16 @@ establishes single-press delegation's secondary double/triple suppression and
 the shared per-host mask across both buds. The separate swipe-family consumer
 and context gates prevent a universal claim that every native action is
 suppressed. See the [implementation follow-up](implementation-opportunities.md)
-for the current app gaps and camera integration contract.
+for the original app gaps and camera integration contract. Current app behavior
+is documented in [Stem controls without media playback](../../android/PROTOCOL.md#stem-controls-without-media-playback):
+the local control connection, current owner/session and call state govern host
+actions; media playback and the selected audio output do not.
+
+The separate [off-ear control investigation](off-ear-controls.md) shows that
+ordinary forwarding (`0x05`/`0x39`), Neo recognition and raw report cadence are
+different stages. T018 retains low-rate telemetry with inactive Neo processing.
+The C0/DE activation candidate is not an implemented or hardware-validated
+off-ear control, and clearing C0 does not immediately restore natural state.
 
 ## Discovery, priming and provider identity
 

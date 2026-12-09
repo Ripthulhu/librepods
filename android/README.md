@@ -81,6 +81,15 @@ app's root helper and Android 17 Device ID module. See the
   on the AirPods and connection. The island can show battery reports from a
   case opening before the phone connects. Changes made automatically by
   Conversation Awareness stay quiet in the island.
+- **Stem controls.** Open **Stem controls** for press/hold assignments,
+  app-specific rules, camera control and, on AirPods Pro 3, screen scrolling
+  with stem swipes. Custom controls work through the current AirPods control
+  connection without music playing, including when media is paused or routed
+  to the phone speaker. Camera and scrolling actions require LibrePods
+  Accessibility and the appropriate foreground app; calls and another host's
+  confirmed ownership still suspend custom actions. Keeping recognition active
+  outside the ear is separate [firmware research](../docs/airpods-pro3-9b47/off-ear-controls.md),
+  not an implemented override. See the [control contract](PROTOCOL.md#stem-controls-without-media-playback).
 - **Temporary full charge.** On directly connected AirPods Pro 3 running 9B47,
   open **Battery Health → Charging settings → Charge to Full Now**. With
   Optimized Charge Limit enabled, it requests a four-hour exception while

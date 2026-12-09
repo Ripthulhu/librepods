@@ -53,9 +53,12 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.shadow.Shadow as ShapeShadow
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -110,16 +113,20 @@ fun StyledSwitch(
     val thumbHeight = 24.dp
     val thumbWidth = 39.dp
 
-    val switchBackdrop = rememberLayerBackdrop()
-    val fraction by remember {
-        derivedStateOf { if (checked) 1f else 0f }
-    }
-    val animatedFraction = remember { Animatable(fraction) }
+    val animatedFraction = remember { Animatable(if (checked) 1f else 0f) }
     val trackWidthPx = remember { mutableFloatStateOf(0f) }
     val density = LocalDensity.current
     val scope = rememberCoroutineScope()
     val progressAnimationSpec = spring(0.5f, 300f, 0.001f)
     val progressAnimation = remember { Animatable(0f) }
+    // Scrolling an idle settings list should not capture and refract a separate layer per switch.
+    // Keep the existing glass treatment while the thumb is being touched or animated.
+    val glassActive by remember {
+        derivedStateOf {
+            progressAnimation.value != 0f || progressAnimation.isRunning || animatedFraction.isRunning
+        }
+    }
+    val switchBackdrop = if (glassActive) rememberLayerBackdrop() else null
     val targetColor = if (checked) onColor else offColor
     val animatedTrackColor by animateColorAsState(targetColor)
     val totalDrag = remember { mutableFloatStateOf(0f) }
@@ -176,7 +183,7 @@ fun StyledSwitch(
     ) {
         Box(
             modifier = Modifier
-                .layerBackdrop(switchBackdrop)
+                .then(if (switchBackdrop != null) Modifier.layerBackdrop(switchBackdrop) else Modifier)
                 .clip(RoundedCornerShape(trackHeight / 2))
                 .background(animatedTrackColor)
                 .width(trackWidth)
@@ -281,7 +288,7 @@ fun StyledSwitch(
                             }
                     }
                 ) else Modifier)
-                .drawBackdrop(
+                .then(if (switchBackdrop != null) Modifier.drawBackdrop(
                     switchBackdrop,
                     { RoundedCornerShape(thumbHeight / 2) },
                     highlight = {
@@ -321,7 +328,22 @@ fun StyledSwitch(
                             chromaticAberration = false
                         )
                     }
-                )
+                ) else Modifier
+                    .dropShadow(
+                        shape = RoundedCornerShape(thumbHeight / 2),
+                        shadow = ShapeShadow(
+                            radius = 3.dp,
+                            offset = DpOffset(0.dp, 1.dp),
+                            color = Color.Black.copy(alpha = if (!enabled) 0.06f else if (isDarkTheme) 0.25f else 0.16f),
+                        ),
+                    )
+                    .background(
+                        Color.White.copy(alpha = if (enabled) 0.9f else 0.72f)
+                            .compositeOver(animatedTrackColor.compositeOver(backgroundColor)),
+                        RoundedCornerShape(thumbHeight / 2),
+                    )
+                    .border(0.65.dp, Color.White.copy(alpha = if (enabled) 0.5f else 0.25f),
+                        RoundedCornerShape(thumbHeight / 2)))
                 .width(thumbWidth)
                 .height(thumbHeight)
                 .testTag("styled-switch-thumb")

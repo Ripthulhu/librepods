@@ -1,0 +1,76 @@
+{
+  "schema": "9b47-offear-cadence-v1",
+  "capture": "T018",
+  "source_zip_sha256": "2a4b8b1f1566686a54b99e5ca4fc64a8c8bccb469d8ae778b103dbc5d36f0503",
+  "source_events_sha256": "40c2aefb27b5455e782cf4272c219bc6bbcc37aba018298d6ae67d904dde0178",
+  "time_basis": "RX packet elapsed_ns minus session started_elapsed_ns; seconds",
+  "provider_scope": "connection 2; exact descriptor/name/vendor; no reannouncement",
+  "native_force_total": 1281,
+  "early_window_seconds": [
+    15,
+    30
+  ],
+  "early_native_force_reports": 900,
+  "early_observed_reports_per_second": 60.0,
+  "late_window_seconds": [
+    45,
+    95
+  ],
+  "late_native_force_reports": 50,
+  "late_observed_reports_per_second": 1.0,
+  "late_host_interval_median_seconds": 1.0004684899999958,
+  "late_device_tick_delta_min_max": [
+    999961,
+    1000039
+  ],
+  "late_counter_u8_step": 1,
+  "force_algorithm_state_code_early_late": [
+    1,
+    0
+  ],
+  "after_tabletop_native_force_reports": 59,
+  "late_companion_report_counts": {
+    "expanded_mando": 50,
+    "mixed_touch": 50
+  },
+  "ied_state_receipts": [
+    {
+      "relative_seconds": 32.349582785,
+      "rx_record": 11158,
+      "service": 7,
+      "report_hex": "020401106bce7569000000006bce7569000000000202000000000000"
+    },
+    {
+      "relative_seconds": 39.905014406,
+      "rx_record": 11268,
+      "service": 7,
+      "report_hex": "0204011089d4e8690000000089d4e869000000000303000000000000"
+    }
+  ],
+  "force_receipts": [
+    {
+      "relative_seconds": 15.010920897,
+      "rx_record": 1873,
+      "service": 8,
+      "report_hex": "02ab8e166d68000000001809feff1709020001d2000100000000f50e"
+    },
+    {
+      "relative_seconds": 40.416348521,
+      "rx_record": 11282,
+      "service": 8,
+      "report_hex": "02c722b0f069000000001009f9ff0d09f9ff00c2010000000008f60e"
+    },
+    {
+      "relative_seconds": 98.394276039,
+      "rx_record": 11859,
+      "service": 8,
+      "report_hex": "0201a8b2656d000000006209feff6209feff00c2010000000018ee0e"
+    }
+  ],
+  "limits": [
+    "One prior capture; no timestamped physical removal marker.",
+    "Native Neo counted once; relay D2 duplicates excluded.",
+    "Observed arrival cadence is not a calibrated hardware scan-rate or power measurement.",
+    "This capture does not establish off-ear devmotion6 behavior or a successful override."
+  ]
+}

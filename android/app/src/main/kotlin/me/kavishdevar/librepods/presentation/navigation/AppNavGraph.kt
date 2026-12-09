@@ -3,18 +3,24 @@ package me.kavishdevar.librepods.presentation.navigation
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.NavDisplay
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import me.kavishdevar.librepods.LibrePodsApplication
 import me.kavishdevar.librepods.core.bluetooth.MacAddress
 import me.kavishdevar.librepods.core.devices.AppleDevice
@@ -71,12 +77,14 @@ fun AppNavGraph(
         }
     }
 
-    val appSettings by appDataRepository.settings.collectAsState()
+    val swipeEnabled by remember(appDataRepository) {
+        appDataRepository.settings.map { it.swipeAnywhereForBack }.distinctUntilChanged()
+    }.collectAsState(initial = appDataRepository.settings.value.swipeAnywhereForBack)
 
-    val sceneStrategy = remember(appSettings.swipeAnywhereForBack) {
+    val sceneStrategy = remember(backStack, swipeEnabled) {
         SwipeBackSceneStrategy<Screen>(
             backStack = backStack,
-            enabled = appSettings.swipeAnywhereForBack,
+            enabled = swipeEnabled,
             backRequests = backRequests,
             onDismiss = {
                 if (backStack.size > 1) {
@@ -87,6 +95,8 @@ fun AppNavGraph(
     }
 
     NavDisplay(
+        // Keep a themed, opaque host underneath scenes while entries move between them.
+        modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainer),
         backStack = backStack,
         sceneStrategies = listOf(sceneStrategy),
         onBack = {

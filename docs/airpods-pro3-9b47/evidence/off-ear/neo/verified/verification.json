@@ -1,0 +1,323 @@
+{
+  "firmware_sha256": "5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb",
+  "firmware_bytes": 238176,
+  "pass": true,
+  "instruction_anchors": [
+    {
+      "name": "set_report_id_and_length",
+      "offset": "0x27414",
+      "hex": "16f8012bc03a3c2a00f2fa814c1e"
+    },
+    {
+      "name": "C0_exact_one_value_byte",
+      "offset": "0x274a6",
+      "hex": "012c40f01282"
+    },
+    {
+      "name": "C0_bool_normalization_and_store",
+      "offset": "0x274b2",
+      "hex": "002918bf01211971"
+    },
+    {
+      "name": "C0_store_then_logging_and_success_only",
+      "offset": "0x274b8",
+      "hex": "1971eef797ff9f4907f053fba5e1"
+    },
+    {
+      "name": "C0_get_value",
+      "offset": "0x271c4",
+      "hex": "017920462970"
+    },
+    {
+      "name": "common_get_reply_two_bytes",
+      "offset": "0x27380",
+      "hex": "0124601c88f80060c9f800000020"
+    },
+    {
+      "name": "callback_inhibit_gate",
+      "offset": "0x25d12",
+      "hex": "15490979012904d1"
+    },
+    {
+      "name": "callback_aprelay_event_byte",
+      "offset": "0x25d24",
+      "hex": "00688479082c06d3"
+    },
+    {
+      "name": "callback_maps_and_dispatches_event",
+      "offset": "0x25d44",
+      "hex": "0c48005d8df8100002a801f04ffe"
+    },
+    {
+      "name": "aprelay_type2_wrapper_filter",
+      "offset": "0x25c76",
+      "hex": "0168d1f80210022906d0"
+    },
+    {
+      "name": "aprelay_callback_registration",
+      "offset": "0x2e35c",
+      "hex": "7e489849a847"
+    },
+    {
+      "name": "D0_one_byte_and_vtable_call",
+      "offset": "0x276d4",
+      "hex": "012c"
+    },
+    {
+      "name": "Neo_initialized_gate",
+      "offset": "0x26abe",
+      "hex": "90f82f00012840f07f80"
+    },
+    {
+      "name": "D0_range0to5",
+      "offset": "0x26aca",
+      "hex": "052924d8"
+    },
+    {
+      "name": "D0_operation_mode_store",
+      "offset": "0x26ad2",
+      "hex": "90f8b82180f8b861"
+    },
+    {
+      "name": "Neo_mode3_to_Mando3",
+      "offset": "0x26b24",
+      "hex": "4ff0030a36e0"
+    },
+    {
+      "name": "Neo_mode4_to_Mando4",
+      "offset": "0x26b92",
+      "hex": "4ff0040a0025"
+    },
+    {
+      "name": "Neo_DE_state_range",
+      "offset": "0x279f8",
+      "hex": "027a072a1bd8"
+    },
+    {
+      "name": "Neo_DE_store_and_algorithm_call",
+      "offset": "0x27a06",
+      "hex": "83f8bb21026892689047"
+    },
+    {
+      "name": "algorithm_event_state_store",
+      "offset": "0x294cc",
+      "hex": "90f8d420097a062a80f8d410"
+    },
+    {
+      "name": "mapped_state2_activates_algorithm",
+      "offset": "0x28286",
+      "hex": "96f8d40002281ad101203075"
+    },
+    {
+      "name": "mapped_state_other_deactivates_algorithm",
+      "offset": "0x282a4",
+      "hex": "96f8d40002280bd000203075"
+    },
+    {
+      "name": "algorithm_active_processing_gate",
+      "offset": "0x2865e",
+      "hex": "99f81400012840f08c82"
+    },
+    {
+      "name": "classified_outputs_require_mapped_state2",
+      "offset": "0x293c6",
+      "hex": "99f8d400022823d1"
+    },
+    {
+      "name": "edge_output",
+      "offset": "0x293d4",
+      "hex": "039901204a700870"
+    },
+    {
+      "name": "classifier_output",
+      "offset": "0x293f0",
+      "hex": "039901208a700870"
+    },
+    {
+      "name": "Mando_E9_one_byte_range0to6",
+      "offset": "0x24ec4",
+      "hex": "012b40f0af8198f80040062c00f20782"
+    },
+    {
+      "name": "Mando_E9_stores_mode_and_applies",
+      "offset": "0x24eec",
+      "hex": "50468af81740fff77bfc"
+    },
+    {
+      "name": "Mando_period_row_42_bytes",
+      "offset": "0x247fa",
+      "hex": "a06ae37d2a2113fb0101042bd1f80a20"
+    },
+    {
+      "name": "Mando_period_to_timer",
+      "offset": "0x2482c",
+      "hex": "04f50670c4f8bc219ab100230025eff7effa"
+    },
+    {
+      "name": "initialize_Mando_table_size",
+      "offset": "0x2dc3a",
+      "hex": "4ff49372"
+    },
+    {
+      "name": "initialize_Mando_table_copy",
+      "offset": "0x2dc54",
+      "hex": "20464a49d2f73efc"
+    },
+    {
+      "name": "clock_delay_convert_frequency_div_million",
+      "offset": "0xf1b4",
+      "hex": "8169a2fb010203fb0121024a20f0d1f9"
+    }
+  ],
+  "feature_routes": {
+    "C0_SET": {
+      "table": "0x2742c",
+      "report": "0xc0",
+      "target": "0x274a6"
+    },
+    "D0_SET": {
+      "table": "0x2742c",
+      "report": "0xd0",
+      "target": "0x276d4"
+    },
+    "DE_SET": {
+      "table": "0x2742c",
+      "report": "0xde",
+      "target": "0x2752e"
+    },
+    "DF_SET": {
+      "table": "0x2742c",
+      "report": "0xdf",
+      "target": "0x27784"
+    },
+    "C0_GET": {
+      "table": "0x27146",
+      "report": "0xc0",
+      "target": "0x271c0"
+    },
+    "D0_GET": {
+      "table": "0x27146",
+      "report": "0xd0",
+      "target": "0x27222"
+    },
+    "DE_GET": {
+      "table": "0x27146",
+      "report": "0xde",
+      "target": "0x27342"
+    },
+    "DF_GET": {
+      "table": "0x27146",
+      "report": "0xdf",
+      "target": "0x27334"
+    },
+    "Mando_E9_SET": {
+      "table": "0x24d38",
+      "report": "0xe9",
+      "target": "0x24ec4"
+    },
+    "Mando_E9_GET": {
+      "table": "0x2538e",
+      "report": "0xe9",
+      "target": "0x25494"
+    }
+  },
+  "pointer_checks": {
+    "aprelay_name": {
+      "offset": "0x2e558",
+      "value": "0x3673f"
+    },
+    "aprelay_callback": {
+      "offset": "0x2e5c0",
+      "value": "0x25d0d"
+    },
+    "Neo_selector": {
+      "offset": "0x33848",
+      "value": "0x26a95"
+    },
+    "Neo_set_operation_mode": {
+      "offset": "0x3384c",
+      "value": "0x26ab5"
+    },
+    "Neo_set_Mando_mode": {
+      "offset": "0x33854",
+      "value": "0x26c29"
+    },
+    "Neo_driver_Mando_E9_writer": {
+      "offset": "0x338d0",
+      "value": "0x27b11"
+    },
+    "Neo_algorithm_state_handler": {
+      "offset": "0x33a58",
+      "value": "0x294cd"
+    },
+    "Neo_algorithm_process_frame": {
+      "offset": "0x33a54",
+      "value": "0x28255"
+    },
+    "Mando_table_source": {
+      "offset": "0x2dd80",
+      "value": "0x320e8"
+    },
+    "clock_vtable": {
+      "offset": "0x38700",
+      "value": "0x33df8"
+    },
+    "clock_delay_conversion": {
+      "offset": "0x33e14",
+      "value": "0xf1a9"
+    },
+    "clock_frequency": {
+      "offset": "0x38718",
+      "value": "0xf4240"
+    },
+    "delay_conversion_divisor": {
+      "offset": "0xf1c8",
+      "value": "0xf4240"
+    }
+  },
+  "aprelay_input_to_Neo_mapped_state_0_to_6": [
+    1,
+    4,
+    3,
+    2,
+    5,
+    7,
+    6
+  ],
+  "aprelay_value7_caveat": "The first check accepts 7 but its indexed byte is adjacent 0xd0, which the downstream state handler rejects; no state name is assigned.",
+  "Neo_mapped_state_to_operation_mode_0_to_7": [
+    2,
+    3,
+    4,
+    3,
+    3,
+    2,
+    2,
+    2
+  ],
+  "Neo_operation_to_Mando_mode": {
+    "0": 0,
+    "2": 2,
+    "3": 3,
+    "4": 4,
+    "5": 1
+  },
+  "Neo_operation1": "Arms a separate transition timer; do not identify it as a steady sample rate.",
+  "Mando_initialized_periods_us_0_to_6": [
+    0,
+    8333,
+    2000000,
+    1000000,
+    16666,
+    16666,
+    16666
+  ],
+  "boundaries": [
+    "Static pinned-image proof, not a physical off-ear gesture test.",
+    "Table values are initialized defaults and runtime controls can modify configuration.",
+    "Neo DE2 is the active classifier state; D0 alone changes operation mode and is insufficient to select it.",
+    "C0 gates aprelay event updates; clearing it has no immediate state resynchronization in this SET handler.",
+    "An old DE or D0 snapshot is not the current physical wear state after an off-ear session.",
+    "Later classified routing through RKOF and Android must be separately validated."
+  ]
+}

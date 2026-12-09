@@ -40,16 +40,24 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import me.kavishdevar.librepods.BuildConfig
 import me.kavishdevar.librepods.LibrePodsApplication
 import me.kavishdevar.librepods.bluetooth.DeviceSettingsRefreshResult
 import me.kavishdevar.librepods.bluetooth.nearbyDevicesPermissions
 import me.kavishdevar.librepods.core.bluetooth.MacAddress
+import me.kavishdevar.librepods.data.app.AccessibilitySettings
+import me.kavishdevar.librepods.data.app.FontSettings
+import me.kavishdevar.librepods.database.app.AppSettingsEntity
+import me.kavishdevar.librepods.database.app.AppStateEntity
+import me.kavishdevar.librepods.presentation.design.DesignSystem
 import me.kavishdevar.librepods.presentation.design.LibrePodsTheme
 import me.kavishdevar.librepods.presentation.design.NightTheme
 import me.kavishdevar.librepods.presentation.navigation.NavigationRoot
@@ -59,6 +67,24 @@ import me.kavishdevar.librepods.repository.AppDataRepository
 import me.kavishdevar.librepods.services.FirmwareUpdateNotifications
 import me.kavishdevar.librepods.services.LibrePodsService
 import me.kavishdevar.librepods.utils.XposedState
+
+private data class ActivitySettings(
+    val nightMode: NightTheme,
+    val designSystem: DesignSystem,
+    val overrideMaterialColor: Color?,
+    val accessibilitySettings: AccessibilitySettings,
+    val fontSettings: FontSettings,
+    val debugMode: Boolean,
+    val useHighestRefreshRate: Boolean,
+)
+
+private fun AppSettingsEntity.activitySettings() = ActivitySettings(
+    nightMode, designSystem, overrideMaterialColor, accessibilitySettings, fontSettings,
+    debugMode, useHighestRefreshRate,
+)
+
+private data class AppNavigationState(val hasCompletedOnboarding: Boolean, val lastVersionShown: String?)
+private fun AppStateEntity.navigationState() = AppNavigationState(hasCompletedOnboarding, lastVersionShown)
 
 class MainActivity: ComponentActivity() {
     companion object {
@@ -79,7 +105,11 @@ class MainActivity: ComponentActivity() {
         enableEdgeToEdge()
 
         setContent {
-            val settings by appDataRepository.settings.collectAsState()
+            // Screen-local options such as island sliders do not affect the activity theme.
+            val activitySettings = remember(appDataRepository) {
+                appDataRepository.settings.map { it.activitySettings() }.distinctUntilChanged()
+            }
+            val settings by activitySettings.collectAsState(initial = appDataRepository.settings.value.activitySettings())
             val firmwareDevice by firmwareDestination.collectAsState()
 
             val systemDarkTheme = isSystemInDarkTheme()
@@ -152,7 +182,10 @@ fun Main(
     val context = LocalContext.current
     val librepodsService = remember { mutableStateOf<LibrePodsService?>(null) }
 
-    val appState by appDataRepository.state.collectAsState()
+    val navigationState = remember(appDataRepository) {
+        appDataRepository.state.map { it.navigationState() }.distinctUntilChanged()
+    }
+    val appState by navigationState.collectAsState(initial = appDataRepository.state.value.navigationState())
 
 
     val onboardingComplete = appState.hasCompletedOnboarding

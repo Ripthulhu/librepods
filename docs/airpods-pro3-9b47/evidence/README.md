@@ -11,6 +11,7 @@ This directory contains a compact, redacted reference for the [capture findings]
 | [swipe-trajectories.svg](swipe-trajectories.svg) | Text/vector figure comparing the two separately captured sides. |
 | [plot-swipe-trajectories.py](plot-swipe-trajectories.py) | Portable figure reproducer using only the CSV and Matplotlib. |
 | [Diagnostic evidence](diagnostics/README.md) | E018/T018 native IED state/interval and ring fixtures; bounded state-hint, input-policy and segment-mapping proofs; offline verification. |
+| [Off-ear evidence](off-ear/README.md) | T018 continuing low-rate telemetry, IED D9 injection, Neo C0/DE recognition and restoration limits, and independent motion demand/output gates; offline verifiers and bounded replays, no validated device override. |
 | [Audio runtime evidence](audio/) | Bounded source-clock PI/reset, decoder lifecycle/histogram, AMP microphone batching and ACIB controller-statistics proofs; pinned firmware identities and offline verifiers. |
 | [Audio transport evidence](audio-transport/README.md) | Installed MTIC producer/layout, iOS AACP/UARP/XPC bridge, eighteen reconstructed Mac telemetry transfers, provider peer gate, legacy logging controls and gated controller tunnel. |
 | [Audio enablement evidence](audio-enablement/README.md) | Remote SDP source/vendor chain, stream-teardown quality snapshot, logger initialization/queue state, MTIC solicitation and capture ordering, and existing app retention boundaries. |

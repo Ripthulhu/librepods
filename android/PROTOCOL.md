@@ -292,19 +292,21 @@ change signal, not a decoded microphone-mute value. No verified Android host-mut
 handler, native mute capture or complete version-1 configuration is implemented.
 HQ microphone recording and ordinary AVRCP controls are separate paths.
 
-Call configuration never writes raw-gesture control `0x39`. Hold customization
-continues to write exactly `08` (holds only) or `00` (fully native); bits for
-single/double/triple presses remain clear. Host handling ignores those ordinary
-press events. Packet regressions cover both legacy end-call values, unsupported
-payload preservation, failed/retired writes
-and the existing left Assistant/right Noise Control arrangement with cycle `0B`.
-Those tests establish software contracts, not physical call behavior.
+Call configuration never writes raw-gesture control `0x39`. The separate
+[Stem controls owner](#stem-controls-without-media-playback) composes delegation
+for the user's press, hold and app-specific choices, and suspends host actions
+during calls. Packet regressions cover both legacy end-call values, unsupported
+payload preservation, failed/retired writes and the left Assistant/right Noise
+Control arrangement with cycle `0B`. Those tests establish software contracts,
+not physical call behavior.
 
 ### Hold delegation
 
 No native hold control `0x16` report has been observed on the Pixel. Android hold
-choices therefore use LibrePods' existing raw-gesture mechanism: control `0x39`,
-bit `0x08`, delegates holds from both buds while leaving other presses native.
+choices therefore use LibrePods' existing classified-gesture mechanism: control
+`0x39`, bit `0x08`, delegates holds from both buds. With holds as the only
+delegated family, the other presses remain native; custom press/camera choices
+are composed by the same Stem controls owner.
 The service dispatches each hold using that bud's saved action. The other bud's
 Noise Control action uses the same validated native cycle selection as the editor,
 including pending or saved choices when a mask echo is unavailable. Its fallback
@@ -324,10 +326,11 @@ cannot be submitted. A successful send remains unconfirmed intent until a fresh
 matching device report. Companion-saved choices retain that same unconfirmed
 status and are not applied automatically on synchronization or reconnect.
 
-Raw-hold delegation is reapplied to each new control transport. Events carry their
-source socket; retired sessions and devices without local audio output cannot
-launch an assistant or cycle modes. A failed configuration write does not change
-the saved choice. Assistant launch targets Android's configured assistant package.
+Hold delegation is reapplied to each new control transport. Events carry their
+source socket and session; retired sessions or devices without the current local
+control connection cannot launch an assistant or cycle modes. Playback and an
+active local media output are not prerequisites. A failed configuration write
+does not change the saved choice. Assistant launch targets Android's configured assistant package.
 On Pixel72, the user confirmed that holding the left stem opens the assistant
 from the Home screen and holding the right still changes listening modes.
 
@@ -359,6 +362,71 @@ Volume-swipe duration control `0x23` uses `0`, `1`, `2` for Default, Longer and
 Longest. Tahoe frame 4138 in that capture reports `00 00 00 00`. UI labels and
 saved preference conversion use the same zero-based wire values; they must not
 add one or send `3` for Longest.
+
+## Stem controls without media playback
+
+Custom press/hold actions, camera control, app-specific rules and stem scrolling
+use classified ordinary AACP `0x19` events. Their host eligibility is the
+**current local control connection**, not an Android `USAGE_MEDIA` output or
+an active player. Paused/stopped playback, no audio output and playback routed
+to the phone speaker or another output no longer disable these controls.
+This also permits a configured Play/Pause action to start or resume playback.
+[Service implementation](app/src/main/kotlin/me/kavishdevar/librepods/services/LibrePodsService.kt).
+
+The service still requires all of the following:
+
+- The exact registered `AppleDevice` instance, a Bluetooth bond and
+  `ConnectionState.CONNECTED`; a destroying service is ineligible.
+- A positive current control-session epoch and a connected AACP socket that
+  is no longer a pending connection. An event must retain that exact current
+  socket and session; replacement-device and retired-session events are rejected.
+- The existing peer-ownership rule: a fresh `OWNS_CONNECTION = false` report
+  prevents control. A cached value without a live report does not establish a
+  current other-host owner. Removing the media-route prerequisite does not
+  remove this multipoint ownership check.
+- No ringing/active telephony call and Android audio mode `MODE_NORMAL`.
+  Communication/VoIP modes also suspend host actions.
+
+The same predicate feeds context configuration and event execution. Settings,
+model, foreground app/camera, connection state, current session, fresh peer
+ownership and call/audio-mode changes recompute the context. Retries recompute
+the latest state, and action callbacks recheck ownership and foreground context
+before execution. The core session owner still requires its configuration step
+before publishing an executable plan. These gates do not depend on a new
+setting or a playback-triggered initialization.
+[Session owner](core/src/main/kotlin/me/kavishdevar/librepods/core/devices/StemGestureSession.kt).
+
+The shared per-host delegation remains deliberate. Control `0x39` takes over
+selected gesture families from both buds, so a native choice on the other bud
+uses the corresponding default action while that family is delegated. On the
+verified AirPods Pro 3 scrolling path, Button Send `0x05 = 1` replaces native
+swipe handling and the general dispatch; LibrePods clears the `0x39` mask before
+enabling it and provides the composed press/hold defaults. Leaving that context
+clears Button Send before restoring the ordinary composed mask. Request state
+records local writes, not an assumed accessory acknowledgement.
+[Gesture plan](core/src/main/kotlin/me/kavishdevar/librepods/core/devices/StemGestures.kt)
+and [transport regressions](app/src/test/kotlin/me/kavishdevar/librepods/bluetooth/AacpStemScrollingTest.kt).
+
+Camera actions still require the selected supported camera in the foreground
+and an actionable shutter through LibrePods Accessibility. Scrolling requires
+the current foreground app and available accessibility screen control.
+App-specific rules are evaluated for that current package. The playback fix
+does not relax these action-specific checks.
+
+[Service regressions](app/src/test/kotlin/me/kavishdevar/librepods/services/StemControlsServiceTest.kt)
+exercise idle/no-output and speaker/other-output operation, Play/Pause key
+dispatch, a custom triple-press action with playback/route APIs forbidden,
+ownership loss/return, connection transitions, stale sockets/sessions/devices,
+bond loss, shutdown and phone/VoIP exclusion. These are software regressions;
+they do not validate new accessory behavior outside the ear.
+
+**Firmware off-ear activation is separate and remains unimplemented.** The
+9B47 [off-ear investigation](../docs/airpods-pro3-9b47/off-ear-controls.md)
+finds continued tabletop telemetry at reduced cadence and a Neo C0/DE research
+candidate, but no validated natural-state restoration or complete off-ear
+classified-event delivery. This host eligibility fix sends no new IED state
+injections or Neo keep-awake overrides and does not change the shared motion
+sensor protocol.
 
 ## Conversation Awareness
 

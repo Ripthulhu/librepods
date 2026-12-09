@@ -93,9 +93,11 @@ import me.kavishdevar.librepods.presentation.design.LocalDesignSystem
 import me.kavishdevar.librepods.presentation.utils.LocalDebugMode
 import me.kavishdevar.librepods.presentation.viewmodel.AppleUiState
 import me.kavishdevar.librepods.presentation.viewmodel.AppleViewModel
+import me.kavishdevar.librepods.presentation.viewmodel.sameGameModeSettingsDisplay
 import me.kavishdevar.librepods.utils.NativeGameModeController
 import me.kavishdevar.librepods.utils.NativeGameModePolicy
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 
 @Composable
 fun AppleSettingsRoute(
@@ -120,9 +122,14 @@ fun AppleSettingsRoute(
     navigateToSpatialCalibration: () -> Unit = {},
     navigateToStemControls: () -> Unit = {},
 ) {
-    val uiState by viewModel.uiState.collectAsState()
-    val gameMode by (viewModel.gameModeController?.state ?:
-        remember { MutableStateFlow(NativeGameModeController.State()) }).collectAsState()
+    val uiState by viewModel.settingsUiState.collectAsState()
+    val gameModeController = viewModel.gameModeController
+    val gameModeDisplay = remember(gameModeController) {
+        (gameModeController?.state ?: MutableStateFlow(NativeGameModeController.State()))
+            .distinctUntilChanged(::sameGameModeSettingsDisplay)
+    }
+    val gameMode by gameModeDisplay.collectAsState(initial = gameModeController?.state?.value
+        ?: NativeGameModeController.State())
     val spatialSupported = supportsNativeSpatialAudio()
     val calibrationSupported = nativeSpatialVersion && uiState.metadata.model == AirPodsModel.AIRPODS_PRO_3
     val headTrackingController = viewModel.headTrackingController

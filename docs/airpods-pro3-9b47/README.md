@@ -13,6 +13,7 @@ documentation does not add a raw-stem feature to the LibrePods application.
 | [Stem input](stem-input.md) | Classified gestures versus numeric telemetry, control-channel experiments, exact provider binding, feature GET/SET sequence, report layouts, signed fields and cleanup |
 | [Capture findings](capture-findings.md) | Progress from service discovery to raw delivery, both physical stems in separate sessions, swipe direction, marker corrections, duplicate routes, analytics and validation boundaries |
 | [IED and diagnostics](ied-diagnostics.md) | Automatic wear-state events, D9 reads, E9/EA collection, report 0x0d, retained/empty statistics, state-dependent source policy, diagnostic hints and driver rings |
+| [Off-ear controls](off-ear-controls.md) | Continued tabletop telemetry, separate Neo recognition/rate controls, IED injection and motion-output boundaries, unresolved restoration, and the implemented Android no-playback control gate |
 | [Audio runtime](audio-runtime.md) | Source-clock correction and reset scopes, decoder statistics lifecycle and histogram meanings, microphone batching, and internal controller read semantics |
 | [Audio telemetry transport](audio-transport.md) | Installed MTIC audio-quality exporter, exact histogram layout, iOS UARP/AACP bridge, captured asset transfers, peer eligibility, and separate legacy/controller diagnostics |
 | [Audio telemetry enablement](audio-enablement.md) | Device ID SDP gate, stream-teardown snapshot trigger, state-dependent MTIC solicitation, and the existing app's unknown-record discard boundary |
@@ -43,6 +44,8 @@ must not be silently replaced with the separate stem layouts documented here.
 | IED state is available through both passive events and a manual query | Probe 0.1.8 native events and D9 replies agree with user-reported in-ear and tabletop configurations; detailed state and hint are separate fields |
 | Native IED statistics can be populated or empty despite a valid response | Two successful E9/EA exchanges produce report 0x0d; tabletop extrema retain reset seeds, while B moments can retain earlier collection history |
 | IED collection does not force its input sources on | The pinned TABLETOP policy requests Kadabra StopScan and disables acceptance by the IED acceleration adapter; E9 does not override this policy |
+| Tabletop telemetry can continue with inactive Neo processing | T018 native force changes from 60 to 1 report/s with advancing device clock/counter and 59 reports after TABLETOP; no timestamped removal marker or off-ear motion proof |
+| Neo rate and classified-output activation are separate | C0 gates automatic updates and DE=2 enables recognition/output; D0=4 alone only changes scan policy. C0 clear has no immediate natural-state resync; no off-ear override was sent or implemented |
 | Driver feature 83 exposes internal communication rings | Two complete native snapshots match firmware capacity initializers; these are non-atomic processor diagnostics, not audio-latency or RF counters |
 | A2DP target changes feed a stateful source-clock controller | The traced PI calculation retains its integral across target changes; this is firmware behaviour, not a new stability defect or measured convergence time |
 | Decoder statistics have a local graph reset boundary | Notification 5 maps to `prme → runn`; the PLC histogram's final bin can count zero attempts as well as runs of eight or more. This is not a mapping of every AVDTP resume |
@@ -106,6 +109,8 @@ code namespaces or count duplicate service routes as extra physical actions.
 
 ## Open questions
 
+- Validated off-ear classified presses/swipes and a current-state restoration
+  procedure for the Neo candidate; the Android no-playback fix does not establish either.
 - Physical validation of the temporary full-charge sequence, including closed-case
   charging, observed 100%, expiry, another host's prediction and matching-key cancellation.
 - Simultaneous raw access to both buds, and safe continuity across an active-bud

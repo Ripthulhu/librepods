@@ -310,6 +310,32 @@ class AppleViewModel(
         Pair(appState, appSettings)
     }
 
+    /** Main settings only: diagnostic/history emissions and remote-preference reads stay off this list. */
+    val settingsUiState = combine(
+        device.state,
+        device.settings,
+        device.metadata,
+        device.connectionState,
+        writingLoudSoundReduction,
+    ) { state, settings, metadata, _, writing ->
+        AppleUiState(
+            state = state.copy(controlStates = state.controlStates +
+                (state.requestedControls - ControlCommandIdentifier.EAR_DETECTION_CONFIG)),
+            settings = settings,
+            metadata = metadata,
+            loudSoundReductionWritable = !writing && device.loudSoundReductionWritable,
+        )
+    }.distinctUntilChanged(::sameAppleSettingsDisplay).stateIn(
+        viewModelScope,
+        SharingStarted.WhileSubscribed(5000),
+        AppleUiState(
+            state = device.state.value,
+            settings = device.settings.value,
+            metadata = device.metadata.value,
+            loudSoundReductionWritable = device.loudSoundReductionWritable,
+        ),
+    )
+
     val uiState = combine(
         deviceDetails,
         appData,

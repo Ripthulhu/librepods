@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "scope": "Publish only the listed files plus this manifest. Excludes firmware binaries, original capture ZIPs and complete packet logs, dependencies, app artifacts and scratch analysis. No device requests were sent and no off-ear override is implemented.",
+  "files": [
+    {
+      "path": "README.md",
+      "size": 4320,
+      "sha256": "90340f955fc0905f7af3eccba64aa25239226d774eb666a168ff9dfa900afa01"
+    },
+    {
+      "path": "capture/FINDINGS.md",
+      "size": 2791,
+      "sha256": "352bef609e5b6eedd9edf09f272be6eab5295f22349d515aed636fa29a11de41"
+    },
+    {
+      "path": "capture/analyze_capture.py",
+      "size": 7396,
+      "sha256": "739cd46593582d068b776b742e38408ea4593b417fdff323733bfa24d6fcddae"
+    },
+    {
+      "path": "capture/cadence-results.json",
+      "size": 2328,
+      "sha256": "cce9ea5aed99f571c1537959b1d3fd18a595c2686cef97984974b4e6c6914f72"
+    },
+    {
+      "path": "ied/FINDINGS.md",
+      "size": 9011,
+      "sha256": "5fc2636a4880fa0cc27f98ac7bacd97d88a2104d471e60c4f61705f1e86f743c"
+    },
+    {
+      "path": "ied/replay_ied_state_setter.py",
+      "size": 7314,
+      "sha256": "af25137f3ffa9a7944f2730b1894e551d0f5fc23f35df1b02979f43ab3d5cb4e"
+    },
+    {
+      "path": "ied/verified/bounded-proof.txt",
+      "size": 14728,
+      "sha256": "c39f1e10678533ff26fc931685f008ea525a38d474fb428ec4a1fa15b02a61e0"
+    },
+    {
+      "path": "ied/verified/replay.json",
+      "size": 2318,
+      "sha256": "d5153d70599b033b83d05bdb2f2323b951ae302e65413cb410157f0b70b6c6e5"
+    },
+    {
+      "path": "ied/verified/verification.json",
+      "size": 6313,
+      "sha256": "7401c7870e457c2d16525d9d05a85c929a49d5e0ed34bae64aed8d4eb40cb5fc"
+    },
+    {
+      "path": "ied/verify_ied_state_setter.py",
+      "size": 6796,
+      "sha256": "291a100253b7d9e0b99647f480415de4b5b31d9e1956fb6631748a8f845e16a3"
+    },
+    {
+      "path": "motion/FINDINGS.md",
+      "size": 8852,
+      "sha256": "b3d549087fee5588010987e06fe75cd39825c1862fa501fc08c349638f60d8c7"
+    },
+    {
+      "path": "motion/verified/bounded-proof.txt",
+      "size": 21239,
+      "sha256": "efe69c660ed9d49da4dffb6047dbf62a3c565bf4a6105f28aa133af4c1778fca"
+    },
+    {
+      "path": "motion/verified/verification.json",
+      "size": 3807,
+      "sha256": "47c0d3831778bc38010cc7851fe865653afcd6beea0d6935a648c182ed471001"
+    },
+    {
+      "path": "motion/verify_motion_demand.py",
+      "size": 6301,
+      "sha256": "da6a25baeedd02ad40fe7dcc10466a3053981367050546f8543efe7e424905db"
+    },
+    {
+      "path": "neo/FINDINGS.md",
+      "size": 10350,
+      "sha256": "fbd4faf066b910de1a873bb20231266c4ccf256a4d5f155aaf51035afe50e393"
+    },
+    {
+      "path": "neo/replay_neo_policy.py",
+      "size": 11354,
+      "sha256": "86d28b41b1cd5513eedb875fc7eb8aece76ce5df0e8005e8ab16cf154bdcdd46"
+    },
+    {
+      "path": "neo/verified/bounded-proof.txt",
+      "size": 35546,
+      "sha256": "7aa168e7be710289015f1f848a0c6fc91a7bce7af3b090f09241e74446acbddc"
+    },
+    {
+      "path": "neo/verified/replay.json",
+      "size": 6629,
+      "sha256": "05fa60a8e4de9f56db3c678cbe9222efa904fdf91d62d25907969b4c8910a271"
+    },
+    {
+      "path": "neo/verified/verification.json",
+      "size": 7600,
+      "sha256": "854e032a8ff1bc21a410a36923a658f1716c3ba14a3df235f1d424e02f12775b"
+    },
+    {
+      "path": "neo/verify_neo_operation.py",
+      "size": 10116,
+      "sha256": "fe35c1782ca02564bf1d18a696159a442e92f53cc3acc886d8cd9b57b3bd8c42"
+    }
+  ]
+}

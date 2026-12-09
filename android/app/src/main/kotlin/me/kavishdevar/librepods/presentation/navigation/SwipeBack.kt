@@ -3,17 +3,22 @@ package me.kavishdevar.librepods.presentation.navigation
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
@@ -190,7 +195,11 @@ private fun <T : Any> SwipeBackSceneContent(
         }
     }
 
-    Box(Modifier.fillMaxSize()) {
+    val pageColor = MaterialTheme.colorScheme.surfaceContainer
+    val previousPageVisible = remember(animatedOffset) {
+        derivedStateOf { animatedOffset.value > 0f }
+    }
+    Box(Modifier.fillMaxSize().background(pageColor).clipToBounds()) {
         Box(
             Modifier
                 .fillMaxSize()
@@ -198,6 +207,12 @@ private fun <T : Any> SwipeBackSceneContent(
                     val progress = (animatedOffset.value / screenWidthPx).coerceIn(0f, 1f)
                     translationX = -(screenWidthPx / 3f) * (1f - progress)
                 }
+                .drawWithContent {
+                    // Retain state for back gestures, but record no page content while covered.
+                    // Only visibility, not every translation frame, invalidates this draw layer.
+                    if (previousPageVisible.value) drawContent()
+                }
+                .background(pageColor)
         ) {
             previousEntry?.Content()
         }
@@ -252,6 +267,7 @@ private fun <T : Any> SwipeBackSceneContent(
                 .graphicsLayer {
                     translationX = animatedOffset.value
                 }
+                .background(pageColor)
         ) {
             currentEntry.Content()
         }

@@ -1,0 +1,253 @@
+{
+  "source": {
+    "image": "AirPods Pro 3 / 9B47 rtpf.bin",
+    "bytes": 238176,
+    "sha256": "5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb"
+  },
+  "method": "bounded static instruction/byte verification, not firmware execution",
+  "byte_anchors": [
+    {
+      "offset": "0x47ba",
+      "expected_hex": "b8f1010f",
+      "pass": true
+    },
+    {
+      "offset": "0x47c2",
+      "expected_hex": "99f80040092c",
+      "pass": true
+    },
+    {
+      "offset": "0x47d2",
+      "expected_hex": "0a7a0c724a72",
+      "pass": true
+    },
+    {
+      "offset": "0x47da",
+      "expected_hex": "c96c8847",
+      "pass": true
+    },
+    {
+      "offset": "0x47e8",
+      "expected_hex": "fff7fefd",
+      "pass": true
+    },
+    {
+      "offset": "0x47f6",
+      "expected_hex": "0026",
+      "pass": true
+    },
+    {
+      "offset": "0x47f8",
+      "expected_hex": "95f824008642",
+      "pass": true
+    },
+    {
+      "offset": "0x4804",
+      "expected_hex": "50f82600",
+      "pass": true
+    },
+    {
+      "offset": "0x4808",
+      "expected_hex": "2af0b7f9",
+      "pass": true
+    },
+    {
+      "offset": "0x2eb7a",
+      "expected_hex": "0168ca6821461047",
+      "pass": true
+    },
+    {
+      "offset": "0x4d88",
+      "expected_hex": "22480069007a01e0",
+      "pass": true
+    },
+    {
+      "offset": "0x4d94",
+      "expected_hex": "8af8000000200125",
+      "pass": true
+    },
+    {
+      "offset": "0x270c",
+      "expected_hex": "8af80800",
+      "pass": true
+    },
+    {
+      "offset": "0x272c",
+      "expected_hex": "8af80810",
+      "pass": true
+    },
+    {
+      "offset": "0x2668",
+      "expected_hex": "8af80800",
+      "pass": true
+    },
+    {
+      "offset": "0x259c",
+      "expected_hex": "9af81000",
+      "pass": true
+    },
+    {
+      "offset": "0x25b0",
+      "expected_hex": "8af80810",
+      "pass": true
+    },
+    {
+      "offset": "0x2744",
+      "expected_hex": "9af808009af80910",
+      "pass": true
+    },
+    {
+      "offset": "0x4774",
+      "expected_hex": "b8f1010f",
+      "pass": true
+    },
+    {
+      "offset": "0x55d6",
+      "expected_hex": "2174",
+      "pass": true
+    },
+    {
+      "offset": "0x55e8",
+      "expected_hex": "012904bf02202072",
+      "pass": true
+    },
+    {
+      "offset": "0x2241e",
+      "expected_hex": "01207047",
+      "pass": true
+    }
+  ],
+  "dispatch": {
+    "set_D9": "0x47ba",
+    "get_D9": "0x4d88",
+    "set_E0": "0x4774",
+    "get_E0": "0x4d66"
+  },
+  "state_setter": {
+    "complete_report_length": 2,
+    "id_hex": "d9",
+    "valid_states": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "current_field": "algorithm+8",
+    "previous_field": "algorithm+9",
+    "applies_requested_state_to_each_source_adapter": true,
+    "separate_enable_latch_written": false,
+    "lease_or_timeout_in_this_handler": false
+  },
+  "initialized_IN_EAR_source_rows": {
+    "acceleration_mode_interval": [
+      2,
+      20000
+    ],
+    "optical_mode_interval_current_words": [
+      1,
+      31250,
+      65535,
+      0
+    ]
+  },
+  "regions": [
+    {
+      "name": "set_dispatch",
+      "start": "0x4624",
+      "end_exclusive": "0x465c",
+      "sha256": "c45bd42ba9e1546121b1f374957142cd45dacede627ba647fcf63c4995f4a59a"
+    },
+    {
+      "name": "set_state",
+      "start": "0x47ba",
+      "end_exclusive": "0x4810",
+      "sha256": "6d62509265fa96ba5beed385ebc543f837adb6b04bb43e2e155ceb8893ffafd5"
+    },
+    {
+      "name": "source_policy_thunk",
+      "start": "0x2eb7a",
+      "end_exclusive": "0x2eb82",
+      "sha256": "24639efa24fd59f604a671870c21afd601b15c98c3f7edf00917db6de6bdfa83"
+    },
+    {
+      "name": "get_state",
+      "start": "0x4d88",
+      "end_exclusive": "0x4d9e",
+      "sha256": "e85a8789fae26400bfbb1c32761a37222653b7bc2981098daa5f07162b667c93"
+    },
+    {
+      "name": "get_length_includes_id",
+      "start": "0x4e00",
+      "end_exclusive": "0x4e0c",
+      "sha256": "062df04245b8422c73428e3bbb1115daf2fb82bbad10c7f206063aed7bceb938"
+    },
+    {
+      "name": "watchdog_policy",
+      "start": "0x43e8",
+      "end_exclusive": "0x4462",
+      "sha256": "75fa685d3636b6b8a840947e7d16b65bb98e7b2ae0586704c569ebf748ff8c89"
+    },
+    {
+      "name": "native_watchdog_support",
+      "start": "0x2241e",
+      "end_exclusive": "0x22422",
+      "sha256": "64d23481cb6a254816fb9c4c9b22031f78ed0a6ece5a6b0f6849a3ee7f77a2bb"
+    },
+    {
+      "name": "ordinary_state_changes",
+      "start": "0x26fa",
+      "end_exclusive": "0x2764",
+      "sha256": "f9b83257797ceba818028d98a73dd2e5e3705fc8539a8cfb95fb43288442c0b8"
+    },
+    {
+      "name": "ordinary_in_ear_exit",
+      "start": "0x2584",
+      "end_exclusive": "0x25c8",
+      "sha256": "03991a981591320ce21dfcf2797bacda2e6f597c71649cc1ab5ce98b494bf9e4"
+    },
+    {
+      "name": "ordinary_in_ear_state_change",
+      "start": "0x265e",
+      "end_exclusive": "0x266e",
+      "sha256": "e68a74fc7148b7e4c4a62a7cf3f1458e8ebd0ea9b5b046c47e04042ec786c1a4"
+    },
+    {
+      "name": "set_algorithm_enabled",
+      "start": "0x4774",
+      "end_exclusive": "0x4786",
+      "sha256": "a9c3b60ab46b4f222b118321ec4b4e49405afb9ca284e9f1e09a3244d164511f"
+    },
+    {
+      "name": "algorithm_enable_method",
+      "start": "0x55c8",
+      "end_exclusive": "0x5610",
+      "sha256": "964f0787bb134ccf41e3d1ccfed671732c7a63bb478e406317dd009469313ebd"
+    },
+    {
+      "name": "source_config_kadabra",
+      "start": "0x5468",
+      "end_exclusive": "0x54f8",
+      "sha256": "c64438382d08bfdeaeb628205962d14ac79b2034517ab9fa37034a64d19840c3"
+    },
+    {
+      "name": "source_config_accel",
+      "start": "0x5804",
+      "end_exclusive": "0x586a",
+      "sha256": "e5f60cbdfd86df0f8dfd88411e2165494f862d3a94cf8651e49d39305f546f4d"
+    }
+  ],
+  "limits": [
+    "No device request or observed success.",
+    "No proof that devmotion6 or Neo full-rate output resumes.",
+    "D9 changes current classifier state; ordinary classifier writes remain enabled.",
+    "No independent persistent force-state flag, scope token, timeout or automatic restoration is added by D9.",
+    "Writing a previously read D9 byte is another forced state write, not release of an override.",
+    "E0 is a separate algorithm enable control; no combined keep-streaming procedure is validated here."
+  ]
+}

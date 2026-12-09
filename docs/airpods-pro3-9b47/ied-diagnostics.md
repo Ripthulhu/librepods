@@ -72,6 +72,12 @@ E018 RX record 182436 returns `d9 01` at 395.522800 seconds. T018 RX 11702
 returns `d9 03` at 84.350731 seconds. All times in this reference are relative
 phone-monotonic packet observation times, not acoustic latency measurements.
 
+The later [D9 setter investigation](off-ear-controls.md#ied-d9-is-state-injection-not-a-keep-awake-mode)
+also establishes native SET `D9 state`. It applies a raw state's source rows
+without disabling normal classification or adding a persistent override. GET
+readback is not proof of sustained sensor activation, and this IED enum cannot
+be substituted for Neo's mapped state when restoring an off-ear experiment.
+
 ## Automatic IED state messages
 
 The IED provider also publishes Input report 2 with this verified subtype:
@@ -263,7 +269,12 @@ window. The capture records the resulting state and summary, not the internal
 StopScan transaction or a physical power measurement. The initialized tables
 live in writable RAM, and an adapter can update its cache even if a native
 write fails. Runtime policy overrides, other clients, source readiness and
-admission still matter. No new host-side sampling override is proposed here.
+admission still matter. No host-side sampling override is implemented.
+
+The [off-ear follow-up](off-ear-controls.md) reaudits T018's native Neo reports:
+force/touch telemetry continues near 1 report/s after TABLETOP, with advancing
+clock/counter and inactive processing state. Thus this IED input-policy result
+must not be generalized to total sensor silence or global IMU shutdown.
 
 ## Driver feature GET 83
 

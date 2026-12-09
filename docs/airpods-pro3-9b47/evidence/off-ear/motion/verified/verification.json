@@ -1,0 +1,144 @@
+{
+  "scope": "AirPods Pro 3 9B47; static bounded verification; no hardware experiment",
+  "images": {
+    "rkof": {
+      "bytes": 2546848,
+      "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+    },
+    "aopf": {
+      "bytes": 753440,
+      "sha256": "8163cfe8a09c76c8ff1dbc5792f4a364ed342c0ad4ec22fa24dff3931c73760f"
+    }
+  },
+  "checks": [
+    {
+      "image": "rkof",
+      "address": "0x185860",
+      "fact": "feature ID comparison is FF"
+    },
+    {
+      "image": "rkof",
+      "address": "0x185878",
+      "fact": "FF path requires feature report type 2"
+    },
+    {
+      "image": "rkof",
+      "address": "0x185882",
+      "fact": "FF path forwards internal D6"
+    },
+    {
+      "image": "rkof",
+      "address": "0x185c4c",
+      "fact": "cached interval equality branches to epilogue"
+    },
+    {
+      "image": "rkof",
+      "address": "0x185c7e",
+      "fact": "changed interval updates object+78"
+    },
+    {
+      "image": "rkof",
+      "address": "0x185c9a",
+      "fact": "FastPath interval comparison is 20000 us"
+    },
+    {
+      "image": "aopf",
+      "address": "0x503b2",
+      "fact": "D3 stores Boolean at object+1b8"
+    },
+    {
+      "image": "aopf",
+      "address": "0x503f2",
+      "fact": "D6 variable-length payload selects inner D9"
+    },
+    {
+      "image": "aopf",
+      "address": "0x50402",
+      "fact": "D6/D9 stores Boolean at object+1f8"
+    },
+    {
+      "image": "aopf",
+      "address": "0x50412",
+      "fact": "report 0 writes primary interval object+178"
+    },
+    {
+      "image": "aopf",
+      "address": "0x5046e",
+      "fact": "direct D9 stores same Boolean object+1f8"
+    },
+    {
+      "image": "aopf",
+      "address": "0x50492",
+      "fact": "D5 writes report-mode object+1f0"
+    },
+    {
+      "image": "aopf",
+      "address": "0x50528",
+      "fact": "DB writes secondary interval object+17c"
+    },
+    {
+      "image": "aopf",
+      "address": "0x505ae",
+      "fact": "owner-event callback writes output gate object+165"
+    },
+    {
+      "image": "aopf",
+      "address": "0x5060a",
+      "fact": "zero primary interval checks object+1b8"
+    },
+    {
+      "image": "aopf",
+      "address": "0x50610",
+      "fact": "then checks secondary interval object+17c"
+    },
+    {
+      "image": "aopf",
+      "address": "0x50616",
+      "fact": "zero demand enters stop path 5071e"
+    },
+    {
+      "image": "aopf",
+      "address": "0x5091e",
+      "fact": "first producer requires object+165 == 1"
+    },
+    {
+      "image": "aopf",
+      "address": "0x50a42",
+      "fact": "second producer requires object+165 == 1"
+    },
+    {
+      "image": "aopf",
+      "address": "0x50c9e",
+      "fact": "object+1f8 used during report construction"
+    },
+    {
+      "image": "aopf",
+      "address": "0x1cb42",
+      "fact": "base owner event 2 calls vtable+54"
+    }
+  ],
+  "four_byte_set_dispatch": {
+    "0xd1": "0x50534",
+    "0xd2": "0x50534",
+    "0xd3": "0x503aa",
+    "0xd4": "0x50440",
+    "0xd5": "0x5048c",
+    "0xd6": "0x50440",
+    "0xd7": "0x50498",
+    "0xd8": "0x50440",
+    "0xd9": "0x50466",
+    "0xda": "0x50440",
+    "0xdb": "0x50446"
+  },
+  "literal_checks": {
+    "devmotion6_vtable_96e84_plus20": "set-report 5034d",
+    "devmotion6_vtable_96e84_plus54": "owner-event Boolean setter 505a9",
+    "special_primary_interval": 200000
+  },
+  "limitations": [
+    "The byte at object+165 is an output gate, but no wear-state origin or host override is established.",
+    "The FF/D6/D9 bit is consumed by report construction; an awake interpretation is not established.",
+    "No direct wear-state check in the bounded demand function does not exclude other firmware gates.",
+    "A host interval request or active Bluetooth transport does not prove fresh IMU sampling off-ear."
+  ]
+}

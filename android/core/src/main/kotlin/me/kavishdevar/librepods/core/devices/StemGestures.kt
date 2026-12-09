@@ -21,13 +21,13 @@ data class StemGestureControlState(
 )
 
 internal data class StemGestureContext(
-    val localAudioRoute: Boolean = false,
+    val localControlConnection: Boolean = false,
     val callActive: Boolean = false,
     val foregroundCameraPackage: String? = null,
     val foregroundAppPackage: String? = null,
     val scrollingAvailable: Boolean = false,
 ) {
-    val eligible: Boolean get() = localAudioRoute && !callActive
+    val eligible: Boolean get() = localControlConnection && !callActive
 }
 
 internal data class StemGesturePlan(

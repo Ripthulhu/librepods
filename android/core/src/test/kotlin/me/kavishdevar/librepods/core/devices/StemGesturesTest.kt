@@ -11,7 +11,7 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class StemGesturesTest {
-    private val local = StemGestureContext(localAudioRoute = true)
+    private val local = StemGestureContext(localControlConnection = true)
     private val camera = local.copy(foregroundCameraPackage = "example.camera")
 
     @Test fun oldSettingsKeepNativeClicksAndNewChoicesSurviveSerialization() {
@@ -89,7 +89,7 @@ class StemGesturesTest {
         val settings = AppleSettings(leftLongPressAction = StemAction.DIGITAL_ASSISTANT,
             leftSinglePressAction = StemAction.DO_NOTHING,
             cameraAction = StemCameraAction.SINGLE, cameraPackage = "example.camera")
-        for (context in listOf(StemGestureContext(), camera.copy(callActive = true), camera.copy(localAudioRoute = false))) {
+        for (context in listOf(StemGestureContext(), camera.copy(callActive = true), camera.copy(localControlConnection = false))) {
             val plan = settings.stemGesturePlan(context)
             assertEquals(0, plan.mask)
             assertFalse(plan.cameraActive)
@@ -141,7 +141,7 @@ class StemGesturesTest {
         for (bud in StemPressBud.entries)
             assertEquals(StemAction.CAMERA_SHUTTER, plan.action(StemPressType.SINGLE_PRESS, bud))
         for (context in listOf(active.copy(scrollingAvailable = false), active.copy(foregroundAppPackage = null),
-            active.copy(callActive = true), active.copy(localAudioRoute = false))) {
+            active.copy(callActive = true), active.copy(localControlConnection = false))) {
             val inactive = settings.stemGesturePlan(context)
             assertFalse(inactive.buttonSend)
             assertNull(inactive.action(StemPressType.SWIPE_UP, StemPressBud.LEFT))
