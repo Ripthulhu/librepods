@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.testTag
@@ -47,21 +48,23 @@ class NavigationInputDisposalTest {
         val stack = NavBackStack<Screen>(Screen.DeviceList, Screen.AppSettings)
         compose.setContent {
             LibrePodsTheme {
-                if (visible.value) {
-                    CompositionLocalProvider(LocalNavigationEventDispatcherOwner provides owner.value) {
-                        SwipeBackNavDisplay(
-                            backStack = stack,
-                            swipeEnabled = true,
-                            onBack = { stack.popIfCurrent(Screen.AppSettings) },
-                            modifier = Modifier.testTag("disposable-navigation"),
-                            entryProvider = { screen ->
-                                NavEntry(screen) {
-                                    Box(Modifier.fillMaxSize()) { Text("Destination $screen") }
-                                }
-                            },
-                        )
-                    }
-                } else Text("Host removed")
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    if (visible.value) {
+                        CompositionLocalProvider(LocalNavigationEventDispatcherOwner provides owner.value) {
+                            SwipeBackNavDisplay(
+                                backStack = stack,
+                                swipeEnabled = true,
+                                onBack = { stack.popIfCurrent(Screen.AppSettings) },
+                                modifier = Modifier.testTag("disposable-navigation"),
+                                entryProvider = { screen ->
+                                    NavEntry(screen) {
+                                        Box(Modifier.fillMaxSize()) { Text("Destination $screen") }
+                                    }
+                                },
+                            )
+                        }
+                    } else Text("Host removed")
+                }
             }
         }
         compose.mainClock.autoAdvance = false
@@ -75,8 +78,11 @@ class NavigationInputDisposalTest {
         }
         // The pointer coroutine can outlive its dispatcher, as can DisposableEffect cleanup.
         host.performTouchInput { moveBy(Offset(24f, 0f)); cancel() }
+        // Only the active gesture needed a frozen clock. Teardown must apply its pending
+        // recomposition/layout before checking the replacement UI and creating a fresh owner.
+        compose.mainClock.autoAdvance = true
         compose.runOnIdle { visible.value = false }
-        compose.mainClock.advanceTimeBy(400)
+        compose.waitForIdle()
         compose.onNodeWithText("Host removed").assertIsDisplayed()
         compose.runOnIdle {
             assertEquals(listOf(Screen.DeviceList, Screen.AppSettings), stack.toList())

@@ -30,7 +30,9 @@ waiting for an animation receiver to acknowledge each pop.
 
 Each destination paints its own themed surface while its content is animated.
 Navigation3's saveable-state entry decorator retains page state, including lazy
-list position, when a screen is revisited. A restored device destination whose
+list position, when a screen is revisited. Screen-owned previews, such as the
+motion preview, retain their existing acquire/release lifecycle; disposing a
+covered destination releases its preview owner. A restored device destination whose
 device has not yet reappeared renders a connection message and a working back
 action. The route remains available for a transient service rebind; the app does
 not remove it solely because the initial device map is empty.
@@ -68,9 +70,14 @@ They cover forward and back transitions, system and header Back, repeated input,
 cancelled and interrupted gestures, stale callbacks, root back behaviour, saved
 list state and missing-device recovery. The existing controls and navigation
 tests continue to exercise slider, switch and child back-handler ownership.
+Manual-clock checks advance one frame at a time and drain Android layout work
+between frames. A single large Compose-clock jump is not used as evidence that
+the Android host has processed and drawn the resulting transition.
 
 Native Robolectric render tests exercise Apple and Material themes and save
 reviewable images under `app/build/overlay-previews/`, which Android CI uploads.
+The fixed-header comparison requires exact equality in its fully covered
+interior and records changes at the antialiased rounded boundary separately.
 The spatial-row integration test uses a real ViewModel to check that unrelated
 device reports do not activate the full UI preference subscriptions and that
 session replacement still updates ownership.
@@ -81,6 +88,6 @@ remove identified repeated work and navigation ownership conflicts; physical
 smoothness must be assessed using the signed release on the device. Run
 `./gradlew :app:verifyPixel` for the project's Android validation gate.
 
-No AACP message, firmware policy, stem assignment, charging command or native
+No AACP wire format, firmware policy, stem assignment, charging command or native
 audio configuration changes in this correction. The related host-side invariant
 is recorded in [the protocol contracts](PROTOCOL.md#automatic-settings-and-live-edits).

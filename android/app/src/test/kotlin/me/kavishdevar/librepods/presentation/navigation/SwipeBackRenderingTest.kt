@@ -32,6 +32,9 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavEntry
+import androidx.navigationevent.NavigationEventDispatcher
+import androidx.navigationevent.NavigationEventTransitionState
+import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import me.kavishdevar.librepods.presentation.components.primitives.StyledScaffold
 import me.kavishdevar.librepods.presentation.design.DesignSystem
 import me.kavishdevar.librepods.presentation.design.LibrePodsTheme
@@ -58,6 +61,7 @@ class SwipeBackRenderingTest {
     private val profile = mutableStateOf(Profile(DesignSystem.Apple, true))
     private val lists = mutableMapOf<Screen, LazyListState>()
     private lateinit var dispatcher: OnBackPressedDispatcher
+    private lateinit var navigationDispatcher: NavigationEventDispatcher
 
     @Test fun everyPushAndPopFrameContainsDestinationContentAcrossThemes() {
         val stack = NavBackStack<Screen>(Screen.DeviceList)
@@ -109,7 +113,11 @@ class SwipeBackRenderingTest {
         compose.mainClock.autoAdvance = false
         val host = compose.onNodeWithTag("render-host")
         host.performTouchInput { down(Offset(8f, height * .75f)); moveBy(Offset(160f, 0f)) }
-        advance(32)
+        compose.runOnIdle {
+            assertTrue("The edge drag must start a NavigationEvent gesture",
+                navigationDispatcher.transitionState.value is NavigationEventTransitionState.InProgress)
+        }
+        advance(64)
         assertTrue("Edge progress moves the same Navigation3 transition",
             compose.onNodeWithTag(pageTag(Screen.AppSettings)).fetchSemanticsNode().positionInRoot.x > 0f)
         assertContentCoverage("both pages during edge drag", setOf(Screen.DeviceList, Screen.AppSettings))
@@ -163,7 +171,8 @@ class SwipeBackRenderingTest {
             val current = profile.value
             LibrePodsTheme(darkTheme = current.dark, designSystem = current.design) {
                 val backDispatcher = checkNotNull(LocalOnBackPressedDispatcherOwner.current).onBackPressedDispatcher
-                SideEffect { dispatcher = backDispatcher }
+                val navigationOwner = checkNotNull(LocalNavigationEventDispatcherOwner.current)
+                SideEffect { dispatcher = backDispatcher; navigationDispatcher = navigationOwner.navigationEventDispatcher }
                 SwipeBackNavDisplay(
                     modifier = Modifier.testTag("render-host"),
                     backStack = stack,
@@ -211,6 +220,17 @@ class SwipeBackRenderingTest {
         // cover text and sub-pixel rounding at the seam between the moving pages.
         for (y in listOf(bitmap.height / 2, bitmap.height * 3 / 4)) {
             val actualContent = (0 until bitmap.width).count { bitmap.getPixel(it, y) in colors }
+            if (actualContent <= bitmap.width * .72f) {
+                val name = label.lowercase().replace(Regex("[^a-z0-9]+"), "-").take(100)
+                val file = File("build/overlay-previews/navigation/failure-$name.png")
+                file.parentFile?.mkdirs()
+                file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                val dominant = (0 until bitmap.width).groupingBy { bitmap.getPixel(it, y) }
+                    .eachCount().entries.sortedByDescending { it.value }.take(8)
+                    .joinToString { "#%08x=%d".format(it.key, it.value) }
+                val expected = screens.joinToString { "$it=#%08x".format(contentColor(it).toArgb()) }
+                println("Navigation frame failure: $label; y=$y; expected=$expected; dominant=$dominant; image=${file.path}")
+            }
             assertTrue("$label: only $actualContent/${bitmap.width} body pixels were rendered at y=$y",
                 actualContent > bitmap.width * .72f)
         }
@@ -232,7 +252,13 @@ class SwipeBackRenderingTest {
     }
 
     private fun advance(milliseconds: Long) {
-        compose.mainClock.advanceTimeBy(milliseconds)
-        compose.waitForIdle()
+        // Flush UI-thread snapshot writes before starting the clock. Navigation3 also needs
+        // Android's layout/draw work between frames when a new page enters AnimatedContent.
+        compose.runOnIdle { Snapshot.sendApplyNotifications() }
+        val end = compose.mainClock.currentTime + milliseconds
+        while (compose.mainClock.currentTime < end) {
+            compose.mainClock.advanceTimeByFrame()
+            compose.waitForIdle()
+        }
     }
 }

@@ -104,20 +104,40 @@ class ScaffoldGlassRenderingTest {
             val afterBodyChange = host.captureToImage().asAndroidBitmap()
             val headerBottom = ((first.bottom - hostBounds.top + 4f) * beforeBodyChange.height / hostBounds.height)
                 .toInt().coerceIn(0, beforeBodyChange.height)
+            val radius = 52f * beforeBodyChange.width / current.width
+            var checkedHeaderPixels = 0
             var changedHeaderPixels = 0
+            var changedEdgePixels = 0
             for (y in 0 until headerBottom) for (x in 0 until beforeBodyChange.width) {
-                if (beforeBodyChange.getPixel(x, y) != afterBodyChange.getPixel(x, y)) changedHeaderPixels++
+                // The scaffold clips its complete contents to a 52dp round rect. Its antialiased
+                // edge is only partly covered, so compare fully covered pixels, not that blend.
+                val dx = maxOf(radius - (x + 0.5f), x + 0.5f - (beforeBodyChange.width - radius), 0f)
+                val dy = (radius - (y + 0.5f)).coerceAtLeast(0f)
+                val solid = dx * dx + dy * dy <= (radius - 2f) * (radius - 2f)
+                val changed = beforeBodyChange.getPixel(x, y) != afterBodyChange.getPixel(x, y)
+                if (solid) {
+                    checkedHeaderPixels++
+                    if (changed) changedHeaderPixels++
+                } else if (changed) changedEdgePixels++
             }
-            assertEquals("The fixed header must not sample the changing scrolling body", 0, changedHeaderPixels)
-            val bodyX = beforeBodyChange.width / 2
-            val bodyY = beforeBodyChange.height * 3 / 4
-            assertTrue("The content beneath the header must actually change", beforeBodyChange.getPixel(bodyX, bodyY) !=
-                afterBodyChange.getPixel(bodyX, bodyY))
             val file = File("build/overlay-previews/header/scaffold-${current.dark}-${current.width}.png")
             file.parentFile.mkdirs()
             file.outputStream().use { stream ->
                 assertTrue(afterBodyChange.compress(Bitmap.CompressFormat.PNG, 100, stream))
             }
+            File(file.parentFile, "scaffold-${current.dark}-${current.width}-before.png").outputStream().use { stream ->
+                assertTrue(beforeBodyChange.compress(Bitmap.CompressFormat.PNG, 100, stream))
+            }
+            File(file.parentFile, "scaffold-${current.dark}-${current.width}-metrics.txt").writeText(
+                "checkedHeaderPixels=$checkedHeaderPixels\nchangedHeaderPixels=$changedHeaderPixels\n" +
+                    "changedEdgePixels=$changedEdgePixels\nheaderBottom=$headerBottom\ncornerRadius=$radius\n")
+            assertTrue("The opacity check must cover the header interior", checkedHeaderPixels >
+                beforeBodyChange.width * headerBottom / 2)
+            assertEquals("The fixed header interior must not sample the changing scrolling body", 0, changedHeaderPixels)
+            val bodyX = beforeBodyChange.width / 2
+            val bodyY = beforeBodyChange.height * 3 / 4
+            assertTrue("The content beneath the header must actually change", beforeBodyChange.getPixel(bodyX, bodyY) !=
+                afterBodyChange.getPixel(bodyX, bodyY))
         }
     }
 }

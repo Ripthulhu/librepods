@@ -127,16 +127,16 @@ internal fun <T : Any> SwipeBackNavDisplay(
                 }
             },
             transitionSpec = {
-                slideInHorizontally(tween(220), initialOffsetX = { it }) togetherWith
-                    slideOutHorizontally(tween(220), targetOffsetX = { -it / 3 })
+                slideInHorizontally(tween(220), initialOffsetX = { width -> width }) togetherWith
+                    slideOutHorizontally(tween(220), targetOffsetX = { width -> -width / 3 })
             },
             popTransitionSpec = {
-                slideInHorizontally(tween(180), initialOffsetX = { -it / 3 }) togetherWith
-                    slideOutHorizontally(tween(180), targetOffsetX = { it })
+                slideInHorizontally(tween(180), initialOffsetX = { width -> -width / 3 }) togetherWith
+                    slideOutHorizontally(tween(180), targetOffsetX = { width -> width })
             },
             predictivePopTransitionSpec = {
-                slideInHorizontally(tween(180), initialOffsetX = { -it / 3 }) togetherWith
-                    slideOutHorizontally(tween(180), targetOffsetX = { it })
+                slideInHorizontally(tween(180), initialOffsetX = { width -> -width / 3 }) togetherWith
+                    slideOutHorizontally(tween(180), targetOffsetX = { width -> width })
             },
         )
     }

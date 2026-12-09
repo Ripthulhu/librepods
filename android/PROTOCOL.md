@@ -125,9 +125,11 @@ Routine settings use their current reports without an Apply, Read settings or
 Refresh action. AACP initialization subscribes to device reports; opening a
 settings screen does not resend saved choices or reconnect audio.
 
-Host navigation and rendering are separate from transport ownership. Opening,
-sliding, cancelling or returning from a page does not itself send an AirPods
-command. The overview observes displayed settings, while the Spatial Audio row
+Host navigation and rendering are separate from transport ownership. The
+navigation controller does not write device settings or restore a retired
+transport. Screen-owned previews still acquire and release their existing
+subscriptions as destinations enter and leave composition. The overview
+observes displayed settings, while the Spatial Audio row
 observes the control session directly; it must not subscribe to packet history
 or remote preferences just to discover that session. A screen restored before
 the service's device map is available displays a recoverable connection state.

@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.asAndroidBitmap
@@ -207,10 +209,15 @@ class AppNavigationRecoveryTest {
         `when`(application.appDataRepository).thenReturn(repository)
         `when`(application.recordingRepository).thenReturn(mock(RecordingRepository::class.java))
         `when`(application.heartRateRepository).thenReturn(mock(HeartRateRepository::class.java))
-        val context = object : ContextWrapper(baseContext) {
-            override fun getApplicationContext(): Context = application
-        }
         compose.setContent {
+            // Keep the Activity in the context chain. Real destination screens resolve activity
+            // result/navigation owners from it; only their application repository is substituted.
+            val activityContext = LocalContext.current
+            val context = remember(activityContext) {
+                object : ContextWrapper(activityContext) {
+                    override fun getApplicationContext(): Context = application
+                }
+            }
             val currentDispatcher = checkNotNull(LocalOnBackPressedDispatcherOwner.current).onBackPressedDispatcher
             SideEffect { dispatcher = currentDispatcher }
             BackHandler { fallbackBacks++ }
@@ -254,8 +261,16 @@ class AppNavigationRecoveryTest {
 
     private fun backButton() = compose.onNodeWithContentDescription("Back")
     private fun advance(milliseconds: Long) {
-        compose.mainClock.advanceTimeBy(milliseconds)
-        compose.waitForIdle()
+        // Android measure/layout and queued snapshot applies are not driven by one large
+        // Compose clock jump. Flush them between frames while preserving the requested duration.
+        compose.runOnIdle { Snapshot.sendApplyNotifications() }
+        var remaining = milliseconds
+        while (remaining > 0) {
+            val frame = minOf(16L, remaining)
+            compose.mainClock.advanceTimeBy(frame)
+            compose.waitForIdle()
+            remaining -= frame
+        }
     }
     private fun text(id: Int) = ApplicationProvider.getApplicationContext<Application>().getString(id)
 }

@@ -410,8 +410,14 @@ class SwipeBackNavigationTest {
     }
 
     private fun advance(milliseconds: Long) {
-        compose.mainClock.advanceTimeBy(milliseconds)
-        compose.waitForIdle()
+        // Flush UI-thread snapshot writes before starting the clock. Navigation3 also needs
+        // Android's layout/draw work between frames when a new page enters AnimatedContent.
+        compose.runOnIdle { Snapshot.sendApplyNotifications() }
+        val end = compose.mainClock.currentTime + milliseconds
+        while (compose.mainClock.currentTime < end) {
+            compose.mainClock.advanceTimeByFrame()
+            compose.waitForIdle()
+        }
     }
 
     private fun pageX(screen: Screen) = compose.onNodeWithTag(destinationTag(screen))
