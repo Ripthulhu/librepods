@@ -36,7 +36,9 @@ import org.robolectric.annotation.LooperMode
 import org.robolectric.shadows.ShadowSettings
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [37], application = Application::class, qualifiers = "en-rUS-w448dp-h998dp-mdpi")
+// Match the Compose UI fixtures: this Espresso version uses InputManager.getInstance, removed in
+// SDK 37. The separate launcher/activity/service contract tests still exercise Android 17.
+@Config(sdk = [35], application = Application::class, qualifiers = "en-rUS-w448dp-h998dp-mdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @LooperMode(LooperMode.Mode.PAUSED)
 class AssistantShortcutSetupTest {

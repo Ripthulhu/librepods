@@ -92,6 +92,7 @@ class LazyStyledListTest {
             }
         }
         compose.onNodeWithText("target:0").performClick()
+        compose.onNodeWithText("target:1").assertIsDisplayed()
         compose.runOnIdle { extra.value = true }
         compose.onNodeWithText("target:1").assertIsDisplayed()
         compose.onNodeWithText("adaptive-buffer:0").assertIsDisplayed()

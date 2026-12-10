@@ -30,11 +30,14 @@ class StyledListSection internal constructor(
 )
 
 @Composable
-fun styledListSection(
+internal inline fun styledListSection(
     key: String,
     title: String? = null,
     content: @Composable StyledListScope.() -> Unit,
 ): StyledListSection {
+    // Collection must restart as a whole. A restartable builder lambda could otherwise append to
+    // its old scope and change tracked row lambdas while the returned descriptor snapshot stays
+    // unchanged. Inline the builder so its state reads recreate the scope in the enclosing group.
     val scope = StyledListScope()
     scope.content()
     require(scope.items.all { it.key != null }) { "Lazy section rows need a stable key: $key" }

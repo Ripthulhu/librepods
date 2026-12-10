@@ -10,6 +10,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Recomposer
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.toArgb
@@ -134,7 +135,15 @@ class StyledListItemRenderingTest {
         assertEquals("A cancelled press cannot activate the setting", 0, clicks)
 
         val unselected = capture("selection-row")
-        compose.runOnIdle { selected.value = true }
+        compose.runOnIdle {
+            selected.value = true
+            // With a paused test clock, publish this external write before stepping frames.
+            // Otherwise a later UI synchronization can deliver the snapshot notification and
+            // put the legitimate target recomposition inside the animation-only interval.
+            Snapshot.sendApplyNotifications()
+        }
+        compose.mainClock.advanceTimeByFrame()
+        compose.onNodeWithTag("selection-row").assertIsSelected()
         compose.mainClock.advanceTimeBy(64)
         val earlySelection = capture("selection-row")
         val selectionChanges = changeCount()

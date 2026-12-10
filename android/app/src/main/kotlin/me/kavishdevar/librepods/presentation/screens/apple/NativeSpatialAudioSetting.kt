@@ -85,7 +85,7 @@ private fun NativeSpatialAudioRow(viewModel: AppleViewModel, index: Int, count: 
         client
     } else null
     val bridge = access?.state?.collectAsState()?.value
-    val rootReady = headTracking.spatialSupported || bridge?.connected == true && access?.hasRootPrivileges == true
+    val rootReady = headTracking.spatialSupported || bridge?.connected == true && access.hasRootPrivileges
     val connected = connection == ConnectionState.CONNECTED && token != null
     val current = remember(live) { { live.get() && token != null && viewModel.ownsSpatialAudio(token) } }
     val snapshot = if (headTracking.spatialSupported) FixedSpatialState(headTracking.spatialEnabled,

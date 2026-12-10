@@ -88,6 +88,11 @@ section builder rejects missing or duplicate row keys. Each row still receives
 its position and group count so dividers and the Apple and Material card shapes
 follow the same group boundaries.
 
+Collection is inline with its caller, including the keyed builder wrapper. A
+conditional state change therefore rebuilds the scope and descriptor snapshot
+together; restarting only a mutable collection lambda could leave an old
+snapshot attached to newly positioned row content despite stable row keys.
+
 This follows Android's warning that
 [putting many elements in one lazy item defeats independent composition](https://developer.android.com/develop/ui/compose/lists#tips-on-using-lazy-layouts).
 The change defers row bodies; it does not claim that building the small section

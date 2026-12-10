@@ -57,7 +57,8 @@ open class AssistantLaunchActivity : Activity() {
     }
 
     private fun scheduleAttempt() {
-        if (request == null || !resumed || !focused || scheduled || accepted || isFinishing) return
+        if (request == null || scheduled) return
+        if (!canRequestAssistant()) return
         scheduled = true
         // showAssist requires top.nowVisible in system_server, not merely an onResume callback.
         window.decorView.postOnAnimation(attempt)
@@ -65,7 +66,7 @@ open class AssistantLaunchActivity : Activity() {
 
     private fun requestAssistant() {
         val current = request ?: return
-        if (!resumed || !focused || accepted || isFinishing) return
+        if (!canRequestAssistant()) return
         if (!AssistantLauncher.isCurrent(this, current)) {
             finish()
             return
@@ -98,6 +99,11 @@ open class AssistantLaunchActivity : Activity() {
         }
         // Acceptance can precede async session/data delivery. Retain the token until focus/pause
         // changes or bounded cleanup; never start a second assistant after an accepted request.
+    }
+
+    private fun canRequestAssistant(): Boolean {
+        if (!resumed || !focused) return false
+        return !accepted && !isFinishing
     }
 
     override fun onPause() {

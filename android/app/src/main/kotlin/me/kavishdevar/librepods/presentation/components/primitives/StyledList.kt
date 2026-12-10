@@ -117,7 +117,7 @@ class StyledListScope {
 
     /** Give an existing row builder a stable identity when it is used in a lazy section. */
     @Composable
-    fun keyed(
+    internal inline fun keyed(
         key: String,
         contentType: String,
         content: @Composable StyledListScope.() -> Unit,
