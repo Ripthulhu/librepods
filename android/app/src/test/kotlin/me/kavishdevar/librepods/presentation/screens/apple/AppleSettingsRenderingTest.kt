@@ -5,9 +5,12 @@ import android.app.Application
 import android.graphics.Bitmap
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
@@ -22,6 +25,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import java.io.File
@@ -63,32 +67,7 @@ class AppleSettingsRenderingTest {
         compose.setContent {
             LibrePodsTheme(darkTheme = dark.value, designSystem = DesignSystem.Apple) {
                 Box(Modifier.requiredSize(448.dp, 998.dp).testTag("airpods-settings-preview")) {
-                    AppleSettingsScreen(
-                        uiState = current.value,
-                        setControlCommandInt = { _, _ -> writes++ },
-                        setControlCommandBoolean = { _, _ -> writes++ },
-                        writeATTCharacteristic = { _, _ -> writes++ },
-                        updateSettings = { writes++ },
-                        disconnect = {},
-                        navigateBack = {},
-                        navigateToRename = {},
-                        navigateToHearingProtection = {},
-                        navigateToHearingAid = {},
-                        navigateToLeftLongPress = {},
-                        navigateToRightLongPress = {},
-                        navigateToEqualizer = {},
-                        navigateToHeadTracking = {},
-                        navigateToAccessibility = {},
-                        navigateToVersion = {},
-                        navigateToCallControlScreen = {},
-                        navigateToMicrophoneSettings = {},
-                        navigateToRecordingScreen = {},
-                        navigateToHeartRateScreen = {},
-                        navigateToDebugScreen = {},
-                        navigateToBatteryHealth = {},
-                        navigateToStemControls = {},
-                        gameMode = NativeGameModeController.State(available = true, hostSupported = true),
-                    )
+                    SettingsPreview(current.value, onWrite = { writes++ })
                 }
             }
         }
@@ -127,6 +106,80 @@ class AppleSettingsRenderingTest {
             capture("$theme-connection")
         }
         assertEquals("Scrolling, theme changes and reports must not send accessory commands", 0, writes)
+    }
+
+    @Test fun lazySectionsStayReachableAtLargeFontInBothDesigns() {
+        val design = mutableStateOf(DesignSystem.Apple)
+        var writes = 0
+        compose.setContent {
+            CompositionLocalProvider(LocalDensity provides Density(1f, 1.5f)) {
+                LibrePodsTheme(darkTheme = true, designSystem = design.value) {
+                    Box(Modifier.requiredSize(320.dp, 640.dp).testTag("airpods-settings-preview")) {
+                        SettingsPreview(sampleState(), onWrite = { writes++ })
+                    }
+                }
+            }
+        }
+        for (currentDesign in listOf(DesignSystem.Apple, DesignSystem.Material)) {
+            compose.runOnIdle { design.value = currentDesign }
+            val list = compose.onNode(hasScrollToIndexAction())
+            list.performScrollToIndex(0)
+            list.performScrollToNode(hasText(text(R.string.native_game_mode)))
+            settle()
+            compose.onNodeWithText(text(R.string.native_game_mode)).assertIsDisplayed()
+            // Playback is several screens farther down. The old one-item AudioSettings composed it
+            // as soon as Game Mode appeared, even though no playback control could be seen.
+            compose.onNodeWithText(text(R.string.conversation_awareness_pause_music)).assertDoesNotExist()
+            capture("${currentDesign}-large-audio")
+
+            for (id in listOf(R.string.native_game_mode_adaptive_buffer, R.string.personalized_volume,
+                R.string.loud_sound_reduction, R.string.equalizer, R.string.conversation_awareness,
+                R.string.relative_conversation_awareness_volume, R.string.conversation_awareness_pause_music,
+                R.string.stem_controls_title, R.string.ear_detection, R.string.pause_when_removed,
+                R.string.automatically_connect, R.string.show_island_popup, R.string.sleep_detection,
+                R.string.accessibility, R.string.disconnect)) {
+                list.performScrollToNode(hasText(text(id)))
+                compose.onNodeWithText(text(id)).assertIsDisplayed()
+            }
+            for (prefix in listOf("Receiver target", "Volume while speaking", "Second-stage volume")) {
+                list.performScrollToNode(hasText(prefix, substring = true))
+                compose.onNodeWithText(prefix, substring = true).assertIsDisplayed()
+            }
+            list.performScrollToNode(hasText(text(R.string.ear_detection)))
+            settle()
+            capture("${currentDesign}-large-connection")
+        }
+        assertEquals("Rendering and scrolling must not send commands", 0, writes)
+    }
+
+    @Composable
+    private fun SettingsPreview(current: AppleUiState, onWrite: () -> Unit) {
+        AppleSettingsScreen(
+            uiState = current,
+            setControlCommandInt = { _, _ -> onWrite() },
+            setControlCommandBoolean = { _, _ -> onWrite() },
+            writeATTCharacteristic = { _, _ -> onWrite() },
+            updateSettings = { onWrite() },
+            disconnect = {},
+            navigateBack = {},
+            navigateToRename = {},
+            navigateToHearingProtection = {},
+            navigateToHearingAid = {},
+            navigateToLeftLongPress = {},
+            navigateToRightLongPress = {},
+            navigateToEqualizer = {},
+            navigateToHeadTracking = {},
+            navigateToAccessibility = {},
+            navigateToVersion = {},
+            navigateToCallControlScreen = {},
+            navigateToMicrophoneSettings = {},
+            navigateToRecordingScreen = {},
+            navigateToHeartRateScreen = {},
+            navigateToDebugScreen = {},
+            navigateToBatteryHealth = {},
+            navigateToStemControls = {},
+            gameMode = NativeGameModeController.State(available = true, hostSupported = true, adaptiveBufferAvailable = true),
+        )
     }
 
     private fun sampleState(): AppleUiState {

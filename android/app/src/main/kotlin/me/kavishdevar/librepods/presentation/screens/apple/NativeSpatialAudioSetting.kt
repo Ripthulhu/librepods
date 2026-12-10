@@ -73,14 +73,19 @@ private fun NativeSpatialAudioRow(viewModel: AppleViewModel, index: Int, count: 
     val token = remember(viewModel, connection, session) { viewModel.captureSpatialAudioOwner() }
     val live = remember(viewModel, token) { AtomicBoolean(true) }
     DisposableEffect(live) { onDispose { live.set(false) } }
-    val access = remember(context, viewModel) { ShizukuAudioClient(context, requireRoot = true) }
-    DisposableEffect(access) { onDispose { access.close() } }
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { access.connect() }
-    val bridge by access.state.collectAsState()
     val controller = viewModel.headTrackingController
     val headTracking by (controller?.state ?:
         remember { MutableStateFlow(NativeHeadTrackingState()) }).collectAsState()
-    val rootReady = headTracking.spatialSupported || bridge.connected && access.hasRootPrivileges
+    // The controller already owns the live root connection. A ready row must not create another
+    // root client whenever it enters the lazy viewport. Keep a client only for permission recovery.
+    val access = if (!headTracking.spatialSupported) {
+        val client = remember(context, viewModel) { ShizukuAudioClient(context, requireRoot = true) }
+        DisposableEffect(client) { onDispose { client.close() } }
+        LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { client.connect() }
+        client
+    } else null
+    val bridge = access?.state?.collectAsState()?.value
+    val rootReady = headTracking.spatialSupported || bridge?.connected == true && access?.hasRootPrivileges == true
     val connected = connection == ConnectionState.CONNECTED && token != null
     val current = remember(live) { { live.get() && token != null && viewModel.ownsSpatialAudio(token) } }
     val snapshot = if (headTracking.spatialSupported) FixedSpatialState(headTracking.spatialEnabled,
@@ -90,7 +95,7 @@ private fun NativeSpatialAudioRow(viewModel: AppleViewModel, index: Int, count: 
         FixedSpatialState(null, false, "unavailable") else null
     SpatialAudioSettingContent(snapshot, connected, rootReady, headTracking.busy || headTracking.spatialBusy,
         index = index, count = count,
-        requestRoot = access::requestPermission,
+        requestRoot = { access?.requestPermission() },
         openSystemSettings = { context.startActivity(Intent(Settings.ACTION_SOUND_SETTINGS)) },
         change = { enabled ->
             if (!headTracking.busy && !headTracking.spatialBusy && snapshot?.writable == true && current() &&

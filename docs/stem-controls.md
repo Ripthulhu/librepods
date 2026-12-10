@@ -18,8 +18,61 @@ stored preferences are preserved until the user chooses an action. Press and hol
 to use the existing assistant/listening-mode settings; call controls retain their existing
 native settings. **Press & swipe settings** contains native timing and volume swipe settings.
 
-Custom actions apply while these AirPods own the phone's media route and there is no call.
-They do not require music to be playing.
+Custom actions require these AirPods' current local control connection and no phone or
+communication call. They do not require music, an active player, or an audio output routed
+to the AirPods. Paused/stopped playback and audio routed to the phone speaker or another
+output do not disable the controls. A fresh report that another host owns the connection
+still prevents execution. See [the control-session contract](../android/PROTOCOL.md#stem-controls-without-media-playback).
+
+## Digital assistant
+
+The assistant assignment uses the assistant selected in Android's **Default apps → Digital
+assistant app** settings. **None** remains None; LibrePods does not substitute another app
+or open an assistant chooser when a stem is pressed. For Gemini, Google's setup instructions
+identify the **Google app** as the Android default assistant, even when Gemini supplies the
+assistant experience. LibrePods does not hardcode a Gemini package.
+
+Android supports both voice-interaction services and activities as digital assistants. The
+launcher distinguishes them: a configured voice service is invoked through the public
+`Activity.showAssist()` API, while an activity-based assistant receives an explicit
+`ACTION_ASSIST` request to the selected component. `ACTION_VOICE_COMMAND` alone is not the
+assistant-role contract and is no longer treated as a universal way to open the assistant.
+
+A background stem request needs Android to permit an activity launch. A connected LibrePods
+accessibility service or an existing **Display over other apps** permission grant supplies
+that eligibility. Either is sufficient; the assistant shortcut does not require both.
+A manual test from a visible foreground activity can run without either background-launch
+exemption. LibrePods does not need an additional microphone permission merely to open the
+assistant; listening is handled by the selected assistant and its own permissions.
+
+The voice-service path uses a short-lived internal transparent activity to meet Android's
+foreground-activity requirement. It waits for foreground visibility before requesting the
+assistant, leaves the existing LibrePods navigation task alone, and closes after the handoff
+or a bounded cleanup timeout. It never falls through to another launch after an accepted
+request. This public API supplies structured assist context from the internal activity;
+the shortcut does not promise the same original-app context as Android's system assistant
+gesture.
+
+Before handing off the request, the stem dispatcher rechecks the captured device, control
+socket/session, foreground rule and current action. The temporary launch request is bounded,
+single-use and kept only in memory. It retains that validated assignment while rechecking
+the device/session, ownership, call state and captured settings through the launch. The
+bridge's intentional foreground change is not evaluated as a new app rule; another app
+switch during this short handoff also does not replace the original assignment. Expired,
+replaced or no-longer-current requests cannot launch later. The selected Android assistant
+is rechecked rather than silently switching providers during the handoff.
+
+An accepted launch request is not confirmation that the assistant window appeared, began
+listening or completed a command. Automated checks cover dispatch and lifecycle contracts;
+the corrected end-to-end behavior on the current Pixel and selected assistant version still
+needs a device test. The earlier confirmed hold-to-assistant behavior on older builds does
+not establish compatibility with the current assistant app.
+
+Primary Android and Google references:
+[assistant role](https://developer.android.com/reference/androidx/core/role/RoleManagerCompat#ROLE_ASSISTANT),
+[foreground assistant API](https://developer.android.com/reference/android/app/Activity#showAssist(android.os.Bundle)),
+[background activity eligibility](https://developer.android.com/guide/components/activities/secure-bal),
+and [Gemini's default-assistant setup](https://support.google.com/gemini/answer/14554984?hl=en).
 
 ## App rules
 
@@ -43,7 +96,8 @@ LibrePods accessibility access supplies the actual foreground package. Rules mat
 package exactly. When the service is unavailable, the global assignments apply. A foreground
 change invalidates the previous execution snapshot before a replacement mapping can run.
 The service also rechecks the captured package, action, device, socket, control session,
-audio route and call state immediately before execution.
+peer ownership and call/audio-mode state immediately before execution. Media playback and
+media-output routing are not prerequisites.
 
 ## Swipe scrolling
 

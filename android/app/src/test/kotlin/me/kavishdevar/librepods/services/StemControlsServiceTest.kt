@@ -6,9 +6,12 @@ import android.app.Application
 import android.bluetooth.BluetoothDevice
 import android.bluetooth.BluetoothSocket
 import android.content.Context
+import android.content.Intent
 import android.media.AudioAttributes
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
+import android.os.Looper
+import android.provider.Settings
 import android.telephony.TelephonyManager
 import android.view.KeyEvent
 import kotlinx.coroutines.CoroutineScope
@@ -37,6 +40,9 @@ import me.kavishdevar.librepods.core.devices.AppleSettings
 import me.kavishdevar.librepods.core.devices.AppleState
 import me.kavishdevar.librepods.core.devices.ConnectionState
 import me.kavishdevar.librepods.core.devices.Device
+import me.kavishdevar.librepods.core.devices.StemAppRule
+import me.kavishdevar.librepods.presentation.activities.AssistantLaunchActivity
+import me.kavishdevar.librepods.utils.AssistantLauncher
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
@@ -56,6 +62,8 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.LooperMode
 import org.robolectric.shadow.api.Shadow
 import org.robolectric.shadows.ShadowContextImpl
+import org.robolectric.shadows.ShadowSettings
+import org.robolectric.util.ReflectionHelpers
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
@@ -72,6 +80,7 @@ class StemControlsServiceTest {
     private val currentSocket = AtomicReference<BluetoothSocket?>(socket)
     private val address = MacAddress("00:11:22:33:44:55")
     private val states = MutableStateFlow(AppleState(controlSession = 7))
+    private val settings = MutableStateFlow(AppleSettings())
     private val connections = MutableStateFlow(ConnectionState.CONNECTED)
     private val events = MutableSharedFlow<AppleEvent>()
     private val audio = mock(AudioManager::class.java)
@@ -79,9 +88,18 @@ class StemControlsServiceTest {
     private val context = AtomicReference<Pair<Boolean, Boolean>?>()
     private val dispatched = CopyOnWriteArrayList<KeyEvent>()
     private val jobs = mutableListOf<Job>()
+    private val assistantRequestIds = mutableListOf<String>()
+    private val foreground = ReflectionHelpers.getStaticField<MutableStateFlow<String?>>(
+        LibrePodsAccessibilityService::class.java, "_foregroundPackage")
+    private var previousForeground: String? = null
+    private var previousAccessibility: LibrePodsAccessibilityService? = null
     private lateinit var devices: MutableStateFlow<Map<MacAddress, Device<*, *, *>>>
 
     @Before fun setUp() {
+        previousForeground = foreground.value
+        previousAccessibility = LibrePodsAccessibilityService.instance.value
+        foreground.value = null
+        LibrePodsAccessibilityService.instance.value = null
         Dispatchers.setMain(UnconfinedTestDispatcher())
         service = Robolectric.buildService(LibrePodsService::class.java).get()
         shadowOf(RuntimeEnvironment.getApplication()).denyPermissions(Manifest.permission.READ_PHONE_STATE)
@@ -104,7 +122,7 @@ class StemControlsServiceTest {
         `when`(device.bluetoothDevice).thenReturn(bluetooth)
         `when`(bluetooth.bondState).thenReturn(BluetoothDevice.BOND_BONDED)
         `when`(device.state).thenReturn(states)
-        `when`(device.settings).thenReturn(MutableStateFlow(AppleSettings()))
+        `when`(device.settings).thenReturn(settings)
         `when`(device.metadata).thenReturn(MutableStateFlow(AppleMetadata()))
         `when`(device.connectionState).thenReturn(connections)
         `when`(device.events).thenReturn(events)
@@ -125,7 +143,111 @@ class StemControlsServiceTest {
     @After fun tearDown() = runBlocking {
         jobs.forEach { it.cancelAndJoin() }
         (field("serviceScope").get(service) as CoroutineScope).cancel()
+        shadowOf(Looper.getMainLooper()).idle()
+        val application = shadowOf(RuntimeEnvironment.getApplication())
+        var started = application.nextStartedActivity
+        while (started != null) {
+            started.getStringExtra(AssistantLauncher.REQUEST_ID)?.let(assistantRequestIds::add)
+            started = application.nextStartedActivity
+        }
+        assistantRequestIds.forEach { id ->
+            AssistantLauncher.claimRequest(service, id)?.let(AssistantLauncher::finishRequest)
+        }
+        foreground.value = previousForeground
+        LibrePodsAccessibilityService.instance.value = previousAccessibility
+        ShadowSettings.setCanDrawOverlays(false)
         Dispatchers.resetMain()
+    }
+
+    @Test fun anAssistantStemPressWithPausedMediaQueuesExactlyOnePrivateAssistantEntry() = runBlocking {
+        configureAssistant()
+        observe()
+        awaitContext(true)
+        events.emit(event())
+        val intent = awaitAssistantEntry()
+        val request = requireNotNull(AssistantLauncher.claimRequest(service, intent.getStringExtra(AssistantLauncher.REQUEST_ID)))
+        try {
+            assertTrue(request.target.voiceService)
+            assertEquals("example.assistant", request.target.component.packageName)
+            assertTrue(AssistantLauncher.isCurrent(service, request))
+            assertNull(shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity)
+            assertTrue(dispatched.isEmpty())
+            assertNoMediaRouteQueries()
+        } finally { AssistantLauncher.finishRequest(request) }
+    }
+
+    @Test fun changingTheForegroundAppBeforeTheAssistantBranchRejectsTheOldAppRule() = runBlocking {
+        configureAssistant()
+        val app = "example.reader"
+        foreground.value = app
+        settings.value = AppleSettings(stemAppRules = mapOf(app to StemAppRule(leftSinglePressAction = StemAction.DIGITAL_ASSISTANT)))
+        val resolutions = AtomicInteger()
+        `when`(device.hostStemAction(any(AppleEvent.StemPress::class.java) ?: event(), nullable(String::class.java)))
+            .thenAnswer { invocation ->
+                resolutions.incrementAndGet()
+                if (invocation.getArgument<String?>(1) == app) {
+                    foreground.value = "example.other"
+                    StemAction.DIGITAL_ASSISTANT
+                } else null
+            }
+        observe()
+        awaitContext(true)
+        events.emit(event())
+        events.emit(event()) // An unbuffered emission waits for the first handler to finish.
+        await { resolutions.get() >= 2 }
+        shadowOf(Looper.getMainLooper()).idle()
+        assertNull(shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity)
+        assertTrue(dispatched.isEmpty())
+    }
+
+    @Test fun theIntentionalAssistantEntryForegroundChangeKeepsTheValidatedAppAssignment() = runBlocking {
+        configureAssistant()
+        val app = "example.reader"
+        foreground.value = app
+        settings.value = AppleSettings(stemAppRules = mapOf(app to StemAppRule(leftSinglePressAction = StemAction.DIGITAL_ASSISTANT)))
+        `when`(device.hostStemAction(any(AppleEvent.StemPress::class.java) ?: event(), nullable(String::class.java)))
+            .thenAnswer { if (it.getArgument<String?>(1) == app) StemAction.DIGITAL_ASSISTANT else null }
+        observe()
+        awaitContext(true)
+        events.emit(event())
+        val intent = awaitAssistantEntry()
+        foreground.value = service.packageName
+        val request = requireNotNull(AssistantLauncher.claimRequest(service, intent.getStringExtra(AssistantLauncher.REQUEST_ID)))
+        try {
+            assertTrue(AssistantLauncher.isCurrent(service, request))
+            assertNull(shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity)
+        } finally { AssistantLauncher.finishRequest(request) }
+    }
+
+    @Test fun editingTheAssignmentCancelsAnAssistantRequestBeforeItsEntryClaimsIt() = runBlocking {
+        configureAssistant()
+        observe()
+        awaitContext(true)
+        events.emit(event())
+        val intent = awaitAssistantEntry()
+        settings.value = settings.value.copy(leftSinglePressAction = StemAction.DO_NOTHING)
+        assertNull(AssistantLauncher.claimRequest(service, intent.getStringExtra(AssistantLauncher.REQUEST_ID)))
+        assertTrue(dispatched.isEmpty())
+    }
+
+    @Test fun socketRetirementReplacementOrSessionChangeCancelsAnUnclaimedAssistantRequest() = runBlocking {
+        configureAssistant()
+        observe()
+        awaitContext(true)
+        val retirements = listOf<() -> Unit>(
+            { currentSocket.set(null) },
+            { currentSocket.set(mock(BluetoothSocket::class.java)) },
+            { states.value = states.value.copy(controlSession = 8) },
+        )
+        for (retire in retirements) {
+            events.emit(event())
+            val intent = awaitAssistantEntry()
+            retire()
+            assertNull(AssistantLauncher.claimRequest(service, intent.getStringExtra(AssistantLauncher.REQUEST_ID)))
+            currentSocket.set(socket)
+            states.value = states.value.copy(controlSession = 7)
+        }
+        assertTrue(dispatched.isEmpty())
     }
 
     @Test fun pausedOrStoppedMediaWithNoAudioOutputCanResumeFromAStemPress() = runBlocking {
@@ -264,6 +386,29 @@ class StemControlsServiceTest {
         jobs += LibrePodsService::class.java.getDeclaredMethod("observeStemContext", AppleDevice::class.java)
             .apply { isAccessible = true }.invoke(service, device) as Job
         jobs += service.observeStemActions(device)
+    }
+
+    private fun configureAssistant() {
+        val component = "example.assistant/.VoiceService"
+        Settings.Secure.putString(service.contentResolver, "assistant", component)
+        Settings.Secure.putString(service.contentResolver, "voice_interaction_service", component)
+        ShadowSettings.setCanDrawOverlays(true)
+        settings.value = settings.value.copy(leftSinglePressAction = StemAction.DIGITAL_ASSISTANT)
+        `when`(device.hostStemAction(any(AppleEvent.StemPress::class.java) ?: event(), nullable(String::class.java)))
+            .thenReturn(StemAction.DIGITAL_ASSISTANT)
+    }
+
+    private suspend fun awaitAssistantEntry(): Intent {
+        var started: Intent? = null
+        await {
+            shadowOf(Looper.getMainLooper()).idle()
+            if (started == null) started = shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity
+            started != null
+        }
+        val intent = requireNotNull(started)
+        assertEquals(AssistantLaunchActivity::class.java.name, intent.component?.className)
+        assistantRequestIds += requireNotNull(intent.getStringExtra(AssistantLauncher.REQUEST_ID))
+        return intent
     }
 
     private fun event() = AppleEvent.StemPress(StemPressType.SINGLE_PRESS, StemPressBud.LEFT, socket, states.value.controlSession)

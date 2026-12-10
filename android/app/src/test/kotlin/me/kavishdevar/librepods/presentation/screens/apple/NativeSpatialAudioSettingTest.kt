@@ -350,6 +350,40 @@ class NativeSpatialAudioSettingTest {
         }
     }
 
+    @Test fun aReadySpatialRowCanLeaveAndReenterTheViewportWithoutStartingAnotherRootClient() {
+        val viewModel = mock(AppleViewModel::class.java)
+        val socket = mock(BluetoothSocket::class.java)
+        val controller = mock(NativeHeadTrackingController::class.java)
+        val head = MutableStateFlow(NativeHeadTrackingState(spatialEnabled = true,
+            spatialAvailable = true, spatialSupported = true))
+        `when`(viewModel.connectionState).thenReturn(MutableStateFlow(ConnectionState.CONNECTED))
+        `when`(viewModel.controlSession).thenReturn(MutableStateFlow(1L))
+        `when`(viewModel.captureSpatialAudioOwner()).thenReturn(socket)
+        `when`(viewModel.ownsSpatialAudio(socket)).thenReturn(true)
+        `when`(viewModel.headTrackingController).thenReturn(controller)
+        `when`(controller.state).thenReturn(head)
+        val visible = mutableStateOf(true)
+        mockConstruction(ShizukuAudioClient::class.java).use { clients ->
+            compose.setContent {
+                LibrePodsTheme(designSystem = DesignSystem.Apple) {
+                    if (visible.value) StyledList { NativeSpatialAudioSetting(viewModel) }
+                }
+            }
+            repeat(3) {
+                awaitSpatialToggle(true)
+                assertTrue("The existing controller supplies readiness without a second root connection",
+                    clients.constructed().isEmpty())
+                compose.runOnIdle { visible.value = false }
+                compose.onAllNodes(isToggleable()).assertCountEquals(0)
+                compose.runOnIdle { visible.value = true }
+            }
+            awaitSpatialToggle(true)
+            compose.onNode(isToggleable()).performClick()
+            verify(controller).setSpatialEnabled(false)
+            assertTrue(clients.constructed().isEmpty())
+        }
+    }
+
     @Test fun deviceTrafficDoesNotRecomposeTheSpatialRowOrStartTheDiagnosticUiFlow() {
         val device = mock(AppleDevice::class.java)
         val aacp = mock(AACPManager::class.java)

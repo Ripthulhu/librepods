@@ -3,11 +3,9 @@ package me.kavishdevar.librepods.presentation.screens.apple
 import android.app.Application
 import android.graphics.Bitmap
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
@@ -21,9 +19,10 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import me.kavishdevar.librepods.core.devices.AppleSettings
-import me.kavishdevar.librepods.presentation.components.apple.AudioSettings
-import me.kavishdevar.librepods.presentation.components.apple.ConnectionSettings
-import me.kavishdevar.librepods.presentation.components.apple.ConversationPlaybackSettings
+import me.kavishdevar.librepods.presentation.components.apple.audioSettingsSection
+import me.kavishdevar.librepods.presentation.components.apple.connectionSettingsSection
+import me.kavishdevar.librepods.presentation.components.apple.conversationPlaybackSection
+import me.kavishdevar.librepods.presentation.components.primitives.styledListSection
 import me.kavishdevar.librepods.presentation.design.DesignSystem
 import me.kavishdevar.librepods.presentation.design.LibrePodsTheme
 import org.junit.Assert.*
@@ -55,24 +54,26 @@ class LocalPlaybackSettingsTest {
             val playback = settings.value
             CompositionLocalProvider(LocalDensity provides Density(1f, p.scale)) {
                 LibrePodsTheme(darkTheme = p.dark, designSystem = p.design) {
-                    Column(Modifier.requiredSize(p.width.dp, 998.dp).background(MaterialTheme.colorScheme.surfaceContainer)
-                        .testTag("playback").verticalScroll(rememberScrollState()).padding(16.dp)) {
-                        AudioSettings(
-                            adaptiveVolumeCapability = false,
-                            conversationAwarenessCapability = true,
-                            loudSoundReductionCapability = false,
-                            customEqCapability = false,
-                            adaptiveVolumeChecked = false,
-                            onAdaptiveVolumeCheckedChange = {},
-                            conversationAwarenessChecked = conversation.value,
-                            onConversationAwarenessCheckedChange = { conversation.value = it },
-                            loudSoundReductionChecked = false,
-                            onLoudSoundReductionCheckedChange = {},
-                            navigateToEqualizer = {},
-                            conversationPlaybackContent = {
-                                ConversationPlaybackSettings(playback) { settings.value = it(settings.value) }
-                            },
-                        )
+                    val audio = audioSettingsSection(
+                        adaptiveVolumeCapability = false,
+                        conversationAwarenessCapability = true,
+                        loudSoundReductionCapability = false,
+                        customEqCapability = false,
+                        adaptiveVolumeChecked = false,
+                        onAdaptiveVolumeCheckedChange = {},
+                        conversationAwarenessChecked = conversation.value,
+                        onConversationAwarenessCheckedChange = { conversation.value = it },
+                        loudSoundReductionChecked = false,
+                        onLoudSoundReductionCheckedChange = {},
+                        navigateToEqualizer = {},
+                    )
+                    val playbackSection = if (conversation.value) {
+                        conversationPlaybackSection(playback) { settings.value = it(settings.value) }
+                    } else null
+                    LazyColumn(Modifier.requiredSize(p.width.dp, 998.dp)
+                        .background(MaterialTheme.colorScheme.surfaceContainer).testTag("playback").padding(16.dp)) {
+                        audio?.let { styledListSection(it) }
+                        playbackSection?.let { styledListSection(it) }
                     }
                 }
             }
@@ -82,10 +83,11 @@ class LocalPlaybackSettingsTest {
         compose.runOnIdle { assertTrue(conversation.value) }
         for (p in profiles) {
             compose.runOnIdle { profile.value = p }
-            compose.onNodeWithText("Relative volume", ignoreCase = true).performScrollTo().assertIsDisplayed()
-            compose.onNodeWithText("Volume while speaking · 43.5%").performScrollTo().assertIsDisplayed()
-            compose.onNodeWithText("Second-stage volume · 20.25%").performScrollTo().assertIsDisplayed()
-            compose.onNodeWithText("Pause Music").performScrollTo().assertIsDisplayed()
+            for (label in listOf("Relative volume", "Volume while speaking · 43.5%",
+                "Second-stage volume · 20.25%", "Pause Music")) {
+                compose.onNodeWithTag("playback").performScrollToNode(hasText(label, ignoreCase = true))
+                compose.onNodeWithText(label, ignoreCase = true).assertIsDisplayed()
+            }
             val file = File("build/overlay-previews/conversation-${p.design}-${p.dark}-${p.width}.png")
             file.parentFile.mkdirs()
             file.outputStream().use {
@@ -93,6 +95,7 @@ class LocalPlaybackSettingsTest {
                     .compress(Bitmap.CompressFormat.PNG, 100, it))
             }
         }
+        compose.onNodeWithTag("playback").performScrollToNode(hasContentDescription("Volume while speaking · 43.5%"))
         compose.onNodeWithContentDescription("Volume while speaking · 43.5%").performSemanticsAction(SemanticsActions.SetProgress) { action ->
             assertFalse(action(Float.NaN))
             assertFalse(action(Float.POSITIVE_INFINITY))
@@ -103,7 +106,9 @@ class LocalPlaybackSettingsTest {
             assertEquals(10f, settings.value.conversationAwarenessReducedVolume)
             settings.value = settings.value.copy(conversationAwarenessVolume = Float.NaN)
         }
-        compose.onNodeWithText("Reset conversation volume").performScrollTo().performClick()
+        compose.onNodeWithTag("playback").performScrollToNode(hasText("Reset conversation volume"))
+        compose.onNodeWithText("Reset conversation volume").performClick()
+        compose.onNodeWithTag("playback").performScrollToNode(hasText("Volume while speaking · 43%"))
         compose.onNodeWithText("Volume while speaking · 43%").assertExists()
     }
 
@@ -111,16 +116,15 @@ class LocalPlaybackSettingsTest {
         val settings = mutableStateOf(AppleSettings(earDetectionEnabled = true, hostAutoPause = false))
         compose.setContent {
             LibrePodsTheme(designSystem = DesignSystem.Apple) {
-                Column {
-                    ConnectionSettings(
-                        automaticEarDetectionEnabled = settings.value.earDetectionEnabled,
-                        onAutomaticEarDetectionChanged = { settings.value = settings.value.copy(earDetectionEnabled = it) },
-                        automaticConnectionEnabled = false,
-                        onAutomaticConnectionChanged = {},
-                        pauseWhenRemoved = settings.value.hostAutoPause,
-                        onPauseWhenRemovedChanged = { settings.value = settings.value.copy(hostAutoPause = it) },
-                    )
-                }
+                val connection = connectionSettingsSection(
+                    automaticEarDetectionEnabled = settings.value.earDetectionEnabled,
+                    onAutomaticEarDetectionChanged = { settings.value = settings.value.copy(earDetectionEnabled = it) },
+                    automaticConnectionEnabled = false,
+                    onAutomaticConnectionChanged = {},
+                    pauseWhenRemoved = settings.value.hostAutoPause,
+                    onPauseWhenRemovedChanged = { settings.value = settings.value.copy(hostAutoPause = it) },
+                )
+                LazyColumn { styledListSection(connection) }
             }
         }
         compose.onNodeWithText("Pause when removed").assertIsEnabled().performClick()

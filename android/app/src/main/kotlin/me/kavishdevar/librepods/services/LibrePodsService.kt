@@ -1345,8 +1345,14 @@ class LibrePodsService: Service() {
         val foregroundPackage = LibrePodsAccessibilityService.foregroundPackage.value
         when (val action = device.hostStemAction(event, foregroundPackage)) {
             StemAction.DIGITAL_ASSISTANT -> withContext(Dispatchers.Main.immediate) {
-                if (currentStemAction(device, event, action, foregroundPackage) && !AssistantLauncher.launch(this@LibrePodsService))
-                    Toast.makeText(this@LibrePodsService, R.string.assistant_launch_failed, Toast.LENGTH_LONG).show()
+                val settings = device.settings.value
+                if (currentStemAction(device, event, action, foregroundPackage)) {
+                    AssistantLauncher.launch(this@LibrePodsService) {
+                        // The assistant entry intentionally changes the foreground app. Retain the
+                        // validated assignment, but retire a disconnected/replaced session or edit.
+                        currentStemEvent(device, event) && device.settings.value == settings
+                    }
+                }
             }
             StemAction.CYCLE_NOISE_CONTROL_MODES -> device.cycleStemListeningMode(event) {
                 currentStemAction(device, event, action, foregroundPackage)

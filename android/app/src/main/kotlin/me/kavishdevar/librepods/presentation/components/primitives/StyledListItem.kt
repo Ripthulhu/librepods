@@ -53,9 +53,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.drawscope.drawOutline
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
@@ -68,7 +71,7 @@ import me.kavishdevar.librepods.presentation.design.DesignSystem
 import me.kavishdevar.librepods.presentation.design.LocalDesignSystem
 import me.kavishdevar.librepods.presentation.design.sectionHeader
 import me.kavishdevar.librepods.presentation.icons.LocalIcons
-import me.kavishdevar.librepods.presentation.icons.richText
+import me.kavishdevar.librepods.presentation.icons.MaterialIcons
 
 @Composable
 fun StyledListItem(
@@ -731,39 +734,41 @@ internal fun StyledListItemContent(
 
             val interactions = remember { MutableInteractionSource() }
             val pressed by interactions.collectIsPressedAsState()
-            val animatedBackgroundColor by animateColorAsState(targetValue = if (enabled && pressed) pressedColor else surfaceColor, animationSpec = tween(durationMillis = 500))
+            val animatedBackgroundColor = animateColorAsState(
+                targetValue = if (enabled && pressed) pressedColor else surfaceColor,
+                animationSpec = tween(durationMillis = 500),
+                label = "listItemBackground",
+            )
+            val backgroundShape = remember(index, count) {
+                when {
+                    index == 0 && count == 1 -> RoundedCornerShape(28.dp)
+                    index == 0 -> RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+                    index + 1 == count -> RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp)
+                    else -> RectangleShape
+                }
+            }
 
             val trailingContentDefault: @Composable () -> Unit = {
                 if (trailingContent == null) {
                     if (onClick != null) {
                         if (selected != null) {
-                            val floatAnimateState by animateFloatAsState(
+                            val checkAlpha = animateFloatAsState(
                                 targetValue = if (selected) 1f else 0f,
-                                animationSpec = tween(durationMillis = 300)
+                                animationSpec = tween(durationMillis = 300),
+                                label = "listItemSelection",
                             )
 
-                            val color = MaterialTheme.colorScheme.primary.copy(alpha = floatAnimateState)
-
-                            val richText = richText(
-                                source = "\\icon{Check,${String.format("#%08X", color.toArgb())}}",
-                            )
-                            Text(
-                                text = richText.text,
-                                inlineContent = richText.inlineContent,
-                                style = MaterialTheme.typography.bodySmall,
-                                modifier = Modifier.padding(start = if (supportingContent != null) 6.dp else 0.dp)
+                            ListItemIndicator(
+                                imageVector = LocalIcons.current.Check,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.padding(start = if (supportingContent != null) 6.dp else 0.dp),
+                                alpha = { checkAlpha.value },
                             )
                         } else {
-                            val color = MaterialTheme.colorScheme.onSurface.copy(0.7f)
-
-                            val richText = richText(
-                                source = "\\icon{ChevronRight,#${String.format("%08X", color.toArgb())}}",
-                            )
-                            Text(
-                                text = richText.text,
-                                inlineContent = richText.inlineContent,
-                                style = MaterialTheme.typography.bodySmall,
-                                modifier = Modifier.padding(start = if (supportingContent != null) 6.dp else 0.dp)
+                            ListItemIndicator(
+                                imageVector = LocalIcons.current.ChevronRight,
+                                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+                                modifier = Modifier.padding(start = if (supportingContent != null) 6.dp else 0.dp),
                             )
                         }
                     }
@@ -775,36 +780,12 @@ internal fun StyledListItemContent(
             Column (
                 modifier = modifier
                     .semantics { if (selected != null) this.selected = selected }
-                    .background(
-                        animatedBackgroundColor,
-                        when {
-                            (index == 0 && count == 1) -> {
-                                RoundedCornerShape(28.dp)
-                            }
-
-                            (index == 0) -> {
-                                RoundedCornerShape(
-                                    topStart = 28.dp,
-                                    topEnd = 28.dp,
-                                    bottomStart = 0.dp,
-                                    bottomEnd = 0.dp
-                                )
-                            }
-
-                            (index + 1 == count) -> {
-                                RoundedCornerShape(
-                                    topStart = 0.dp,
-                                    topEnd = 0.dp,
-                                    bottomStart = 28.dp,
-                                    bottomEnd = 28.dp
-                                )
-                            }
-
-                            else -> {
-                                RectangleShape
-                            }
-                        }
-                    )
+                    .drawWithCache {
+                        val outline = backgroundShape.createOutline(size, layoutDirection, this)
+                        // Touch cancellation during scrolling also fades this color. Reading it in
+                        // drawing keeps that animation from recomposing and measuring the row.
+                        onDrawBehind { drawOutline(outline, animatedBackgroundColor.value) }
+                    }
                     .then(if (onClick != null) Modifier.clickable(
                         enabled = enabled,
                         interactionSource = interactions,
@@ -948,5 +929,33 @@ internal fun StyledListItemContent(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun ListItemIndicator(
+    imageVector: ImageVector,
+    tint: Color,
+    modifier: Modifier = Modifier,
+    alpha: () -> Float = { 1f },
+) {
+    val textStyle = MaterialTheme.typography.bodySmall
+    val density = LocalDensity.current
+    // Match the former 1.125em inline placeholder, including the user's font scale and line height,
+    // without parsing rich text or performing text layout for a standalone icon.
+    val iconSize = with(density) { textStyle.fontSize.toDp() } * 1.125f
+    val lineHeight = with(density) { textStyle.lineHeight.toDp() }.coerceAtLeast(iconSize)
+    val iconScale = if (LocalIcons.current is MaterialIcons) 1.25f else 1f
+    Box(modifier.width(iconSize).height(lineHeight), contentAlignment = Alignment.Center) {
+        Icon(
+            imageVector = imageVector,
+            contentDescription = null,
+            tint = tint,
+            modifier = Modifier.size(iconSize).graphicsLayer {
+                this.alpha = alpha()
+                scaleX = iconScale
+                scaleY = iconScale
+            },
+        )
     }
 }

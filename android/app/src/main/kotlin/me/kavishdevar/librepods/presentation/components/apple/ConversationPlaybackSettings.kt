@@ -17,42 +17,46 @@ import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.unit.dp
 import me.kavishdevar.librepods.R
 import me.kavishdevar.librepods.core.devices.AppleSettings
-import me.kavishdevar.librepods.presentation.components.primitives.StyledList
 import me.kavishdevar.librepods.presentation.components.primitives.StyledListItemOrientation
+import me.kavishdevar.librepods.presentation.components.primitives.StyledListSection
 import me.kavishdevar.librepods.presentation.components.primitives.StyledSlider
 import me.kavishdevar.librepods.presentation.components.primitives.styledListItem
+import me.kavishdevar.librepods.presentation.components.primitives.styledListSection
 import me.kavishdevar.librepods.presentation.components.primitives.styledToggle
 import kotlin.math.roundToInt
 
 @Composable
-internal fun ConversationPlaybackSettings(
+internal fun conversationPlaybackSection(
     settings: AppleSettings,
     updateSettings: ((AppleSettings) -> AppleSettings) -> Unit,
-) {
+): StyledListSection {
     val first = settings.conversationAwarenessVolume
     val second = settings.conversationAwarenessReducedVolume
     val validPolicy = first.isFinite() && second.isFinite() && first in 0f..100f && second in 0f..first
     if (!validPolicy) {
-        StyledList(title = stringResource(R.string.conversation_playback)) {
-            styledListItem(
-                contentText = stringResource(R.string.conversation_volume_reset),
-                orientation = StyledListItemOrientation.Vertical,
-                supportingText = stringResource(R.string.conversation_volume_invalid),
-                onClick = {
-                    val defaults = AppleSettings()
-                    updateSettings { it.copy(conversationAwarenessVolume = defaults.conversationAwarenessVolume,
-                        conversationAwarenessReducedVolume = defaults.conversationAwarenessReducedVolume) }
-                },
-            )
+        return styledListSection(key = "conversation-playback", title = stringResource(R.string.conversation_playback)) {
+            keyed("reset", "navigation") {
+                styledListItem(
+                    contentText = stringResource(R.string.conversation_volume_reset),
+                    orientation = StyledListItemOrientation.Vertical,
+                    supportingText = stringResource(R.string.conversation_volume_invalid),
+                    onClick = {
+                        val defaults = AppleSettings()
+                        updateSettings { it.copy(conversationAwarenessVolume = defaults.conversationAwarenessVolume,
+                            conversationAwarenessReducedVolume = defaults.conversationAwarenessReducedVolume) }
+                    },
+                )
+            }
         }
-        return
     }
 
-    StyledList(title = stringResource(R.string.conversation_playback), key = first to second) {
-        styledToggle(label = stringResource(R.string.relative_conversation_awareness_volume),
-            description = stringResource(R.string.relative_conversation_awareness_volume_description),
-            checked = settings.relativeConversationAwarenessVolumeEnabled, onCheckedChange = { value -> updateSettings { it.copy(relativeConversationAwarenessVolumeEnabled = value) } })
-        item { index, count ->
+    return styledListSection(key = "conversation-playback", title = stringResource(R.string.conversation_playback)) {
+        keyed("relative-volume", "toggle") {
+            styledToggle(label = stringResource(R.string.relative_conversation_awareness_volume),
+                description = stringResource(R.string.relative_conversation_awareness_volume_description),
+                checked = settings.relativeConversationAwarenessVolumeEnabled, onCheckedChange = { value -> updateSettings { it.copy(relativeConversationAwarenessVolumeEnabled = value) } })
+        }
+        item(key = "speaking-volume", contentType = "conversation-volume-slider") { index, count ->
             ConversationVolumeSlider(label = stringResource(R.string.conversation_volume_first, conversationPercent(settings.conversationAwarenessVolume)),
                 value = first, onValueChange = { value ->
                     val selected = value.roundToInt().toFloat()
@@ -61,7 +65,7 @@ internal fun ConversationPlaybackSettings(
                 },
                 valueRange = 0f..100f, enabled = true, index = index, count = count)
         }
-        item { index, count ->
+        item(key = "second-stage-volume", contentType = "conversation-volume-slider") { index, count ->
             ConversationVolumeSlider(label = stringResource(R.string.conversation_volume_second, conversationPercent(settings.conversationAwarenessReducedVolume)),
                 value = second, onValueChange = { value ->
                     updateSettings { it.copy(conversationAwarenessReducedVolume =
@@ -70,9 +74,11 @@ internal fun ConversationPlaybackSettings(
                 valueRange = 0f..first.coerceAtLeast(1f),
                 enabled = first > 0, index = index, count = count)
         }
-        styledToggle(label = stringResource(R.string.conversation_awareness_pause_music),
-            description = stringResource(R.string.conversation_awareness_pause_music_description),
-            checked = settings.conversationAwarenessPauseMusicEnabled, onCheckedChange = { value -> updateSettings { it.copy(conversationAwarenessPauseMusicEnabled = value) } })
+        keyed("pause-music", "toggle") {
+            styledToggle(label = stringResource(R.string.conversation_awareness_pause_music),
+                description = stringResource(R.string.conversation_awareness_pause_music_description),
+                checked = settings.conversationAwarenessPauseMusicEnabled, onCheckedChange = { value -> updateSettings { it.copy(conversationAwarenessPauseMusicEnabled = value) } })
+        }
     }
 }
 

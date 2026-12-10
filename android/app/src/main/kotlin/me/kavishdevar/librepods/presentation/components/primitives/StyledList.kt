@@ -86,7 +86,7 @@ fun StyledList(
                 Spacer(modifier = Modifier.height(8.dp))
             }
             scope.items.forEachIndexed { index, item ->
-                item(index, scope.items.size)
+                item.content(index, scope.items.size)
             }
             Spacer(modifier = Modifier.height(if(m3eEnabled) 4.dp else 0.dp))
         }
@@ -105,14 +105,35 @@ fun StyledList(
 
 class StyledListScope {
     internal val items =
-        mutableListOf<@Composable (Int, Int) -> Unit>()
+        mutableListOf<StyledListRow>()
 
     fun item(
+        key: String? = null,
+        contentType: String? = null,
         content: @Composable (index: Int, count: Int) -> Unit
     ) {
-        items += content
+        items += StyledListRow(key, contentType, content)
+    }
+
+    /** Give an existing row builder a stable identity when it is used in a lazy section. */
+    @Composable
+    fun keyed(
+        key: String,
+        contentType: String,
+        content: @Composable StyledListScope.() -> Unit,
+    ) {
+        val index = items.size
+        androidx.compose.runtime.key(key) { content() }
+        check(items.size == index + 1) { "A keyed control must add exactly one row: $key" }
+        items[index] = items[index].copy(key = key, contentType = contentType)
     }
 }
+
+internal data class StyledListRow(
+    val key: String?,
+    val contentType: String?,
+    val content: @Composable (index: Int, count: Int) -> Unit,
+)
 
 @Preview(showBackground = true, wallpaper = GREEN_DOMINATED_EXAMPLE, uiMode = UI_MODE_NIGHT_YES)
 @Composable

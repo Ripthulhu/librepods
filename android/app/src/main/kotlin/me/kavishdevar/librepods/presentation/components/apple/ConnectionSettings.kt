@@ -23,13 +23,14 @@ package me.kavishdevar.librepods.presentation.components.apple
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import me.kavishdevar.librepods.R
-import me.kavishdevar.librepods.presentation.components.primitives.StyledList
 import me.kavishdevar.librepods.presentation.components.primitives.StyledListScope
+import me.kavishdevar.librepods.presentation.components.primitives.StyledListSection
+import me.kavishdevar.librepods.presentation.components.primitives.styledListSection
 import me.kavishdevar.librepods.presentation.components.primitives.styledToggle
 import kotlin.io.encoding.ExperimentalEncodingApi
 
 @Composable
-fun ConnectionSettings(
+fun connectionSettingsSection(
     automaticEarDetectionEnabled: Boolean,
     onAutomaticEarDetectionChanged: (Boolean) -> Unit,
     automaticConnectionEnabled: Boolean,
@@ -42,8 +43,8 @@ fun ConnectionSettings(
     earDetectionDescription: String? = null,
     additionalControls: @Composable StyledListScope.() -> Unit = {},
 
-) {
-    StyledList(title = stringResource(R.string.airpods_connection_settings)) {
+): StyledListSection = styledListSection(key = "connection", title = stringResource(R.string.airpods_connection_settings)) {
+    keyed("ear-detection", "toggle") {
         styledToggle(
             label = stringResource(R.string.ear_detection),
             checked = automaticEarDetectionEnabled,
@@ -51,8 +52,10 @@ fun ConnectionSettings(
             description = earDetectionDescription,
             onCheckedChange = onAutomaticEarDetectionChanged
         )
+    }
 
-        if (pauseWhenRemoved != null) {
+    if (pauseWhenRemoved != null) {
+        keyed("pause-when-removed", "toggle") {
             styledToggle(
                 label = stringResource(R.string.pause_when_removed),
                 description = stringResource(if (automaticEarDetectionEnabled) R.string.pause_when_removed_description
@@ -62,15 +65,19 @@ fun ConnectionSettings(
                 onCheckedChange = onPauseWhenRemovedChanged,
             )
         }
-
-        if (showAutomaticConnection) styledToggle(
-            label = stringResource(R.string.automatically_connect),
-            description = stringResource(R.string.automatically_connect_description),
-            checked = automaticConnectionEnabled,
-            enabled = automaticConnectionWritable,
-            onCheckedChange = onAutomaticConnectionChanged
-        )
-
-        additionalControls()
     }
+
+    if (showAutomaticConnection) {
+        keyed("automatic-connection", "toggle") {
+            styledToggle(
+                label = stringResource(R.string.automatically_connect),
+                description = stringResource(R.string.automatically_connect_description),
+                checked = automaticConnectionEnabled,
+                enabled = automaticConnectionWritable,
+                onCheckedChange = onAutomaticConnectionChanged
+            )
+        }
+    }
+
+    additionalControls()
 }

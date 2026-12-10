@@ -134,8 +134,14 @@ observes the control session directly; it must not subscribe to packet history
 or remote preferences just to discover that session. A screen restored before
 the service's device map is available displays a recoverable connection state.
 It does not invent a device, restore a retired socket or replay saved writes.
-See [UI navigation and rendering](UI-RENDERING.md) for the pixel226 correction
-and its verification boundaries.
+Pixel227 makes the overview's large groups lazy at the individual control row.
+Entering or leaving the viewport must not send accessory commands, reset a saved
+choice or transfer a preview to a different conditional row. Stable setting keys
+preserve row identity; the spatial row reuses controller state once support is
+known, retaining the existing connection/session guards for edits. This adds no
+wire command or native audio policy. See
+[UI navigation and rendering](UI-RENDERING.md) for the pixel226 navigation
+correction, pixel227 work reductions and their verification boundaries.
 
 The Quick Settings panel preserves the shared per-command Boolean encoding,
 including Automatic Ear Detection's `02` On and `01` Off. Native listening mode,
@@ -342,9 +348,12 @@ Hold delegation is reapplied to each new control transport. Events carry their
 source socket and session; retired sessions or devices without the current local
 control connection cannot launch an assistant or cycle modes. Playback and an
 active local media output are not prerequisites. A failed configuration write
-does not change the saved choice. Assistant launch targets Android's configured assistant package.
-On Pixel72, the user confirmed that holding the left stem opens the assistant
-from the Home screen and holding the right still changes listening modes.
+does not change the saved choice. Assistant launch follows Android's configured
+assistant component; see [Android assistant dispatch](#android-assistant-dispatch).
+On Pixel72, the user confirmed that holding the left stem opened the assistant
+from the Home screen and holding the right still changed listening modes. That
+historical result does not validate the current assistant app or the later
+assistant-launch correction.
 
 On Pixel83 with A3063 firmware 9A348, the user enabled Allow Off, applied only
 Off + Adaptive + ANC to the right stem's shared cycle, and confirmed repeated
@@ -439,6 +448,80 @@ candidate, but no validated natural-state restoration or complete off-ear
 classified-event delivery. This host eligibility fix sends no new IED state
 injections or Neo keep-awake overrides and does not change the shared motion
 sensor protocol.
+
+### Android assistant dispatch
+
+The assistant action is an Android host operation after an eligible classified
+stem event. The launch correction adds no AirPods wire command, changes no
+delegation bits and requires no playback or media-route initialization.
+
+Android's assistant role accepts either a `VoiceInteractionService` or an
+activity handling `ACTION_ASSIST`; `ACTION_VOICE_COMMAND` is not a required
+entry point for a selected assistant. LibrePods preserves the selected component
+from Android's assistant setting and respects an empty/None choice. It does not
+replace None with a residual `voice_interaction_service` value, choose a provider
+by package name, or launch an unrelated chooser. For a selected voice service,
+an internal foreground activity calls public `Activity.showAssist()`. An
+activity-based assistant receives explicit `ACTION_ASSIST` for the selected
+component instead. The framework voice-session request and an accepted activity
+start are distinct outcomes; neither confirms visible UI, microphone recording
+or successful command completion.
+
+Background activity eligibility is separate from selecting the correct assistant
+entry point. A connected LibrePods accessibility service is system-bound with
+background-launch privileges; an existing user-granted `SYSTEM_ALERT_WINDOW`
+permission is another documented exemption. A foreground manual test has its
+ordinary visible-activity eligibility. The launcher does not require new
+microphone access, the assistant role for LibrePods, private framework calls or
+synthetic assistant key events. A foreground service alone is not assumed to
+grant background activity-launch permission. The visible-overlay requirement
+for starting foreground services must not be confused with ordinary activity
+launch eligibility.
+
+Before creating a pending assistant request, the service applies the latest
+stem-action guard: registered device identity, current control socket and session,
+connection/peer ownership, call/audio mode, selected action and the captured
+foreground rule must permit the action. The handoff retains that validated rule
+and rechecks the current device/session, ownership, call/audio mode and captured
+settings before requesting the assistant. The request is ephemeral, single-use
+and bounded; waiting for the activity to start does not authorize an expired
+event or replay it after process recreation. Assistant selection is revalidated
+during the handoff so a request cannot silently target a different provider.
+The bridge's own foreground transition is not a new stem gesture or permission
+to recompute the original app rule as a different assignment. An unrelated app
+switch during the short handoff also does not remap that already-requested
+action; a settings edit or a lost/replaced control owner retires it.
+
+`showAssist()` requires the calling activity to be the current top, visible
+activity. The transparent internal bridge waits for that condition, uses a
+separate task without a Recents entry, and closes after handoff or a bounded
+cleanup timeout. A successful return accepts a request that may still await
+session connection and asynchronous assist data; it is not an on-screen
+acknowledgement. No second fallback is issued after that acceptance. The API
+limits structured assist context to the calling activity token, so this bridge
+does not establish the same original-screen context as a system assistant
+gesture. Physical compatibility with the current Pixel and assistant version
+remains unverified until a device test.
+
+Primary contracts and implementation evidence:
+
+- [Assistant role](https://developer.android.com/reference/androidx/core/role/RoleManagerCompat#ROLE_ASSISTANT),
+  [public foreground API](https://developer.android.com/reference/android/app/Activity#showAssist(android.os.Bundle))
+  and [background activity launch eligibility](https://developer.android.com/guide/components/activities/secure-bal).
+- AOSP [AssistUtils](https://android.googlesource.com/platform/frameworks/base/+/master/core/java/com/android/internal/app/AssistUtils.java)
+  reads the configured assistant; [AssistManager](https://android.googlesource.com/platform/frameworks/base/+/master/packages/SystemUI/src/com/android/systemui/assist/AssistManager.java)
+  distinguishes voice services from assistant activities.
+- AOSP [AccessibilityServiceConnection](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/services/accessibility/java/com/android/server/accessibility/AccessibilityServiceConnection.java)
+  supplies its system-bound launch privilege, while
+  [BackgroundActivityStartController](https://android.googlesource.com/platform/frameworks/base/+/master/services/core/java/com/android/server/wm/BackgroundActivityStartController.java)
+  checks process/UID eligibility and the overlay-permission exemption.
+- AOSP [VoiceInteractionManagerServiceImpl](https://android.googlesource.com/platform/frameworks/base/+/master/services/voiceinteraction/java/com/android/server/voiceinteraction/VoiceInteractionManagerServiceImpl.java)
+  selects assist context using the activity token;
+  [VoiceInteractionSessionConnection](https://android.googlesource.com/platform/frameworks/base/+/master/services/voiceinteraction/java/com/android/server/voiceinteraction/VoiceInteractionSessionConnection.java)
+  separates request acceptance, session connection and later data delivery.
+
+See [Stem controls](../docs/stem-controls.md#digital-assistant) for setup and
+the user-facing behavior.
 
 ## Conversation Awareness
 

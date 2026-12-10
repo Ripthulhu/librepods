@@ -87,6 +87,8 @@ internal fun LongPressSettings(uiState: AppleUiState, name: String, connected: B
             if (!assistantAvailable)
                 Text(stringResource(R.string.dongle_assistant_requires_direct), style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (assistantAvailable && actionsKnown && action == StemAction.DIGITAL_ASSISTANT)
+                AssistantShortcutSetup()
             if (action == StemAction.CYCLE_NOISE_CONTROL_MODES || !actionsKnown)
                 NoiseModeCycleSettings(uiState.state, uiState.settings, uiState.metadata, connected, writing, liveCycle, cancelCycle) {
                     applyCycle(it, uiState.metadata)

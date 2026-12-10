@@ -150,6 +150,14 @@
             android:name=".presentation.activities.NoiseControlWidgetConfigurationActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".presentation.activities.AssistantLaunchActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.LibrePods.AssistantLaunch" />
+
         <!-- libsu launches this bound service in its own root process, outside Android's Service runtime. -->
         <service
             android:name=".shizuku.RootAudioService"

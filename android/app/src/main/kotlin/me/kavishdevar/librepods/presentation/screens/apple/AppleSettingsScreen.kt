@@ -70,11 +70,11 @@ import me.kavishdevar.librepods.core.devices.effectiveEarDetection
 import me.kavishdevar.librepods.core.devices.BaseCapability
 import me.kavishdevar.librepods.presentation.components.apple.AboutCard
 import me.kavishdevar.librepods.presentation.components.apple.AdaptiveAudioStrengthSlider
-import me.kavishdevar.librepods.presentation.components.apple.AudioSettings
+import me.kavishdevar.librepods.presentation.components.apple.audioSettingsSection
 import me.kavishdevar.librepods.presentation.components.apple.BatteryView
 import me.kavishdevar.librepods.presentation.components.apple.CallControlSettings
-import me.kavishdevar.librepods.presentation.components.apple.ConnectionSettings
-import me.kavishdevar.librepods.presentation.components.apple.ConversationPlaybackSettings
+import me.kavishdevar.librepods.presentation.components.apple.connectionSettingsSection
+import me.kavishdevar.librepods.presentation.components.apple.conversationPlaybackSection
 import me.kavishdevar.librepods.presentation.components.apple.HearingHealthSettings
 import me.kavishdevar.librepods.presentation.components.apple.NoiseControlSettings
 import me.kavishdevar.librepods.presentation.components.apple.PressAndHoldSettings
@@ -83,6 +83,7 @@ import me.kavishdevar.librepods.presentation.components.primitives.StyledList
 import me.kavishdevar.librepods.presentation.components.primitives.StyledListItem
 import me.kavishdevar.librepods.presentation.components.primitives.StyledListScope
 import me.kavishdevar.librepods.presentation.components.primitives.styledListItem
+import me.kavishdevar.librepods.presentation.components.primitives.styledListSection
 import me.kavishdevar.librepods.presentation.components.primitives.styledToggle
 import me.kavishdevar.librepods.presentation.components.primitives.StyledListItemOrientation
 import me.kavishdevar.librepods.presentation.components.primitives.StyledScaffold
@@ -173,16 +174,20 @@ fun AppleSettingsRoute(
         navigateToDebugScreen = navigateToDebugScreen,
         gameMode = gameMode,
         spatialAudioContent = if (spatialSupported) ({
-            NativeSpatialAudioSetting(viewModel)
+            keyed("spatial-audio", "spatial-audio") { NativeSpatialAudioSetting(viewModel) }
             if (calibrationSupported) {
-                NativeHeadTrackingSetting(headTracking,
-                    connected = connection == ConnectionState.CONNECTED,
-                    change = { headTrackingController?.setEnabled(it) }, setup = navigateToSpatialCalibration)
+                keyed("head-tracking", "head-tracking") {
+                    NativeHeadTrackingSetting(headTracking,
+                        connected = connection == ConnectionState.CONNECTED,
+                        change = { headTrackingController?.setEnabled(it) }, setup = navigateToSpatialCalibration)
+                }
                 if (headTracking.calibrated || headTracking.enabled == true) {
-                    styledListItem(contentText = stringResource(if (headTracking.calibrated)
-                        R.string.spatial_head_tracking_recalibrate else R.string.spatial_calibration_entry_description),
-                        onClick = navigateToSpatialCalibration,
-                        enabled = connection == ConnectionState.CONNECTED && !headTracking.busy)
+                    keyed("spatial-calibration", "navigation") {
+                        styledListItem(contentText = stringResource(if (headTracking.calibrated)
+                            R.string.spatial_head_tracking_recalibrate else R.string.spatial_calibration_entry_description),
+                            onClick = navigateToSpatialCalibration,
+                            enabled = connection == ConnectionState.CONNECTED && !headTracking.busy)
+                    }
                 }
             }
         }) else null,
@@ -241,6 +246,103 @@ fun AppleSettingsScreen(
     val openBatteryHealth = navigateToBatteryHealth.takeIf { !dongle && metadata.model == AirPodsModel.AIRPODS_PRO_3 }
 
     val debugMode = LocalDebugMode.current
+
+    val adaptiveVolumeCapability = baseCapabilities.contains(BaseCapability.ADAPTIVE_VOLUME)
+    val conversationAwarenessCapability = baseCapabilities.contains(BaseCapability.CONVERSATION_AWARENESS)
+    val loudSoundReductionCapability = !dongle && baseCapabilities.contains(BaseCapability.LOUD_SOUND_REDUCTION)
+    val gameModeSupported = dongle || NativeGameModePolicy.supportsReceiver(metadata)
+
+    val adaptiveVolumeChecked = state.effectiveControl(ControlCommandIdentifier.ADAPTIVE_VOLUME_CONFIG, settings)?.getOrNull(0) == 0x01.toByte()
+    val conversationAwarenessChecked = state.effectiveControl(ControlCommandIdentifier.CONVERSATION_DETECT_CONFIG, settings)?.getOrNull(0) == 0x01.toByte()
+
+    val audioSection = audioSettingsSection(
+        adaptiveVolumeCapability = adaptiveVolumeCapability,
+        conversationAwarenessCapability = conversationAwarenessCapability,
+        loudSoundReductionCapability = loudSoundReductionCapability,
+        customEqCapability = !dongle && metadata.model == AirPodsModel.AIRPODS_PRO_3 &&
+            ((metadata.firmwareMajor ?: 0) >= 9 ||
+                state.aacpPackets.any { it is CustomEqPacket && it.destination == PacketDestination.HOST }),
+        adaptiveVolumeChecked = adaptiveVolumeChecked,
+        onAdaptiveVolumeCheckedChange = { checked ->
+            setControlCommandBoolean(
+                ControlCommandIdentifier.ADAPTIVE_VOLUME_CONFIG,
+                checked
+            )
+        },
+        conversationAwarenessChecked = conversationAwarenessChecked,
+        onConversationAwarenessCheckedChange = { checked ->
+            setControlCommandBoolean(
+                ControlCommandIdentifier.CONVERSATION_DETECT_CONFIG,
+                checked
+            )
+        },
+        loudSoundReductionChecked = state.loudSoundReductionEnabled,
+        loudSoundReductionEnabled = uiState.loudSoundReductionWritable,
+        onLoudSoundReductionCheckedChange = { checked ->
+            writeATTCharacteristic(
+                ATTHandle.LOUD_SOUND_REDUCTION,
+                byteArrayOf(if (checked) 0x01.toByte() else 0x00.toByte())
+            )
+        },
+        navigateToEqualizer = navigateToEqualizer,
+        gameModeVisible = (gameModeSupported && (gameMode.hostSupported || gameMode.available)) || settings.nativeGameModeEnabled,
+        gameModeEnabled = gameModeSupported && gameMode.available,
+        gameModeChecked = settings.nativeGameModeEnabled,
+        gameModeDescription = stringResource(nativeGameModeDescription(gameMode, settings.nativeGameModeEnabled)),
+        onGameModeChanged = { enabled -> updateSettings { it.copy(nativeGameModeEnabled = enabled) } },
+        adaptiveVolumeEnabled = canWriteControl(ControlCommandIdentifier.ADAPTIVE_VOLUME_CONFIG),
+        conversationAwarenessEnabled = canWriteControl(ControlCommandIdentifier.CONVERSATION_DETECT_CONFIG),
+        spatialAudioContent = spatialAudioContent.takeUnless { dongle },
+        gameModeTargetMs = NativeGameModePolicy.configuredTargetMs(settings.nativeGameReceiverTargetMs),
+        onGameModeTargetChanged = { targetMs -> updateSettings { it.copy(nativeGameReceiverTargetMs = targetMs) } },
+        gameModeAdaptiveBuffer = settings.nativeGameAdaptiveBuffer.takeIf { gameMode.adaptiveBufferAvailable },
+        gameModeActiveTargetMs = gameMode.requestedReceiverTargetMs.takeIf { gameMode.active && it > 0 },
+        gameModeTargetFeedback = stringResource(when {
+            gameMode.receiverTargetFeedbackPending -> R.string.native_game_mode_target_waiting_feedback
+            gameMode.issue == NativeGameModeController.Issue.RETARGET_UNCONFIRMED -> R.string.native_game_mode_retarget_unconfirmed
+            else -> R.string.native_game_mode_target_received_feedback
+        }),
+        onGameModeAdaptiveBufferChanged = { enabled -> updateSettings { it.copy(nativeGameAdaptiveBuffer = enabled) } },
+    )
+    val playbackSection = if (!dongle && conversationAwarenessCapability && conversationAwarenessChecked) {
+        conversationPlaybackSection(settings, updateSettings)
+    } else null
+
+    val connectionSection = connectionSettingsSection(
+        earDetectionEnabled = canWriteControl(ControlCommandIdentifier.EAR_DETECTION_CONFIG),
+        showAutomaticConnection = !dongle || ControlCommandIdentifier.SMART_ROUTING_MODE in state.controlStates,
+        automaticConnectionWritable = canWriteControl(ControlCommandIdentifier.SMART_ROUTING_MODE),
+        earDetectionDescription = if (dongle && state.effectiveControl(ControlCommandIdentifier.EAR_DETECTION_CONFIG, settings) == null)
+            stringResource(R.string.dongle_unknown) else null,
+        automaticEarDetectionEnabled = state.effectiveEarDetection(settings),
+        onAutomaticEarDetectionChanged = { enabled -> setControlCommandBoolean(ControlCommandIdentifier.EAR_DETECTION_CONFIG, enabled); updateSettings { it.copy(earDetectionEnabled = enabled) } },
+        automaticConnectionEnabled = state.effectiveControl(ControlCommandIdentifier.SMART_ROUTING_MODE, settings)?.getOrNull(0) == 0x01.toByte(),
+        onAutomaticConnectionChanged = { setControlCommandBoolean(ControlCommandIdentifier.SMART_ROUTING_MODE, it) },
+        pauseWhenRemoved = settings.hostAutoPause.takeUnless { dongle },
+        onPauseWhenRemovedChanged = { enabled -> updateSettings { it.copy(hostAutoPause = enabled) } },
+    ) {
+        if (!dongle) {
+            keyed("island-popup", "toggle") {
+                styledToggle(
+                    label = stringResource(R.string.show_island_popup),
+                    description = stringResource(R.string.show_island_popup_description),
+                    checked = settings.showIslandPopup,
+                    onCheckedChange = { enabled -> updateSettings { it.copy(showIslandPopup = enabled) } },
+                )
+            }
+        }
+        if (BaseCapability.SLEEP_DETECTION in baseCapabilities) {
+            val id = ControlCommandIdentifier.SLEEP_DETECTION_CONFIG
+            keyed("sleep-detection", "toggle") {
+                styledToggle(
+                    label = stringResource(R.string.sleep_detection),
+                    checked = state.effectiveControl(id, settings)?.firstOrNull() == 1.toByte(),
+                    enabled = canWriteControl(id),
+                    onCheckedChange = { setControlCommandBoolean(id, it) },
+                )
+            }
+        }
+    }
 
     StyledScaffold(
         title = uiState.metadata.name,
@@ -349,67 +451,12 @@ fun AppleSettingsScreen(
             }
 
             item(key = "spacer_audio") { Spacer(modifier = Modifier.height(16.dp)) }
-            item(key = "audio") {
-                val adaptiveVolumeCapability = baseCapabilities.contains(BaseCapability.ADAPTIVE_VOLUME)
-                val conversationAwarenessCapability = baseCapabilities.contains(BaseCapability.CONVERSATION_AWARENESS)
-                val loudSoundReductionCapability = !dongle && baseCapabilities.contains(BaseCapability.LOUD_SOUND_REDUCTION)
-                val gameModeSupported = dongle || NativeGameModePolicy.supportsReceiver(metadata)
-
-                val adaptiveVolumeChecked = state.effectiveControl(ControlCommandIdentifier.ADAPTIVE_VOLUME_CONFIG, settings)?.getOrNull(0) == 0x01.toByte()
-                val conversationAwarenessChecked = state.effectiveControl(ControlCommandIdentifier.CONVERSATION_DETECT_CONFIG, settings)?.getOrNull(0) == 0x01.toByte()
-
-                AudioSettings(
-                    adaptiveVolumeCapability = adaptiveVolumeCapability,
-                    conversationAwarenessCapability = conversationAwarenessCapability,
-                    loudSoundReductionCapability = loudSoundReductionCapability,
-                    customEqCapability = !dongle && metadata.model == AirPodsModel.AIRPODS_PRO_3 &&
-                        ((metadata.firmwareMajor ?: 0) >= 9 ||
-                            state.aacpPackets.any { it is CustomEqPacket && it.destination == PacketDestination.HOST }),
-                    adaptiveVolumeChecked = adaptiveVolumeChecked,
-                    onAdaptiveVolumeCheckedChange = { checked ->
-                        setControlCommandBoolean(
-                            ControlCommandIdentifier.ADAPTIVE_VOLUME_CONFIG,
-                            checked
-                        )
-                    },
-                    conversationAwarenessChecked = conversationAwarenessChecked,
-                    onConversationAwarenessCheckedChange = { checked ->
-                        setControlCommandBoolean(
-                            ControlCommandIdentifier.CONVERSATION_DETECT_CONFIG,
-                            checked
-                        )
-                    },
-                    loudSoundReductionChecked = state.loudSoundReductionEnabled,
-                    loudSoundReductionEnabled = uiState.loudSoundReductionWritable,
-                    onLoudSoundReductionCheckedChange = { checked ->
-                        writeATTCharacteristic(
-                            ATTHandle.LOUD_SOUND_REDUCTION,
-                            byteArrayOf(if (checked) 0x01.toByte() else 0x00.toByte())
-                        )
-                    },
-                    navigateToEqualizer = navigateToEqualizer,
-                    gameModeVisible = (gameModeSupported && (gameMode.hostSupported || gameMode.available)) || settings.nativeGameModeEnabled,
-                    gameModeEnabled = gameModeSupported && gameMode.available,
-                    gameModeChecked = settings.nativeGameModeEnabled,
-                    gameModeDescription = stringResource(nativeGameModeDescription(gameMode, settings.nativeGameModeEnabled)),
-                    onGameModeChanged = { enabled -> updateSettings { it.copy(nativeGameModeEnabled = enabled) } },
-                    adaptiveVolumeEnabled = canWriteControl(ControlCommandIdentifier.ADAPTIVE_VOLUME_CONFIG),
-                    conversationAwarenessEnabled = canWriteControl(ControlCommandIdentifier.CONVERSATION_DETECT_CONFIG),
-                    conversationPlaybackContent = if (dongle) null else ({
-                        ConversationPlaybackSettings(settings, updateSettings)
-                    }),
-                    spatialAudioContent = spatialAudioContent.takeUnless { dongle },
-                    gameModeTargetMs = NativeGameModePolicy.configuredTargetMs(settings.nativeGameReceiverTargetMs),
-                    onGameModeTargetChanged = { targetMs -> updateSettings { it.copy(nativeGameReceiverTargetMs = targetMs) } },
-                    gameModeAdaptiveBuffer = settings.nativeGameAdaptiveBuffer.takeIf { gameMode.adaptiveBufferAvailable },
-                    gameModeActiveTargetMs = gameMode.requestedReceiverTargetMs.takeIf { gameMode.active && it > 0 },
-                    gameModeTargetFeedback = stringResource(when {
-                        gameMode.receiverTargetFeedbackPending -> R.string.native_game_mode_target_waiting_feedback
-                        gameMode.issue == NativeGameModeController.Issue.RETARGET_UNCONFIRMED -> R.string.native_game_mode_retarget_unconfirmed
-                        else -> R.string.native_game_mode_target_received_feedback
-                    }),
-                    onGameModeAdaptiveBufferChanged = { enabled -> updateSettings { it.copy(nativeGameAdaptiveBuffer = enabled) } },
-                )
+            audioSection?.let { styledListSection(it) }
+            playbackSection?.let {
+                item(key = "spacer_conversation_playback", contentType = "styled-list-spacing") {
+                    Spacer(Modifier.height(12.dp))
+                }
+                styledListSection(it)
             }
 
             val hasHearingAidCapability = baseCapabilities.contains(BaseCapability.HEARING_AID)
@@ -513,39 +560,7 @@ fun AppleSettingsScreen(
             }
 
             item(key = "spacer_connection") { Spacer(modifier = Modifier.height(16.dp)) }
-            item(key = "connection") {
-                ConnectionSettings(
-                    earDetectionEnabled = canWriteControl(ControlCommandIdentifier.EAR_DETECTION_CONFIG),
-                    showAutomaticConnection = !dongle || ControlCommandIdentifier.SMART_ROUTING_MODE in state.controlStates,
-                    automaticConnectionWritable = canWriteControl(ControlCommandIdentifier.SMART_ROUTING_MODE),
-                    earDetectionDescription = if (dongle && state.effectiveControl(ControlCommandIdentifier.EAR_DETECTION_CONFIG, settings) == null)
-                        stringResource(R.string.dongle_unknown) else null,
-                    automaticEarDetectionEnabled = state.effectiveEarDetection(settings),
-                    onAutomaticEarDetectionChanged = { enabled -> setControlCommandBoolean(ControlCommandIdentifier.EAR_DETECTION_CONFIG, enabled); updateSettings { it.copy(earDetectionEnabled = enabled) } },
-                    automaticConnectionEnabled = state.effectiveControl(ControlCommandIdentifier.SMART_ROUTING_MODE, settings)?.getOrNull(0) == 0x01.toByte(),
-                    onAutomaticConnectionChanged = { setControlCommandBoolean(ControlCommandIdentifier.SMART_ROUTING_MODE, it) },
-                    pauseWhenRemoved = settings.hostAutoPause.takeUnless { dongle },
-                    onPauseWhenRemovedChanged = { enabled -> updateSettings { it.copy(hostAutoPause = enabled) } },
-                ) {
-                    if (!dongle) {
-                        styledToggle(
-                            label = stringResource(R.string.show_island_popup),
-                            description = stringResource(R.string.show_island_popup_description),
-                            checked = settings.showIslandPopup,
-                            onCheckedChange = { enabled -> updateSettings { it.copy(showIslandPopup = enabled) } },
-                        )
-                    }
-                    if (BaseCapability.SLEEP_DETECTION in baseCapabilities) {
-                        val id = ControlCommandIdentifier.SLEEP_DETECTION_CONFIG
-                        styledToggle(
-                            label = stringResource(R.string.sleep_detection),
-                            checked = state.effectiveControl(id, settings)?.firstOrNull() == 1.toByte(),
-                            enabled = canWriteControl(id),
-                            onCheckedChange = { setControlCommandBoolean(id, it) },
-                        )
-                    }
-                }
-            }
+            styledListSection(connectionSection)
 
             item(key = "spacer_accessibility") { Spacer(modifier = Modifier.height(16.dp)) }
             item(key = "accessibility") {

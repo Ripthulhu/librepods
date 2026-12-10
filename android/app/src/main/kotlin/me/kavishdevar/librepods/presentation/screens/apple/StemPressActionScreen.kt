@@ -191,6 +191,7 @@ internal fun StemPressActionContent(
                     }
                 }
                 if ((saved ?: global) == StemAction.CYCLE_NOISE_CONTROL_MODES) noiseModeCycle()
+                if ((saved ?: global) == StemAction.DIGITAL_ASSISTANT) AssistantShortcutSetup()
             }
         }
     }

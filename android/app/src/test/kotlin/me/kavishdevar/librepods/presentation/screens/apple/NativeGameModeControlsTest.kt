@@ -2,6 +2,7 @@
 package me.kavishdevar.librepods.presentation.screens.apple
 
 import android.app.Application
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsEnabled
@@ -13,7 +14,8 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
-import me.kavishdevar.librepods.presentation.components.apple.AudioSettings
+import me.kavishdevar.librepods.presentation.components.apple.audioSettingsSection
+import me.kavishdevar.librepods.presentation.components.primitives.styledListSection
 import me.kavishdevar.librepods.R
 import me.kavishdevar.librepods.utils.NativeGameModeController.Issue
 import me.kavishdevar.librepods.utils.NativeGameModeController.State
@@ -41,10 +43,11 @@ class NativeGameModeControlsTest {
         val changes = mutableListOf<Boolean>()
         compose.setContent {
             LibrePodsTheme(designSystem = DesignSystem.Apple, darkTheme = dark) {
-                AudioSettings(false, false, false, false, false, {}, false, {}, false, {}, {},
+                val audio = audioSettingsSection(false, false, false, false, false, {}, false, {}, false, {}, {},
                     gameModeVisible = visible.value, gameModeEnabled = available.value,
                     gameModeChecked = checked.value, gameModeDescription = "Waiting for audio",
                     onGameModeChanged = { changes.add(it); checked.value = it })
+                LazyColumn { audio?.let { styledListSection(it) } }
             }
         }
         compose.onNodeWithText("Game Mode").assertDoesNotExist()
@@ -66,9 +69,10 @@ class NativeGameModeControlsTest {
         val target = mutableStateOf(25)
         compose.setContent {
             LibrePodsTheme(designSystem = DesignSystem.Apple, darkTheme = false) {
-                AudioSettings(false, false, false, false, false, {}, false, {}, false, {}, {},
+                val audio = audioSettingsSection(false, false, false, false, false, {}, false, {}, false, {}, {},
                     gameModeVisible = true, gameModeTargetMs = target.value,
                     onGameModeTargetChanged = { target.value = it })
+                LazyColumn { audio?.let { styledListSection(it) } }
             }
         }
         compose.onNodeWithText("Receiver target · 25 ms").assertExists()

@@ -20,20 +20,17 @@
 
 package me.kavishdevar.librepods.presentation.components.apple
 
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import me.kavishdevar.librepods.R
-import me.kavishdevar.librepods.presentation.components.primitives.StyledList
 import me.kavishdevar.librepods.presentation.components.primitives.StyledListScope
+import me.kavishdevar.librepods.presentation.components.primitives.StyledListSection
 import me.kavishdevar.librepods.presentation.components.primitives.StyledSlider
+import me.kavishdevar.librepods.presentation.components.primitives.styledListSection
 import me.kavishdevar.librepods.presentation.components.primitives.styledListItem
 import me.kavishdevar.librepods.presentation.components.primitives.styledToggle
 import me.kavishdevar.librepods.utils.NativeGameModePolicy
@@ -41,7 +38,7 @@ import kotlin.io.encoding.ExperimentalEncodingApi
 import kotlin.math.roundToInt
 
 @Composable
-fun AudioSettings(
+fun audioSettingsSection(
     adaptiveVolumeCapability: Boolean,
     conversationAwarenessCapability: Boolean,
     loudSoundReductionCapability: Boolean,
@@ -66,7 +63,6 @@ fun AudioSettings(
     adaptiveVolumeEnabled: Boolean = true,
     conversationAwarenessEnabled: Boolean = true,
     loudSoundReductionEnabled: Boolean = false,
-    conversationPlaybackContent: (@Composable () -> Unit)? = null,
     spatialAudioContent: (@Composable StyledListScope.() -> Unit)? = null,
     gameModeTargetMs: Int? = null,
     onGameModeTargetChanged: (Int) -> Unit = {},
@@ -74,13 +70,14 @@ fun AudioSettings(
     gameModeActiveTargetMs: Int? = null,
     gameModeTargetFeedback: String = "",
     onGameModeAdaptiveBufferChanged: (Boolean) -> Unit = {},
-) {
+): StyledListSection? {
     val anySettingShown = adaptiveVolumeCapability || conversationAwarenessCapability || loudSoundReductionCapability ||
         customEqCapability || gameModeVisible || spatialAudioContent != null
-    if (anySettingShown) {
-        StyledList(title = stringResource(R.string.audio), key = conversationAwarenessChecked) {
-            spatialAudioContent?.invoke(this)
-            if (gameModeVisible) {
+    if (!anySettingShown) return null
+    return styledListSection(key = "audio", title = stringResource(R.string.audio)) {
+        spatialAudioContent?.invoke(this)
+        if (gameModeVisible) {
+            keyed("game-mode", "toggle") {
                 styledToggle(
                     label = stringResource(R.string.native_game_mode),
                     description = gameModeDescription,
@@ -88,8 +85,10 @@ fun AudioSettings(
                     enabled = gameModeEnabled || gameModeChecked,
                     onCheckedChange = onGameModeChanged,
                 )
-                if (gameModeTargetMs != null) {
-                    if (gameModeAdaptiveBuffer != null) {
+            }
+            if (gameModeTargetMs != null) {
+                if (gameModeAdaptiveBuffer != null) {
+                    keyed("game-adaptive-buffer", "toggle") {
                         styledToggle(
                             label = stringResource(R.string.native_game_mode_adaptive_buffer),
                             description = if (gameModeAdaptiveBuffer && gameModeActiveTargetMs != null) {
@@ -100,29 +99,31 @@ fun AudioSettings(
                             onCheckedChange = onGameModeAdaptiveBufferChanged,
                         )
                     }
-                    item { index, count ->
-                        val range = NativeGameModePolicy.TARGET_RANGE_MS
-                        var preview by remember(gameModeTargetMs) { mutableFloatStateOf(gameModeTargetMs.toFloat()) }
-                        StyledSlider(
-                            label = stringResource(if (gameModeAdaptiveBuffer == true) R.string.native_game_mode_minimum_target
-                                else R.string.native_game_mode_target, preview.roundToInt()),
-                            value = preview,
-                            valueRange = range.first.toFloat()..range.last.toFloat(),
-                            steps = range.last - range.first - 1,
-                            independent = true,
-                            onValueChange = { preview = it },
-                            onValueChangeFinished = {
-                                val selected = preview.roundToInt()
-                                if (selected != gameModeTargetMs) onGameModeTargetChanged(selected)
-                            },
-                            onValueChangeCanceled = { preview = gameModeTargetMs.toFloat() },
-                            index = index,
-                            count = count,
-                        )
-                    }
+                }
+                item(key = "game-target", contentType = "game-target-slider") { index, count ->
+                    val range = NativeGameModePolicy.TARGET_RANGE_MS
+                    var preview by remember(gameModeTargetMs) { mutableFloatStateOf(gameModeTargetMs.toFloat()) }
+                    StyledSlider(
+                        label = stringResource(if (gameModeAdaptiveBuffer == true) R.string.native_game_mode_minimum_target
+                            else R.string.native_game_mode_target, preview.roundToInt()),
+                        value = preview,
+                        valueRange = range.first.toFloat()..range.last.toFloat(),
+                        steps = range.last - range.first - 1,
+                        independent = true,
+                        onValueChange = { preview = it },
+                        onValueChangeFinished = {
+                            val selected = preview.roundToInt()
+                            if (selected != gameModeTargetMs) onGameModeTargetChanged(selected)
+                        },
+                        onValueChangeCanceled = { preview = gameModeTargetMs.toFloat() },
+                        index = index,
+                        count = count,
+                    )
                 }
             }
-            if (adaptiveVolumeCapability) {
+        }
+        if (adaptiveVolumeCapability) {
+            keyed("personalized-volume", "toggle") {
                 styledToggle(
                     label = stringResource(R.string.personalized_volume),
                     description = stringResource(R.string.personalized_volume_description),
@@ -131,8 +132,10 @@ fun AudioSettings(
                     onCheckedChange = onAdaptiveVolumeCheckedChange,
                 )
             }
+        }
 
-            if (loudSoundReductionCapability) {
+        if (loudSoundReductionCapability) {
+            keyed("loud-sound-reduction", "toggle") {
                 styledToggle(
                     label = stringResource(R.string.loud_sound_reduction),
                     description = stringResource(R.string.loud_sound_reduction_description),
@@ -141,15 +144,19 @@ fun AudioSettings(
                     onCheckedChange = onLoudSoundReductionCheckedChange,
                 )
             }
+        }
 
-            if (customEqCapability) {
+        if (customEqCapability) {
+            keyed("equalizer", "navigation") {
                 styledListItem(
                     contentText = stringResource(R.string.equalizer),
                     onClick = navigateToEqualizer,
                 )
             }
+        }
 
-            if (conversationAwarenessCapability) {
+        if (conversationAwarenessCapability) {
+            keyed("conversation-awareness", "toggle") {
                 styledToggle(
                     label = stringResource(R.string.conversation_awareness),
                     description = stringResource(R.string.conversation_awareness_description),
@@ -158,10 +165,6 @@ fun AudioSettings(
                     onCheckedChange = onConversationAwarenessCheckedChange,
                 )
             }
-        }
-        if (conversationAwarenessCapability && conversationAwarenessChecked && conversationPlaybackContent != null) {
-            Spacer(Modifier.height(12.dp))
-            conversationPlaybackContent()
         }
     }
 }
