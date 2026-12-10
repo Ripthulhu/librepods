@@ -1,5 +1,6 @@
 package me.kavishdevar.librepods.presentation.activities
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
 import android.content.ActivityNotFoundException
@@ -12,6 +13,8 @@ import me.kavishdevar.librepods.utils.AssistantLauncher
 import me.kavishdevar.librepods.utils.AssistantRequest
 
 /** A private, transient foreground token for Activity.showAssist; never part of the app's task. */
+// This non-exported entry is invoked by a user shortcut, not by app startup. It has no splash UI.
+@SuppressLint("CustomSplashScreen")
 open class AssistantLaunchActivity : Activity() {
     private val handler = Handler(Looper.getMainLooper())
     private var request: AssistantRequest? = null

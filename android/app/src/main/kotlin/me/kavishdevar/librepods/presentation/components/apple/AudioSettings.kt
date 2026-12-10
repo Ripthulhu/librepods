@@ -77,7 +77,7 @@ fun audioSettingsSection(
     return styledListSection(key = "audio", title = stringResource(R.string.audio)) {
         spatialAudioContent?.invoke(this)
         if (gameModeVisible) {
-            keyed("game-mode", "toggle") {
+            KeyedRow("game-mode", "toggle") {
                 styledToggle(
                     label = stringResource(R.string.native_game_mode),
                     description = gameModeDescription,
@@ -88,7 +88,7 @@ fun audioSettingsSection(
             }
             if (gameModeTargetMs != null) {
                 if (gameModeAdaptiveBuffer != null) {
-                    keyed("game-adaptive-buffer", "toggle") {
+                    KeyedRow("game-adaptive-buffer", "toggle") {
                         styledToggle(
                             label = stringResource(R.string.native_game_mode_adaptive_buffer),
                             description = if (gameModeAdaptiveBuffer && gameModeActiveTargetMs != null) {
@@ -123,7 +123,7 @@ fun audioSettingsSection(
             }
         }
         if (adaptiveVolumeCapability) {
-            keyed("personalized-volume", "toggle") {
+            KeyedRow("personalized-volume", "toggle") {
                 styledToggle(
                     label = stringResource(R.string.personalized_volume),
                     description = stringResource(R.string.personalized_volume_description),
@@ -135,7 +135,7 @@ fun audioSettingsSection(
         }
 
         if (loudSoundReductionCapability) {
-            keyed("loud-sound-reduction", "toggle") {
+            KeyedRow("loud-sound-reduction", "toggle") {
                 styledToggle(
                     label = stringResource(R.string.loud_sound_reduction),
                     description = stringResource(R.string.loud_sound_reduction_description),
@@ -147,7 +147,7 @@ fun audioSettingsSection(
         }
 
         if (customEqCapability) {
-            keyed("equalizer", "navigation") {
+            KeyedRow("equalizer", "navigation") {
                 styledListItem(
                     contentText = stringResource(R.string.equalizer),
                     onClick = navigateToEqualizer,
@@ -156,7 +156,7 @@ fun audioSettingsSection(
         }
 
         if (conversationAwarenessCapability) {
-            keyed("conversation-awareness", "toggle") {
+            KeyedRow("conversation-awareness", "toggle") {
                 styledToggle(
                     label = stringResource(R.string.conversation_awareness),
                     description = stringResource(R.string.conversation_awareness_description),

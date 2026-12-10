@@ -35,7 +35,7 @@ internal fun conversationPlaybackSection(
     val validPolicy = first.isFinite() && second.isFinite() && first in 0f..100f && second in 0f..first
     if (!validPolicy) {
         return styledListSection(key = "conversation-playback", title = stringResource(R.string.conversation_playback)) {
-            keyed("reset", "navigation") {
+            KeyedRow("reset", "navigation") {
                 styledListItem(
                     contentText = stringResource(R.string.conversation_volume_reset),
                     orientation = StyledListItemOrientation.Vertical,
@@ -51,7 +51,7 @@ internal fun conversationPlaybackSection(
     }
 
     return styledListSection(key = "conversation-playback", title = stringResource(R.string.conversation_playback)) {
-        keyed("relative-volume", "toggle") {
+        KeyedRow("relative-volume", "toggle") {
             styledToggle(label = stringResource(R.string.relative_conversation_awareness_volume),
                 description = stringResource(R.string.relative_conversation_awareness_volume_description),
                 checked = settings.relativeConversationAwarenessVolumeEnabled, onCheckedChange = { value -> updateSettings { it.copy(relativeConversationAwarenessVolumeEnabled = value) } })
@@ -74,7 +74,7 @@ internal fun conversationPlaybackSection(
                 valueRange = 0f..first.coerceAtLeast(1f),
                 enabled = first > 0, index = index, count = count)
         }
-        keyed("pause-music", "toggle") {
+        KeyedRow("pause-music", "toggle") {
             styledToggle(label = stringResource(R.string.conversation_awareness_pause_music),
                 description = stringResource(R.string.conversation_awareness_pause_music_description),
                 checked = settings.conversationAwarenessPauseMusicEnabled, onCheckedChange = { value -> updateSettings { it.copy(conversationAwarenessPauseMusicEnabled = value) } })

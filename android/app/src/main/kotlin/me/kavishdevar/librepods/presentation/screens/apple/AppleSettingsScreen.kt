@@ -174,15 +174,15 @@ fun AppleSettingsRoute(
         navigateToDebugScreen = navigateToDebugScreen,
         gameMode = gameMode,
         spatialAudioContent = if (spatialSupported) ({
-            keyed("spatial-audio", "spatial-audio") { NativeSpatialAudioSetting(viewModel) }
+            KeyedRow("spatial-audio", "spatial-audio") { NativeSpatialAudioSetting(viewModel) }
             if (calibrationSupported) {
-                keyed("head-tracking", "head-tracking") {
+                KeyedRow("head-tracking", "head-tracking") {
                     NativeHeadTrackingSetting(headTracking,
                         connected = connection == ConnectionState.CONNECTED,
                         change = { headTrackingController?.setEnabled(it) }, setup = navigateToSpatialCalibration)
                 }
                 if (headTracking.calibrated || headTracking.enabled == true) {
-                    keyed("spatial-calibration", "navigation") {
+                    KeyedRow("spatial-calibration", "navigation") {
                         styledListItem(contentText = stringResource(if (headTracking.calibrated)
                             R.string.spatial_head_tracking_recalibrate else R.string.spatial_calibration_entry_description),
                             onClick = navigateToSpatialCalibration,
@@ -322,7 +322,7 @@ fun AppleSettingsScreen(
         onPauseWhenRemovedChanged = { enabled -> updateSettings { it.copy(hostAutoPause = enabled) } },
     ) {
         if (!dongle) {
-            keyed("island-popup", "toggle") {
+            KeyedRow("island-popup", "toggle") {
                 styledToggle(
                     label = stringResource(R.string.show_island_popup),
                     description = stringResource(R.string.show_island_popup_description),
@@ -333,7 +333,7 @@ fun AppleSettingsScreen(
         }
         if (BaseCapability.SLEEP_DETECTION in baseCapabilities) {
             val id = ControlCommandIdentifier.SLEEP_DETECTION_CONFIG
-            keyed("sleep-detection", "toggle") {
+            KeyedRow("sleep-detection", "toggle") {
                 styledToggle(
                     label = stringResource(R.string.sleep_detection),
                     checked = state.effectiveControl(id, settings)?.firstOrNull() == 1.toByte(),
