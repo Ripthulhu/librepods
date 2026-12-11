@@ -10,8 +10,13 @@ microphone and controller implementation evidence.
 These are **static firmware findings**. No new listening session, acoustic
 latency measurement, microphone recording or device command was performed for
 this pass. The findings do not establish the cause of the earlier intermittent
-crackle, a new stability fix, or a change to the user's successful 15 ms setting.
+crackle, a new stability fix, or a change to the selected 15 ms target.
 The associated commit changes documentation and offline evidence tools only.
+
+The [11 December correction pass](protocol-corrections.md) separately establishes
+the control's 16-bit validation and qualifies the later MTIC interpretation by
+collector mode. The controller and decoder routines below retain their original
+scope; the correction does not establish the cause of the reported distortion.
 
 ## What this pass establishes
 
@@ -31,6 +36,13 @@ or RAM addresses. Numeric namespaces remain separate: DSP properties, internal
 stream kinds, controller HCI opcodes and AACP opcodes are not interchangeable.
 
 ## 1. Playback target changes retain clock-controller state
+
+The [subsequent command-handler trace](evidence/protocol-audit-20261211/receive-buffer/FINDINGS.md)
+shows that control `0x0b` consumes the low unsigned 16 bits of the canonical
+four-byte value, allowing **15–1000 ms inclusive** before invoking its setter.
+Out-of-range values skip the setter, including zero; they are not clamped.
+That validation is distinct from the timing controller below and does not
+measure a physical buffer floor, accepted end-to-end delay or stable target.
 
 The RKOF implementation named `A2DPSourceCorrectionCalculator.cpp` contains
 a proportional/integral calculation at `0x12d128`. In the ordinary active
@@ -219,11 +231,15 @@ This branch does not clear the values it reads.
 
 That path identifies one consumer inside the DSP. The later
 [audio telemetry transport trace](audio-transport.md) establishes a separate
-collector which copies the four-bin histograms into native MTIC event
+collector whose `dwn0` branch copies the four-bin histograms into native MTIC event
 `0x00110001`, exported over UARP. Apple host code implements UARP over AACP
 `0x4f`, and an existing Mac capture contains real MTIC transfers. The specific
-audio-quality record has not yet been observed in a capture. Scalar counters
-are read by the collector but are not copied by its audio-quality callback.
+audio-quality record has not yet been observed in a capture. The `dwn0` scalar
+counters are read by that branch but are not copied by its audio-quality callback.
+The [mode correction](evidence/protocol-audit-20261211/mtic/FINDINGS.md) shows that
+collector modes 4/5 instead populate some of the same positions from other
+property counters. Preserve collection provenance; the native record's
+type/version/length alone do not prove the `dwn0` histogram interpretation.
 
 **Proof:** [decoder findings](evidence/audio/diagnostics/FINDINGS.md),
 [bounded instructions](evidence/audio/diagnostics/bounded-proof.txt),

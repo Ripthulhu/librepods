@@ -1,0 +1,420 @@
+
+## RTPF: Triple, double and single classifier completion paths [0x28ad4, 0x28b32)
+
+00028ad4  0420         movs       r0, #4
+00028ad6  06f09ff9     bl         #0x2ee18
+00028ada  06f019fd     bl         #0x2f510
+00028ade  06f0e9ff     bl         #0x2fab4
+00028ae2  0bad         add        r5, sp, #0x2c
+00028ae4  a649         ldr        r1, [pc, #0x298] ; literal[0x28d80]=0x36901 '_evaluateGestureTripleClick'
+00028ae6  06f054fa     bl         #0x2ef92
+00028aea  a649         ldr        r1, [pc, #0x298] ; literal[0x28d84]=0x20a5ae2d
+00028aec  46e0         b          #0x28b7c
+00028aee  4846         mov        r0, sb
+00028af0  01f0f3ff     bl         #0x2aada
+00028af4  e8b1         cbz        r0, #0x28b32
+00028af6  0220         movs       r0, #2
+00028af8  06f08ef9     bl         #0x2ee18
+00028afc  06f008fd     bl         #0x2f510
+00028b00  06f0d8ff     bl         #0x2fab4
+00028b04  0bad         add        r5, sp, #0x2c
+00028b06  a049         ldr        r1, [pc, #0x280] ; literal[0x28d88]=0x368e5 '_evaluateGestureDoubleClick'
+00028b08  06f043fa     bl         #0x2ef92
+00028b0c  9f49         ldr        r1, [pc, #0x27c] ; literal[0x28d8c]=0x20a5ae2d
+00028b0e  35e0         b          #0x28b7c
+00028b10  4846         mov        r0, sb
+00028b12  01f0e2ff     bl         #0x2aada
+00028b16  60b1         cbz        r0, #0x28b32
+00028b18  0120         movs       r0, #1
+00028b1a  06f07df9     bl         #0x2ee18
+00028b1e  06f0f7fc     bl         #0x2f510
+00028b22  06f0c7ff     bl         #0x2fab4
+00028b26  0bad         add        r5, sp, #0x2c
+00028b28  9149         ldr        r1, [pc, #0x244] ; literal[0x28d70]=0x368c9 '_evaluateGestureSingleClick'
+00028b2a  06f032fa     bl         #0x2ef92
+00028b2e  9849         ldr        r1, [pc, #0x260] ; literal[0x28d90]=0x20a5ae2d
+00028b30  24e0         b          #0x28b7c
+
+## RTPF: Classifier store helper [0x2ee18, 0x2ee24)
+
+0002ee18  0321         movs       r1, #3
+0002ee1a  89f82500     strb.w     r0, [sb, #0x25]
+0002ee1e  4846         mov        r0, sb
+0002ee20  fbf738bd     b.w        #0x2a894
+
+## RTPF: Frame completion path aliases classifier byte [0x28b80, 0x28b90)
+
+00028b80  d9f80c40     ldr.w      r4, [sb, #0xc]
+00028b84  6078         ldrb       r0, [r4, #1]
+00028b86  09f1250b     add.w      fp, sb, #0x25
+00028b8a  0128         cmp        r0, #1
+00028b8c  40f01b84     bne.w      #0x293c6
+
+## RTPF: Gated edge/classifier output [0x293c6, 0x29416)
+
+000293c6  99f8d400     ldrb.w     r0, [sb, #0xd4]
+000293ca  0228         cmp        r0, #2
+000293cc  23d1         bne        #0x29416
+000293ce  99f82420     ldrb.w     r2, [sb, #0x24]
+000293d2  52b1         cbz        r2, #0x293ea
+000293d4  0399         ldr        r1, [sp, #0xc]
+000293d6  0120         movs       r0, #1
+000293d8  4a70         strb       r2, [r1, #1]
+000293da  0870         strb       r0, [r1]
+000293dc  0bad         add        r5, sp, #0x2c
+000293de  3849         ldr        r1, [pc, #0xe0] ; literal[0x294c0]=0x36952 '_sendAlgsOutput'
+000293e0  05f0e6fd     bl         #0x2efb0
+000293e4  3749         ldr        r1, [pc, #0xdc] ; literal[0x294c4]=0x20a5aee7
+000293e6  05f08afb     bl         #0x2eafe
+000293ea  9bf80020     ldrb.w     r2, [fp]
+000293ee  92b1         cbz        r2, #0x29416
+000293f0  0399         ldr        r1, [sp, #0xc]
+000293f2  0120         movs       r0, #1
+000293f4  8a70         strb       r2, [r1, #2]
+000293f6  0870         strb       r0, [r1]
+000293f8  d9f81800     ldr.w      r0, [sb, #0x18]
+000293fc  d9f81c10     ldr.w      r1, [sb, #0x1c]
+00029400  c9f86c10     str.w      r1, [sb, #0x6c]
+00029404  c9f86800     str.w      r0, [sb, #0x68]
+00029408  0bad         add        r5, sp, #0x2c
+0002940a  2d49         ldr        r1, [pc, #0xb4] ; literal[0x294c0]=0x36952 '_sendAlgsOutput'
+0002940c  05f0d0fd     bl         #0x2efb0
+00029410  2d49         ldr        r1, [pc, #0xb4] ; literal[0x294c8]=0x20a5af07
+00029412  05f074fb     bl         #0x2eafe
+
+## RTPF: Mando adapter copies source words [0x25e06, 0x25e48)
+
+00025e06  0120         movs       r0, #1
+00025e08  f1f7bcfb     bl         #0x17584
+00025e0c  2878         ldrb       r0, [r5]
+00025e0e  0828         cmp        r0, #8
+00025e10  1bd8         bhi        #0x25e4a
+00025e12  2168         ldr        r1, [r4]
+00025e14  6c46         mov        r4, sp
+00025e16  d1f80500     ldr.w      r0, [r1, #5]
+00025e1a  0a78         ldrb       r2, [r1]
+00025e1c  0090         str        r0, [sp]
+00025e1e  d1f80900     ldr.w      r0, [r1, #9]
+00025e22  5200         lsls       r2, r2, #1
+00025e24  d2b2         uxtb       r2, r2
+00025e26  0190         str        r0, [sp, #4]
+00025e28  b1f80300     ldrh.w     r0, [r1, #3]
+00025e2c  8b78         ldrb       r3, [r1, #2]
+00025e2e  0d31         adds       r1, #0xd
+00025e30  adf80800     strh.w     r0, [sp, #8]
+00025e34  04f10b00     add.w      r0, r4, #0xb
+00025e38  8df80a30     strb.w     r3, [sp, #0xa]
+00025e3c  daf74cfb     bl         #0x4d8
+00025e40  0c48         ldr        r0, [pc, #0x30] ; literal[0x25e74]=0x20a1cc40
+00025e42  2146         mov        r1, r4
+00025e44  00f026fc     bl         #0x26694
+
+## RTPF: Consumer saves frame words [0x26694, 0x266ba)
+
+00026694  f0b5         push       {r4, r5, r6, r7, lr}
+00026696  03af         add        r7, sp, #0xc
+00026698  4df8048d     str        r8, [sp, #-0x4]!
+0002669c  f0b0         sub        sp, #0x1c0
+0002669e  0446         mov        r4, r0
+000266a0  0d46         mov        r5, r1
+000266a2  0868         ldr        r0, [r1]
+000266a4  4968         ldr        r1, [r1, #4]
+000266a6  0026         movs       r6, #0
+000266a8  40f21712     movw       r2, #0x117
+000266ac  8df8b261     strb.w     r6, [sp, #0x1b2]
+000266b0  adf8b061     strh.w     r6, [sp, #0x1b0]
+000266b4  6163         str        r1, [r4, #0x34]
+000266b6  2063         str        r0, [r4, #0x30]
+000266b8  26a8         add        r0, sp, #0x98
+
+## RTPF: Consumer packs valid result and dispatches kind0 [0x266dc, 0x2672a)
+
+000266dc  6069         ldr        r0, [r4, #0x14]
+000266de  0168         ldr        r1, [r0]
+000266e0  4e68         ldr        r6, [r1, #4]
+000266e2  cdf80480     str.w      r8, [sp, #4]
+000266e6  23a9         add        r1, sp, #0x8c
+000266e8  0091         str        r1, [sp]
+000266ea  6caa         add        r2, sp, #0x1b0
+000266ec  26ab         add        r3, sp, #0x98
+000266ee  2946         mov        r1, r5
+000266f0  b047         blx        r6
+000266f2  0028         cmp        r0, #0
+000266f4  00f0e280     beq.w      #0x268bc
+000266f8  9df8b001     ldrb.w     r0, [sp, #0x1b0]
+000266fc  c007         lsls       r0, r0, #0x1f
+000266fe  14d0         beq        #0x2672a
+00026700  9df8b201     ldrb.w     r0, [sp, #0x1b2]
+00026704  216b         ldr        r1, [r4, #0x30]
+00026706  626b         ldr        r2, [r4, #0x34]
+00026708  0b23         movs       r3, #0xb
+0002670a  8df8b601     strb.w     r0, [sp, #0x1b6]
+0002670e  bdf8b001     ldrh.w     r0, [sp, #0x1b0]
+00026712  cdf8b711     str.w      r1, [sp, #0x1b7]
+00026716  cdf8bb21     str.w      r2, [sp, #0x1bb]
+0002671a  0021         movs       r1, #0
+0002671c  adf8b401     strh.w     r0, [sp, #0x1b4]
+00026720  2068         ldr        r0, [r4]
+00026722  c56a         ldr        r5, [r0, #0x2c]
+00026724  6daa         add        r2, sp, #0x1b4
+00026726  2046         mov        r0, r4
+00026728  a847         blx        r5
+
+## RTPF: Serializer dispatch prelude [0x26ca4, 0x26cca)
+
+00026ca4  f0b5         push       {r4, r5, r6, r7, lr}
+00026ca6  03af         add        r7, sp, #0xc
+00026ca8  2de9000b     push.w     {r8, sb, fp}
+00026cac  b0b0         sub        sp, #0xc0
+00026cae  0446         mov        r4, r0
+00026cb0  8068         ldr        r0, [r0, #8]
+00026cb2  0d46         mov        r5, r1
+00026cb4  1e46         mov        r6, r3
+00026cb6  9146         mov        sb, r2
+00026cb8  08f089fc     bl         #0x2f5ce
+00026cbc  0a2d         cmp        r5, #0xa
+00026cbe  cde92e01     strd       r0, r1, [sp, #0xb8]
+00026cc2  00f29980     bhi.w      #0x26df8
+00026cc6  dfe805f0     tbb        [pc, r5] ; literal[0x26cc8]=0x4006f005
+
+## RTPF: Report01 serializer [0x26cd6, 0x26d00)
+
+00026cd6  e27f         ldrb       r2, [r4, #0x1f]
+00026cd8  47f8c10c     str        r0, [r7, #-0xc1]
+00026cdc  0120         movs       r0, #1
+00026cde  08f0c3fc     bl         #0x2f668
+00026ce2  e377         strb       r3, [r4, #0x1f]
+00026ce4  d9f80300     ldr.w      r0, [sb, #3]
+00026ce8  d9f80710     ldr.w      r1, [sb, #7]
+00026cec  47f8b70c     str        r0, [r7, #-0xb7]
+00026cf0  b9f80100     ldrh.w     r0, [sb, #1]
+00026cf4  47f8b31c     str        r1, [r7, #-0xb3]
+00026cf8  27f8b90c     strh       r0, [r7, #-0xb9]
+00026cfc  1420         movs       r0, #0x14
+00026cfe  d7e0         b          #0x26eb0
+
+## RTPF: Report header helper [0x2f668, 0x2f678)
+
+0002f668  47f8bd1c     str        r1, [r7, #-0xbd]
+0002f66c  07f8c30c     strb       r0, [r7, #-0xc3]
+0002f670  531c         adds       r3, r2, #1
+0002f672  07f8c22c     strb       r2, [r7, #-0xc2]
+0002f676  7047         bx         lr
+
+## RTPF: Driver clock virtual call [0x2f5ce, 0x2f5d4)
+
+0002f5ce  0168         ldr        r1, [r0]
+0002f5d0  4968         ldr        r1, [r1, #4]
+0002f5d2  0847         bx         r1
+
+## RTPF: Driver clock adapter [0x27aa8, 0x27aae)
+
+00027aa8  0148         ldr        r0, [pc, #4] ; literal[0x27ab0]=0x20a00700
+00027aaa  07f04dba     b.w        #0x2ef48
+
+## RTPF: Clock virtual call [0x2ef48, 0x2ef4e)
+
+0002ef48  0168         ldr        r1, [r0]
+0002ef4a  c968         ldr        r1, [r1, #0xc]
+0002ef4c  0847         bx         r1
+
+## RTPF: Clock read entry [0xf200, 0xf218)
+
+0000f200  f0b5         push       {r4, r5, r6, r7, lr}
+0000f202  03af         add        r7, sp, #0xc
+0000f204  2de9c007     push.w     {r6, r7, r8, sb, sl}
+0000f208  0446         mov        r4, r0
+0000f20a  00f04ff8     bl         #0xf2ac
+0000f20e  8246         mov        sl, r0
+0000f210  206b         ldr        r0, [r4, #0x30]
+0000f212  8946         mov        sb, r1
+0000f214  0022         movs       r2, #0
+0000f216  616b         ldr        r1, [r4, #0x34]
+
+## RTPF: Driver initialization and owner link [0x308ee, 0x3091e)
+
+000308ee  214b         ldr        r3, [pc, #0x84] ; literal[0x30974]=0x338bc
+000308f0  0833         adds       r3, #8
+000308f2  0b60         str        r3, [r1]
+000308f4  204b         ldr        r3, [pc, #0x80] ; literal[0x30978]=0x33894
+000308f6  0833         adds       r3, #8
+000308f8  2b60         str        r3, [r5]
+000308fa  204e         ldr        r6, [pc, #0x80] ; literal[0x3097c]=0x20a1cc40
+000308fc  b077         strb       r0, [r6, #0x1e]
+000308fe  b083         strh       r0, [r6, #0x1c]
+00030900  b261         str        r2, [r6, #0x18]
+00030902  3071         strb       r0, [r6, #4]
+00030904  1e4a         ldr        r2, [pc, #0x78] ; literal[0x30980]=0x33648
+00030906  0832         adds       r2, #8
+00030908  3260         str        r2, [r6]
+0003090a  0022         movs       r2, #0
+0003090c  b318         adds       r3, r6, r2
+0003090e  0132         adds       r2, #1
+00030910  072a         cmp        r2, #7
+00030912  d877         strb       r0, [r3, #0x1f]
+00030914  fad1         bne        #0x3090c
+00030916  4ff00008     mov.w      r8, #0
+0003091a  0820         movs       r0, #8
+0003091c  b160         str        r1, [r6, #8]
+
+## RTPF: Neo final vtable binding [0x30954, 0x3095a)
+
+00030954  0b48         ldr        r0, [pc, #0x2c] ; literal[0x30984]=0x33824
+00030956  0830         adds       r0, #8
+00030958  3060         str        r0, [r6]
+
+## RKOF: Normal forwarding gate and mapping [0xe9532, 0xe95a8)
+
+000e9532  c74e         ldr        r6, [pc, #0x31c] ; literal[0xe9850]=0x20114db0
+000e9534  317f         ldrb       r1, [r6, #0x1c]
+000e9536  0891         str        r1, [sp, #0x20]
+000e9538  f8b1         cbz        r0, #0xe957a
+000e953a  05ad         add        r5, sp, #0x14
+000e953c  2846         mov        r0, r5
+000e953e  abf77df8     bl         #0x9463c
+000e9542  0446         mov        r4, r0
+000e9544  96f81d80     ldrb.w     r8, [r6, #0x1d]
+000e9548  2846         mov        r0, r5
+000e954a  bef71bfc     bl         #0xa7d84
+000e954e  8146         mov        sb, r0
+000e9550  c048         ldr        r0, [pc, #0x300] ; literal[0xe9854]=0x20114760
+000e9552  c068         ldr        r0, [r0, #0xc]
+000e9554  0028         cmp        r0, #0
+000e9556  00f04c82     beq.w      #0xe99f2
+000e955a  bf48         ldr        r0, [pc, #0x2fc] ; literal[0xe9858]=0x200ce740
+000e955c  b246         mov        sl, r6
+000e955e  9df81a60     ldrb.w     r6, [sp, #0x1a]
+000e9562  057c         ldrb       r5, [r0, #0x10]
+000e9564  05a8         add        r0, sp, #0x14
+000e9566  bdf79bfb     bl         #0xa6ca0
+000e956a  0028         cmp        r0, #0
+000e956c  1cd4         bmi        #0xe95a8
+000e956e  bb49         ldr        r1, [pc, #0x2ec] ; literal[0xe985c]=0x20071968
+000e9570  e4f084ff     bl         #0x1ce47c
+000e9574  90f86400     ldrb.w     r0, [r0, #0x64]
+000e9578  17e0         b          #0xe95aa
+000e957a  707f         ldrb       r0, [r6, #0x1d]
+000e957c  7ff09af9     bl         #0x1688b4
+000e9580  0528         cmp        r0, #5
+000e9582  3bd1         bne        #0xe95fc
+000e9584  0020         movs       r0, #0
+000e9586  1521         movs       r1, #0x15
+000e9588  0590         str        r0, [sp, #0x14]
+000e958a  0791         str        r1, [sp, #0x1c]
+000e958c  adf81800     strh.w     r0, [sp, #0x18]
+000e9590  0cac         add        r4, sp, #0x30
+000e9592  e3f048f9     bl         #0x1cc826
+000e9596  b248         ldr        r0, [pc, #0x2c8] ; literal[0xe9860]=0x2015f210
+000e9598  e3f057f9     bl         #0x1cc84a
+000e959c  e7f0cefa     bl         #0x1d0b3c
+000e95a0  05a8         add        r0, sp, #0x14
+000e95a2  abf75df8     bl         #0x94660
+000e95a6  31e0         b          #0xe960c
+
+## RKOF: Normal forwarding conversion and send [0xe95ba, 0xe95e6)
+
+000e95ba  707f         ldrb       r0, [r6, #0x1d]
+000e95bc  1cb9         cbnz       r4, #0xe95c6
+000e95be  29fa00f1     lsr.w      r1, sb, r0
+000e95c2  c907         lsls       r1, r1, #0x1f
+000e95c4  40d0         beq        #0xe9648
+000e95c6  0138         subs       r0, #1
+000e95c8  c0b2         uxtb       r0, r0
+000e95ca  0528         cmp        r0, #5
+000e95cc  9abf         itte       ls
+000e95ce  a549         ldrls      r1, [pc, #0x294] ; literal[0xe9864]=0x24266c
+000e95d0  0c5c         ldrbls     r4, [r1, r0]
+000e95d2  0024         movhi      r4, #0
+000e95d4  05ad         add        r5, sp, #0x14
+000e95d6  2846         mov        r0, r5
+000e95d8  e8f086fc     bl         #0x1d1ee8
+000e95dc  327f         ldrb       r2, [r6, #0x1c]
+000e95de  2846         mov        r0, r5
+000e95e0  2146         mov        r1, r4
+000e95e2  acf73dfe     bl         #0x96260
+
+## RKOF: Classified event bud adapter [0x96260, 0x9626e)
+
+00096260  0223         movs       r3, #2
+00096262  022a         cmp        r2, #2
+00096264  08bf         it         eq
+00096266  0123         moveq      r3, #1
+00096268  1a46         mov        r2, r3
+0009626a  e4f7dbbc     b.w        #0x7ac24
+
+## RKOF: AACP opcode19 serializer [0x7ac24, 0x7aca4)
+
+0007ac24  f0b5         push       {r4, r5, r6, r7, lr}
+0007ac26  03af         add        r7, sp, #0xc
+0007ac28  2de9f007     push.w     {r4, r5, r6, r7, r8, sb, sl}
+0007ac2c  1546         mov        r5, r2
+0007ac2e  0e46         mov        r6, r1
+0007ac30  fef7b8f8     bl         #0x78da4
+0007ac34  98b3         cbz        r0, #0x7ac9e
+0007ac36  0446         mov        r4, r0
+0007ac38  5ffa86f9     uxtb.w     sb, r6
+0007ac3c  5ffa85f8     uxtb.w     r8, r5
+0007ac40  1848         ldr        r0, [pc, #0x60] ; literal[0x7aca4]=0x34058050
+0007ac42  4ff0000a     mov.w      sl, #0
+0007ac46  0423         movs       r3, #4
+0007ac48  4946         mov        r1, sb
+0007ac4a  4246         mov        r2, r8
+0007ac4c  cdf80ca0     str.w      sl, [sp, #0xc]
+0007ac50  c1f7e0fc     bl         #0x3c614
+0007ac54  59f1abf8     bl         #0x1d3dae
+0007ac58  0546         mov        r5, r0
+0007ac5a  4ff00410     mov.w      r0, #0x40004
+0007ac5e  8df80fa0     strb.w     sl, [sp, #0xf]
+0007ac62  0221         movs       r1, #2
+0007ac64  cde90150     strd       r5, r0, [sp, #4]
+0007ac68  01ae         add        r6, sp, #4
+0007ac6a  54f16dfc     bl         #0x1cf548
+0007ac6e  3046         mov        r0, r6
+0007ac70  1921         movs       r1, #0x19
+0007ac72  51f1ebff     bl         #0x1ccc4c
+0007ac76  3046         mov        r0, r6
+0007ac78  4946         mov        r1, sb
+0007ac7a  f4f7acf8     bl         #0x6edd6
+0007ac7e  3046         mov        r0, r6
+0007ac80  4146         mov        r1, r8
+0007ac82  f4f7a8f8     bl         #0x6edd6
+0007ac86  c6f711fe     bl         #0x418ac
+0007ac8a  2046         mov        r0, r4
+0007ac8c  2946         mov        r1, r5
+0007ac8e  0422         movs       r2, #4
+0007ac90  1923         movs       r3, #0x19
+0007ac92  fff721fe     bl         #0x7a8d8
+0007ac96  52f1e0f8     bl         #0x1cce5a
+0007ac9a  2046         mov        r0, r4
+0007ac9c  00e0         b          #0x7aca0
+0007ac9e  7a20         movs       r0, #0x7a
+0007aca0  4ff143ba     b.w        #0x1ca12a
+
+## RKOF: Swipe forwarding conversion and send [0x16bb40, 0x16bb6a)
+
+0016bb40  98b3         cbz        r0, #0x16bbaa
+0016bb42  0ca8         add        r0, sp, #0x30
+0016bb44  28f77afd     bl         #0x9463c
+0016bb48  0028         cmp        r0, #0
+0016bb4a  00f0dc80     beq.w      #0x16bd06
+0016bb4e  707f         ldrb       r0, [r6, #0x1d]
+0016bb50  3246         mov        r2, r6
+0016bb52  1646         mov        r6, r2
+0016bb54  0138         subs       r0, #1
+0016bb56  c0b2         uxtb       r0, r0
+0016bb58  0528         cmp        r0, #5
+0016bb5a  9abf         itte       ls
+0016bb5c  9f49         ldrls      r1, [pc, #0x27c] ; literal[0x16bddc]=0x24266c
+0016bb5e  095c         ldrbls     r1, [r1, r0]
+0016bb60  0021         movhi      r1, #0
+0016bb62  127f         ldrb       r2, [r2, #0x1c]
+0016bb64  0ca8         add        r0, sp, #0x30
+0016bb66  2af77bfb     bl         #0x96260
+
+## Data: internal classifier conversion
+RKOF 0x24266c: 05 06 08 07 03 04
+
+## Data: named classifier function strings
+RTPF 0x368c9: '_evaluateGestureSingleClick'
+RTPF 0x368e5: '_evaluateGestureDoubleClick'
+RTPF 0x36901: '_evaluateGestureTripleClick'

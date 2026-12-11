@@ -1,0 +1,268 @@
+{
+  "image_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "unicorn_version": "2.1.4",
+  "scope": "actual collector + callback with controlled providers; not asset delivery",
+  "cases": [
+    {
+      "mode": 0,
+      "instructions": 233,
+      "property_calls": [
+        {
+          "component": "0x6c72734d",
+          "property": "0x208",
+          "bytes": 4,
+          "controlled_reply_hex": "0802c0ab"
+        },
+        {
+          "component": "0x6c72734d",
+          "property": "0x209",
+          "bytes": 4,
+          "controlled_reply_hex": "0902c0ab"
+        },
+        {
+          "component": "0x64776e30",
+          "property": "0x1a0",
+          "bytes": 4,
+          "controlled_reply_hex": "a001c0ab"
+        },
+        {
+          "component": "0x64776e30",
+          "property": "0x19f",
+          "bytes": 4,
+          "controlled_reply_hex": "9f01c0ab"
+        },
+        {
+          "component": "0x64776e30",
+          "property": "0x1b4",
+          "bytes": 8,
+          "controlled_reply_hex": "0b00160021002c00"
+        },
+        {
+          "component": "0x64776e30",
+          "property": "0x1b3",
+          "bytes": 8,
+          "controlled_reply_hex": "370042004d005800"
+        },
+        {
+          "component": "0x64776e30",
+          "property": "0x1b6",
+          "bytes": 4,
+          "controlled_reply_hex": "b601c0ab"
+        },
+        {
+          "component": "0x64776e30",
+          "property": "0x1b5",
+          "bytes": 4,
+          "controlled_reply_hex": "b501c0ab"
+        },
+        {
+          "component": "0x64776e30",
+          "property": "0x1b7",
+          "bytes": 4,
+          "controlled_reply_hex": "b701c0ab"
+        }
+      ],
+      "stubbed_boundaries": [
+        "mode API returns controlled 28-byte record",
+        "lock/unlock helper 0x1ccd78",
+        "stream completion lookup returns controlled object",
+        "completion allocator returns controlled buffer",
+        "completion delivery suppressed",
+        "lock/unlock helper 0x1cd32e"
+      ],
+      "quality_cache_0x04_u16": [
+        55,
+        66,
+        77,
+        88
+      ],
+      "quality_cache_0x0e_u16": [
+        11,
+        22,
+        33,
+        44
+      ],
+      "derived_mtic_0x55_u16": [
+        55,
+        66,
+        77,
+        88
+      ],
+      "derived_mtic_0x5f_u16": [
+        11,
+        22,
+        33,
+        44
+      ],
+      "collector_output_hex": "0802c0ab0902c0ab00000000b701c0aba001c0ab9f01c0ab0b00160021002c00370042004d005800b601c0abb501c0ab34125a5a",
+      "quality_cache_hex": "a5a5a5a5370042004d005800a5a50b00160021002c00a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5b601c0abb501c0aba5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+      "unwritten_cache_slots_retain_sentinel": [
+        "0x0c",
+        "0x16"
+      ],
+      "collector_field_0x30_copied_to_cache": false
+    },
+    {
+      "mode": 4,
+      "instructions": 213,
+      "property_calls": [
+        {
+          "component": "0x6c72734d",
+          "property": "0x208",
+          "bytes": 4,
+          "controlled_reply_hex": "0802c0ab"
+        },
+        {
+          "component": "0x6c72734d",
+          "property": "0x209",
+          "bytes": 4,
+          "controlled_reply_hex": "0902c0ab"
+        },
+        {
+          "component": "0x64756c6c",
+          "property": "0x136",
+          "bytes": 4,
+          "controlled_reply_hex": "3601c0ab"
+        },
+        {
+          "component": "0x64756c6c",
+          "property": "0x135",
+          "bytes": 4,
+          "controlled_reply_hex": "3501c0ab"
+        },
+        {
+          "component": "0x64756c6c",
+          "property": "0x137",
+          "bytes": 4,
+          "controlled_reply_hex": "3701c0ab"
+        },
+        {
+          "component": "0x64756c6c",
+          "property": "0x132",
+          "bytes": 56,
+          "controlled_reply_hex": "0100010002000100030001000400010005000100060001000700010008000100090001000a0001000b0001000c0001000d0001000e000100"
+        }
+      ],
+      "stubbed_boundaries": [
+        "mode API returns controlled 28-byte record",
+        "lock/unlock helper 0x1ccd78",
+        "stream completion lookup returns controlled object",
+        "completion allocator returns controlled buffer",
+        "completion delivery suppressed",
+        "lock/unlock helper 0x1cd32e"
+      ],
+      "quality_cache_0x04_u16": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "quality_cache_0x0e_u16": [
+        9,
+        10,
+        23,
+        0
+      ],
+      "derived_mtic_0x55_u16": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "derived_mtic_0x5f_u16": [
+        9,
+        10,
+        23,
+        0
+      ],
+      "collector_output_hex": "0802c0ab0902c0ab000000003701c0ab060001000800010009000a001700000000000000000000003601c0ab3501c0ab34125a5a",
+      "quality_cache_hex": "a5a5a5a50000000000000000a5a509000a0017000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a53601c0ab3501c0aba5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+      "unwritten_cache_slots_retain_sentinel": [
+        "0x0c",
+        "0x16"
+      ],
+      "collector_field_0x30_copied_to_cache": false
+    },
+    {
+      "mode": 5,
+      "instructions": 210,
+      "property_calls": [
+        {
+          "component": "0x6c72734d",
+          "property": "0x208",
+          "bytes": 4,
+          "controlled_reply_hex": "0802c0ab"
+        },
+        {
+          "component": "0x6c72734d",
+          "property": "0x209",
+          "bytes": 4,
+          "controlled_reply_hex": "0902c0ab"
+        },
+        {
+          "component": "0x64756c74",
+          "property": "0x136",
+          "bytes": 4,
+          "controlled_reply_hex": "3601c0ab"
+        },
+        {
+          "component": "0x64756c74",
+          "property": "0x135",
+          "bytes": 4,
+          "controlled_reply_hex": "3501c0ab"
+        },
+        {
+          "component": "0x64756c74",
+          "property": "0x137",
+          "bytes": 4,
+          "controlled_reply_hex": "3701c0ab"
+        },
+        {
+          "component": "0x64756c74",
+          "property": "0x132",
+          "bytes": 20,
+          "controlled_reply_hex": "010001000200020003000300ffff040002000500"
+        }
+      ],
+      "stubbed_boundaries": [
+        "mode API returns controlled 28-byte record",
+        "lock/unlock helper 0x1ccd78",
+        "stream completion lookup returns controlled object",
+        "completion allocator returns controlled buffer",
+        "completion delivery suppressed",
+        "lock/unlock helper 0x1cd32e"
+      ],
+      "quality_cache_0x04_u16": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "quality_cache_0x0e_u16": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "derived_mtic_0x55_u16": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "derived_mtic_0x5f_u16": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "collector_output_hex": "0802c0ab0902c0ab000000003701c0ab0100010000000000020003000100000000000000000000003601c0ab3501c0ab34125a5a",
+      "quality_cache_hex": "a5a5a5a50000000000000000a5a50200030001000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a53601c0ab3501c0aba5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+      "unwritten_cache_slots_retain_sentinel": [
+        "0x0c",
+        "0x16"
+      ],
+      "collector_field_0x30_copied_to_cache": false
+    }
+  ]
+}

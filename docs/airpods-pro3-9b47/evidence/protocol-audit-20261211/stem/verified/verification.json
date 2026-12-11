@@ -1,0 +1,277 @@
+{
+  "pass": true,
+  "images": {
+    "rtpf": {
+      "bytes": 238176,
+      "sha256": "5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb"
+    },
+    "rkof": {
+      "bytes": 2546848,
+      "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+    }
+  },
+  "instruction_anchor_count": 23,
+  "instruction_anchors": [
+    {
+      "image": "rtpf",
+      "name": "triple_classifier_4_then_named_logging",
+      "offset": "0x28ad4",
+      "hex": "042006f09ff906f019fd06f0e9ff0bada64906f054faa64946e0"
+    },
+    {
+      "image": "rtpf",
+      "name": "double_classifier_2_then_named_logging",
+      "offset": "0x28af6",
+      "hex": "022006f08ef906f008fd06f0d8ff0bada04906f043fa9f4935e0"
+    },
+    {
+      "image": "rtpf",
+      "name": "single_classifier_1_then_named_logging",
+      "offset": "0x28b18",
+      "hex": "012006f07df906f0f7fc06f0c7ff0bad914906f032fa984924e0"
+    },
+    {
+      "image": "rtpf",
+      "name": "classifier_store_in_algorithm_plus25",
+      "offset": "0x2ee18",
+      "hex": "032189f825004846fbf738bd"
+    },
+    {
+      "image": "rtpf",
+      "name": "common_path_aliases_plus25_in_fp",
+      "offset": "0x28b84",
+      "hex": "607809f1250b"
+    },
+    {
+      "image": "rtpf",
+      "name": "mapped_state2_output_gate",
+      "offset": "0x293c6",
+      "hex": "99f8d400022823d1"
+    },
+    {
+      "image": "rtpf",
+      "name": "classifier_from_plus25_to_output_plus2",
+      "offset": "0x293ea",
+      "hex": "9bf8002092b1039901208a700870"
+    },
+    {
+      "image": "rtpf",
+      "name": "input_adapter_preserves_paired_words_and_calls_consumer",
+      "offset": "0x25e12",
+      "hex": "21686c46d1f805000a780090d1f809005200d2b20190b1f803008b780d31adf8080004f10b008df80a30daf74cfb0c48214600f026fc"
+    },
+    {
+      "image": "rtpf",
+      "name": "frame_words_saved_at_engine_plus30_plus34",
+      "offset": "0x266a2",
+      "hex": "08684968002640f217128df8b261adf8b06161632063"
+    },
+    {
+      "image": "rtpf",
+      "name": "valid_output_packs_classifier_and_frame_words",
+      "offset": "0x26700",
+      "hex": "9df8b201216b626b0b238df8b601bdf8b001cdf8b711cdf8bb210021adf8b4012068c56a6daa2046a847"
+    },
+    {
+      "image": "rtpf",
+      "name": "serializer_reads_clock_via_driver",
+      "offset": "0x26cae",
+      "hex": "044680680d461e46914608f089fc0a2dcde92e01"
+    },
+    {
+      "image": "rtpf",
+      "name": "report01_serialization",
+      "offset": "0x26cd6",
+      "hex": "e27f47f8c10c012008f0c3fce377d9f80300d9f8071047f8b70cb9f8010047f8b31c27f8b90c1420d7e0"
+    },
+    {
+      "image": "rtpf",
+      "name": "header_id_counter_clock_high_word",
+      "offset": "0x2f668",
+      "hex": "47f8bd1c07f8c30c531c07f8c22c7047"
+    },
+    {
+      "image": "rtpf",
+      "name": "driver_clock_slot_call",
+      "offset": "0x2f5ce",
+      "hex": "016849680847"
+    },
+    {
+      "image": "rtpf",
+      "name": "driver_clock_object",
+      "offset": "0x27aa8",
+      "hex": "014807f04dba"
+    },
+    {
+      "image": "rtpf",
+      "name": "clock_object_slot_call",
+      "offset": "0x2ef48",
+      "hex": "0168c9680847"
+    },
+    {
+      "image": "rtpf",
+      "name": "Neo_driver_vtable_binding",
+      "offset": "0x308ee",
+      "hex": "214b08330b60"
+    },
+    {
+      "image": "rtpf",
+      "name": "Neo_driver_owner_binding",
+      "offset": "0x3091c",
+      "hex": "b160"
+    },
+    {
+      "image": "rtpf",
+      "name": "Neo_vtable_final_binding",
+      "offset": "0x30954",
+      "hex": "0b4808303060"
+    },
+    {
+      "image": "rkof",
+      "name": "normal_forwarder_input_and_translation",
+      "offset": "0xe95ba",
+      "hex": "707f1cb929fa00f1c90740d00138c0b205289abfa5490c5c002405ad2846e8f086fc327f28462146acf73dfe"
+    },
+    {
+      "image": "rkof",
+      "name": "AACP_bud_adapter",
+      "offset": "0x96260",
+      "hex": "0223022a08bf01231a46e4f7dbbc"
+    },
+    {
+      "image": "rkof",
+      "name": "AACP_opcode19_then_event_then_bud",
+      "offset": "0x7ac6e",
+      "hex": "3046192151f1ebff30464946f4f7acf830464146f4f7a8f8"
+    },
+    {
+      "image": "rkof",
+      "name": "swipe_forwarder_uses_same_table",
+      "offset": "0x16bb4e",
+      "hex": "707f324616460138c0b205289abf9f49095c0021127f0ca82af77bfb"
+    }
+  ],
+  "pointer_checks": [
+    {
+      "image": "rtpf",
+      "name": "single_function_name",
+      "offset": "0x28d70",
+      "value": "0x368c9"
+    },
+    {
+      "image": "rtpf",
+      "name": "triple_function_name",
+      "offset": "0x28d80",
+      "value": "0x36901"
+    },
+    {
+      "image": "rtpf",
+      "name": "double_function_name",
+      "offset": "0x28d88",
+      "value": "0x368e5"
+    },
+    {
+      "image": "rtpf",
+      "name": "Neo_vtable_init_literal",
+      "offset": "0x30984",
+      "value": "0x33824"
+    },
+    {
+      "image": "rtpf",
+      "name": "Neo_input_frame_consumer",
+      "offset": "0x3383c",
+      "value": "0x26695"
+    },
+    {
+      "image": "rtpf",
+      "name": "Neo_report_serializer",
+      "offset": "0x33858",
+      "value": "0x26ca5"
+    },
+    {
+      "image": "rtpf",
+      "name": "Neo_driver_vtable_init_literal",
+      "offset": "0x30974",
+      "value": "0x338bc"
+    },
+    {
+      "image": "rtpf",
+      "name": "Neo_driver_clock_method",
+      "offset": "0x338c8",
+      "value": "0x27aa9"
+    },
+    {
+      "image": "rtpf",
+      "name": "Neo_driver_clock_object_literal",
+      "offset": "0x27ab0",
+      "value": "0x20a00700"
+    },
+    {
+      "image": "rtpf",
+      "name": "clock_object_initialized_vtable",
+      "offset": "0x38700",
+      "value": "0x33df8"
+    },
+    {
+      "image": "rtpf",
+      "name": "clock_virtual_read_method",
+      "offset": "0x33e04",
+      "value": "0xf201"
+    },
+    {
+      "image": "rkof",
+      "name": "normal_forwarder_table_literal",
+      "offset": "0xe9864",
+      "value": "0x24266c"
+    },
+    {
+      "image": "rkof",
+      "name": "swipe_forwarder_table_literal",
+      "offset": "0x16bddc",
+      "value": "0x24266c"
+    }
+  ],
+  "report01_kind0_dispatch_target": "0x26cd6",
+  "internal_codes_1_to_6_to_AACP19_table": [
+    5,
+    6,
+    8,
+    7,
+    3,
+    4
+  ],
+  "new_classifier_names": {
+    "2": {
+      "name": "Double click",
+      "provenance": "named 9B47 RTPF completion path",
+      "live_capture_in_this_pass": false
+    },
+    "4": {
+      "name": "Triple click",
+      "provenance": "named 9B47 RTPF completion path",
+      "live_capture_in_this_pass": false
+    }
+  },
+  "report01_layout_from_serializer": {
+    "0": "report ID 01",
+    "1": "previous counter byte; engine counter then increments",
+    "2..9": "paired u32 result of driver clock read at dispatch",
+    "10": "input result edge byte",
+    "11": "input result classifier byte",
+    "12..19": "paired u32 words copied unchanged from current Mando input frame",
+    "length": 20
+  },
+  "frame_word_copy_path": [
+    "Mando source +5/+9 -> adapted frame +0/+4 at 0x25e16/0x25e1e",
+    "frame +0/+4 -> Neo engine +0x30/+0x34 at 0x266a2..0x266b6",
+    "engine +0x30/+0x34 -> result +3/+7 at 0x26704..0x26716",
+    "result +3/+7 -> report +12/+16 at 0x26ce4..0x26cf4"
+  ],
+  "limits": [
+    "No live device operations or new captures.",
+    "No new proof of wear-state restoration or off-ear AACP delivery.",
+    "Code names 2/4 are firmware-derived; earlier raw captures did not contain them.",
+    "No physical unit, shared epoch, clock synchronization, clock continuity or latency interpretation is proved for the paired frame words.",
+    "The RKOF table is a conditional forwarder conversion, not an unconditional host-delivery guarantee."
+  ]
+}

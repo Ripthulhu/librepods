@@ -1,21 +1,29 @@
 # AirPods Pro 3 / 9B47 protocol research
 
 This reference records the firmware and host analysis, standalone Android Probe
-experiments, and marked AirPods Pro 3 captures completed through **9 December
-2026**. It describes the evidence needed to implement and investigate these
+experiments, and marked AirPods Pro 3 captures, with firmware corrections
+through **11 December 2026**. It describes the evidence needed to implement and investigate these
 protocols. Probe behavior is separate from LibrePods runtime support: adding this
 documentation does not add a raw-stem feature to the LibrePods application.
+
+Start with the [11 December correction pass](protocol-corrections.md) for the
+receiver target's width/range, mode-dependent audio telemetry, newly named Neo
+classifiers and the distinction between host control names and local setters.
+Earlier app audits remain tied to their stated commits; the current
+[Android protocol contract](../../android/PROTOCOL.md) records implemented
+camera actions, custom stem controls and charging behavior.
 
 ## Reading guide
 
 | Reference | Contents |
 | --- | --- |
+| [11 December corrections](protocol-corrections.md) | Rechecked control ingress/validation, local dispatch coverage, mode-dependent MTIC fields and completed Neo field provenance |
 | [Stem input](stem-input.md) | Classified gestures versus numeric telemetry, control-channel experiments, exact provider binding, feature GET/SET sequence, report layouts, signed fields and cleanup |
 | [Capture findings](capture-findings.md) | Progress from service discovery to raw delivery, both physical stems in separate sessions, swipe direction, marker corrections, duplicate routes, analytics and validation boundaries |
 | [IED and diagnostics](ied-diagnostics.md) | Automatic wear-state events, D9 reads, E9/EA collection, report 0x0d, retained/empty statistics, state-dependent source policy, diagnostic hints and driver rings |
 | [Off-ear controls](off-ear-controls.md) | Continued tabletop telemetry, separate Neo recognition/rate controls, IED injection and motion-output boundaries, unresolved restoration, and the implemented Android no-playback control gate |
 | [Audio runtime](audio-runtime.md) | Source-clock correction and reset scopes, decoder statistics lifecycle and histogram meanings, microphone batching, and internal controller read semantics |
-| [Audio telemetry transport](audio-transport.md) | Installed MTIC audio-quality exporter, exact histogram layout, iOS UARP/AACP bridge, captured asset transfers, peer eligibility, and separate legacy/controller diagnostics |
+| [Audio telemetry transport](audio-transport.md) | Installed MTIC audio-quality exporter, mode-dependent layout, iOS UARP/AACP bridge, captured asset transfers, peer eligibility, and separate legacy/controller diagnostics |
 | [Audio telemetry enablement](audio-enablement.md) | Device ID SDP gate, stream-teardown snapshot trigger, state-dependent MTIC solicitation, and the existing app's unknown-record discard boundary |
 | [Host features](host-features.md) | Camera capability and unresolved activation, Intel/ARM host findings, raw-gesture API behavior, audio-route distinctions and pinned binary evidence |
 | [Implementation opportunities](implementation-opportunities.md) | Pinned app baseline, selective gesture ownership and native-action suppression, camera integration, charging reasons, temporary charging-window research and logical-service closure |
@@ -39,6 +47,8 @@ must not be silently replaced with the separate stem layouts documented here.
 | Touch, squeeze, hold and swipe telemetry works on both stems separately | Right-responsive A3063 / location 1 session, then left-responsive A3064 / location 2 session; physical side is grounded in marked actions |
 | Swipe trajectory orientation agrees across the two stems | All six right and 21 left classified swipes agree; the scale is an uncalibrated internal value, not distance |
 | Native Neo and neorelay are duplicate delivery routes in these captures | Byte-equivalent report payloads after their ID byte; two services do not establish two simultaneous physical streams |
+| Internal Neo codes 2 and 4 have firmware-derived names | Named RTPF completion paths establish DoubleClick and TripleClick; the raw captures still lack those values. RKOF maps them to AACP events 6 and 7 |
+| Neo report 01 carries separately sourced header and input-frame words | Bytes 2–9 come from the dispatch clock; bytes 12–19 preserve the input-frame pair. A shared timebase or latency calculation is not established |
 | Processed force and baseline are signed 16-bit fields | Firmware producers, sign-extending loads, serializers and literal capture bytes |
 | Analytics carries event-associated diagnostics | All 39 reports correlate with the active provider's classifications across both sessions; hold analytics arrives with release |
 | IED state is available through both passive events and a manual query | Probe 0.1.8 native events and D9 replies agree with user-reported in-ear and tabletop configurations; detailed state and hint are separate fields |
@@ -48,15 +58,17 @@ must not be silently replaced with the separate stem layouts documented here.
 | Neo rate and classified-output activation are separate | C0 gates automatic updates and DE=2 enables recognition/output; D0=4 alone only changes scan policy. C0 clear has no immediate natural-state resync; no off-ear override was sent or implemented |
 | Driver feature 83 exposes internal communication rings | Two complete native snapshots match firmware capacity initializers; these are non-atomic processor diagnostics, not audio-latency or RF counters |
 | A2DP target changes feed a stateful source-clock controller | The traced PI calculation retains its integral across target changes; this is firmware behaviour, not a new stability defect or measured convergence time |
+| Receiver target validation reads a 16-bit value | Control `0x0b` permits 15–1000 inclusive before its setter; zero does not request a default in this path. This is not a measured physical latency range |
 | Decoder statistics have a local graph reset boundary | Notification 5 maps to `prme → runn`; the PLC histogram's final bin can count zero attempts as well as runs of eight or more. This is not a mapping of every AVDTP resume |
 | One native AMP microphone construction batches four encoded units | Four 7.5 ms units represent 30 ms of source audio; the packetizer preserves partial batches. This is not measured end-to-end delay or the downlink buffer target |
-| Decoder histograms have a native MTIC export route | Installed 9B47 provider submits event `0x00110001` with a 451-byte payload; four PLC/GAP bins have exact offsets. iOS bridges UARP over AACP `0x4f`; 18 captured Mac MTIC transfers contain other event types, not this audio row |
+| Decoder histograms have a mode-dependent MTIC export route | Installed 9B47 provider submits event `0x00110001` with a 451-byte payload; the `dwn0` branch supplies PLC/GAP histograms, but collector modes 4/5 populate shared positions differently. No native audio row has been captured |
 | Audio-provider eligibility has a remote SDP input | Device ID source/vendor fields reach the Apple-pattern gate; the existing identity setting supplies an accepted pair, but initialized/cached positives and multipoint ownership prevent a universal prerequisite claim |
 | The audio-quality snapshot has a stream-teardown trigger | The ordinary A2DP/HFP stop lifecycle collects before completion and reaches the exporter; a UI pause and every eventual record's freshness remain unproved |
 | MTIC requests and app retention are separate requirements | Solicitation reconsiders queued metrics in an applicable state; the current battery reader can complete an unknown asset while discarding its audio content |
 | Internal controller statistics have consuming read semantics | ACIB's `0xfe09` returns 74 data bytes then clears 108 state bytes; `0xfe0b` returns a 244-byte ring snapshot and updates pending-count accounting. A compiled AACP tunnel is traced, but its production-related gate and retail acceptance remain unobserved |
-| Camera capability was already advertised | Width-aware capabilities parsing plus named host consumer; activation and Android camera operation remain unresolved |
+| Camera capability was already advertised | Width-aware capabilities parsing plus named Apple host consumer; that host activation trace remains incomplete. Current Android camera actions are documented separately in the app contract |
 | Classified delegation bypasses a native action dispatcher | Six mask bits, per-peer storage, media/call dispatch bypass and single-press takeover's secondary multi-click suppression; separate swipe and context paths prevent a universal side-effect claim |
+| A host control name is not proof of a local setter | The 9B47 callback directly returns for catalog IDs `0x1e/27/38/3f/40/41`; `0x42` returns through a common gate. This is not a whole-device absence claim |
 | Battery statuses 5 and 6 have separate policy meanings | Pinned host names DEOC and OBC; status-6 support and distinct labels were implemented in pixel220. Status 0 retains a failure-context ambiguity |
 | Opcode 0x59 has a persistent Unix-seconds window | Apple inner writer and 0x1B clock are resolved; an active window plus an empty OBC token produces a 100% target in bounded actual-instruction replay while retaining the normal preference. Physical charging remains untested |
 | Temporary full charge involves two policies | Exact 9B47 OBC accepts prefix `01` and an unsigned millisecond duration through selector `0x20000`; zero clears its current prediction. The DEOC exception expires by time, not a proven single-charge lifecycle |
@@ -117,14 +129,17 @@ code namespaces or count duplicate service routes as extra physical actions.
   handover within one capture.
 - Physical units, calibration and absolute meaning of the touch trajectory;
   applicability to other firmware versions and models.
-- The unobserved internal gesture codes and remaining analytics fields.
-- The complete camera activation/ownership sequence and a demonstrated Android
-  camera action. Advertising a capability is not activation.
+- Live raw observations of the now firmware-named double/triple classifier
+  values and interpretation of remaining analytics fields and source-frame words.
+- The complete Apple-specific camera activation/ownership sequence. LibrePods'
+  implemented Android camera action is a separate host integration; advertising
+  the Apple capability does not establish that sequence.
 - A distinct Apple-silicon host profile. The retained Intel profile and available
   ARM code do not establish one by themselves.
 - A live native MTIC audio-quality record on the user's stream, including actual
   SDP identity, the mapping of phone actions to stream teardown and shared-cache
-  freshness; retail availability of the separate gated controller tunnel. Keep
+  freshness, plus a proved collection-mode discriminator before assigning
+  histogram meanings; retail availability of the separate gated controller tunnel. Keep
   their distinct reset and consuming read boundaries.
 - Standard LE Audio/LC3 or Vision ULLA interoperability with a non-Apple host;
   static Apple-host code is not an end-to-end implementation.
@@ -146,7 +161,6 @@ work needed to observe those records.
 No new audio capture or APK build is implied by those findings.
 
 The [implementation follow-up](implementation-opportunities.md) compares these
-protocols with the current app, ranks useful additions and records four new
-source-backed evidence groups. It includes a concrete receive-path gap for
-logical service closure and the shared gesture ownership needed for a camera
-feature.
+protocols with its pinned app baseline and records four source-backed evidence
+groups. Its original implementation gaps are historical; consult the current
+[Android contract](../../android/PROTOCOL.md) for application behavior.

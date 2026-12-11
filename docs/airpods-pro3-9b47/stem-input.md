@@ -320,7 +320,15 @@ Counters and device time belong to the sensor stream; WX sequence and host recei
 | 2 | 8 | Device timestamp ticks |
 | 10 | 1 | Raw edge code |
 | 11 | 1 | Raw internal classifier code |
-| 12 | 8 | Preserve raw; no further meaning assigned by this reference |
+| 12 | 8 | Raw little-endian `source_frame_word`: the current input frame's paired source words, copied unchanged |
+
+The final eight bytes are separate from the header clock at bytes 2–9. The
+firmware copies Mando message words `+5/+9` into the input frame, retains them
+at Neo engine `+0x30/+0x34`, and serializes that pair at report bytes 12/16.
+The header pair is obtained through a clock read when dispatching the report.
+This establishes two sources, not a physical sample timestamp or a usable
+latency difference: units, common epoch, synchronization and reconnect
+continuity of the source-frame word remain unverified.[^stem-completion]
 
 | Edge code | Classifier condition | Decoded category |
 |---:|---|---|
@@ -329,16 +337,30 @@ Counters and device time belong to the sensor stream; WX sequence and host recei
 | 0 | Nonzero | Classified gesture, not a physical edge |
 | Other, or 0 with classifier 0 | — | Unknown; preserve both bytes |
 
-The following internal names are supported by marked raw captures and corresponding AACP 0x19 events. They are **observed correlations**, not a complete firmware enum:
+The internal classifier namespace has the following 9B47 mappings. Four names
+have marked raw-capture correlations. Double and triple click are now named by
+the firmware's classifier completion paths; they were absent from those raw
+captures and have not received new live validation.[^raw14][^raw15][^stem-completion]
 
-| Internal code | Observed name | AACP 0x19 counterpart |
-|---:|---|---:|
-| 1 | Single press | 05 |
-| 3 | Press and hold | 08 |
-| 5 | Swipe up | 03 |
-| 6 | Swipe down | 04 |
+| Internal code | Name | AACP 0x19 conversion | Evidence for name |
+|---:|---|---:|---|
+| 1 | Single press | 05 | Marked capture; named firmware path |
+| 2 | Double press | 06 | Named firmware `DoubleClick` completion path |
+| 3 | Press and hold | 08 | Marked capture |
+| 4 | Triple press | 07 | Named firmware `TripleClick` completion path |
+| 5 | Swipe up | 03 | Marked capture |
+| 6 | Swipe down | 04 | Marked capture |
 
-Do not fill in presumed double/triple meanings for internal codes 2 or 4: neither appeared in the two raw captures. Do not label every D1 record “squeeze”; swipes can produce an edge-0 classification with no down/up pair. Probe 0.1.5 retains `edge` and `gesture_internal`, adds `event_kind`, and records gesture-name provenance as `observed_marker_correlation_9B47`.[^raw14][^raw15]
+RTPF's double/triple completion paths write 2/4 into the same classifier byte
+that becomes report byte 11. RKOF's shared conditional forwarding table maps
+internal values 1–6 to `05 06 08 07 03 04`; this conversion is distinct from
+unconditional host delivery. Preserve firmware-derived name provenance for
+codes 2 and 4 and retain unknown future values as raw bytes.[^stem-completion]
+
+Do not label every D1 record “squeeze”; swipes can produce an edge-0
+classification with no down/up pair. Probe 0.1.5 retains `edge` and
+`gesture_internal`, adds `event_kind`, and records its capture-derived
+gesture-name provenance as `observed_marker_correlation_9B47`.[^raw14][^raw15]
 
 ### Force: Neo 02 / relay D2
 
@@ -481,3 +503,12 @@ The filenames below identify the original research artifacts and private input a
 [^raw15]: `AirPodsProbe-20261208-190311-36e18445-d70be9f4.zip`, SHA-256 `d9356bbb031ac1b28e257194d80de7071ee1db06a7aca6e6b751e3795b5c5a6b`. `probe015-decoder-audit/FINDINGS.md`, `decoder-audit.json`, `audit_decoder.py`, `extract_sensor_layout.py`, `firmware/sensor-layout-evidence.json`, plus the marked-side results summarized in [capture findings](capture-findings.md). All 70,204 decoded inputs match their literal payloads. Stop is record 126084; the 25 unmatched literal inputs are in packets 126098–126107, all logged after Stop. The final input receipt is 284.026296363 seconds. The 45 classifier/edge records per route use only raw code pairs `(1,0)`, `(2,0)`, `(0,1)`, `(0,3)`, `(0,5)`, `(0,6)`.
 
 [^probe]: AirPods Probe 0.1.5 `ProbeProtocol.java`, SHA-256 `601b521d900d6cd6376a4bab4f8ff4d5b923188cc720005ceffdefcf1602ca83`. Its `RawRead`, `afterGet`, `featureReply`, provider-generation checks and `stopRaw` define the guarded sequence described here. These are implementation decisions, not newly inferred wire fields. The portable extractor scripts are offline research tools and are not substitutes for this live connection/state-management contract.
+
+[^stem-completion]: Same pinned 9B47 RTPF/RKOF images as [^rtpf]/[^wx].
+    [Stem completion and source-word evidence](evidence/protocol-audit-20261211/stem/FINDINGS.md),
+    `verify_stem_completion.py`, `verified/verification.json` and
+    `verified/bounded-proof.txt`. Named completion paths RTPF `0x28ad4/0x28af6`,
+    classifier store `0x2ee1a`, output `0x293ea–0x293f6`; RKOF conversion table
+    `0x24266c` and normal forwarder `0xe95ba–0xe95e2`; frame-word chain RTPF
+    `0x25e16–0x25e26`, `0x266a2–0x266b6`, `0x26704–0x26716`,
+    `0x26ce4–0x26cf4`, separate dispatch clock read `0x26cb8`.

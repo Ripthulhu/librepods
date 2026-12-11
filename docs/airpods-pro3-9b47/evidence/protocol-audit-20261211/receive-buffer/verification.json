@@ -1,0 +1,133 @@
+{
+  "all_passed": true,
+  "source_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "bounded_regions": 28,
+  "byte_anchors": 12,
+  "direct_branches": 49,
+  "literal_words": 72,
+  "aacp_opcode": "0x0009",
+  "opcode_dispatch_target": "0x79bfc",
+  "parser_body_lengths": [
+    4,
+    7
+  ],
+  "parser_body_lengths_include": "2-byte opcode, 1-byte control ID, then 1 or 4 value bytes",
+  "control_id": "0x0b",
+  "dispatch_target": "0x9691a",
+  "local_value_width_bits": 16,
+  "inclusive_validation_minimum": 15,
+  "inclusive_validation_maximum": 1000,
+  "halfword_values_checked": 65536,
+  "halfword_values_reaching_setter": 986,
+  "examples": [
+    {
+      "requested_u16": 0,
+      "canonical_value_bytes": "00 00 00 00",
+      "reaches_target_setter": false
+    },
+    {
+      "requested_u16": 14,
+      "canonical_value_bytes": "0e 00 00 00",
+      "reaches_target_setter": false
+    },
+    {
+      "requested_u16": 15,
+      "canonical_value_bytes": "0f 00 00 00",
+      "reaches_target_setter": true
+    },
+    {
+      "requested_u16": 150,
+      "canonical_value_bytes": "96 00 00 00",
+      "reaches_target_setter": true
+    },
+    {
+      "requested_u16": 255,
+      "canonical_value_bytes": "ff 00 00 00",
+      "reaches_target_setter": true
+    },
+    {
+      "requested_u16": 256,
+      "canonical_value_bytes": "00 01 00 00",
+      "reaches_target_setter": true
+    },
+    {
+      "requested_u16": 1000,
+      "canonical_value_bytes": "e8 03 00 00",
+      "reaches_target_setter": true
+    },
+    {
+      "requested_u16": 1001,
+      "canonical_value_bytes": "e9 03 00 00",
+      "reaches_target_setter": false
+    },
+    {
+      "requested_u16": 65535,
+      "canonical_value_bytes": "ff ff 00 00",
+      "reaches_target_setter": false
+    }
+  ],
+  "parser_model_examples": [
+    {
+      "body_hex": "09 00 0b 0f",
+      "body_bytes": 4,
+      "result": {
+        "control_id": 11,
+        "normalized_u32": 15,
+        "target_u16": 15,
+        "reaches_target_setter": true
+      }
+    },
+    {
+      "body_hex": "09 00 0b 0f 00 00 00",
+      "body_bytes": 7,
+      "result": {
+        "control_id": 11,
+        "normalized_u32": 15,
+        "target_u16": 15,
+        "reaches_target_setter": true
+      }
+    },
+    {
+      "body_hex": "09 00 0b 00 01 00 00",
+      "body_bytes": 7,
+      "result": {
+        "control_id": 11,
+        "normalized_u32": 256,
+        "target_u16": 256,
+        "reaches_target_setter": true
+      }
+    },
+    {
+      "body_hex": "09 00 0b e8 03 00 00",
+      "body_bytes": 7,
+      "result": {
+        "control_id": 11,
+        "normalized_u32": 1000,
+        "target_u16": 1000,
+        "reaches_target_setter": true
+      }
+    },
+    {
+      "body_hex": "09 00 0b e8 03",
+      "body_bytes": 5,
+      "result": null
+    },
+    {
+      "body_hex": "09 00 0b 0f 00 ff ff",
+      "body_bytes": 7,
+      "result": {
+        "control_id": 11,
+        "normalized_u32": 4294901775,
+        "target_u16": 15,
+        "reaches_target_setter": true
+      }
+    }
+  ],
+  "firmware_executed": false,
+  "device_requests": 0,
+  "limitations": [
+    "Source-derived local branch model only.",
+    "Does not establish wire acknowledgement behavior or successful property storage.",
+    "Does not measure playback latency or controller stability."
+  ]
+}

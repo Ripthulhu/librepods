@@ -4,6 +4,7 @@ This directory contains a compact, redacted reference for the [capture findings]
 
 | File | Purpose |
 |---|---|
+| [11 December protocol audit](protocol-audit-20261211/README.md) | Receiver width/range and canonical ingress, local control-dispatch coverage, mode-dependent MTIC counter meaning, named Neo double/triple classifiers and input-frame words; bounded proofs and controlled replay. |
 | [capture-summary.json](capture-summary.json) | Eight capture identities and their evidence boundaries; firmware hashes; the twenty-service catalog; separate app-decoded/literal counts; duplicate-route pairs; trace provenance. |
 | [analytics-correlations.json](analytics-correlations.json) | All 39 ordered analytics/D1/ordinary-event associations across R014 and L015, with payload hashes, log references, observed words, and hold-release correspondence. |
 | [host-source-summary.json](host-source-summary.json) | Allowlisted host/firmware image hashes, bounded offsets, claim levels, and limits supporting [host-features.md](../host-features.md). |
@@ -24,8 +25,9 @@ findings with four separate proof bundles: [receiver](audio/receiver/FINDINGS.md
 [microphone](audio/microphone/FINDINGS.md), and
 [controller](audio/controller/FINDINGS.md). Their arithmetic examples are
 source-derived models, not new hardware captures or whole-firmware execution.
-The [transport follow-up](../audio-transport.md) establishes the installed DSP
-histogram exporter and Apple host transport; the particular audio-quality row
+The [transport follow-up](../audio-transport.md), qualified by the
+[collector-mode correction](protocol-audit-20261211/mtic/FINDINGS.md), establishes
+the installed DSP histogram exporter and Apple host transport; the particular audio-quality row
 remains absent from the capture. The separate controller tunnel is compiled
 but is not a demonstrated retail-phone API.
 The [enablement follow-up](../audio-enablement.md) narrows the provider and

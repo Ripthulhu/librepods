@@ -1,0 +1,727 @@
+{
+  "source": {
+    "image": "rkof.bin",
+    "bytes": 2546848,
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+  },
+  "regions": [
+    {
+      "label": "control dispatch and index bounds",
+      "start": "0x9640c",
+      "end_exclusive": "0x9643c",
+      "sha256": "19c5d9bddf6ea07ee4fb7ac476bd3600593d9647f895598105feeb672ee667fa"
+    },
+    {
+      "label": "ReceiveBuffer 16-bit read and inclusive range check",
+      "start": "0x9691a",
+      "end_exclusive": "0x96932",
+      "sha256": "abd9eb83a6d17d31d50b1446091015eb05551507e4282daa569f253aae1f8355"
+    },
+    {
+      "label": "valid target passes unchanged to property setter",
+      "start": "0x96e74",
+      "end_exclusive": "0x96e8a",
+      "sha256": "be39bf669305bd4cb407d030a06a80a57caa83d86df16ce2625988b8e468ee8f"
+    },
+    {
+      "label": "conditional target category update",
+      "start": "0x96e8a",
+      "end_exclusive": "0x96ec0",
+      "sha256": "583dc179b7c7cad0035478c7f7bd3928b9599e09973b431960c56f0328b664e4"
+    },
+    {
+      "label": "target property read-modify-write",
+      "start": "0xa2cc0",
+      "end_exclusive": "0xa2cf8",
+      "sha256": "9ff616e6a4b8a19cbe7b83387252d628b90c6222ea5fff3adfa8dbd3eebe7181"
+    },
+    {
+      "label": "property read helper",
+      "start": "0x1c9b60",
+      "end_exclusive": "0x1c9b6a",
+      "sha256": "72917c34307e6a29ce72731a2cf93dc2957fcc6668c134bb2d66293760b384d8"
+    },
+    {
+      "label": "property write helper",
+      "start": "0x1cbcea",
+      "end_exclusive": "0x1cbcf2",
+      "sha256": "64fcfceaeb80a323d3c0a3ce75706ae5363ae68df201a098415bb0f4acaca6ed"
+    },
+    {
+      "label": "internal target propagation payload",
+      "start": "0x97068",
+      "end_exclusive": "0x97098",
+      "sha256": "4abe31eb2a5ce4f990daa20939190a2b9396f0bf3cedbb30b27074fe688fad33"
+    },
+    {
+      "label": "invalid and normal common tail",
+      "start": "0x97042",
+      "end_exclusive": "0x97068",
+      "sha256": "f14776524f0e7a4fed12d4c92c6fe6837bbfe367151fe2d28a3a779f931e0087"
+    },
+    {
+      "label": "incoming opcode reader setup",
+      "start": "0x79228",
+      "end_exclusive": "0x79270",
+      "sha256": "55157ce3b84bb444140b39a24acac238d230083f582bbe73ef63972fe33f933f"
+    },
+    {
+      "label": "incoming opcode table dispatch",
+      "start": "0x792a8",
+      "end_exclusive": "0x792c2",
+      "sha256": "6249cd6a369813c5e94d8853830976d3016c0748662f62e5524f413ad2668caf"
+    },
+    {
+      "label": "control opcode reads ID and chooses one or four value bytes",
+      "start": "0x79bfc",
+      "end_exclusive": "0x79c28",
+      "sha256": "26e6afea1b026e699ede0ea5cbc86fd08d89ca6118c61a87636ba620accbeeba"
+    },
+    {
+      "label": "control value callback invocation",
+      "start": "0x7a044",
+      "end_exclusive": "0x7a066",
+      "sha256": "05509c167509e435d6440068f56b4365d8a86f95604b0de2bde79273db60b6cb"
+    },
+    {
+      "label": "callback argument helper preserves 32-bit value",
+      "start": "0x1d2394",
+      "end_exclusive": "0x1d239c",
+      "sha256": "3a92a613448a07cdb8d629ff29c95253ece5cc154407ee232fb33e501721df7e"
+    },
+    {
+      "label": "one-byte unsigned reader",
+      "start": "0x3ccea",
+      "end_exclusive": "0x3cd02",
+      "sha256": "d9d2ab642d953ee486898929ec394adef6036a10dd5a8f00d8416a79242d12a9"
+    },
+    {
+      "label": "four-byte little-endian reader",
+      "start": "0x3cd3c",
+      "end_exclusive": "0x3cd50",
+      "sha256": "15a4824e059b20e7d29d12f57e52fa332e3a96e794407364d4a47c944759a5d6"
+    },
+    {
+      "label": "byte-copy direct buffer path",
+      "start": "0x3cc94",
+      "end_exclusive": "0x3cca8",
+      "sha256": "9a06a6d721b36f4bb4cd34bb7e9a9a001107ee7ea224d37ae2d692bb585f2904"
+    },
+    {
+      "label": "byte-copy destination helper",
+      "start": "0x1d106a",
+      "end_exclusive": "0x1d1070",
+      "sha256": "7b456756d38bcb780af7db5311447b32428ff4d0ef580ac9dc477a7b1ebc8ab2"
+    },
+    {
+      "label": "reader setup helper supplies incoming body length",
+      "start": "0x1d1edc",
+      "end_exclusive": "0x1d1ee2",
+      "sha256": "41d67296fae3df352dfe71a7a73dcf12f5a40c6b7ba7c34b2fd6908f8bb420f0"
+    },
+    {
+      "label": "opcode halfword reader helper",
+      "start": "0x1cf19c",
+      "end_exclusive": "0x1cf1a2",
+      "sha256": "72b8aeb311a8843aaf6aaefa242ae76ee6b4b9fdee0cc5651cbb8315166fe004"
+    },
+    {
+      "label": "global callback-table pointer installation",
+      "start": "0x99b14",
+      "end_exclusive": "0x99b32",
+      "sha256": "e9eb7ba51dce40266f8fada9aeef478608f96bd6a69f92a00567822cea09814f"
+    },
+    {
+      "label": "callback table initialization",
+      "start": "0xe29c0",
+      "end_exclusive": "0xe2b08",
+      "sha256": "0a6530ae6ba0ead073e779333fabf527098782793676f43ddfed0eebf885bdb3"
+    },
+    {
+      "label": "normalized control record scheduling",
+      "start": "0xe2d4c",
+      "end_exclusive": "0xe2d7a",
+      "sha256": "a99f72f9957992c3c0d193089cd6b460bdd41b10779cbafeefd36a5849977c22"
+    },
+    {
+      "label": "normalized context field helper",
+      "start": "0x1d079c",
+      "end_exclusive": "0x1d07a4",
+      "sha256": "c911721f4ab114e5e6db5324d887627e92fa815933c240432435feb980325f0e"
+    },
+    {
+      "label": "deferred queue wrapper",
+      "start": "0x9d910",
+      "end_exclusive": "0x9d91a",
+      "sha256": "e073fbf1381aadb29f641cc0e0701ee462134e629d5f48df75d8d050c4933ac6"
+    },
+    {
+      "label": "deferred control record copy",
+      "start": "0xd8944",
+      "end_exclusive": "0xd8980",
+      "sha256": "d5b8d4edf2b1b1de0d70b56b18b5ef09e6711c3544209daa3c7c1ce9e34a76af"
+    },
+    {
+      "label": "deferred-copy length helper",
+      "start": "0x1cef8a",
+      "end_exclusive": "0x1cef90",
+      "sha256": "f8acb0964a26f858004d024b75d1eb9a25804b67f71da05633a80c0f4e97534a"
+    },
+    {
+      "label": "deferred-copy register helper",
+      "start": "0x1cf8d2",
+      "end_exclusive": "0x1cf8da",
+      "sha256": "a3253b12037723c3844036306f150561158a15d58555d9c9415f686cf299deb9"
+    }
+  ],
+  "anchors": [
+    {
+      "label": "dispatch ID-minus-one and TBH",
+      "offset": "0x9642e",
+      "bytes": "a079411e412900f20c86dfe811f0"
+    },
+    {
+      "label": "control0B table slot10",
+      "offset": "0x96450",
+      "bytes": "6f02"
+    },
+    {
+      "label": "halfword read and unsigned validation",
+      "offset": "0x9691a",
+      "bytes": "a689b0460f2e03d3b6f57a7f40f2a582814837f166f989e3"
+    },
+    {
+      "label": "valid setter call",
+      "offset": "0x96e74",
+      "bytes": "204641460bf022ff"
+    },
+    {
+      "label": "property compare and halfword write",
+      "offset": "0xa2ce0",
+      "bytes": "bdf80810a94205d0adf8085001aa204628f1fbff"
+    },
+    {
+      "label": "internal six-byte payload target halfword",
+      "offset": "0x9707e",
+      "bytes": "adf80c50adf80a80adf8089002a9184b3520062298f7e9fe"
+    },
+    {
+      "label": "opcode9 table slot8",
+      "offset": "0x792d2",
+      "bytes": "9d04"
+    },
+    {
+      "label": "control opcode length branches",
+      "offset": "0x79bfc",
+      "bytes": "4ba8c3f774f80446b8f1040f00f01c820698b8f1070f40f0f8820068006a00283ff4baac4ba8c3f78bf816e2"
+    },
+    {
+      "label": "one-byte read result zero extends",
+      "offset": "0x3ccee",
+      "bytes": "0021012207f8011c791efff78fff17f8010c8cbd"
+    },
+    {
+      "label": "four-byte value reader no byte swap",
+      "offset": "0x3cd40",
+      "bytes": "00210422019101a9fff767ff01988cbd"
+    },
+    {
+      "label": "value argument retained",
+      "offset": "0x1d2394",
+      "bytes": "0246069800687047"
+    },
+    {
+      "label": "normalized control ID and value writes",
+      "offset": "0xe2d52",
+      "bytes": "8df80a108188006800230593cde903328df80b30"
+    }
+  ],
+  "direct_branches": [
+    {
+      "offset": "0x96e78",
+      "target": "0xa2cc0"
+    },
+    {
+      "offset": "0xa2cf0",
+      "target": "0x1cbcea"
+    },
+    {
+      "offset": "0xa2cd6",
+      "target": "0x1c9b60"
+    },
+    {
+      "offset": "0x9642a",
+      "target": "0xdf86c"
+    },
+    {
+      "offset": "0x9692c",
+      "target": "0x1cdbfc"
+    },
+    {
+      "offset": "0x96e86",
+      "target": "0x1cc52c"
+    },
+    {
+      "offset": "0x96e94",
+      "target": "0x8f234"
+    },
+    {
+      "offset": "0x96e9c",
+      "target": "0x1cd462"
+    },
+    {
+      "offset": "0x96ebc",
+      "target": "0x980e4"
+    },
+    {
+      "offset": "0xa2cd0",
+      "target": "0x1c9454"
+    },
+    {
+      "offset": "0xa2cf4",
+      "target": "0x1c9d22"
+    },
+    {
+      "offset": "0x1c9b66",
+      "target": "0xa2204"
+    },
+    {
+      "offset": "0x1cbcee",
+      "target": "0xa2b24"
+    },
+    {
+      "offset": "0x9707a",
+      "target": "0x3c614"
+    },
+    {
+      "offset": "0x97092",
+      "target": "0x2fe68"
+    },
+    {
+      "offset": "0x97042",
+      "target": "0x41990"
+    },
+    {
+      "offset": "0x97048",
+      "target": "0xaafbc"
+    },
+    {
+      "offset": "0x97052",
+      "target": "0x1cc8d4"
+    },
+    {
+      "offset": "0x97064",
+      "target": "0x78b68"
+    },
+    {
+      "offset": "0x79238",
+      "target": "0x7a268"
+    },
+    {
+      "offset": "0x7925a",
+      "target": "0x1cd6dc"
+    },
+    {
+      "offset": "0x7925e",
+      "target": "0x1cca6a"
+    },
+    {
+      "offset": "0x79266",
+      "target": "0x1d1edc"
+    },
+    {
+      "offset": "0x7926a",
+      "target": "0x1cf19c"
+    },
+    {
+      "offset": "0x792ac",
+      "target": "0x1bd2c0"
+    },
+    {
+      "offset": "0x79bfe",
+      "target": "0x3ccea"
+    },
+    {
+      "offset": "0x79c22",
+      "target": "0x3cd3c"
+    },
+    {
+      "offset": "0x7a052",
+      "target": "0x3ccea"
+    },
+    {
+      "offset": "0x7a056",
+      "target": "0x1d2394"
+    },
+    {
+      "offset": "0x7a062",
+      "target": "0x79594"
+    },
+    {
+      "offset": "0x3ccf8",
+      "target": "0x3cc1a"
+    },
+    {
+      "offset": "0x3cd48",
+      "target": "0x3cc1a"
+    },
+    {
+      "offset": "0x3cc9a",
+      "target": "0x1d106a"
+    },
+    {
+      "offset": "0x3cca4",
+      "target": "0x1ccb38"
+    },
+    {
+      "offset": "0x1d106c",
+      "target": "0x19360"
+    },
+    {
+      "offset": "0x1d1ede",
+      "target": "0x3cb2c"
+    },
+    {
+      "offset": "0x1cf19e",
+      "target": "0x3cd02"
+    },
+    {
+      "offset": "0x99b18",
+      "target": "0xe29c0"
+    },
+    {
+      "offset": "0x99b1c",
+      "target": "0x418ac"
+    },
+    {
+      "offset": "0x99b26",
+      "target": "0x1ccbd6"
+    },
+    {
+      "offset": "0xe2d66",
+      "target": "0x1d079c"
+    },
+    {
+      "offset": "0xe2d6e",
+      "target": "0x9d910"
+    },
+    {
+      "offset": "0x9d916",
+      "target": "0xd8944"
+    },
+    {
+      "offset": "0xd8954",
+      "target": "0x1cf8d2"
+    },
+    {
+      "offset": "0xd895c",
+      "target": "0x1cccea"
+    },
+    {
+      "offset": "0xd896e",
+      "target": "0x1cef8a"
+    },
+    {
+      "offset": "0xd8974",
+      "target": "0x1cab16"
+    },
+    {
+      "offset": "0xd897c",
+      "target": "0xd8928"
+    },
+    {
+      "offset": "0x1cef8c",
+      "target": "0x19354"
+    }
+  ],
+  "literal_words": [
+    {
+      "offset": "0x79520",
+      "value": "0x2005ef6c"
+    },
+    {
+      "offset": "0x79524",
+      "value": "0x20116190"
+    },
+    {
+      "offset": "0x79528",
+      "value": "0x20001d48"
+    },
+    {
+      "offset": "0x96700",
+      "value": "0x34b5854b"
+    },
+    {
+      "offset": "0x96b30",
+      "value": "0x1548dc64"
+    },
+    {
+      "offset": "0x970c0",
+      "value": "0x3548dc65"
+    },
+    {
+      "offset": "0x970d0",
+      "value": "0x34158038"
+    },
+    {
+      "offset": "0x970ec",
+      "value": "0x200612cc"
+    },
+    {
+      "offset": "0x970f0",
+      "value": "0x2fe2d"
+    },
+    {
+      "offset": "0x99cc4",
+      "value": "0x2005ef6c"
+    },
+    {
+      "offset": "0x99cc8",
+      "value": "0x20070f44"
+    },
+    {
+      "offset": "0x9d91c",
+      "value": "0x200613a0"
+    },
+    {
+      "offset": "0xd89a0",
+      "value": "0x30018"
+    },
+    {
+      "offset": "0xe2b14",
+      "value": "0x20070f44"
+    },
+    {
+      "offset": "0xe2b18",
+      "value": "0xe3621"
+    },
+    {
+      "offset": "0xe2b1c",
+      "value": "0xe35fd"
+    },
+    {
+      "offset": "0xe2b20",
+      "value": "0xe35d5"
+    },
+    {
+      "offset": "0xe2b24",
+      "value": "0xe2941"
+    },
+    {
+      "offset": "0xe2b28",
+      "value": "0xe2981"
+    },
+    {
+      "offset": "0xe2b2c",
+      "value": "0xe35b1"
+    },
+    {
+      "offset": "0xe2b30",
+      "value": "0xe3595"
+    },
+    {
+      "offset": "0xe2b34",
+      "value": "0xe3579"
+    },
+    {
+      "offset": "0xe2b38",
+      "value": "0xe3529"
+    },
+    {
+      "offset": "0xe2b3c",
+      "value": "0xe2445"
+    },
+    {
+      "offset": "0xe2b40",
+      "value": "0xe351d"
+    },
+    {
+      "offset": "0xe2b44",
+      "value": "0xe34fd"
+    },
+    {
+      "offset": "0xe2b48",
+      "value": "0xe34d5"
+    },
+    {
+      "offset": "0xe2b4c",
+      "value": "0xe34a5"
+    },
+    {
+      "offset": "0xe2b50",
+      "value": "0xe347d"
+    },
+    {
+      "offset": "0xe2b54",
+      "value": "0xe2229"
+    },
+    {
+      "offset": "0xe2b58",
+      "value": "0xee3f5"
+    },
+    {
+      "offset": "0xe2b5c",
+      "value": "0xee3c1"
+    },
+    {
+      "offset": "0xe2b60",
+      "value": "0xe3461"
+    },
+    {
+      "offset": "0xe2b64",
+      "value": "0xe3409"
+    },
+    {
+      "offset": "0xe2b68",
+      "value": "0xe33f9"
+    },
+    {
+      "offset": "0xe2b6c",
+      "value": "0xe33e9"
+    },
+    {
+      "offset": "0xe2b70",
+      "value": "0xe33bd"
+    },
+    {
+      "offset": "0xe2b74",
+      "value": "0xe3385"
+    },
+    {
+      "offset": "0xe2b78",
+      "value": "0xe3325"
+    },
+    {
+      "offset": "0xe2b7c",
+      "value": "0xe32f5"
+    },
+    {
+      "offset": "0xe2b80",
+      "value": "0xe32c9"
+    },
+    {
+      "offset": "0xe2b84",
+      "value": "0xe329d"
+    },
+    {
+      "offset": "0xe2b88",
+      "value": "0xe3271"
+    },
+    {
+      "offset": "0xe2b8c",
+      "value": "0xe3239"
+    },
+    {
+      "offset": "0xe2b90",
+      "value": "0xe3235"
+    },
+    {
+      "offset": "0xe2b94",
+      "value": "0xe31f5"
+    },
+    {
+      "offset": "0xe2b98",
+      "value": "0xe3181"
+    },
+    {
+      "offset": "0xe2b9c",
+      "value": "0xe3155"
+    },
+    {
+      "offset": "0xe2ba0",
+      "value": "0xe3151"
+    },
+    {
+      "offset": "0xe2ba4",
+      "value": "0xe311d"
+    },
+    {
+      "offset": "0xe2ba8",
+      "value": "0xe3115"
+    },
+    {
+      "offset": "0xe2bac",
+      "value": "0xe30b9"
+    },
+    {
+      "offset": "0xe2bb0",
+      "value": "0xe3069"
+    },
+    {
+      "offset": "0xe2bb4",
+      "value": "0xe3019"
+    },
+    {
+      "offset": "0xe2bb8",
+      "value": "0xe2fd1"
+    },
+    {
+      "offset": "0xe2bbc",
+      "value": "0xe2f7d"
+    },
+    {
+      "offset": "0xe2bc0",
+      "value": "0xe2f35"
+    },
+    {
+      "offset": "0xe2bc4",
+      "value": "0xe2ecd"
+    },
+    {
+      "offset": "0xe2bc8",
+      "value": "0xe2e39"
+    },
+    {
+      "offset": "0xe2bcc",
+      "value": "0xe2df1"
+    },
+    {
+      "offset": "0xe2bd0",
+      "value": "0xe2dbd"
+    },
+    {
+      "offset": "0xe2bd4",
+      "value": "0xe2d81"
+    },
+    {
+      "offset": "0xe2bd8",
+      "value": "0xe2d4d"
+    },
+    {
+      "offset": "0xe2bdc",
+      "value": "0xe2d19"
+    },
+    {
+      "offset": "0xe2be0",
+      "value": "0xe2d15"
+    },
+    {
+      "offset": "0xe2be4",
+      "value": "0xe2ce1"
+    },
+    {
+      "offset": "0xe2be8",
+      "value": "0xe2cdf"
+    },
+    {
+      "offset": "0xe2bec",
+      "value": "0xe2cdd"
+    },
+    {
+      "offset": "0xe2bf0",
+      "value": "0xe2ca9"
+    },
+    {
+      "offset": "0xe2bf4",
+      "value": "0xe2c75"
+    },
+    {
+      "offset": "0xe2bf8",
+      "value": "0xe2c41"
+    },
+    {
+      "offset": "0xe2d7c",
+      "value": "0x9640d"
+    }
+  ]
+}

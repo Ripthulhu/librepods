@@ -1,0 +1,42 @@
+{
+  "all_passed": true,
+  "source_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "bounded_regions": 6,
+  "dispatch_entries": 66,
+  "table_first_id": "0x01",
+  "table_last_id": "0x42",
+  "direct_return_ids": [
+    "0x02",
+    "0x03",
+    "0x09",
+    "0x0e",
+    "0x0f",
+    "0x10",
+    "0x11",
+    "0x19",
+    "0x1e",
+    "0x21",
+    "0x27",
+    "0x38",
+    "0x3f",
+    "0x40",
+    "0x41"
+  ],
+  "catalog_named_direct_return_ids": [
+    "0x1e",
+    "0x27",
+    "0x38",
+    "0x3f",
+    "0x40",
+    "0x41"
+  ],
+  "common_gate_then_return_id": "0x42",
+  "firmware_executed": false,
+  "device_requests": 0,
+  "scope": "RKOF local normalized-control callback at 0x9640c only",
+  "limitations": [
+    "No whole-device support/absence claim; upstream forwarding and other firmware are outside this proof.",
+    "The entry logs before dispatch; ID0x42 also enters a common context gate.",
+    "Does not establish wire ACK, readback, negotiated capability, or an alternate command."
+  ]
+}

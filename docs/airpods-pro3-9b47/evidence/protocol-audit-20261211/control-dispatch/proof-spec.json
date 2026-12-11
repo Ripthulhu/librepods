@@ -1,0 +1,47 @@
+{
+  "address_convention": "RKOF raw file offsets",
+  "regions": [
+    {
+      "label": "entry",
+      "start": "0x9640c",
+      "end_exclusive": "0x9643c",
+      "kind": "code",
+      "sha256": "19c5d9bddf6ea07ee4fb7ac476bd3600593d9647f895598105feeb672ee667fa"
+    },
+    {
+      "label": "table",
+      "start": "0x9643c",
+      "end_exclusive": "0x964c0",
+      "kind": "data",
+      "sha256": "37dfbb1b7f70d06247a0d1bab01bc1b661a4e37aa3c4f310313a4bbf1081e253"
+    },
+    {
+      "label": "common_gate",
+      "start": "0x964c0",
+      "end_exclusive": "0x964d8",
+      "kind": "code",
+      "sha256": "3e98fed840afd7df28f16d3714946b8d166dcaccc69fce8ff910691e94e964fe"
+    },
+    {
+      "label": "common_final_comparisons",
+      "start": "0x96578",
+      "end_exclusive": "0x9658a",
+      "kind": "code",
+      "sha256": "bb8a69e8b4d5cb2c316b11b6f8720e0464bf3056342717a46903cc2ce6c76b0c"
+    },
+    {
+      "label": "return",
+      "start": "0x97050",
+      "end_exclusive": "0x97056",
+      "kind": "code",
+      "sha256": "692777722348e11635ff552282b07bb429cfcca63dc12fd6272b758d8a865c68"
+    },
+    {
+      "label": "return_helper",
+      "start": "0x1cc8d4",
+      "end_exclusive": "0x1cc8da",
+      "kind": "code",
+      "sha256": "ab3f69b06d2405725370e53604f69cfd59756e19f825dc28963a4bbd814889c1"
+    }
+  ]
+}

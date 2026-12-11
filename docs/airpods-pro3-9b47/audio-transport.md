@@ -1,7 +1,9 @@
 # Audio telemetry: the 9B47 MTIC route to the host
 
-The installed AirPods Pro 3 / **9B47** audio-quality exporter packages decoder
-histograms as a **MTIC telemetry asset over UARP**. The supplied **iOS 27.0.1 /
+The installed AirPods Pro 3 / **9B47** audio-quality exporter packages a shared
+quality snapshot as a **MTIC telemetry asset over UARP**. Its `dwn0` collection
+branch supplies decoder histograms; modes `4` and `5` use alternate fields in
+the same positions. The supplied **iOS 27.0.1 /
 24A446** `bluetoothd` carries UARP bidirectionally over **AACP opcode `0x4f`**
 and forwards it across an XPC boundary. The existing **Tahoe 25G342** capture
 contains **18 complete MTIC transfers on the normal paired AACP connection**.
@@ -23,12 +25,15 @@ not published.
 The subsequent [enablement follow-up](audio-enablement.md) resolves the remote
 SDP input and ordinary stream-teardown trigger, distinguishes solicitation from
 measurement, and audits the current app's unknown-record discard boundary.
+The **11 December 2026** [collector-mode correction](evidence/protocol-audit-20261211/mtic/FINDINGS.md)
+qualifies the histogram interpretation below with exact branch/copy evidence
+and an offline replay of the actual collector instructions.
 
 ## 1. The route and its evidence boundaries
 
 | Stage | Established evidence | Remaining boundary |
 | --- | --- | --- |
-| DSP to quality snapshot | SBD1 downlink properties reach the RKOF collector; four PLC and four GAP bins are copied | Collection modes 4/5 take separate branches; scalar counters are not copied by this callback |
+| DSP to quality snapshot | The `dwn0` branch copies four PLC and four GAP bins; modes `4`/`5` put alternate values in the same positions | The producing branch must be established before assigning histogram meanings; a reliable on-record mode discriminator is unproven |
 | Quality snapshot to asset | The installed provider uses native ID `0x11`/version `1`; scheduler and UARP read callback define a 451-byte MTIC payload | The [follow-up](audio-enablement.md) traces the normal teardown trigger; live eligibility and shared-cache freshness remain unobserved |
 | Earbud to Apple host | Existing Mac capture has 18 complete MTIC transfers over AACP `0x4f` | None has native type `0x00110001` |
 | iPhone transport | iOS `bluetoothd` receives and sends `0x4f`, bridging UARP bytes to XPC | The MTIC decoder beyond that XPC boundary is not traced |
@@ -38,7 +43,8 @@ The data path supported by those pieces is:
 
 ```mermaid
 flowchart TD
-  A["DSP PLC and GAP histograms"] --> B["RKOF audio-quality snapshot"]
+  A["dwn0 PLC and GAP histograms"] --> B["RKOF audio-quality snapshot"]
+  G["Modes 4 and 5 alternate fields"] --> B
   B --> C["Native 0x11 / version 1 MTIC asset"]
   C --> D["UARP over AACP 0x4f"]
   D --> E["iOS bluetoothd"]
@@ -69,9 +75,9 @@ Quality body offset = 91 - 10 = 81 = 0x51
 ```
 
 The MTIC metadata TLV `0x20158201` carries combined type/version as big-endian
-bytes **`00 11 00 01`**. The native histogram values themselves are
-**little-endian unsigned 16-bit integers**. Container and payload endianness
-must be handled separately.
+bytes **`00 11 00 01`**. The native words below are **little-endian unsigned
+16-bit integers**. Container and payload endianness must be handled separately.
+The histogram names in this table apply to the **`dwn0` branch**.
 
 | Field | Offset within the decoded 451-byte payload | Representation |
 | --- | --- | --- |
@@ -84,7 +90,42 @@ must be handled separately.
 These are offsets into **one descriptor's decoded payload**. They are not
 offsets into a Bluetooth packet, the UARP range-response body or the complete
 SuperBinary asset. Require the firmware/model scope, MTIC tag, native type,
-version and payload length together before decoding.
+version and payload length together to recognize the reviewed record family.
+Those checks alone do not establish that the words are `dwn0` histograms.
+
+### The same positions carry alternate values in modes 4 and 5
+
+Collector `0x135cec` obtains a mode and chooses a different source for modes
+`4` and `5`. Mode `4` reads a 56-byte property-`0x132` reply from graph component
+`0x64756c6c` (`dull`); mode `5` reads a 20-byte reply from `0x64756c74` (`dult`).
+Neither branch reads the `dwn0` PLC/GAP histogram properties. The callback
+copies the resulting fields into the same shared quality-cache positions
+without checking the mode.
+
+Let `R[n]` denote the little-endian 32-bit word at byte offset `n` of that
+mode's property reply. `low16` means truncation to the low 16 bits.
+
+| Decoded MTIC position | Mode `4` value | Mode `5` value |
+| --- | --- | --- |
+| Four words at `+0x55`, `+0x57`, `+0x59`, `+0x5b` | All zero | All zero |
+| `+0x5f` | `low16(R[0x20])` | `low16(R[0x04])` |
+| `+0x61` | `low16(R[0x24])` | `low16(R[0x08])` |
+| `+0x63` | `low16(R[0x28] + R[0x2c])` | `low16(R[0x0c] + R[0x10])` |
+| `+0x65` | Literal zero | Literal zero |
+
+The actual collector/callback replay verifies these copies and narrowing. The
+common provider supplies the established payload offsets; the replay does not
+execute UARP delivery. This pass does not prove a live mode-`4`/`5` MTIC offer
+or resolve their complete counter semantics. It does establish that the shared
+cache and copy methods do not provide one unconditional histogram schema.
+
+Keep these words unlabeled until a trustworthy mode discriminator or other
+evidence establishes `dwn0` provenance for the particular record. The fetched
+mode is not copied by this snapshot callback, but this local omission does not
+prove that every other field in the complete payload lacks a discriminator.
+Zeros in the apparent PLC slots cannot independently prove zero concealment.
+
+### Interpretation once dwn0 provenance is established
 
 The collector also reads scalar PLC/GAP counters, but the callback above does
 not copy them. This proves export of the histograms, not of those scalar
@@ -100,12 +141,15 @@ packets, and a future UI should not turn them into a loss percentage without a d
 and a proven collection interval.
 
 The assembler accepts event halfword `0x4153` and subtype byte `0x15` or `0x17`.
-Their semantic names and emission cadence remain unproven. Do not equate them
-with every pause, stream stop or disconnect.
+The [stream-lifecycle follow-up](audio-enablement.md#3-audio-stream-teardown-requests-the-snapshot)
+traces their provenance to A2DP and HFP teardown respectively. This does not
+equate every UI pause, track change or disconnect with that normal lifecycle.
 
 **Proof:** [DSP-to-MTIC findings](evidence/audio-transport/dsp-route/FINDINGS.md),
 [bounded code](evidence/audio-transport/dsp-route/bounded-proof.txt),
-[layout receipt](evidence/audio-transport/dsp-route/verification.json).
+[layout receipt](evidence/audio-transport/dsp-route/verification.json), and the
+superseding [mode-dependent field interpretation](evidence/protocol-audit-20261211/mtic/FINDINGS.md)
+with [actual-instruction replay results](evidence/protocol-audit-20261211/mtic/replay-results.json).
 
 ## 3. How the host actually fetches an MTIC asset
 
@@ -288,8 +332,10 @@ battery-health behavior. The present contribution changes none of that code.
 A useful next implementation is a bounded diagnostic sink attached to the
 existing MTIC reader: retain descriptor/model/native type/version/length,
 connection generation, offer/completion times and the complete privately
-exportable payload. Recognize `0x00110001` only with the verified 451-byte
-layout; preserve unknown records without guessing names. Keep the existing
+exportable payload. Recognize the `0x00110001` record family only with the
+verified 451-byte layout. Assign PLC/GAP histogram labels only with established
+`dwn0` provenance; retain alternate or unknown-mode fields as raw values.
+Preserve unknown records without guessing names. Keep the existing
 asset-size, range, generation and lifecycle checks.
 
 The first device experiment should establish **whether the audio row appears

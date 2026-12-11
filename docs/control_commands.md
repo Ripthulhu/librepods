@@ -1,6 +1,6 @@
 # Control Commands
 
-AACP service `0x04` uses opcode `0x0009` for control commands. Its
+AACP service `0x04` uses opcode `0x0009` for control commands. The canonical
 11-byte message contains the four-byte service header, the two-byte
 little-endian opcode, one command identifier and four value bytes.
 
@@ -12,6 +12,13 @@ Unused value bytes are zero-padded. Some reports use more than the first
 two bytes, including previous right/left actions in Press and Hold reports.
 See the [Android encoder and decoder](../android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/types/ControlCommand.kt)
 and [command-specific validation](../android/PROTOCOL.md#boolean-control-values).
+
+The pinned Pro 3 / 9B47 parser also accepts a short form with one value byte
+(eight bytes including the service header). Its opcode-9 body must be exactly
+four or seven bytes; it does **not** accept an intermediate two-value-byte
+form. Keep the four-byte value field in normal host encoders even when a
+particular handler consumes only a byte or halfword. See the
+[ingress and ReceiveBuffer proof](airpods-pro3-9b47/evidence/protocol-audit-20261211/receive-buffer/FINDINGS.md).
 
 ## Identifiers and details 
 
@@ -63,6 +70,29 @@ and [command-specific validation](../android/PROTOCOL.md#boolean-control-values)
 | 0x3F               | Uplink EQ Source config                        |
 | 0x40               | In Case Tone Volume                            |
 | 0x41               | Disable Button Input config                    |
+| 0x42               | Extended Hold and Release                      |
+
+## Model and firmware scope
+
+This index combines host/app catalog names and separately verified device
+behavior. A name in the catalog is not a declaration that every AirPods model
+or firmware implements a setter for it.
+
+In Pro 3 / **9B47**, the local RKOF control callback at `0x9640c` returns
+without an identifier-specific setter for these catalog entries:
+
+| IDs | Host/app names | Local callback path |
+| --- | --- | --- |
+| `0x1e`, `0x27` | Auto Answer; Software Mute | Direct return |
+| `0x38`, `0x3f` | PPE Cap Level; Uplink EQ Source | Direct return |
+| `0x40`, `0x41` | In Case Tone Volume; Disable Button Input | Direct return |
+| `0x42` | Extended Hold and Release | Common context gate, then return |
+
+This is a statement about one traced receiver callback, not every upstream
+forwarder, processor or other firmware. In particular, `0x41`'s name does not
+establish another working stem-suppression control. The verified gesture
+delegation paths remain `0x05` and `0x39`. See the
+[table and return-path evidence](airpods-pro3-9b47/evidence/protocol-audit-20261211/control-dispatch/FINDINGS.md).
 
 ## Command Details
 
@@ -100,9 +130,19 @@ Values: `0x02` = enabled, `0x01` = disabled.
 
 ### 0x0B - Receiver jitter-buffer target
 
-The first value byte is the requested target in milliseconds. The remaining
-value bytes are zero for the observed Game Mode command. See the
-[target and restoration contract](../android/GAME-MODE.md).
+In the Pro 3 / 9B47 handler, the requested target is an unsigned **16-bit
+little-endian millisecond value** in the first two value bytes. Keep the
+remaining two bytes zero: 15 ms is `0f 00 00 00`, 150 ms is `96 00 00 00`,
+and 1000 ms is `e8 03 00 00`.
+
+The handler permits **15–1000 ms, inclusive**, before calling the target
+setter. Values outside that interval skip the setter; they are not clamped,
+and zero is not a restore-default request in this path. This local validation
+does not guarantee successful property storage, a particular measured latency
+or stable playback. It does not change the app's chosen 15–60 ms range.
+
+See the [target and restoration contract](../android/GAME-MODE.md) and the
+[bounded receiver proof](airpods-pro3-9b47/evidence/protocol-audit-20261211/receive-buffer/FINDINGS.md).
 
 ### 0x12 - VoiceTrigger for Siri
 Format: Single value (1 byte)
@@ -313,12 +353,26 @@ Format: Single value (1 byte)
 Format: Single value (1 byte)
 
 ### 0x40 - In Case Tone Volume
-Format: Single value (1 byte)
-Values: 0 to 100.  
+
+Host catalog: single-byte value, 0 to 100. The inspected 9B47 local callback
+takes a return path; these values are not a verified setter contract for that
+callback. See [model and firmware scope](#model-and-firmware-scope).
 
 ### 0x41 - Disable Button Input config
-Format: Single value (1 byte)
+
+Host catalog label. The inspected 9B47 local callback takes a direct return
+path. No alternative stem-suppression behavior is established by this name;
+see [model and firmware scope](#model-and-firmware-scope).
+
+### 0x42 - Extended Hold and Release
+
+Host/app catalog label. Although `0x42` lies within the first dispatch table's
+range, the inspected 9B47 local callback reaches its return path through the
+common gate. A value format or working extended-hold setter is not established
+by that branch. See [model and firmware scope](#model-and-firmware-scope).
 
 > [!NOTE]
-> - These identifiers have been extracted from the iOS 19.1 Beta (23B5044l)'s bluetooth stack. 
-> - I have already added the ranges of values a command takes that I know of. Feel free to experiment by sending the packets for which the range/values are not given here.
+> The original identifier catalog came from the iOS 19.1 Beta (23B5044l)
+> Bluetooth stack; later entries and receiver evidence are identified above.
+> Unknown values remain unknown. Host names, observed wire values and
+> firmware-specific validation are separate evidence levels.

@@ -1,0 +1,367 @@
+{
+  "image": {
+    "bytes": 2546848,
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+  },
+  "regions": [
+    {
+      "label": "quality_callback_zero_and_copy",
+      "start": "0x10a8bc",
+      "end_exclusive": "0x10a940",
+      "sha256": "82c249af4c1182947378866c63f3e9e6bd82bd4d5044781627ac0173d0b6ea73"
+    },
+    {
+      "label": "collector_common_and_mode_dispatch",
+      "start": "0x135cec",
+      "end_exclusive": "0x135d48",
+      "sha256": "2e85582cb1cdf4f7a2ed9937daf795bbb743f12e24b1d1a51f00e8d8807cdf8c"
+    },
+    {
+      "label": "collector_mode4",
+      "start": "0x135d48",
+      "end_exclusive": "0x135dce",
+      "sha256": "3b425d14d6acd4fbf5f8643a0b1439d3024142db7dd64e52143e70fc065b7a6a"
+    },
+    {
+      "label": "collector_mode5",
+      "start": "0x135dce",
+      "end_exclusive": "0x135e66",
+      "sha256": "62ba11f0392cfd4228fc1b54c25ded7f10bedb203ef65534ec1e8a1150819b82"
+    },
+    {
+      "label": "collector_dwn0_and_common_success",
+      "start": "0x135e66",
+      "end_exclusive": "0x135f1e",
+      "sha256": "6b00cb7cee31f198358a94589cf2c1289fdb7270f6a5c3c049295192c182f686"
+    },
+    {
+      "label": "mode_API_virtual_dispatch",
+      "start": "0x13bdc0",
+      "end_exclusive": "0x13bdd6",
+      "sha256": "414fe6d162cb39c5e09a91884d797dcd3ef563f7d120a5bc41ef15ecb0a151b8"
+    },
+    {
+      "label": "mode_API_installed_getter",
+      "start": "0x13559c",
+      "end_exclusive": "0x1355c4",
+      "sha256": "150d308c22ae8391b593543aac94ced3113ae35137cfb1864fc97632e4a50dae"
+    },
+    {
+      "label": "mode_record_copy_width",
+      "start": "0x1cf94a",
+      "end_exclusive": "0x1cf950",
+      "sha256": "161ff3ddfd27e75aeb296969d9fc261e911dfffe95896d6dec787ded2afc404f"
+    },
+    {
+      "label": "collector_zero_helper",
+      "start": "0x1ccbd6",
+      "end_exclusive": "0x1ccbdc",
+      "sha256": "e1dab324ec33a0bb7da8ba7cc73d094ef7d6fc2ccda1f8e67b4c39065083db69"
+    },
+    {
+      "label": "graph_property_width_helper",
+      "start": "0x1cbb66",
+      "end_exclusive": "0x1cbb72",
+      "sha256": "30455f109fff1348c97e9cc79aabd59f0c95e70eb2ddcb1fc0c192deb6351f06"
+    },
+    {
+      "label": "graph_additional_field_helper",
+      "start": "0x1cfd84",
+      "end_exclusive": "0x1cfd90",
+      "sha256": "be2f8a0cce68ab651b9e57a2483a225b74d1a7d7b88c6e8b5c2f980204cc8722"
+    },
+    {
+      "label": "provider_common_cache_copy",
+      "start": "0xe00c8",
+      "end_exclusive": "0xe0100",
+      "sha256": "b1557bf36c5378477659439205aff401321b1d3b505fde7142346b17a418fb0f"
+    },
+    {
+      "label": "provider_copy_width",
+      "start": "0x1cf944",
+      "end_exclusive": "0x1cf94a",
+      "sha256": "4269b827255cdce7b34974a5e1037b7d1319614b7f01376f2d24dd7572e9426b"
+    },
+    {
+      "label": "provider_adapter_and_common_body_copy",
+      "start": "0xe007a",
+      "end_exclusive": "0xe00a4",
+      "sha256": "cc12799324db2ccab19197b86887d136f168dcaaa11710607afdbe1d1e4496ae"
+    },
+    {
+      "label": "provider_adapter",
+      "start": "0xe00be",
+      "end_exclusive": "0xe00c8",
+      "sha256": "8fbbbac15d8ebff0e5c679d17f3125d5dc45f7709834a99b8f7d4bbba13876d8"
+    }
+  ],
+  "words": [
+    {
+      "label": "installed_collector",
+      "offset": "0x23c3e4",
+      "value": "0x135ced"
+    },
+    {
+      "label": "installed_mode_getter",
+      "offset": "0x23c35c",
+      "value": "0x13559d"
+    },
+    {
+      "label": "mode4_component",
+      "offset": "0x136120",
+      "value": "0x64756c6c"
+    },
+    {
+      "label": "other_mode_component",
+      "offset": "0x136124",
+      "value": "0x64776e30"
+    },
+    {
+      "label": "snapshot_sequence_singleton",
+      "offset": "0x10a96c",
+      "value": "0x20076388"
+    },
+    {
+      "label": "provider_copy_binding",
+      "offset": "0x232698",
+      "value": "0xe00c9"
+    },
+    {
+      "label": "provider_adapter_binding",
+      "offset": "0x232694",
+      "value": "0xe00bf"
+    }
+  ],
+  "anchors": [
+    {
+      "offset": "0x10a8ca",
+      "hex": "0021",
+      "meaning": "collector output is zero-filled"
+    },
+    {
+      "offset": "0x10a8cc",
+      "hex": "3422",
+      "meaning": "collector output zero-fill length 0x34"
+    },
+    {
+      "offset": "0x10a8d6",
+      "hex": "d1f84c22",
+      "meaning": "installed collector virtual slot +0x24c"
+    },
+    {
+      "offset": "0x10a8e8",
+      "hex": "09ae",
+      "meaning": "load collector output +0x20"
+    },
+    {
+      "offset": "0x10a8ea",
+      "hex": "4ece",
+      "meaning": "load four collector words"
+    },
+    {
+      "offset": "0x10a8ec",
+      "hex": "8260",
+      "meaning": "cache +8 receives collector +0x24"
+    },
+    {
+      "offset": "0x10a8ee",
+      "hex": "0663",
+      "meaning": "cache +0x30 receives collector +0x2c"
+    },
+    {
+      "offset": "0x10a8f0",
+      "hex": "c362",
+      "meaning": "cache +0x2c receives collector +0x28"
+    },
+    {
+      "offset": "0x10a8f2",
+      "hex": "4160",
+      "meaning": "cache +4 receives collector +0x20"
+    },
+    {
+      "offset": "0x10a8f6",
+      "hex": "dde90712",
+      "meaning": "load collector output +0x18/+0x1c"
+    },
+    {
+      "offset": "0x10a8fa",
+      "hex": "c0f81220",
+      "meaning": "cache +0x12 receives collector +0x1c"
+    },
+    {
+      "offset": "0x10a8fe",
+      "hex": "c0f80e10",
+      "meaning": "cache +0x0e receives collector +0x18"
+    },
+    {
+      "offset": "0x135d3e",
+      "hex": "0528",
+      "meaning": "mode 5 comparison"
+    },
+    {
+      "offset": "0x135d40",
+      "hex": "45d0",
+      "meaning": "mode 5 branch"
+    },
+    {
+      "offset": "0x135d42",
+      "hex": "0428",
+      "meaning": "mode 4 comparison"
+    },
+    {
+      "offset": "0x135d44",
+      "hex": "40f08f80",
+      "meaning": "all other modes branch to dwn0"
+    },
+    {
+      "offset": "0x135d90",
+      "hex": "3820",
+      "meaning": "mode4 property reply width 56"
+    },
+    {
+      "offset": "0x135d92",
+      "hex": "4ff49972",
+      "meaning": "mode4 property 0x132"
+    },
+    {
+      "offset": "0x135daa",
+      "hex": "0898",
+      "meaning": "mode4 scalar from reply +0x14"
+    },
+    {
+      "offset": "0x135dac",
+      "hex": "0aab",
+      "meaning": "mode4 loads reply +0x1c,+0x20,+0x24"
+    },
+    {
+      "offset": "0x135db0",
+      "hex": "aaf81820",
+      "meaning": "mode4 truncates reply +0x20 into output +0x18"
+    },
+    {
+      "offset": "0x135db4",
+      "hex": "aaf81a30",
+      "meaning": "mode4 truncates reply +0x24 into output +0x1a"
+    },
+    {
+      "offset": "0x135dbc",
+      "hex": "0020",
+      "meaning": "mode4 zero constant"
+    },
+    {
+      "offset": "0x135dc2",
+      "hex": "aaf81e00",
+      "meaning": "mode4 zeros output +0x1e"
+    },
+    {
+      "offset": "0x135dc6",
+      "hex": "dde90d01",
+      "meaning": "mode4 loads reply +0x28/+0x2c"
+    },
+    {
+      "offset": "0x135dca",
+      "hex": "0844",
+      "meaning": "mode4 adds the two reply words"
+    },
+    {
+      "offset": "0x135dea",
+      "hex": "01f10808",
+      "meaning": "mode5 component is 0x64756c6c + 8"
+    },
+    {
+      "offset": "0x135e2a",
+      "hex": "1420",
+      "meaning": "mode5 property reply width 20"
+    },
+    {
+      "offset": "0x135e2c",
+      "hex": "4ff49972",
+      "meaning": "mode5 property 0x132"
+    },
+    {
+      "offset": "0x135e42",
+      "hex": "0020",
+      "meaning": "mode5 zero constant"
+    },
+    {
+      "offset": "0x135e4a",
+      "hex": "aaf81e00",
+      "meaning": "mode5 zeros output +0x1e"
+    },
+    {
+      "offset": "0x135e4e",
+      "hex": "0798",
+      "meaning": "mode5 loads reply +0x10"
+    },
+    {
+      "offset": "0x135e50",
+      "hex": "1ecc",
+      "meaning": "mode5 loads reply +0,+4,+8,+0xc"
+    },
+    {
+      "offset": "0x135e52",
+      "hex": "aaf81820",
+      "meaning": "mode5 truncates reply +4 into output +0x18"
+    },
+    {
+      "offset": "0x135e56",
+      "hex": "aaf81a30",
+      "meaning": "mode5 truncates reply +8 into output +0x1a"
+    },
+    {
+      "offset": "0x135e5a",
+      "hex": "2044",
+      "meaning": "mode5 adds reply +0xc/+0x10"
+    },
+    {
+      "offset": "0x135e60",
+      "hex": "aaf81c00",
+      "meaning": "both alternate modes truncate sum into output +0x1c"
+    },
+    {
+      "offset": "0x135e94",
+      "hex": "0824",
+      "meaning": "dwn0 histogram width 8"
+    },
+    {
+      "offset": "0x135e9a",
+      "hex": "0af11803",
+      "meaning": "dwn0 GAP output +0x18"
+    },
+    {
+      "offset": "0x135e9e",
+      "hex": "4ff4da72",
+      "meaning": "dwn0 GAP property 0x1b4"
+    },
+    {
+      "offset": "0x135eb4",
+      "hex": "0af12003",
+      "meaning": "dwn0 PLC output +0x20"
+    },
+    {
+      "offset": "0x135eb8",
+      "hex": "40f2b312",
+      "meaning": "dwn0 PLC property 0x1b3"
+    },
+    {
+      "offset": "0x135f0c",
+      "hex": "d9f86c01",
+      "meaning": "additional scalar comes from sequence +0x16c, not mode API"
+    },
+    {
+      "offset": "0x135f14",
+      "hex": "caf83000",
+      "meaning": "additional scalar written to collector +0x30"
+    },
+    {
+      "offset": "0x1355aa",
+      "hex": "05f59271",
+      "meaning": "mode getter source begins at sequence +0x124"
+    },
+    {
+      "offset": "0x1cf94a",
+      "hex": "1c22",
+      "meaning": "mode getter copies 28 bytes"
+    }
+  ]
+}

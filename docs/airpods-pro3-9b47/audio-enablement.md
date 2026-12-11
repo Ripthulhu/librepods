@@ -13,13 +13,16 @@ capture. **No native `0x00110001` audio record has been captured on the user's
 Android connection.** This contribution changes documentation and offline
 evidence only. The [evidence package](evidence/audio-enablement/README.md) contains
 the pinned proof, sanitized capture receipts and reproducible checks.
+The **11 December 2026** [collector-mode correction](evidence/protocol-audit-20261211/mtic/FINDINGS.md)
+adds a separate interpretation boundary: matching native ID/version and length
+does not establish that the shared fields came from the `dwn0` histogram path.
 
 ## 1. What must happen before the phone can use a report
 
 | Stage | Established behavior | Remaining boundary |
 | --- | --- | --- |
 | Provider eligibility | Remote SDP source/vendor fields feed the Apple-pattern predicate | Live identity, cache invalidation and multipoint ownership are unobserved |
-| Snapshot production | The shared A2DP/HFP teardown path requests a DSP-quality snapshot before its normal completion | A UI pause is not proved to cause this lifecycle; other terminal paths and shared-cache freshness remain bounded |
+| Snapshot production | The shared A2DP/HFP teardown path requests a DSP-quality snapshot before its normal completion | A UI pause is not proved to cause this lifecycle; collection-mode provenance, other terminal paths and shared-cache freshness remain bounded |
 | Queueing | The exporter uses native metric `0x11`, version 1; the logger initializes locally | Successful source collection and enqueue on Android have not been observed |
 | MTIC solicitation | UARP type `0x11` with tag `MTIC` reaches the logger's queue-reconsideration event | It neither starts measurement nor guarantees an offer in every state |
 | Asset transport | MTIC offers/range transfers use UARP over AACP `0x4f` | The existing capture contains other metrics, not this audio record |
@@ -68,8 +71,10 @@ retained asset.
 ## 3. Audio-stream teardown requests the snapshot
 
 The shared stream state machine enters a stage that invokes the installed
-A2DP/HFP quality-snapshot request. Its queued callback copies the DSP histogram
-fields into the shared cache before posting normal completion. Subsequent
+A2DP/HFP quality-snapshot request. Its queued callback copies the collector's
+selected fields into the shared cache before posting normal completion. These
+are decoder histogram arrays in the `dwn0` branch; modes `4`/`5` reuse the same
+positions for alternate values. Subsequent
 teardown stages reach the audio-manager/link event that feeds the existing
 quality assembler.
 
@@ -169,11 +174,16 @@ size, connection generation and host offer/completion timestamps. Keep unknown
 schemas exportable without assigning speculative field names. Battery extraction
 must continue to operate through the same validated transfer.
 
-Decode the [known audio layout](audio-transport.md#2-a-concrete-decoder-target)
+Recognize the [reviewed audio record family](audio-transport.md#2-a-concrete-decoder-target)
 only when the firmware/model scope, MTIC tag, native event `0x00110001`, version
-and **451-byte** payload match. Four PLC and four GAP `uint16le` bins have proved
-offsets; the adjacent fifth slots remain unassigned. The PLC final bin includes
-zero attempts as well as runs of eight or more. Record lifecycle context before
+and **451-byte** payload match. Interpret four PLC and four GAP `uint16le` bins
+only after establishing `dwn0` collection provenance. Modes `4`/`5` put
+alternate, narrowed values and explicit zeros at the same offsets, so matching
+type/length or seeing zeros cannot supply that provenance. A reliable
+discriminator in the delivered record remains unproven; preserve the complete
+payload and keep unknown-mode fields unlabeled. The adjacent fifth slots
+remain unassigned. For the `dwn0` histogram, the PLC final bin includes zero
+attempts as well as runs of eight or more. Record lifecycle context before
 treating successive reports as independent intervals or deltas.
 
 The first experiment should establish:
