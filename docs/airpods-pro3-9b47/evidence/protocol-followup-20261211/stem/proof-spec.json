@@ -1,0 +1,364 @@
+{
+  "image": {
+    "bytes": 238176,
+    "sha256": "5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb"
+  },
+  "regions": [
+    {
+      "label": "Mando wrapper binds channel configurations",
+      "start": "0x30760",
+      "end_exclusive": "0x30780",
+      "sha256": "63df9acb6b64b15d1a8405d2da4bd1e63dbdcc6163670d1cc831d84e9afa643d"
+    },
+    {
+      "label": "Mando channel1 port setup",
+      "start": "0x2de02",
+      "end_exclusive": "0x2de14",
+      "sha256": "5ef6804d0cc83ce752400c84d46cdbeb690ec546771b664b0afa89fd98641c6f"
+    },
+    {
+      "label": "Mando channel0 port setup",
+      "start": "0x2de4e",
+      "end_exclusive": "0x2de62",
+      "sha256": "90fc4485c465cc3acd7ef1f579d5a72bfac46519514a78a6206437ca55f319a0"
+    },
+    {
+      "label": "SCM channel handle uses configured channel index",
+      "start": "0x2f30a",
+      "end_exclusive": "0x2f316",
+      "sha256": "806c1a9e2b8c72bb4b5fc383dccc1d05da0dec601e5b155bc38eb7bb0e694718"
+    },
+    {
+      "label": "Mando read callback registration",
+      "start": "0x2df4e",
+      "end_exclusive": "0x2df7c",
+      "sha256": "0ac948c1cc5116c0d02c73c98f4cac3ae6863a5728d23da7fe34cf3f617cba3f"
+    },
+    {
+      "label": "Mando earlier channel callback registration",
+      "start": "0x2df8c",
+      "end_exclusive": "0x2dfb6",
+      "sha256": "e08e25b24ab34c09b15e7c568376669094080746071e170e11edac2c3829ac0a"
+    },
+    {
+      "label": "SCM callback installation and clone",
+      "start": "0x17c78",
+      "end_exclusive": "0x17d22",
+      "sha256": "ca4ac136b3bb3d7703c856acad273a02abe64adb0c2eb1b54dc470c668fb9118"
+    },
+    {
+      "label": "SCM setup passes underlying config",
+      "start": "0x17f14",
+      "end_exclusive": "0x17f22",
+      "sha256": "21d11afed64802cd95026339e61efb84a95482e70d69cdfb630425970078de66"
+    },
+    {
+      "label": "SCM configure copies config and calls operation14",
+      "start": "0xcd84",
+      "end_exclusive": "0xcdb4",
+      "sha256": "11d408ac917cb5bd5f0bc234c628e341a9e51ae3914bfd8718cc6324175dc51f"
+    },
+    {
+      "label": "Config flag enables timestamp descriptor and hardware field",
+      "start": "0xd532",
+      "end_exclusive": "0xd54a",
+      "sha256": "1ec184f40d735e302b28a4a42a7317fa958c4e48ec895d61a3c3063ea0ac8568"
+    },
+    {
+      "label": "SCM descriptor timestamp flag chooses two metadata words",
+      "start": "0xc9fc",
+      "end_exclusive": "0xca58",
+      "sha256": "3541d422e54169311ae0e9a48e731a990477e21774455d864d5219e877bd6d61"
+    },
+    {
+      "label": "SCM decoder forwards its timestamp to callback",
+      "start": "0x17d22",
+      "end_exclusive": "0x17d7e",
+      "sha256": "40a2ad7d4da3fe4b6a9e06197621656ea277b5bea578f72b3f6e294cb2194e4a"
+    },
+    {
+      "label": "Callback functor invoke",
+      "start": "0x25b6a",
+      "end_exclusive": "0x25b8a",
+      "sha256": "0464cd7c0848b024935b75eb713093c1c9e15070045a76167ecb4ff6206649ba"
+    },
+    {
+      "label": "Callback ABI context and argument bridge",
+      "start": "0x2ee08",
+      "end_exclusive": "0x2ee18",
+      "sha256": "7d31bc2f8e6834671fc8c6579035cb1aac78c814ef33f1ed765423a3b4d52a00"
+    },
+    {
+      "label": "Callback ABI dereferences paired timestamp",
+      "start": "0x2ebd0",
+      "end_exclusive": "0x2ebe0",
+      "sha256": "5b9eb02f1ae55fc2b674b381906b70a142442b563eee96611975a78f4c30d61b"
+    },
+    {
+      "label": "Earlier SCM channel callback saves pair",
+      "start": "0x25b8a",
+      "end_exclusive": "0x25b96",
+      "sha256": "08aa32502b87899dabcf12a706ed2af60b52961eda32df5b28df8eeaf553783b"
+    },
+    {
+      "label": "Mando read callback uses saved pair",
+      "start": "0x25ae8",
+      "end_exclusive": "0x25b2e",
+      "sha256": "4def80df9cd6093dc866aaf42e2bd5dd30cc92c4d7e02aba472787921880b6df"
+    },
+    {
+      "label": "Mando packet timestamp destination",
+      "start": "0x23d64",
+      "end_exclusive": "0x23d88",
+      "sha256": "3b4f8652e705a8498b3343bea09e4006d3a4e073418a0f7bf2b3b8ea41a3f5ea"
+    },
+    {
+      "label": "Mando packet timestamp stores",
+      "start": "0x23ed6",
+      "end_exclusive": "0x23efc",
+      "sha256": "850098b2624225a3083b81902fd48c054aa9cd8058cf572caf6c97cfd8df409f"
+    },
+    {
+      "label": "Mando sends constructed packet",
+      "start": "0x241d8",
+      "end_exclusive": "0x241e6",
+      "sha256": "eb2c3674cfa3beebe45ebede0203db81a2401e82a1dcece4193dff3965f892d3"
+    },
+    {
+      "label": "Publisher local Mando delivery",
+      "start": "0x25952",
+      "end_exclusive": "0x25960",
+      "sha256": "afcc3f48e9647bfe07f132ce4ab9edc94dd136e2d54da6187631252c6360f00a"
+    },
+    {
+      "label": "Mando adapter copies timestamp into Neo frame",
+      "start": "0x25e12",
+      "end_exclusive": "0x25e48",
+      "sha256": "ce140f367fae5a02b121c152fd87fa04752d8e439be7229b7a89422c5a947488"
+    },
+    {
+      "label": "Neo header driver clock object",
+      "start": "0x27aa8",
+      "end_exclusive": "0x27aae",
+      "sha256": "74ce8c4454f3613b24bf389ea1c109c033c6214f30789083b8e4bee124168942"
+    },
+    {
+      "label": "Header clock read with signed offset and optional hold",
+      "start": "0xf200",
+      "end_exclusive": "0xf2d0",
+      "sha256": "6963f9a4367e195984638726df599df85a91958f66a214a034548c939f662b28"
+    },
+    {
+      "label": "Adjustable clock setter",
+      "start": "0xf094",
+      "end_exclusive": "0xf12a",
+      "sha256": "ae7844958d1498d9fc527c4b04b541ee70191972d876ef3b36e9578a9d41cfef"
+    },
+    {
+      "label": "Set signed clock offset helper",
+      "start": "0xf12a",
+      "end_exclusive": "0xf184",
+      "sha256": "22df33a716c3921f3cdc5990bbefdfef46d500d100b9c2fcb9d65b930a8e830e"
+    },
+    {
+      "label": "Clock conversions use reciprocal scale factors",
+      "start": "0xf184",
+      "end_exclusive": "0xf1a4",
+      "sha256": "482e8675bf9244b65d59d339530c55773d713e3abc56497a29cd1609a043f364"
+    },
+    {
+      "label": "Clock reverse conversion",
+      "start": "0xf1a8",
+      "end_exclusive": "0xf1c6",
+      "sha256": "7918d286c64dfb61c62a6569ce89afcc552f1b9e7a9b6ca958593e273ab77ac5"
+    },
+    {
+      "label": "Clock operation3 clears adjustment and hold",
+      "start": "0xf054",
+      "end_exclusive": "0xf066",
+      "sha256": "f46585405fc25fb5f59d8842412312380b645263f5f709ccfc47669239feae73"
+    },
+    {
+      "label": "Clock operation3e configures backward hold",
+      "start": "0xf01a",
+      "end_exclusive": "0xf034",
+      "sha256": "3fe821c80f37fb8b48fe9d99d9ac46cccec2ba67bb9610ef79b830a3ed0b6451"
+    },
+    {
+      "label": "Clock operation3d and3e dispatch",
+      "start": "0xf012",
+      "end_exclusive": "0xf01a",
+      "sha256": "4373d0c543ec9b3d79106effcc430822d9bb21d873c83b1caf0c55482dac3daf"
+    },
+    {
+      "label": "Clock operation3d updates frequency field",
+      "start": "0xf06c",
+      "end_exclusive": "0xf07e",
+      "sha256": "de15926ef6edd2f95f22946b6c0fa761118375307d4e3cb7ad51b7d99f248fa2"
+    }
+  ],
+  "words": [
+    {
+      "label": "Mando wrapper instance",
+      "offset": "0x30854",
+      "value": "0x20a1bdf0"
+    },
+    {
+      "label": "Mando earlier channel config",
+      "offset": "0x30858",
+      "value": "0x20a02184"
+    },
+    {
+      "label": "Mando earlier channel underlying config",
+      "offset": "0x3a184",
+      "value": "0x20a01648"
+    },
+    {
+      "label": "Mando earlier channel identifier",
+      "offset": "0x3a1a8",
+      "value": "0x1"
+    },
+    {
+      "label": "Mando data-read channel config",
+      "offset": "0x3a1b8",
+      "value": "0x20a015b4"
+    },
+    {
+      "label": "Mando data-read channel identifier",
+      "offset": "0x3a1dc",
+      "value": "0x0"
+    },
+    {
+      "label": "Earlier channel metadata enabled in config",
+      "offset": "0x3964c",
+      "value": "0x1"
+    },
+    {
+      "label": "Data-read channel metadata enabled in config",
+      "offset": "0x395b8",
+      "value": "0x1"
+    },
+    {
+      "label": "Read callback pointer",
+      "offset": "0x2e160",
+      "value": "0x25ae9"
+    },
+    {
+      "label": "Earlier callback pointer",
+      "offset": "0x2e16c",
+      "value": "0x25b8b"
+    },
+    {
+      "label": "Callback functor vtable literal",
+      "offset": "0x2e164",
+      "value": "0x322f8"
+    },
+    {
+      "label": "Callback functor invoke slot",
+      "offset": "0x32318",
+      "value": "0x25b6b"
+    },
+    {
+      "label": "Generic channel callback registration",
+      "offset": "0x18080",
+      "value": "0x17d23"
+    },
+    {
+      "label": "Shared Mando state literal",
+      "offset": "0x25b38",
+      "value": "0x20a2fbf8"
+    },
+    {
+      "label": "Shared Mando state packet-build literal",
+      "offset": "0x24274",
+      "value": "0x20a2fbf8"
+    },
+    {
+      "label": "Neo header clock object",
+      "offset": "0x27ab0",
+      "value": "0x20a00700"
+    },
+    {
+      "label": "Clock initial vtable",
+      "offset": "0x38700",
+      "value": "0x33df8"
+    },
+    {
+      "label": "Clock raw MMIO base",
+      "offset": "0x38708",
+      "value": "0x44080000"
+    },
+    {
+      "label": "Clock initial scale field",
+      "offset": "0x38718",
+      "value": "0xf4240"
+    },
+    {
+      "label": "Clock raw low register offset",
+      "offset": "0x3871c",
+      "value": "0x8"
+    },
+    {
+      "label": "Clock raw high register offset",
+      "offset": "0x38720",
+      "value": "0xc"
+    },
+    {
+      "label": "Clock initial offset low",
+      "offset": "0x38730",
+      "value": "0x0"
+    },
+    {
+      "label": "Clock initial offset high",
+      "offset": "0x38734",
+      "value": "0x0"
+    },
+    {
+      "label": "Clock initial hold flags word",
+      "offset": "0x38754",
+      "value": "0x0"
+    },
+    {
+      "label": "Clock virtual read",
+      "offset": "0x33e04",
+      "value": "0xf201"
+    },
+    {
+      "label": "Clock virtual set",
+      "offset": "0x33e0c",
+      "value": "0xf095"
+    },
+    {
+      "label": "Clock virtual normalize",
+      "offset": "0x33e10",
+      "value": "0xf185"
+    },
+    {
+      "label": "Clock virtual denormalize",
+      "offset": "0x33e14",
+      "value": "0xf1a9"
+    },
+    {
+      "label": "Clock scale constant",
+      "offset": "0xf1a4",
+      "value": "0xf4240"
+    },
+    {
+      "label": "Clock reverse scale constant",
+      "offset": "0xf1c8",
+      "value": "0xf4240"
+    }
+  ],
+  "strings": [
+    {
+      "label": "SCM channel source",
+      "offset": "0x35c66",
+      "text": "scm_channel.cpp"
+    },
+    {
+      "label": "Mando source",
+      "offset": "0x36694",
+      "text": "mando.cpp"
+    }
+  ]
+}

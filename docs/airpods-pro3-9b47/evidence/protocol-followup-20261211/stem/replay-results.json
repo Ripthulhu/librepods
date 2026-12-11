@@ -1,0 +1,136 @@
+{
+  "pass": true,
+  "image_sha256": "5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb",
+  "kind": "synthetic bounded machine-code replay; no live capture",
+  "cases": [
+    {
+      "ring_order_words": [
+        "0xe1234567",
+        "0x89abcdef"
+      ],
+      "context_low_high": [
+        "0x89abcdef",
+        "0x1234567"
+      ],
+      "later_read_callback_timestamp_low_high": [
+        "0x11111111",
+        "0x22222222"
+      ],
+      "shared_mando_low_high": [
+        "0x89abcdef",
+        "0x1234567"
+      ],
+      "executed_entries": [
+        "0x17d22",
+        "0xc938",
+        "0xca42",
+        "0x25b6a",
+        "0x25b8a",
+        "0x25ae8"
+      ],
+      "stubbed_hardware_services": [
+        "available_words=2",
+        "consume_words=2",
+        "ack"
+      ]
+    },
+    {
+      "ring_order_words": [
+        "0x20000001",
+        "0xffffffff"
+      ],
+      "context_low_high": [
+        "0xffffffff",
+        "0x1"
+      ],
+      "later_read_callback_timestamp_low_high": [
+        "0x11111111",
+        "0x22222222"
+      ],
+      "shared_mando_low_high": [
+        "0xffffffff",
+        "0x1"
+      ],
+      "executed_entries": [
+        "0x17d22",
+        "0xc938",
+        "0xca42",
+        "0x25b6a",
+        "0x25b8a",
+        "0x25ae8"
+      ],
+      "stubbed_hardware_services": [
+        "available_words=2",
+        "consume_words=2",
+        "ack"
+      ]
+    },
+    {
+      "ring_order_words": [
+        "0xffffffff",
+        "0x0"
+      ],
+      "context_low_high": [
+        "0x0",
+        "0x1fffffff"
+      ],
+      "later_read_callback_timestamp_low_high": [
+        "0x11111111",
+        "0x22222222"
+      ],
+      "shared_mando_low_high": [
+        "0x0",
+        "0x1fffffff"
+      ],
+      "executed_entries": [
+        "0x17d22",
+        "0xc938",
+        "0xca42",
+        "0x25b6a",
+        "0x25b8a",
+        "0x25ae8"
+      ],
+      "stubbed_hardware_services": [
+        "available_words=2",
+        "consume_words=2",
+        "ack"
+      ]
+    },
+    {
+      "ring_order_words": [
+        "0x0",
+        "0x0"
+      ],
+      "context_low_high": [
+        "0x0",
+        "0x0"
+      ],
+      "later_read_callback_timestamp_low_high": [
+        "0x11111111",
+        "0x22222222"
+      ],
+      "shared_mando_low_high": [
+        "0x0",
+        "0x0"
+      ],
+      "executed_entries": [
+        "0x17d22",
+        "0xc938",
+        "0xca42",
+        "0x25b6a",
+        "0x25b8a",
+        "0x25ae8"
+      ],
+      "stubbed_hardware_services": [
+        "available_words=2",
+        "consume_words=2",
+        "ack"
+      ]
+    }
+  ],
+  "limits": [
+    "The ring contents and channel descriptor are synthetic; availability/consume/ack operations are stubs.",
+    "The physical timestamp source, unit and relationship to the report-header clock are not established.",
+    "No claim that 61 retained bits are all significant hardware counter bits."
+  ]
+}

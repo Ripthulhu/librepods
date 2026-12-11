@@ -1,0 +1,347 @@
+{
+  "image": {
+    "member": "rkof.bin",
+    "bytes": 2546848,
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+  },
+  "regions": [
+    {
+      "name": "tracker_limit_function",
+      "start": 1316880,
+      "end": 1317214,
+      "kind": "code",
+      "sha256": "12685ca1c2ffa1c14bb42718882f2a0a105a6ba87282f0de8755e5bf0e384598",
+      "hex": "f0b503af2de9000f89b00446c06990464f4a8068904205d04e4a904202d04e4a904267d104f16000404503d08cf05cff026043602068a1668df09ef8bdeec00a4648d4f86c9010ee10aa0aeb000ba06eb9f1000f18bfd9460beb000630465ff0e5fe054688f0a6fb85420ad988f0a2fbb6f1ff3fcebfa0eb0b0058444042a06600e0a06e90b1e0665ff0d0fe05468af0c4fb854239d92068a56ed0f8c01020468847012db8bf4042e0662fe00020e0668cf0f0fd15d3642040f2cc410bfb00f090fbf1f6274888f0a1f98cf00dffcde900a602ae05463046f9f736fe234988f099f92068816e204609b0bde8000fbde8f04008471b4888f089f902ad88f0d1fa194988f0a4f9164d1ee0e06e89f067fdcde9021200eb09012068d0f8083102aa2046984778b192f0ecf909d00d4888f06df90df1080887f0acfc0d4988f055fa8af0dcfe00e00025284688f054bb"
+    },
+    {
+      "name": "limit_constants_and_logging_pointers",
+      "start": 1317216,
+      "end": 1317252,
+      "kind": "data",
+      "sha256": "3215639a51ee43ff90815dc43ff2eab496419f6c24e31dd017e6154b643c2f2b",
+      "hex": "707561707075747374647075008044ffc90200e09843032050091520ab091520100a1520"
+    },
+    {
+      "name": "limit_cap_getters",
+      "start": 1253318,
+      "end": 1253330,
+      "kind": "code",
+      "sha256": "b29aac3c8766da037587569317ea1413eb4f9233719332a12b17f441ef3c4f08",
+      "hex": "d0f8b4007047d0f8b8007047"
+    },
+    {
+      "name": "pll_backend_and_frequency_getter",
+      "start": 1253422,
+      "end": 1253470,
+      "kind": "code",
+      "sha256": "05460041026dd86978426f20f137e6780cd24d4bb38b6220f309aa7e54d8d960",
+      "hex": "dcb504af00ee101ad0f81c02144601a9a0f082fb002161609df0b1bce0b502afd0f81c0201a930f0ecf99ded010a8cbd"
+    },
+    {
+      "name": "signed_integer_to_pll_float",
+      "start": 1910598,
+      "end": 1910608,
+      "kind": "code",
+      "sha256": "b2c9f7321394a45a8279774a0306bea7f8858ca76ab4b80375cf594d963b0018",
+      "hex": "1a46b8eec00a8ff7cabd"
+    },
+    {
+      "name": "manager_setup_limits",
+      "start": 1288864,
+      "end": 1289126,
+      "kind": "code",
+      "sha256": "5beb671f20b1281edfc70f2e70876643258098ec538bf3669b42fb953b62c5df",
+      "hex": "f0b503af2de9000fb3b0002405468a4680f800420068d0f8c81028468847284600f0befc4ff0ff30042385f86c4231954ff0050c40f26629c5f868028df8c830bb4a8df8b130d5f83832a86d9af80010daf8046027942b93642330922e908df8bc102d968df8b0101e90cde92553b14bcde92125d5f82022d5f840621c94daf80840169095f8e9008df88cc08df88010cdf86c908df85dc08df85c102493d5f824321f961894cde928234ff4fa720a231992daf810201a9301281d920cbf95ed3b0ab7ee000acde913398ded120a15926ab1012a19bf4ff4fa724ff000084ff4f038cdf8708008bf4ff4fa720be04ff07a0940f299386422cdf86c90cdf870801992cdf85090"
+    },
+    {
+      "name": "manager_delivers_tracker_config",
+      "start": 1289292,
+      "end": 1289346,
+      "kind": "code",
+      "sha256": "c85c2009a01cd135bb595d0dd5e03e0998e0ece265083964c50b32c6a1c6b570",
+      "hex": "d5f83c0230220168cb6b1ea99847002840f0b080d5f83c02182201680b6c18a99847002840f0a680d5f83c0291f0dcfe002840f09f80"
+    },
+    {
+      "name": "tracker_base_constructor",
+      "start": 1250200,
+      "end": 1250268,
+      "kind": "code",
+      "sha256": "268e8f484ca9ce5514b0f1b974903c1da9c39f345efd89e329a5f6a87cbd66a3",
+      "hex": "f0b503af4df8048d05460e481c4690460e4608302860281d2af086f80320ac612e61c5f80c802887b868e8610020287568632863e862a8626862286228465df8048bf0bd"
+    },
+    {
+      "name": "tracker_constructor",
+      "start": 1319256,
+      "end": 1319302,
+      "kind": "code",
+      "sha256": "9a9f52016b9a530a00238877776d6ea896f299a9179695809ae55e696fa6af97",
+      "hex": "dcb504afbc680094eff71af9fa68002141650165416601664167016702643a69c263034ac166816608320260dcbd"
+    },
+    {
+      "name": "tracker_bootstrap",
+      "start": 1923236,
+      "end": 1923374,
+      "kind": "code",
+      "sha256": "71704d6e81e26e559796252cd6b9e7c037ef74aaa95b004d1d9782dab7d51f8a",
+      "hex": "e648e74e00f1080806f5227906f51a7a06f5847b06f1a80106f1c00206f178033046c6f80080cdf80890cdf804a0cdf800b06cf73ffc06f508745846c6f8ec50c6f8e85086f80451c6f80080c6f8f8405cf716fb6ff0004086f8fd50c6f800012698c6f81c022198c6f81802cd4808303060204683f768fb504683f749fd484683f746fdc84addf890b0"
+    },
+    {
+      "name": "pll_pointer_saved_in_bootstrap",
+      "start": 1922738,
+      "end": 1922748,
+      "kind": "code",
+      "sha256": "e39b40de9c18dad3228ac40e44b9079856eb9898780e679f082c0ded0aabdd2d",
+      "hex": "604800682690c4f89c01"
+    },
+    {
+      "name": "apply_pending_dynamic_config",
+      "start": 1248032,
+      "end": 1248088,
+      "kind": "code",
+      "sha256": "5857e04f6740d72de7f9e299bd0c270fb980b0bea2dd951a3c239346ef58bc1f",
+      "hex": "f0b503af4df8048d82b00546007d01280fd1a2f004f978b900242868d5f80c802e692c759cf0b1f902463046a1f0def900e0002498f041bc"
+    },
+    {
+      "name": "dynamic_setter_callback_binding",
+      "start": 1246236,
+      "end": 1246266,
+      "kind": "code",
+      "sha256": "829affe30138dad24d0239a155b18156e87d34965fd5401ea21accf9376ced0c",
+      "hex": "feb506afcde9041204a9054b002202910449019104499bf01cfc06b080bd"
+    },
+    {
+      "name": "dynamic_config_copy",
+      "start": 1249112,
+      "end": 1249210,
+      "kind": "code",
+      "sha256": "ff109de822f0a68cb08088fc49782d339a7bc26fadd9f924f0b2ddfa45f7b6dd",
+      "hex": "f0b503af4df804bd82b09ef057f99bf0a0ffa8b32068b0b328689bf09aff616888423ed128682168d0f8a82028469047002844d021686268e868e8f6dff90120284900242875e8698068884219d02649884216d02549884213d02868c16e28468847"
+    },
+    {
+      "name": "dynamic_config_validation",
+      "start": 1316736,
+      "end": 1316778,
+      "kind": "code",
+      "sha256": "0c474ac77e63177b29824781632e2054586ba3e26471e5f63cee987a35937ac6",
+      "hex": "08680a4a053890420dd84868053800091e2808d889680020052903d3b1f5fa7f98bf0120704700207047"
+    },
+    {
+      "name": "dynamic_size_getter",
+      "start": 1253258,
+      "end": 1253262,
+      "kind": "code",
+      "sha256": "1fbc95c3d82b152876ec82b53bca667f724700f463fa2f64707a80b1a5e090f2",
+      "hex": "18207047"
+    },
+    {
+      "name": "pending_config_pre_apply_dispatch",
+      "start": 1912126,
+      "end": 1912136,
+      "kind": "code",
+      "sha256": "7646205105fdc38aec8507adebc1088c2429f8bb2dc51d4c6701b2fc6dbd146b",
+      "hex": "2868d0f89c1028460847"
+    },
+    {
+      "name": "dynamic_size_dispatch",
+      "start": 1887914,
+      "end": 1887922,
+      "kind": "code",
+      "sha256": "73eca8b6ccdf1c207e24b0e1232489a32e0ba7fc803f65e867cd88b7143d3f71",
+      "hex": "d0f8ac1028460847"
+    },
+    {
+      "name": "copy_helper",
+      "start": 1908492,
+      "end": 1908498,
+      "kind": "code",
+      "sha256": "e4dda7f81889c3472e63dcf66165150e8e0471acdc5312cf1c014f1d04772351",
+      "hex": "414647f621ba"
+    },
+    {
+      "name": "frequency_getter_dispatch",
+      "start": 1894792,
+      "end": 1894802,
+      "kind": "code",
+      "sha256": "95f50fcad98015648460b3bc8a4e4e5d2cde22f7400ae618209c7ec8d6039717",
+      "hex": "d0f8e810204608471d46"
+    },
+    {
+      "name": "total_cap_dispatch",
+      "start": 1875908,
+      "end": 1875918,
+      "kind": "code",
+      "sha256": "b7c1fe493f4fad98b1fb5a1754a7e0961aed23b4da584fe4e18e46e2d881022e",
+      "hex": "2068d0f8c41020460847"
+    },
+    {
+      "name": "step_cap_dispatch",
+      "start": 1884202,
+      "end": 1884212,
+      "kind": "code",
+      "sha256": "7b2992c615eb5b8585fd251b21f4e477a8f141be1a21b50f1c360912e11a4102",
+      "hex": "2068d0f8c01020460847"
+    },
+    {
+      "name": "zero_update_complete_entry",
+      "start": 1247628,
+      "end": 1247710,
+      "kind": "code",
+      "sha256": "0d78288cf5b5c4a2fcc0e8f36b976cfe25aadd6700168b7bdecf37acc9353821",
+      "hex": "f0b503af2de9f00b0646011d02a8f5f74ffdf16930688c68c16e3046884705464e48002d814647d14d4df069294600f0c5f900284dd0f069294600f090f9002856d0b36a2bb1f06a31462246984700285ed1"
+    },
+    {
+      "name": "zero_update_complete_name_reference",
+      "start": 1247900,
+      "end": 1247922,
+      "kind": "code",
+      "sha256": "f5dd7faba79595c5343dd3a221f325f2b54ecbe645cf81de4df8f9d1013e667c",
+      "hex": "174899f0bdf8e84619499cf086fb194999f0a7fa95e7"
+    },
+    {
+      "name": "raw_pi_zero_remap",
+      "start": 1317706,
+      "end": 1317728,
+      "kind": "code",
+      "sha256": "d62d1d8a689e0372c38612aafda3b0c4761cbfd60b3df880b6550fb3db95aecb",
+      "hex": "ddf850804ff47a71b8f1000f04bf4ff00108cdf85080"
+    },
+    {
+      "name": "caller_loads_limit_method",
+      "start": 1901634,
+      "end": 1901652,
+      "kind": "code",
+      "sha256": "05d93486a1fe67b0a2b38d6c268903c3bc2d6218eaed5b110061e4db67121ddb",
+      "hex": "dde910021299cde90a022068d0f804317047"
+    },
+    {
+      "name": "caller_invokes_limit_method",
+      "start": 1317826,
+      "end": 1317842,
+      "kind": "code",
+      "sha256": "6d725e56fb13bab93f751c668f57a31e2dda6cd0ef7c3268f37367373ed0e294",
+      "hex": "8ef03efc0aaa2046984700284fd00546"
+    },
+    {
+      "name": "scheduler_invokes_pll_backend",
+      "start": 1315156,
+      "end": 1315190,
+      "kind": "code",
+      "sha256": "8ecf044497c2d0a6edab0e6ac9601b2833946159d012a516b34a4c34db8cefc5",
+      "hex": "f0b503af2de900079eb0044600689146d0f8e4501aaa1dab2046a847002840f0a180"
+    },
+    {
+      "name": "tracker_limit_vtable_region",
+      "start": 2356328,
+      "end": 2356404,
+      "kind": "data",
+      "sha256": "42c89b892ffc6f67838081139a0f88235d09a2e9f87dac8335751f9957e8484c",
+      "hex": "c71f1300cd1f1300d31f1300d91f1300dd1f1300eb1f1300f31f1300fb1f1300252013002f2013004b201300b117140061201300712013007520130095101400311114001118140055111400"
+    }
+  ],
+  "words": [
+    {
+      "name": "tracker_ram",
+      "offset": 1924164,
+      "u32": 537358080
+    },
+    {
+      "name": "tracker_derived_table_header",
+      "offset": 1924168,
+      "u32": 2356128
+    },
+    {
+      "name": "pll_pointer_source",
+      "offset": 1923124,
+      "u32": 1943324
+    },
+    {
+      "name": "pll_instance_pointer",
+      "offset": 1943324,
+      "u32": 536941164
+    },
+    {
+      "name": "dynamic_callback_pointer",
+      "offset": 1246272,
+      "u32": 1249113
+    },
+    {
+      "name": "dynamic_setter_name_pointer",
+      "offset": 1246276,
+      "u32": 2435283
+    },
+    {
+      "name": "dynamic_config_setter",
+      "offset": 2356200,
+      "u32": 1246237
+    },
+    {
+      "name": "update_complete_method",
+      "offset": 2356240,
+      "u32": 1247629
+    },
+    {
+      "name": "apply_dynamic_config_method",
+      "offset": 2356244,
+      "u32": 1248033
+    },
+    {
+      "name": "dynamic_size_method",
+      "offset": 2356308,
+      "u32": 1253259
+    },
+    {
+      "name": "step_cap_method",
+      "offset": 2356328,
+      "u32": 1253319
+    },
+    {
+      "name": "total_cap_method",
+      "offset": 2356332,
+      "u32": 1253325
+    },
+    {
+      "name": "backend_method",
+      "offset": 2356364,
+      "u32": 1253423
+    },
+    {
+      "name": "frequency_getter_method",
+      "offset": 2356368,
+      "u32": 1253451
+    },
+    {
+      "name": "limit_method",
+      "offset": 2356396,
+      "u32": 1316881
+    },
+    {
+      "name": "schedule_method",
+      "offset": 2356400,
+      "u32": 1315157
+    },
+    {
+      "name": "zero_complete_name_pointer",
+      "offset": 1248012,
+      "u32": 2435384
+    },
+    {
+      "name": "negative_nominal_frequency",
+      "offset": 1317228,
+      "u32": 4282679296
+    }
+  ],
+  "strings": [
+    {
+      "offset": 2435283,
+      "text": "setDynamicConfig"
+    },
+    {
+      "offset": 2435384,
+      "text": "_updateComplete"
+    },
+    {
+      "offset": 2437430,
+      "text": "A2DPSourceTracker.cpp"
+    }
+  ]
+}

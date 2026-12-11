@@ -1,0 +1,30 @@
+{
+  "pass": true,
+  "image": {
+    "bytes": 238176,
+    "sha256": "5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb"
+  },
+  "verified_regions": 32,
+  "bounded_code_bytes": 1498,
+  "verified_words": 30,
+  "source_pair_route": [
+    "Mando auxiliary SCM channel1 uses initialized timestamp-enabled configuration at RAM0x20a01648.",
+    "SCM ring decoder0xc938 reads [high_with_metadata, low], masks high&0x1fffffff, and returns [low, high].",
+    "SCM completion0x17d22 invokes callback through0x25b6a; callback0x25b8a saves the pair at Mando wrapper+0x50/+0x54.",
+    "Data-read callback0x25ae8 uses the saved pair, not the timestamp argument of that later callback, to update shared Mando state.",
+    "Mando thread0x23d64 places the shared pair into message+5/+9, already traced to Neo report01+12/+16."
+  ],
+  "header_clock_route": [
+    "Header adapter0x27aa8 calls the adjustable clock object at RAM0x20a00700.",
+    "Read0xf200 obtains raw low32 plus masked high16 from MMIO0x44080008/0x4408000c and applies software offset.",
+    "Optional backward-set hold is gated by object+0x55 bit0; it is initially clear and configurable through operation0x3e.",
+    "Initial scale field=1000000; conversion methods use reciprocal factors with constant1000000; header read itself does not call either conversion."
+  ],
+  "limits": [
+    "No live capture or hardware operations.",
+    "The low29 mask on the source high word does not establish a61-bit physical counter.",
+    "The physical SCM timestamp source, units, epoch, reset/continuity behavior and relation to the adjusted header clock remain unclosed.",
+    "No gesture duration, dispatch latency or radio delay can safely be inferred by subtracting the two report fields from this proof alone.",
+    "Header clock offset/hold cases show supported code behavior; they do not prove which adjustment operations occur in an actual session."
+  ]
+}

@@ -1,0 +1,632 @@
+{
+  "image": {
+    "member": "rkof.bin",
+    "bytes": 2546848,
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+  },
+  "address_convention": "extracted image file offsets; runtime addresses are labeled separately",
+  "regions": [
+    {
+      "label": "bootstrap_reference_and_constructor",
+      "start": "0x62d6",
+      "end_exclusive": "0x6310",
+      "kind": "code",
+      "sha256": "1e7310ae188f6d8c26e6f3c3aff11f5203a0860aa9339ee0f642cca30a41dda1"
+    },
+    {
+      "label": "pll_constructor",
+      "start": "0x166a6c",
+      "end_exclusive": "0x166a8a",
+      "kind": "code",
+      "sha256": "90e8aa4ce77b4d7a135c865e1673d5737191b77a9489b86b457335f371c6b5ff"
+    },
+    {
+      "label": "constructor_helper",
+      "start": "0x1ce1e4",
+      "end_exclusive": "0x1ce1ee",
+      "kind": "code",
+      "sha256": "07fe77e1225c7b1af99e6603a5e65f83a2f78b89126153f8ef95121a302f1671"
+    },
+    {
+      "label": "vtable_install_helper",
+      "start": "0x1d3d9c",
+      "end_exclusive": "0x1d3da2",
+      "kind": "code",
+      "sha256": "45959301a6865b60744b4d8a4f51e5faa9238481572e151db204f22cb8e43384"
+    },
+    {
+      "label": "installed_vtable",
+      "start": "0x242158",
+      "end_exclusive": "0x2421f0",
+      "kind": "data",
+      "sha256": "5f2162fc0dc82463dbdea723d778deada9af5434544690714e76fbb43145f247"
+    },
+    {
+      "label": "normal_initialization",
+      "start": "0x161c88",
+      "end_exclusive": "0x161de8",
+      "kind": "code",
+      "sha256": "a23a65f4591a581d511b4dbd7153255e69687baedcd66d55deb4a06d3d36ed4a"
+    },
+    {
+      "label": "init_u32_to_float",
+      "start": "0x1cc216",
+      "end_exclusive": "0x1cc220",
+      "kind": "code",
+      "sha256": "ebf0443cc8d59ec7704e94103224a81c40f9095233e1d10c4f3b157f8f6068fb"
+    },
+    {
+      "label": "init_reference_division",
+      "start": "0x1cc8da",
+      "end_exclusive": "0x1cc8e4",
+      "kind": "code",
+      "sha256": "fc32c009287d8f568d64d9b3098011a3359f5a50f0fe5f3113edadf4fb898355"
+    },
+    {
+      "label": "init_baseline_addition",
+      "start": "0x1cec22",
+      "end_exclusive": "0x1cec2c",
+      "kind": "code",
+      "sha256": "ba938ad12a42dc2d078dde9ce646c1e203f1af94d0d3aad14e185a66d6915e8c"
+    },
+    {
+      "label": "translator_core",
+      "start": "0x162178",
+      "end_exclusive": "0x1621da",
+      "kind": "code",
+      "sha256": "260e8a9a145b0cf4b076aa1598e38e3bff669b217166918d3d6e8523e0908409"
+    },
+    {
+      "label": "translator_status_and_return",
+      "start": "0x16227c",
+      "end_exclusive": "0x1622c0",
+      "kind": "code",
+      "sha256": "a92b318f6d23f9e329c4d6e17197b71bb2fa05e8d533fe25d4d7cf9670266b56"
+    },
+    {
+      "label": "direct_adjust",
+      "start": "0x162034",
+      "end_exclusive": "0x1620b0",
+      "kind": "code",
+      "sha256": "9e2df4ca9c1c8793e0def32e7327e72b287c7fcefff8b6c794a837e096338059"
+    },
+    {
+      "label": "direct_error_paths",
+      "start": "0x1620b0",
+      "end_exclusive": "0x162154",
+      "kind": "code",
+      "sha256": "6aa9712aa03a0a0b9bce6e16de16aa68e0776f70173296b793a637f44b3dba21"
+    },
+    {
+      "label": "dma_adjust",
+      "start": "0x1622e4",
+      "end_exclusive": "0x162368",
+      "kind": "code",
+      "sha256": "8b6fd163dd8348559bc237419880227f163c2cbafb4d240b742be81e5cd2bc59"
+    },
+    {
+      "label": "dma_error_paths",
+      "start": "0x162368",
+      "end_exclusive": "0x16240c",
+      "kind": "code",
+      "sha256": "c478240096578b3d3b6001971c1175271351967965b19e8493485cd12ebc948e"
+    },
+    {
+      "label": "local_perform_reset",
+      "start": "0x161f08",
+      "end_exclusive": "0x161f4a",
+      "kind": "code",
+      "sha256": "745b0957f6e5ce7139bb2d760b883d6873d8f155809720396e7c31d1609d3f01"
+    },
+    {
+      "label": "reset_return_epilogue",
+      "start": "0x1c9d22",
+      "end_exclusive": "0x1c9d2a",
+      "kind": "code",
+      "sha256": "a3e755c592e91660041be28c1f4c981caad28a774fe0143ed64138998a553dfe"
+    },
+    {
+      "label": "compute_audio_pll_frequency",
+      "start": "0x162430",
+      "end_exclusive": "0x162492",
+      "kind": "code",
+      "sha256": "79e5458fd21db2208570053e893a942226f5cc862821a33373547c4fb7f570b1"
+    },
+    {
+      "label": "argument_lock_helper",
+      "start": "0x1ce27c",
+      "end_exclusive": "0x1ce286",
+      "kind": "code",
+      "sha256": "4611543e09e43621c0aef9abd8897d8fb021d848d29761db087fa8024efa40ea"
+    },
+    {
+      "label": "translator_argument_helper",
+      "start": "0x1d241c",
+      "end_exclusive": "0x1d2424",
+      "kind": "code",
+      "sha256": "df05e2bd5a45396517a48e3839f5f966e4ab911928a8f1351d89f9360378acd6"
+    },
+    {
+      "label": "translator_call_helper",
+      "start": "0x1d2cee",
+      "end_exclusive": "0x1d2cf8",
+      "kind": "code",
+      "sha256": "99d19f1e1e17cef1d4f001b1d1fc7a7b5ab21c90c804566775d9a00964687082"
+    },
+    {
+      "label": "positive_float_check",
+      "start": "0x1cb99a",
+      "end_exclusive": "0x1cb9a4",
+      "kind": "code",
+      "sha256": "edfa92c6ebc82eb407383f36be13e50a2e82be6566a62cd88aa775228eb20b53"
+    },
+    {
+      "label": "reference_divider_getter",
+      "start": "0x166650",
+      "end_exclusive": "0x166672",
+      "kind": "code",
+      "sha256": "7271a6f4433b02e207011eb2e330274069cd1b63a5045cbec36a9827d4e48560"
+    },
+    {
+      "label": "output_divider_getter",
+      "start": "0x16669c",
+      "end_exclusive": "0x1666c2",
+      "kind": "code",
+      "sha256": "46e2400baaea1e48d5d5db7072b417e591d8c7f9635ec60e4e13ed4d6e2e182c"
+    },
+    {
+      "label": "integer_divider_getter",
+      "start": "0x1665fc",
+      "end_exclusive": "0x166624",
+      "kind": "code",
+      "sha256": "651ee76ffba75055f54486b9b12ad92f17ff1a7d514b8043ad8c7924dadf1649"
+    },
+    {
+      "label": "fraction_divider_getter",
+      "start": "0x166570",
+      "end_exclusive": "0x1665ca",
+      "kind": "code",
+      "sha256": "8032fb0b8dad8f8fb0586dcdc969ab472dfa7c41bcbf6418c19fa015b4e3fe79"
+    },
+    {
+      "label": "fraction_direct_encoder",
+      "start": "0x1663dc",
+      "end_exclusive": "0x16644a",
+      "kind": "code",
+      "sha256": "19a1fa0b9b37b2dd8ca9c979d17f1eeaa8aa672023d020d6934f4720c22b6d37"
+    },
+    {
+      "label": "fraction_dma_encoder",
+      "start": "0x1664d8",
+      "end_exclusive": "0x16655c",
+      "kind": "code",
+      "sha256": "e7beb1ee364a93b69ca90100fcf70de719cfff71f516a976d2ed12b7dd1ef8a2"
+    },
+    {
+      "label": "fraction_scale_convert_helper",
+      "start": "0x1d450e",
+      "end_exclusive": "0x1d451c",
+      "kind": "code",
+      "sha256": "1735ca7d6b4102ed8153271cdf9223df95e7ab3d155c549b4fb7cf6423625b59"
+    },
+    {
+      "label": "fraction_getter_u32_to_float",
+      "start": "0x1caee2",
+      "end_exclusive": "0x1caeec",
+      "kind": "code",
+      "sha256": "33157790ba5c37870ba660f6940d6059d4daabd360d235e7e4caf4128fb32cdb"
+    },
+    {
+      "label": "fraction_getter_argument_helper",
+      "start": "0x1cafa2",
+      "end_exclusive": "0x1cafac",
+      "kind": "code",
+      "sha256": "f13798456d7c186a769111af26cc32c68996e89ec7d106f8e2ca0fe82c1ed806"
+    },
+    {
+      "label": "register_read_argument_helper",
+      "start": "0x1cd786",
+      "end_exclusive": "0x1cd78c",
+      "kind": "code",
+      "sha256": "af6f1812c17161a471b15fa9b5b13ac5b4c6f1197c5f5c4bf6bb24c3487052df"
+    },
+    {
+      "label": "register_write_argument_helper",
+      "start": "0x1d0e30",
+      "end_exclusive": "0x1d0e36",
+      "kind": "code",
+      "sha256": "de7f7cdee61f454a06bf31078040386e9f87b6ef8e30c01f675bd2acad0b81eb"
+    },
+    {
+      "label": "getter_predicates",
+      "start": "0x166910",
+      "end_exclusive": "0x166918",
+      "kind": "code",
+      "sha256": "2e12aa375fa0d7331710d4dfff6f4d83b8060ebb247afcc3e1aaebd0c75e489b"
+    },
+    {
+      "label": "signed_input_adapter",
+      "start": "0x1d2746",
+      "end_exclusive": "0x1d2750",
+      "kind": "code",
+      "sha256": "b2c9f7321394a45a8279774a0306bea7f8858ca76ab4b80375cf594d963b0018"
+    },
+    {
+      "label": "a2dp_backend_adapter",
+      "start": "0x13202e",
+      "end_exclusive": "0x13204a",
+      "kind": "code",
+      "sha256": "6baee4fad1f91f446685b7bf3e70b54d767e0f4fad0e25151a742db182be2df4"
+    },
+    {
+      "label": "alternate_backend_adapter",
+      "start": "0x132170",
+      "end_exclusive": "0x13218c",
+      "kind": "code",
+      "sha256": "311743a76b2dc272eafaa91632c860fe29b0458f7511191a239d0cdf1180166c"
+    },
+    {
+      "label": "output_divider_choices",
+      "start": "0x24214c",
+      "end_exclusive": "0x242150",
+      "kind": "data",
+      "sha256": "a13b8a8f2bafa4fcd37140feac884f83d2e73e8871c8416726e14b17e13162f7"
+    }
+  ],
+  "anchors": [
+    {
+      "label": "bootstrap_object_base_low",
+      "at": "0x62da",
+      "bytes": "41f26025"
+    },
+    {
+      "label": "bootstrap_object_base_high",
+      "at": "0x62e2",
+      "bytes": "c2f20105"
+    },
+    {
+      "label": "bootstrap_reference_low",
+      "at": "0x62f6",
+      "bytes": "45f60026"
+    },
+    {
+      "label": "bootstrap_reference_high",
+      "at": "0x62fe",
+      "bytes": "c0f26226"
+    },
+    {
+      "label": "constructor_reference_store",
+      "at": "0x166a7a",
+      "bytes": "b968c463c56245620162"
+    },
+    {
+      "label": "initialization_scale_store",
+      "at": "0x161d6e",
+      "bytes": "9ded0a0a9ded0b1a6af04efa21ee000a01ee100ad8f800006af0a8fd85ed090a"
+    },
+    {
+      "label": "initialization_baseline_and_frequency",
+      "at": "0x161db8",
+      "bytes": "9ded0d0a9ded0c1ab8ee400a31ee000a95ed091a80ee011a85ed0a1a03e001ee101a6cf022ff0024"
+    },
+    {
+      "label": "translator_reads_scale_and_baseline",
+      "at": "0x16219e",
+      "bytes": "94ed090a94ed0b9ab7ee002a08ee009a9ded0b0ab8ee401a39ee410a"
+    },
+    {
+      "label": "translator_fraction_guards_and_store",
+      "at": "0x1621ba",
+      "bytes": "b4ee420af1ee10fa0adc31ee491ab4ee421af1ee10fa03da002586ed000a5ee0"
+    },
+    {
+      "label": "translator_range_error_literal_load",
+      "at": "0x16227c",
+      "bytes": "104d"
+    },
+    {
+      "label": "direct_calls_translator_before_setter",
+      "at": "0x162064",
+      "bytes": "09a970f042fed8bb28689ded090a816d28468847002840d12868826e"
+    },
+    {
+      "label": "direct_marks_changed_after_success",
+      "at": "0x162090",
+      "bytes": "95f8380010b9012085f838000024"
+    },
+    {
+      "label": "dma_calls_translator_before_translation",
+      "at": "0x162318",
+      "bytes": "09a970f0e8fce8bb28689ded090a31464246036e284698470028"
+    },
+    {
+      "label": "reset_uses_saved_fraction",
+      "at": "0x161f14",
+      "bytes": "90ed0d0a0068816d28468847"
+    },
+    {
+      "label": "reset_success_clears_flag_and_returns_zero",
+      "at": "0x161f20",
+      "bytes": "28b9002085f83800002067f0fabe"
+    },
+    {
+      "label": "reset_failure_branch_rejoins_zero_return",
+      "at": "0x161f48",
+      "bytes": "eee7"
+    },
+    {
+      "label": "frequency_readback_formula",
+      "at": "0x162470",
+      "bytes": "9ded060a9ded071a0024b8ee400a31ee000a96ed091a80ee010a85ed000a"
+    },
+    {
+      "label": "reference_divider_bits",
+      "at": "0x16666a",
+      "bytes": "0798c0f383202860"
+    },
+    {
+      "label": "output_divider_bits_and_table",
+      "at": "0x1666b6",
+      "bytes": "07980c49c0f38110085c2860"
+    },
+    {
+      "label": "integer_divider_bits",
+      "at": "0x16661c",
+      "bytes": "0798c0f344402860"
+    },
+    {
+      "label": "negative_fraction_encoding",
+      "at": "0x1664f4",
+      "bytes": "b7ee001a30ee010a9fed171a6ef005f841f0807407e0"
+    },
+    {
+      "label": "nonnegative_fraction_encoding",
+      "at": "0x16650a",
+      "bytes": "9fed141a20ee010abceec00a10ee104a"
+    },
+    {
+      "label": "dma_address_and_value_stores",
+      "at": "0x16652e",
+      "bytes": "0c482860079864f31800c8f80000"
+    },
+    {
+      "label": "fraction_getter_sign_branch",
+      "at": "0x166590",
+      "bytes": "0798c1010ad420f07f409fed141a64f0a0fc20ee010a85ed"
+    }
+  ],
+  "words": [
+    {
+      "at": "0x166a90",
+      "value": "0x242150"
+    },
+    {
+      "at": "0x162154",
+      "value": "0xe00002d8"
+    },
+    {
+      "at": "0x1622c0",
+      "value": "0xe00002e8"
+    },
+    {
+      "at": "0x1666ec",
+      "value": "0x24214c"
+    },
+    {
+      "at": "0x166694",
+      "value": "0x255a9c"
+    },
+    {
+      "at": "0x1666e4",
+      "value": "0x255ac4"
+    },
+    {
+      "at": "0x166648",
+      "value": "0x255a76"
+    },
+    {
+      "at": "0x1665f4",
+      "value": "0x255a4d"
+    },
+    {
+      "at": "0x161f50",
+      "value": "0x255c5d"
+    },
+    {
+      "at": "0x1622c8",
+      "value": "0x2555f5"
+    },
+    {
+      "at": "0x162500",
+      "value": "0x2555dc"
+    },
+    {
+      "at": "0x1da71c",
+      "value": "0x2001126c"
+    },
+    {
+      "at": "0x16644c",
+      "value": "0x4b800000"
+    },
+    {
+      "at": "0x16655c",
+      "value": "0x4b800000"
+    },
+    {
+      "at": "0x166560",
+      "value": "0x4246e020"
+    },
+    {
+      "at": "0x1665e4",
+      "value": "0xb3800000"
+    },
+    {
+      "at": "0x1665e8",
+      "value": "0x0"
+    },
+    {
+      "at": "0x1665ec",
+      "value": "0x33800000"
+    },
+    {
+      "at": "0x166568",
+      "value": "0x255a2e"
+    },
+    {
+      "at": "0x166454",
+      "value": "0x2559f3"
+    }
+  ],
+  "direct_branches": [
+    {
+      "at": "0x630c",
+      "target": "0x166a6c"
+    },
+    {
+      "at": "0x166a76",
+      "target": "0x1ce1e4"
+    },
+    {
+      "at": "0x166a86",
+      "target": "0x1d3d9c"
+    },
+    {
+      "at": "0x161d76",
+      "target": "0x1cc216"
+    },
+    {
+      "at": "0x161d86",
+      "target": "0x1cc8da"
+    },
+    {
+      "at": "0x161dda",
+      "target": "0x1cec22"
+    },
+    {
+      "at": "0x162184",
+      "target": "0x1d241c"
+    },
+    {
+      "at": "0x162066",
+      "target": "0x1d2cee"
+    },
+    {
+      "at": "0x16231a",
+      "target": "0x1d2cee"
+    },
+    {
+      "at": "0x1d2cf4",
+      "target": "0x162178"
+    },
+    {
+      "at": "0x162054",
+      "target": "0x1cb99a"
+    },
+    {
+      "at": "0x16205e",
+      "target": "0x1cb99a"
+    },
+    {
+      "at": "0x161f2a",
+      "target": "0x1c9d22"
+    },
+    {
+      "at": "0x13203e",
+      "target": "0x1d2746"
+    },
+    {
+      "at": "0x1d274c",
+      "target": "0x1622e4"
+    },
+    {
+      "at": "0x1663de",
+      "target": "0x1cb99a"
+    },
+    {
+      "at": "0x1663f4",
+      "target": "0x1d450e"
+    },
+    {
+      "at": "0x166406",
+      "target": "0x1d450e"
+    },
+    {
+      "at": "0x166426",
+      "target": "0x1d0e30"
+    },
+    {
+      "at": "0x166500",
+      "target": "0x1d450e"
+    },
+    {
+      "at": "0x166526",
+      "target": "0x1cd786"
+    },
+    {
+      "at": "0x166582",
+      "target": "0x1cafa2"
+    },
+    {
+      "at": "0x166588",
+      "target": "0x1cd786"
+    },
+    {
+      "at": "0x16659e",
+      "target": "0x1caee2"
+    },
+    {
+      "at": "0x1665ba",
+      "target": "0x1caee2"
+    },
+    {
+      "at": "0x1cd788",
+      "target": "0x166196"
+    },
+    {
+      "at": "0x1d0e32",
+      "target": "0x1661e8"
+    }
+  ],
+  "strings": [
+    {
+      "at": "0x255a9c",
+      "value": "_performGetCurrentReferenceDividerValue"
+    },
+    {
+      "at": "0x255ac4",
+      "value": "_performGetCurrentOutputDividerValue"
+    },
+    {
+      "at": "0x255a76",
+      "value": "_performGetCurrentIntegerDividerValue"
+    },
+    {
+      "at": "0x255a4d",
+      "value": "_performGetCurrentFractionalDividerValue"
+    },
+    {
+      "at": "0x255c5d",
+      "value": "_performReset"
+    },
+    {
+      "at": "0x2555f5",
+      "value": "_translatePLLAdjustToFractionalDivisor"
+    },
+    {
+      "at": "0x2555dc",
+      "value": "computeAudioPLLFrequency"
+    },
+    {
+      "at": "0x255638",
+      "value": "_performPrepareAdjustmentForDMA"
+    },
+    {
+      "at": "0x255a2e",
+      "value": "_performTranslateDividerForDMA"
+    },
+    {
+      "at": "0x2559f3",
+      "value": "_programFractionalDivisor"
+    }
+  ]
+}

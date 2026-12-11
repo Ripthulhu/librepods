@@ -1,0 +1,247 @@
+{
+  "image_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "unicorn_version": "2.1.4",
+  "scope": "explicit branch entry to original setup entry; controlled graph lookup",
+  "cases": [
+    {
+      "raw_clock_field": 0,
+      "callback_request_type": 0,
+      "stubbed_boundary": "graph property lookup resolves lrsM to installed LRS object",
+      "property_call": {
+        "component": "0x6c72734d",
+        "property": "0x200",
+        "bytes": 24
+      },
+      "payload_words": [
+        97,
+        250,
+        5000,
+        1,
+        0,
+        538018172
+      ],
+      "setup_input_words": [
+        97,
+        250,
+        5000,
+        1,
+        0,
+        538018172
+      ],
+      "selected_profile": "ASRC",
+      "instructions": 73,
+      "entry": "0x10b12a",
+      "stop": "HeadsetLRSClientManager setup entry, before executing setup"
+    },
+    {
+      "raw_clock_field": 1,
+      "callback_request_type": 0,
+      "stubbed_boundary": "graph property lookup resolves lrsM to installed LRS object",
+      "property_call": {
+        "component": "0x6c72734d",
+        "property": "0x200",
+        "bytes": 24
+      },
+      "payload_words": [
+        97,
+        250,
+        5000,
+        1,
+        1,
+        538018172
+      ],
+      "setup_input_words": [
+        97,
+        250,
+        5000,
+        1,
+        1,
+        538018172
+      ],
+      "selected_profile": "PLL",
+      "instructions": 73,
+      "entry": "0x10b12a",
+      "stop": "HeadsetLRSClientManager setup entry, before executing setup"
+    },
+    {
+      "raw_clock_field": 2,
+      "callback_request_type": 0,
+      "stubbed_boundary": "graph property lookup resolves lrsM to installed LRS object",
+      "property_call": {
+        "component": "0x6c72734d",
+        "property": "0x200",
+        "bytes": 24
+      },
+      "payload_words": [
+        97,
+        250,
+        5000,
+        1,
+        0,
+        538018172
+      ],
+      "setup_input_words": [
+        97,
+        250,
+        5000,
+        1,
+        0,
+        538018172
+      ],
+      "selected_profile": "ASRC",
+      "instructions": 73,
+      "entry": "0x10b12a",
+      "stop": "HeadsetLRSClientManager setup entry, before executing setup"
+    },
+    {
+      "raw_clock_field": 4294967295,
+      "callback_request_type": 0,
+      "stubbed_boundary": "graph property lookup resolves lrsM to installed LRS object",
+      "property_call": {
+        "component": "0x6c72734d",
+        "property": "0x200",
+        "bytes": 24
+      },
+      "payload_words": [
+        97,
+        250,
+        5000,
+        1,
+        0,
+        538018172
+      ],
+      "setup_input_words": [
+        97,
+        250,
+        5000,
+        1,
+        0,
+        538018172
+      ],
+      "selected_profile": "ASRC",
+      "instructions": 73,
+      "entry": "0x10b12a",
+      "stop": "HeadsetLRSClientManager setup entry, before executing setup"
+    },
+    {
+      "raw_clock_field": 0,
+      "callback_request_type": 1,
+      "stubbed_boundary": "graph property lookup resolves lrsM to installed LRS object",
+      "property_call": {
+        "component": "0x6c72734d",
+        "property": "0x200",
+        "bytes": 24
+      },
+      "payload_words": [
+        97,
+        250,
+        5000,
+        2,
+        0,
+        538018172
+      ],
+      "setup_input_words": [
+        97,
+        250,
+        5000,
+        2,
+        0,
+        538018172
+      ],
+      "selected_profile": "ASRC",
+      "instructions": 74,
+      "entry": "0x10b11e",
+      "stop": "HeadsetLRSClientManager setup entry, before executing setup"
+    },
+    {
+      "raw_clock_field": 1,
+      "callback_request_type": 1,
+      "stubbed_boundary": "graph property lookup resolves lrsM to installed LRS object",
+      "property_call": {
+        "component": "0x6c72734d",
+        "property": "0x200",
+        "bytes": 24
+      },
+      "payload_words": [
+        97,
+        250,
+        5000,
+        2,
+        1,
+        538018172
+      ],
+      "setup_input_words": [
+        97,
+        250,
+        5000,
+        2,
+        1,
+        538018172
+      ],
+      "selected_profile": "PLL",
+      "instructions": 74,
+      "entry": "0x10b11e",
+      "stop": "HeadsetLRSClientManager setup entry, before executing setup"
+    },
+    {
+      "raw_clock_field": 2,
+      "callback_request_type": 1,
+      "stubbed_boundary": "graph property lookup resolves lrsM to installed LRS object",
+      "property_call": {
+        "component": "0x6c72734d",
+        "property": "0x200",
+        "bytes": 24
+      },
+      "payload_words": [
+        97,
+        250,
+        5000,
+        2,
+        0,
+        538018172
+      ],
+      "setup_input_words": [
+        97,
+        250,
+        5000,
+        2,
+        0,
+        538018172
+      ],
+      "selected_profile": "ASRC",
+      "instructions": 74,
+      "entry": "0x10b11e",
+      "stop": "HeadsetLRSClientManager setup entry, before executing setup"
+    },
+    {
+      "raw_clock_field": 4294967295,
+      "callback_request_type": 1,
+      "stubbed_boundary": "graph property lookup resolves lrsM to installed LRS object",
+      "property_call": {
+        "component": "0x6c72734d",
+        "property": "0x200",
+        "bytes": 24
+      },
+      "payload_words": [
+        97,
+        250,
+        5000,
+        2,
+        0,
+        538018172
+      ],
+      "setup_input_words": [
+        97,
+        250,
+        5000,
+        2,
+        0,
+        538018172
+      ],
+      "selected_profile": "ASRC",
+      "instructions": 74,
+      "entry": "0x10b11e",
+      "stop": "HeadsetLRSClientManager setup entry, before executing setup"
+    }
+  ]
+}

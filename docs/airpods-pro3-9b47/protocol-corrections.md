@@ -11,6 +11,12 @@ full-image identities, selected instruction/table checks, reproducible static
 verifiers and one controlled replay of actual firmware instructions. Original
 firmware and private captures are not distributed.
 
+The subsequent [clock and sensor follow-up](clock-and-sensor-followup.md)
+extends these findings with tracker/PLL limits and error paths, receiver-mode
+identities and SCM timestamp provenance. The five corrections below retain
+their original evidence boundary; the linked follow-up records what was
+closed next.
+
 ## Corrections at a glance
 
 | Area | Earlier wording or gap | Corrected interpretation |

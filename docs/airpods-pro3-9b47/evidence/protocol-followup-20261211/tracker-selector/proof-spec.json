@@ -1,0 +1,359 @@
+{
+  "image": {
+    "bytes": 2546848,
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+  },
+  "regions": [
+    {
+      "label": "clock_tracker_request_wrapper",
+      "start": "0x10af1c",
+      "end_exclusive": "0x10af78",
+      "sha256": "cd17c463776256c9c3684e77489a084ae62556931a615a286365d8637463816e"
+    },
+    {
+      "label": "request_field_copy_and_log_names",
+      "start": "0x10b024",
+      "end_exclusive": "0x10b086",
+      "sha256": "8af77da0950e76c68f6ef54cc823d50344cf597a2141736e82712c1d8278b169"
+    },
+    {
+      "label": "request_type0_and_type1_profile_selector",
+      "start": "0x10b11e",
+      "end_exclusive": "0x10b13a",
+      "sha256": "dfc7af401ae6265a84091aef64a02933421eec879bdf5548276a1454e89ffc24"
+    },
+    {
+      "label": "zero_test_to_r2_helper",
+      "start": "0x1d4538",
+      "end_exclusive": "0x1d4540",
+      "sha256": "30b0c6df2e5eecd69646023c06d55092a1b40c2cadfaa24652366462613228df"
+    },
+    {
+      "label": "lrs_setup_API",
+      "start": "0x13c2c0",
+      "end_exclusive": "0x13c310",
+      "sha256": "dd4d30c8dbb9055cb2b74e3cfb7bc4a35ea2baeda06ad3702bdab8143b63e491"
+    },
+    {
+      "label": "sequence_lrs_setup_formatter",
+      "start": "0x1345d8",
+      "end_exclusive": "0x134634",
+      "sha256": "eb468525c590c619aea8c8b172127957ded1ede9c8bec77c3075bf063551459e"
+    },
+    {
+      "label": "formatter_graph_set_property_helper",
+      "start": "0x1cdbd2",
+      "end_exclusive": "0x1cdbe0",
+      "sha256": "41f0516f6b868152e3dc973596c9506ca6b697dcf040fa73e61d6eb4ab51f6ff"
+    },
+    {
+      "label": "lrs_base_property_dispatch",
+      "start": "0x12c200",
+      "end_exclusive": "0x12c270",
+      "sha256": "fcb6c4fc301598c3c191b6f24a00fbfbb7a5caa24ab63e3f0027610238f2782a"
+    },
+    {
+      "label": "lrs_property0x200_virtual_call",
+      "start": "0x12c56a",
+      "end_exclusive": "0x12c588",
+      "sha256": "0f2f0550b9a45063bebd795aca8cf75f1f0fc23cc802e3776641c12e1ca47343"
+    },
+    {
+      "label": "headset_lrs_class_filename_method",
+      "start": "0x13a194",
+      "end_exclusive": "0x13a1f0",
+      "sha256": "c5c7c7a542a2ec9553df8fbc20adb79fae97da5b8fb9c02331a9166b243ea4a9"
+    },
+    {
+      "label": "headset_lrs_bootstrap_object_binding",
+      "start": "0x1d7582",
+      "end_exclusive": "0x1d75aa",
+      "sha256": "4b394c5840cb77324161ae99f425215b52f3f7f06513a164477e34bc798b3d9f"
+    },
+    {
+      "label": "headset_lrs_bootstrap_source_tracker_pointer",
+      "start": "0x1d7612",
+      "end_exclusive": "0x1d7618",
+      "sha256": "0896ae1843d066ebcad9143d494530299b461af3447ad89b67180f8dc8ad7aac"
+    },
+    {
+      "label": "headset_lrs_bootstrap_vtable_restore",
+      "start": "0x1d7636",
+      "end_exclusive": "0x1d766c",
+      "sha256": "6b3a503ec6f22cbc5ce71ce3c875065585bc948da2863952a986ad2d0909a8f3"
+    },
+    {
+      "label": "headset_lrs_component_registration",
+      "start": "0x1d7764",
+      "end_exclusive": "0x1d7774",
+      "sha256": "3eeb03eaefe662f332ad0b2da82cebfc485608e6bbd313b9b2dde117f04ff52d"
+    },
+    {
+      "label": "lrs_component_initializer",
+      "start": "0x15b30c",
+      "end_exclusive": "0x15b31c",
+      "sha256": "734ac5873c7c04c828427ef80a954fec03fc14a5e8c2de1c6e005742a2472241"
+    },
+    {
+      "label": "component_identifier_write",
+      "start": "0x15db78",
+      "end_exclusive": "0x15dbb8",
+      "sha256": "aecb2bc055571511e26b6e3fafc30731ae66d0b65d12f83b09df337c2f6d616f"
+    },
+    {
+      "label": "source_tracker_bootstrap_pointer",
+      "start": "0x1d58a4",
+      "end_exclusive": "0x1d58de",
+      "sha256": "05d96fa2b7e4e1c1b7b3778c8ff1b5bc5261dd4231c5e859102676b0fc25f6dc"
+    },
+    {
+      "label": "source_tracker_bootstrap_final_table_and_save",
+      "start": "0x1d5904",
+      "end_exclusive": "0x1d5930",
+      "sha256": "2818936e1203be88fe5c77dc139166bbe938888aaf4c03a348e0da401b70fb65"
+    },
+    {
+      "label": "headset_lrs_raw_selector_config_assembly",
+      "start": "0x13aaa0",
+      "end_exclusive": "0x13aba6",
+      "sha256": "5beb671f20b1281edfc70f2e70876643258098ec538bf3669b42fb953b62c5df"
+    },
+    {
+      "label": "headset_lrs_separate_path_selection",
+      "start": "0x13aba6",
+      "end_exclusive": "0x13abb8",
+      "sha256": "4dd84db6e11dcb749c51592f873ba8d214fd428046c3a0c5d38b9237f3b7d4b9"
+    },
+    {
+      "label": "headset_lrs_source_tracker_config_delivery",
+      "start": "0x13ac4c",
+      "end_exclusive": "0x13ac74",
+      "sha256": "452b8825c27adc13db1b462ed530b0720910a5839d08d58b985822610d82afa0"
+    },
+    {
+      "label": "separate_sequence_manager_8byte_setter",
+      "start": "0x1335ec",
+      "end_exclusive": "0x133612",
+      "sha256": "1fe66d11415986191e7fc705c5bc05fe99d2f2462f1c42f155e53b46952062eb"
+    }
+  ],
+  "words": [
+    {
+      "label": "clock_request_callback",
+      "offset": "0x10af78",
+      "value": "0x10b025"
+    },
+    {
+      "label": "clock_tracker_source_filename",
+      "offset": "0x10af80",
+      "value": "0x251465"
+    },
+    {
+      "label": "clock_state_object",
+      "offset": "0x10b15c",
+      "value": "0x20118154"
+    },
+    {
+      "label": "PLL_literal_pointer",
+      "offset": "0x10b164",
+      "value": "0x252287"
+    },
+    {
+      "label": "ASRC_literal_pointer",
+      "offset": "0x10b168",
+      "value": "0x25228b"
+    },
+    {
+      "label": "setup_component",
+      "offset": "0x13c310",
+      "value": "0x6c72734d"
+    },
+    {
+      "label": "setup_sequence_singleton",
+      "offset": "0x13c314",
+      "value": "0x20076388"
+    },
+    {
+      "label": "setup_extra_context_base",
+      "offset": "0x13c318",
+      "value": "0x20118154"
+    },
+    {
+      "label": "sequence_setup_slot0x134",
+      "offset": "0x23c2cc",
+      "value": "0x1345d9"
+    },
+    {
+      "label": "headset_lrs_constructor_vtable_minus8",
+      "offset": "0x1d774c",
+      "value": "0x23e1f4"
+    },
+    {
+      "label": "headset_lrs_constructor_object",
+      "offset": "0x1d7750",
+      "value": "0x20081e50"
+    },
+    {
+      "label": "headset_lrs_base_vtable_minus8",
+      "offset": "0x1d775c",
+      "value": "0x23ffdc"
+    },
+    {
+      "label": "headset_lrs_component_base_literal",
+      "offset": "0x1d79e0",
+      "value": "0x6c727330"
+    },
+    {
+      "label": "headset_lrs_method_table_init",
+      "offset": "0x23e204",
+      "value": "0x13a195"
+    },
+    {
+      "label": "headset_lrs_method_table_property_set",
+      "offset": "0x23e248",
+      "value": "0x12c201"
+    },
+    {
+      "label": "headset_lrs_method_table_setup",
+      "offset": "0x23e2a0",
+      "value": "0x13aaa1"
+    },
+    {
+      "label": "headset_lrs_secondary_table_setup",
+      "offset": "0x240088",
+      "value": "0x13aaa1"
+    },
+    {
+      "label": "headset_lrs_source_filename_pointer",
+      "offset": "0x13a1f0",
+      "value": "0x252c67"
+    },
+    {
+      "label": "source_tracker_object_literal",
+      "offset": "0x1d5c44",
+      "value": "0x20076f00"
+    },
+    {
+      "label": "source_tracker_final_table_minus8",
+      "offset": "0x1d5c48",
+      "value": "0x23f3a0"
+    },
+    {
+      "label": "separate_sequence_slot0xa4",
+      "offset": "0x23c23c",
+      "value": "0x1335ed"
+    }
+  ],
+  "anchors": [
+    {
+      "offset": "0x10af38",
+      "hex": "aa68",
+      "meaning": "request wrapper reads raw clock kind from interface object +8"
+    },
+    {
+      "offset": "0x10af46",
+      "hex": "0692",
+      "meaning": "raw clock kind becomes request word +4"
+    },
+    {
+      "offset": "0x10b032",
+      "hex": "816802684368c068484ce3612388a261",
+      "meaning": "callback copies request words to state +0x18/+0x1c"
+    },
+    {
+      "offset": "0x10b05c",
+      "hex": "e069a169404b414a012808bf1a46238801ae",
+      "meaning": "raw kind ==1 selects PLL literal; other values use ASRC literal"
+    },
+    {
+      "offset": "0x10b12e",
+      "hex": "0138c9f002fa404631f0c3f8",
+      "meaning": "subtract1; helper writes selector bool to r2; setup API call"
+    },
+    {
+      "offset": "0x1d4538",
+      "hex": "b0fa80f042097047",
+      "meaning": "CLZ then logical shift5 gives r2 = (input ==0)"
+    },
+    {
+      "offset": "0x13c2d0",
+      "hex": "d4f834410392",
+      "meaning": "installed sequence setup slot +0x134; selector saved at caller stack +0xc"
+    },
+    {
+      "offset": "0x1345e6",
+      "hex": "7c690894",
+      "meaning": "formatter copies caller stack +0xc to payload +0x10"
+    },
+    {
+      "offset": "0x134600",
+      "hex": "1822009204ab4ff40072a047",
+      "meaning": "24-byte payload, internal graph property0x200, set-property virtual call"
+    },
+    {
+      "offset": "0x12c234",
+      "hex": "a701",
+      "meaning": "TBH entry for property0x200"
+    },
+    {
+      "offset": "0x12c56a",
+      "hex": "2868d0f8a42002e02868d0f8a020284621469047",
+      "meaning": "property0x200 calls installed slot +0xa4 using unchanged data pointer"
+    },
+    {
+      "offset": "0x13ab52",
+      "hex": "daf81020",
+      "meaning": "setup loads its independent profile selector from argument +0x10"
+    },
+    {
+      "offset": "0x13ab70",
+      "hex": "6ab1012a19bf4ff4fa724ff000084ff4f038cdf8708008bf4ff4fa720be04ff07a0940f299386422cdf86c90cdf870801992cdf85090",
+      "meaning": "raw selector branch sets dynamic caps 122/921 or614/122880"
+    },
+    {
+      "offset": "0x13aba6",
+      "hex": "daf80c008b490228079175d0012840f0cf80",
+      "meaning": "argument +0xc separately selects path1 or2"
+    },
+    {
+      "offset": "0x13ac60",
+      "hex": "d5f83c02182201680b6c18a99847",
+      "meaning": "source path delivers24-byte dynamic record to object+0x23c virtual+0x40"
+    },
+    {
+      "offset": "0x1d592e",
+      "hex": "0f96",
+      "meaning": "bootstrap saves A2DPSourceTracker pointer at stack+0x3c"
+    },
+    {
+      "offset": "0x1d7612",
+      "hex": "0f98c6f83c02",
+      "meaning": "bootstrap consumes saved source pointer into HeadsetLRS+0x23c"
+    }
+  ],
+  "strings": [
+    {
+      "offset": "0x251465",
+      "text": "clock_tracker_impl_rtk.cpp"
+    },
+    {
+      "offset": "0x252287",
+      "text": "PLL"
+    },
+    {
+      "offset": "0x25228b",
+      "text": "ASRC"
+    },
+    {
+      "offset": "0x252c67",
+      "text": "HeadsetLRSClientManager.cpp"
+    }
+  ],
+  "data_ranges": [
+    {
+      "label": "TBH offsets for internal properties0x1f4..0x20d",
+      "start": "0x12c21c",
+      "end_exclusive": "0x12c250"
+    }
+  ]
+}

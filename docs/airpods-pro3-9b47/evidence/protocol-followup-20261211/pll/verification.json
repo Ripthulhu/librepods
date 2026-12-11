@@ -1,0 +1,42 @@
+{
+  "all_passed": true,
+  "image_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "bounded_regions": 38,
+  "instruction_anchors": 24,
+  "literal_words": 20,
+  "direct_branches": 27,
+  "named_strings": 10,
+  "bounded_bytes": 2166,
+  "bootstrap_reference_frequency_integer": 40000000,
+  "bootstrap_runtime_object": "0x2001126c",
+  "installed_vtable": "0x242158",
+  "installed_method_slots": {
+    "0x28": "0x161c89",
+    "0x34": "0x161f09",
+    "0x58": "0x1663dd",
+    "0x60": "0x1664d9",
+    "0x64": "0x166571",
+    "0x68": "0x1665fd",
+    "0x6c": "0x166651",
+    "0x70": "0x16669d"
+  },
+  "output_divider_lookup": [
+    1,
+    16,
+    32,
+    64
+  ],
+  "finite_fraction_interval": "-1 < f <= 1",
+  "range_error": "0xe00002e8",
+  "not_initialized_error": "0xe00002d8",
+  "reset_failure_rejoins_zero_return": true,
+  "fraction_encoding_scale": 16777216,
+  "dma_prepared_register_address": "0x4246e020",
+  "firmware_executed": false,
+  "device_requests": 0,
+  "limits": [
+    "This verifies the selected source evidence, not whole-firmware behavior.",
+    "The companion replay supplies controlled divider accessors and bypasses logging/locks.",
+    "No hardware state, clock convergence, audible cause, host command or pause/reset equivalence is established."
+  ]
+}

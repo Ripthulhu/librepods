@@ -6,9 +6,12 @@ through **11 December 2026**. It describes the evidence needed to implement and 
 protocols. Probe behavior is separate from LibrePods runtime support: adding this
 documentation does not add a raw-stem feature to the LibrePods application.
 
-Start with the [11 December correction pass](protocol-corrections.md) for the
-receiver target's width/range, mode-dependent audio telemetry, newly named Neo
-classifiers and the distinction between host control names and local setters.
+Start with the [clock and sensor follow-up](clock-and-sensor-followup.md) for the
+latest tracker limits, PLL arithmetic and encoding edge, ULLA receiver identities
+and SCM timestamp provenance. The preceding
+[11 December correction pass](protocol-corrections.md) covers the receiver
+target's width/range, mode-dependent audio telemetry, newly named Neo classifiers
+and the distinction between host control names and local setters.
 Earlier app audits remain tied to their stated commits; the current
 [Android protocol contract](../../android/PROTOCOL.md) records implemented
 camera actions, custom stem controls and charging behavior.
@@ -17,6 +20,7 @@ camera actions, custom stem controls and charging behavior.
 
 | Reference | Contents |
 | --- | --- |
+| [Clock and sensor follow-up](clock-and-sensor-followup.md) | Tracker step/total limits and PLL/ASRC selector, initialized PLL baseline and encoder endpoint, reset errors, ULLA/ULLA Lite mode producer, SCM source metadata and adjustable header clock |
 | [11 December corrections](protocol-corrections.md) | Rechecked control ingress/validation, local dispatch coverage, mode-dependent MTIC fields and completed Neo field provenance |
 | [Stem input](stem-input.md) | Classified gestures versus numeric telemetry, control-channel experiments, exact provider binding, feature GET/SET sequence, report layouts, signed fields and cleanup |
 | [Capture findings](capture-findings.md) | Progress from service discovery to raw delivery, both physical stems in separate sessions, swipe direction, marker corrections, duplicate routes, analytics and validation boundaries |
@@ -48,7 +52,7 @@ must not be silently replaced with the separate stem layouts documented here.
 | Swipe trajectory orientation agrees across the two stems | All six right and 21 left classified swipes agree; the scale is an uncalibrated internal value, not distance |
 | Native Neo and neorelay are duplicate delivery routes in these captures | Byte-equivalent report payloads after their ID byte; two services do not establish two simultaneous physical streams |
 | Internal Neo codes 2 and 4 have firmware-derived names | Named RTPF completion paths establish DoubleClick and TripleClick; the raw captures still lack those values. RKOF maps them to AACP events 6 and 7 |
-| Neo report 01 carries separately sourced header and input-frame words | Bytes 2–9 come from the dispatch clock; bytes 12–19 preserve the input-frame pair. A shared timebase or latency calculation is not established |
+| Neo report 01 carries separately sourced header and input-frame words | Bytes 2–9 come from an adjustable dispatch clock; bytes 12–19 preserve normalized SCM channel-1 metadata reused on channel-0 completion. A shared timebase or latency calculation is not established |
 | Processed force and baseline are signed 16-bit fields | Firmware producers, sign-extending loads, serializers and literal capture bytes |
 | Analytics carries event-associated diagnostics | All 39 reports correlate with the active provider's classifications across both sessions; hold analytics arrives with release |
 | IED state is available through both passive events and a manual query | Probe 0.1.8 native events and D9 replies agree with user-reported in-ear and tabletop configurations; detailed state and hint are separate fields |
@@ -58,10 +62,13 @@ must not be silently replaced with the separate stem layouts documented here.
 | Neo rate and classified-output activation are separate | C0 gates automatic updates and DE=2 enables recognition/output; D0=4 alone only changes scan policy. C0 clear has no immediate natural-state resync; no off-ear override was sent or implemented |
 | Driver feature 83 exposes internal communication rings | Two complete native snapshots match firmware capacity initializers; these are non-atomic processor diagnostics, not audio-latency or RF counters |
 | A2DP target changes feed a stateful source-clock controller | The traced PI calculation retains its integral across target changes; this is firmware behaviour, not a new stability defect or measured convergence time |
+| The installed source tracker has downstream total and step limits | Closed PLL/ASRC setup profiles select different native frequency caps; this does not map them to Game Mode or prove closed-loop stability |
+| PLL offsets use an initialized baseline | Repeating the same offset does not accumulate in the translator. The accepted `+1` fraction encodes to a word the shared getter decodes as zero; runtime reachability and audible effects are unproved |
+| Local PLL reset status does not guarantee restoration | Its setter-failure path returns zero and leaves the changed flag unchanged; a host pause/resume route to that callback remains unproved |
 | Receiver target validation reads a 16-bit value | Control `0x0b` permits 15–1000 inclusive before its setter; zero does not request a default in this path. This is not a measured physical latency range |
 | Decoder statistics have a local graph reset boundary | Notification 5 maps to `prme → runn`; the PLC histogram's final bin can count zero attempts as well as runs of eight or more. This is not a mapping of every AVDTP resume |
 | One native AMP microphone construction batches four encoded units | Four 7.5 ms units represent 30 ms of source audio; the packetizer preserves partial batches. This is not measured end-to-end delay or the downlink buffer target |
-| Decoder histograms have a mode-dependent MTIC export route | Installed 9B47 provider submits event `0x00110001` with a 451-byte payload; the `dwn0` branch supplies PLC/GAP histograms, but collector modes 4/5 populate shared positions differently. No native audio row has been captured |
+| Decoder histograms have a mode-dependent MTIC export route | Installed 9B47 provider submits event `0x00110001` with a 451-byte payload; the `dwn0` branch supplies PLC/GAP histograms, while modes 4/5 select ULLA/ULLA Lite and populate shared positions differently. No native audio row has been captured |
 | Audio-provider eligibility has a remote SDP input | Device ID source/vendor fields reach the Apple-pattern gate; the existing identity setting supplies an accepted pair, but initialized/cached positives and multipoint ownership prevent a universal prerequisite claim |
 | The audio-quality snapshot has a stream-teardown trigger | The ordinary A2DP/HFP stop lifecycle collects before completion and reaches the exporter; a UI pause and every eventual record's freshness remain unproved |
 | MTIC requests and app retention are separate requirements | Solicitation reconsiders queued metrics in an applicable state; the current battery reader can complete an unknown asset while discarding its audio content |
@@ -130,7 +137,12 @@ code namespaces or count duplicate service routes as extra physical actions.
 - Physical units, calibration and absolute meaning of the touch trajectory;
   applicability to other firmware versions and models.
 - Live raw observations of the now firmware-named double/triple classifier
-  values and interpretation of remaining analytics fields and source-frame words.
+  values and interpretation of remaining analytics fields; the physical SCM
+  timestamp source, its units/reset behavior, and its relationship to the
+  independently adjustable report-header clock.
+- Host pause/resume mapping to tracker, PLL and DSP reset boundaries; actual
+  scheduler/divider behavior during a glitch and reachability of the fractional
+  encoder endpoint under the installed limits.
 - The complete Apple-specific camera activation/ownership sequence. LibrePods'
   implemented Android camera action is a separate host integration; advertising
   the Apple capability does not establish that sequence.

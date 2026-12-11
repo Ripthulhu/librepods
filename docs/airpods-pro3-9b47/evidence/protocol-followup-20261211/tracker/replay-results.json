@@ -1,0 +1,545 @@
+{
+  "image_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "unicorn_version": "2.1.4",
+  "scope": "bounded tracker and setup execution, not closed-loop or live audio",
+  "clamp_cases": [
+    {
+      "name": "small positive",
+      "input_request": 1,
+      "readback_deviation": 0,
+      "previous_step": 0,
+      "step_cap": 122,
+      "total_cap": 921,
+      "state_fourcc_value": "0x75706474",
+      "stored_request": 1,
+      "stored_step": 1,
+      "return": "0x00000000",
+      "calls": [
+        {
+          "method": "scheduled adjustment",
+          "signed_argument": 1,
+          "time_words": [
+            305419896,
+            591751049
+          ]
+        }
+      ],
+      "instructions": 102,
+      "controlled_boundaries": [
+        "PLL frequency readback supplies controlled float",
+        "scheduled adjustment records arguments; returns success"
+      ]
+    },
+    {
+      "name": "step positive",
+      "input_request": 500,
+      "readback_deviation": 0,
+      "previous_step": 0,
+      "step_cap": 122,
+      "total_cap": 921,
+      "state_fourcc_value": "0x75706474",
+      "stored_request": 500,
+      "stored_step": 122,
+      "return": "0x00000000",
+      "calls": [
+        {
+          "method": "scheduled adjustment",
+          "signed_argument": 122,
+          "time_words": [
+            305419896,
+            591751049
+          ]
+        }
+      ],
+      "instructions": 112,
+      "controlled_boundaries": [
+        "PLL frequency readback supplies controlled float",
+        "scheduled adjustment records arguments; returns success"
+      ]
+    },
+    {
+      "name": "step negative",
+      "input_request": -500,
+      "readback_deviation": 0,
+      "previous_step": 0,
+      "step_cap": 122,
+      "total_cap": 921,
+      "state_fourcc_value": "0x75706474",
+      "stored_request": -500,
+      "stored_step": -122,
+      "return": "0x00000000",
+      "calls": [
+        {
+          "method": "scheduled adjustment",
+          "signed_argument": -122,
+          "time_words": [
+            305419896,
+            591751049
+          ]
+        }
+      ],
+      "instructions": 115,
+      "controlled_boundaries": [
+        "PLL frequency readback supplies controlled float",
+        "scheduled adjustment records arguments; returns success"
+      ]
+    },
+    {
+      "name": "positive total bound",
+      "input_request": 500,
+      "readback_deviation": 900,
+      "previous_step": 1,
+      "step_cap": 122,
+      "total_cap": 921,
+      "state_fourcc_value": "0x75706474",
+      "stored_request": 21,
+      "stored_step": 21,
+      "return": "0x00000000",
+      "calls": [
+        {
+          "method": "scheduled adjustment",
+          "signed_argument": 921,
+          "time_words": [
+            305419896,
+            591751049
+          ]
+        }
+      ],
+      "instructions": 114,
+      "controlled_boundaries": [
+        "PLL frequency readback supplies controlled float",
+        "scheduled adjustment records arguments; returns success"
+      ]
+    },
+    {
+      "name": "negative total bound",
+      "input_request": -500,
+      "readback_deviation": -900,
+      "previous_step": -1,
+      "step_cap": 122,
+      "total_cap": 921,
+      "state_fourcc_value": "0x75706474",
+      "stored_request": -21,
+      "stored_step": -21,
+      "return": "0x00000000",
+      "calls": [
+        {
+          "method": "scheduled adjustment",
+          "signed_argument": -921,
+          "time_words": [
+            305419896,
+            591751049
+          ]
+        }
+      ],
+      "instructions": 117,
+      "controlled_boundaries": [
+        "PLL frequency readback supplies controlled float",
+        "scheduled adjustment records arguments; returns success"
+      ]
+    },
+    {
+      "name": "positive bound becomes zero",
+      "input_request": 100,
+      "readback_deviation": 921,
+      "previous_step": 1,
+      "step_cap": 122,
+      "total_cap": 921,
+      "state_fourcc_value": "0x75706474",
+      "stored_request": 0,
+      "stored_step": 0,
+      "return": "0x00000000",
+      "calls": [
+        {
+          "method": "update complete"
+        }
+      ],
+      "instructions": 94,
+      "controlled_boundaries": [
+        "PLL frequency readback supplies controlled float",
+        "update-complete state machine records call; returns success"
+      ]
+    },
+    {
+      "name": "negative bound becomes zero",
+      "input_request": -100,
+      "readback_deviation": -921,
+      "previous_step": -1,
+      "step_cap": 122,
+      "total_cap": 921,
+      "state_fourcc_value": "0x75706474",
+      "stored_request": 0,
+      "stored_step": 0,
+      "return": "0x00000000",
+      "calls": [
+        {
+          "method": "update complete"
+        }
+      ],
+      "instructions": 96,
+      "controlled_boundaries": [
+        "PLL frequency readback supplies controlled float",
+        "update-complete state machine records call; returns success"
+      ]
+    },
+    {
+      "name": "outlying readback corrected",
+      "input_request": -10,
+      "readback_deviation": 1000,
+      "previous_step": 1,
+      "step_cap": 122,
+      "total_cap": 921,
+      "state_fourcc_value": "0x75706474",
+      "stored_request": -79,
+      "stored_step": -79,
+      "return": "0x00000000",
+      "calls": [
+        {
+          "method": "scheduled adjustment",
+          "signed_argument": 921,
+          "time_words": [
+            305419896,
+            591751049
+          ]
+        }
+      ],
+      "instructions": 115,
+      "controlled_boundaries": [
+        "PLL frequency readback supplies controlled float",
+        "scheduled adjustment records arguments; returns success"
+      ]
+    },
+    {
+      "name": "zero input with outlying readback",
+      "input_request": 0,
+      "readback_deviation": 1000,
+      "previous_step": 1,
+      "step_cap": 122,
+      "total_cap": 921,
+      "state_fourcc_value": "0x75706474",
+      "stored_request": -79,
+      "stored_step": -79,
+      "return": "0x00000000",
+      "calls": [
+        {
+          "method": "scheduled adjustment",
+          "signed_argument": 921,
+          "time_words": [
+            305419896,
+            591751049
+          ]
+        }
+      ],
+      "instructions": 115,
+      "controlled_boundaries": [
+        "PLL frequency readback supplies controlled float",
+        "scheduled adjustment records arguments; returns success"
+      ]
+    },
+    {
+      "name": "direct zero at baseline",
+      "input_request": 0,
+      "readback_deviation": 0,
+      "previous_step": 0,
+      "step_cap": 122,
+      "total_cap": 921,
+      "state_fourcc_value": "0x75706474",
+      "stored_request": 0,
+      "stored_step": 0,
+      "return": "0x00000000",
+      "calls": [
+        {
+          "method": "update complete"
+        }
+      ],
+      "instructions": 82,
+      "controlled_boundaries": [
+        "PLL frequency readback supplies controlled float",
+        "update-complete state machine records call; returns success"
+      ]
+    },
+    {
+      "name": "no previous step",
+      "input_request": 20,
+      "readback_deviation": 900,
+      "previous_step": 0,
+      "step_cap": 122,
+      "total_cap": 921,
+      "state_fourcc_value": "0x75706474",
+      "stored_request": 20,
+      "stored_step": 20,
+      "return": "0x00000000",
+      "calls": [
+        {
+          "method": "scheduled adjustment",
+          "signed_argument": 20,
+          "time_words": [
+            305419896,
+            591751049
+          ]
+        }
+      ],
+      "instructions": 102,
+      "controlled_boundaries": [
+        "PLL frequency readback supplies controlled float",
+        "scheduled adjustment records arguments; returns success"
+      ]
+    },
+    {
+      "name": "previous step exists",
+      "input_request": 20,
+      "readback_deviation": 900,
+      "previous_step": 1,
+      "step_cap": 122,
+      "total_cap": 921,
+      "state_fourcc_value": "0x75706474",
+      "stored_request": 20,
+      "stored_step": 20,
+      "return": "0x00000000",
+      "calls": [
+        {
+          "method": "scheduled adjustment",
+          "signed_argument": 920,
+          "time_words": [
+            305419896,
+            591751049
+          ]
+        }
+      ],
+      "instructions": 103,
+      "controlled_boundaries": [
+        "PLL frequency readback supplies controlled float",
+        "scheduled adjustment records arguments; returns success"
+      ]
+    },
+    {
+      "name": "larger step boundary",
+      "input_request": 614,
+      "readback_deviation": 0,
+      "previous_step": 0,
+      "step_cap": 614,
+      "total_cap": 122880,
+      "state_fourcc_value": "0x75706474",
+      "stored_request": 614,
+      "stored_step": 614,
+      "return": "0x00000000",
+      "calls": [
+        {
+          "method": "scheduled adjustment",
+          "signed_argument": 614,
+          "time_words": [
+            305419896,
+            591751049
+          ]
+        }
+      ],
+      "instructions": 102,
+      "controlled_boundaries": [
+        "PLL frequency readback supplies controlled float",
+        "scheduled adjustment records arguments; returns success"
+      ]
+    },
+    {
+      "name": "larger step exceeded",
+      "input_request": 1000,
+      "readback_deviation": 0,
+      "previous_step": 0,
+      "step_cap": 614,
+      "total_cap": 122880,
+      "state_fourcc_value": "0x75706474",
+      "stored_request": 1000,
+      "stored_step": 614,
+      "return": "0x00000000",
+      "calls": [
+        {
+          "method": "scheduled adjustment",
+          "signed_argument": 614,
+          "time_words": [
+            305419896,
+            591751049
+          ]
+        }
+      ],
+      "instructions": 112,
+      "controlled_boundaries": [
+        "PLL frequency readback supplies controlled float",
+        "scheduled adjustment records arguments; returns success"
+      ]
+    },
+    {
+      "name": "larger total boundary",
+      "input_request": 1000,
+      "readback_deviation": 122800,
+      "previous_step": 1,
+      "step_cap": 614,
+      "total_cap": 122880,
+      "state_fourcc_value": "0x75706474",
+      "stored_request": 80,
+      "stored_step": 80,
+      "return": "0x00000000",
+      "calls": [
+        {
+          "method": "scheduled adjustment",
+          "signed_argument": 122880,
+          "time_words": [
+            305419896,
+            591751049
+          ]
+        }
+      ],
+      "instructions": 114,
+      "controlled_boundaries": [
+        "PLL frequency readback supplies controlled float",
+        "scheduled adjustment records arguments; returns success"
+      ]
+    },
+    {
+      "name": "zero total cap",
+      "input_request": 100,
+      "readback_deviation": 0,
+      "previous_step": 0,
+      "step_cap": 614,
+      "total_cap": 0,
+      "state_fourcc_value": "0x75706474",
+      "stored_request": 0,
+      "stored_step": 0,
+      "return": "0x00000000",
+      "calls": [
+        {
+          "method": "update complete"
+        }
+      ],
+      "instructions": 93,
+      "controlled_boundaries": [
+        "PLL frequency readback supplies controlled float",
+        "update-complete state machine records call; returns success"
+      ]
+    },
+    {
+      "name": "other allowed state",
+      "input_request": 1,
+      "readback_deviation": 0,
+      "previous_step": 0,
+      "step_cap": 122,
+      "total_cap": 921,
+      "state_fourcc_value": "0x70617570",
+      "stored_request": 1,
+      "stored_step": 1,
+      "return": "0x00000000",
+      "calls": [
+        {
+          "method": "scheduled adjustment",
+          "signed_argument": 1,
+          "time_words": [
+            305419896,
+            591751049
+          ]
+        }
+      ],
+      "instructions": 96,
+      "controlled_boundaries": [
+        "PLL frequency readback supplies controlled float",
+        "scheduled adjustment records arguments; returns success"
+      ]
+    },
+    {
+      "name": "other allowed state",
+      "input_request": 1,
+      "readback_deviation": 0,
+      "previous_step": 0,
+      "step_cap": 122,
+      "total_cap": 921,
+      "state_fourcc_value": "0x73747570",
+      "stored_request": 1,
+      "stored_step": 1,
+      "return": "0x00000000",
+      "calls": [
+        {
+          "method": "scheduled adjustment",
+          "signed_argument": 1,
+          "time_words": [
+            305419896,
+            591751049
+          ]
+        }
+      ],
+      "instructions": 99,
+      "controlled_boundaries": [
+        "PLL frequency readback supplies controlled float",
+        "scheduled adjustment records arguments; returns success"
+      ]
+    },
+    {
+      "name": "rejected state",
+      "input_request": 1,
+      "readback_deviation": 0,
+      "previous_step": 0,
+      "step_cap": 122,
+      "total_cap": 921,
+      "state_fourcc_value": "0x00000000",
+      "stored_request": 0,
+      "stored_step": 0,
+      "return": "0xe00002c9",
+      "calls": [],
+      "instructions": 34,
+      "controlled_boundaries": [
+        "error logging helper 0x1c9c1c suppressed",
+        "error logging helper 0x1c9eb2 suppressed",
+        "error logging helper 0x1c9c5e suppressed"
+      ]
+    }
+  ],
+  "setup_cases": [
+    {
+      "raw_setup_selector": 0,
+      "dynamic_config_u32": [
+        100,
+        100,
+        10,
+        122,
+        921,
+        0
+      ],
+      "instructions": 79,
+      "controlled_boundaries": [
+        "pre-setup preparation 0x2f0100 returns success",
+        "pre-setup preparation 0x13b440 returns success"
+      ],
+      "stop": "before setup argument+0x0c path selection and configuration delivery"
+    },
+    {
+      "raw_setup_selector": 1,
+      "dynamic_config_u32": [
+        100,
+        500,
+        10,
+        614,
+        122880,
+        1
+      ],
+      "instructions": 79,
+      "controlled_boundaries": [
+        "pre-setup preparation 0x2f0100 returns success",
+        "pre-setup preparation 0x13b440 returns success"
+      ],
+      "stop": "before setup argument+0x0c path selection and configuration delivery"
+    },
+    {
+      "raw_setup_selector": 2,
+      "dynamic_config_u32": [
+        100,
+        500,
+        10,
+        614,
+        0,
+        2
+      ],
+      "instructions": 78,
+      "controlled_boundaries": [
+        "pre-setup preparation 0x2f0100 returns success",
+        "pre-setup preparation 0x13b440 returns success"
+      ],
+      "stop": "before setup argument+0x0c path selection and configuration delivery"
+    }
+  ]
+}

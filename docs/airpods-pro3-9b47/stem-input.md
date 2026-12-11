@@ -293,7 +293,7 @@ For the reviewed Mando layout, and its original-ID neorelay route, report ID `n`
 | 0 | 1 | Report ID / number of readings, `n` |
 | 1 | 2 | Raw prefix word; no counter meaning is assigned here |
 | 3 | 2 | Channel mask |
-| 5 | 8 | Device timestamp ticks |
+| 5 | 8 | Raw SCM source metadata pair, packed as a little-endian `uint64`; physical units remain unproved |
 | 13 | `2*n` | `n` consecutive `s16` readings in wire order |
 
 Actual raw captures contain short ID 02 reports, 17 bytes, and expanded ID 07 reports, 27 bytes. Preserve the channel mask and wire order; these observations do not establish electrode names, physical force/capacitance units or a universal mapping from channels to a physical stem.[^sensors][^raw14][^raw15]
@@ -306,9 +306,18 @@ The observed Neo 01/02/04/05/06 and relay D1/D2/D4/D5/D6 reports share:
 |---:|---:|---|
 | 0 | 1 | Original native or relay report ID |
 | 1 | 1 | Report counter, unsigned; preserve wrap |
-| 2 | 8 | Device timestamp ticks |
+| 2 | 8 | Adjusted device-clock value; preserve as raw ticks |
 
-Counters and device time belong to the sensor stream; WX sequence and host receipt time belong to the transport. Keep all of them separately. The captures show approximately 60 reports per second in the continuous sample/force/combined-touch streams and timestamp increments around 16,666 ticks. The aggregate ratio is consistent with approximately one microsecond per tick, but the hardware-clock conversion was not independently traced. Use raw tick names, or label a one-microsecond graph conversion as inferred. Host packet arrivals are batched and are not acoustic or end-to-end gesture latency measurements.[^sensors][^raw14][^raw15]
+Counters and device time belong to the sensor stream; WX sequence and host receipt time belong to the transport. Keep all of them separately. The captures show approximately 60 reports per second in the continuous sample/force/combined-touch streams and timestamp increments around 16,666 ticks. The aggregate ratio is consistent with approximately one microsecond per tick. Use raw tick names, or label a one-microsecond graph conversion as inferred. Host packet arrivals are batched and are not acoustic or end-to-end gesture latency measurements.[^sensors][^raw14][^raw15]
+
+The later clock trace follows the header read to MMIO `0x44080008/0x4408000c`,
+retaining 48 raw bits before a signed software offset. Its initialized scale
+field is `1,000,000`, but the header read does not invoke the scale-conversion
+methods. An optional backward-adjustment hold can return the same adjusted
+value until raw time advances beyond the backward gap. This is proved by
+controlled execution, not observed as the cause of a live repeated report.
+The adjusted header value must not be restricted to 48 bits or equated with
+Mando's separate SCM source pair.[^stem-time]
 
 ### Classified and physical stem events: Neo 01 / relay D1
 
@@ -317,18 +326,26 @@ Counters and device time belong to the sensor stream; WX sequence and host recei
 | Offset | Width | Interpretation |
 |---:|---:|---|
 | 1 | 1 | Report counter |
-| 2 | 8 | Device timestamp ticks |
+| 2 | 8 | Adjusted device-clock value at report dispatch |
 | 10 | 1 | Raw edge code |
 | 11 | 1 | Raw internal classifier code |
-| 12 | 8 | Raw little-endian `source_frame_word`: the current input frame's paired source words, copied unchanged |
+| 12 | 8 | Raw little-endian `source_frame_word`: normalized SCM channel-1 metadata, carried through the input frame unchanged |
 
 The final eight bytes are separate from the header clock at bytes 2–9. The
 firmware copies Mando message words `+5/+9` into the input frame, retains them
 at Neo engine `+0x30/+0x34`, and serializes that pair at report bytes 12/16.
-The header pair is obtained through a clock read when dispatching the report.
-This establishes two sources, not a physical sample timestamp or a usable
-latency difference: units, common epoch, synchronization and reconnect
-continuity of the source-frame word remain unverified.[^stem-completion]
+The header pair is obtained through an adjustable-clock read when dispatching
+the report.[^stem-completion]
+
+The upstream trace now identifies the tail's source: the SCM decoder takes two
+receive-ring metadata words, uses the second as low32, and masks the first with
+`0x1fffffff` for high32. Mando's channel-1 callback saves the pair. The later
+channel-0 data-read callback uses that saved pair rather than its own supplied
+timestamp-shaped arguments. It then reaches message `+5/+9` and this report
+unchanged. This establishes origin and packing, not a physical sample timestamp
+or usable latency difference: units, common epoch, synchronization and reset
+continuity remain unverified. The mask does not establish 61 meaningful counter
+bits, and consumers should not mask an already delivered report value again.[^stem-time]
 
 | Edge code | Classifier condition | Decoded category |
 |---:|---|---|
@@ -512,3 +529,5 @@ The filenames below identify the original research artifacts and private input a
     `0x24266c` and normal forwarder `0xe95ba–0xe95e2`; frame-word chain RTPF
     `0x25e16–0x25e26`, `0x266a2–0x266b6`, `0x26704–0x26716`,
     `0x26ce4–0x26cf4`, separate dispatch clock read `0x26cb8`.
+
+[^stem-time]: [SCM source pair and adjustable header clock](evidence/protocol-followup-20261211/stem/FINDINGS.md), with [source verification](evidence/protocol-followup-20261211/stem/verified/verification.json), [metadata replay](evidence/protocol-followup-20261211/stem/replay-results.json) and [clock replay](evidence/protocol-followup-20261211/stem/header-clock-replay-results.json). The same pinned RTPF image is used; units, epoch and clock equivalence remain unproved.

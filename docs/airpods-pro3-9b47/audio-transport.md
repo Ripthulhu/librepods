@@ -28,6 +28,10 @@ measurement, and audits the current app's unknown-record discard boundary.
 The **11 December 2026** [collector-mode correction](evidence/protocol-audit-20261211/mtic/FINDINGS.md)
 qualifies the histogram interpretation below with exact branch/copy evidence
 and an offline replay of the actual collector instructions.
+The [next mode-source trace](clock-and-sensor-followup.md#3-alternate-telemetry-modes-now-have-receiver-identities)
+identifies the alternate receivers as ULLA and ULLA Lite and closes the cached
+mode's producer. It does not establish a reliable discriminator in a delivered
+audio record.
 
 ## 1. The route and its evidence boundaries
 
@@ -98,6 +102,8 @@ Those checks alone do not establish that the words are `dwn0` histograms.
 Collector `0x135cec` obtains a mode and chooses a different source for modes
 `4` and `5`. Mode `4` reads a 56-byte property-`0x132` reply from graph component
 `0x64756c6c` (`dull`); mode `5` reads a 20-byte reply from `0x64756c74` (`dult`).
+The [installed proxy bindings](evidence/protocol-followup-20261211/mtic/FINDINGS.md)
+identify `dull` as the ULLA receiver and `dult` as the ULLA Lite receiver.
 Neither branch reads the `dwn0` PLC/GAP histogram properties. The callback
 copies the resulting fields into the same shared quality-cache positions
 without checking the mode.
@@ -124,6 +130,14 @@ evidence establishes `dwn0` provenance for the particular record. The fetched
 mode is not copied by this snapshot callback, but this local omission does not
 prove that every other field in the complete payload lacks a discriminator.
 Zeros in the apparent PLC slots cannot independently prove zero concealment.
+
+The subsequent mode-source trace follows internal audio-mode request types
+`3` and `4` to cached sequence modes `4` and `5`, respectively. The accepted
+setter copies the configuration before its later transition/application work,
+so reading that cache alone does not establish synchronized physical state at
+the sample instant. Existing stream-type and codec-related cache bytes occupy
+native payload `+0x51/+0x52`; neither is yet proved to be a collector-mode tag.
+Keep request type, cached sequence mode and stream type as separate namespaces.
 
 ### Interpretation once dwn0 provenance is established
 

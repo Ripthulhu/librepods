@@ -1,0 +1,494 @@
+{
+  "all_passed": true,
+  "source_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "unicorn_version": "2.1.4",
+  "scope": "original direct and DMA encoding plus software readback; only register read/write methods are controlled; no hardware validation",
+  "cases": [
+    {
+      "input_fraction": 0.0,
+      "encoded_low_25_bits": "0x0",
+      "software_readback_fraction": 0.0,
+      "direct_encoder": {
+        "entry": "0x1663dc",
+        "return": "0x0",
+        "steps": 37,
+        "controlled_calls": [
+          {
+            "method": "controlled_register_write",
+            "offset": "0x20",
+            "mask": "0x1ffffff",
+            "value": "0x0"
+          }
+        ],
+        "output_words": [
+          "0xa5a5a5a5",
+          "0xa5a5a5a5"
+        ]
+      },
+      "dma_encoder": {
+        "entry": "0x1664d8",
+        "return": "0x0",
+        "steps": 38,
+        "controlled_calls": [
+          {
+            "method": "controlled_register_read",
+            "offset": "0x20",
+            "value": "0xa0000000"
+          }
+        ],
+        "output_words": [
+          "0x4246e020",
+          "0xa0000000"
+        ]
+      },
+      "fraction_getter": {
+        "entry": "0x166570",
+        "return": "0x0",
+        "steps": 39,
+        "controlled_calls": [
+          {
+            "method": "controlled_register_read",
+            "offset": "0x20",
+            "value": "0xa0000000"
+          }
+        ],
+        "output_words": [
+          "0x0",
+          "0xa5a5a5a5"
+        ]
+      }
+    },
+    {
+      "input_fraction": 5.960464477539063e-08,
+      "encoded_low_25_bits": "0x1",
+      "software_readback_fraction": 5.960464477539063e-08,
+      "direct_encoder": {
+        "entry": "0x1663dc",
+        "return": "0x0",
+        "steps": 37,
+        "controlled_calls": [
+          {
+            "method": "controlled_register_write",
+            "offset": "0x20",
+            "mask": "0x1ffffff",
+            "value": "0x1"
+          }
+        ],
+        "output_words": [
+          "0xa5a5a5a5",
+          "0xa5a5a5a5"
+        ]
+      },
+      "dma_encoder": {
+        "entry": "0x1664d8",
+        "return": "0x0",
+        "steps": 38,
+        "controlled_calls": [
+          {
+            "method": "controlled_register_read",
+            "offset": "0x20",
+            "value": "0xa0000000"
+          }
+        ],
+        "output_words": [
+          "0x4246e020",
+          "0xa0000001"
+        ]
+      },
+      "fraction_getter": {
+        "entry": "0x166570",
+        "return": "0x0",
+        "steps": 39,
+        "controlled_calls": [
+          {
+            "method": "controlled_register_read",
+            "offset": "0x20",
+            "value": "0xa0000001"
+          }
+        ],
+        "output_words": [
+          "0x33800000",
+          "0xa5a5a5a5"
+        ]
+      }
+    },
+    {
+      "input_fraction": 0.25,
+      "encoded_low_25_bits": "0x400000",
+      "software_readback_fraction": 0.25,
+      "direct_encoder": {
+        "entry": "0x1663dc",
+        "return": "0x0",
+        "steps": 37,
+        "controlled_calls": [
+          {
+            "method": "controlled_register_write",
+            "offset": "0x20",
+            "mask": "0x1ffffff",
+            "value": "0x400000"
+          }
+        ],
+        "output_words": [
+          "0xa5a5a5a5",
+          "0xa5a5a5a5"
+        ]
+      },
+      "dma_encoder": {
+        "entry": "0x1664d8",
+        "return": "0x0",
+        "steps": 38,
+        "controlled_calls": [
+          {
+            "method": "controlled_register_read",
+            "offset": "0x20",
+            "value": "0xa0000000"
+          }
+        ],
+        "output_words": [
+          "0x4246e020",
+          "0xa0400000"
+        ]
+      },
+      "fraction_getter": {
+        "entry": "0x166570",
+        "return": "0x0",
+        "steps": 39,
+        "controlled_calls": [
+          {
+            "method": "controlled_register_read",
+            "offset": "0x20",
+            "value": "0xa0400000"
+          }
+        ],
+        "output_words": [
+          "0x3e800000",
+          "0xa5a5a5a5"
+        ]
+      }
+    },
+    {
+      "input_fraction": 0.9999999403953552,
+      "encoded_low_25_bits": "0xffffff",
+      "software_readback_fraction": 0.9999999403953552,
+      "direct_encoder": {
+        "entry": "0x1663dc",
+        "return": "0x0",
+        "steps": 37,
+        "controlled_calls": [
+          {
+            "method": "controlled_register_write",
+            "offset": "0x20",
+            "mask": "0x1ffffff",
+            "value": "0xffffff"
+          }
+        ],
+        "output_words": [
+          "0xa5a5a5a5",
+          "0xa5a5a5a5"
+        ]
+      },
+      "dma_encoder": {
+        "entry": "0x1664d8",
+        "return": "0x0",
+        "steps": 38,
+        "controlled_calls": [
+          {
+            "method": "controlled_register_read",
+            "offset": "0x20",
+            "value": "0xa0000000"
+          }
+        ],
+        "output_words": [
+          "0x4246e020",
+          "0xa0ffffff"
+        ]
+      },
+      "fraction_getter": {
+        "entry": "0x166570",
+        "return": "0x0",
+        "steps": 39,
+        "controlled_calls": [
+          {
+            "method": "controlled_register_read",
+            "offset": "0x20",
+            "value": "0xa0ffffff"
+          }
+        ],
+        "output_words": [
+          "0x3f7fffff",
+          "0xa5a5a5a5"
+        ]
+      }
+    },
+    {
+      "input_fraction": 1.0,
+      "encoded_low_25_bits": "0x1000000",
+      "software_readback_fraction": 0.0,
+      "direct_encoder": {
+        "entry": "0x1663dc",
+        "return": "0x0",
+        "steps": 37,
+        "controlled_calls": [
+          {
+            "method": "controlled_register_write",
+            "offset": "0x20",
+            "mask": "0x1ffffff",
+            "value": "0x1000000"
+          }
+        ],
+        "output_words": [
+          "0xa5a5a5a5",
+          "0xa5a5a5a5"
+        ]
+      },
+      "dma_encoder": {
+        "entry": "0x1664d8",
+        "return": "0x0",
+        "steps": 38,
+        "controlled_calls": [
+          {
+            "method": "controlled_register_read",
+            "offset": "0x20",
+            "value": "0xa0000000"
+          }
+        ],
+        "output_words": [
+          "0x4246e020",
+          "0xa1000000"
+        ]
+      },
+      "fraction_getter": {
+        "entry": "0x166570",
+        "return": "0x0",
+        "steps": 40,
+        "controlled_calls": [
+          {
+            "method": "controlled_register_read",
+            "offset": "0x20",
+            "value": "0xa1000000"
+          }
+        ],
+        "output_words": [
+          "0x0",
+          "0xa5a5a5a5"
+        ]
+      }
+    },
+    {
+      "input_fraction": -5.960464477539063e-08,
+      "encoded_low_25_bits": "0x1ffffff",
+      "software_readback_fraction": -5.960464477539063e-08,
+      "direct_encoder": {
+        "entry": "0x1663dc",
+        "return": "0x0",
+        "steps": 41,
+        "controlled_calls": [
+          {
+            "method": "controlled_register_write",
+            "offset": "0x20",
+            "mask": "0x1ffffff",
+            "value": "0x1ffffff"
+          }
+        ],
+        "output_words": [
+          "0xa5a5a5a5",
+          "0xa5a5a5a5"
+        ]
+      },
+      "dma_encoder": {
+        "entry": "0x1664d8",
+        "return": "0x0",
+        "steps": 44,
+        "controlled_calls": [
+          {
+            "method": "controlled_register_read",
+            "offset": "0x20",
+            "value": "0xa0000000"
+          }
+        ],
+        "output_words": [
+          "0x4246e020",
+          "0xa1ffffff"
+        ]
+      },
+      "fraction_getter": {
+        "entry": "0x166570",
+        "return": "0x0",
+        "steps": 40,
+        "controlled_calls": [
+          {
+            "method": "controlled_register_read",
+            "offset": "0x20",
+            "value": "0xa1ffffff"
+          }
+        ],
+        "output_words": [
+          "0xb3800000",
+          "0xa5a5a5a5"
+        ]
+      }
+    },
+    {
+      "input_fraction": -0.25,
+      "encoded_low_25_bits": "0x1c00000",
+      "software_readback_fraction": -0.25,
+      "direct_encoder": {
+        "entry": "0x1663dc",
+        "return": "0x0",
+        "steps": 41,
+        "controlled_calls": [
+          {
+            "method": "controlled_register_write",
+            "offset": "0x20",
+            "mask": "0x1ffffff",
+            "value": "0x1c00000"
+          }
+        ],
+        "output_words": [
+          "0xa5a5a5a5",
+          "0xa5a5a5a5"
+        ]
+      },
+      "dma_encoder": {
+        "entry": "0x1664d8",
+        "return": "0x0",
+        "steps": 44,
+        "controlled_calls": [
+          {
+            "method": "controlled_register_read",
+            "offset": "0x20",
+            "value": "0xa0000000"
+          }
+        ],
+        "output_words": [
+          "0x4246e020",
+          "0xa1c00000"
+        ]
+      },
+      "fraction_getter": {
+        "entry": "0x166570",
+        "return": "0x0",
+        "steps": 40,
+        "controlled_calls": [
+          {
+            "method": "controlled_register_read",
+            "offset": "0x20",
+            "value": "0xa1c00000"
+          }
+        ],
+        "output_words": [
+          "0xbe800000",
+          "0xa5a5a5a5"
+        ]
+      }
+    },
+    {
+      "input_fraction": -0.9999999403953552,
+      "encoded_low_25_bits": "0x1000001",
+      "software_readback_fraction": -0.9999999403953552,
+      "direct_encoder": {
+        "entry": "0x1663dc",
+        "return": "0x0",
+        "steps": 41,
+        "controlled_calls": [
+          {
+            "method": "controlled_register_write",
+            "offset": "0x20",
+            "mask": "0x1ffffff",
+            "value": "0x1000001"
+          }
+        ],
+        "output_words": [
+          "0xa5a5a5a5",
+          "0xa5a5a5a5"
+        ]
+      },
+      "dma_encoder": {
+        "entry": "0x1664d8",
+        "return": "0x0",
+        "steps": 44,
+        "controlled_calls": [
+          {
+            "method": "controlled_register_read",
+            "offset": "0x20",
+            "value": "0xa0000000"
+          }
+        ],
+        "output_words": [
+          "0x4246e020",
+          "0xa1000001"
+        ]
+      },
+      "fraction_getter": {
+        "entry": "0x166570",
+        "return": "0x0",
+        "steps": 40,
+        "controlled_calls": [
+          {
+            "method": "controlled_register_read",
+            "offset": "0x20",
+            "value": "0xa1000001"
+          }
+        ],
+        "output_words": [
+          "0xbf7fffff",
+          "0xa5a5a5a5"
+        ]
+      }
+    },
+    {
+      "input_fraction": -1.0,
+      "encoded_low_25_bits": "0x1000000",
+      "software_readback_fraction": 0.0,
+      "direct_encoder": {
+        "entry": "0x1663dc",
+        "return": "0x0",
+        "steps": 41,
+        "controlled_calls": [
+          {
+            "method": "controlled_register_write",
+            "offset": "0x20",
+            "mask": "0x1ffffff",
+            "value": "0x1000000"
+          }
+        ],
+        "output_words": [
+          "0xa5a5a5a5",
+          "0xa5a5a5a5"
+        ]
+      },
+      "dma_encoder": {
+        "entry": "0x1664d8",
+        "return": "0x0",
+        "steps": 44,
+        "controlled_calls": [
+          {
+            "method": "controlled_register_read",
+            "offset": "0x20",
+            "value": "0xa0000000"
+          }
+        ],
+        "output_words": [
+          "0x4246e020",
+          "0xa1000000"
+        ]
+      },
+      "fraction_getter": {
+        "entry": "0x166570",
+        "return": "0x0",
+        "steps": 40,
+        "controlled_calls": [
+          {
+            "method": "controlled_register_read",
+            "offset": "0x20",
+            "value": "0xa1000000"
+          }
+        ],
+        "output_words": [
+          "0x0",
+          "0xa5a5a5a5"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "image_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "unicorn_version": "2.1.4",
+  "scope": "callback/getter/setter-wrapper to setter entry, then isolated accepted-copy block",
+  "not_tested": [
+    "complete setter validation",
+    "graph application",
+    "completion-event creation",
+    "physical receiver activity",
+    "MTIC delivery"
+  ],
+  "cases": [
+    {
+      "request_type": 0,
+      "controlled_type2_gate": 1,
+      "callback_instruction_steps": 113,
+      "separate_copy_block_instruction_steps": 48,
+      "stubbed_boundaries": [
+        "sequence scoped lock acquires no live lock",
+        "optional log-record lookup returns null"
+      ],
+      "outcome": "installed_setter_entered",
+      "record_words": [
+        0,
+        270544960,
+        287454020,
+        1432778632,
+        2566957755,
+        3437096703,
+        3735928559
+      ],
+      "copy_block_result": [
+        0,
+        270544960,
+        287454020,
+        1432778632,
+        2566957755,
+        3437096703,
+        3735928559
+      ]
+    },
+    {
+      "request_type": 1,
+      "controlled_type2_gate": 1,
+      "callback_instruction_steps": 115,
+      "separate_copy_block_instruction_steps": 48,
+      "stubbed_boundaries": [
+        "sequence scoped lock acquires no live lock",
+        "optional log-record lookup returns null"
+      ],
+      "outcome": "installed_setter_entered",
+      "record_words": [
+        1,
+        270544960,
+        287454020,
+        1432778632,
+        2566957755,
+        3437096703,
+        3735928559
+      ],
+      "copy_block_result": [
+        1,
+        270544960,
+        287454020,
+        1432778632,
+        2566957755,
+        3437096703,
+        3735928559
+      ]
+    },
+    {
+      "request_type": 2,
+      "controlled_type2_gate": 1,
+      "callback_instruction_steps": 118,
+      "separate_copy_block_instruction_steps": 48,
+      "stubbed_boundaries": [
+        "sequence scoped lock acquires no live lock",
+        "audio request type 2 gate returns 1",
+        "optional log-record lookup returns null"
+      ],
+      "outcome": "installed_setter_entered",
+      "record_words": [
+        3,
+        270544960,
+        287454020,
+        1432778632,
+        2566957755,
+        3437096703,
+        3735928559
+      ],
+      "copy_block_result": [
+        3,
+        270544960,
+        287454020,
+        1432778632,
+        2566957755,
+        3437096703,
+        3735928559
+      ]
+    },
+    {
+      "request_type": 3,
+      "controlled_type2_gate": 1,
+      "callback_instruction_steps": 115,
+      "separate_copy_block_instruction_steps": 48,
+      "stubbed_boundaries": [
+        "sequence scoped lock acquires no live lock",
+        "optional log-record lookup returns null"
+      ],
+      "outcome": "installed_setter_entered",
+      "record_words": [
+        4,
+        270544960,
+        287454020,
+        1432778632,
+        2566957755,
+        3437096703,
+        3735928559
+      ],
+      "copy_block_result": [
+        4,
+        270544960,
+        287454020,
+        1432778632,
+        2566957755,
+        3437096703,
+        3735928559
+      ]
+    },
+    {
+      "request_type": 4,
+      "controlled_type2_gate": 1,
+      "callback_instruction_steps": 115,
+      "separate_copy_block_instruction_steps": 48,
+      "stubbed_boundaries": [
+        "sequence scoped lock acquires no live lock",
+        "optional log-record lookup returns null"
+      ],
+      "outcome": "installed_setter_entered",
+      "record_words": [
+        5,
+        270544960,
+        287454020,
+        1432778632,
+        2566957755,
+        3437096703,
+        3735928559
+      ],
+      "copy_block_result": [
+        5,
+        270544960,
+        287454020,
+        1432778632,
+        2566957755,
+        3437096703,
+        3735928559
+      ]
+    },
+    {
+      "request_type": 5,
+      "controlled_type2_gate": 1,
+      "callback_instruction_steps": 115,
+      "separate_copy_block_instruction_steps": 48,
+      "stubbed_boundaries": [
+        "sequence scoped lock acquires no live lock",
+        "optional log-record lookup returns null"
+      ],
+      "outcome": "installed_setter_entered",
+      "record_words": [
+        6,
+        270544960,
+        287454020,
+        1432778632,
+        2566957755,
+        3437096703,
+        3735928559
+      ],
+      "copy_block_result": [
+        6,
+        270544960,
+        287454020,
+        1432778632,
+        2566957755,
+        3437096703,
+        3735928559
+      ]
+    },
+    {
+      "request_type": 6,
+      "controlled_type2_gate": 1,
+      "callback_instruction_steps": 93,
+      "separate_copy_block_instruction_steps": 0,
+      "stubbed_boundaries": [
+        "sequence scoped lock acquires no live lock"
+      ],
+      "outcome": "assertion_branch",
+      "branch": "0x10a874"
+    },
+    {
+      "request_type": 7,
+      "controlled_type2_gate": 1,
+      "callback_instruction_steps": 113,
+      "separate_copy_block_instruction_steps": 48,
+      "stubbed_boundaries": [
+        "sequence scoped lock acquires no live lock",
+        "optional log-record lookup returns null"
+      ],
+      "outcome": "installed_setter_entered",
+      "record_words": [
+        0,
+        270544960,
+        287454020,
+        1432778632,
+        2566957755,
+        3437096703,
+        3735928559
+      ],
+      "copy_block_result": [
+        0,
+        270544960,
+        287454020,
+        1432778632,
+        2566957755,
+        3437096703,
+        3735928559
+      ]
+    },
+    {
+      "request_type": 4294967295,
+      "controlled_type2_gate": 1,
+      "callback_instruction_steps": 113,
+      "separate_copy_block_instruction_steps": 48,
+      "stubbed_boundaries": [
+        "sequence scoped lock acquires no live lock",
+        "optional log-record lookup returns null"
+      ],
+      "outcome": "installed_setter_entered",
+      "record_words": [
+        0,
+        270544960,
+        287454020,
+        1432778632,
+        2566957755,
+        3437096703,
+        3735928559
+      ],
+      "copy_block_result": [
+        0,
+        270544960,
+        287454020,
+        1432778632,
+        2566957755,
+        3437096703,
+        3735928559
+      ]
+    },
+    {
+      "request_type": 2,
+      "controlled_type2_gate": 0,
+      "callback_instruction_steps": 96,
+      "separate_copy_block_instruction_steps": 0,
+      "stubbed_boundaries": [
+        "sequence scoped lock acquires no live lock",
+        "audio request type 2 gate returns 0"
+      ],
+      "outcome": "assertion_branch",
+      "branch": "0x10a860"
+    }
+  ]
+}

@@ -1,0 +1,581 @@
+{
+  "source_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "unicorn_version": "2.1.4",
+  "all_passed": true,
+  "scope": "bounded instruction replay with controlled divider accessors and disclosed lock/log substitutions; no hardware validation",
+  "cases": [
+    {
+      "entry": "0x161c88",
+      "adjustment": 0,
+      "return": "0x00000000",
+      "steps": 129,
+      "calls": [
+        {
+          "accessor": "reference_divider",
+          "value": 2,
+          "status": 0
+        },
+        {
+          "accessor": "output_divider",
+          "value": 16,
+          "status": 0
+        },
+        {
+          "accessor": "integer",
+          "value": 10,
+          "status": 0
+        },
+        {
+          "accessor": "fraction",
+          "value": 0.25,
+          "status": 0
+        }
+      ],
+      "logging_regions_bypassed": [
+        {
+          "from": "0x161d3e",
+          "resume": "0x161d5c"
+        },
+        {
+          "from": "0x161d8e",
+          "resume": "0x161db8"
+        }
+      ],
+      "scale": 8.000000093488779e-07,
+      "nominal_frequency": 12812500.0,
+      "baseline_divider": 10.25,
+      "saved_fraction": 0.25,
+      "changed_flag": 0,
+      "controlled_current_fraction": 0.25,
+      "output_hex": "a5a5a5a5a5a5a5a5",
+      "case": "initialize"
+    },
+    {
+      "entry": "0x162034",
+      "adjustment": 100000,
+      "return": "0x00000000",
+      "steps": 105,
+      "calls": [
+        {
+          "accessor": "integer",
+          "value": 10,
+          "status": 0
+        },
+        {
+          "accessor": "set_fraction",
+          "value": 0.3299999237060547,
+          "status": 0
+        },
+        {
+          "accessor": "integer",
+          "value": 10,
+          "status": 0
+        }
+      ],
+      "logging_regions_bypassed": [],
+      "scale": 8.000000093488779e-07,
+      "nominal_frequency": 12812500.0,
+      "baseline_divider": 10.25,
+      "saved_fraction": 0.25,
+      "changed_flag": 1,
+      "controlled_current_fraction": 0.3299999237060547,
+      "output_hex": "a5a5a5a5a5a5a5a5",
+      "case": "offset_from_baseline"
+    },
+    {
+      "entry": "0x162034",
+      "adjustment": 100000,
+      "return": "0x00000000",
+      "steps": 103,
+      "calls": [
+        {
+          "accessor": "integer",
+          "value": 10,
+          "status": 0
+        },
+        {
+          "accessor": "set_fraction",
+          "value": 0.3299999237060547,
+          "status": 0
+        },
+        {
+          "accessor": "integer",
+          "value": 10,
+          "status": 0
+        }
+      ],
+      "logging_regions_bypassed": [],
+      "scale": 8.000000093488779e-07,
+      "nominal_frequency": 12812500.0,
+      "baseline_divider": 10.25,
+      "saved_fraction": 0.25,
+      "changed_flag": 1,
+      "controlled_current_fraction": 0.3299999237060547,
+      "output_hex": "a5a5a5a5a5a5a5a5",
+      "case": "same_offset_again"
+    },
+    {
+      "entry": "0x162430",
+      "adjustment": 0,
+      "return": "0x00000000",
+      "steps": 48,
+      "calls": [
+        {
+          "accessor": "integer",
+          "value": 10,
+          "status": 0
+        },
+        {
+          "accessor": "fraction",
+          "value": 0.3299999237060547,
+          "status": 0
+        }
+      ],
+      "logging_regions_bypassed": [],
+      "scale": 8.000000093488779e-07,
+      "nominal_frequency": 12812500.0,
+      "baseline_divider": 10.25,
+      "saved_fraction": 0.25,
+      "changed_flag": 1,
+      "controlled_current_fraction": 0.3299999237060547,
+      "output_hex": "7407454ba5a5a5a5",
+      "case": "compute_frequency_after_offset"
+    },
+    {
+      "entry": "0x162034",
+      "adjustment": 0,
+      "return": "0x00000000",
+      "steps": 105,
+      "calls": [
+        {
+          "accessor": "integer",
+          "value": 10,
+          "status": 0
+        },
+        {
+          "accessor": "set_fraction",
+          "value": 0.25,
+          "status": 0
+        },
+        {
+          "accessor": "integer",
+          "value": 10,
+          "status": 0
+        }
+      ],
+      "logging_regions_bypassed": [],
+      "scale": 8.000000093488779e-07,
+      "nominal_frequency": 12812500.0,
+      "baseline_divider": 10.25,
+      "saved_fraction": 0.25,
+      "changed_flag": 1,
+      "controlled_current_fraction": 0.25,
+      "output_hex": "a5a5a5a5a5a5a5a5",
+      "case": "zero_is_normal_baseline_request"
+    },
+    {
+      "entry": "0x162034",
+      "adjustment": 937500,
+      "return": "0x00000000",
+      "steps": 103,
+      "calls": [
+        {
+          "accessor": "integer",
+          "value": 10,
+          "status": 0
+        },
+        {
+          "accessor": "set_fraction",
+          "value": 1.0,
+          "status": 0
+        },
+        {
+          "accessor": "integer",
+          "value": 10,
+          "status": 0
+        }
+      ],
+      "logging_regions_bypassed": [],
+      "scale": 8.000000093488779e-07,
+      "nominal_frequency": 12812500.0,
+      "baseline_divider": 10.25,
+      "saved_fraction": 0.25,
+      "changed_flag": 1,
+      "controlled_current_fraction": 1.0,
+      "output_hex": "a5a5a5a5a5a5a5a5",
+      "case": "positive_endpoint"
+    },
+    {
+      "entry": "0x162034",
+      "adjustment": 937516,
+      "return": "0xe00002e8",
+      "steps": 79,
+      "calls": [
+        {
+          "accessor": "integer",
+          "value": 10,
+          "status": 0
+        }
+      ],
+      "logging_regions_bypassed": [
+        {
+          "from": "0x1621da",
+          "resume": "0x16227c"
+        },
+        {
+          "from": "0x16227e",
+          "resume": "0x162298"
+        },
+        {
+          "from": "0x1620e6",
+          "resume": "0x16209e"
+        }
+      ],
+      "scale": 8.000000093488779e-07,
+      "nominal_frequency": 12812500.0,
+      "baseline_divider": 10.25,
+      "saved_fraction": 0.25,
+      "changed_flag": 1,
+      "controlled_current_fraction": 1.0,
+      "output_hex": "a5a5a5a5a5a5a5a5",
+      "case": "above_positive_endpoint"
+    },
+    {
+      "entry": "0x162034",
+      "adjustment": -1562500,
+      "return": "0xe00002e8",
+      "steps": 83,
+      "calls": [
+        {
+          "accessor": "integer",
+          "value": 10,
+          "status": 0
+        }
+      ],
+      "logging_regions_bypassed": [
+        {
+          "from": "0x1621da",
+          "resume": "0x16227c"
+        },
+        {
+          "from": "0x16227e",
+          "resume": "0x162298"
+        },
+        {
+          "from": "0x1620e6",
+          "resume": "0x16209e"
+        }
+      ],
+      "scale": 8.000000093488779e-07,
+      "nominal_frequency": 12812500.0,
+      "baseline_divider": 10.25,
+      "saved_fraction": 0.25,
+      "changed_flag": 1,
+      "controlled_current_fraction": 1.0,
+      "output_hex": "a5a5a5a5a5a5a5a5",
+      "case": "negative_endpoint"
+    },
+    {
+      "entry": "0x162034",
+      "adjustment": -1562484,
+      "return": "0x00000000",
+      "steps": 103,
+      "calls": [
+        {
+          "accessor": "integer",
+          "value": 10,
+          "status": 0
+        },
+        {
+          "accessor": "set_fraction",
+          "value": -0.9999876022338867,
+          "status": 0
+        },
+        {
+          "accessor": "integer",
+          "value": 10,
+          "status": 0
+        }
+      ],
+      "logging_regions_bypassed": [],
+      "scale": 8.000000093488779e-07,
+      "nominal_frequency": 12812500.0,
+      "baseline_divider": 10.25,
+      "saved_fraction": 0.25,
+      "changed_flag": 1,
+      "controlled_current_fraction": -0.9999876022338867,
+      "output_hex": "a5a5a5a5a5a5a5a5",
+      "case": "inside_negative_endpoint"
+    },
+    {
+      "entry": "0x161f08",
+      "adjustment": 0,
+      "return": "0x00000000",
+      "steps": 21,
+      "calls": [
+        {
+          "accessor": "set_fraction",
+          "value": 0.25,
+          "status": 3758097110
+        }
+      ],
+      "logging_regions_bypassed": [
+        {
+          "from": "0x161f30",
+          "resume": "0x161f48"
+        }
+      ],
+      "scale": 8.000000093488779e-07,
+      "nominal_frequency": 12812500.0,
+      "baseline_divider": 10.25,
+      "saved_fraction": 0.25,
+      "changed_flag": 1,
+      "controlled_current_fraction": -0.9999876022338867,
+      "output_hex": "a5a5a5a5a5a5a5a5",
+      "case": "reset_setter_failure"
+    },
+    {
+      "entry": "0x161f08",
+      "adjustment": 0,
+      "return": "0x00000000",
+      "steps": 20,
+      "calls": [
+        {
+          "accessor": "set_fraction",
+          "value": 0.25,
+          "status": 0
+        }
+      ],
+      "logging_regions_bypassed": [],
+      "scale": 8.000000093488779e-07,
+      "nominal_frequency": 12812500.0,
+      "baseline_divider": 10.25,
+      "saved_fraction": 0.25,
+      "changed_flag": 0,
+      "controlled_current_fraction": 0.25,
+      "output_hex": "a5a5a5a5a5a5a5a5",
+      "case": "reset_success"
+    },
+    {
+      "entry": "0x162034",
+      "adjustment": 100000,
+      "return": "0xe00002d6",
+      "steps": 91,
+      "calls": [
+        {
+          "accessor": "integer",
+          "value": 10,
+          "status": 0
+        },
+        {
+          "accessor": "set_fraction",
+          "value": 0.3299999237060547,
+          "status": 3758097110
+        }
+      ],
+      "logging_regions_bypassed": [
+        {
+          "from": "0x162100",
+          "resume": "0x16209e"
+        }
+      ],
+      "scale": 8.000000093488779e-07,
+      "nominal_frequency": 12812500.0,
+      "baseline_divider": 10.25,
+      "saved_fraction": 0.25,
+      "changed_flag": 0,
+      "controlled_current_fraction": 0.25,
+      "output_hex": "a5a5a5a5a5a5a5a5",
+      "case": "direct_setter_failure"
+    },
+    {
+      "entry": "0x162034",
+      "adjustment": 100000,
+      "return": "0xe00002d6",
+      "steps": 68,
+      "calls": [
+        {
+          "accessor": "integer",
+          "status": 3758097110
+        }
+      ],
+      "logging_regions_bypassed": [
+        {
+          "from": "0x1622a4",
+          "resume": "0x162298"
+        },
+        {
+          "from": "0x1620e6",
+          "resume": "0x16209e"
+        }
+      ],
+      "scale": 8.000000093488779e-07,
+      "nominal_frequency": 12812500.0,
+      "baseline_divider": 10.25,
+      "saved_fraction": 0.25,
+      "changed_flag": 0,
+      "controlled_current_fraction": 0.25,
+      "output_hex": "a5a5a5a5a5a5a5a5",
+      "case": "current_integer_read_failure"
+    },
+    {
+      "entry": "0x1622e4",
+      "adjustment": 100000,
+      "return": "0x00000000",
+      "steps": 109,
+      "calls": [
+        {
+          "accessor": "integer",
+          "value": 10,
+          "status": 0
+        },
+        {
+          "accessor": "prepare_dma_fraction",
+          "value": 0.3299999237060547,
+          "status": 0,
+          "synthetic_address": "0x12345678"
+        },
+        {
+          "accessor": "integer",
+          "value": 10,
+          "status": 0
+        }
+      ],
+      "logging_regions_bypassed": [],
+      "scale": 8.000000093488779e-07,
+      "nominal_frequency": 12812500.0,
+      "baseline_divider": 10.25,
+      "saved_fraction": 0.25,
+      "changed_flag": 1,
+      "controlled_current_fraction": 0.25,
+      "output_hex": "78563412c0f5a83e",
+      "case": "dma_offset_prepares_pair"
+    },
+    {
+      "entry": "0x1622e4",
+      "adjustment": 0,
+      "return": "0x00000000",
+      "steps": 109,
+      "calls": [
+        {
+          "accessor": "integer",
+          "value": 10,
+          "status": 0
+        },
+        {
+          "accessor": "prepare_dma_fraction",
+          "value": 0.25,
+          "status": 0,
+          "synthetic_address": "0x12345678"
+        },
+        {
+          "accessor": "integer",
+          "value": 10,
+          "status": 0
+        }
+      ],
+      "logging_regions_bypassed": [],
+      "scale": 8.000000093488779e-07,
+      "nominal_frequency": 12812500.0,
+      "baseline_divider": 10.25,
+      "saved_fraction": 0.25,
+      "changed_flag": 1,
+      "controlled_current_fraction": 0.25,
+      "output_hex": "785634120000803e",
+      "case": "dma_zero_is_normal_baseline_request"
+    },
+    {
+      "entry": "0x1622e4",
+      "adjustment": 937516,
+      "return": "0xe00002e8",
+      "steps": 81,
+      "calls": [
+        {
+          "accessor": "integer",
+          "value": 10,
+          "status": 0
+        }
+      ],
+      "logging_regions_bypassed": [
+        {
+          "from": "0x1621da",
+          "resume": "0x16227c"
+        },
+        {
+          "from": "0x16227e",
+          "resume": "0x162298"
+        },
+        {
+          "from": "0x16239e",
+          "resume": "0x162356"
+        }
+      ],
+      "scale": 8.000000093488779e-07,
+      "nominal_frequency": 12812500.0,
+      "baseline_divider": 10.25,
+      "saved_fraction": 0.25,
+      "changed_flag": 1,
+      "controlled_current_fraction": 0.25,
+      "output_hex": "a5a5a5a5a5a5a5a5",
+      "case": "dma_range_failure_skips_pair_preparation"
+    },
+    {
+      "entry": "0x1622e4",
+      "adjustment": 100000,
+      "return": "0xe00002d6",
+      "steps": 95,
+      "calls": [
+        {
+          "accessor": "integer",
+          "value": 10,
+          "status": 0
+        },
+        {
+          "accessor": "prepare_dma_fraction",
+          "value": 0.3299999237060547,
+          "status": 3758097110,
+          "synthetic_address": "0x12345678"
+        }
+      ],
+      "logging_regions_bypassed": [
+        {
+          "from": "0x1623b8",
+          "resume": "0x162356"
+        }
+      ],
+      "scale": 8.000000093488779e-07,
+      "nominal_frequency": 12812500.0,
+      "baseline_divider": 10.25,
+      "saved_fraction": 0.25,
+      "changed_flag": 1,
+      "controlled_current_fraction": 0.25,
+      "output_hex": "a5a5a5a5a5a5a5a5",
+      "case": "dma_pair_preparation_failure"
+    },
+    {
+      "entry": "0x162034",
+      "adjustment": 100000,
+      "return": "0xe00002d8",
+      "steps": 31,
+      "calls": [],
+      "logging_regions_bypassed": [
+        {
+          "from": "0x1620b0",
+          "resume": "0x1620b6"
+        },
+        {
+          "from": "0x1620b8",
+          "resume": "0x16209e"
+        }
+      ],
+      "scale": 0.0,
+      "nominal_frequency": 12812500.0,
+      "baseline_divider": 10.25,
+      "saved_fraction": 0.25,
+      "changed_flag": 1,
+      "controlled_current_fraction": 0.25,
+      "output_hex": "a5a5a5a5a5a5a5a5",
+      "case": "zero_scale_is_not_initialized"
+    }
+  ]
+}

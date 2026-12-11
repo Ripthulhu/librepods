@@ -15,8 +15,11 @@ The associated commit changes documentation and offline evidence tools only.
 
 The [11 December correction pass](protocol-corrections.md) separately establishes
 the control's 16-bit validation and qualifies the later MTIC interpretation by
-collector mode. The controller and decoder routines below retain their original
-scope; the correction does not establish the cause of the reported distortion.
+collector mode. The subsequent [clock and sensor follow-up](clock-and-sensor-followup.md)
+closes the installed tracker's two limits, its PLL/ASRC setup selector and the
+PLL baseline calculation. The controller and decoder routines below retain
+their original scope; these findings do not establish the cause of the
+reported distortion.
 
 ## What this pass establishes
 
@@ -56,7 +59,9 @@ new_integral = old_integral + Ki × residual
 The output uses the **old** integral. For the initialized tuning, the binary32
 values are approximately `Kp = 0.01319468953`, `Ki = 0.00003947842561` and
 `scale = 3.332999945`. The target conversion is **12,288 internal ticks per
-millisecond**; this conversion does not assign physical units to the raw output.
+millisecond**. That conversion alone does not assign units to the raw output;
+the later [installed tracker/PLL trace](clock-and-sensor-followup.md#1-the-audio-correction-path-has-two-limits)
+connects the ordinary output to a native frequency-adjustment argument.
 
 The target-change branch at `0x12cfd8–0x12cffc` writes the new target at
 object `+0x128`. That branch neither clears the integral at `+0x168` nor
@@ -76,9 +81,13 @@ There are several distinct reset scopes:
 | Target-value change | Updates the target; this branch does not perform those reset operations |
 
 The ordinary downstream tracker maps **raw zero to native value 1**, so raw
-zero must not be described as “no hardware request.” Physical actuator units,
-correction cadence, full-loop convergence and downstream limits remain
-unestablished by these bounded routines.
+zero must not by itself be described as “no hardware request.” The
+[later trace](clock-and-sensor-followup.md) establishes two limits after the PI
+calculation: a total-deviation cap and a per-operation step cap. A request
+reduced to zero by those limits takes `_updateComplete` without scheduling a
+PLL adjustment in that branch. The installed backend interprets its nonzero
+argument relative to an initialized PLL baseline. Correction cadence,
+closed-loop convergence and the complete host pause/resume mapping remain open.
 
 The [source-derived arithmetic examples](evidence/audio/receiver/arithmetic-examples.json)
 illustrate the retained integral. They are neither firmware execution nor a

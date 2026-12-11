@@ -1,0 +1,381 @@
+{
+  "image": {
+    "bytes": 2546848,
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+  },
+  "regions": [
+    {
+      "label": "installed_audio_mode_request_wrapper",
+      "start": "0x10a77c",
+      "end_exclusive": "0x10a7b0",
+      "sha256": "f5c58f8956466101686960407e2dfb1ddf5e17674222c46dbff13b6edc2e7f50"
+    },
+    {
+      "label": "audio_mode_callback_and_assertions",
+      "start": "0x10a7bc",
+      "end_exclusive": "0x10a87e",
+      "sha256": "9b01283a33d95819f0c63866941ea66392b1032639016a298719200c7da43596"
+    },
+    {
+      "label": "audio_mode_interface_binding",
+      "start": "0x1106c4",
+      "end_exclusive": "0x1106e0",
+      "sha256": "c7a9b4782e2949814e7f2ea52eebb36ae4c6bcde11a6f72f31cbcdeae5334658"
+    },
+    {
+      "label": "sequence_API_setter",
+      "start": "0x13bd60",
+      "end_exclusive": "0x13bdac",
+      "sha256": "3cdaa752b5213d15f8136147133b941da0afb4bc2aeb1f71dc9955c86715374f"
+    },
+    {
+      "label": "sequence_API_getter",
+      "start": "0x13bdc0",
+      "end_exclusive": "0x13bdf8",
+      "sha256": "e4b95986cf51e61457d23279783cf64358f04d910726b0f0c424e5152523cffe"
+    },
+    {
+      "label": "sequence_installed_setter",
+      "start": "0x135258",
+      "end_exclusive": "0x135550",
+      "sha256": "48c00538c774e1450988bc95c85d6dfcb28731eea88c2bf96a2bb0021f92c24c"
+    },
+    {
+      "label": "sequence_installed_getter",
+      "start": "0x13559c",
+      "end_exclusive": "0x1355c4",
+      "sha256": "150d308c22ae8391b593543aac94ced3113ae35137cfb1864fc97632e4a50dae"
+    },
+    {
+      "label": "sequence_copy28_helper",
+      "start": "0x1cf94a",
+      "end_exclusive": "0x1cf950",
+      "sha256": "161ff3ddfd27e75aeb296969d9fc261e911dfffe95896d6dec787ded2afc404f"
+    },
+    {
+      "label": "sequence_getter_register_helper",
+      "start": "0x1cc1e4",
+      "end_exclusive": "0x1cc1ee",
+      "sha256": "d82527fa3c9f685f94f3afcc3e05d4b826472f17893bbbf3793a38ae6be20c21"
+    },
+    {
+      "label": "receiver_object_binding",
+      "start": "0x1d5d16",
+      "end_exclusive": "0x1d5dd6",
+      "sha256": "8c58cd3e81c3346454f5c5695b8950d5a8d7469b27843f96dd81752fabaaaf3c"
+    },
+    {
+      "label": "component_init",
+      "start": "0x124ac2",
+      "end_exclusive": "0x124afe",
+      "sha256": "214218403d042ab7a5eecfc5ce9346e59622ab39a633d7670c1b228eae5a5670"
+    },
+    {
+      "label": "component_init_register_helper",
+      "start": "0x1ce100",
+      "end_exclusive": "0x1ce108",
+      "sha256": "15b00e3188159870ddbb6bcbba28c17e0d95a70fc55f05f106d1681208f40903"
+    },
+    {
+      "label": "component_base_init",
+      "start": "0x15c054",
+      "end_exclusive": "0x15c098",
+      "sha256": "6484a3605ca39bf4754eff67da5ecc2660bfcffc758577ea53968b3723529662"
+    },
+    {
+      "label": "component_id_writer",
+      "start": "0x15db78",
+      "end_exclusive": "0x15dbb8",
+      "sha256": "aecb2bc055571511e26b6e3fafc30731ae66d0b65d12f83b09df337c2f6d616f"
+    },
+    {
+      "label": "ulla_proxy_property_getter",
+      "start": "0x13b6bc",
+      "end_exclusive": "0x13b72c",
+      "sha256": "d4c054ae98abbca8af557d8d456eceaf9e4a33081b47d3eb814ffa9956212c2c"
+    },
+    {
+      "label": "ulla_lite_proxy_property_getter",
+      "start": "0x13d7e4",
+      "end_exclusive": "0x13d854",
+      "sha256": "d324c3afedd152a8adf6e0e1b5bab3c8f0bd249a7d96fc34ffc920c331c76953"
+    },
+    {
+      "label": "collector_mode_selection",
+      "start": "0x135d32",
+      "end_exclusive": "0x135d48",
+      "sha256": "b14d7415136a45d93589a7f1d0540bc95feaffab8c5dec6e50bf54944e24e573"
+    },
+    {
+      "label": "collector_mode4_component_call",
+      "start": "0x135d48",
+      "end_exclusive": "0x135d68",
+      "sha256": "8a305e32e6e150ec8e78bd8fcc0035ef188f8055ca8b3ee8008aa5b9724ddd40"
+    },
+    {
+      "label": "collector_mode5_component_selection",
+      "start": "0x135dce",
+      "end_exclusive": "0x135e00",
+      "sha256": "fa82487f1e540a90c1999b2a2471859bf3147f079c3f2aacc20f93d74af2c7d9"
+    },
+    {
+      "label": "startup_zero_sequence_record",
+      "start": "0x1101c4",
+      "end_exclusive": "0x1101ca",
+      "sha256": "32ef104401921ee3a97341b147095dd013144309be1c0bc99eac01fae5f00774"
+    },
+    {
+      "label": "startup_sequence_setter_call",
+      "start": "0x1102ea",
+      "end_exclusive": "0x1102f8",
+      "sha256": "914c880aa7d30a2270edb67b922b3579d80db9f73043ca9e59e8614c2142ed21"
+    },
+    {
+      "label": "zero28_helper",
+      "start": "0x1cb8ae",
+      "end_exclusive": "0x1cb8b6",
+      "sha256": "2542a06e45ef6768b108205b1cc07d29c14f8cf1ac80ce2a64f0adc3b51d75ca"
+    }
+  ],
+  "words": [
+    {
+      "label": "request_wrapper_function",
+      "offset": "0x238ab8",
+      "value": "0x10a77d"
+    },
+    {
+      "label": "request_wrapper_callback",
+      "offset": "0x10a7b0",
+      "value": "0x10a7bd"
+    },
+    {
+      "label": "audio_mode_interface_vtable_minus8",
+      "offset": "0x110a74",
+      "value": "0x238ab0"
+    },
+    {
+      "label": "audio_mode_object",
+      "offset": "0x110a78",
+      "value": "0x20074338"
+    },
+    {
+      "label": "sequence_setter_binding",
+      "offset": "0x23c358",
+      "value": "0x135259"
+    },
+    {
+      "label": "sequence_getter_binding",
+      "offset": "0x23c35c",
+      "value": "0x13559d"
+    },
+    {
+      "label": "sequence_setter_global",
+      "offset": "0x13bdb4",
+      "value": "0x20076388"
+    },
+    {
+      "label": "sequence_getter_global",
+      "offset": "0x13bdf8",
+      "value": "0x20076388"
+    },
+    {
+      "label": "sequence_audio_property",
+      "offset": "0x135550",
+      "value": "0x63417564"
+    },
+    {
+      "label": "receiver_common_init",
+      "offset": "0x1d5e90",
+      "value": "0x124ac3"
+    },
+    {
+      "label": "ulla_vtable_minus8",
+      "offset": "0x1d5e94",
+      "value": "0x23cf64"
+    },
+    {
+      "label": "ulla_object",
+      "offset": "0x1d5e98",
+      "value": "0x2007a560"
+    },
+    {
+      "label": "ulla_component",
+      "offset": "0x1d5ea4",
+      "value": "0x64756c6c"
+    },
+    {
+      "label": "ulla_lite_vtable_minus8",
+      "offset": "0x1d5eac",
+      "value": "0x23cff8"
+    },
+    {
+      "label": "ulla_lite_object",
+      "offset": "0x1d5eb0",
+      "value": "0x2007a770"
+    },
+    {
+      "label": "ulla_proxy_getter_binding",
+      "offset": "0x23cfb4",
+      "value": "0x13b6bd"
+    },
+    {
+      "label": "ulla_lite_proxy_getter_binding",
+      "offset": "0x23d048",
+      "value": "0x13d7e5"
+    },
+    {
+      "label": "ulla_proxy_filename",
+      "offset": "0x13b730",
+      "value": "0x252c94"
+    },
+    {
+      "label": "ulla_lite_proxy_filename",
+      "offset": "0x13d858",
+      "value": "0x252f95"
+    },
+    {
+      "label": "collector_ulla_component",
+      "offset": "0x136120",
+      "value": "0x64756c6c"
+    },
+    {
+      "label": "callback_completion_table",
+      "offset": "0x10a88c",
+      "value": "0x237250"
+    }
+  ],
+  "anchors": [
+    {
+      "offset": "0x10a7da",
+      "hex": "030b0709054d",
+      "meaning": "TBB bytes for requested types 1 through 6"
+    },
+    {
+      "offset": "0x10a7e8",
+      "hex": "0420",
+      "meaning": "requested type 3 writes sequence mode 4"
+    },
+    {
+      "offset": "0x10a7ec",
+      "hex": "0520",
+      "meaning": "requested type 4 writes sequence mode 5"
+    },
+    {
+      "offset": "0x10a7fc",
+      "hex": "0590",
+      "meaning": "first word replaced in retrieved 28-byte record"
+    },
+    {
+      "offset": "0x10a800",
+      "hex": "31f0aefa",
+      "meaning": "callback calls sequence setter API"
+    },
+    {
+      "offset": "0x13bd84",
+      "hex": "d1f8c021",
+      "meaning": "setter API calls installed vtable slot +0x1c0"
+    },
+    {
+      "offset": "0x13bdd0",
+      "hex": "d2f8c421",
+      "meaning": "getter API calls installed vtable slot +0x1c4"
+    },
+    {
+      "offset": "0x1352a2",
+      "hex": "09f59278",
+      "meaning": "setter cache destination is sequence +0x124"
+    },
+    {
+      "offset": "0x1353ca",
+      "hex": "404659469af0bcfa",
+      "meaning": "copy from requested record to cached 28-byte sequence config"
+    },
+    {
+      "offset": "0x1353f8",
+      "hex": "d9f800005946d0f8d4521caa15ab4846a847",
+      "meaning": "post-copy virtual +0x2d4 processing"
+    },
+    {
+      "offset": "0x1354a0",
+      "hex": "15a9484601f052ff",
+      "meaning": "post-copy call to graph apply path 0x13734c"
+    },
+    {
+      "offset": "0x1355aa",
+      "hex": "05f5927120469af0cbf9",
+      "meaning": "getter copies cached sequence +0x124"
+    },
+    {
+      "offset": "0x1cf94a",
+      "hex": "1c2249f602bd",
+      "meaning": "28-byte copy helper"
+    },
+    {
+      "offset": "0x1d5d2e",
+      "hex": "c5f80080",
+      "meaning": "ULLA proxy vtable installed before base construction"
+    },
+    {
+      "offset": "0x1d5d46",
+      "hex": "c5f80080",
+      "meaning": "ULLA proxy vtable reinstalled after base construction"
+    },
+    {
+      "offset": "0x1d5d56",
+      "hex": "5349534a2846d047",
+      "meaning": "ULLA component identifier passed to initializer"
+    },
+    {
+      "offset": "0x1d5d92",
+      "hex": "c5f80080",
+      "meaning": "ULLA Lite proxy vtable installed before base construction"
+    },
+    {
+      "offset": "0x1d5da2",
+      "hex": "c5f80080",
+      "meaning": "ULLA Lite proxy vtable reinstalled after base construction"
+    },
+    {
+      "offset": "0x1d5db2",
+      "hex": "3c48404ad14600f108012846d047",
+      "meaning": "ULLA Lite component identifier = dull +8"
+    },
+    {
+      "offset": "0x15dba2",
+      "hex": "a561",
+      "meaning": "component identifier stored at object +0x18"
+    },
+    {
+      "offset": "0x135d3e",
+      "hex": "052845d0042840f08f80",
+      "meaning": "collector tests mode 5 then mode 4"
+    },
+    {
+      "offset": "0x135dea",
+      "hex": "01f10808",
+      "meaning": "mode5 collector uses dull+8 component"
+    },
+    {
+      "offset": "0x237250",
+      "hex": "0605070809",
+      "meaning": "callback completion event bytes for input types1..5"
+    }
+  ],
+  "strings": [
+    {
+      "offset": "0x252c94",
+      "text": "UllaRxClientMgrProxy.cpp"
+    },
+    {
+      "offset": "0x252f95",
+      "text": "UllaLiteRxClientMgrProxy.cpp"
+    }
+  ],
+  "data_ranges": [
+    {
+      "label": "TBB jump offsets for requested types 1..6",
+      "start": "0x10a7da",
+      "end_exclusive": "0x10a7e0"
+    }
+  ]
+}

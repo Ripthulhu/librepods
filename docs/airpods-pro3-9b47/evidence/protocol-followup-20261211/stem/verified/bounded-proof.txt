@@ -1,0 +1,716 @@
+# Pro 3 / 9B47 RTPF SCM timestamp and adjustable header clock bounded proof
+# size=238176 sha256=5b244ab9ee55aa262be4f65dce41fe345fd2033e7ae37c35677e62fb9cce4dbb
+# Addresses are image offsets; RAM mapping is file0x38000 -> RAM0x20a00000.
+
+## Mando wrapper binds channel configurations [0x30760, 0x30780)
+sha256=63df9acb6b64b15d1a8405d2da4bd1e63dbdcc6163670d1cc831d84e9afa643d
+00030760  3c48        ldr       r0, [pc, #0xf0] ; literal[0x30854]=0x20a1bdf0
+00030762  0025        movs      r5, #0
+00030764  0a22        movs      r2, #0xa
+00030766  0563        str       r5, [r0, #0x30]
+00030768  3b49        ldr       r1, [pc, #0xec] ; literal[0x30858]=0x20a02184
+0003076a  4161        str       r1, [r0, #0x14]
+0003076c  3431        adds      r1, #0x34
+0003076e  3b4c        ldr       r4, [pc, #0xec] ; literal[0x3085c]=0x20a1be48
+00030770  2277        strb      r2, [r4, #0x1c]
+00030772  6060        str       r0, [r4, #4]
+00030774  3a4a        ldr       r2, [pc, #0xe8] ; literal[0x30860]=0x20a016dc
+00030776  8161        str       r1, [r0, #0x18]
+00030778  2260        str       r2, [r4]
+0003077a  3a49        ldr       r1, [pc, #0xe8] ; literal[0x30864]=0x20a0211c
+0003077c  3431        adds      r1, #0x34
+0003077e  0161        str       r1, [r0, #0x10]
+
+## Mando channel1 port setup [0x2de02, 0x2de14)
+sha256=5ef6804d0cc83ce752400c84d46cdbeb690ec546771b664b0afa89fd98641c6f
+0002de02  6169        ldr       r1, [r4, #0x14]
+0002de04  2068        ldr       r0, [r4]
+0002de06  01f080fa    bl        #0x2f30a
+0002de0a  0830        adds      r0, #8
+0002de0c  a060        str       r0, [r4, #8]
+0002de0e  6a6f        ldr       r2, [r5, #0x74]
+0002de10  eaf76af8    bl        #0x17ee8
+
+## Mando channel0 port setup [0x2de4e, 0x2de62)
+sha256=90fc4485c465cc3acd7ef1f579d5a72bfac46519514a78a6206437ca55f319a0
+0002de4e  a169        ldr       r1, [r4, #0x18]
+0002de50  2068        ldr       r0, [r4]
+0002de52  01f05afa    bl        #0x2f30a
+0002de56  0f9a        ldr       r2, [sp, #0x3c]
+0002de58  0830        adds      r0, #8
+0002de5a  e060        str       r0, [r4, #0xc]
+0002de5c  526f        ldr       r2, [r2, #0x74]
+0002de5e  eaf743f8    bl        #0x17ee8
+
+## SCM channel handle uses configured channel index [0x2f30a, 0x2f316)
+sha256=806c1a9e2b8c72bb4b5fc383dccc1d05da0dec601e5b155bc38eb7bb0e694718
+0002f30a  4a6a        ldr       r2, [r1, #0x24]
+0002f30c  02ebc202    add.w     r2, r2, r2, lsl #3
+0002f310  00ebc200    add.w     r0, r0, r2, lsl #3
+0002f314  7047        bx        lr
+
+## Mando read callback registration [0x2df4e, 0x2df7c)
+sha256=0ac948c1cc5116c0d02c73c98f4cac3ae6863a5728d23da7fe34cf3f617cba3f
+0002df4e  1f96        str       r6, [sp, #0x7c]
+0002df50  4946        mov       r1, sb
+0002df52  1e90        str       r0, [sp, #0x78]
+0002df54  8248        ldr       r0, [pc, #0x208] ; literal[0x2e160]=0x25ae9
+0002df56  1d90        str       r0, [sp, #0x74]
+0002df58  8248        ldr       r0, [pc, #0x208] ; literal[0x2e164]=0x322f8
+0002df5a  cdf88090    str.w     sb, [sp, #0x80]
+0002df5e  f568        ldr       r5, [r6, #0xc]
+0002df60  00f1080b    add.w     fp, r0, #8
+0002df64  cdf870b0    str.w     fp, [sp, #0x70]
+0002df68  10ac        add       r4, sp, #0x40
+0002df6a  2046        mov       r0, r4
+0002df6c  e9f7c8fe    bl        #0x17d00
+0002df70  06f13802    add.w     r2, r6, #0x38
+0002df74  2846        mov       r0, r5
+0002df76  2146        mov       r1, r4
+0002df78  e9f77efe    bl        #0x17c78
+
+## Mando earlier channel callback registration [0x2df8c, 0x2dfb6)
+sha256=e08e25b24ab34c09b15e7c568376669094080746071e170e11edac2c3829ac0a
+0002df8c  daf80400    ldr.w     r0, [sl, #4]
+0002df90  0021        movs      r1, #0
+0002df92  1e91        str       r1, [sp, #0x78]
+0002df94  1f90        str       r0, [sp, #0x7c]
+0002df96  7549        ldr       r1, [pc, #0x1d4] ; literal[0x2e16c]=0x25b8b
+0002df98  cdf88090    str.w     sb, [sp, #0x80]
+0002df9c  8468        ldr       r4, [r0, #8]
+0002df9e  cde91cb1    strd      fp, r1, [sp, #0x70]
+0002dfa2  10ad        add       r5, sp, #0x40
+0002dfa4  4946        mov       r1, sb
+0002dfa6  2846        mov       r0, r5
+0002dfa8  e9f7aafe    bl        #0x17d00
+0002dfac  2046        mov       r0, r4
+0002dfae  2946        mov       r1, r5
+0002dfb0  0022        movs      r2, #0
+0002dfb2  e9f761fe    bl        #0x17c78
+
+## SCM callback installation and clone [0x17c78, 0x17d22)
+sha256=ca4ac136b3bb3d7703c856acad273a02abe64adb0c2eb1b54dc470c668fb9118
+00017c78  f0b5        push      {r4, r5, r6, r7, lr}
+00017c7a  03af        add       r7, sp, #0xc
+00017c7c  2de9000b    push.w    {r8, sb, fp}
+00017c80  8ab0        sub       sp, #0x28
+00017c82  6e46        mov       r6, sp
+00017c84  0446        mov       r4, r0
+00017c86  0260        str       r2, [r0]
+00017c88  17f0d1fe    bl        #0x2fa2e
+00017c8c  0498        ldr       r0, [sp, #0x10]
+00017c8e  216a        ldr       r1, [r4, #0x20]
+00017c90  04f11005    add.w     r5, r4, #0x10
+00017c94  b042        cmp       r0, r6
+00017c96  04d0        beq       #0x17ca2
+00017c98  a942        cmp       r1, r5
+00017c9a  0cd0        beq       #0x17cb6
+00017c9c  2062        str       r0, [r4, #0x20]
+00017c9e  0491        str       r1, [sp, #0x10]
+00017ca0  27e0        b         #0x17cf2
+00017ca2  a942        cmp       r1, r5
+00017ca4  10d0        beq       #0x17cc8
+00017ca6  16f0d0ff    bl        #0x2ec4a
+00017caa  16f062ff    bl        #0x2eb72
+00017cae  206a        ldr       r0, [r4, #0x20]
+00017cb0  2562        str       r5, [r4, #0x20]
+00017cb2  0490        str       r0, [sp, #0x10]
+00017cb4  1de0        b         #0x17cf2
+00017cb6  17f0eef9    bl        #0x2f096
+00017cba  206a        ldr       r0, [r4, #0x20]
+00017cbc  17f0f9f8    bl        #0x2eeb2
+00017cc0  0498        ldr       r0, [sp, #0x10]
+00017cc2  0496        str       r6, [sp, #0x10]
+00017cc4  2062        str       r0, [r4, #0x20]
+00017cc6  14e0        b         #0x17cf2
+00017cc8  0168        ldr       r1, [r0]
+00017cca  0df11808    add.w     r8, sp, #0x18
+00017cce  17f094fa    bl        #0x2f1fa
+00017cd2  16f04eff    bl        #0x2eb72
+00017cd6  206a        ldr       r0, [r4, #0x20]
+00017cd8  16f0adfe    bl        #0x2ea36
+00017cdc  206a        ldr       r0, [r4, #0x20]
+00017cde  17f0e8f8    bl        #0x2eeb2
+00017ce2  0698        ldr       r0, [sp, #0x18]
+00017ce4  c4f82090    str.w     sb, [r4, #0x20]
+00017ce8  16f0aaff    bl        #0x2ec40
+00017cec  16f0c2ff    bl        #0x2ec74
+00017cf0  2562        str       r5, [r4, #0x20]
+00017cf2  6846        mov       r0, sp
+00017cf4  fff72dfd    bl        #0x17752
+00017cf8  0ab0        add       sp, #0x28
+00017cfa  bde8000b    pop.w     {r8, sb, fp}
+00017cfe  f0bd        pop       {r4, r5, r6, r7, pc}
+00017d00  d0b5        push      {r4, r6, r7, lr}
+00017d02  02af        add       r7, sp, #8
+00017d04  17f027fb    bl        #0x2f356
+00017d08  04d0        beq       #0x17d14
+00017d0a  8842        cmp       r0, r1
+00017d0c  05d0        beq       #0x17d1a
+00017d0e  17f0d6f9    bl        #0x2f0be
+00017d12  00e0        b         #0x17d16
+00017d14  0020        movs      r0, #0
+00017d16  2061        str       r0, [r4, #0x10]
+00017d18  01e0        b         #0x17d1e
+00017d1a  16f086fe    bl        #0x2ea2a
+00017d1e  2046        mov       r0, r4
+00017d20  d0bd        pop       {r4, r6, r7, pc}
+
+## SCM setup passes underlying config [0x17f14, 0x17f22)
+sha256=21d11afed64802cd95026339e61efb84a95482e70d69cdfb630425970078de66
+00017f14  e168        ldr       r1, [r4, #0xc]
+00017f16  2064        str       r0, [r4, #0x40]
+00017f18  6068        ldr       r0, [r4, #4]
+00017f1a  0a68        ldr       r2, [r1]
+00017f1c  496a        ldr       r1, [r1, #0x24]
+00017f1e  f4f731ff    bl        #0xcd84
+
+## SCM configure copies config and calls operation14 [0xcd84, 0xcdb4)
+sha256=11d408ac917cb5bd5f0bc234c628e341a9e51ae3914bfd8718cc6324175dc51f
+0000cd84  f0b5        push      {r4, r5, r6, r7, lr}
+0000cd86  03af        add       r7, sp, #0xc
+0000cd88  4df804bd    str       fp, [sp, #-0x4]!
+0000cd8c  a6b0        sub       sp, #0x98
+0000cd8e  01ae        add       r6, sp, #4
+0000cd90  0c46        mov       r4, r1
+0000cd92  0546        mov       r5, r0
+0000cd94  1146        mov       r1, r2
+0000cd96  9422        movs      r2, #0x94
+0000cd98  22f0bcfc    bl        #0x2f714
+0000cd9c  2868        ldr       r0, [r5]
+0000cd9e  0194        str       r4, [sp, #4]
+0000cda0  1421        movs      r1, #0x14
+0000cda2  3246        mov       r2, r6
+0000cda4  0023        movs      r3, #0
+0000cda6  0468        ldr       r4, [r0]
+0000cda8  2846        mov       r0, r5
+0000cdaa  a047        blx       r4
+0000cdac  26b0        add       sp, #0x98
+0000cdae  5df804bb    ldr       fp, [sp], #4
+0000cdb2  f0bd        pop       {r4, r5, r6, r7, pc}
+
+## Config flag enables timestamp descriptor and hardware field [0xd532, 0xd54a)
+sha256=1ec184f40d735e302b28a4a42a7317fa958c4e48ec895d61a3c3063ea0ac8568
+0000d532  2979        ldrb      r1, [r5, #4]
+0000d534  01f00102    and       r2, r1, #1
+0000d538  b8f85c10    ldrh.w    r1, [r8, #0x5c]
+0000d53c  1043        orrs      r0, r2
+0000d53e  21f48061    bic       r1, r1, #0x400
+0000d542  41ea8221    orr.w     r1, r1, r2, lsl #10
+0000d546  a8f85c10    strh.w    r1, [r8, #0x5c]
+
+## SCM descriptor timestamp flag chooses two metadata words [0xc9fc, 0xca58)
+sha256=3541d422e54169311ae0e9a48e731a990477e21774455d864d5219e877bd6d61
+0000c9fc  9cf85d10    ldrb.w    r1, [ip, #0x5d]
+0000ca00  4907        lsls      r1, r1, #0x1d
+0000ca02  cde90c4b    strd      r4, fp, [sp, #0x30]
+0000ca06  27d5        bpl       #0xca58
+0000ca08  bbf1000f    cmp.w     fp, #0
+0000ca0c  3cd0        beq       #0xca88
+0000ca0e  611c        adds      r1, r4, #1
+0000ca10  b1eb0902    subs.w    r2, r1, sb
+0000ca14  18bf        it        ne
+0000ca16  0a46        movne     r2, r1
+0000ca18  50f82410    ldr.w     r1, [r0, r4, lsl #2]
+0000ca1c  bbf10103    subs.w    r3, fp, #1
+0000ca20  0c92        str       r2, [sp, #0x30]
+0000ca22  0d93        str       r3, [sp, #0x34]
+0000ca24  30d0        beq       #0xca88
+0000ca26  50f82230    ldr.w     r3, [r0, r2, lsl #2]
+0000ca2a  abf10205    sub.w     r5, fp, #2
+0000ca2e  0132        adds      r2, #1
+0000ca30  b646        mov       lr, r6
+0000ca32  0d95        str       r5, [sp, #0x34]
+0000ca34  b2fbf9f5    udiv      r5, r2, sb
+0000ca38  05fb1922    mls       r2, r5, sb, r2
+0000ca3c  079d        ldr       r5, [sp, #0x1c]
+0000ca3e  0c92        str       r2, [sp, #0x30]
+0000ca40  3db1        cbz       r5, #0xca52
+0000ca42  21f06041    bic       r1, r1, #0xe0000000
+0000ca46  05f10802    add.w     r2, r5, #8
+0000ca4a  2b60        str       r3, [r5]
+0000ca4c  6960        str       r1, [r5, #4]
+0000ca4e  0792        str       r2, [sp, #0x1c]
+0000ca50  01e0        b         #0xca56
+0000ca52  0021        movs      r1, #0
+0000ca54  0791        str       r1, [sp, #0x1c]
+0000ca56  7646        mov       r6, lr
+
+## SCM decoder forwards its timestamp to callback [0x17d22, 0x17d7e)
+sha256=40a2ad7d4da3fe4b6a9e06197621656ea277b5bea578f72b3f6e294cb2194e4a
+00017d22  f0b5        push      {r4, r5, r6, r7, lr}
+00017d24  03af        add       r7, sp, #0xc
+00017d26  4df804bd    str       fp, [sp, #-0x4]!
+00017d2a  8ab0        sub       sp, #0x28
+00017d2c  0546        mov       r5, r0
+00017d2e  d068        ldr       r0, [r2, #0xc]
+00017d30  0c46        mov       r4, r1
+00017d32  90f82f00    ldrb.w    r0, [r0, #0x2f]
+00017d36  b8b9        cbnz      r0, #0x17d68
+00017d38  1646        mov       r6, r2
+00017d3a  1268        ldr       r2, [r2]
+00017d3c  02ab        add       r3, sp, #8
+00017d3e  2846        mov       r0, r5
+00017d40  2146        mov       r1, r4
+00017d42  f4f7f9fd    bl        #0xc938
+00017d46  306a        ldr       r0, [r6, #0x20]
+00017d48  70b1        cbz       r0, #0x17d68
+00017d4a  3168        ldr       r1, [r6]
+00017d4c  dde90223    ldrd      r2, r3, [sp, #8]
+00017d50  07ae        add       r6, sp, #0x1c
+00017d52  32c6        stm       r6!, {r1, r4, r5}
+00017d54  0168        ldr       r1, [r0]
+00017d56  cde90423    strd      r2, r3, [sp, #0x10]
+00017d5a  8e69        ldr       r6, [r1, #0x18]
+00017d5c  04a9        add       r1, sp, #0x10
+00017d5e  0091        str       r1, [sp]
+00017d60  09a9        add       r1, sp, #0x24
+00017d62  08aa        add       r2, sp, #0x20
+00017d64  07ab        add       r3, sp, #0x1c
+00017d66  b047        blx       r6
+00017d68  2868        ldr       r0, [r5]
+00017d6a  2146        mov       r1, r4
+00017d6c  0022        movs      r2, #0
+00017d6e  836b        ldr       r3, [r0, #0x38]
+00017d70  2846        mov       r0, r5
+00017d72  9847        blx       r3
+00017d74  0120        movs      r0, #1
+00017d76  0ab0        add       sp, #0x28
+00017d78  5df804bb    ldr       fp, [sp], #4
+00017d7c  f0bd        pop       {r4, r5, r6, r7, pc}
+
+## Callback functor invoke [0x25b6a, 0x25b8a)
+sha256=0464cd7c0848b024935b75eb713093c1c9e15070045a76167ecb4ff6206649ba
+00025b6a  f0b5        push      {r4, r5, r6, r7, lr}
+00025b6c  03af        add       r7, sp, #0xc
+00025b6e  4df804bd    str       fp, [sp, #-0x4]!
+00025b72  82b0        sub       sp, #8
+00025b74  09f048f9    bl        #0x2ee08
+00025b78  01d0        beq       #0x25b7e
+00025b7a  0668        ldr       r6, [r0]
+00025b7c  3459        ldr       r4, [r6, r4]
+00025b7e  09f027f8    bl        #0x2ebd0
+00025b82  02b0        add       sp, #8
+00025b84  5df804bb    ldr       fp, [sp], #4
+00025b88  f0bd        pop       {r4, r5, r6, r7, pc}
+
+## Callback ABI context and argument bridge [0x2ee08, 0x2ee18)
+sha256=7d31bc2f8e6834671fc8c6579035cb1aac78c814ef33f1ed765423a3b4d52a00
+0002ee08  4468        ldr       r4, [r0, #4]
+0002ee0a  8568        ldr       r5, [r0, #8]
+0002ee0c  c068        ldr       r0, [r0, #0xc]
+0002ee0e  00eb6500    add.w     r0, r0, r5, asr #1
+0002ee12  ed07        lsls      r5, r5, #0x1f
+0002ee14  bd68        ldr       r5, [r7, #8]
+0002ee16  7047        bx        lr
+
+## Callback ABI dereferences paired timestamp [0x2ebd0, 0x2ebe0)
+sha256=5b9eb02f1ae55fc2b674b381906b70a142442b563eee96611975a78f4c30d61b
+0002ebd0  2e68        ldr       r6, [r5]
+0002ebd2  1b68        ldr       r3, [r3]
+0002ebd4  1268        ldr       r2, [r2]
+0002ebd6  0968        ldr       r1, [r1]
+0002ebd8  6d68        ldr       r5, [r5, #4]
+0002ebda  cde90065    strd      r6, r5, [sp]
+0002ebde  2047        bx        r4
+
+## Earlier SCM channel callback saves pair [0x25b8a, 0x25b96)
+sha256=08aa32502b87899dabcf12a706ed2af60b52961eda32df5b28df8eeaf553783b
+00025b8a  0199        ldr       r1, [sp, #4]
+00025b8c  4165        str       r1, [r0, #0x54]
+00025b8e  0099        ldr       r1, [sp]
+00025b90  0165        str       r1, [r0, #0x50]
+00025b92  0020        movs      r0, #0
+00025b94  7047        bx        lr
+
+## Mando read callback uses saved pair [0x25ae8, 0x25b2e)
+sha256=4def80df9cd6093dc866aaf42e2bd5dd30cc92c4d7e02aba472787921880b6df
+00025ae8  d0b5        push      {r4, r6, r7, lr}
+00025aea  02af        add       r7, sp, #8
+00025aec  1968        ldr       r1, [r3]
+00025aee  104a        ldr       r2, [pc, #0x40] ; literal[0x25b30]=0x20a01e78
+00025af0  09ba        rev       r1, r1
+00025af2  5161        str       r1, [r2, #0x14]
+00025af4  0922        movs      r2, #9
+00025af6  0f49        ldr       r1, [pc, #0x3c] ; literal[0x25b34]=0x20a2fc74
+00025af8  1031        adds      r1, #0x10
+00025afa  541e        subs      r4, r2, #1
+00025afc  07d0        beq       #0x25b0e
+00025afe  33f81220    ldrh.w    r2, [r3, r2, lsl #1]
+00025b02  12ba        rev       r2, r2
+00025b04  120c        lsrs      r2, r2, #0x10
+00025b06  21f8022b    strh      r2, [r1], #2
+00025b0a  2246        mov       r2, r4
+00025b0c  f5e7        b         #0x25afa
+00025b0e  9a8a        ldrh      r2, [r3, #0x14]
+00025b10  016b        ldr       r1, [r0, #0x30]
+00025b12  036d        ldr       r3, [r0, #0x50]
+00025b14  406d        ldr       r0, [r0, #0x54]
+00025b16  084c        ldr       r4, [pc, #0x20] ; literal[0x25b38]=0x20a2fbf8
+00025b18  6065        str       r0, [r4, #0x54]
+00025b1a  2365        str       r3, [r4, #0x50]
+00025b1c  50ba        rev16     r0, r2
+00025b1e  074a        ldr       r2, [pc, #0x1c] ; literal[0x25b3c]=0x20a2fb00
+00025b20  5087        strh      r0, [r2, #0x3a]
+00025b22  19b1        cbz       r1, #0x25b2c
+00025b24  0868        ldr       r0, [r1]
+00025b26  8269        ldr       r2, [r0, #0x18]
+00025b28  0846        mov       r0, r1
+00025b2a  9047        blx       r2
+00025b2c  0020        movs      r0, #0
+
+## Mando packet timestamp destination [0x23d64, 0x23d88)
+sha256=3b4f8652e705a8498b3343bea09e4006d3a4e073418a0f7bf2b3b8ea41a3f5ea
+00023d64  80b5        push      {r7, lr}
+00023d66  6f46        mov       r7, sp
+00023d68  9ab0        sub       sp, #0x68
+00023d6a  0df1240a    add.w     sl, sp, #0x24
+00023d6e  4ff00009    mov.w     sb, #0
+00023d72  0df1180b    add.w     fp, sp, #0x18
+00023d76  0af10500    add.w     r0, sl, #5
+00023d7a  0290        str       r0, [sp, #8]
+00023d7c  0af10d00    add.w     r0, sl, #0xd
+00023d80  0190        str       r0, [sp, #4]
+00023d82  b748        ldr       r0, [pc, #0x2dc] ; literal[0x24060]=0x20a2fd60
+00023d84  00f11c06    add.w     r6, r0, #0x1c
+
+## Mando packet timestamp stores [0x23ed6, 0x23efc)
+sha256=850098b2624225a3083b81902fd48c054aa9cd8058cf572caf6c97cfd8df409f
+00023ed6  e749        ldr       r1, [pc, #0x39c] ; literal[0x24274]=0x20a2fbf8
+00023ed8  03f1010e    add.w     lr, r3, #1
+00023edc  0d6d        ldr       r5, [r1, #0x50]
+00023ede  496d        ldr       r1, [r1, #0x54]
+00023ee0  82f8a8e1    strb.w    lr, [r2, #0x1a8]
+00023ee4  029a        ldr       r2, [sp, #8]
+00023ee6  adf827c0    strh.w    ip, [sp, #0x27]
+00023eea  8df82530    strb.w    r3, [sp, #0x25]
+00023eee  c4f8d411    str.w     r1, [r4, #0x1d4]
+00023ef2  c4f8d051    str.w     r5, [r4, #0x1d0]
+00023ef6  5160        str       r1, [r2, #4]
+00023ef8  2a21        movs      r1, #0x2a
+00023efa  1560        str       r5, [r2]
+
+## Mando sends constructed packet [0x241d8, 0x241e6)
+sha256=eb2c3674cfa3beebe45ebede0203db81a2401e82a1dcece4193dff3965f892d3
+000241d8  0d21        movs      r1, #0xd
+000241da  01eb4002    add.w     r2, r1, r0, lsl #1
+000241de  2046        mov       r0, r4
+000241e0  5146        mov       r1, sl
+000241e2  01f08bfb    bl        #0x258fc
+
+## Publisher local Mando delivery [0x25952, 0x25960)
+sha256=afcc3f48e9647bfe07f132ce4ab9edc94dd136e2d54da6187631252c6360f00a
+00025952  d4f88402    ldr.w     r0, [r4, #0x284]
+00025956  2946        mov       r1, r5
+00025958  3246        mov       r2, r6
+0002595a  f0f71ffe    bl        #0x1659c
+0002595e  a8b9        cbnz      r0, #0x2598c
+
+## Mando adapter copies timestamp into Neo frame [0x25e12, 0x25e48)
+sha256=ce140f367fae5a02b121c152fd87fa04752d8e439be7229b7a89422c5a947488
+00025e12  2168        ldr       r1, [r4]
+00025e14  6c46        mov       r4, sp
+00025e16  d1f80500    ldr.w     r0, [r1, #5]
+00025e1a  0a78        ldrb      r2, [r1]
+00025e1c  0090        str       r0, [sp]
+00025e1e  d1f80900    ldr.w     r0, [r1, #9]
+00025e22  5200        lsls      r2, r2, #1
+00025e24  d2b2        uxtb      r2, r2
+00025e26  0190        str       r0, [sp, #4]
+00025e28  b1f80300    ldrh.w    r0, [r1, #3]
+00025e2c  8b78        ldrb      r3, [r1, #2]
+00025e2e  0d31        adds      r1, #0xd
+00025e30  adf80800    strh.w    r0, [sp, #8]
+00025e34  04f10b00    add.w     r0, r4, #0xb
+00025e38  8df80a30    strb.w    r3, [sp, #0xa]
+00025e3c  daf74cfb    bl        #0x4d8
+00025e40  0c48        ldr       r0, [pc, #0x30] ; literal[0x25e74]=0x20a1cc40
+00025e42  2146        mov       r1, r4
+00025e44  00f026fc    bl        #0x26694
+
+## Neo header driver clock object [0x27aa8, 0x27aae)
+sha256=74ce8c4454f3613b24bf389ea1c109c033c6214f30789083b8e4bee124168942
+00027aa8  0148        ldr       r0, [pc, #4] ; literal[0x27ab0]=0x20a00700
+00027aaa  07f04dba    b.w       #0x2ef48
+
+## Header clock read with signed offset and optional hold [0xf200, 0xf2d0)
+sha256=6963f9a4367e195984638726df599df85a91958f66a214a034548c939f662b28
+0000f200  f0b5        push      {r4, r5, r6, r7, lr}
+0000f202  03af        add       r7, sp, #0xc
+0000f204  2de9c007    push.w    {r6, r7, r8, sb, sl}
+0000f208  0446        mov       r4, r0
+0000f20a  00f04ff8    bl        #0xf2ac
+0000f20e  8246        mov       sl, r0
+0000f210  206b        ldr       r0, [r4, #0x30]
+0000f212  8946        mov       sb, r1
+0000f214  0022        movs      r2, #0
+0000f216  616b        ldr       r1, [r4, #0x34]
+0000f218  4342        rsbs      r3, r0, #0
+0000f21a  8a41        sbcs      r2, r1
+0000f21c  94f85450    ldrb.w    r5, [r4, #0x54]
+0000f220  ed07        lsls      r5, r5, #0x1f
+0000f222  04bf        itt       eq
+0000f224  0a46        moveq     r2, r1
+0000f226  0346        moveq     r3, r0
+0000f228  94f85500    ldrb.w    r0, [r4, #0x55]
+0000f22c  13eb0a05    adds.w    r5, r3, sl
+0000f230  42eb0906    adc.w     r6, r2, sb
+0000f234  c007        lsls      r0, r0, #0x1f
+0000f236  34d0        beq       #0xf2a2
+0000f238  f9f754f9    bl        #0x84e4
+0000f23c  216c        ldr       r1, [r4, #0x40]
+0000f23e  d4f844c0    ldr.w     ip, [r4, #0x44]
+0000f242  8046        mov       r8, r0
+0000f244  51ea0c02    orrs.w    r2, r1, ip
+0000f248  29d0        beq       #0xf29e
+0000f24a  a26c        ldr       r2, [r4, #0x48]
+0000f24c  e36c        ldr       r3, [r4, #0x4c]
+0000f24e  52ea0300    orrs.w    r0, r2, r3
+0000f252  24d0        beq       #0xf29e
+0000f254  baeb0205    subs.w    r5, sl, r2
+0000f258  626b        ldr       r2, [r4, #0x34]
+0000f25a  69eb0306    sbc.w     r6, sb, r3
+0000f25e  236b        ldr       r3, [r4, #0x30]
+0000f260  581b        subs      r0, r3, r5
+0000f262  72eb0600    sbcs.w    r0, r2, r6
+0000f266  18d2        bhs       #0xf29a
+0000f268  6818        adds      r0, r5, r1
+0000f26a  46eb0c01    adc.w     r1, r6, ip
+0000f26e  c01a        subs      r0, r0, r3
+0000f270  4b46        mov       r3, sb
+0000f272  0090        str       r0, [sp]
+0000f274  61eb0200    sbc.w     r0, r1, r2
+0000f278  5246        mov       r2, sl
+0000f27a  0190        str       r0, [sp, #4]
+0000f27c  2046        mov       r0, r4
+0000f27e  fff754ff    bl        #0xf12a
+0000f282  0020        movs      r0, #0
+0000f284  e064        str       r0, [r4, #0x4c]
+0000f286  a064        str       r0, [r4, #0x48]
+0000f288  6064        str       r0, [r4, #0x44]
+0000f28a  2064        str       r0, [r4, #0x40]
+0000f28c  2068        ldr       r0, [r4]
+0000f28e  c168        ldr       r1, [r0, #0xc]
+0000f290  2046        mov       r0, r4
+0000f292  8847        blx       r1
+0000f294  0546        mov       r5, r0
+0000f296  0e46        mov       r6, r1
+0000f298  01e0        b         #0xf29e
+0000f29a  0d46        mov       r5, r1
+0000f29c  6646        mov       r6, ip
+0000f29e  88f31188    msr       basepri, r8
+0000f2a2  2846        mov       r0, r5
+0000f2a4  3146        mov       r1, r6
+0000f2a6  bde80c07    pop.w     {r2, r3, r8, sb, sl}
+0000f2aa  f0bd        pop       {r4, r5, r6, r7, pc}
+0000f2ac  eff31081    mrs       r1, primask
+0000f2b0  11b9        cbnz      r1, #0xf2b8
+0000f2b2  0122        movs      r2, #1
+0000f2b4  82f31088    msr       primask, r2
+0000f2b8  8368        ldr       r3, [r0, #8]
+0000f2ba  c269        ldr       r2, [r0, #0x1c]
+0000f2bc  d258        ldr       r2, [r2, r3]
+0000f2be  006a        ldr       r0, [r0, #0x20]
+0000f2c0  c058        ldr       r0, [r0, r3]
+0000f2c2  11b9        cbnz      r1, #0xf2ca
+0000f2c4  0021        movs      r1, #0
+0000f2c6  81f31088    msr       primask, r1
+0000f2ca  81b2        uxth      r1, r0
+0000f2cc  1046        mov       r0, r2
+0000f2ce  7047        bx        lr
+
+## Adjustable clock setter [0xf094, 0xf12a)
+sha256=ae7844958d1498d9fc527c4b04b541ee70191972d876ef3b36e9578a9d41cfef
+0000f094  f0b5        push      {r4, r5, r6, r7, lr}
+0000f096  03af        add       r7, sp, #0xc
+0000f098  2de9f80f    push.w    {r3, r4, r5, r6, r7, r8, sb, sl, fp}
+0000f09c  9b46        mov       fp, r3
+0000f09e  1446        mov       r4, r2
+0000f0a0  0546        mov       r5, r0
+0000f0a2  f9f71ffa    bl        #0x84e4
+0000f0a6  0490        str       r0, [sp, #0x10]
+0000f0a8  f9f71cfa    bl        #0x84e4
+0000f0ac  0646        mov       r6, r0
+0000f0ae  2868        ldr       r0, [r5]
+0000f0b0  0021        movs      r1, #0
+0000f0b2  d5f83080    ldr.w     r8, [r5, #0x30]
+0000f0b6  d5f83490    ldr.w     sb, [r5, #0x34]
+0000f0ba  95f855a0    ldrb.w    sl, [r5, #0x55]
+0000f0be  2963        str       r1, [r5, #0x30]
+0000f0c0  6963        str       r1, [r5, #0x34]
+0000f0c2  85f85510    strb.w    r1, [r5, #0x55]
+0000f0c6  c168        ldr       r1, [r0, #0xc]
+0000f0c8  2846        mov       r0, r5
+0000f0ca  8847        blx       r1
+0000f0cc  cde90201    strd      r0, r1, [sp, #8]
+0000f0d0  0af00100    and       r0, sl, #1
+0000f0d4  c5f83490    str.w     sb, [r5, #0x34]
+0000f0d8  c5f83080    str.w     r8, [r5, #0x30]
+0000f0dc  85f85500    strb.w    r0, [r5, #0x55]
+0000f0e0  86f31188    msr       basepri, r6
+0000f0e4  20f0edf9    bl        #0x2f4c2
+0000f0e8  95f85520    ldrb.w    r2, [r5, #0x55]
+0000f0ec  d207        lsls      r2, r2, #0x1f
+0000f0ee  0fd0        beq       #0xf110
+0000f0f0  221a        subs      r2, r4, r0
+0000f0f2  7beb0102    sbcs.w    r2, fp, r1
+0000f0f6  0bd2        bhs       #0xf110
+0000f0f8  029a        ldr       r2, [sp, #8]
+0000f0fa  2864        str       r0, [r5, #0x40]
+0000f0fc  001b        subs      r0, r0, r4
+0000f0fe  6964        str       r1, [r5, #0x44]
+0000f100  2863        str       r0, [r5, #0x30]
+0000f102  61eb0b00    sbc.w     r0, r1, fp
+0000f106  aa64        str       r2, [r5, #0x48]
+0000f108  039a        ldr       r2, [sp, #0xc]
+0000f10a  6863        str       r0, [r5, #0x34]
+0000f10c  ea64        str       r2, [r5, #0x4c]
+0000f10e  06e0        b         #0xf11e
+0000f110  dde90223    ldrd      r2, r3, [sp, #8]
+0000f114  2846        mov       r0, r5
+0000f116  cde9004b    strd      r4, fp, [sp]
+0000f11a  00f006f8    bl        #0xf12a
+0000f11e  0498        ldr       r0, [sp, #0x10]
+0000f120  80f31188    msr       basepri, r0
+0000f124  0020        movs      r0, #0
+0000f126  1ff05bbd    b.w       #0x2ebe0
+
+## Set signed clock offset helper [0xf12a, 0xf184)
+sha256=22df33a716c3921f3cdc5990bbefdfef46d500d100b9c2fcb9d65b930a8e830e
+0000f12a  f0b5        push      {r4, r5, r6, r7, lr}
+0000f12c  03af        add       r7, sp, #0xc
+0000f12e  2de9800f    push.w    {r7, r8, sb, sl, fp}
+0000f132  d7f808a0    ldr.w     sl, [r7, #8]
+0000f136  d7f80c90    ldr.w     sb, [r7, #0xc]
+0000f13a  0646        mov       r6, r0
+0000f13c  0024        movs      r4, #0
+0000f13e  9b46        mov       fp, r3
+0000f140  1546        mov       r5, r2
+0000f142  4ff00008    mov.w     r8, #0
+0000f146  baeb0200    subs.w    r0, sl, r2
+0000f14a  79eb0300    sbcs.w    r0, sb, r3
+0000f14e  38bf        it        lo
+0000f150  0124        movlo     r4, #1
+0000f152  f9f7c7f9    bl        #0x84e4
+0000f156  baeb0501    subs.w    r1, sl, r5
+0000f15a  86f85440    strb.w    r4, [r6, #0x54]
+0000f15e  79eb0b02    sbcs.w    r2, sb, fp
+0000f162  48f10003    adc       r3, r8, #0
+0000f166  83f00103    eor       r3, r3, #1
+0000f16a  5b42        rsbs      r3, r3, #0
+0000f16c  5940        eors      r1, r3
+0000f16e  c91a        subs      r1, r1, r3
+0000f170  3163        str       r1, [r6, #0x30]
+0000f172  82ea0301    eor.w     r1, r2, r3
+0000f176  9941        sbcs      r1, r3
+0000f178  7163        str       r1, [r6, #0x34]
+0000f17a  80f31188    msr       basepri, r0
+0000f17e  bde8080f    pop.w     {r3, r8, sb, sl, fp}
+0000f182  f0bd        pop       {r4, r5, r6, r7, pc}
+
+## Clock conversions use reciprocal scale factors [0xf184, 0xf1a4)
+sha256=482e8675bf9244b65d59d339530c55773d713e3abc56497a29cd1609a043f364
+0000f184  d0b5        push      {r4, r6, r7, lr}
+0000f186  02af        add       r7, sp, #8
+0000f188  1946        mov       r1, r3
+0000f18a  1346        mov       r3, r2
+0000f18c  026d        ldr       r2, [r0, #0x50]
+0000f18e  2ab9        cbnz      r2, #0xf19c
+0000f190  044a        ldr       r2, [pc, #0x10] ; literal[0xf1a4]=0xf4240
+0000f192  a3fb0234    umull     r3, r4, r3, r2
+0000f196  01fb0241    mla       r1, r1, r2, r4
+0000f19a  8269        ldr       r2, [r0, #0x18]
+0000f19c  1846        mov       r0, r3
+0000f19e  20f0e2f9    bl        #0x2f566
+0000f1a2  d0bd        pop       {r4, r6, r7, pc}
+
+## Clock reverse conversion [0xf1a8, 0xf1c6)
+sha256=7918d286c64dfb61c62a6569ce89afcc552f1b9e7a9b6ca958593e273ab77ac5
+0000f1a8  016d        ldr       r1, [r0, #0x50]
+0000f1aa  09b1        cbz       r1, #0xf1b0
+0000f1ac  20f020bb    b.w       #0x2f7f0
+0000f1b0  80b5        push      {r7, lr}
+0000f1b2  6f46        mov       r7, sp
+0000f1b4  8169        ldr       r1, [r0, #0x18]
+0000f1b6  a2fb0102    umull     r0, r2, r2, r1
+0000f1ba  03fb0121    mla       r1, r3, r1, r2
+0000f1be  024a        ldr       r2, [pc, #8] ; literal[0xf1c8]=0xf4240
+0000f1c0  20f0d1f9    bl        #0x2f566
+0000f1c4  80bd        pop       {r7, pc}
+
+## Clock operation3 clears adjustment and hold [0xf054, 0xf066)
+sha256=f46585405fc25fb5f59d8842412312380b645263f5f709ccfc47669239feae73
+0000f054  e564        str       r5, [r4, #0x4c]
+0000f056  a564        str       r5, [r4, #0x48]
+0000f058  6563        str       r5, [r4, #0x34]
+0000f05a  2563        str       r5, [r4, #0x30]
+0000f05c  6564        str       r5, [r4, #0x44]
+0000f05e  2564        str       r5, [r4, #0x40]
+0000f060  84f85550    strb.w    r5, [r4, #0x55]
+0000f064  0be0        b         #0xf07e
+
+## Clock operation3e configures backward hold [0xf01a, 0xf034)
+sha256=3fe821c80f37fb8b48fe9d99d9ac46cccec2ba67bb9610ef79b830a3ed0b6451
+0000f01a  002a        cmp       r2, #0
+0000f01c  4ff00005    mov.w     r5, #0
+0000f020  18bf        it        ne
+0000f022  0122        movne     r2, #1
+0000f024  84f85520    strb.w    r2, [r4, #0x55]
+0000f028  29d1        bne       #0xf07e
+0000f02a  e564        str       r5, [r4, #0x4c]
+0000f02c  a564        str       r5, [r4, #0x48]
+0000f02e  6564        str       r5, [r4, #0x44]
+0000f030  2564        str       r5, [r4, #0x40]
+0000f032  24e0        b         #0xf07e
+
+## Clock operation3d and3e dispatch [0xf012, 0xf01a)
+sha256=4373d0c543ec9b3d79106effcc430822d9bb21d873c83b1caf0c55482dac3daf
+0000f012  3d29        cmp       r1, #0x3d
+0000f014  2ad0        beq       #0xf06c
+0000f016  3e29        cmp       r1, #0x3e
+0000f018  0cd1        bne       #0xf034
+
+## Clock operation3d updates frequency field [0xf06c, 0xf07e)
+sha256=de15926ef6edd2f95f22946b6c0fa761118375307d4e3cb7ad51b7d99f248fa2
+0000f06c  0548        ldr       r0, [pc, #0x14] ; literal[0xf084]=0xf4240
+0000f06e  0649        ldr       r1, [pc, #0x18] ; literal[0xf088]=0xfff0bdc0
+0000f070  0025        movs      r5, #0
+0000f072  a261        str       r2, [r4, #0x18]
+0000f074  20f075fc    bl        #0x2f962
+0000f078  18bf        it        ne
+0000f07a  2846        movne     r0, r5
+0000f07c  2065        str       r0, [r4, #0x50]
+
+word 0x30854 = 0x20a1bdf0 ; Mando wrapper instance
+word 0x30858 = 0x20a02184 ; Mando earlier channel config
+word 0x3a184 = 0x20a01648 ; Mando earlier channel underlying config
+word 0x3a1a8 = 0x1 ; Mando earlier channel identifier
+word 0x3a1b8 = 0x20a015b4 ; Mando data-read channel config
+word 0x3a1dc = 0x0 ; Mando data-read channel identifier
+word 0x3964c = 0x1 ; Earlier channel metadata enabled in config
+word 0x395b8 = 0x1 ; Data-read channel metadata enabled in config
+word 0x2e160 = 0x25ae9 ; Read callback pointer
+word 0x2e16c = 0x25b8b ; Earlier callback pointer
+word 0x2e164 = 0x322f8 ; Callback functor vtable literal
+word 0x32318 = 0x25b6b ; Callback functor invoke slot
+word 0x18080 = 0x17d23 ; Generic channel callback registration
+word 0x25b38 = 0x20a2fbf8 ; Shared Mando state literal
+word 0x24274 = 0x20a2fbf8 ; Shared Mando state packet-build literal
+word 0x27ab0 = 0x20a00700 ; Neo header clock object
+word 0x38700 = 0x33df8 ; Clock initial vtable
+word 0x38708 = 0x44080000 ; Clock raw MMIO base
+word 0x38718 = 0xf4240 ; Clock initial scale field
+word 0x3871c = 0x8 ; Clock raw low register offset
+word 0x38720 = 0xc ; Clock raw high register offset
+word 0x38730 = 0x0 ; Clock initial offset low
+word 0x38734 = 0x0 ; Clock initial offset high
+word 0x38754 = 0x0 ; Clock initial hold flags word
+word 0x33e04 = 0xf201 ; Clock virtual read
+word 0x33e0c = 0xf095 ; Clock virtual set
+word 0x33e10 = 0xf185 ; Clock virtual normalize
+word 0x33e14 = 0xf1a9 ; Clock virtual denormalize
+word 0xf1a4 = 0xf4240 ; Clock scale constant
+word 0xf1c8 = 0xf4240 ; Clock reverse scale constant
+string 0x35c66 = 'scm_channel.cpp'
+string 0x36694 = 'mando.cpp'
+SCM operation0x14 dispatch: 0xd310; clock operation3 dispatch: 0xf054
