@@ -135,11 +135,20 @@ little-endian millisecond value** in the first two value bytes. Keep the
 remaining two bytes zero: 15 ms is `0f 00 00 00`, 150 ms is `96 00 00 00`,
 and 1000 ms is `e8 03 00 00`.
 
-The handler permits **15–1000 ms, inclusive**, before calling the target
-setter. Values outside that interval skip the setter; they are not clamped,
-and zero is not a restore-default request in this path. This local validation
-does not guarantee successful property storage, a particular measured latency
-or stable playback. It does not change the app's chosen 15–60 ms range.
+The **peer-storage and controller-monitor branch** permits **15–1000 ms,
+inclusive**. Values outside that interval skip that branch and are not clamped.
+That is not a whole-handler rejection: both paths reach a common tail which,
+when peer flag bit 1 is set, can invoke a separate active-target callback.
+That callback rejects values below 15 but has no corresponding 1000 upper bound.
+Controlled original-instruction cases for 1001 and 65535 reach the selected
+active LRS target store while skipping peer storage and controller FC35.
+
+Active propagation additionally needs the peer/configuration lookup, a matching
+active stream, applicable sync/clock states and explicit delivery of queued work.
+It updates a target; it does not establish a timing-controller reset, measured
+latency or stable playback. Zero does not restore a default in either inspected
+route. The app's chosen range remains 15–60 ms; the upper-bound asymmetry is a
+firmware finding, not a recommended extended operating range.
 
 See the [target and restoration contract](../android/GAME-MODE.md) and the
 [bounded receiver proof](airpods-pro3-9b47/evidence/protocol-audit-20261211/receive-buffer/FINDINGS.md).
@@ -149,9 +158,14 @@ controller command **FC35**. It configures a packet-gap threshold/selector and
 clears that controller monitor's timing words and shared history, including
 when the same controller value is sent again. This is separate from the
 source-clock PI state and does not establish a buffer allocation, reset,
-host-visible acknowledgment or stable playback. The complete bridge from this
-host control to the active source-clock target API remains open. See the
+host-visible acknowledgment or stable playback. See the
 [controller-consumer follow-up](airpods-pro3-9b47/audio-ingress-and-recovery.md#4-receivebuffer-has-a-separate-controller-gap-monitor-consumer).
+
+The [active-target follow-up](airpods-pro3-9b47/audio-start-and-targets.md#1-receivebuffer-has-a-separate-active-target-route)
+closes the normalized control handler's route to the LRS target store, including
+the different range checks, configuration-cache effects and stream gates. It
+keeps property observers, subsequent PI calculations and live audio outside its
+replay boundary.
 
 ### 0x12 - VoiceTrigger for Siri
 Format: Single value (1 byte)

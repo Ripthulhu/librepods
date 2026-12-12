@@ -1,0 +1,1084 @@
+{
+  "image": {
+    "bytes": 2546848,
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+  },
+  "result": "pass",
+  "unicorn_version": "2.1.4",
+  "case_count": 18,
+  "distinct_reached_addresses": 1098,
+  "firmware_addresses_substituted": [
+    "0x3c54c",
+    "0x3c614",
+    "0x418ac",
+    "0x41990",
+    "0x515c4",
+    "0x87d70",
+    "0xa78e4",
+    "0xa7c74",
+    "0xdf86c"
+  ],
+  "scope": "Separate original-code START-request and grant/reject-completion segments; selected manager state13 rejection.",
+  "unresolved": [
+    "General policy-state reachability and arbitration from request 0x116 to grant selection.",
+    "Audio scheduler, create callback 0x10fb08, stream start, and tracker setup/reset.",
+    "Response construction/transmission and concurrent lock behavior."
+  ],
+  "cases": [
+    {
+      "name": "wire START with enabled policy table",
+      "scope": "initializer and raw single-packet receive to policy/response boundary",
+      "fixture_changes": {
+        "enabled_initializer_argument": 1,
+        "wire_hex": "70072c"
+      },
+      "emulator_steps": 597,
+      "stop": "policy message queued; arbitration not executed",
+      "return_register": 538476544,
+      "endpoint_state": 3,
+      "application_state": 1,
+      "audio_state": 0,
+      "transaction_saved": 7,
+      "events": [
+        {
+          "observation": "installed AVDTP START callback",
+          "pc": "0x76b04",
+          "transaction": 7,
+          "handles": [
+            1
+          ]
+        },
+        {
+          "observation": "application event",
+          "event": 5,
+          "status_word": "0x0",
+          "handle": 1,
+          "transaction": 7
+        },
+        {
+          "observation": "installed START policy callback",
+          "pc": "0xa0168",
+          "peer_hex": "020406080a0c"
+        },
+        {
+          "stub": "successful allocation",
+          "size": 16,
+          "pointer": "0x20189000"
+        },
+        {
+          "boundary": "policy manager message queue",
+          "recipient": "0x200ce9d0",
+          "message_id": "0x116",
+          "peer_hex": "020406080a0c",
+          "category": 0,
+          "flag": 0,
+          "vtable": "0x22f3dc"
+        }
+      ]
+    },
+    {
+      "name": "wire START with disabled policy table",
+      "scope": "initializer and raw single-packet receive to policy/response boundary",
+      "fixture_changes": {
+        "enabled_initializer_argument": 0,
+        "wire_hex": "70072c"
+      },
+      "emulator_steps": 730,
+      "stop": "response construction not executed",
+      "return_register": 7,
+      "endpoint_state": 3,
+      "application_state": 1,
+      "audio_state": 0,
+      "transaction_saved": 7,
+      "events": [
+        {
+          "observation": "installed AVDTP START callback",
+          "pc": "0x76b04",
+          "transaction": 7,
+          "handles": [
+            1
+          ]
+        },
+        {
+          "observation": "application event",
+          "event": 5,
+          "status_word": "0x0",
+          "handle": 1,
+          "transaction": 7
+        },
+        {
+          "observation": "application event",
+          "event": 7,
+          "status_word": "0x79",
+          "handle": 0,
+          "transaction": 0
+        },
+        {
+          "boundary": "response construction",
+          "pc": "0x515c4",
+          "arguments": [
+            7,
+            540007984,
+            1,
+            1
+          ],
+          "stack_words": [
+            19,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "queued START delivered to selected manager state13",
+      "scope": "raw request followed by explicit message delivery in synthetic arbitration state13",
+      "fixture_changes": {
+        "manager_state": 13,
+        "observer": "absent",
+        "wire_hex": "70072c"
+      },
+      "emulator_steps": 688,
+      "stop": "response construction not executed",
+      "return_register": 7,
+      "endpoint_state": 3,
+      "application_state": 1,
+      "audio_state": 0,
+      "transaction_saved": 7,
+      "events": [
+        {
+          "observation": "installed AVDTP START callback",
+          "pc": "0x76b04",
+          "transaction": 7,
+          "handles": [
+            1
+          ]
+        },
+        {
+          "observation": "application event",
+          "event": 5,
+          "status_word": "0x0",
+          "handle": 1,
+          "transaction": 7
+        },
+        {
+          "observation": "installed START policy callback",
+          "pc": "0xa0168",
+          "peer_hex": "020406080a0c"
+        },
+        {
+          "stub": "successful allocation",
+          "size": 16,
+          "pointer": "0x20189000"
+        },
+        {
+          "boundary": "policy manager message queue",
+          "recipient": "0x200ce9d0",
+          "message_id": "0x116",
+          "peer_hex": "020406080a0c",
+          "category": 0,
+          "flag": 0,
+          "vtable": "0x22f3dc"
+        },
+        {
+          "observation": "policy manager table action",
+          "action": 23,
+          "event": 22,
+          "state": 13
+        },
+        {
+          "observation": "installed policy completion method",
+          "pc": "0xe1810",
+          "grant": false,
+          "peer_hex": "020406080a0c"
+        },
+        {
+          "stub": "application synchronization boundary",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "application event",
+          "event": 7,
+          "status_word": "0x0",
+          "handle": 0,
+          "transaction": 0
+        },
+        {
+          "boundary": "response construction",
+          "pc": "0x515c4",
+          "arguments": [
+            7,
+            540008248,
+            1,
+            1
+          ],
+          "stack_words": [
+            19,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "grant identity=True property_return=0x0",
+      "scope": "installed completion method; policy arbitration is a separate unresolved boundary",
+      "fixture_changes": {
+        "identity_query_matches": true,
+        "property_work_return": 0
+      },
+      "emulator_steps": 573,
+      "stop": "audio-create work queued; scheduler and creation callback not executed",
+      "return_register": 538484736,
+      "endpoint_state": 3,
+      "application_state": 2,
+      "audio_state": 1,
+      "transaction_saved": 7,
+      "events": [
+        {
+          "observation": "installed policy completion method",
+          "pc": "0xe17f0",
+          "grant": true,
+          "peer_hex": "020406080a0c"
+        },
+        {
+          "stub": "peer identity prerequisite query",
+          "return": 0
+        },
+        {
+          "stub": "peer identity query",
+          "vendor": 15,
+          "product": 4608,
+          "return": 1
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "operation": "0x29",
+          "callback": "0x112370",
+          "peer_hex": "020406080a0c",
+          "property_boolean": 1,
+          "stub_return": 0
+        },
+        {
+          "stub": "application synchronization boundary",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "application event",
+          "event": 6,
+          "status_word": "0x0",
+          "handle": 0,
+          "transaction": 0
+        },
+        {
+          "observation": "installed audio-create API",
+          "pc": "0x10f598",
+          "session_handle": 4660,
+          "config_hex": "0200000040302010807060504000440045000700",
+          "output_stream_id_pointer": "0x20186060"
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "operation": "0x11",
+          "callback": "0x10fb08",
+          "session_handle": 4660,
+          "config_hex": "0200000040302010807060504000440045000700",
+          "output_stream_id_pointer": "0x20186060"
+        }
+      ]
+    },
+    {
+      "name": "grant identity=True property_return=0x85",
+      "scope": "installed completion method; policy arbitration is a separate unresolved boundary",
+      "fixture_changes": {
+        "identity_query_matches": true,
+        "property_work_return": 133
+      },
+      "emulator_steps": 573,
+      "stop": "audio-create work queued; scheduler and creation callback not executed",
+      "return_register": 538484736,
+      "endpoint_state": 3,
+      "application_state": 2,
+      "audio_state": 1,
+      "transaction_saved": 7,
+      "events": [
+        {
+          "observation": "installed policy completion method",
+          "pc": "0xe17f0",
+          "grant": true,
+          "peer_hex": "020406080a0c"
+        },
+        {
+          "stub": "peer identity prerequisite query",
+          "return": 0
+        },
+        {
+          "stub": "peer identity query",
+          "vendor": 15,
+          "product": 4608,
+          "return": 1
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "operation": "0x29",
+          "callback": "0x112370",
+          "peer_hex": "020406080a0c",
+          "property_boolean": 1,
+          "stub_return": 133
+        },
+        {
+          "stub": "application synchronization boundary",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "application event",
+          "event": 6,
+          "status_word": "0x0",
+          "handle": 0,
+          "transaction": 0
+        },
+        {
+          "observation": "installed audio-create API",
+          "pc": "0x10f598",
+          "session_handle": 4660,
+          "config_hex": "0200000040302010807060504000440045000700",
+          "output_stream_id_pointer": "0x20186060"
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "operation": "0x11",
+          "callback": "0x10fb08",
+          "session_handle": 4660,
+          "config_hex": "0200000040302010807060504000440045000700",
+          "output_stream_id_pointer": "0x20186060"
+        }
+      ]
+    },
+    {
+      "name": "grant identity=False property_return=0x0",
+      "scope": "installed completion method; policy arbitration is a separate unresolved boundary",
+      "fixture_changes": {
+        "identity_query_matches": false,
+        "property_work_return": 0
+      },
+      "emulator_steps": 563,
+      "stop": "audio-create work queued; scheduler and creation callback not executed",
+      "return_register": 538484736,
+      "endpoint_state": 3,
+      "application_state": 2,
+      "audio_state": 1,
+      "transaction_saved": 7,
+      "events": [
+        {
+          "observation": "installed policy completion method",
+          "pc": "0xe17f0",
+          "grant": true,
+          "peer_hex": "020406080a0c"
+        },
+        {
+          "stub": "peer identity prerequisite query",
+          "return": 0
+        },
+        {
+          "stub": "peer identity query",
+          "vendor": 1,
+          "product": 4608,
+          "return": 1
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "operation": "0x29",
+          "callback": "0x112370",
+          "peer_hex": "020406080a0c",
+          "property_boolean": 0,
+          "stub_return": 0
+        },
+        {
+          "stub": "application synchronization boundary",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "application event",
+          "event": 6,
+          "status_word": "0x0",
+          "handle": 0,
+          "transaction": 0
+        },
+        {
+          "observation": "installed audio-create API",
+          "pc": "0x10f598",
+          "session_handle": 4660,
+          "config_hex": "0200000040302010807060504000440045000700",
+          "output_stream_id_pointer": "0x20186060"
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "operation": "0x11",
+          "callback": "0x10fb08",
+          "session_handle": 4660,
+          "config_hex": "0200000040302010807060504000440045000700",
+          "output_stream_id_pointer": "0x20186060"
+        }
+      ]
+    },
+    {
+      "name": "reject identity=False property_return=0x0",
+      "scope": "installed completion method; policy arbitration is a separate unresolved boundary",
+      "fixture_changes": {
+        "identity_query_matches": false,
+        "property_work_return": 0
+      },
+      "emulator_steps": 304,
+      "stop": "response construction not executed",
+      "return_register": 7,
+      "endpoint_state": 3,
+      "application_state": 1,
+      "audio_state": 0,
+      "transaction_saved": 7,
+      "events": [
+        {
+          "observation": "installed policy completion method",
+          "pc": "0xe1810",
+          "grant": false,
+          "peer_hex": "020406080a0c"
+        },
+        {
+          "stub": "application synchronization boundary",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "application event",
+          "event": 7,
+          "status_word": "0x0",
+          "handle": 0,
+          "transaction": 0
+        },
+        {
+          "boundary": "response construction",
+          "pc": "0x515c4",
+          "arguments": [
+            7,
+            540008312,
+            1,
+            1
+          ],
+          "stack_words": [
+            19,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "grant guard: missing peer",
+      "scope": "installed grant with changed synthetic application/endpoint state",
+      "fixture_changes": {
+        "peer": "020406080aff"
+      },
+      "emulator_steps": 215,
+      "stop": "returned",
+      "return_register": 120,
+      "endpoint_state": 3,
+      "application_state": 1,
+      "audio_state": 0,
+      "transaction_saved": 7,
+      "events": [
+        {
+          "observation": "installed policy completion method",
+          "pc": "0xe17f0",
+          "grant": true,
+          "peer_hex": "020406080aff"
+        },
+        {
+          "stub": "peer identity prerequisite query",
+          "return": 0
+        },
+        {
+          "stub": "peer identity query",
+          "vendor": 15,
+          "product": 4608,
+          "return": 1
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "operation": "0x29",
+          "callback": "0x112370",
+          "peer_hex": "020406080aff",
+          "property_boolean": 1,
+          "stub_return": 0
+        },
+        {
+          "stub": "application synchronization boundary",
+          "pc": "0x418ac"
+        },
+        {
+          "stub": "application synchronization boundary",
+          "pc": "0x41990"
+        }
+      ]
+    },
+    {
+      "name": "grant guard: application state0",
+      "scope": "installed grant with changed synthetic application/endpoint state",
+      "fixture_changes": {
+        "application_state": 0
+      },
+      "emulator_steps": 197,
+      "stop": "returned",
+      "return_register": 133,
+      "endpoint_state": 3,
+      "application_state": 0,
+      "audio_state": 0,
+      "transaction_saved": 7,
+      "events": [
+        {
+          "observation": "installed policy completion method",
+          "pc": "0xe17f0",
+          "grant": true,
+          "peer_hex": "020406080a0c"
+        },
+        {
+          "stub": "peer identity prerequisite query",
+          "return": 0
+        },
+        {
+          "stub": "peer identity query",
+          "vendor": 15,
+          "product": 4608,
+          "return": 1
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "operation": "0x29",
+          "callback": "0x112370",
+          "peer_hex": "020406080a0c",
+          "property_boolean": 1,
+          "stub_return": 0
+        },
+        {
+          "stub": "application synchronization boundary",
+          "pc": "0x418ac"
+        },
+        {
+          "stub": "application synchronization boundary",
+          "pc": "0x41990"
+        }
+      ]
+    },
+    {
+      "name": "grant guard: application state2",
+      "scope": "installed grant with changed synthetic application/endpoint state",
+      "fixture_changes": {
+        "application_state": 2
+      },
+      "emulator_steps": 197,
+      "stop": "returned",
+      "return_register": 133,
+      "endpoint_state": 3,
+      "application_state": 2,
+      "audio_state": 0,
+      "transaction_saved": 7,
+      "events": [
+        {
+          "observation": "installed policy completion method",
+          "pc": "0xe17f0",
+          "grant": true,
+          "peer_hex": "020406080a0c"
+        },
+        {
+          "stub": "peer identity prerequisite query",
+          "return": 0
+        },
+        {
+          "stub": "peer identity query",
+          "vendor": 15,
+          "product": 4608,
+          "return": 1
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "operation": "0x29",
+          "callback": "0x112370",
+          "peer_hex": "020406080a0c",
+          "property_boolean": 1,
+          "stub_return": 0
+        },
+        {
+          "stub": "application synchronization boundary",
+          "pc": "0x418ac"
+        },
+        {
+          "stub": "application synchronization boundary",
+          "pc": "0x41990"
+        }
+      ]
+    },
+    {
+      "name": "grant guard: invalid transaction",
+      "scope": "installed grant with changed synthetic application/endpoint state",
+      "fixture_changes": {
+        "transaction": 255
+      },
+      "emulator_steps": 422,
+      "stop": "returned",
+      "return_register": 0,
+      "endpoint_state": 3,
+      "application_state": 1,
+      "audio_state": 0,
+      "transaction_saved": 255,
+      "events": [
+        {
+          "observation": "installed policy completion method",
+          "pc": "0xe17f0",
+          "grant": true,
+          "peer_hex": "020406080a0c"
+        },
+        {
+          "stub": "peer identity prerequisite query",
+          "return": 0
+        },
+        {
+          "stub": "peer identity query",
+          "vendor": 15,
+          "product": 4608,
+          "return": 1
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "operation": "0x29",
+          "callback": "0x112370",
+          "peer_hex": "020406080a0c",
+          "property_boolean": 1,
+          "stub_return": 0
+        },
+        {
+          "stub": "application synchronization boundary",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "application event",
+          "event": 6,
+          "status_word": "0x0",
+          "handle": 0,
+          "transaction": 0
+        },
+        {
+          "stub": "application synchronization boundary",
+          "pc": "0x41990"
+        }
+      ]
+    },
+    {
+      "name": "grant guard: audio state1",
+      "scope": "installed grant with changed synthetic application/endpoint state",
+      "fixture_changes": {
+        "audio_state": 1
+      },
+      "emulator_steps": 436,
+      "stop": "application error event9; error handler not executed",
+      "return_register": 540008312,
+      "endpoint_state": 3,
+      "application_state": 2,
+      "audio_state": 1,
+      "transaction_saved": 7,
+      "events": [
+        {
+          "observation": "installed policy completion method",
+          "pc": "0xe17f0",
+          "grant": true,
+          "peer_hex": "020406080a0c"
+        },
+        {
+          "stub": "peer identity prerequisite query",
+          "return": 0
+        },
+        {
+          "stub": "peer identity query",
+          "vendor": 15,
+          "product": 4608,
+          "return": 1
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "operation": "0x29",
+          "callback": "0x112370",
+          "peer_hex": "020406080a0c",
+          "property_boolean": 1,
+          "stub_return": 0
+        },
+        {
+          "stub": "application synchronization boundary",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "application event",
+          "event": 6,
+          "status_word": "0x0",
+          "handle": 0,
+          "transaction": 0
+        },
+        {
+          "observation": "application event",
+          "event": 9,
+          "status_word": "0xf3e",
+          "handle": 0,
+          "transaction": 0
+        }
+      ]
+    },
+    {
+      "name": "grant guard: audio state2",
+      "scope": "installed grant with changed synthetic application/endpoint state",
+      "fixture_changes": {
+        "audio_state": 2
+      },
+      "emulator_steps": 436,
+      "stop": "application error event9; error handler not executed",
+      "return_register": 540008312,
+      "endpoint_state": 3,
+      "application_state": 2,
+      "audio_state": 2,
+      "transaction_saved": 7,
+      "events": [
+        {
+          "observation": "installed policy completion method",
+          "pc": "0xe17f0",
+          "grant": true,
+          "peer_hex": "020406080a0c"
+        },
+        {
+          "stub": "peer identity prerequisite query",
+          "return": 0
+        },
+        {
+          "stub": "peer identity query",
+          "vendor": 15,
+          "product": 4608,
+          "return": 1
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "operation": "0x29",
+          "callback": "0x112370",
+          "peer_hex": "020406080a0c",
+          "property_boolean": 1,
+          "stub_return": 0
+        },
+        {
+          "stub": "application synchronization boundary",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "application event",
+          "event": 6,
+          "status_word": "0x0",
+          "handle": 0,
+          "transaction": 0
+        },
+        {
+          "observation": "application event",
+          "event": 9,
+          "status_word": "0xf3e",
+          "handle": 0,
+          "transaction": 0
+        }
+      ]
+    },
+    {
+      "name": "grant guard: audio state3",
+      "scope": "installed grant with changed synthetic application/endpoint state",
+      "fixture_changes": {
+        "audio_state": 3
+      },
+      "emulator_steps": 436,
+      "stop": "application error event9; error handler not executed",
+      "return_register": 540008312,
+      "endpoint_state": 3,
+      "application_state": 2,
+      "audio_state": 3,
+      "transaction_saved": 7,
+      "events": [
+        {
+          "observation": "installed policy completion method",
+          "pc": "0xe17f0",
+          "grant": true,
+          "peer_hex": "020406080a0c"
+        },
+        {
+          "stub": "peer identity prerequisite query",
+          "return": 0
+        },
+        {
+          "stub": "peer identity query",
+          "vendor": 15,
+          "product": 4608,
+          "return": 1
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "operation": "0x29",
+          "callback": "0x112370",
+          "peer_hex": "020406080a0c",
+          "property_boolean": 1,
+          "stub_return": 0
+        },
+        {
+          "stub": "application synchronization boundary",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "application event",
+          "event": 6,
+          "status_word": "0x0",
+          "handle": 0,
+          "transaction": 0
+        },
+        {
+          "observation": "application event",
+          "event": 9,
+          "status_word": "0xf3e",
+          "handle": 0,
+          "transaction": 0
+        }
+      ]
+    },
+    {
+      "name": "grant guard: audio state4",
+      "scope": "installed grant with changed synthetic application/endpoint state",
+      "fixture_changes": {
+        "audio_state": 4
+      },
+      "emulator_steps": 578,
+      "stop": "audio-create work queued; scheduler and creation callback not executed",
+      "return_register": 538484736,
+      "endpoint_state": 3,
+      "application_state": 2,
+      "audio_state": 1,
+      "transaction_saved": 7,
+      "events": [
+        {
+          "observation": "installed policy completion method",
+          "pc": "0xe17f0",
+          "grant": true,
+          "peer_hex": "020406080a0c"
+        },
+        {
+          "stub": "peer identity prerequisite query",
+          "return": 0
+        },
+        {
+          "stub": "peer identity query",
+          "vendor": 15,
+          "product": 4608,
+          "return": 1
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "operation": "0x29",
+          "callback": "0x112370",
+          "peer_hex": "020406080a0c",
+          "property_boolean": 1,
+          "stub_return": 0
+        },
+        {
+          "stub": "application synchronization boundary",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "application event",
+          "event": 6,
+          "status_word": "0x0",
+          "handle": 0,
+          "transaction": 0
+        },
+        {
+          "observation": "installed audio-create API",
+          "pc": "0x10f598",
+          "session_handle": 4660,
+          "config_hex": "0200000040302010807060504000440045000700",
+          "output_stream_id_pointer": "0x20186060"
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "operation": "0x11",
+          "callback": "0x10fb08",
+          "session_handle": 4660,
+          "config_hex": "0200000040302010807060504000440045000700",
+          "output_stream_id_pointer": "0x20186060"
+        }
+      ]
+    },
+    {
+      "name": "grant guard: audio state5",
+      "scope": "installed grant with changed synthetic application/endpoint state",
+      "fixture_changes": {
+        "audio_state": 5
+      },
+      "emulator_steps": 436,
+      "stop": "application error event9; error handler not executed",
+      "return_register": 540008312,
+      "endpoint_state": 3,
+      "application_state": 2,
+      "audio_state": 5,
+      "transaction_saved": 7,
+      "events": [
+        {
+          "observation": "installed policy completion method",
+          "pc": "0xe17f0",
+          "grant": true,
+          "peer_hex": "020406080a0c"
+        },
+        {
+          "stub": "peer identity prerequisite query",
+          "return": 0
+        },
+        {
+          "stub": "peer identity query",
+          "vendor": 15,
+          "product": 4608,
+          "return": 1
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "operation": "0x29",
+          "callback": "0x112370",
+          "peer_hex": "020406080a0c",
+          "property_boolean": 1,
+          "stub_return": 0
+        },
+        {
+          "stub": "application synchronization boundary",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "application event",
+          "event": 6,
+          "status_word": "0x0",
+          "handle": 0,
+          "transaction": 0
+        },
+        {
+          "observation": "application event",
+          "event": 9,
+          "status_word": "0xf41",
+          "handle": 0,
+          "transaction": 0
+        }
+      ]
+    },
+    {
+      "name": "grant guard: no matching codec",
+      "scope": "installed grant with changed synthetic application/endpoint state",
+      "fixture_changes": {
+        "codec": 3
+      },
+      "emulator_steps": 601,
+      "stop": "application error event9; error handler not executed",
+      "return_register": 540008312,
+      "endpoint_state": 3,
+      "application_state": 2,
+      "audio_state": 0,
+      "transaction_saved": 7,
+      "events": [
+        {
+          "observation": "installed policy completion method",
+          "pc": "0xe17f0",
+          "grant": true,
+          "peer_hex": "020406080a0c"
+        },
+        {
+          "stub": "peer identity prerequisite query",
+          "return": 0
+        },
+        {
+          "stub": "peer identity query",
+          "vendor": 15,
+          "product": 4608,
+          "return": 1
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "operation": "0x29",
+          "callback": "0x112370",
+          "peer_hex": "020406080a0c",
+          "property_boolean": 1,
+          "stub_return": 0
+        },
+        {
+          "stub": "application synchronization boundary",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "application event",
+          "event": 6,
+          "status_word": "0x0",
+          "handle": 0,
+          "transaction": 0
+        },
+        {
+          "observation": "application event",
+          "event": 9,
+          "status_word": "0xf4c",
+          "handle": 0,
+          "transaction": 0
+        }
+      ]
+    },
+    {
+      "name": "grant guard: invalid endpoint association",
+      "scope": "installed grant with changed synthetic application/endpoint state",
+      "fixture_changes": {
+        "endpoint_connection": 255
+      },
+      "emulator_steps": 562,
+      "stop": "application error event9; error handler not executed",
+      "return_register": 540008312,
+      "endpoint_state": 3,
+      "application_state": 2,
+      "audio_state": 0,
+      "transaction_saved": 7,
+      "events": [
+        {
+          "observation": "installed policy completion method",
+          "pc": "0xe17f0",
+          "grant": true,
+          "peer_hex": "020406080a0c"
+        },
+        {
+          "stub": "peer identity prerequisite query",
+          "return": 0
+        },
+        {
+          "stub": "peer identity query",
+          "vendor": 15,
+          "product": 4608,
+          "return": 1
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "operation": "0x29",
+          "callback": "0x112370",
+          "peer_hex": "020406080a0c",
+          "property_boolean": 1,
+          "stub_return": 0
+        },
+        {
+          "stub": "application synchronization boundary",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "application event",
+          "event": 6,
+          "status_word": "0x0",
+          "handle": 0,
+          "transaction": 0
+        },
+        {
+          "observation": "application event",
+          "event": 9,
+          "status_word": "0x78",
+          "handle": 0,
+          "transaction": 0
+        }
+      ]
+    }
+  ]
+}

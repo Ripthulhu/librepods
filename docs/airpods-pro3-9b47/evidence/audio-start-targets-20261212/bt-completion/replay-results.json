@@ -1,0 +1,1966 @@
+{
+  "result": "PASS",
+  "rkof_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "case_count": 6,
+  "baseline_scripts": {
+    "replay_clock_subscribers.py": "01dfc7b0fcd8f978b28d2b6f806aa1844dda49746b7356ce16aacd85e6474fab",
+    "replay_routing.py": "1803c84d832acb4d9cb22179029c317a34159426907cd30bcbcef07b73ea49a4",
+    "replay_lifecycle.py": "71262318f94d308959321c45b183e15bcd4ed2b9007e00a3bb46cf10a3aadc6e"
+  },
+  "controlled_boundaries": [
+    "Pinned tracker/subscriber baseline: synthetic compatible waiting states; successful allocation; recording queues; locks and deterministic history timestamps; companion-reader and PLL interfaces; scheduler cancellation result; LRS property graph lookup; diagnostic formatting skips.",
+    "BT controller mapping bytes and provider pointers follow the source DATA and bootstrap. Completion status0 or1 is explicitly supplied to the registered callback; the radio request sink records internal operation0x15 without executing radio firmware.",
+    "LP starts in state3 with explicit synthetic client records. Last-LP-client execution stops before generic lrsM property0xca dispatch; no graph idle success or subsequent LP completion is fabricated.",
+    "Listener list links are seeded using source layouts and installed vtables. Original broker namespace subscription and dispatch run. Only selected sync, BT, metrics and audio-manager listeners are present.",
+    "Stream registry lookup returns the selected stream. Metrics eligibility u16+0x3c=1 and app-forwarding readiness are explicit seeds. Metrics cache contains nonzero sentinels.",
+    "Audio-manager ST5 calls lower A2DP0x789f4 or HFP0x7d4ec. Their bodies are not run; controlled return0 permits testing later app-event mapping. The real installed app-receiver address0x8f988 is also a recording boundary.",
+    "Single-thread ordered simulation only. No radio execution, concurrent lifetime, complete graph lifecycle, lower stream-API effects, app-manager/link continuation, MTIC export, audible playback or hardware recovery claim."
+  ],
+  "cases": [
+    {
+      "case": "cancel_success_last_bt_other_lp",
+      "after_lower": {
+        "state": "idle",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0x0",
+        "pi_scaled_residual": 0.0,
+        "pending_update_words": [
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x0"
+        ]
+      },
+      "tracker": {
+        "state": "idle",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0x0",
+        "pi_scaled_residual": 0.0,
+        "pending_update_words": [
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x0"
+        ]
+      },
+      "clock_state": 0,
+      "sync_state": 109,
+      "stream_state": 40,
+      "bt_state": 0,
+      "bt_sessions": [
+        [
+          "0xffff",
+          0
+        ],
+        [
+          "0xffff",
+          0
+        ],
+        [
+          "0xffff",
+          0
+        ]
+      ],
+      "messages": [
+        {
+          "address": "0x201f2040",
+          "recipient": "clock",
+          "recipient_address": "0x200742e8",
+          "type": "0x105",
+          "bytes": "5c742300050134120000000000000000",
+          "delivered": true,
+          "tracker_state": "idle"
+        },
+        {
+          "address": "0x201f2080",
+          "recipient": "clock",
+          "recipient_address": "0x200742e8",
+          "type": "0x109",
+          "bytes": "48712300090100000000000000000000",
+          "delivered": true,
+          "tracker_state": "idle"
+        },
+        {
+          "address": "0x201f20c0",
+          "recipient": "sync",
+          "recipient_address": "0x20181000",
+          "type": "0x118",
+          "bytes": "48712300180100000000000000000000",
+          "delivered": true,
+          "tracker_state": "idle"
+        },
+        {
+          "address": "0x201f2100",
+          "recipient": "sync",
+          "recipient_address": "0x20181000",
+          "type": "0x11e",
+          "bytes": "487123001e0100000000000000000000",
+          "delivered": true,
+          "tracker_state": "idle"
+        },
+        {
+          "address": "0x201f2140",
+          "recipient": "bt_clock",
+          "recipient_address": "0x20074840",
+          "type": "0x102",
+          "bytes": "60732300020122220000000000000000",
+          "delivered": true,
+          "tracker_state": "idle"
+        },
+        {
+          "address": "0x201f2180",
+          "recipient": "bt_clock",
+          "recipient_address": "0x20074840",
+          "type": "0x105",
+          "bytes": "48712300050100000000000000000000",
+          "delivered": true,
+          "tracker_state": "idle"
+        },
+        {
+          "address": "0x201f21c0",
+          "recipient": "bt_clock",
+          "recipient_address": "0x20074840",
+          "type": "0x107",
+          "bytes": "48712300070100000000000000000000",
+          "delivered": true,
+          "tracker_state": "idle"
+        },
+        {
+          "address": "0x201f2200",
+          "recipient": "lp_provider",
+          "recipient_address": "0x200744f0",
+          "type": "0x102",
+          "bytes": "50752300020122000000000000000000",
+          "delivered": true,
+          "tracker_state": "idle"
+        },
+        {
+          "address": "0x201f2240",
+          "recipient": "bt_clock",
+          "recipient_address": "0x20074840",
+          "type": "0x109",
+          "bytes": "48712300090100000000000000000000",
+          "delivered": true,
+          "tracker_state": "idle"
+        },
+        {
+          "address": "0x201f2280",
+          "recipient": "sync",
+          "recipient_address": "0x20181000",
+          "type": "0x117",
+          "bytes": "48712300170100000000000000000000",
+          "delivered": true,
+          "tracker_state": "idle"
+        },
+        {
+          "address": "0x201f22c0",
+          "recipient": "stream",
+          "recipient_address": "0x20180000",
+          "type": "0x126",
+          "bytes": "48712300260100000000000000000000",
+          "delivered": true,
+          "tracker_state": "idle"
+        }
+      ],
+      "notifications": [
+        {
+          "namespace": "0x4354",
+          "code": 7,
+          "handle": "0x5678",
+          "publisher": "0x20074318",
+          "tracker_state": "idle"
+        },
+        {
+          "namespace": "0x4354",
+          "code": 6,
+          "handle": "0x5678",
+          "publisher": "0x20074318",
+          "tracker_state": "idle"
+        },
+        {
+          "namespace": "0x4243",
+          "code": 1,
+          "handle": "0x2222",
+          "publisher": "0x201f3400",
+          "tracker_state": "idle"
+        },
+        {
+          "namespace": "0x5354",
+          "code": 5,
+          "handle": "0x55aa",
+          "publisher": "0x201f3500",
+          "tracker_state": "idle"
+        }
+      ],
+      "actions": [
+        {
+          "object": "clock",
+          "action": 6,
+          "event": 5
+        },
+        {
+          "object": "clock",
+          "action": 12,
+          "event": 9
+        },
+        {
+          "object": "clock",
+          "action": 19,
+          "event": 9
+        },
+        {
+          "object": "sync",
+          "action": 43,
+          "event": 24
+        },
+        {
+          "object": "bt_clock",
+          "action": 7,
+          "event": 2
+        },
+        {
+          "object": "bt_clock",
+          "action": 26,
+          "event": 5
+        },
+        {
+          "object": "bt_clock",
+          "action": 12,
+          "event": 7
+        },
+        {
+          "object": "lp_provider",
+          "action": 2,
+          "event": 2
+        },
+        {
+          "object": "bt_clock",
+          "action": 25,
+          "event": 9
+        },
+        {
+          "object": "bt_clock",
+          "action": 20,
+          "event": 9
+        },
+        {
+          "object": "sync",
+          "action": 55,
+          "event": 23
+        },
+        {
+          "object": "stream",
+          "action": 39,
+          "event": 38
+        }
+      ],
+      "deliveries": [
+        {
+          "recipient": "clock",
+          "message": "0x105",
+          "state_before": 6,
+          "state_after": 6,
+          "handled": 1
+        },
+        {
+          "recipient": "clock",
+          "message": "0x109",
+          "state_before": 6,
+          "state_after": 0,
+          "handled": 1
+        },
+        {
+          "recipient": "sync",
+          "message": "0x118",
+          "state_before": 45,
+          "state_after": 46,
+          "handled": 1
+        },
+        {
+          "recipient": "sync",
+          "message": "0x11e",
+          "state_before": 46,
+          "state_after": 46,
+          "handled": 0
+        },
+        {
+          "recipient": "bt_clock",
+          "message": "0x102",
+          "state_before": 9,
+          "state_after": 9,
+          "handled": 1
+        },
+        {
+          "recipient": "bt_clock",
+          "message": "0x105",
+          "state_before": 9,
+          "state_after": 11,
+          "handled": 1
+        },
+        {
+          "recipient": "bt_clock",
+          "message": "0x107",
+          "state_before": 11,
+          "state_after": 16,
+          "handled": 1
+        },
+        {
+          "recipient": "lp_provider",
+          "message": "0x102",
+          "state_before": 3,
+          "state_after": 3,
+          "handled": 1
+        },
+        {
+          "recipient": "bt_clock",
+          "message": "0x109",
+          "state_before": 16,
+          "state_after": 0,
+          "handled": 1
+        },
+        {
+          "recipient": "sync",
+          "message": "0x117",
+          "state_before": 46,
+          "state_after": 109,
+          "handled": 1
+        },
+        {
+          "recipient": "stream",
+          "message": "0x126",
+          "state_before": 39,
+          "state_after": 40,
+          "handled": 1
+        }
+      ],
+      "reports": [],
+      "events": [
+        "companion_reader_cancel_stop",
+        "cancel_update",
+        {
+          "scheduler_cancel_return": "0x0"
+        },
+        "perform_stop",
+        {
+          "pll_adjust_s0_bits": 0,
+          "pll_object": "0x20080400",
+          "return": "0x0"
+        },
+        "pi_stop",
+        "reader_stop",
+        "lrs_disable_hardware_register_boundary"
+      ],
+      "scheduler_cancel_calls": 1,
+      "observer_calls": 11,
+      "setup_instructions": 1034,
+      "instructions": 5770,
+      "lp_state": 3,
+      "lp_sessions": [
+        [
+          "0xffff",
+          0
+        ],
+        [
+          "0x33",
+          0
+        ],
+        [
+          "0xffff",
+          0
+        ]
+      ],
+      "callback_queue": [
+        {
+          "callback": "0x10abfc",
+          "bytes": "ffff0100",
+          "delivered": true,
+          "completed": true
+        },
+        {
+          "callback": "0x10ed00",
+          "bytes": "aa5500000200000005000000000000000000000000010720",
+          "delivered": true,
+          "completed": true
+        }
+      ],
+      "radio_command_boundary": [
+        {
+          "operation": "0x15",
+          "bytes": "0001ffff",
+          "duplicate_predicate": "0x304c5"
+        }
+      ],
+      "additional_notifications": [
+        {
+          "namespace": "0x4c50",
+          "code": 0,
+          "handle_or_provider": "0x22"
+        },
+        {
+          "namespace": "0x4243",
+          "code": 4,
+          "handle_or_provider": "0x40"
+        }
+      ],
+      "st_consumers": [
+        "0xff070",
+        "0x10ea8c"
+      ],
+      "app_receiver_boundary": [
+        {
+          "event": 5,
+          "stream_id": "0x55aa"
+        }
+      ],
+      "stream_lookups": [
+        "0x55aa",
+        "0x55aa"
+      ],
+      "lower_stream_api_boundaries": [
+        {
+          "entry": "0x789f4",
+          "args": [
+            "0x55aa",
+            "0x1",
+            "0x0",
+            "0x0"
+          ],
+          "controlled_return": 0,
+          "body_executed": false
+        }
+      ],
+      "tracker_at_st5_emission": [
+        {
+          "state": "idle",
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "preserved_128_12c_bits": [
+            "0x12345678",
+            "0x11223344"
+          ],
+          "pi_history_index": 5,
+          "pi_owner": "0x20076f00",
+          "pi_field_170": "0x0",
+          "pi_scaled_residual": 0.0,
+          "pending_update_words": [
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x0"
+          ]
+        }
+      ],
+      "metrics_cache_unchanged": true,
+      "graph_state_boundary": [],
+      "terminal_boundaries": [],
+      "terminal_pc": "0x2f0000"
+    },
+    {
+      "case": "cancel_failure_last_bt_other_lp",
+      "after_lower": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x0"
+        ]
+      },
+      "tracker": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x0"
+        ]
+      },
+      "clock_state": 0,
+      "sync_state": 109,
+      "stream_state": 40,
+      "bt_state": 0,
+      "bt_sessions": [
+        [
+          "0xffff",
+          0
+        ],
+        [
+          "0xffff",
+          0
+        ],
+        [
+          "0xffff",
+          0
+        ]
+      ],
+      "messages": [
+        {
+          "address": "0x201f2040",
+          "recipient": "clock",
+          "recipient_address": "0x200742e8",
+          "type": "0x105",
+          "bytes": "5c742300050134120000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f2080",
+          "recipient": "clock",
+          "recipient_address": "0x200742e8",
+          "type": "0x109",
+          "bytes": "48712300090100000000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f20c0",
+          "recipient": "sync",
+          "recipient_address": "0x20181000",
+          "type": "0x118",
+          "bytes": "48712300180100000000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f2100",
+          "recipient": "sync",
+          "recipient_address": "0x20181000",
+          "type": "0x11e",
+          "bytes": "487123001e0100000000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f2140",
+          "recipient": "bt_clock",
+          "recipient_address": "0x20074840",
+          "type": "0x102",
+          "bytes": "60732300020122220000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f2180",
+          "recipient": "bt_clock",
+          "recipient_address": "0x20074840",
+          "type": "0x105",
+          "bytes": "48712300050100000000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f21c0",
+          "recipient": "bt_clock",
+          "recipient_address": "0x20074840",
+          "type": "0x107",
+          "bytes": "48712300070100000000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f2200",
+          "recipient": "lp_provider",
+          "recipient_address": "0x200744f0",
+          "type": "0x102",
+          "bytes": "50752300020122000000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f2240",
+          "recipient": "bt_clock",
+          "recipient_address": "0x20074840",
+          "type": "0x109",
+          "bytes": "48712300090100000000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f2280",
+          "recipient": "sync",
+          "recipient_address": "0x20181000",
+          "type": "0x117",
+          "bytes": "48712300170100000000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f22c0",
+          "recipient": "stream",
+          "recipient_address": "0x20180000",
+          "type": "0x126",
+          "bytes": "48712300260100000000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        }
+      ],
+      "notifications": [
+        {
+          "namespace": "0x4354",
+          "code": 7,
+          "handle": "0x5678",
+          "publisher": "0x20074318",
+          "tracker_state": "updt"
+        },
+        {
+          "namespace": "0x4354",
+          "code": 6,
+          "handle": "0x5678",
+          "publisher": "0x20074318",
+          "tracker_state": "updt"
+        },
+        {
+          "namespace": "0x4243",
+          "code": 1,
+          "handle": "0x2222",
+          "publisher": "0x201f3400",
+          "tracker_state": "updt"
+        },
+        {
+          "namespace": "0x5354",
+          "code": 5,
+          "handle": "0x55aa",
+          "publisher": "0x201f3500",
+          "tracker_state": "updt"
+        }
+      ],
+      "actions": [
+        {
+          "object": "clock",
+          "action": 6,
+          "event": 5
+        },
+        {
+          "object": "clock",
+          "action": 12,
+          "event": 9
+        },
+        {
+          "object": "clock",
+          "action": 19,
+          "event": 9
+        },
+        {
+          "object": "sync",
+          "action": 43,
+          "event": 24
+        },
+        {
+          "object": "bt_clock",
+          "action": 7,
+          "event": 2
+        },
+        {
+          "object": "bt_clock",
+          "action": 26,
+          "event": 5
+        },
+        {
+          "object": "bt_clock",
+          "action": 12,
+          "event": 7
+        },
+        {
+          "object": "lp_provider",
+          "action": 2,
+          "event": 2
+        },
+        {
+          "object": "bt_clock",
+          "action": 25,
+          "event": 9
+        },
+        {
+          "object": "bt_clock",
+          "action": 20,
+          "event": 9
+        },
+        {
+          "object": "sync",
+          "action": 55,
+          "event": 23
+        },
+        {
+          "object": "stream",
+          "action": 39,
+          "event": 38
+        }
+      ],
+      "deliveries": [
+        {
+          "recipient": "clock",
+          "message": "0x105",
+          "state_before": 6,
+          "state_after": 6,
+          "handled": 1
+        },
+        {
+          "recipient": "clock",
+          "message": "0x109",
+          "state_before": 6,
+          "state_after": 0,
+          "handled": 1
+        },
+        {
+          "recipient": "sync",
+          "message": "0x118",
+          "state_before": 45,
+          "state_after": 46,
+          "handled": 1
+        },
+        {
+          "recipient": "sync",
+          "message": "0x11e",
+          "state_before": 46,
+          "state_after": 46,
+          "handled": 0
+        },
+        {
+          "recipient": "bt_clock",
+          "message": "0x102",
+          "state_before": 9,
+          "state_after": 9,
+          "handled": 1
+        },
+        {
+          "recipient": "bt_clock",
+          "message": "0x105",
+          "state_before": 9,
+          "state_after": 11,
+          "handled": 1
+        },
+        {
+          "recipient": "bt_clock",
+          "message": "0x107",
+          "state_before": 11,
+          "state_after": 16,
+          "handled": 1
+        },
+        {
+          "recipient": "lp_provider",
+          "message": "0x102",
+          "state_before": 3,
+          "state_after": 3,
+          "handled": 1
+        },
+        {
+          "recipient": "bt_clock",
+          "message": "0x109",
+          "state_before": 16,
+          "state_after": 0,
+          "handled": 1
+        },
+        {
+          "recipient": "sync",
+          "message": "0x117",
+          "state_before": 46,
+          "state_after": 109,
+          "handled": 1
+        },
+        {
+          "recipient": "stream",
+          "message": "0x126",
+          "state_before": 39,
+          "state_after": 40,
+          "handled": 1
+        }
+      ],
+      "reports": [
+        {
+          "source": "Tracker.cpp",
+          "line": 896,
+          "error": "0xe00002bc"
+        },
+        {
+          "source": "HeadsetLRSClientManager.cpp",
+          "line": 499,
+          "error": "0xe00002bc"
+        }
+      ],
+      "events": [
+        "companion_reader_cancel_stop",
+        "cancel_update",
+        {
+          "scheduler_cancel_return": "0xe00002bc"
+        },
+        "error_reporter_with_installed_crashlog",
+        "preoperation_error_log",
+        "error_reporter_with_installed_crashlog",
+        "lrs_cancel_stop_error_log",
+        "lrs_disable_hardware_register_boundary"
+      ],
+      "scheduler_cancel_calls": 1,
+      "observer_calls": 11,
+      "setup_instructions": 1034,
+      "instructions": 5675,
+      "lp_state": 3,
+      "lp_sessions": [
+        [
+          "0xffff",
+          0
+        ],
+        [
+          "0x33",
+          0
+        ],
+        [
+          "0xffff",
+          0
+        ]
+      ],
+      "callback_queue": [
+        {
+          "callback": "0x10abfc",
+          "bytes": "ffff0100",
+          "delivered": true,
+          "completed": true
+        },
+        {
+          "callback": "0x10ed00",
+          "bytes": "aa5500000200000005000000000000000000000000010720",
+          "delivered": true,
+          "completed": true
+        }
+      ],
+      "radio_command_boundary": [
+        {
+          "operation": "0x15",
+          "bytes": "0001ffff",
+          "duplicate_predicate": "0x304c5"
+        }
+      ],
+      "additional_notifications": [
+        {
+          "namespace": "0x4c50",
+          "code": 0,
+          "handle_or_provider": "0x22"
+        },
+        {
+          "namespace": "0x4243",
+          "code": 4,
+          "handle_or_provider": "0x40"
+        }
+      ],
+      "st_consumers": [
+        "0xff070",
+        "0x10ea8c"
+      ],
+      "app_receiver_boundary": [
+        {
+          "event": 5,
+          "stream_id": "0x55aa"
+        }
+      ],
+      "stream_lookups": [
+        "0x55aa",
+        "0x55aa"
+      ],
+      "lower_stream_api_boundaries": [
+        {
+          "entry": "0x789f4",
+          "args": [
+            "0x55aa",
+            "0x1",
+            "0x0",
+            "0x0"
+          ],
+          "controlled_return": 0,
+          "body_executed": false
+        }
+      ],
+      "tracker_at_st5_emission": [
+        {
+          "state": "updt",
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "preserved_128_12c_bits": [
+            "0x12345678",
+            "0x11223344"
+          ],
+          "pi_history_index": 5,
+          "pi_owner": "0x20076f00",
+          "pi_field_170": "0xc18c0000",
+          "pi_scaled_residual": -17.5,
+          "pending_update_words": [
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x0"
+          ]
+        }
+      ],
+      "metrics_cache_unchanged": true,
+      "graph_state_boundary": [],
+      "terminal_boundaries": [],
+      "terminal_pc": "0x2f0000"
+    },
+    {
+      "case": "backend_nonzero_status_assertion_boundary",
+      "tracker": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x0"
+        ]
+      },
+      "clock_state": 0,
+      "sync_state": 46,
+      "stream_state": 39,
+      "bt_state": 11,
+      "bt_sessions": [
+        [
+          "0x2222",
+          1
+        ],
+        [
+          "0xffff",
+          0
+        ],
+        [
+          "0xffff",
+          0
+        ]
+      ],
+      "messages": [
+        {
+          "address": "0x201f2040",
+          "recipient": "clock",
+          "recipient_address": "0x200742e8",
+          "type": "0x105",
+          "bytes": "5c742300050134120000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f2080",
+          "recipient": "clock",
+          "recipient_address": "0x200742e8",
+          "type": "0x109",
+          "bytes": "48712300090100000000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f20c0",
+          "recipient": "sync",
+          "recipient_address": "0x20181000",
+          "type": "0x118",
+          "bytes": "48712300180100000000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f2100",
+          "recipient": "sync",
+          "recipient_address": "0x20181000",
+          "type": "0x11e",
+          "bytes": "487123001e0100000000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f2140",
+          "recipient": "bt_clock",
+          "recipient_address": "0x20074840",
+          "type": "0x102",
+          "bytes": "60732300020122220000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f2180",
+          "recipient": "bt_clock",
+          "recipient_address": "0x20074840",
+          "type": "0x105",
+          "bytes": "48712300050100000000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f21c0",
+          "recipient": "bt_clock",
+          "recipient_address": "0x20074840",
+          "type": "0x108",
+          "bytes": "48712300080100000000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        }
+      ],
+      "notifications": [
+        {
+          "namespace": "0x4354",
+          "code": 7,
+          "handle": "0x5678",
+          "publisher": "0x20074318",
+          "tracker_state": "updt"
+        },
+        {
+          "namespace": "0x4354",
+          "code": 6,
+          "handle": "0x5678",
+          "publisher": "0x20074318",
+          "tracker_state": "updt"
+        }
+      ],
+      "actions": [
+        {
+          "object": "clock",
+          "action": 6,
+          "event": 5
+        },
+        {
+          "object": "clock",
+          "action": 12,
+          "event": 9
+        },
+        {
+          "object": "clock",
+          "action": 19,
+          "event": 9
+        },
+        {
+          "object": "sync",
+          "action": 43,
+          "event": 24
+        },
+        {
+          "object": "bt_clock",
+          "action": 7,
+          "event": 2
+        },
+        {
+          "object": "bt_clock",
+          "action": 26,
+          "event": 5
+        },
+        {
+          "object": "bt_clock",
+          "action": 16,
+          "event": 8
+        }
+      ],
+      "deliveries": [
+        {
+          "recipient": "clock",
+          "message": "0x105",
+          "state_before": 6,
+          "state_after": 6,
+          "handled": 1
+        },
+        {
+          "recipient": "clock",
+          "message": "0x109",
+          "state_before": 6,
+          "state_after": 0,
+          "handled": 1
+        },
+        {
+          "recipient": "sync",
+          "message": "0x118",
+          "state_before": 45,
+          "state_after": 46,
+          "handled": 1
+        },
+        {
+          "recipient": "sync",
+          "message": "0x11e",
+          "state_before": 46,
+          "state_after": 46,
+          "handled": 0
+        },
+        {
+          "recipient": "bt_clock",
+          "message": "0x102",
+          "state_before": 9,
+          "state_after": 9,
+          "handled": 1
+        },
+        {
+          "recipient": "bt_clock",
+          "message": "0x105",
+          "state_before": 9,
+          "state_after": 11,
+          "handled": 1
+        }
+      ],
+      "reports": [
+        {
+          "source": "Tracker.cpp",
+          "line": 896,
+          "error": "0xe00002bc"
+        },
+        {
+          "source": "HeadsetLRSClientManager.cpp",
+          "line": 499,
+          "error": "0xe00002bc"
+        }
+      ],
+      "events": [
+        "companion_reader_cancel_stop",
+        "cancel_update",
+        {
+          "scheduler_cancel_return": "0xe00002bc"
+        },
+        "error_reporter_with_installed_crashlog",
+        "preoperation_error_log",
+        "error_reporter_with_installed_crashlog",
+        "lrs_cancel_stop_error_log",
+        "lrs_disable_hardware_register_boundary"
+      ],
+      "scheduler_cancel_calls": 1,
+      "observer_calls": 7,
+      "setup_instructions": 1034,
+      "instructions": 3647,
+      "lp_state": 3,
+      "lp_sessions": [
+        [
+          "0x22",
+          0
+        ],
+        [
+          "0x33",
+          0
+        ],
+        [
+          "0xffff",
+          0
+        ]
+      ],
+      "callback_queue": [
+        {
+          "callback": "0x10abfc",
+          "bytes": "ffff0100",
+          "delivered": true,
+          "completed": true
+        }
+      ],
+      "radio_command_boundary": [
+        {
+          "operation": "0x15",
+          "bytes": "0001ffff",
+          "duplicate_predicate": "0x304c5"
+        }
+      ],
+      "additional_notifications": [],
+      "st_consumers": [],
+      "app_receiver_boundary": [],
+      "stream_lookups": [],
+      "lower_stream_api_boundaries": [],
+      "tracker_at_st5_emission": [],
+      "metrics_cache_unchanged": true,
+      "graph_state_boundary": [],
+      "terminal_boundaries": [
+        "BT11_event8_assertion_line_0x13c"
+      ],
+      "terminal_pc": "0x2456c"
+    },
+    {
+      "case": "last_lp_client_stops_before_generic_lrs_idle_dispatch",
+      "tracker": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x0"
+        ]
+      },
+      "clock_state": 0,
+      "sync_state": 46,
+      "stream_state": 39,
+      "bt_state": 16,
+      "bt_sessions": [
+        [
+          "0x2222",
+          1
+        ],
+        [
+          "0xffff",
+          0
+        ],
+        [
+          "0xffff",
+          0
+        ]
+      ],
+      "messages": [
+        {
+          "address": "0x201f2040",
+          "recipient": "clock",
+          "recipient_address": "0x200742e8",
+          "type": "0x105",
+          "bytes": "5c742300050134120000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f2080",
+          "recipient": "clock",
+          "recipient_address": "0x200742e8",
+          "type": "0x109",
+          "bytes": "48712300090100000000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f20c0",
+          "recipient": "sync",
+          "recipient_address": "0x20181000",
+          "type": "0x118",
+          "bytes": "48712300180100000000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f2100",
+          "recipient": "sync",
+          "recipient_address": "0x20181000",
+          "type": "0x11e",
+          "bytes": "487123001e0100000000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f2140",
+          "recipient": "bt_clock",
+          "recipient_address": "0x20074840",
+          "type": "0x102",
+          "bytes": "60732300020122220000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f2180",
+          "recipient": "bt_clock",
+          "recipient_address": "0x20074840",
+          "type": "0x105",
+          "bytes": "48712300050100000000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f21c0",
+          "recipient": "bt_clock",
+          "recipient_address": "0x20074840",
+          "type": "0x107",
+          "bytes": "48712300070100000000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f2200",
+          "recipient": "lp_provider",
+          "recipient_address": "0x200744f0",
+          "type": "0x102",
+          "bytes": "50752300020122000000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f2240",
+          "recipient": "lp_provider",
+          "recipient_address": "0x200744f0",
+          "type": "0x104",
+          "bytes": "48712300040100000000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        }
+      ],
+      "notifications": [
+        {
+          "namespace": "0x4354",
+          "code": 7,
+          "handle": "0x5678",
+          "publisher": "0x20074318",
+          "tracker_state": "updt"
+        },
+        {
+          "namespace": "0x4354",
+          "code": 6,
+          "handle": "0x5678",
+          "publisher": "0x20074318",
+          "tracker_state": "updt"
+        }
+      ],
+      "actions": [
+        {
+          "object": "clock",
+          "action": 6,
+          "event": 5
+        },
+        {
+          "object": "clock",
+          "action": 12,
+          "event": 9
+        },
+        {
+          "object": "clock",
+          "action": 19,
+          "event": 9
+        },
+        {
+          "object": "sync",
+          "action": 43,
+          "event": 24
+        },
+        {
+          "object": "bt_clock",
+          "action": 7,
+          "event": 2
+        },
+        {
+          "object": "bt_clock",
+          "action": 26,
+          "event": 5
+        },
+        {
+          "object": "bt_clock",
+          "action": 12,
+          "event": 7
+        },
+        {
+          "object": "lp_provider",
+          "action": 2,
+          "event": 2
+        },
+        {
+          "object": "lp_provider",
+          "action": 7,
+          "event": 4
+        }
+      ],
+      "deliveries": [
+        {
+          "recipient": "clock",
+          "message": "0x105",
+          "state_before": 6,
+          "state_after": 6,
+          "handled": 1
+        },
+        {
+          "recipient": "clock",
+          "message": "0x109",
+          "state_before": 6,
+          "state_after": 0,
+          "handled": 1
+        },
+        {
+          "recipient": "sync",
+          "message": "0x118",
+          "state_before": 45,
+          "state_after": 46,
+          "handled": 1
+        },
+        {
+          "recipient": "sync",
+          "message": "0x11e",
+          "state_before": 46,
+          "state_after": 46,
+          "handled": 0
+        },
+        {
+          "recipient": "bt_clock",
+          "message": "0x102",
+          "state_before": 9,
+          "state_after": 9,
+          "handled": 1
+        },
+        {
+          "recipient": "bt_clock",
+          "message": "0x105",
+          "state_before": 9,
+          "state_after": 11,
+          "handled": 1
+        },
+        {
+          "recipient": "bt_clock",
+          "message": "0x107",
+          "state_before": 11,
+          "state_after": 16,
+          "handled": 1
+        },
+        {
+          "recipient": "lp_provider",
+          "message": "0x102",
+          "state_before": 3,
+          "state_after": 3,
+          "handled": 1
+        },
+        {
+          "recipient": "lp_provider",
+          "message": "0x104",
+          "state_before": 3,
+          "state_after": 5,
+          "handled": 1
+        }
+      ],
+      "reports": [
+        {
+          "source": "Tracker.cpp",
+          "line": 896,
+          "error": "0xe00002bc"
+        },
+        {
+          "source": "HeadsetLRSClientManager.cpp",
+          "line": 499,
+          "error": "0xe00002bc"
+        }
+      ],
+      "events": [
+        "companion_reader_cancel_stop",
+        "cancel_update",
+        {
+          "scheduler_cancel_return": "0xe00002bc"
+        },
+        "error_reporter_with_installed_crashlog",
+        "preoperation_error_log",
+        "error_reporter_with_installed_crashlog",
+        "lrs_cancel_stop_error_log",
+        "lrs_disable_hardware_register_boundary"
+      ],
+      "scheduler_cancel_calls": 1,
+      "observer_calls": 9,
+      "setup_instructions": 1034,
+      "instructions": 4276,
+      "lp_state": 5,
+      "lp_sessions": [
+        [
+          "0x22",
+          1
+        ],
+        [
+          "0xffff",
+          0
+        ],
+        [
+          "0xffff",
+          0
+        ]
+      ],
+      "callback_queue": [
+        {
+          "callback": "0x10abfc",
+          "bytes": "ffff0100",
+          "delivered": true,
+          "completed": true
+        },
+        {
+          "callback": "0x10c360",
+          "bytes": "00440720f0440720",
+          "delivered": true,
+          "completed": false
+        }
+      ],
+      "radio_command_boundary": [
+        {
+          "operation": "0x15",
+          "bytes": "0001ffff",
+          "duplicate_predicate": "0x304c5"
+        }
+      ],
+      "additional_notifications": [],
+      "st_consumers": [],
+      "app_receiver_boundary": [],
+      "stream_lookups": [],
+      "lower_stream_api_boundaries": [],
+      "tracker_at_st5_emission": [],
+      "metrics_cache_unchanged": true,
+      "graph_state_boundary": [
+        {
+          "component": "lrsM",
+          "property": "0xca",
+          "bytes": "0000000000000000000000000000000000000000656c646900000000000000000000000000000000",
+          "target_state": "idle",
+          "executed": false
+        }
+      ],
+      "terminal_boundaries": [
+        "stopped_before_graph_state_dispatch"
+      ],
+      "terminal_pc": "0x2e0100"
+    },
+    {
+      "case": "wrong_lp_completion_handle_does_not_finish_bt",
+      "tracker": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x0"
+        ]
+      },
+      "clock_state": 0,
+      "sync_state": 46,
+      "stream_state": 39,
+      "bt_state": 16,
+      "bt_sessions": [
+        [
+          "0x2222",
+          1
+        ],
+        [
+          "0xffff",
+          0
+        ],
+        [
+          "0xffff",
+          0
+        ]
+      ],
+      "messages": [
+        {
+          "address": "0x201f2040",
+          "recipient": "clock",
+          "recipient_address": "0x200742e8",
+          "type": "0x105",
+          "bytes": "5c742300050134120000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f2080",
+          "recipient": "clock",
+          "recipient_address": "0x200742e8",
+          "type": "0x109",
+          "bytes": "48712300090100000000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f20c0",
+          "recipient": "sync",
+          "recipient_address": "0x20181000",
+          "type": "0x118",
+          "bytes": "48712300180100000000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f2100",
+          "recipient": "sync",
+          "recipient_address": "0x20181000",
+          "type": "0x11e",
+          "bytes": "487123001e0100000000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f2140",
+          "recipient": "bt_clock",
+          "recipient_address": "0x20074840",
+          "type": "0x102",
+          "bytes": "60732300020122220000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f2180",
+          "recipient": "bt_clock",
+          "recipient_address": "0x20074840",
+          "type": "0x105",
+          "bytes": "48712300050100000000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f21c0",
+          "recipient": "bt_clock",
+          "recipient_address": "0x20074840",
+          "type": "0x107",
+          "bytes": "48712300070100000000000000000000",
+          "delivered": true,
+          "tracker_state": "updt"
+        },
+        {
+          "address": "0x201f2200",
+          "recipient": "lp_provider",
+          "recipient_address": "0x200744f0",
+          "type": "0x102",
+          "bytes": "50752300020122000000000000000000",
+          "delivered": false,
+          "tracker_state": "updt"
+        }
+      ],
+      "notifications": [
+        {
+          "namespace": "0x4354",
+          "code": 7,
+          "handle": "0x5678",
+          "publisher": "0x20074318",
+          "tracker_state": "updt"
+        },
+        {
+          "namespace": "0x4354",
+          "code": 6,
+          "handle": "0x5678",
+          "publisher": "0x20074318",
+          "tracker_state": "updt"
+        }
+      ],
+      "actions": [
+        {
+          "object": "clock",
+          "action": 6,
+          "event": 5
+        },
+        {
+          "object": "clock",
+          "action": 12,
+          "event": 9
+        },
+        {
+          "object": "clock",
+          "action": 19,
+          "event": 9
+        },
+        {
+          "object": "sync",
+          "action": 43,
+          "event": 24
+        },
+        {
+          "object": "bt_clock",
+          "action": 7,
+          "event": 2
+        },
+        {
+          "object": "bt_clock",
+          "action": 26,
+          "event": 5
+        },
+        {
+          "object": "bt_clock",
+          "action": 12,
+          "event": 7
+        }
+      ],
+      "deliveries": [
+        {
+          "recipient": "clock",
+          "message": "0x105",
+          "state_before": 6,
+          "state_after": 6,
+          "handled": 1
+        },
+        {
+          "recipient": "clock",
+          "message": "0x109",
+          "state_before": 6,
+          "state_after": 0,
+          "handled": 1
+        },
+        {
+          "recipient": "sync",
+          "message": "0x118",
+          "state_before": 45,
+          "state_after": 46,
+          "handled": 1
+        },
+        {
+          "recipient": "sync",
+          "message": "0x11e",
+          "state_before": 46,
+          "state_after": 46,
+          "handled": 0
+        },
+        {
+          "recipient": "bt_clock",
+          "message": "0x102",
+          "state_before": 9,
+          "state_after": 9,
+          "handled": 1
+        },
+        {
+          "recipient": "bt_clock",
+          "message": "0x105",
+          "state_before": 9,
+          "state_after": 11,
+          "handled": 1
+        },
+        {
+          "recipient": "bt_clock",
+          "message": "0x107",
+          "state_before": 11,
+          "state_after": 16,
+          "handled": 1
+        }
+      ],
+      "reports": [
+        {
+          "source": "Tracker.cpp",
+          "line": 896,
+          "error": "0xe00002bc"
+        },
+        {
+          "source": "HeadsetLRSClientManager.cpp",
+          "line": 499,
+          "error": "0xe00002bc"
+        }
+      ],
+      "events": [
+        "companion_reader_cancel_stop",
+        "cancel_update",
+        {
+          "scheduler_cancel_return": "0xe00002bc"
+        },
+        "error_reporter_with_installed_crashlog",
+        "preoperation_error_log",
+        "error_reporter_with_installed_crashlog",
+        "lrs_cancel_stop_error_log",
+        "lrs_disable_hardware_register_boundary"
+      ],
+      "scheduler_cancel_calls": 1,
+      "observer_calls": 7,
+      "setup_instructions": 1034,
+      "instructions": 3878,
+      "lp_state": 3,
+      "lp_sessions": [
+        [
+          "0x22",
+          0
+        ],
+        [
+          "0x33",
+          0
+        ],
+        [
+          "0xffff",
+          0
+        ]
+      ],
+      "callback_queue": [
+        {
+          "callback": "0x10abfc",
+          "bytes": "ffff0100",
+          "delivered": true,
+          "completed": true
+        }
+      ],
+      "radio_command_boundary": [
+        {
+          "operation": "0x15",
+          "bytes": "0001ffff",
+          "duplicate_predicate": "0x304c5"
+        }
+      ],
+      "additional_notifications": [
+        {
+          "namespace": "0x4c50",
+          "code": 0,
+          "handle_or_provider": "0x23"
+        }
+      ],
+      "st_consumers": [],
+      "app_receiver_boundary": [],
+      "stream_lookups": [],
+      "lower_stream_api_boundaries": [],
+      "tracker_at_st5_emission": [],
+      "metrics_cache_unchanged": true,
+      "graph_state_boundary": [],
+      "terminal_boundaries": [],
+      "terminal_pc": "0x2f0000"
+    },
+    {
+      "case": "hfp_st5_selected_consumers_only",
+      "tracker": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0xcafe0060",
+          "0xcafe0064",
+          "0xcafe0068",
+          "0xcafe006c"
+        ]
+      },
+      "clock_state": 6,
+      "sync_state": 45,
+      "stream_state": 39,
+      "bt_state": 9,
+      "bt_sessions": [
+        [
+          "0x2222",
+          0
+        ],
+        [
+          "0xffff",
+          0
+        ],
+        [
+          "0xffff",
+          0
+        ]
+      ],
+      "messages": [],
+      "notifications": [
+        {
+          "namespace": "0x5354",
+          "code": 5,
+          "handle": "0x55aa",
+          "publisher": "0x201f3500",
+          "tracker_state": "updt"
+        }
+      ],
+      "actions": [],
+      "deliveries": [],
+      "reports": [],
+      "events": [],
+      "scheduler_cancel_calls": 0,
+      "observer_calls": 0,
+      "setup_instructions": 1034,
+      "instructions": 1413,
+      "lp_state": 3,
+      "lp_sessions": [
+        [
+          "0x22",
+          0
+        ],
+        [
+          "0x33",
+          0
+        ],
+        [
+          "0xffff",
+          0
+        ]
+      ],
+      "callback_queue": [
+        {
+          "callback": "0x10ed00",
+          "bytes": "aa5500000100000005000000000000000000000000010720",
+          "delivered": true,
+          "completed": true
+        }
+      ],
+      "radio_command_boundary": [],
+      "additional_notifications": [],
+      "st_consumers": [
+        "0xff070",
+        "0x10ea8c"
+      ],
+      "app_receiver_boundary": [
+        {
+          "event": 9,
+          "stream_id": "0x55aa"
+        }
+      ],
+      "stream_lookups": [
+        "0x55aa",
+        "0x55aa"
+      ],
+      "lower_stream_api_boundaries": [
+        {
+          "entry": "0x7d4ec",
+          "args": [
+            "0x55aa",
+            "0x1",
+            "0x0",
+            "0x0"
+          ],
+          "controlled_return": 0,
+          "body_executed": false
+        }
+      ],
+      "tracker_at_st5_emission": [
+        {
+          "state": "updt",
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "preserved_128_12c_bits": [
+            "0x12345678",
+            "0x11223344"
+          ],
+          "pi_history_index": 5,
+          "pi_owner": "0x20076f00",
+          "pi_field_170": "0xc18c0000",
+          "pi_scaled_residual": -17.5,
+          "pending_update_words": [
+            "0xcafe0060",
+            "0xcafe0064",
+            "0xcafe0068",
+            "0xcafe006c"
+          ]
+        }
+      ],
+      "metrics_cache_unchanged": true,
+      "graph_state_boundary": [],
+      "terminal_boundaries": [],
+      "terminal_pc": "0x2f0000"
+    }
+  ]
+}

@@ -6,6 +6,13 @@ the [audio recovery investigation](audio-recovery.md) in AirPods Pro 3 /
 real event-source gates, follows selected clock-completion subscribers, and
 identifies an internal controller consumer of ReceiveBuffer control `0x0B`.
 
+The subsequent [target and restart follow-up](audio-start-and-targets.md) adds
+the installed START policy/create continuation, a local reconfiguration/start
+sequence, further last-client release gates, and the direct active-target route.
+It also corrects the scope of ReceiveBuffer's 15–1000 check: that check gates
+the peer-property/controller branch, not every effect of the control handler.
+The receipts in this earlier bundle retain their original execution boundaries.
+
 The main results are:
 
 - Incoming AVDTP SUSPEND, CLOSE and ABORT can reach the selected stream stop
@@ -168,7 +175,7 @@ and real concurrent reachability remain open.
 
 ## 4. ReceiveBuffer has a separate controller gap-monitor consumer
 
-The validated `0x0B` handler first attempts peer-property storage. A failed
+The range-valid peer-property/controller branch first attempts peer storage. A failed
 or unchanged storage result does not itself return from the enclosing
 handler. A later branch, conditional on peer, descriptor and connection
 lookups, constructs a six-byte internal request:
@@ -216,11 +223,12 @@ separate runtime gate, reach additional backend handling. It must not be
 reduced to an inert print, or described as a demonstrated reset. That later
 error continuation is not executed here.
 
-This closes one downstream consumer of ReceiveBuffer. It does **not** close
-the separate route from a host `0x0B` command to the active source-clock
-target API, identify all effects of the conditional internal `0xE2` branch,
-or establish a physical buffer allocation. Repeated control writes are not
-validated as a recovery method by these results.
+This bundle closes one downstream consumer of ReceiveBuffer. The
+[later active-target follow-up](audio-start-and-targets.md#1-receivebuffer-has-a-separate-active-target-route)
+closes a separate route from the normalized host handler to the active LRS target
+store, including its unequal range checks. The conditional internal `0xE2`
+branch and physical buffer allocation remain unresolved. Repeated control writes
+are not validated as a recovery method by these results.
 
 **Evidence:** [RKOF-to-ACIB FC35 path, gap monitor and diagnostic latch](evidence/audio-ingress-20261212/receive-buffer-controller/FINDINGS.md).
 

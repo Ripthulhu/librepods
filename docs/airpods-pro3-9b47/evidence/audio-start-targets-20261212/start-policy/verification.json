@@ -1,0 +1,34 @@
+{
+  "image": {
+    "bytes": 2546848,
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+  },
+  "result": "pass",
+  "code_regions": 141,
+  "code_bytes": 4544,
+  "data_regions": 94,
+  "data_bytes": 3525,
+  "direct_branches": 155,
+  "literal_words": 77,
+  "reached_source_addresses_covered": 1087,
+  "bindings": {
+    "START_policy_callback": "0xa0168",
+    "policy_request": "0x116",
+    "manager_descriptor": "0x23403c",
+    "grant_method": "0xe17f0",
+    "reject_method": "0xe1810",
+    "audio_create_work": "0x11",
+    "audio_create_callback": "0x10fb08"
+  },
+  "closed_boundaries": [
+    "Enabled policy initializer and installed START callback build policy request 0x116.",
+    "Selected manager state13 inherits action23 and routes category0 to the installed reject method.",
+    "Installed grant/reject methods create application events6/7; selected grant creates audio work0x11."
+  ],
+  "remaining_boundaries": [
+    "General policy-state reachability and complete arbitration selecting grant.",
+    "Static child-construction/grant route is not an executed policy approval in this package.",
+    "Audio scheduler, create callback, stream start, and tracker setup/reset.",
+    "Response construction/transmission, device state, concurrency and hardware behavior."
+  ]
+}

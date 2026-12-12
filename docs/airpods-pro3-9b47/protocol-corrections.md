@@ -25,7 +25,7 @@ state rules. These internal lifecycle findings do not add a host reset opcode.
 
 | Area | Earlier wording or gap | Corrected interpretation |
 | --- | --- | --- |
-| Receiver target `0x0b` | First value byte is the millisecond target | The local handler reads a **little-endian u16**, permits **15–1000 inclusive**, and skips the setter outside that interval; canonical wire values still occupy four bytes |
+| Receiver target `0x0b` | First value byte is the millisecond target | The local handler reads a **little-endian u16**; **15–1000 inclusive** gates peer storage/controller propagation. The later active-target follow-up shows a separate common-tail route; canonical wire values still occupy four bytes |
 | Native audio-quality metric | Matching type/version/length permits PLC/GAP histogram labels | Those labels require the **`dwn0` collector branch**. Modes 4/5 populate shared positions from other counters |
 | Internal Neo classifiers | Codes 2/4 were unnamed because the raw captures lacked them | Named firmware completion paths establish **2 = DoubleClick**, **4 = TripleClick**, separately from live capture evidence |
 | Neo report 01 tail | Bytes 12–19 were preserved without a source assignment | They copy the **input frame's paired words**, separately from the dispatch-clock header; their timebase remains unknown |
@@ -43,10 +43,10 @@ and either a one-byte or four-byte value. The canonical command stays:
 The four-byte value is read little endian and passed unchanged into the
 normalized control record. Control `0x0b` then uses a halfword load at RKOF
 `0x9691a`. It checks unsigned bounds **15** and **1000** before calling its
-target setter. Both the property update and a subsequent internal message
+peer-property setter. Both the property update and a subsequent internal message
 preserve the halfword.
 
-| Requested target | Canonical value bytes | Local validation |
+| Requested target | Canonical value bytes | Peer-property branch validation |
 | ---: | --- | --- |
 | 0 ms | `00 00 00 00` | Skips setter; not a default request |
 | 14 ms | `0e 00 00 00` | Skips setter |
@@ -54,7 +54,14 @@ preserve the halfword.
 | 150 ms | `96 00 00 00` | Reaches setter |
 | 256 ms | `00 01 00 00` | Reaches setter |
 | 1000 ms | `e8 03 00 00` | Reaches setter |
-| 1001 ms | `e9 03 00 00` | Skips setter |
+| 1001 ms | `e9 03 00 00` | Skips peer setter; separate active-target tail can still run |
+
+The [12 December active-target follow-up](audio-start-and-targets.md#1-receivebuffer-has-a-separate-active-target-route)
+corrects a wider interpretation of this table: skipping this setter does not
+mean the complete handler has no effect. Its common tail can reach the active
+target callback, whose second check rejects below 15 but does not reject above
+1000. The earlier bounded validation result remains a result about the named
+peer-property branch.
 
 Keep the upper two value bytes zero. Do not shorten the command to a two-byte
 value: that would create a five-byte opcode body, which this parser rejects.
@@ -76,8 +83,8 @@ entire firmware.
 The [later controller follow-up](audio-ingress-and-recovery.md#4-receivebuffer-has-a-separate-controller-gap-monitor-consumer)
 resolves internal operation `0x35` to controller command FC35. That branch
 configures a packet-gap threshold/selector and resets its monitor history,
-including on an unchanged value. It is separate from the still-unclosed
-host-to-active-source-clock target propagation.
+including on an unchanged value. The later active-target follow-up closes a
+different, conditional route to the source-clock target store.
 
 ## 2. MTIC positions do not have one unconditional histogram meaning
 

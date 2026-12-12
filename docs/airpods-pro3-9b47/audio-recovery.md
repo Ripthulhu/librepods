@@ -188,11 +188,13 @@ other inspected bytes in `+0x120..+0x173`, including the PI integral. This is
 target-branch retention; subsequent normal calculations can still evolve the
 controller state.
 
-These are internal API, event and property routes. The raw Bluetooth/AVDTP
-ingress and the complete route from a particular Game Mode command into this
-method remain unclosed. Synthetic starting states also do not establish which
-states are reachable during the user's session. The evidence supports a more
-precise reset distinction without assigning every host control to this path.
+These are internal API, event and property routes. The
+[later active-target follow-up](audio-start-and-targets.md#1-receivebuffer-has-a-separate-active-target-route)
+connects the normalized ReceiveBuffer handler to this method and the LRS target
+store, through the installed audio callback and matching-stream lookup. That
+follow-up also distinguishes the peer-storage range check from the common tail.
+Synthetic starting states and explicitly delivered messages do not establish
+which states or orderings occur during the user's session.
 
 **Evidence:** [selected target update, original state-engine replay and calculator branch](evidence/audio-recovery-20261212/target-update/FINDINGS.md).
 

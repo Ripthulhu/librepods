@@ -1,0 +1,213 @@
+{
+  "result": "PASS",
+  "source_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "bounded_regions": 75,
+  "bounded_region_bytes": 3448,
+  "words": 31,
+  "instruction_anchors": 28,
+  "direct_branches": 118,
+  "proof_sha256": "15d227a4dae950e9bf6cb865c4198dd799c093161c465f0b317568c020831127",
+  "bt_selected_states": [
+    {
+      "state": 9,
+      "entry": 24,
+      "exit": 255,
+      "parent": 255,
+      "child": 255,
+      "depth": 0,
+      "rows": [
+        [
+          14,
+          0,
+          255
+        ],
+        [
+          15,
+          1,
+          255
+        ],
+        [
+          7,
+          2,
+          255
+        ],
+        [
+          255,
+          5,
+          11
+        ]
+      ]
+    },
+    {
+      "state": 10,
+      "entry": 255,
+      "exit": 25,
+      "parent": 255,
+      "child": 255,
+      "depth": 0,
+      "rows": []
+    },
+    {
+      "state": 11,
+      "entry": 26,
+      "exit": 255,
+      "parent": 10,
+      "child": 255,
+      "depth": 1,
+      "rows": [
+        [
+          12,
+          7,
+          16
+        ],
+        [
+          16,
+          8,
+          255
+        ],
+        [
+          17,
+          2,
+          255
+        ],
+        [
+          18,
+          0,
+          14
+        ],
+        [
+          19,
+          1,
+          13
+        ]
+      ]
+    },
+    {
+      "state": 16,
+      "entry": 255,
+      "exit": 255,
+      "parent": 10,
+      "child": 255,
+      "depth": 1,
+      "rows": [
+        [
+          20,
+          9,
+          0
+        ],
+        [
+          18,
+          0,
+          18
+        ],
+        [
+          19,
+          1,
+          19
+        ]
+      ]
+    }
+  ],
+  "lp_selected_states": [
+    {
+      "state": 0,
+      "entry": 4,
+      "exit": 255,
+      "parent": 255,
+      "child": 255,
+      "depth": 0,
+      "rows": [
+        [
+          255,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          255
+        ]
+      ]
+    },
+    {
+      "state": 3,
+      "entry": 6,
+      "exit": 255,
+      "parent": 255,
+      "child": 255,
+      "depth": 0,
+      "rows": [
+        [
+          255,
+          4,
+          4
+        ],
+        [
+          2,
+          2,
+          255
+        ],
+        [
+          3,
+          1,
+          255
+        ]
+      ]
+    },
+    {
+      "state": 4,
+      "entry": 7,
+      "exit": 255,
+      "parent": 255,
+      "child": 5,
+      "depth": 0,
+      "rows": []
+    },
+    {
+      "state": 5,
+      "entry": 255,
+      "exit": 255,
+      "parent": 4,
+      "child": 255,
+      "depth": 1,
+      "rows": [
+        [
+          255,
+          5,
+          0
+        ],
+        [
+          2,
+          2,
+          255
+        ],
+        [
+          0,
+          1,
+          255
+        ]
+      ]
+    }
+  ],
+  "controller_map": [
+    [
+      0,
+      "0xa0"
+    ],
+    [
+      1,
+      "0x40"
+    ]
+  ],
+  "st5_app_events": {
+    "a2dp_type2": 5,
+    "hfp_type1": 9
+  },
+  "metrics_st5_target": "0xff15a",
+  "lp_last_client_boundary": "lrsM generic property0xca target idle; effects unexecuted"
+}

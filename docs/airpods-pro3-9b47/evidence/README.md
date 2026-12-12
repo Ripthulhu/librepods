@@ -4,6 +4,7 @@ This directory contains a compact, redacted reference for the [capture findings]
 
 | File | Purpose |
 |---|---|
+| [12 December audio targets and restart](audio-start-targets-20261212/README.md) | ReceiveBuffer active-target propagation and branch-specific range checks, installed START policy/create paths, local restart with retained events, and further Bluetooth-clock completion gates; bounded source and controlled instruction replays. |
 | [12 December audio ingress and recovery](audio-ingress-20261212/README.md) | Actual AVDTP receive callbacks, real workloop pending/enable semantics, selected clock-completion subscribers, and ReceiveBuffer's RKOF-to-ACIB gap-monitor branch; bounded source and controlled original-instruction replay. |
 | [12 December audio recovery](audio-recovery-20261212/README.md) | Installed diagnostic and disable-completion callbacks, delayed-workloop state guards, controlled failure continuation and target-update routing; pinned source and bounded execution. |
 | [11 December audio lifecycle](audio-lifecycle-20261211/README.md) | Installed stream/clock callers, ten-state tracker table, retained PI state, ordinary baseline versus local reset, scheduler and cancellation failures, DSP client aggregation and graph reset boundaries; bounded source and controlled instruction replays. |

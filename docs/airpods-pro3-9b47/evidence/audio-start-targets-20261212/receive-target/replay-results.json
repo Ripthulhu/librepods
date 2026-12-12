@@ -1,0 +1,1646 @@
+{
+  "result": "PASS",
+  "image": {
+    "bytes": 2546848,
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+  },
+  "unicorn": "2.1.4",
+  "fixture_count": 20,
+  "unique_instruction_addresses": 970,
+  "cases": [
+    {
+      "name": "host value 0",
+      "input_u32": 0,
+      "effective_u16": 0,
+      "fixture_changes": {},
+      "stages": [
+        {
+          "stage": "normalized host control handler",
+          "instructions": 290,
+          "stop": "returned",
+          "return_register": 0
+        }
+      ],
+      "stored_config_target": 150,
+      "lrs_target_us": 150000,
+      "sync_state_after": 18,
+      "clock_state_after": 1,
+      "events": [
+        {
+          "observation": "host storage/controller range diagnostic",
+          "log_id": "0x1548dc64"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "installed active-target callback",
+          "handle": 13124,
+          "target": 0
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x41990"
+        }
+      ]
+    },
+    {
+      "name": "host value 14",
+      "input_u32": 14,
+      "effective_u16": 14,
+      "fixture_changes": {},
+      "stages": [
+        {
+          "stage": "normalized host control handler",
+          "instructions": 290,
+          "stop": "returned",
+          "return_register": 0
+        }
+      ],
+      "stored_config_target": 150,
+      "lrs_target_us": 150000,
+      "sync_state_after": 18,
+      "clock_state_after": 1,
+      "events": [
+        {
+          "observation": "host storage/controller range diagnostic",
+          "log_id": "0x1548dc64"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "installed active-target callback",
+          "handle": 13124,
+          "target": 14
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x41990"
+        }
+      ]
+    },
+    {
+      "name": "host value 15",
+      "input_u32": 15,
+      "effective_u16": 15,
+      "fixture_changes": {},
+      "stages": [
+        {
+          "stage": "normalized host control handler",
+          "instructions": 550,
+          "stop": "returned",
+          "return_register": 0
+        },
+        {
+          "stage": "explicitly delivered queued audio callback",
+          "instructions": 515,
+          "stop": "returned",
+          "return_register": 0
+        },
+        {
+          "stage": "explicitly delivered sync target message",
+          "instructions": 146,
+          "stop": "returned",
+          "return_register": 1
+        },
+        {
+          "stage": "explicitly delivered clock target message",
+          "instructions": 176,
+          "stop": "LRS store boundary",
+          "return_register": 537402960
+        }
+      ],
+      "stored_config_target": 15,
+      "lrs_target_us": 15000,
+      "sync_state_after": 18,
+      "clock_state_after": 1,
+      "events": [
+        {
+          "stub": "peer property read",
+          "property": 2,
+          "old_target": 150,
+          "status": 0
+        },
+        {
+          "stub": "peer property write",
+          "property": 2,
+          "target": 15
+        },
+        {
+          "stub": "category peer query returns zero"
+        },
+        {
+          "stub": "category change notification",
+          "reason": "0x1b"
+        },
+        {
+          "stub": "optional E2 transport gate disabled"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x418ac"
+        },
+        {
+          "stub": "controller descriptor query fails",
+          "status": 1
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x41990"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "installed active-target callback",
+          "handle": 13124,
+          "target": 15
+        },
+        {
+          "boundary": "asynchronous audio work queued",
+          "operation": "0xb",
+          "callback": "0x1121d4",
+          "payload_hex": "44330f00"
+        },
+        {
+          "stub": "secondary notification queued",
+          "callback": "0x112268",
+          "payload_hex": "44330f00"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x41990"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x20183000",
+          "message": "0x108",
+          "target_word_at8": 1716864051,
+          "payload_hex": "b87423000801112233445566443302000f00000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x20186000",
+          "message": "0x111",
+          "target_word_at8": 15000,
+          "payload_hex": "e87a230011010000983a0000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_word_at8": 15000,
+          "payload_hex": "3c74230003010000983a0000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "stub": "graph component lookup",
+          "component": "lrsM",
+          "property": "0x207",
+          "target_us": 15000
+        },
+        {
+          "boundary": "LRS target stored before generic bookkeeping",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "name": "host value 150",
+      "input_u32": 150,
+      "effective_u16": 150,
+      "fixture_changes": {},
+      "stages": [
+        {
+          "stage": "normalized host control handler",
+          "instructions": 541,
+          "stop": "returned",
+          "return_register": 0
+        },
+        {
+          "stage": "explicitly delivered queued audio callback",
+          "instructions": 515,
+          "stop": "returned",
+          "return_register": 0
+        },
+        {
+          "stage": "explicitly delivered sync target message",
+          "instructions": 146,
+          "stop": "returned",
+          "return_register": 1
+        },
+        {
+          "stage": "explicitly delivered clock target message",
+          "instructions": 176,
+          "stop": "LRS store boundary",
+          "return_register": 537402960
+        }
+      ],
+      "stored_config_target": 150,
+      "lrs_target_us": 150000,
+      "sync_state_after": 18,
+      "clock_state_after": 1,
+      "events": [
+        {
+          "stub": "peer property read",
+          "property": 2,
+          "old_target": 150,
+          "status": 0
+        },
+        {
+          "stub": "category peer query returns zero"
+        },
+        {
+          "stub": "category change notification",
+          "reason": "0x1b"
+        },
+        {
+          "stub": "optional E2 transport gate disabled"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x418ac"
+        },
+        {
+          "stub": "controller descriptor query fails",
+          "status": 1
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x41990"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "installed active-target callback",
+          "handle": 13124,
+          "target": 150
+        },
+        {
+          "boundary": "asynchronous audio work queued",
+          "operation": "0xb",
+          "callback": "0x1121d4",
+          "payload_hex": "44339600"
+        },
+        {
+          "stub": "secondary notification queued",
+          "callback": "0x112268",
+          "payload_hex": "44339600"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x41990"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x20183000",
+          "message": "0x108",
+          "target_word_at8": 1716864051,
+          "payload_hex": "b87423000801112233445566443302009600000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x20186000",
+          "message": "0x111",
+          "target_word_at8": 150000,
+          "payload_hex": "e87a230011010000f0490200000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_word_at8": 150000,
+          "payload_hex": "3c74230003010000f0490200000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "stub": "graph component lookup",
+          "component": "lrsM",
+          "property": "0x207",
+          "target_us": 150000
+        },
+        {
+          "boundary": "LRS target stored before generic bookkeeping",
+          "target_us": 150000
+        }
+      ]
+    },
+    {
+      "name": "host value 1000",
+      "input_u32": 1000,
+      "effective_u16": 1000,
+      "fixture_changes": {},
+      "stages": [
+        {
+          "stage": "normalized host control handler",
+          "instructions": 548,
+          "stop": "returned",
+          "return_register": 0
+        },
+        {
+          "stage": "explicitly delivered queued audio callback",
+          "instructions": 515,
+          "stop": "returned",
+          "return_register": 0
+        },
+        {
+          "stage": "explicitly delivered sync target message",
+          "instructions": 146,
+          "stop": "returned",
+          "return_register": 1
+        },
+        {
+          "stage": "explicitly delivered clock target message",
+          "instructions": 176,
+          "stop": "LRS store boundary",
+          "return_register": 537402960
+        }
+      ],
+      "stored_config_target": 1000,
+      "lrs_target_us": 1000000,
+      "sync_state_after": 18,
+      "clock_state_after": 1,
+      "events": [
+        {
+          "stub": "peer property read",
+          "property": 2,
+          "old_target": 150,
+          "status": 0
+        },
+        {
+          "stub": "peer property write",
+          "property": 2,
+          "target": 1000
+        },
+        {
+          "stub": "category peer query returns zero"
+        },
+        {
+          "stub": "category change notification",
+          "reason": "0x1b"
+        },
+        {
+          "stub": "optional E2 transport gate disabled"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x418ac"
+        },
+        {
+          "stub": "controller descriptor query fails",
+          "status": 1
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x41990"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "installed active-target callback",
+          "handle": 13124,
+          "target": 1000
+        },
+        {
+          "boundary": "asynchronous audio work queued",
+          "operation": "0xb",
+          "callback": "0x1121d4",
+          "payload_hex": "4433e803"
+        },
+        {
+          "stub": "secondary notification queued",
+          "callback": "0x112268",
+          "payload_hex": "4433e803"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x41990"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x20183000",
+          "message": "0x108",
+          "target_word_at8": 1716864051,
+          "payload_hex": "b8742300080111223344556644330200e803000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x20186000",
+          "message": "0x111",
+          "target_word_at8": 1000000,
+          "payload_hex": "e87a23001101000040420f00000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_word_at8": 1000000,
+          "payload_hex": "3c7423000301000040420f00000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "stub": "graph component lookup",
+          "component": "lrsM",
+          "property": "0x207",
+          "target_us": 1000000
+        },
+        {
+          "boundary": "LRS target stored before generic bookkeeping",
+          "target_us": 1000000
+        }
+      ]
+    },
+    {
+      "name": "host value 1001",
+      "input_u32": 1001,
+      "effective_u16": 1001,
+      "fixture_changes": {},
+      "stages": [
+        {
+          "stage": "normalized host control handler",
+          "instructions": 302,
+          "stop": "returned",
+          "return_register": 0
+        },
+        {
+          "stage": "explicitly delivered queued audio callback",
+          "instructions": 515,
+          "stop": "returned",
+          "return_register": 0
+        },
+        {
+          "stage": "explicitly delivered sync target message",
+          "instructions": 146,
+          "stop": "returned",
+          "return_register": 1
+        },
+        {
+          "stage": "explicitly delivered clock target message",
+          "instructions": 176,
+          "stop": "LRS store boundary",
+          "return_register": 537402960
+        }
+      ],
+      "stored_config_target": 1001,
+      "lrs_target_us": 1001000,
+      "sync_state_after": 18,
+      "clock_state_after": 1,
+      "events": [
+        {
+          "observation": "host storage/controller range diagnostic",
+          "log_id": "0x1548dc64"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "installed active-target callback",
+          "handle": 13124,
+          "target": 1001
+        },
+        {
+          "boundary": "asynchronous audio work queued",
+          "operation": "0xb",
+          "callback": "0x1121d4",
+          "payload_hex": "4433e903"
+        },
+        {
+          "stub": "secondary notification queued",
+          "callback": "0x112268",
+          "payload_hex": "4433e903"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x41990"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x20183000",
+          "message": "0x108",
+          "target_word_at8": 1716864051,
+          "payload_hex": "b8742300080111223344556644330200e903000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x20186000",
+          "message": "0x111",
+          "target_word_at8": 1001000,
+          "payload_hex": "e87a23001101000028460f00000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_word_at8": 1001000,
+          "payload_hex": "3c7423000301000028460f00000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "stub": "graph component lookup",
+          "component": "lrsM",
+          "property": "0x207",
+          "target_us": 1001000
+        },
+        {
+          "boundary": "LRS target stored before generic bookkeeping",
+          "target_us": 1001000
+        }
+      ]
+    },
+    {
+      "name": "host value 65535",
+      "input_u32": 65535,
+      "effective_u16": 65535,
+      "fixture_changes": {},
+      "stages": [
+        {
+          "stage": "normalized host control handler",
+          "instructions": 302,
+          "stop": "returned",
+          "return_register": 0
+        },
+        {
+          "stage": "explicitly delivered queued audio callback",
+          "instructions": 515,
+          "stop": "returned",
+          "return_register": 0
+        },
+        {
+          "stage": "explicitly delivered sync target message",
+          "instructions": 146,
+          "stop": "returned",
+          "return_register": 1
+        },
+        {
+          "stage": "explicitly delivered clock target message",
+          "instructions": 176,
+          "stop": "LRS store boundary",
+          "return_register": 537402960
+        }
+      ],
+      "stored_config_target": 65535,
+      "lrs_target_us": 65535000,
+      "sync_state_after": 18,
+      "clock_state_after": 1,
+      "events": [
+        {
+          "observation": "host storage/controller range diagnostic",
+          "log_id": "0x1548dc64"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "installed active-target callback",
+          "handle": 13124,
+          "target": 65535
+        },
+        {
+          "boundary": "asynchronous audio work queued",
+          "operation": "0xb",
+          "callback": "0x1121d4",
+          "payload_hex": "4433ffff"
+        },
+        {
+          "stub": "secondary notification queued",
+          "callback": "0x112268",
+          "payload_hex": "4433ffff"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x41990"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x20183000",
+          "message": "0x108",
+          "target_word_at8": 1716864051,
+          "payload_hex": "b8742300080111223344556644330200ffff000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x20186000",
+          "message": "0x111",
+          "target_word_at8": 65535000,
+          "payload_hex": "e87a23001101000018fce703000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_word_at8": 65535000,
+          "payload_hex": "3c7423000301000018fce703000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "stub": "graph component lookup",
+          "component": "lrsM",
+          "property": "0x207",
+          "target_us": 65535000
+        },
+        {
+          "boundary": "LRS target stored before generic bookkeeping",
+          "target_us": 65535000
+        }
+      ]
+    },
+    {
+      "name": "host value 65536",
+      "input_u32": 65536,
+      "effective_u16": 0,
+      "fixture_changes": {},
+      "stages": [
+        {
+          "stage": "normalized host control handler",
+          "instructions": 290,
+          "stop": "returned",
+          "return_register": 0
+        }
+      ],
+      "stored_config_target": 150,
+      "lrs_target_us": 150000,
+      "sync_state_after": 18,
+      "clock_state_after": 1,
+      "events": [
+        {
+          "observation": "host storage/controller range diagnostic",
+          "log_id": "0x1548dc64"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "installed active-target callback",
+          "handle": 13124,
+          "target": 0
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x41990"
+        }
+      ]
+    },
+    {
+      "name": "host value 65551",
+      "input_u32": 65551,
+      "effective_u16": 15,
+      "fixture_changes": {},
+      "stages": [
+        {
+          "stage": "normalized host control handler",
+          "instructions": 550,
+          "stop": "returned",
+          "return_register": 0
+        },
+        {
+          "stage": "explicitly delivered queued audio callback",
+          "instructions": 515,
+          "stop": "returned",
+          "return_register": 0
+        },
+        {
+          "stage": "explicitly delivered sync target message",
+          "instructions": 146,
+          "stop": "returned",
+          "return_register": 1
+        },
+        {
+          "stage": "explicitly delivered clock target message",
+          "instructions": 176,
+          "stop": "LRS store boundary",
+          "return_register": 537402960
+        }
+      ],
+      "stored_config_target": 15,
+      "lrs_target_us": 15000,
+      "sync_state_after": 18,
+      "clock_state_after": 1,
+      "events": [
+        {
+          "stub": "peer property read",
+          "property": 2,
+          "old_target": 150,
+          "status": 0
+        },
+        {
+          "stub": "peer property write",
+          "property": 2,
+          "target": 15
+        },
+        {
+          "stub": "category peer query returns zero"
+        },
+        {
+          "stub": "category change notification",
+          "reason": "0x1b"
+        },
+        {
+          "stub": "optional E2 transport gate disabled"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x418ac"
+        },
+        {
+          "stub": "controller descriptor query fails",
+          "status": 1
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x41990"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "installed active-target callback",
+          "handle": 13124,
+          "target": 15
+        },
+        {
+          "boundary": "asynchronous audio work queued",
+          "operation": "0xb",
+          "callback": "0x1121d4",
+          "payload_hex": "44330f00"
+        },
+        {
+          "stub": "secondary notification queued",
+          "callback": "0x112268",
+          "payload_hex": "44330f00"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x41990"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x20183000",
+          "message": "0x108",
+          "target_word_at8": 1716864051,
+          "payload_hex": "b87423000801112233445566443302000f00000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x20186000",
+          "message": "0x111",
+          "target_word_at8": 15000,
+          "payload_hex": "e87a230011010000983a0000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_word_at8": 15000,
+          "payload_hex": "3c74230003010000983a0000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "stub": "graph component lookup",
+          "component": "lrsM",
+          "property": "0x207",
+          "target_us": 15000
+        },
+        {
+          "boundary": "LRS target stored before generic bookkeeping",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "name": "host value 4294967295",
+      "input_u32": 4294967295,
+      "effective_u16": 65535,
+      "fixture_changes": {},
+      "stages": [
+        {
+          "stage": "normalized host control handler",
+          "instructions": 302,
+          "stop": "returned",
+          "return_register": 0
+        },
+        {
+          "stage": "explicitly delivered queued audio callback",
+          "instructions": 515,
+          "stop": "returned",
+          "return_register": 0
+        },
+        {
+          "stage": "explicitly delivered sync target message",
+          "instructions": 146,
+          "stop": "returned",
+          "return_register": 1
+        },
+        {
+          "stage": "explicitly delivered clock target message",
+          "instructions": 176,
+          "stop": "LRS store boundary",
+          "return_register": 537402960
+        }
+      ],
+      "stored_config_target": 65535,
+      "lrs_target_us": 65535000,
+      "sync_state_after": 18,
+      "clock_state_after": 1,
+      "events": [
+        {
+          "observation": "host storage/controller range diagnostic",
+          "log_id": "0x1548dc64"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "installed active-target callback",
+          "handle": 13124,
+          "target": 65535
+        },
+        {
+          "boundary": "asynchronous audio work queued",
+          "operation": "0xb",
+          "callback": "0x1121d4",
+          "payload_hex": "4433ffff"
+        },
+        {
+          "stub": "secondary notification queued",
+          "callback": "0x112268",
+          "payload_hex": "4433ffff"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x41990"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x20183000",
+          "message": "0x108",
+          "target_word_at8": 1716864051,
+          "payload_hex": "b8742300080111223344556644330200ffff000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x20186000",
+          "message": "0x111",
+          "target_word_at8": 65535000,
+          "payload_hex": "e87a23001101000018fce703000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_word_at8": 65535000,
+          "payload_hex": "3c7423000301000018fce703000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "stub": "graph component lookup",
+          "component": "lrsM",
+          "property": "0x207",
+          "target_us": 65535000
+        },
+        {
+          "boundary": "LRS target stored before generic bookkeeping",
+          "target_us": 65535000
+        }
+      ]
+    },
+    {
+      "name": "peer flag bit1 clear",
+      "input_u32": 1001,
+      "effective_u16": 1001,
+      "fixture_changes": {
+        "flags": 0
+      },
+      "stages": [
+        {
+          "stage": "normalized host control handler",
+          "instructions": 153,
+          "stop": "returned",
+          "return_register": 0
+        }
+      ],
+      "stored_config_target": 150,
+      "lrs_target_us": 150000,
+      "sync_state_after": 18,
+      "clock_state_after": 1,
+      "events": [
+        {
+          "observation": "host storage/controller range diagnostic",
+          "log_id": "0x1548dc64"
+        }
+      ]
+    },
+    {
+      "name": "different peer flag set",
+      "input_u32": 1001,
+      "effective_u16": 1001,
+      "fixture_changes": {
+        "flags": 1
+      },
+      "stages": [
+        {
+          "stage": "normalized host control handler",
+          "instructions": 153,
+          "stop": "returned",
+          "return_register": 1073741824
+        }
+      ],
+      "stored_config_target": 150,
+      "lrs_target_us": 150000,
+      "sync_state_after": 18,
+      "clock_state_after": 1,
+      "events": [
+        {
+          "observation": "host storage/controller range diagnostic",
+          "log_id": "0x1548dc64"
+        }
+      ]
+    },
+    {
+      "name": "application peer missing",
+      "input_u32": 1001,
+      "effective_u16": 1001,
+      "fixture_changes": {
+        "missing_peer": true
+      },
+      "stages": [
+        {
+          "stage": "normalized host control handler",
+          "instructions": 203,
+          "stop": "returned",
+          "return_register": 0
+        }
+      ],
+      "stored_config_target": 150,
+      "lrs_target_us": 150000,
+      "sync_state_after": 18,
+      "clock_state_after": 1,
+      "events": [
+        {
+          "observation": "host storage/controller range diagnostic",
+          "log_id": "0x1548dc64"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x418ac"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x41990"
+        }
+      ]
+    },
+    {
+      "name": "stream identity mismatch",
+      "input_u32": 1001,
+      "effective_u16": 1001,
+      "fixture_changes": {
+        "stream_match": false
+      },
+      "stages": [
+        {
+          "stage": "normalized host control handler",
+          "instructions": 302,
+          "stop": "returned",
+          "return_register": 0
+        },
+        {
+          "stage": "explicitly delivered queued audio callback",
+          "instructions": 462,
+          "stop": "returned",
+          "return_register": 0
+        }
+      ],
+      "stored_config_target": 1001,
+      "lrs_target_us": 150000,
+      "sync_state_after": 18,
+      "clock_state_after": 1,
+      "events": [
+        {
+          "observation": "host storage/controller range diagnostic",
+          "log_id": "0x1548dc64"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "installed active-target callback",
+          "handle": 13124,
+          "target": 1001
+        },
+        {
+          "boundary": "asynchronous audio work queued",
+          "operation": "0xb",
+          "callback": "0x1121d4",
+          "payload_hex": "4433e903"
+        },
+        {
+          "stub": "secondary notification queued",
+          "callback": "0x112268",
+          "payload_hex": "4433e903"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x41990"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x20183000",
+          "message": "0x108",
+          "target_word_at8": 1716864051,
+          "payload_hex": "b8742300080111223344556644330200e903000000000000000000000000000000000000000000000000000000000000"
+        }
+      ]
+    },
+    {
+      "name": "no active stream",
+      "input_u32": 1001,
+      "effective_u16": 1001,
+      "fixture_changes": {
+        "active_stream": false
+      },
+      "stages": [
+        {
+          "stage": "normalized host control handler",
+          "instructions": 302,
+          "stop": "returned",
+          "return_register": 0
+        },
+        {
+          "stage": "explicitly delivered queued audio callback",
+          "instructions": 423,
+          "stop": "returned",
+          "return_register": 0
+        }
+      ],
+      "stored_config_target": 1001,
+      "lrs_target_us": 150000,
+      "sync_state_after": 18,
+      "clock_state_after": 1,
+      "events": [
+        {
+          "observation": "host storage/controller range diagnostic",
+          "log_id": "0x1548dc64"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "installed active-target callback",
+          "handle": 13124,
+          "target": 1001
+        },
+        {
+          "boundary": "asynchronous audio work queued",
+          "operation": "0xb",
+          "callback": "0x1121d4",
+          "payload_hex": "4433e903"
+        },
+        {
+          "stub": "secondary notification queued",
+          "callback": "0x112268",
+          "payload_hex": "4433e903"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x41990"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x20183000",
+          "message": "0x108",
+          "target_word_at8": 1716864051,
+          "payload_hex": "b8742300080111223344556644330200e903000000000000000000000000000000000000000000000000000000000000"
+        }
+      ]
+    },
+    {
+      "name": "sync object absent",
+      "input_u32": 1001,
+      "effective_u16": 1001,
+      "fixture_changes": {
+        "sync_present": false
+      },
+      "stages": [
+        {
+          "stage": "normalized host control handler",
+          "instructions": 302,
+          "stop": "returned",
+          "return_register": 0
+        },
+        {
+          "stage": "explicitly delivered queued audio callback",
+          "instructions": 433,
+          "stop": "returned",
+          "return_register": 0
+        }
+      ],
+      "stored_config_target": 1001,
+      "lrs_target_us": 150000,
+      "sync_state_after": 18,
+      "clock_state_after": 1,
+      "events": [
+        {
+          "observation": "host storage/controller range diagnostic",
+          "log_id": "0x1548dc64"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "installed active-target callback",
+          "handle": 13124,
+          "target": 1001
+        },
+        {
+          "boundary": "asynchronous audio work queued",
+          "operation": "0xb",
+          "callback": "0x1121d4",
+          "payload_hex": "4433e903"
+        },
+        {
+          "stub": "secondary notification queued",
+          "callback": "0x112268",
+          "payload_hex": "4433e903"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x41990"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x20183000",
+          "message": "0x108",
+          "target_word_at8": 1716864051,
+          "payload_hex": "b8742300080111223344556644330200e903000000000000000000000000000000000000000000000000000000000000"
+        }
+      ]
+    },
+    {
+      "name": "optional stream field present",
+      "input_u32": 1001,
+      "effective_u16": 1001,
+      "fixture_changes": {
+        "stream_pending": true
+      },
+      "stages": [
+        {
+          "stage": "normalized host control handler",
+          "instructions": 302,
+          "stop": "returned",
+          "return_register": 0
+        },
+        {
+          "stage": "explicitly delivered queued audio callback",
+          "instructions": 486,
+          "stop": "returned",
+          "return_register": 0
+        }
+      ],
+      "stored_config_target": 1001,
+      "lrs_target_us": 150000,
+      "sync_state_after": 18,
+      "clock_state_after": 1,
+      "events": [
+        {
+          "observation": "host storage/controller range diagnostic",
+          "log_id": "0x1548dc64"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "installed active-target callback",
+          "handle": 13124,
+          "target": 1001
+        },
+        {
+          "boundary": "asynchronous audio work queued",
+          "operation": "0xb",
+          "callback": "0x1121d4",
+          "payload_hex": "4433e903"
+        },
+        {
+          "stub": "secondary notification queued",
+          "callback": "0x112268",
+          "payload_hex": "4433e903"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x41990"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x20183000",
+          "message": "0x108",
+          "target_word_at8": 1716864051,
+          "payload_hex": "b8742300080111223344556644330200e903000000000000000000000000000000000000000000000000000000000000"
+        }
+      ]
+    },
+    {
+      "name": "configuration record missing",
+      "input_u32": 1001,
+      "effective_u16": 1001,
+      "fixture_changes": {
+        "config_present": false
+      },
+      "stages": [
+        {
+          "stage": "normalized host control handler",
+          "instructions": 302,
+          "stop": "returned",
+          "return_register": 0
+        },
+        {
+          "stage": "explicitly delivered queued audio callback",
+          "instructions": 99,
+          "stop": "returned",
+          "return_register": 3810
+        }
+      ],
+      "stored_config_target": 150,
+      "lrs_target_us": 150000,
+      "sync_state_after": 18,
+      "clock_state_after": 1,
+      "events": [
+        {
+          "observation": "host storage/controller range diagnostic",
+          "log_id": "0x1548dc64"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "installed active-target callback",
+          "handle": 13124,
+          "target": 1001
+        },
+        {
+          "boundary": "asynchronous audio work queued",
+          "operation": "0xb",
+          "callback": "0x1121d4",
+          "payload_hex": "4433e903"
+        },
+        {
+          "stub": "secondary notification queued",
+          "callback": "0x112268",
+          "payload_hex": "4433e903"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x41990"
+        }
+      ]
+    },
+    {
+      "name": "unchanged stored target",
+      "input_u32": 15,
+      "effective_u16": 15,
+      "fixture_changes": {
+        "old_target": 15
+      },
+      "stages": [
+        {
+          "stage": "normalized host control handler",
+          "instructions": 542,
+          "stop": "returned",
+          "return_register": 0
+        },
+        {
+          "stage": "explicitly delivered queued audio callback",
+          "instructions": 515,
+          "stop": "returned",
+          "return_register": 0
+        },
+        {
+          "stage": "explicitly delivered sync target message",
+          "instructions": 146,
+          "stop": "returned",
+          "return_register": 1
+        },
+        {
+          "stage": "explicitly delivered clock target message",
+          "instructions": 176,
+          "stop": "LRS store boundary",
+          "return_register": 537402960
+        }
+      ],
+      "stored_config_target": 15,
+      "lrs_target_us": 15000,
+      "sync_state_after": 18,
+      "clock_state_after": 1,
+      "events": [
+        {
+          "stub": "peer property read",
+          "property": 2,
+          "old_target": 15,
+          "status": 0
+        },
+        {
+          "stub": "category peer query returns zero"
+        },
+        {
+          "stub": "category change notification",
+          "reason": "0x1b"
+        },
+        {
+          "stub": "optional E2 transport gate disabled"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x418ac"
+        },
+        {
+          "stub": "controller descriptor query fails",
+          "status": 1
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x41990"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "installed active-target callback",
+          "handle": 13124,
+          "target": 15
+        },
+        {
+          "boundary": "asynchronous audio work queued",
+          "operation": "0xb",
+          "callback": "0x1121d4",
+          "payload_hex": "44330f00"
+        },
+        {
+          "stub": "secondary notification queued",
+          "callback": "0x112268",
+          "payload_hex": "44330f00"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x41990"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x20183000",
+          "message": "0x108",
+          "target_word_at8": 1716864051,
+          "payload_hex": "b87423000801112233445566443302000f00000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x20186000",
+          "message": "0x111",
+          "target_word_at8": 15000,
+          "payload_hex": "e87a230011010000983a0000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_word_at8": 15000,
+          "payload_hex": "3c74230003010000983a0000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "stub": "graph component lookup",
+          "component": "lrsM",
+          "property": "0x207",
+          "target_us": 15000
+        },
+        {
+          "boundary": "LRS target stored before generic bookkeeping",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "name": "storage read failure still forwards",
+      "input_u32": 15,
+      "effective_u16": 15,
+      "fixture_changes": {
+        "storage_status": 4660
+      },
+      "stages": [
+        {
+          "stage": "normalized host control handler",
+          "instructions": 549,
+          "stop": "returned",
+          "return_register": 0
+        },
+        {
+          "stage": "explicitly delivered queued audio callback",
+          "instructions": 515,
+          "stop": "returned",
+          "return_register": 0
+        },
+        {
+          "stage": "explicitly delivered sync target message",
+          "instructions": 146,
+          "stop": "returned",
+          "return_register": 1
+        },
+        {
+          "stage": "explicitly delivered clock target message",
+          "instructions": 176,
+          "stop": "LRS store boundary",
+          "return_register": 537402960
+        }
+      ],
+      "stored_config_target": 15,
+      "lrs_target_us": 15000,
+      "sync_state_after": 18,
+      "clock_state_after": 1,
+      "events": [
+        {
+          "stub": "peer property read",
+          "property": 2,
+          "old_target": 150,
+          "status": 4660
+        },
+        {
+          "stub": "category peer query returns zero"
+        },
+        {
+          "stub": "category change notification",
+          "reason": "0x1b"
+        },
+        {
+          "stub": "optional E2 transport gate disabled"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x418ac"
+        },
+        {
+          "stub": "controller descriptor query fails",
+          "status": 1
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x41990"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x418ac"
+        },
+        {
+          "observation": "installed active-target callback",
+          "handle": 13124,
+          "target": 15
+        },
+        {
+          "boundary": "asynchronous audio work queued",
+          "operation": "0xb",
+          "callback": "0x1121d4",
+          "payload_hex": "44330f00"
+        },
+        {
+          "stub": "secondary notification queued",
+          "callback": "0x112268",
+          "payload_hex": "44330f00"
+        },
+        {
+          "stub": "Bluetooth context lock/unlock",
+          "pc": "0x41990"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x20183000",
+          "message": "0x108",
+          "target_word_at8": 1716864051,
+          "payload_hex": "b87423000801112233445566443302000f00000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x20186000",
+          "message": "0x111",
+          "target_word_at8": 15000,
+          "payload_hex": "e87a230011010000983a0000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "boundary": "message queued",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_word_at8": 15000,
+          "payload_hex": "3c74230003010000983a0000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "stub": "graph component lookup",
+          "component": "lrsM",
+          "property": "0x207",
+          "target_us": 15000
+        },
+        {
+          "boundary": "LRS target stored before generic bookkeeping",
+          "target_us": 15000
+        }
+      ]
+    }
+  ]
+}

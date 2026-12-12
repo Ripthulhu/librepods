@@ -1,0 +1,3557 @@
+{
+  "result": "PASS",
+  "source_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "source_bytes": 2546848,
+  "dependency_sha256": {
+    "workloop": "71d553144408d183524b0915d531def067f3cec6dbbb78c6b663504a3ce8e524",
+    "scheduler": "28329feca1e19826b7e2205c60814984e647738b43af336462c75172e7c18c2d"
+  },
+  "unicorn_version": "2.1.4",
+  "fixtures": 5,
+  "cases": [
+    {
+      "case": "cancel_stop_reconfigure_start_retained_completion",
+      "interrupt": {
+        "entry": "0x164a14",
+        "return": "0x0",
+        "before": {
+          "tracker_state": "updt",
+          "lrs_state": 2,
+          "request_words": [
+            110000,
+            0,
+            275,
+            125
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "000000000000000000000000000000000000000000000000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 0,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": -17.5,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "after": {
+          "tracker_state": "updt",
+          "lrs_state": 3,
+          "request_words": [
+            110000,
+            0,
+            275,
+            125
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 1,
+              "pending": 1,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 1,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": -17.5,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "calls": [
+          {
+            "operation": "register_read",
+            "offset": "0x18",
+            "value": 777,
+            "status": "0x0"
+          },
+          {
+            "operation": "register_read",
+            "offset": "0x1c",
+            "value": 888,
+            "status": "0x0"
+          },
+          {
+            "operation": "register_read",
+            "offset": "0x24",
+            "value": 0,
+            "status": "0x0"
+          },
+          {
+            "operation": "register_read",
+            "offset": "0x20",
+            "value": 88,
+            "status": "0x0"
+          },
+          {
+            "operation": "irq_enable",
+            "enabled": 0,
+            "status": "0x0"
+          },
+          {
+            "operation": "register_write",
+            "offset": "0x4",
+            "value": 4,
+            "status": "0x0"
+          },
+          {
+            "operation": "register_masked_write",
+            "offset": "0x0",
+            "value": 0,
+            "status": "0x0"
+          },
+          {
+            "operation": "guard_lock_mode",
+            "enabled": 0
+          },
+          {
+            "operation": "completion_callback",
+            "context": "0x20076f00",
+            "payload": "2bae010000000000b0ad0100000000000903000078030000"
+          },
+          {
+            "operation": "original_event_api",
+            "entry": "0x159340",
+            "object": "0x20077168"
+          },
+          {
+            "operation": "original_wake",
+            "word_before": 0
+          },
+          {
+            "operation": "guard_lock_mode",
+            "enabled": 1
+          }
+        ],
+        "scheduler_submission_visited": false,
+        "logging_skips": [],
+        "instructions": 324
+      },
+      "stop": {
+        "entry": "0x1302f8",
+        "return": "0x0",
+        "before": {
+          "tracker_state": "updt",
+          "lrs_state": 3,
+          "request_words": [
+            110000,
+            0,
+            275,
+            125
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 1,
+              "pending": 1,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 1,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": -17.5,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "after": {
+          "tracker_state": "idle",
+          "lrs_state": 3,
+          "request_words": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 0,
+              "pending": 1,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 0,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 1,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": 0.0,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "calls": [
+          {
+            "operation": "original_stop_or_pause",
+            "entry": "0x141588"
+          },
+          {
+            "operation": "controlled_ordinary_pll_adjust",
+            "s0_bits": 0
+          },
+          {
+            "operation": "original_tracker_source_gate",
+            "entry": "0x141032"
+          },
+          {
+            "operation": "original_event_api",
+            "entry": "0x159338",
+            "object": "0x20077168"
+          },
+          {
+            "operation": "original_event_api",
+            "entry": "0x159338",
+            "object": "0x20077188"
+          }
+        ],
+        "scheduler_submission_visited": false,
+        "logging_skips": [],
+        "instructions": 418
+      },
+      "stopped_scan": null,
+      "restart": {
+        "static_configuration": {
+          "entry": "0x1303f0",
+          "return": "0x0",
+          "before": {
+            "tracker_state": "idle",
+            "lrs_state": 3,
+            "request_words": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "pending_dynamic": 1,
+            "active_dynamic_words": [
+              1000,
+              10,
+              10,
+              122,
+              921,
+              0
+            ],
+            "payload": "2bae010000000000b0ad0100000000000903000078030000",
+            "tracker_workloop": "0x20182000",
+            "sources": [
+              {
+                "object": "0x20077168",
+                "enabled": 0,
+                "pending": 1,
+                "owner": "0x20182004"
+              },
+              {
+                "object": "0x20077188",
+                "enabled": 0,
+                "pending": 0,
+                "owner": "0x20182004"
+              }
+            ],
+            "workloop": {
+              "wake_word": 1,
+              "mutex_depth": 0,
+              "scanning": 0,
+              "list": [
+                "0x2007716c",
+                "0x2007718c"
+              ]
+            },
+            "configured_source_flag": 1,
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "pi_scaled_residual": 0.0,
+            "pi_history_index": 5,
+            "pi_target_reference_bits": [
+              "0x12345678",
+              "0x11223344"
+            ]
+          },
+          "after": {
+            "tracker_state": "conf",
+            "lrs_state": 3,
+            "request_words": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "pending_dynamic": 1,
+            "active_dynamic_words": [
+              1000,
+              10,
+              10,
+              122,
+              921,
+              0
+            ],
+            "payload": "2bae010000000000b0ad0100000000000903000078030000",
+            "tracker_workloop": "0x20182000",
+            "sources": [
+              {
+                "object": "0x20077168",
+                "enabled": 0,
+                "pending": 1,
+                "owner": "0x20182004"
+              },
+              {
+                "object": "0x20077188",
+                "enabled": 0,
+                "pending": 0,
+                "owner": "0x20182004"
+              }
+            ],
+            "workloop": {
+              "wake_word": 1,
+              "mutex_depth": 0,
+              "scanning": 0,
+              "list": [
+                "0x2007716c",
+                "0x2007718c"
+              ]
+            },
+            "configured_source_flag": 1,
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "pi_scaled_residual": 0.0,
+            "pi_history_index": 5,
+            "pi_target_reference_bits": [
+              "0x12345678",
+              "0x11223344"
+            ]
+          },
+          "calls": [
+            {
+              "operation": "public_static_configuration",
+              "state": "idle"
+            },
+            {
+              "operation": "static_configuration_callback",
+              "state": "idle"
+            },
+            {
+              "operation": "concrete_static_configuration",
+              "state": "idle"
+            }
+          ],
+          "scheduler_submission_visited": false,
+          "logging_skips": [],
+          "instructions": 374
+        },
+        "dynamic_configuration": {
+          "entry": "0x13041c",
+          "return": "0x0",
+          "before": {
+            "tracker_state": "conf",
+            "lrs_state": 3,
+            "request_words": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "pending_dynamic": 1,
+            "active_dynamic_words": [
+              1000,
+              10,
+              10,
+              122,
+              921,
+              0
+            ],
+            "payload": "2bae010000000000b0ad0100000000000903000078030000",
+            "tracker_workloop": "0x20182000",
+            "sources": [
+              {
+                "object": "0x20077168",
+                "enabled": 0,
+                "pending": 1,
+                "owner": "0x20182004"
+              },
+              {
+                "object": "0x20077188",
+                "enabled": 0,
+                "pending": 0,
+                "owner": "0x20182004"
+              }
+            ],
+            "workloop": {
+              "wake_word": 1,
+              "mutex_depth": 0,
+              "scanning": 0,
+              "list": [
+                "0x2007716c",
+                "0x2007718c"
+              ]
+            },
+            "configured_source_flag": 1,
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "pi_scaled_residual": 0.0,
+            "pi_history_index": 5,
+            "pi_target_reference_bits": [
+              "0x12345678",
+              "0x11223344"
+            ]
+          },
+          "after": {
+            "tracker_state": "redy",
+            "lrs_state": 3,
+            "request_words": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "pending_dynamic": 0,
+            "active_dynamic_words": [
+              1000,
+              15,
+              10,
+              122,
+              921,
+              0
+            ],
+            "payload": "2bae010000000000b0ad0100000000000903000078030000",
+            "tracker_workloop": "0x20182000",
+            "sources": [
+              {
+                "object": "0x20077168",
+                "enabled": 0,
+                "pending": 1,
+                "owner": "0x20182004"
+              },
+              {
+                "object": "0x20077188",
+                "enabled": 0,
+                "pending": 0,
+                "owner": "0x20182004"
+              }
+            ],
+            "workloop": {
+              "wake_word": 1,
+              "mutex_depth": 0,
+              "scanning": 0,
+              "list": [
+                "0x2007716c",
+                "0x2007718c"
+              ]
+            },
+            "configured_source_flag": 1,
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "pi_scaled_residual": 0.0,
+            "pi_history_index": 5,
+            "pi_target_reference_bits": [
+              "0x12345678",
+              "0x11223344"
+            ]
+          },
+          "calls": [
+            {
+              "operation": "public_dynamic_configuration",
+              "state": "conf"
+            },
+            {
+              "operation": "dynamic_configuration_callback",
+              "state": "conf"
+            },
+            {
+              "operation": "original_apply_dynamic",
+              "pending_flag": 1
+            },
+            {
+              "operation": "installed_calculator_dynamic_noop"
+            }
+          ],
+          "scheduler_submission_visited": false,
+          "logging_skips": [],
+          "instructions": 488
+        },
+        "start": {
+          "entry": "0x1301b4",
+          "return": "0x0",
+          "before": {
+            "tracker_state": "redy",
+            "lrs_state": 3,
+            "request_words": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "pending_dynamic": 0,
+            "active_dynamic_words": [
+              1000,
+              15,
+              10,
+              122,
+              921,
+              0
+            ],
+            "payload": "2bae010000000000b0ad0100000000000903000078030000",
+            "tracker_workloop": "0x20182000",
+            "sources": [
+              {
+                "object": "0x20077168",
+                "enabled": 0,
+                "pending": 1,
+                "owner": "0x20182004"
+              },
+              {
+                "object": "0x20077188",
+                "enabled": 0,
+                "pending": 0,
+                "owner": "0x20182004"
+              }
+            ],
+            "workloop": {
+              "wake_word": 1,
+              "mutex_depth": 0,
+              "scanning": 0,
+              "list": [
+                "0x2007716c",
+                "0x2007718c"
+              ]
+            },
+            "configured_source_flag": 1,
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "pi_scaled_residual": 0.0,
+            "pi_history_index": 5,
+            "pi_target_reference_bits": [
+              "0x12345678",
+              "0x11223344"
+            ]
+          },
+          "after": {
+            "tracker_state": "runn",
+            "lrs_state": 3,
+            "request_words": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "pending_dynamic": 0,
+            "active_dynamic_words": [
+              1000,
+              15,
+              10,
+              122,
+              921,
+              0
+            ],
+            "payload": "2bae010000000000b0ad0100000000000903000078030000",
+            "tracker_workloop": "0x20182000",
+            "sources": [
+              {
+                "object": "0x20077168",
+                "enabled": 1,
+                "pending": 1,
+                "owner": "0x20182004"
+              },
+              {
+                "object": "0x20077188",
+                "enabled": 1,
+                "pending": 0,
+                "owner": "0x20182004"
+              }
+            ],
+            "workloop": {
+              "wake_word": 1,
+              "mutex_depth": 0,
+              "scanning": 0,
+              "list": [
+                "0x2007716c",
+                "0x2007718c"
+              ]
+            },
+            "configured_source_flag": 1,
+            "pi_integral": 0.0,
+            "pi_counter": 0,
+            "pi_scaled_residual": 0.0,
+            "pi_history_index": 5,
+            "pi_target_reference_bits": [
+              "0x12345678",
+              "0x11223344"
+            ]
+          },
+          "calls": [
+            {
+              "operation": "public_start",
+              "state": "redy"
+            },
+            {
+              "operation": "start_preoperation",
+              "state": "redy"
+            },
+            {
+              "operation": "perform_start",
+              "state": "redy"
+            },
+            {
+              "operation": "pi_initialize",
+              "state": "redy"
+            },
+            {
+              "operation": "original_tracker_source_gate",
+              "entry": "0x14101c"
+            },
+            {
+              "operation": "original_event_api",
+              "entry": "0x159330",
+              "object": "0x20077168"
+            },
+            {
+              "operation": "original_wake",
+              "word_before": 1
+            },
+            {
+              "operation": "original_event_api",
+              "entry": "0x159330",
+              "object": "0x20077188"
+            }
+          ],
+          "scheduler_submission_visited": false,
+          "logging_skips": [
+            {
+              "from": "0x12ce10",
+              "resume": "0x12ce2a"
+            },
+            {
+              "from": "0x12ce70",
+              "resume": "0x12ceaa"
+            }
+          ],
+          "instructions": 472
+        }
+      },
+      "scan": {
+        "entry": "0x159290",
+        "return": "0x0",
+        "before": {
+          "tracker_state": "runn",
+          "lrs_state": 3,
+          "request_words": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "pending_dynamic": 0,
+          "active_dynamic_words": [
+            1000,
+            15,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 1,
+              "pending": 1,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 1,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 0.0,
+          "pi_counter": 0,
+          "pi_scaled_residual": 0.0,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "after": {
+          "tracker_state": "runn",
+          "lrs_state": 3,
+          "request_words": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "pending_dynamic": 0,
+          "active_dynamic_words": [
+            1000,
+            15,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 0,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 0.0,
+          "pi_counter": 0,
+          "pi_scaled_residual": 0.0,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "calls": [
+          {
+            "operation": "original_consume_wake",
+            "word_before": 1
+          },
+          {
+            "operation": "original_mutex_fast_path",
+            "entry": "0x1bcaf8",
+            "word_before": "0x0"
+          },
+          {
+            "operation": "original_workloop_callback",
+            "state": "runn",
+            "pending_at_entry": 0,
+            "payload": "2bae010000000000b0ad0100000000000903000078030000"
+          },
+          {
+            "operation": "original_next_step",
+            "state": "runn",
+            "remaining": 0
+          },
+          {
+            "operation": "error_report",
+            "error": "0xe00002c9",
+            "controlled_callback": "null"
+          },
+          {
+            "operation": "original_mutex_fast_path",
+            "entry": "0x1bca20",
+            "word_before": "0x20184000"
+          }
+        ],
+        "scheduler_submission_visited": false,
+        "logging_skips": [
+          {
+            "from": "0x141904",
+            "resume": "0x141916"
+          },
+          {
+            "from": "0x141388",
+            "resume": "0x1413a8"
+          }
+        ],
+        "instructions": 297
+      }
+    },
+    {
+      "case": "cancel_stop_reconfigure_start_retained_completion_with_stopped_scan",
+      "interrupt": {
+        "entry": "0x164a14",
+        "return": "0x0",
+        "before": {
+          "tracker_state": "updt",
+          "lrs_state": 2,
+          "request_words": [
+            110000,
+            0,
+            275,
+            125
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "000000000000000000000000000000000000000000000000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 0,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": -17.5,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "after": {
+          "tracker_state": "updt",
+          "lrs_state": 3,
+          "request_words": [
+            110000,
+            0,
+            275,
+            125
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 1,
+              "pending": 1,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 1,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": -17.5,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "calls": [
+          {
+            "operation": "register_read",
+            "offset": "0x18",
+            "value": 777,
+            "status": "0x0"
+          },
+          {
+            "operation": "register_read",
+            "offset": "0x1c",
+            "value": 888,
+            "status": "0x0"
+          },
+          {
+            "operation": "register_read",
+            "offset": "0x24",
+            "value": 0,
+            "status": "0x0"
+          },
+          {
+            "operation": "register_read",
+            "offset": "0x20",
+            "value": 88,
+            "status": "0x0"
+          },
+          {
+            "operation": "irq_enable",
+            "enabled": 0,
+            "status": "0x0"
+          },
+          {
+            "operation": "register_write",
+            "offset": "0x4",
+            "value": 4,
+            "status": "0x0"
+          },
+          {
+            "operation": "register_masked_write",
+            "offset": "0x0",
+            "value": 0,
+            "status": "0x0"
+          },
+          {
+            "operation": "guard_lock_mode",
+            "enabled": 0
+          },
+          {
+            "operation": "completion_callback",
+            "context": "0x20076f00",
+            "payload": "2bae010000000000b0ad0100000000000903000078030000"
+          },
+          {
+            "operation": "original_event_api",
+            "entry": "0x159340",
+            "object": "0x20077168"
+          },
+          {
+            "operation": "original_wake",
+            "word_before": 0
+          },
+          {
+            "operation": "guard_lock_mode",
+            "enabled": 1
+          }
+        ],
+        "scheduler_submission_visited": false,
+        "logging_skips": [],
+        "instructions": 324
+      },
+      "stop": {
+        "entry": "0x1302f8",
+        "return": "0x0",
+        "before": {
+          "tracker_state": "updt",
+          "lrs_state": 3,
+          "request_words": [
+            110000,
+            0,
+            275,
+            125
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 1,
+              "pending": 1,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 1,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": -17.5,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "after": {
+          "tracker_state": "idle",
+          "lrs_state": 3,
+          "request_words": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 0,
+              "pending": 1,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 0,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 1,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": 0.0,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "calls": [
+          {
+            "operation": "original_stop_or_pause",
+            "entry": "0x141588"
+          },
+          {
+            "operation": "controlled_ordinary_pll_adjust",
+            "s0_bits": 0
+          },
+          {
+            "operation": "original_tracker_source_gate",
+            "entry": "0x141032"
+          },
+          {
+            "operation": "original_event_api",
+            "entry": "0x159338",
+            "object": "0x20077168"
+          },
+          {
+            "operation": "original_event_api",
+            "entry": "0x159338",
+            "object": "0x20077188"
+          }
+        ],
+        "scheduler_submission_visited": false,
+        "logging_skips": [],
+        "instructions": 418
+      },
+      "stopped_scan": {
+        "entry": "0x159290",
+        "return": "0x0",
+        "before": {
+          "tracker_state": "idle",
+          "lrs_state": 3,
+          "request_words": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 0,
+              "pending": 1,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 0,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 1,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": 0.0,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "after": {
+          "tracker_state": "idle",
+          "lrs_state": 3,
+          "request_words": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 0,
+              "pending": 1,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 0,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 0,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": 0.0,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "calls": [
+          {
+            "operation": "original_consume_wake",
+            "word_before": 1
+          },
+          {
+            "operation": "original_mutex_fast_path",
+            "entry": "0x1bcaf8",
+            "word_before": "0x0"
+          },
+          {
+            "operation": "original_mutex_fast_path",
+            "entry": "0x1bca20",
+            "word_before": "0x20184000"
+          }
+        ],
+        "scheduler_submission_visited": false,
+        "logging_skips": [],
+        "instructions": 152
+      },
+      "restart": {
+        "static_configuration": {
+          "entry": "0x1303f0",
+          "return": "0x0",
+          "before": {
+            "tracker_state": "idle",
+            "lrs_state": 3,
+            "request_words": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "pending_dynamic": 1,
+            "active_dynamic_words": [
+              1000,
+              10,
+              10,
+              122,
+              921,
+              0
+            ],
+            "payload": "2bae010000000000b0ad0100000000000903000078030000",
+            "tracker_workloop": "0x20182000",
+            "sources": [
+              {
+                "object": "0x20077168",
+                "enabled": 0,
+                "pending": 1,
+                "owner": "0x20182004"
+              },
+              {
+                "object": "0x20077188",
+                "enabled": 0,
+                "pending": 0,
+                "owner": "0x20182004"
+              }
+            ],
+            "workloop": {
+              "wake_word": 0,
+              "mutex_depth": 0,
+              "scanning": 0,
+              "list": [
+                "0x2007716c",
+                "0x2007718c"
+              ]
+            },
+            "configured_source_flag": 1,
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "pi_scaled_residual": 0.0,
+            "pi_history_index": 5,
+            "pi_target_reference_bits": [
+              "0x12345678",
+              "0x11223344"
+            ]
+          },
+          "after": {
+            "tracker_state": "conf",
+            "lrs_state": 3,
+            "request_words": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "pending_dynamic": 1,
+            "active_dynamic_words": [
+              1000,
+              10,
+              10,
+              122,
+              921,
+              0
+            ],
+            "payload": "2bae010000000000b0ad0100000000000903000078030000",
+            "tracker_workloop": "0x20182000",
+            "sources": [
+              {
+                "object": "0x20077168",
+                "enabled": 0,
+                "pending": 1,
+                "owner": "0x20182004"
+              },
+              {
+                "object": "0x20077188",
+                "enabled": 0,
+                "pending": 0,
+                "owner": "0x20182004"
+              }
+            ],
+            "workloop": {
+              "wake_word": 0,
+              "mutex_depth": 0,
+              "scanning": 0,
+              "list": [
+                "0x2007716c",
+                "0x2007718c"
+              ]
+            },
+            "configured_source_flag": 1,
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "pi_scaled_residual": 0.0,
+            "pi_history_index": 5,
+            "pi_target_reference_bits": [
+              "0x12345678",
+              "0x11223344"
+            ]
+          },
+          "calls": [
+            {
+              "operation": "public_static_configuration",
+              "state": "idle"
+            },
+            {
+              "operation": "static_configuration_callback",
+              "state": "idle"
+            },
+            {
+              "operation": "concrete_static_configuration",
+              "state": "idle"
+            }
+          ],
+          "scheduler_submission_visited": false,
+          "logging_skips": [],
+          "instructions": 374
+        },
+        "dynamic_configuration": {
+          "entry": "0x13041c",
+          "return": "0x0",
+          "before": {
+            "tracker_state": "conf",
+            "lrs_state": 3,
+            "request_words": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "pending_dynamic": 1,
+            "active_dynamic_words": [
+              1000,
+              10,
+              10,
+              122,
+              921,
+              0
+            ],
+            "payload": "2bae010000000000b0ad0100000000000903000078030000",
+            "tracker_workloop": "0x20182000",
+            "sources": [
+              {
+                "object": "0x20077168",
+                "enabled": 0,
+                "pending": 1,
+                "owner": "0x20182004"
+              },
+              {
+                "object": "0x20077188",
+                "enabled": 0,
+                "pending": 0,
+                "owner": "0x20182004"
+              }
+            ],
+            "workloop": {
+              "wake_word": 0,
+              "mutex_depth": 0,
+              "scanning": 0,
+              "list": [
+                "0x2007716c",
+                "0x2007718c"
+              ]
+            },
+            "configured_source_flag": 1,
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "pi_scaled_residual": 0.0,
+            "pi_history_index": 5,
+            "pi_target_reference_bits": [
+              "0x12345678",
+              "0x11223344"
+            ]
+          },
+          "after": {
+            "tracker_state": "redy",
+            "lrs_state": 3,
+            "request_words": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "pending_dynamic": 0,
+            "active_dynamic_words": [
+              1000,
+              15,
+              10,
+              122,
+              921,
+              0
+            ],
+            "payload": "2bae010000000000b0ad0100000000000903000078030000",
+            "tracker_workloop": "0x20182000",
+            "sources": [
+              {
+                "object": "0x20077168",
+                "enabled": 0,
+                "pending": 1,
+                "owner": "0x20182004"
+              },
+              {
+                "object": "0x20077188",
+                "enabled": 0,
+                "pending": 0,
+                "owner": "0x20182004"
+              }
+            ],
+            "workloop": {
+              "wake_word": 0,
+              "mutex_depth": 0,
+              "scanning": 0,
+              "list": [
+                "0x2007716c",
+                "0x2007718c"
+              ]
+            },
+            "configured_source_flag": 1,
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "pi_scaled_residual": 0.0,
+            "pi_history_index": 5,
+            "pi_target_reference_bits": [
+              "0x12345678",
+              "0x11223344"
+            ]
+          },
+          "calls": [
+            {
+              "operation": "public_dynamic_configuration",
+              "state": "conf"
+            },
+            {
+              "operation": "dynamic_configuration_callback",
+              "state": "conf"
+            },
+            {
+              "operation": "original_apply_dynamic",
+              "pending_flag": 1
+            },
+            {
+              "operation": "installed_calculator_dynamic_noop"
+            }
+          ],
+          "scheduler_submission_visited": false,
+          "logging_skips": [],
+          "instructions": 488
+        },
+        "start": {
+          "entry": "0x1301b4",
+          "return": "0x0",
+          "before": {
+            "tracker_state": "redy",
+            "lrs_state": 3,
+            "request_words": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "pending_dynamic": 0,
+            "active_dynamic_words": [
+              1000,
+              15,
+              10,
+              122,
+              921,
+              0
+            ],
+            "payload": "2bae010000000000b0ad0100000000000903000078030000",
+            "tracker_workloop": "0x20182000",
+            "sources": [
+              {
+                "object": "0x20077168",
+                "enabled": 0,
+                "pending": 1,
+                "owner": "0x20182004"
+              },
+              {
+                "object": "0x20077188",
+                "enabled": 0,
+                "pending": 0,
+                "owner": "0x20182004"
+              }
+            ],
+            "workloop": {
+              "wake_word": 0,
+              "mutex_depth": 0,
+              "scanning": 0,
+              "list": [
+                "0x2007716c",
+                "0x2007718c"
+              ]
+            },
+            "configured_source_flag": 1,
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "pi_scaled_residual": 0.0,
+            "pi_history_index": 5,
+            "pi_target_reference_bits": [
+              "0x12345678",
+              "0x11223344"
+            ]
+          },
+          "after": {
+            "tracker_state": "runn",
+            "lrs_state": 3,
+            "request_words": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "pending_dynamic": 0,
+            "active_dynamic_words": [
+              1000,
+              15,
+              10,
+              122,
+              921,
+              0
+            ],
+            "payload": "2bae010000000000b0ad0100000000000903000078030000",
+            "tracker_workloop": "0x20182000",
+            "sources": [
+              {
+                "object": "0x20077168",
+                "enabled": 1,
+                "pending": 1,
+                "owner": "0x20182004"
+              },
+              {
+                "object": "0x20077188",
+                "enabled": 1,
+                "pending": 0,
+                "owner": "0x20182004"
+              }
+            ],
+            "workloop": {
+              "wake_word": 1,
+              "mutex_depth": 0,
+              "scanning": 0,
+              "list": [
+                "0x2007716c",
+                "0x2007718c"
+              ]
+            },
+            "configured_source_flag": 1,
+            "pi_integral": 0.0,
+            "pi_counter": 0,
+            "pi_scaled_residual": 0.0,
+            "pi_history_index": 5,
+            "pi_target_reference_bits": [
+              "0x12345678",
+              "0x11223344"
+            ]
+          },
+          "calls": [
+            {
+              "operation": "public_start",
+              "state": "redy"
+            },
+            {
+              "operation": "start_preoperation",
+              "state": "redy"
+            },
+            {
+              "operation": "perform_start",
+              "state": "redy"
+            },
+            {
+              "operation": "pi_initialize",
+              "state": "redy"
+            },
+            {
+              "operation": "original_tracker_source_gate",
+              "entry": "0x14101c"
+            },
+            {
+              "operation": "original_event_api",
+              "entry": "0x159330",
+              "object": "0x20077168"
+            },
+            {
+              "operation": "original_wake",
+              "word_before": 0
+            },
+            {
+              "operation": "original_event_api",
+              "entry": "0x159330",
+              "object": "0x20077188"
+            }
+          ],
+          "scheduler_submission_visited": false,
+          "logging_skips": [
+            {
+              "from": "0x12ce10",
+              "resume": "0x12ce2a"
+            },
+            {
+              "from": "0x12ce70",
+              "resume": "0x12ceaa"
+            }
+          ],
+          "instructions": 474
+        }
+      },
+      "scan": {
+        "entry": "0x159290",
+        "return": "0x0",
+        "before": {
+          "tracker_state": "runn",
+          "lrs_state": 3,
+          "request_words": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "pending_dynamic": 0,
+          "active_dynamic_words": [
+            1000,
+            15,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 1,
+              "pending": 1,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 1,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 0.0,
+          "pi_counter": 0,
+          "pi_scaled_residual": 0.0,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "after": {
+          "tracker_state": "runn",
+          "lrs_state": 3,
+          "request_words": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "pending_dynamic": 0,
+          "active_dynamic_words": [
+            1000,
+            15,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 0,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 0.0,
+          "pi_counter": 0,
+          "pi_scaled_residual": 0.0,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "calls": [
+          {
+            "operation": "original_consume_wake",
+            "word_before": 1
+          },
+          {
+            "operation": "original_mutex_fast_path",
+            "entry": "0x1bcaf8",
+            "word_before": "0x0"
+          },
+          {
+            "operation": "original_workloop_callback",
+            "state": "runn",
+            "pending_at_entry": 0,
+            "payload": "2bae010000000000b0ad0100000000000903000078030000"
+          },
+          {
+            "operation": "original_next_step",
+            "state": "runn",
+            "remaining": 0
+          },
+          {
+            "operation": "error_report",
+            "error": "0xe00002c9",
+            "controlled_callback": "null"
+          },
+          {
+            "operation": "original_mutex_fast_path",
+            "entry": "0x1bca20",
+            "word_before": "0x20184000"
+          }
+        ],
+        "scheduler_submission_visited": false,
+        "logging_skips": [
+          {
+            "from": "0x141904",
+            "resume": "0x141916"
+          },
+          {
+            "from": "0x141388",
+            "resume": "0x1413a8"
+          }
+        ],
+        "instructions": 297
+      }
+    },
+    {
+      "case": "cancel_stop_then_start_without_reconfiguration_is_rejected",
+      "interrupt": {
+        "entry": "0x164a14",
+        "return": "0x0",
+        "before": {
+          "tracker_state": "updt",
+          "lrs_state": 2,
+          "request_words": [
+            110000,
+            0,
+            275,
+            125
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "000000000000000000000000000000000000000000000000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 0,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": -17.5,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "after": {
+          "tracker_state": "updt",
+          "lrs_state": 3,
+          "request_words": [
+            110000,
+            0,
+            275,
+            125
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 1,
+              "pending": 1,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 1,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": -17.5,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "calls": [
+          {
+            "operation": "register_read",
+            "offset": "0x18",
+            "value": 777,
+            "status": "0x0"
+          },
+          {
+            "operation": "register_read",
+            "offset": "0x1c",
+            "value": 888,
+            "status": "0x0"
+          },
+          {
+            "operation": "register_read",
+            "offset": "0x24",
+            "value": 0,
+            "status": "0x0"
+          },
+          {
+            "operation": "register_read",
+            "offset": "0x20",
+            "value": 88,
+            "status": "0x0"
+          },
+          {
+            "operation": "irq_enable",
+            "enabled": 0,
+            "status": "0x0"
+          },
+          {
+            "operation": "register_write",
+            "offset": "0x4",
+            "value": 4,
+            "status": "0x0"
+          },
+          {
+            "operation": "register_masked_write",
+            "offset": "0x0",
+            "value": 0,
+            "status": "0x0"
+          },
+          {
+            "operation": "guard_lock_mode",
+            "enabled": 0
+          },
+          {
+            "operation": "completion_callback",
+            "context": "0x20076f00",
+            "payload": "2bae010000000000b0ad0100000000000903000078030000"
+          },
+          {
+            "operation": "original_event_api",
+            "entry": "0x159340",
+            "object": "0x20077168"
+          },
+          {
+            "operation": "original_wake",
+            "word_before": 0
+          },
+          {
+            "operation": "guard_lock_mode",
+            "enabled": 1
+          }
+        ],
+        "scheduler_submission_visited": false,
+        "logging_skips": [],
+        "instructions": 324
+      },
+      "stop": {
+        "entry": "0x1302f8",
+        "return": "0x0",
+        "before": {
+          "tracker_state": "updt",
+          "lrs_state": 3,
+          "request_words": [
+            110000,
+            0,
+            275,
+            125
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 1,
+              "pending": 1,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 1,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": -17.5,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "after": {
+          "tracker_state": "idle",
+          "lrs_state": 3,
+          "request_words": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 0,
+              "pending": 1,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 0,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 1,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": 0.0,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "calls": [
+          {
+            "operation": "original_stop_or_pause",
+            "entry": "0x141588"
+          },
+          {
+            "operation": "controlled_ordinary_pll_adjust",
+            "s0_bits": 0
+          },
+          {
+            "operation": "original_tracker_source_gate",
+            "entry": "0x141032"
+          },
+          {
+            "operation": "original_event_api",
+            "entry": "0x159338",
+            "object": "0x20077168"
+          },
+          {
+            "operation": "original_event_api",
+            "entry": "0x159338",
+            "object": "0x20077188"
+          }
+        ],
+        "scheduler_submission_visited": false,
+        "logging_skips": [],
+        "instructions": 418
+      },
+      "start": {
+        "entry": "0x1301b4",
+        "return": "0xe00002e2",
+        "before": {
+          "tracker_state": "idle",
+          "lrs_state": 3,
+          "request_words": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 0,
+              "pending": 1,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 0,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 1,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": 0.0,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "after": {
+          "tracker_state": "idle",
+          "lrs_state": 3,
+          "request_words": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 0,
+              "pending": 1,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 0,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 1,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": 0.0,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "calls": [
+          {
+            "operation": "public_start",
+            "state": "idle"
+          },
+          {
+            "operation": "error_report",
+            "error": "0xe00002e2",
+            "controlled_callback": "null"
+          }
+        ],
+        "scheduler_submission_visited": false,
+        "logging_skips": [
+          {
+            "from": "0x130e7c",
+            "resume": "0x130e10"
+          }
+        ],
+        "instructions": 135
+      }
+    },
+    {
+      "case": "cancel_pause_resume_scan_after_resume",
+      "interrupt": {
+        "entry": "0x164a14",
+        "return": "0x0",
+        "before": {
+          "tracker_state": "updt",
+          "lrs_state": 2,
+          "request_words": [
+            110000,
+            0,
+            275,
+            125
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "000000000000000000000000000000000000000000000000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 0,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": -17.5,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "after": {
+          "tracker_state": "updt",
+          "lrs_state": 3,
+          "request_words": [
+            110000,
+            0,
+            275,
+            125
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 1,
+              "pending": 1,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 1,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": -17.5,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "calls": [
+          {
+            "operation": "register_read",
+            "offset": "0x18",
+            "value": 777,
+            "status": "0x0"
+          },
+          {
+            "operation": "register_read",
+            "offset": "0x1c",
+            "value": 888,
+            "status": "0x0"
+          },
+          {
+            "operation": "register_read",
+            "offset": "0x24",
+            "value": 0,
+            "status": "0x0"
+          },
+          {
+            "operation": "register_read",
+            "offset": "0x20",
+            "value": 88,
+            "status": "0x0"
+          },
+          {
+            "operation": "irq_enable",
+            "enabled": 0,
+            "status": "0x0"
+          },
+          {
+            "operation": "register_write",
+            "offset": "0x4",
+            "value": 4,
+            "status": "0x0"
+          },
+          {
+            "operation": "register_masked_write",
+            "offset": "0x0",
+            "value": 0,
+            "status": "0x0"
+          },
+          {
+            "operation": "guard_lock_mode",
+            "enabled": 0
+          },
+          {
+            "operation": "completion_callback",
+            "context": "0x20076f00",
+            "payload": "2bae010000000000b0ad0100000000000903000078030000"
+          },
+          {
+            "operation": "original_event_api",
+            "entry": "0x159340",
+            "object": "0x20077168"
+          },
+          {
+            "operation": "original_wake",
+            "word_before": 0
+          },
+          {
+            "operation": "guard_lock_mode",
+            "enabled": 1
+          }
+        ],
+        "scheduler_submission_visited": false,
+        "logging_skips": [],
+        "instructions": 324
+      },
+      "pause": {
+        "entry": "0x130324",
+        "return": "0x0",
+        "before": {
+          "tracker_state": "updt",
+          "lrs_state": 3,
+          "request_words": [
+            110000,
+            0,
+            275,
+            125
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 1,
+              "pending": 1,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 1,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": -17.5,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "after": {
+          "tracker_state": "paus",
+          "lrs_state": 3,
+          "request_words": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 1,
+              "pending": 1,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 1,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": -17.5,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "calls": [
+          {
+            "operation": "original_stop_or_pause",
+            "entry": "0x141614"
+          },
+          {
+            "operation": "controlled_ordinary_pll_adjust",
+            "s0_bits": 0
+          }
+        ],
+        "scheduler_submission_visited": false,
+        "logging_skips": [],
+        "instructions": 321
+      },
+      "paused_scan": null,
+      "resume": {
+        "entry": "0x130350",
+        "return": "0x0",
+        "before": {
+          "tracker_state": "paus",
+          "lrs_state": 3,
+          "request_words": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 1,
+              "pending": 1,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 1,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": -17.5,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "after": {
+          "tracker_state": "runn",
+          "lrs_state": 3,
+          "request_words": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 1,
+              "pending": 1,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 1,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": -17.5,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "calls": [
+          {
+            "operation": "public_resume",
+            "state": "paus"
+          },
+          {
+            "operation": "resume_preoperation",
+            "state": "paus"
+          },
+          {
+            "operation": "perform_resume",
+            "state": "paus"
+          },
+          {
+            "operation": "pi_resume_noop",
+            "state": "paus"
+          }
+        ],
+        "scheduler_submission_visited": false,
+        "logging_skips": [],
+        "instructions": 348
+      },
+      "resumed_scan": {
+        "entry": "0x159290",
+        "return": "0x0",
+        "before": {
+          "tracker_state": "runn",
+          "lrs_state": 3,
+          "request_words": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 1,
+              "pending": 1,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 1,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": -17.5,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "after": {
+          "tracker_state": "runn",
+          "lrs_state": 3,
+          "request_words": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 0,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": -17.5,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "calls": [
+          {
+            "operation": "original_consume_wake",
+            "word_before": 1
+          },
+          {
+            "operation": "original_mutex_fast_path",
+            "entry": "0x1bcaf8",
+            "word_before": "0x0"
+          },
+          {
+            "operation": "original_workloop_callback",
+            "state": "runn",
+            "pending_at_entry": 0,
+            "payload": "2bae010000000000b0ad0100000000000903000078030000"
+          },
+          {
+            "operation": "original_next_step",
+            "state": "runn",
+            "remaining": 0
+          },
+          {
+            "operation": "error_report",
+            "error": "0xe00002c9",
+            "controlled_callback": "null"
+          },
+          {
+            "operation": "original_mutex_fast_path",
+            "entry": "0x1bca20",
+            "word_before": "0x20184000"
+          }
+        ],
+        "scheduler_submission_visited": false,
+        "logging_skips": [
+          {
+            "from": "0x141904",
+            "resume": "0x141916"
+          },
+          {
+            "from": "0x141388",
+            "resume": "0x1413a8"
+          }
+        ],
+        "instructions": 297
+      }
+    },
+    {
+      "case": "cancel_pause_resume_scan_before_resume",
+      "interrupt": {
+        "entry": "0x164a14",
+        "return": "0x0",
+        "before": {
+          "tracker_state": "updt",
+          "lrs_state": 2,
+          "request_words": [
+            110000,
+            0,
+            275,
+            125
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "000000000000000000000000000000000000000000000000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 0,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": -17.5,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "after": {
+          "tracker_state": "updt",
+          "lrs_state": 3,
+          "request_words": [
+            110000,
+            0,
+            275,
+            125
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 1,
+              "pending": 1,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 1,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": -17.5,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "calls": [
+          {
+            "operation": "register_read",
+            "offset": "0x18",
+            "value": 777,
+            "status": "0x0"
+          },
+          {
+            "operation": "register_read",
+            "offset": "0x1c",
+            "value": 888,
+            "status": "0x0"
+          },
+          {
+            "operation": "register_read",
+            "offset": "0x24",
+            "value": 0,
+            "status": "0x0"
+          },
+          {
+            "operation": "register_read",
+            "offset": "0x20",
+            "value": 88,
+            "status": "0x0"
+          },
+          {
+            "operation": "irq_enable",
+            "enabled": 0,
+            "status": "0x0"
+          },
+          {
+            "operation": "register_write",
+            "offset": "0x4",
+            "value": 4,
+            "status": "0x0"
+          },
+          {
+            "operation": "register_masked_write",
+            "offset": "0x0",
+            "value": 0,
+            "status": "0x0"
+          },
+          {
+            "operation": "guard_lock_mode",
+            "enabled": 0
+          },
+          {
+            "operation": "completion_callback",
+            "context": "0x20076f00",
+            "payload": "2bae010000000000b0ad0100000000000903000078030000"
+          },
+          {
+            "operation": "original_event_api",
+            "entry": "0x159340",
+            "object": "0x20077168"
+          },
+          {
+            "operation": "original_wake",
+            "word_before": 0
+          },
+          {
+            "operation": "guard_lock_mode",
+            "enabled": 1
+          }
+        ],
+        "scheduler_submission_visited": false,
+        "logging_skips": [],
+        "instructions": 324
+      },
+      "pause": {
+        "entry": "0x130324",
+        "return": "0x0",
+        "before": {
+          "tracker_state": "updt",
+          "lrs_state": 3,
+          "request_words": [
+            110000,
+            0,
+            275,
+            125
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 1,
+              "pending": 1,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 1,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": -17.5,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "after": {
+          "tracker_state": "paus",
+          "lrs_state": 3,
+          "request_words": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 1,
+              "pending": 1,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 1,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": -17.5,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "calls": [
+          {
+            "operation": "original_stop_or_pause",
+            "entry": "0x141614"
+          },
+          {
+            "operation": "controlled_ordinary_pll_adjust",
+            "s0_bits": 0
+          }
+        ],
+        "scheduler_submission_visited": false,
+        "logging_skips": [],
+        "instructions": 321
+      },
+      "paused_scan": {
+        "entry": "0x159290",
+        "return": "0x0",
+        "before": {
+          "tracker_state": "paus",
+          "lrs_state": 3,
+          "request_words": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 1,
+              "pending": 1,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 1,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": -17.5,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "after": {
+          "tracker_state": "paus",
+          "lrs_state": 3,
+          "request_words": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 0,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": -17.5,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "calls": [
+          {
+            "operation": "original_consume_wake",
+            "word_before": 1
+          },
+          {
+            "operation": "original_mutex_fast_path",
+            "entry": "0x1bcaf8",
+            "word_before": "0x0"
+          },
+          {
+            "operation": "original_workloop_callback",
+            "state": "paus",
+            "pending_at_entry": 0,
+            "payload": "2bae010000000000b0ad0100000000000903000078030000"
+          },
+          {
+            "operation": "original_next_step",
+            "state": "paus",
+            "remaining": 0
+          },
+          {
+            "operation": "error_report",
+            "error": "0xe00002c9",
+            "controlled_callback": "null"
+          },
+          {
+            "operation": "original_mutex_fast_path",
+            "entry": "0x1bca20",
+            "word_before": "0x20184000"
+          }
+        ],
+        "scheduler_submission_visited": false,
+        "logging_skips": [
+          {
+            "from": "0x141904",
+            "resume": "0x141916"
+          },
+          {
+            "from": "0x141388",
+            "resume": "0x1413a8"
+          }
+        ],
+        "instructions": 297
+      },
+      "resume": {
+        "entry": "0x130350",
+        "return": "0x0",
+        "before": {
+          "tracker_state": "paus",
+          "lrs_state": 3,
+          "request_words": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 0,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": -17.5,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "after": {
+          "tracker_state": "runn",
+          "lrs_state": 3,
+          "request_words": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "pending_dynamic": 1,
+          "active_dynamic_words": [
+            1000,
+            10,
+            10,
+            122,
+            921,
+            0
+          ],
+          "payload": "2bae010000000000b0ad0100000000000903000078030000",
+          "tracker_workloop": "0x20182000",
+          "sources": [
+            {
+              "object": "0x20077168",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            },
+            {
+              "object": "0x20077188",
+              "enabled": 1,
+              "pending": 0,
+              "owner": "0x20182004"
+            }
+          ],
+          "workloop": {
+            "wake_word": 0,
+            "mutex_depth": 0,
+            "scanning": 0,
+            "list": [
+              "0x2007716c",
+              "0x2007718c"
+            ]
+          },
+          "configured_source_flag": 1,
+          "pi_integral": 125.25,
+          "pi_counter": 19,
+          "pi_scaled_residual": -17.5,
+          "pi_history_index": 5,
+          "pi_target_reference_bits": [
+            "0x12345678",
+            "0x11223344"
+          ]
+        },
+        "calls": [
+          {
+            "operation": "public_resume",
+            "state": "paus"
+          },
+          {
+            "operation": "resume_preoperation",
+            "state": "paus"
+          },
+          {
+            "operation": "perform_resume",
+            "state": "paus"
+          },
+          {
+            "operation": "pi_resume_noop",
+            "state": "paus"
+          }
+        ],
+        "scheduler_submission_visited": false,
+        "logging_skips": [],
+        "instructions": 348
+      },
+      "resumed_scan": null
+    }
+  ],
+  "limits": [
+    "Ordered original-instruction replay of local public APIs; not complete host START or owner bootstrap.",
+    "Previously configured tracker and PI history are supplied; constructors/attachment use the earlier original-code fixture.",
+    "Static, dynamic and start ordering matches the selected source branch of LRS setup; companion reader is outside this replay.",
+    "Source pending/enabled/list/scanner logic and PI initialization execute original instructions.",
+    "Synthetic workloop owner, no real thread, scheduler contention, radio or acoustic output.",
+    "Hardware/PLL/clock/guard replies and null reporter/completion hooks retain the pinned baseline boundaries.",
+    "Only the first completion source is signalled; no new tracker update is interleaved before its retained callback."
+  ]
+}

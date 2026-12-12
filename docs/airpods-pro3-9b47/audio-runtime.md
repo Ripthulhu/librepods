@@ -48,10 +48,13 @@ stream kinds, controller HCI opcodes and AACP opcodes are not interchangeable.
 
 The [subsequent command-handler trace](evidence/protocol-audit-20261211/receive-buffer/FINDINGS.md)
 shows that control `0x0b` consumes the low unsigned 16 bits of the canonical
-four-byte value, allowing **15–1000 ms inclusive** before invoking its setter.
-Out-of-range values skip the setter, including zero; they are not clamped.
-That validation is distinct from the timing controller below and does not
-measure a physical buffer floor, accepted end-to-end delay or stable target.
+four-byte value, allowing **15–1000 ms inclusive** before invoking its
+peer-property setter. Out-of-range values skip that setter and are not clamped.
+The [later active-target follow-up](audio-start-and-targets.md#1-receivebuffer-has-a-separate-active-target-route)
+shows that a separate common tail can still change the active target for values
+above 1000; its callback has a minimum-15 check only. Zero is rejected by both
+inspected routes. These branch checks do not measure a physical buffer floor,
+accepted end-to-end delay or stable target.
 
 The RKOF implementation named `A2DPSourceCorrectionCalculator.cpp` contains
 a proportional/integral calculation at `0x12d128`. In the ordinary active

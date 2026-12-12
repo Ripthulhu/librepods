@@ -1,0 +1,1341 @@
+{
+  "baseline_scripts": {
+    "replay_clock_subscribers.py": "01dfc7b0fcd8f978b28d2b6f806aa1844dda49746b7356ce16aacd85e6474fab",
+    "replay_routing.py": "1803c84d832acb4d9cb22179029c317a34159426907cd30bcbcef07b73ea49a4",
+    "replay_lifecycle.py": "71262318f94d308959321c45b183e15bcd4ed2b9007e00a3bb46cf10a3aadc6e"
+  },
+  "schema": 1,
+  "image": {
+    "name": "rkof.bin",
+    "bytes": 2546848,
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+  },
+  "regions": [
+    {
+      "label": "backend_owner_bootstrap",
+      "kind": "code",
+      "start": "0x110408",
+      "end_exclusive": "0x110414",
+      "sha256": "0d8313aedc630f90f10745f519b1474c622ccdbfe502da157e5cd33e5b6f6583"
+    },
+    {
+      "label": "bt_backend_and_provider_bootstrap",
+      "kind": "code",
+      "start": "0x110e2a",
+      "end_exclusive": "0x110e80",
+      "sha256": "1e139ca142a17edb148941b5d925f710ca378c7c8ba7eacab90abf0614007626"
+    },
+    {
+      "label": "controller_map_provider_bootstrap",
+      "kind": "code",
+      "start": "0x110e8a",
+      "end_exclusive": "0x110ec0",
+      "sha256": "45a0697b5be6792f4107c812fdf65c5290b4ee63c1285d0b7be5298f7f7d8f43"
+    },
+    {
+      "label": "backend_callback_registration",
+      "kind": "code",
+      "start": "0x110f70",
+      "end_exclusive": "0x110f7c",
+      "sha256": "baca983a8fea5c10617cfdb2e93d747c9b560389daa64ca114d4004efcc9b86b"
+    },
+    {
+      "label": "lp_provider_bootstrap",
+      "kind": "code",
+      "start": "0x11091c",
+      "end_exclusive": "0x110950",
+      "sha256": "3f87ac974c238237d1ebe555b8d7cc1fafa9413f758efb033905f0fa1593c687"
+    },
+    {
+      "label": "bt_constructor_and_installed_listener",
+      "kind": "code",
+      "start": "0xfdad4",
+      "end_exclusive": "0xfdb82",
+      "sha256": "2b8513a56bcd74de06a16aff0bc03aed72fdd870ac1cdab0dc00f6fed5c48ecf"
+    },
+    {
+      "label": "bt_lp_completion_listener",
+      "kind": "code",
+      "start": "0xfd838",
+      "end_exclusive": "0xfd8ee",
+      "sha256": "ebae022cd6e13aad4fb806d0e3681efe33364017be5b4647b6a92f3cf319f3d9"
+    },
+    {
+      "label": "bt_action_dispatch_header",
+      "kind": "code",
+      "start": "0x113618",
+      "end_exclusive": "0x11362e",
+      "sha256": "99c1543689a841ce0f696a1cfa1cc48362e2229a1a8a69e2b96ffb9ed6059b54"
+    },
+    {
+      "label": "bt_entry26_backend_disable",
+      "kind": "code",
+      "start": "0x113810",
+      "end_exclusive": "0x11381a",
+      "sha256": "081b3bb5d2092f6576f92a4185d5dea4a347fa0a8f95a204066e84c6707e2e33"
+    },
+    {
+      "label": "bt_backend_completion_releases_lp",
+      "kind": "code",
+      "start": "0x113890",
+      "end_exclusive": "0x1138a4",
+      "sha256": "e4b773c3ff48c055eefcce457af3aa29c14a1598733afb4905f4bd7a6578df2f"
+    },
+    {
+      "label": "bt_exit25_bc4",
+      "kind": "code",
+      "start": "0x1136c0",
+      "end_exclusive": "0x1136ce",
+      "sha256": "76a7dcbe3077c14ba02ab603606b9921866046c3d662ee640c714509d950c1b9"
+    },
+    {
+      "label": "bt_action20_completes_pending_clients",
+      "kind": "code",
+      "start": "0x11387c",
+      "end_exclusive": "0x113890",
+      "sha256": "f3ea2327f31816ba9e5e74c64325d5d1ef7f52afb2bfb7e0f9ae28f73ade435c"
+    },
+    {
+      "label": "bt_client_completion_callbacks",
+      "kind": "code",
+      "start": "0xfdc64",
+      "end_exclusive": "0xfdc7c",
+      "sha256": "6d083a7c1d4da58b664a155824a6f6de05b8f9ff6dca9fb0f6faa780c90d01dd"
+    },
+    {
+      "label": "bt_backend_error_assertion",
+      "kind": "code",
+      "start": "0xfdc04",
+      "end_exclusive": "0xfdc14",
+      "sha256": "940db7b48d6822d19a9e74142021b2fce7a43153fdaf4e53df221b265b64ac17"
+    },
+    {
+      "label": "bt_backend_disable_wrapper",
+      "kind": "code",
+      "start": "0x10ab8c",
+      "end_exclusive": "0x10abb8",
+      "sha256": "07ff8248822992553051f9c58840d44d50b0c4015014e26508c6a1c0b87c3fd3"
+    },
+    {
+      "label": "bt_backend_controller_lookup",
+      "kind": "code",
+      "start": "0x10abc8",
+      "end_exclusive": "0x10abf0",
+      "sha256": "aa955389f7917acd9c658989affe8d0027a5d7267137b302037de146da8eee4b"
+    },
+    {
+      "label": "bt_backend_queued_callback",
+      "kind": "code",
+      "start": "0x10abfc",
+      "end_exclusive": "0x10ac20",
+      "sha256": "eb296573307570e8c00b9c6a97efc3d0450f5a49960f7b37d4d6cec0075d7eb5"
+    },
+    {
+      "label": "bt_registered_completion_callback",
+      "kind": "code",
+      "start": "0x10ac20",
+      "end_exclusive": "0x10ac7a",
+      "sha256": "34c20c218f4dd42089af3a9c1edc0db472fb1d2d03dc2bbbcf29bba62c54f5d2"
+    },
+    {
+      "label": "radio_operation15_builder",
+      "kind": "code",
+      "start": "0x30488",
+      "end_exclusive": "0x304bc",
+      "sha256": "ee8ce58bb6051d4344cf47ee8d4ac02b0bec60b353dd460232235605026221f6"
+    },
+    {
+      "label": "radio_operation15_response_listener_dispatch",
+      "kind": "code",
+      "start": "0x30514",
+      "end_exclusive": "0x305ba",
+      "sha256": "40947fc2156e423d414dc86266d02dbfdf190c9b864378c1ab5c860be43805a9"
+    },
+    {
+      "label": "pending_clients_completion_iterator",
+      "kind": "code",
+      "start": "0xfdfda",
+      "end_exclusive": "0xfe01e",
+      "sha256": "0891f3afd080bf631b2e32455b1ea0b29faf92a61da514c9002f0fe94c0135e4"
+    },
+    {
+      "label": "session_mark_pending_and_count",
+      "kind": "code",
+      "start": "0xfe020",
+      "end_exclusive": "0xfe066",
+      "sha256": "cfc44bd59a2752d3c817718f61d57ff04501daa201482b9442b33a5fb1ff4dd8"
+    },
+    {
+      "label": "lp_release_and_notification_builder",
+      "kind": "code",
+      "start": "0xfee58",
+      "end_exclusive": "0xfeea4",
+      "sha256": "78a2c26d6f17bd2ae870c2447916237fa3fa2d404c17a0d72309ab03475fb841"
+    },
+    {
+      "label": "lp_complete_session_callback",
+      "kind": "code",
+      "start": "0xfeec8",
+      "end_exclusive": "0xfeed4",
+      "sha256": "e5d8669106511da36839e599805184727b8aa5f0a98aad56cca0dc8cf64799ed"
+    },
+    {
+      "label": "lp_action_dispatch_header",
+      "kind": "code",
+      "start": "0x1142ac",
+      "end_exclusive": "0x1142c0",
+      "sha256": "c37af6615e5cbbbfacd82cc5aacd77d0a3173d594125cd71e8d9f50a57559e2f"
+    },
+    {
+      "label": "lp_state_actions",
+      "kind": "code",
+      "start": "0x1142c8",
+      "end_exclusive": "0x1143b4",
+      "sha256": "a5ea2cf8841cac12405456a430184849de2851e0d060e8360ca1d1c93948f9ff"
+    },
+    {
+      "label": "lp_backend_disable_wrapper",
+      "kind": "code",
+      "start": "0x10c348",
+      "end_exclusive": "0x10c35c",
+      "sha256": "3c15d45d2907edf8dfa8dd57b76f6df84221628e00ec428ada68060b030981cd"
+    },
+    {
+      "label": "lp_backend_queued_callback_success_prefix",
+      "kind": "code",
+      "start": "0x10c360",
+      "end_exclusive": "0x10c3ac",
+      "sha256": "b786be7d95b7fbb440b51c7240246fd3d84506f94fc5bde98d319bf831fcad59"
+    },
+    {
+      "label": "lp_backend_context_helper",
+      "kind": "code",
+      "start": "0x1d1a6e",
+      "end_exclusive": "0x1d1a7e",
+      "sha256": "daca34d3841fb2957b45af0be243c8871d016a0988eda811c442eb736a04216b"
+    },
+    {
+      "label": "sequence_generic_run_idle_request",
+      "kind": "code",
+      "start": "0x133c78",
+      "end_exclusive": "0x133cf2",
+      "sha256": "08597925ec1eb6091857cba00c3e684ce114102db8904ebdff65f8eaff708f91"
+    },
+    {
+      "label": "lrs_property_dispatch_header",
+      "kind": "code",
+      "start": "0x12c200",
+      "end_exclusive": "0x12c21c",
+      "sha256": "54a3435bd2521e1bec381044c775a233c7cd8f15c394e41a62023991b60277b2"
+    },
+    {
+      "label": "lrs_property_dispatch_fallback",
+      "kind": "code",
+      "start": "0x12c25e",
+      "end_exclusive": "0x12c26e",
+      "sha256": "698bfc576c589661d5174e9eb9d3822de985d479e5fdb4d9ee44244859d3d0cb"
+    },
+    {
+      "label": "base_property_ca_prefix",
+      "kind": "code",
+      "start": "0x15a9cc",
+      "end_exclusive": "0x15aa20",
+      "sha256": "2a3af250eb11a271fe2c0f6a215453e52852ce2288e7da285d406c8425507307"
+    },
+    {
+      "label": "base_property_ca_state_request_call",
+      "kind": "code",
+      "start": "0x15aacc",
+      "end_exclusive": "0x15aaf0",
+      "sha256": "8350be3bc68d89d42b2c637594d3aa62f86492821e79dcf2e5cf95eb5819a41e"
+    },
+    {
+      "label": "metrics_listener_class_install",
+      "kind": "code",
+      "start": "0x111942",
+      "end_exclusive": "0x111954",
+      "sha256": "8402034d36fad740ed1d4526dcd2d06b8049298f3d4be19146f73e5a6af2ef31"
+    },
+    {
+      "label": "metrics_listener_broker_subscription",
+      "kind": "code",
+      "start": "0x11196e",
+      "end_exclusive": "0x1119a8",
+      "sha256": "2394617270a6336699db465ba4a45351a8bb2d43c468ba289a381fbfc355eff0"
+    },
+    {
+      "label": "metrics_st5_guards_and_switch",
+      "kind": "code",
+      "start": "0xff070",
+      "end_exclusive": "0xff0b8",
+      "sha256": "e781712b9f6f20206e76ac8fd4ee753639da729d87bda6e8d8e4ecffedcd0797"
+    },
+    {
+      "label": "metrics_st5_immediate_epilogue",
+      "kind": "code",
+      "start": "0xff15a",
+      "end_exclusive": "0xff15e",
+      "sha256": "331200611838df831dbb99efab37ca22cba52f4cf12b934155e2c83cc4784e4e"
+    },
+    {
+      "label": "audio_manager_listener_install",
+      "kind": "code",
+      "start": "0x1d50d6",
+      "end_exclusive": "0x1d5106",
+      "sha256": "b9eb1351c4ed8624c9df413cd313fd5b5fcf5e58a6d9122ec96ecf36bb79a258"
+    },
+    {
+      "label": "audio_manager_st_subscription",
+      "kind": "code",
+      "start": "0x1d5130",
+      "end_exclusive": "0x1d513e",
+      "sha256": "70bc87ef62d0fd8ae83b4bc5be5e375eb471b8521d33752a4ede542ac15761d2"
+    },
+    {
+      "label": "audio_manager_st_namespace_dispatch",
+      "kind": "code",
+      "start": "0x10ea8c",
+      "end_exclusive": "0x10eac4",
+      "sha256": "afd11e3ac1a822d72efdc220ca5aadcb909e70354e50d259e7ce7bd95ae44fbb"
+    },
+    {
+      "label": "audio_manager_st_stream_lookup",
+      "kind": "code",
+      "start": "0x10eb30",
+      "end_exclusive": "0x10eb58",
+      "sha256": "712ad627181e0531d855a72a7ea84dc553047a6b3c723319de54a8d9d27bd04f"
+    },
+    {
+      "label": "audio_manager_st_context",
+      "kind": "code",
+      "start": "0x10eba8",
+      "end_exclusive": "0x10ec2e",
+      "sha256": "efa5cc50f7989d0ad004b3cd35e4c4ad2d8eee8e02b8b9b68cf14457b62f87e5"
+    },
+    {
+      "label": "audio_manager_st_queue_and_epilogue",
+      "kind": "code",
+      "start": "0x10eca8",
+      "end_exclusive": "0x10ecce",
+      "sha256": "2e1a3f43fb24d3b970e3bdc9644e002b2656b9c3be4f9404b3729e7afff8e06a"
+    },
+    {
+      "label": "audio_manager_queued_callback_type_dispatch",
+      "kind": "code",
+      "start": "0x10ed00",
+      "end_exclusive": "0x10ed26",
+      "sha256": "44cf6891e43810d134719c9951355c50a67a750b39868e87e7abb0da2fb7f9e8"
+    },
+    {
+      "label": "audio_manager_queued_callback_lower_apis",
+      "kind": "code",
+      "start": "0x10ed30",
+      "end_exclusive": "0x10eda0",
+      "sha256": "88dbac26240345ef8154ff7068aa9e2261eb00d167833696a4b8b8e43158e822"
+    },
+    {
+      "label": "audio_manager_st5_mapping_branch",
+      "kind": "code",
+      "start": "0x10edb8",
+      "end_exclusive": "0x10edc8",
+      "sha256": "4607f35f03113333276f30e6b6dafd0fed842ec6173036c1cbef151607f7830b"
+    },
+    {
+      "label": "audio_manager_mapped_app_receiver",
+      "kind": "code",
+      "start": "0x10ede6",
+      "end_exclusive": "0x10ee08",
+      "sha256": "29bc8e95294d071eff26e1d5fdf55d028245b490855fbe6d0e420eb6f426427c"
+    },
+    {
+      "label": "stream_metrics_eligibility_getter",
+      "kind": "code",
+      "start": "0x1040c4",
+      "end_exclusive": "0x1040c8",
+      "sha256": "bc7481be0b515cabd01690a820e6fbb916cc437c52575947a70c2992537880ab"
+    },
+    {
+      "label": "a2dp_stream_type",
+      "kind": "code",
+      "start": "0x103ae0",
+      "end_exclusive": "0x103ae4",
+      "sha256": "05d3139ac6e259b40e1e6f8f351cdfa813fc1ee75d253c299ce67f07e78d4454"
+    },
+    {
+      "label": "hfp_stream_type",
+      "kind": "code",
+      "start": "0x104e24",
+      "end_exclusive": "0x104e28",
+      "sha256": "64d23481cb6a254816fb9c4c9b22031f78ed0a6ece5a6b0f6849a3ee7f77a2bb"
+    },
+    {
+      "label": "st_type_virtual_helper",
+      "kind": "code",
+      "start": "0x1d26d8",
+      "end_exclusive": "0x1d26e2",
+      "sha256": "a1dc390bcba1a45af65091a5d385da51fc2aa17beb1b4c05e9042ce5d815a36d"
+    },
+    {
+      "label": "stream_broadcast_st",
+      "kind": "code",
+      "start": "0x1044b4",
+      "end_exclusive": "0x1044d0",
+      "sha256": "fe7f46aae16d9506e02464525904bdb3e9673d7d73ed7d8b5441616ced0bc165"
+    },
+    {
+      "label": "bt_broadcast_bc4",
+      "kind": "code",
+      "start": "0xfdab0",
+      "end_exclusive": "0xfdad4",
+      "sha256": "ee05496bc484501654155d1f7f90661774e9836e3af126adf4ccb4c30ef76753"
+    },
+    {
+      "label": "bt_state_records",
+      "kind": "data",
+      "start": "0x2392cc",
+      "end_exclusive": "0x23936c",
+      "sha256": "bfe968c66df0b936ce2a4af46cd1354f2e9b99f4f6a1d9986b87ae56509c55b1"
+    },
+    {
+      "label": "bt_transition_rows",
+      "kind": "data",
+      "start": "0x23936c",
+      "end_exclusive": "0x23940c",
+      "sha256": "9ee6cb52f34464dff54a63e2157c382775a0abc2a10a1f66dab0bcaa812b684c"
+    },
+    {
+      "label": "bt_descriptor",
+      "kind": "data",
+      "start": "0x23940c",
+      "end_exclusive": "0x239418",
+      "sha256": "f4fce8dd4fcd88d81a07fbeef6ee18cd069e4da15c5c90b28ad0bf20ab62cb4c"
+    },
+    {
+      "label": "bt_action_tbh",
+      "kind": "data",
+      "start": "0x11362e",
+      "end_exclusive": "0x113666",
+      "sha256": "5f42fa6d6877895fe48faa4f0d57aeb7309f8151a47c0741f61d9a1b4ee4bef9"
+    },
+    {
+      "label": "lp_state_records",
+      "kind": "data",
+      "start": "0x239708",
+      "end_exclusive": "0x239738",
+      "sha256": "df278fa11fcb2bf370bc2981a1030cb04bee308ea3cf61d82120ae00d4c75b9a"
+    },
+    {
+      "label": "lp_transition_rows",
+      "kind": "data",
+      "start": "0x239738",
+      "end_exclusive": "0x23975c",
+      "sha256": "c47166f014c87a258f871b60239a621ab76e2fe8e545b3564b0cd653f461673d"
+    },
+    {
+      "label": "lp_descriptor",
+      "kind": "data",
+      "start": "0x23975c",
+      "end_exclusive": "0x239768",
+      "sha256": "d1c649771bf6783f03d3ae1c7411f3dfec65281ae99e63a7a89fcd7d85ce73a0"
+    },
+    {
+      "label": "lp_action_tbb",
+      "kind": "data",
+      "start": "0x1142c0",
+      "end_exclusive": "0x1142c8",
+      "sha256": "66787a79de22e1f5abead3b4c3fbed44ae68a20e70248eede6bc60a34491ee1f"
+    },
+    {
+      "label": "backend_vtable",
+      "kind": "data",
+      "start": "0x238b1c",
+      "end_exclusive": "0x238b2c",
+      "sha256": "494baf28301de6b7c46c415d840829fd9e2f2e7cbe38ffa22e736c166cab2e56"
+    },
+    {
+      "label": "lp_backend_vtable",
+      "kind": "data",
+      "start": "0x238c44",
+      "end_exclusive": "0x238c4c",
+      "sha256": "f67af85dab88710b1e65bd2e9b45b9798a4caa3c42e1401d49407975997616b4"
+    },
+    {
+      "label": "lp_provider_release_slot",
+      "kind": "data",
+      "start": "0x237544",
+      "end_exclusive": "0x237548",
+      "sha256": "aa585a92c667bb2bede10f35b8f6c13f8f7fed8f9e2e59e0fd0e58086f6ed96a"
+    },
+    {
+      "label": "bt_listener_vtable",
+      "kind": "data",
+      "start": "0x2372f4",
+      "end_exclusive": "0x237300",
+      "sha256": "0d54694fdfe26312903a0ba5d6d2f809953e0eaf7d14fc0cdeaf53eb48368496"
+    },
+    {
+      "label": "metrics_listener_vtable",
+      "kind": "data",
+      "start": "0x237588",
+      "end_exclusive": "0x237594",
+      "sha256": "a5ecf5ed95b28fe06baf8bba42de0afcc2d6aaf47e009b8c870ac89066ee06c4"
+    },
+    {
+      "label": "audio_manager_listener_vtable",
+      "kind": "data",
+      "start": "0x238f14",
+      "end_exclusive": "0x238f20",
+      "sha256": "133dcebf7d7c894562609aa53fd9e7938b673bdbacd746816e7468425ae7850e"
+    },
+    {
+      "label": "metrics_st_event_tbb",
+      "kind": "data",
+      "start": "0xff0b8",
+      "end_exclusive": "0xff0c0",
+      "sha256": "c87743325118605f06bdd9ee8f9a49410c34f8e9950a19738c98795da4888d8a"
+    },
+    {
+      "label": "audio_callback_type_tbb",
+      "kind": "data",
+      "start": "0x10ed26",
+      "end_exclusive": "0x10ed30",
+      "sha256": "d6cb91af1fd1261d5d6e993d4fc66c537e750103a9a06d89dcd69091cad1283b"
+    },
+    {
+      "label": "audio_callback_st_event_tbb",
+      "kind": "data",
+      "start": "0x10eda0",
+      "end_exclusive": "0x10eda8",
+      "sha256": "22b2b9e94e6d3b6047c01a41edd8a8cfa004dde289fdb882bc441ac55ab3985a"
+    },
+    {
+      "label": "st5_app_event_table",
+      "kind": "data",
+      "start": "0x238f70",
+      "end_exclusive": "0x238f98",
+      "sha256": "387542c942c1d1872247afc234619c24bfc0be8a333a940d73b637cd2128d2d7"
+    },
+    {
+      "label": "source_controller_mapping_initializers",
+      "kind": "data",
+      "start": "0x26b5e0",
+      "end_exclusive": "0x26b5f0",
+      "sha256": "435509693fa24a146c32f38564b35c6acac7652ae5c6b906f4fd9ddca00a1629"
+    },
+    {
+      "label": "source_initialized_app_receiver",
+      "kind": "data",
+      "start": "0x26bee8",
+      "end_exclusive": "0x26beec",
+      "sha256": "b370ef65842fe6aaacefcd2355f38a6dabdb12959e6fd523f3606b429cb83032"
+    },
+    {
+      "label": "rkof_data_segment_descriptor",
+      "kind": "data",
+      "start": "0x26dc60",
+      "end_exclusive": "0x26dc80",
+      "sha256": "0ba2458a2d360db6580cfcf6f5e5f0a0bc46f719e95a220c982f08e1d8f1383f"
+    }
+  ],
+  "direct_branches": [
+    {
+      "at": "0x110e40",
+      "target": "0x80538"
+    },
+    {
+      "at": "0x110e4c",
+      "target": "0x1d23b4"
+    },
+    {
+      "at": "0x110e5e",
+      "target": "0xfdad4"
+    },
+    {
+      "at": "0x110e6c",
+      "target": "0x1d23b4"
+    },
+    {
+      "at": "0x110e7a",
+      "target": "0xfdad4"
+    },
+    {
+      "at": "0x110f74",
+      "target": "0x1cf636"
+    },
+    {
+      "at": "0x110f78",
+      "target": "0x2fd58"
+    },
+    {
+      "at": "0x110934",
+      "target": "0x1cb130"
+    },
+    {
+      "at": "0x110942",
+      "target": "0xfdeac"
+    },
+    {
+      "at": "0xfdaf8",
+      "target": "0x80684"
+    },
+    {
+      "at": "0xfdb5a",
+      "target": "0xfdeac"
+    },
+    {
+      "at": "0xfdb68",
+      "target": "0xfdbf2"
+    },
+    {
+      "at": "0xfdb76",
+      "target": "0x80790"
+    },
+    {
+      "at": "0xfd84e",
+      "target": "0x1d41ee"
+    },
+    {
+      "at": "0xfd872",
+      "target": "0xfd900"
+    },
+    {
+      "at": "0xfd87c",
+      "target": "0xfcbd0"
+    },
+    {
+      "at": "0xfd88a",
+      "target": "0x1c9c76"
+    },
+    {
+      "at": "0xfd8aa",
+      "target": "0xfcbd0"
+    },
+    {
+      "at": "0xfd8b4",
+      "target": "0x1c9c76"
+    },
+    {
+      "at": "0xfd8c2",
+      "target": "0x1c9ecc"
+    },
+    {
+      "at": "0xfd8d0",
+      "target": "0x1cc858"
+    },
+    {
+      "at": "0xfd8e0",
+      "target": "0x807b0"
+    },
+    {
+      "at": "0xfd8ea",
+      "target": "0x2456c"
+    },
+    {
+      "at": "0x11388c",
+      "target": "0xfdfda"
+    },
+    {
+      "at": "0xfdc6a",
+      "target": "0xfda98"
+    },
+    {
+      "at": "0xfdc74",
+      "target": "0xfda98"
+    },
+    {
+      "at": "0xfdc10",
+      "target": "0x2456c"
+    },
+    {
+      "at": "0x10ab94",
+      "target": "0x10abc8"
+    },
+    {
+      "at": "0x10abb2",
+      "target": "0x810b0"
+    },
+    {
+      "at": "0x10abea",
+      "target": "0x1d09e2"
+    },
+    {
+      "at": "0x10ac16",
+      "target": "0x30488"
+    },
+    {
+      "at": "0x10ac3e",
+      "target": "0xfcbd0"
+    },
+    {
+      "at": "0x10ac58",
+      "target": "0x1c8c16"
+    },
+    {
+      "at": "0x10ac6a",
+      "target": "0x807b0"
+    },
+    {
+      "at": "0x10ac76",
+      "target": "0x2456c"
+    },
+    {
+      "at": "0x30492",
+      "target": "0x1ce100"
+    },
+    {
+      "at": "0x3049a",
+      "target": "0x1d0fbe"
+    },
+    {
+      "at": "0x304b0",
+      "target": "0x1d0fee"
+    },
+    {
+      "at": "0x30542",
+      "target": "0x1cc442"
+    },
+    {
+      "at": "0x30550",
+      "target": "0x6e732"
+    },
+    {
+      "at": "0x30572",
+      "target": "0x1ccd94"
+    },
+    {
+      "at": "0x30588",
+      "target": "0x3c614"
+    },
+    {
+      "at": "0x3058c",
+      "target": "0x2ff20"
+    },
+    {
+      "at": "0x30590",
+      "target": "0x1ccb4a"
+    },
+    {
+      "at": "0x3059a",
+      "target": "0x6e732"
+    },
+    {
+      "at": "0x305b2",
+      "target": "0x1ccd94"
+    },
+    {
+      "at": "0xfe01a",
+      "target": "0x1ccc10"
+    },
+    {
+      "at": "0xfe024",
+      "target": "0xfdf10"
+    },
+    {
+      "at": "0xfe03c",
+      "target": "0x2456c"
+    },
+    {
+      "at": "0xfee5c",
+      "target": "0x1caaf6"
+    },
+    {
+      "at": "0xfee62",
+      "target": "0x1ca1e2"
+    },
+    {
+      "at": "0xfee6a",
+      "target": "0x1c8c16"
+    },
+    {
+      "at": "0xfee7c",
+      "target": "0x807b0"
+    },
+    {
+      "at": "0xfee9e",
+      "target": "0x1c9398"
+    },
+    {
+      "at": "0xfeed0",
+      "target": "0xfee84"
+    },
+    {
+      "at": "0x1142d6",
+      "target": "0xfdef8"
+    },
+    {
+      "at": "0x1142ec",
+      "target": "0xfdfda"
+    },
+    {
+      "at": "0x1142f0",
+      "target": "0x1d20b8"
+    },
+    {
+      "at": "0x1142f8",
+      "target": "0xfcbd0"
+    },
+    {
+      "at": "0x114300",
+      "target": "0x1ccbe2"
+    },
+    {
+      "at": "0x11430c",
+      "target": "0xfdef8"
+    },
+    {
+      "at": "0x114312",
+      "target": "0x1cfd7c"
+    },
+    {
+      "at": "0x114320",
+      "target": "0xfe020"
+    },
+    {
+      "at": "0x114328",
+      "target": "0x1d4012"
+    },
+    {
+      "at": "0x114334",
+      "target": "0xfdf90"
+    },
+    {
+      "at": "0x11433a",
+      "target": "0x1d080c"
+    },
+    {
+      "at": "0x114346",
+      "target": "0xfee84"
+    },
+    {
+      "at": "0x114354",
+      "target": "0xfdfa4"
+    },
+    {
+      "at": "0x114358",
+      "target": "0x1d20b8"
+    },
+    {
+      "at": "0x11435e",
+      "target": "0x1d4012"
+    },
+    {
+      "at": "0x114366",
+      "target": "0xfcbd0"
+    },
+    {
+      "at": "0x11436c",
+      "target": "0x1cce1e"
+    },
+    {
+      "at": "0x114374",
+      "target": "0x1c8c16"
+    },
+    {
+      "at": "0x114382",
+      "target": "0x1cc858"
+    },
+    {
+      "at": "0x1143a2",
+      "target": "0x807b0"
+    },
+    {
+      "at": "0x1143aa",
+      "target": "0x1cfe74"
+    },
+    {
+      "at": "0x1143ae",
+      "target": "0xfeea4"
+    },
+    {
+      "at": "0x10c350",
+      "target": "0x1d1a6e"
+    },
+    {
+      "at": "0x10c356",
+      "target": "0x810b0"
+    },
+    {
+      "at": "0x10c380",
+      "target": "0xfcbd0"
+    },
+    {
+      "at": "0x10c39c",
+      "target": "0x1c8afe"
+    },
+    {
+      "at": "0x10c3a2",
+      "target": "0x1c9fec"
+    },
+    {
+      "at": "0x10c3a8",
+      "target": "0x1ca13a"
+    },
+    {
+      "at": "0x133c82",
+      "target": "0x1cd842"
+    },
+    {
+      "at": "0x133c8a",
+      "target": "0x1ce9b0"
+    },
+    {
+      "at": "0x133caa",
+      "target": "0x12643c"
+    },
+    {
+      "at": "0x133ccc",
+      "target": "0x1cc83e"
+    },
+    {
+      "at": "0x133cd2",
+      "target": "0x1c9c1c"
+    },
+    {
+      "at": "0x133cd8",
+      "target": "0x1c9042"
+    },
+    {
+      "at": "0x133cde",
+      "target": "0x1c9c24"
+    },
+    {
+      "at": "0x133cea",
+      "target": "0x1cb2c4"
+    },
+    {
+      "at": "0x133cee",
+      "target": "0x1cc0d4"
+    },
+    {
+      "at": "0x12c264",
+      "target": "0x15a9cc"
+    },
+    {
+      "at": "0x15aae2",
+      "target": "0x15ae0c"
+    },
+    {
+      "at": "0x15aaec",
+      "target": "0x1ca840"
+    },
+    {
+      "at": "0x111980",
+      "target": "0x1a2160"
+    },
+    {
+      "at": "0x111994",
+      "target": "0x1c9bf0"
+    },
+    {
+      "at": "0x1119a0",
+      "target": "0x19470"
+    },
+    {
+      "at": "0xff07e",
+      "target": "0x1d191e"
+    },
+    {
+      "at": "0xff088",
+      "target": "0x1cec8e"
+    },
+    {
+      "at": "0xff094",
+      "target": "0x1cd7e8"
+    },
+    {
+      "at": "0xff09c",
+      "target": "0x1ca77c"
+    },
+    {
+      "at": "0xff0a4",
+      "target": "0x1ca77c"
+    },
+    {
+      "at": "0xff15a",
+      "target": "0x1cdf64"
+    },
+    {
+      "at": "0x10eabe",
+      "target": "0x1d191e"
+    },
+    {
+      "at": "0x10eb4a",
+      "target": "0xfdbf2"
+    },
+    {
+      "at": "0x10ebb0",
+      "target": "0x1d26d8"
+    },
+    {
+      "at": "0x10ebb8",
+      "target": "0x1d26d8"
+    },
+    {
+      "at": "0x10ec12",
+      "target": "0xfdbf2"
+    },
+    {
+      "at": "0x10ecb2",
+      "target": "0x810b0"
+    },
+    {
+      "at": "0x10ecb6",
+      "target": "0x1ca7be"
+    },
+    {
+      "at": "0x10ecca",
+      "target": "0xdffa8"
+    },
+    {
+      "at": "0x10ed8c",
+      "target": "0x7d4e8"
+    },
+    {
+      "at": "0x10edbe",
+      "target": "0x1d02ca"
+    },
+    {
+      "at": "0x10edfe",
+      "target": "0x10d36c"
+    },
+    {
+      "at": "0x10ee04",
+      "target": "0x1c9c66"
+    },
+    {
+      "at": "0x1044c4",
+      "target": "0x1c9ee4"
+    },
+    {
+      "at": "0xfdace",
+      "target": "0x1c98ea"
+    }
+  ],
+  "words": [
+    {
+      "label": "bt_backend_class_literal",
+      "at": "0x110f60",
+      "value": "0x238b14"
+    },
+    {
+      "label": "bt_instance_literal",
+      "at": "0x110f68",
+      "value": "0x20074840"
+    },
+    {
+      "label": "lp_instance_literal",
+      "at": "0x110ae0",
+      "value": "0x200744f0"
+    },
+    {
+      "label": "lp_class_literal",
+      "at": "0x110ae8",
+      "value": "0x23752c"
+    },
+    {
+      "label": "backend_owner_literal",
+      "at": "0x1105b4",
+      "value": "0x201169f8"
+    },
+    {
+      "label": "backend_registered_callback_literal",
+      "at": "0x111180",
+      "value": "0x10ac21"
+    },
+    {
+      "label": "controller_map_literal",
+      "at": "0x10abf0",
+      "value": "0x2000b5d0"
+    },
+    {
+      "label": "bt_queue_callback_literal",
+      "at": "0x10abbc",
+      "value": "0x10abfd"
+    },
+    {
+      "label": "lp_queue_callback_literal",
+      "at": "0x10c35c",
+      "value": "0x10c361"
+    },
+    {
+      "label": "lp_backend_class_literal",
+      "at": "0x110adc",
+      "value": "0x238c3c"
+    },
+    {
+      "label": "sequence_singleton_literal",
+      "at": "0x10c3f4",
+      "value": "0x20076388"
+    },
+    {
+      "label": "lrs_component_literal",
+      "at": "0x10c3f0",
+      "value": "0x6c72734d"
+    },
+    {
+      "label": "sequence_f8_slot",
+      "at": "0x23c290",
+      "value": "0x133c79"
+    },
+    {
+      "label": "idle_state_literal",
+      "at": "0x133cf4",
+      "value": "0x69646c65"
+    },
+    {
+      "label": "sequence_zero_token_sentinel",
+      "at": "0x133cf8",
+      "value": "0xe00002c5"
+    },
+    {
+      "label": "metrics_class_literal",
+      "at": "0x111cc0",
+      "value": "0x237580"
+    },
+    {
+      "label": "st_manager_class_literal",
+      "at": "0x1d51a8",
+      "value": "0x238f0c"
+    },
+    {
+      "label": "st_manager_owner_literal",
+      "at": "0x1d51ac",
+      "value": "0x201169f8"
+    },
+    {
+      "label": "st_callback_literal",
+      "at": "0x10ecf8",
+      "value": "0x10ed01"
+    },
+    {
+      "label": "st_callback_a2dp_api_literal",
+      "at": "0x10ee40",
+      "value": "0x789f5"
+    },
+    {
+      "label": "st_callback_hfp_api_literal",
+      "at": "0x10ee44",
+      "value": "0x7d4ed"
+    },
+    {
+      "label": "st5_mapping_literal",
+      "at": "0x10ee5c",
+      "value": "0x238f70"
+    },
+    {
+      "label": "app_receiver_owner_literal",
+      "at": "0x10ee64",
+      "value": "0x2000bea8"
+    },
+    {
+      "label": "a2dp_eligibility_slot",
+      "at": "0x237d7c",
+      "value": "0x1040c5"
+    },
+    {
+      "label": "a2dp_type_slot",
+      "at": "0x237d80",
+      "value": "0x103ae1"
+    },
+    {
+      "label": "hfp_eligibility_slot",
+      "at": "0x2380a0",
+      "value": "0x1040c5"
+    },
+    {
+      "label": "hfp_type_slot",
+      "at": "0x2380a4",
+      "value": "0x104e25"
+    },
+    {
+      "label": "bt_ctor_descriptor_literal",
+      "at": "0xfdb88",
+      "value": "0x23940c"
+    },
+    {
+      "label": "bt_ctor_listener_literal",
+      "at": "0xfdb90",
+      "value": "0x2372ec"
+    },
+    {
+      "label": "lp_descriptor_literal",
+      "at": "0x110ae4",
+      "value": "0x23975c"
+    },
+    {
+      "label": "bt_action20_callback_literal",
+      "at": "0x113914",
+      "value": "0xfdc6f"
+    }
+  ],
+  "instruction_anchors": [
+    {
+      "at": "0x11094e",
+      "bytes": "1395",
+      "mnemonic": "str",
+      "operands": "r5, [sp, #0x4c]"
+    },
+    {
+      "at": "0x110e70",
+      "bytes": "cde90260",
+      "mnemonic": "strd",
+      "operands": "r6, r0, [sp, #8]"
+    },
+    {
+      "at": "0xfdb50",
+      "bytes": "e065",
+      "mnemonic": "str",
+      "operands": "r0, [r4, #0x5c]"
+    },
+    {
+      "at": "0x10ab90",
+      "bytes": "91f83000",
+      "mnemonic": "ldrb.w",
+      "operands": "r0, [r1, #0x30]"
+    },
+    {
+      "at": "0x10aba4",
+      "bytes": "8df80600",
+      "mnemonic": "strb.w",
+      "operands": "r0, [sp, #6]"
+    },
+    {
+      "at": "0x10ac44",
+      "bytes": "1db1",
+      "mnemonic": "cbz",
+      "operands": "r5, #0x10ac4e"
+    },
+    {
+      "at": "0x10ac48",
+      "bytes": "4ff48470",
+      "mnemonic": "mov.w",
+      "operands": "r0, #0x108"
+    },
+    {
+      "at": "0x10ac50",
+      "bytes": "40f20710",
+      "mnemonic": "movw",
+      "operands": "r0, #0x107"
+    },
+    {
+      "at": "0xfd8a0",
+      "bytes": "b5f87810",
+      "mnemonic": "ldrh.w",
+      "operands": "r1, [r5, #0x78]"
+    },
+    {
+      "at": "0xfd8a4",
+      "bytes": "8842",
+      "mnemonic": "cmp",
+      "operands": "r0, r1"
+    },
+    {
+      "at": "0xfd8b8",
+      "bytes": "e007",
+      "mnemonic": "lsls",
+      "operands": "r0, r4, #0x1f"
+    },
+    {
+      "at": "0xfd8c0",
+      "bytes": "0620",
+      "mnemonic": "movne",
+      "operands": "r0, #6"
+    },
+    {
+      "at": "0x113810",
+      "bytes": "e06a",
+      "mnemonic": "ldr",
+      "operands": "r0, [r4, #0x2c]"
+    },
+    {
+      "at": "0x113890",
+      "bytes": "e06d",
+      "mnemonic": "ldr",
+      "operands": "r0, [r4, #0x5c]"
+    },
+    {
+      "at": "0x1136c0",
+      "bytes": "94f83020",
+      "mnemonic": "ldrb.w",
+      "operands": "r2, [r4, #0x30]"
+    },
+    {
+      "at": "0x11387c",
+      "bytes": "254a",
+      "mnemonic": "ldr",
+      "operands": "r2, [pc, #0x94]"
+    },
+    {
+      "at": "0x11432c",
+      "bytes": "0128",
+      "mnemonic": "cmp",
+      "operands": "r0, #1"
+    },
+    {
+      "at": "0x10c372",
+      "bytes": "d1f8f830",
+      "mnemonic": "ldr.w",
+      "operands": "r3, [r1, #0xf8]"
+    },
+    {
+      "at": "0x133c96",
+      "bytes": "002a",
+      "mnemonic": "cmp",
+      "operands": "r2, #0"
+    },
+    {
+      "at": "0x133cb2",
+      "bytes": "ca22",
+      "mnemonic": "movs",
+      "operands": "r2, #0xca"
+    },
+    {
+      "at": "0x133cba",
+      "bytes": "0091",
+      "mnemonic": "str",
+      "operands": "r1, [sp]"
+    },
+    {
+      "at": "0xff094",
+      "bytes": "cef0a8fb",
+      "mnemonic": "bl",
+      "operands": "#0x1cd7e8"
+    },
+    {
+      "at": "0xff09a",
+      "bytes": "5ed0",
+      "mnemonic": "beq",
+      "operands": "#0xff15a"
+    },
+    {
+      "at": "0xff0ac",
+      "bytes": "7068",
+      "mnemonic": "ldr",
+      "operands": "r0, [r6, #4]"
+    },
+    {
+      "at": "0x10ed7e",
+      "bytes": "0121",
+      "mnemonic": "movs",
+      "operands": "r1, #1"
+    },
+    {
+      "at": "0x10ed82",
+      "bytes": "b047",
+      "mnemonic": "blx",
+      "operands": "r6"
+    },
+    {
+      "at": "0x10edec",
+      "bytes": "6868",
+      "mnemonic": "ldr",
+      "operands": "r0, [r5, #4]"
+    },
+    {
+      "at": "0x10edf8",
+      "bytes": "8847",
+      "mnemonic": "blx",
+      "operands": "r1"
+    }
+  ]
+}
