@@ -11,10 +11,13 @@ and policy message `0x10c` also have separate internal namespaces. The reviewed
 firmware paths establish no direct AACP encoding for them. See the
 [firmware-to-Android namespace contract](airpods-pro3-9b47/evidence/audio-service-periodic-20261212/implementation-contract/FINDINGS.md).
 
-The later [correction-notification queue](airpods-pro3-9b47/audio-reset-pll-notifications.md#3-correction-notifications-have-an-outgoing-path-with-a-credit-gate)
-uses internal kind3, selector5 and a local outgoing header `37 1d 03`. Its replay
-stops before the lower transport executes. Neither selector5 nor `0x1d37` is an
-established AACP opcode; no entry is added to the opcode table on this evidence.
+The later [correction-notification transport](airpods-pro3-9b47/audio-channel-credit-and-pll-disable.md)
+uses internal kind3/selector5 and maps client0x6d to channel6. Its installed
+adapter translates local header `37 1d 03` into descriptor `03 13 22` and queues
+logical bytes `06 05` plus a copied 16-byte payload. Final wire framing and
+destination remain unresolved. Neither selector5, channel6 nor `0x1d37` is an
+established AACP opcode; no entry is added to the opcode table. The status-independent
+completion-credit callback also establishes no host application ACK command.
 
 ## Outer packet types
 

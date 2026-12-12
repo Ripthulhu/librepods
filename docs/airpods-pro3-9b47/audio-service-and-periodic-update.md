@@ -15,6 +15,9 @@ advances three boundaries recorded here: generic LRS reset now completes its
 `lrs0` child transition and reaches `audp` disable; ordinary periodic correction
 runs the actual PLL encoder; and the notification queue reaches a credit-gated
 outgoing entry. This chapter's original receipts remain unchanged.
+The subsequent [channel, credit and PLL-disable pass](audio-channel-credit-and-pll-disable.md)
+executes the outgoing service into channel6, traces status-independent credit
+rearm and binds `audp` to the actual PLL before the next `pmgr` transition.
 
 ## 1. The LP resource uses the same LRS object as the tracker
 

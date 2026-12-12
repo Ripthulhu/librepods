@@ -1,0 +1,24 @@
+{
+  "result": "PASS",
+  "source_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "bounded_regions": 89,
+  "bounded_region_bytes": 1744,
+  "words": 66,
+  "instruction_anchors": 57,
+  "direct_branches": 125,
+  "executed_firmware_addresses_covered": 412,
+  "selected_routes": {
+    "service": "0x200cbfb0",
+    "client": "0x6d",
+    "channel": 6,
+    "lower_completion": "0x36a94",
+    "installed_completion": "0xf017c",
+    "registered_credit_callback": "0x142958",
+    "credit_rearm": "0x1429ac",
+    "next_boundary": "0x36b7c"
+  },
+  "proof_sha256": "d22a8afa00fb9dbfe052a7171b64c00a2927ca1b2229bca564c61e521f394a74",
+  "limits": [
+    "Three finite ordinary channel6/selector5 controls. Original registration, selected connection fields, lower completion dispatch, callback lookup and boolean rearm execute under explicit compatible bindings and controlled runtime interfaces. Carrier event production, radio delivery, host ACK semantics and post-completion flush remain unresolved."
+  ]
+}

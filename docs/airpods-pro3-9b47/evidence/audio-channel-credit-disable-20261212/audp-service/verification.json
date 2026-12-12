@@ -1,0 +1,43 @@
+{
+  "result": "PASS",
+  "source_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "bounded_regions": 24,
+  "bounded_region_bytes": 494,
+  "words": 15,
+  "instruction_anchors": 47,
+  "direct_branches": 26,
+  "pinned_baseline_files": 14,
+  "proof_sha256": "c5454ce8329500df45627e1faa784066214005d7a496b5becdcd58e33944fd2a",
+  "audp_object": "0x2007ec10",
+  "audp_service_field": "0x28",
+  "source_PLL_object": "0x2001126c",
+  "installed_PLL_vtable": "0x242158",
+  "source_PLL_guard": "0x20011260",
+  "source_PLL_bus": "0x2000e798",
+  "source_reference_scalar": 40000000,
+  "binding_chain": [
+    "0x1d5834 -> 0x1da71c -> 0x2001126c",
+    "0x1d56b6 -> sp+0x98",
+    "0x1d6fa6/0x1d6fa8 -> audp+0x28"
+  ],
+  "ordinary_disable": {
+    "native_caller": "0x1388d8",
+    "argument_helper": "0x1d1346",
+    "generic_wrapper": "0x1670ac",
+    "installed_slot_30": "0x166ea8",
+    "complete_body": [
+      "movs r0, #0",
+      "bx lr"
+    ],
+    "generic_software_enabled_byte": "0x11",
+    "installed_separate_PLL_reset_slot_34": "0x161f08",
+    "reset_or_register_operation_in_slot_30": false
+  },
+  "audp_generic_resource_delegate_slot_84": "0x15bf18",
+  "next_boundary": {
+    "resource": "pmgr",
+    "native_slot_88": "0x12d304",
+    "body_executed": false,
+    "return_supplied": false
+  }
+}

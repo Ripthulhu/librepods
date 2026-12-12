@@ -1,0 +1,670 @@
+{
+  "image": {
+    "name": "rkof.bin",
+    "bytes": 2546848,
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+  },
+  "regions": [
+    {
+      "label": "boot_PLL_wrapper_and_constructor",
+      "kind": "code",
+      "start": "0x62d6",
+      "end_exclusive": "0x6310",
+      "sha256": "1e7310ae188f6d8c26e6f3c3aff11f5203a0860aa9339ee0f642cca30a41dda1"
+    },
+    {
+      "label": "PLL_constructor",
+      "kind": "code",
+      "start": "0x166a6c",
+      "end_exclusive": "0x166a8a",
+      "sha256": "90e8aa4ce77b4d7a135c865e1673d5737191b77a9489b86b457335f371c6b5ff"
+    },
+    {
+      "label": "PLL_constructor_literals",
+      "kind": "data",
+      "start": "0x166a8c",
+      "end_exclusive": "0x166a94",
+      "sha256": "e1505e48d7dd007b7b88981c8248456ba0782e273588e4c0001079b419b63de0"
+    },
+    {
+      "label": "generic_constructor_guard_and_flags",
+      "kind": "code",
+      "start": "0x166fa4",
+      "end_exclusive": "0x166fce",
+      "sha256": "7d6b7b24a7e19d7441b36a97b0481b7fd411440560e5bc1b3758d20a5ecda083"
+    },
+    {
+      "label": "constructor_zero_arguments",
+      "kind": "code",
+      "start": "0x1ce1e4",
+      "end_exclusive": "0x1ce1ee",
+      "sha256": "07fe77e1225c7b1af99e6603a5e65f83a2f78b89126153f8ef95121a302f1671"
+    },
+    {
+      "label": "installed_vtable_header_adjust",
+      "kind": "code",
+      "start": "0x1d3d9c",
+      "end_exclusive": "0x1d3da2",
+      "sha256": "45959301a6865b60744b4d8a4f51e5faa9238481572e151db204f22cb8e43384"
+    },
+    {
+      "label": "boot_load_PLL_saved_pointer",
+      "kind": "code",
+      "start": "0x1d56b2",
+      "end_exclusive": "0x1d56bc",
+      "sha256": "e39b40de9c18dad3228ac40e44b9079856eb9898780e679f082c0ded0aabdd2d"
+    },
+    {
+      "label": "boot_PLL_pointer_literal",
+      "kind": "data",
+      "start": "0x1d5834",
+      "end_exclusive": "0x1d5838",
+      "sha256": "9a06c1d00ab379e99906820dec60cb89a73627b84b8684f689a061fab817954e"
+    },
+    {
+      "label": "boot_PLL_register_bus_pointer",
+      "kind": "data",
+      "start": "0x1da650",
+      "end_exclusive": "0x1da654",
+      "sha256": "1672445d5a8c56e8dfbdd17d8311c92a5a9bd6f11495005602440a33da58f09a"
+    },
+    {
+      "label": "boot_PLL_pointer",
+      "kind": "data",
+      "start": "0x1da71c",
+      "end_exclusive": "0x1da720",
+      "sha256": "f9737ec357aa0636a9df0b4581454b3548833fc749af3b160c7282fe14f7ea08"
+    },
+    {
+      "label": "audp_constructor_and_PLL_binding",
+      "kind": "code",
+      "start": "0x1d6f80",
+      "end_exclusive": "0x1d6faa",
+      "sha256": "31b55af9adc63a4590cbb6a0f2aadc4430d0ef38efed24c0081d4c55fceb029f"
+    },
+    {
+      "label": "audp_boot_runn_pwrd",
+      "kind": "data",
+      "start": "0x1d71b8",
+      "end_exclusive": "0x1d71c0",
+      "sha256": "b3a85aca8f6e94080c64323e0fa709d99d19e2079f7081c8e9182e0aec68237a"
+    },
+    {
+      "label": "audp_boot_vtable_and_object",
+      "kind": "data",
+      "start": "0x1d71d0",
+      "end_exclusive": "0x1d71d8",
+      "sha256": "828bf3267afe0b7161036d0cb208bed16285224a135bed4dc20c120bdbc0e82a"
+    },
+    {
+      "label": "audp_disable_and_native_return",
+      "kind": "code",
+      "start": "0x1388d4",
+      "end_exclusive": "0x138918",
+      "sha256": "3258fd0a2a3773abc17dd0f9d2a01325f3828a08eb10f739fa9e9c6b5e3af21e"
+    },
+    {
+      "label": "audp_generic_resource_delegate",
+      "kind": "code",
+      "start": "0x13893e",
+      "end_exclusive": "0x138958",
+      "sha256": "34cf68138e58732b89fff5c896c0c7b5523610760fd7155decf665a2f4f97f07"
+    },
+    {
+      "label": "audp_vtable_and_requester_load",
+      "kind": "code",
+      "start": "0x1d1cc6",
+      "end_exclusive": "0x1d1cce",
+      "sha256": "0641cfb5c73eb34c1cffdecd078092be47a4d82a6faa2501ae2aee8f552a5b0f"
+    },
+    {
+      "label": "disable_argument_adapter",
+      "kind": "code",
+      "start": "0x1d1346",
+      "end_exclusive": "0x1d134c",
+      "sha256": "ef250e3f0391a247d1b1dbbae39fdc0e94f5b45df5f167f0800731b805a85bc9"
+    },
+    {
+      "label": "generic_disable_wrapper",
+      "kind": "code",
+      "start": "0x1670ac",
+      "end_exclusive": "0x1670f6",
+      "sha256": "572dc9e90820c005995998e78990a7fff68b387f073cef637fc96585cff67f50"
+    },
+    {
+      "label": "installed_PLL_enable_disable_noop",
+      "kind": "code",
+      "start": "0x166ea8",
+      "end_exclusive": "0x166eac",
+      "sha256": "a7ddd513d149ea16fdd4db3f82267f83087aeaddd06b5dde5468adb704205fc4"
+    },
+    {
+      "label": "PLL_vtable_enable_disable_and_reset",
+      "kind": "data",
+      "start": "0x242188",
+      "end_exclusive": "0x242190",
+      "sha256": "b19c97267bcd69196e6e2047563fe656bc1deb145202f52f7cf93f87c58c83e9"
+    },
+    {
+      "label": "audp_generic_and_native_slots",
+      "kind": "data",
+      "start": "0x23dc98",
+      "end_exclusive": "0x23dca0",
+      "sha256": "eca64185731f0824beae0bf48471ea74e0f7434f0a063fdb0f8656b1a5cb4b33"
+    },
+    {
+      "label": "pmgr_generic_and_native_slots",
+      "kind": "data",
+      "start": "0x23db30",
+      "end_exclusive": "0x23db38",
+      "sha256": "ea1b8870a6214817a7e888e949770c92253ecd9cff0bb9cc8eac1383e91b9a21"
+    },
+    {
+      "label": "resource_native_dispatch_slot88",
+      "kind": "code",
+      "start": "0x15bdd0",
+      "end_exclusive": "0x15be00",
+      "sha256": "7dc734f95bf3ee4c46cea2940dbd367ca57edac5fc2a8d63b406a6ecf5addea1"
+    },
+    {
+      "label": "next_pmgr_native_entry_unexecuted",
+      "kind": "code",
+      "start": "0x12d304",
+      "end_exclusive": "0x12d306",
+      "sha256": "a78826e774b92f92c0c6f1d5ec14fc739b3a9f06cb22a74549700afa5fc597e4"
+    }
+  ],
+  "words": [
+    {
+      "label": "PLL_constructor_literals_0x166a8c",
+      "at": "0x166a8c",
+      "value": "0x61706c6c"
+    },
+    {
+      "label": "PLL_constructor_literals_0x166a90",
+      "at": "0x166a90",
+      "value": "0x242150"
+    },
+    {
+      "label": "boot_PLL_pointer_literal_0x1d5834",
+      "at": "0x1d5834",
+      "value": "0x1da71c"
+    },
+    {
+      "label": "boot_PLL_register_bus_pointer_0x1da650",
+      "at": "0x1da650",
+      "value": "0x2000e798"
+    },
+    {
+      "label": "boot_PLL_pointer_0x1da71c",
+      "at": "0x1da71c",
+      "value": "0x2001126c"
+    },
+    {
+      "label": "audp_boot_runn_pwrd_0x1d71b8",
+      "at": "0x1d71b8",
+      "value": "0x72756e6e"
+    },
+    {
+      "label": "audp_boot_runn_pwrd_0x1d71bc",
+      "at": "0x1d71bc",
+      "value": "0x70777264"
+    },
+    {
+      "label": "audp_boot_vtable_and_object_0x1d71d0",
+      "at": "0x1d71d0",
+      "value": "0x23dc0c"
+    },
+    {
+      "label": "audp_boot_vtable_and_object_0x1d71d4",
+      "at": "0x1d71d4",
+      "value": "0x2007ec10"
+    },
+    {
+      "label": "PLL_vtable_enable_disable_and_reset_0x242188",
+      "at": "0x242188",
+      "value": "0x166ea9"
+    },
+    {
+      "label": "PLL_vtable_enable_disable_and_reset_0x24218c",
+      "at": "0x24218c",
+      "value": "0x161f09"
+    },
+    {
+      "label": "audp_generic_and_native_slots_0x23dc98",
+      "at": "0x23dc98",
+      "value": "0x15bf19"
+    },
+    {
+      "label": "audp_generic_and_native_slots_0x23dc9c",
+      "at": "0x23dc9c",
+      "value": "0x138801"
+    },
+    {
+      "label": "pmgr_generic_and_native_slots_0x23db30",
+      "at": "0x23db30",
+      "value": "0x15bf19"
+    },
+    {
+      "label": "pmgr_generic_and_native_slots_0x23db34",
+      "at": "0x23db34",
+      "value": "0x12d305"
+    }
+  ],
+  "instruction_anchors": [
+    {
+      "at": "0x62da",
+      "bytes": "41f26025",
+      "mnemonic": "movw",
+      "operands": "r5, #0x1260"
+    },
+    {
+      "at": "0x62e2",
+      "bytes": "c2f20105",
+      "mnemonic": "movt",
+      "operands": "r5, #0x2001"
+    },
+    {
+      "at": "0x62e6",
+      "bytes": "0468",
+      "mnemonic": "ldr",
+      "operands": "r4, [r0]"
+    },
+    {
+      "at": "0x62f6",
+      "bytes": "45f60026",
+      "mnemonic": "movw",
+      "operands": "r6, #0x5a00"
+    },
+    {
+      "at": "0x62fe",
+      "bytes": "c0f26226",
+      "mnemonic": "movt",
+      "operands": "r6, #0x262"
+    },
+    {
+      "at": "0x6302",
+      "bytes": "05f10c00",
+      "mnemonic": "add.w",
+      "operands": "r0, r5, #0xc"
+    },
+    {
+      "at": "0x6306",
+      "bytes": "2a46",
+      "mnemonic": "mov",
+      "operands": "r2, r5"
+    },
+    {
+      "at": "0x6308",
+      "bytes": "2346",
+      "mnemonic": "mov",
+      "operands": "r3, r4"
+    },
+    {
+      "at": "0x630a",
+      "bytes": "0096",
+      "mnemonic": "str",
+      "operands": "r6, [sp]"
+    },
+    {
+      "at": "0x630c",
+      "bytes": "60f1aefb",
+      "mnemonic": "bl",
+      "operands": "#0x166a6c"
+    },
+    {
+      "at": "0x166a74",
+      "bytes": "054a",
+      "mnemonic": "ldr",
+      "operands": "r2, [pc, #0x14]"
+    },
+    {
+      "at": "0x166a76",
+      "bytes": "67f0b5fb",
+      "mnemonic": "bl",
+      "operands": "#0x1ce1e4"
+    },
+    {
+      "at": "0x166a7a",
+      "bytes": "b968",
+      "mnemonic": "ldr",
+      "operands": "r1, [r7, #8]"
+    },
+    {
+      "at": "0x166a7c",
+      "bytes": "c463",
+      "mnemonic": "str",
+      "operands": "r4, [r0, #0x3c]"
+    },
+    {
+      "at": "0x166a82",
+      "bytes": "0162",
+      "mnemonic": "str",
+      "operands": "r1, [r0, #0x20]"
+    },
+    {
+      "at": "0x166a84",
+      "bytes": "0249",
+      "mnemonic": "ldr",
+      "operands": "r1, [pc, #8]"
+    },
+    {
+      "at": "0x166a86",
+      "bytes": "6df089b9",
+      "mnemonic": "b.w",
+      "operands": "#0x1d3d9c"
+    },
+    {
+      "at": "0x166fa8",
+      "bytes": "c361",
+      "mnemonic": "str",
+      "operands": "r3, [r0, #0x1c]"
+    },
+    {
+      "at": "0x166fb4",
+      "bytes": "2582",
+      "mnemonic": "strh",
+      "operands": "r5, [r4, #0x10]"
+    },
+    {
+      "at": "0x1d3d9c",
+      "bytes": "0831",
+      "mnemonic": "adds",
+      "operands": "r1, #8"
+    },
+    {
+      "at": "0x1d3d9e",
+      "bytes": "0160",
+      "mnemonic": "str",
+      "operands": "r1, [r0]"
+    },
+    {
+      "at": "0x1d56b2",
+      "bytes": "6048",
+      "mnemonic": "ldr",
+      "operands": "r0, [pc, #0x180]"
+    },
+    {
+      "at": "0x1d56b4",
+      "bytes": "0068",
+      "mnemonic": "ldr",
+      "operands": "r0, [r0]"
+    },
+    {
+      "at": "0x1d56b6",
+      "bytes": "2690",
+      "mnemonic": "str",
+      "operands": "r0, [sp, #0x98]"
+    },
+    {
+      "at": "0x1d6f82",
+      "bytes": "944c",
+      "mnemonic": "ldr",
+      "operands": "r4, [pc, #0x250]"
+    },
+    {
+      "at": "0x1d6f8c",
+      "bytes": "00f10805",
+      "mnemonic": "add.w",
+      "operands": "r5, r0, #8"
+    },
+    {
+      "at": "0x1d6fa6",
+      "bytes": "2698",
+      "mnemonic": "ldr",
+      "operands": "r0, [sp, #0x98]"
+    },
+    {
+      "at": "0x1d6fa8",
+      "bytes": "a062",
+      "mnemonic": "str",
+      "operands": "r0, [r4, #0x28]"
+    },
+    {
+      "at": "0x1388d4",
+      "bytes": "daf82800",
+      "mnemonic": "ldr.w",
+      "operands": "r0, [sl, #0x28]"
+    },
+    {
+      "at": "0x1388d8",
+      "bytes": "98f035fd",
+      "mnemonic": "bl",
+      "operands": "#0x1d1346"
+    },
+    {
+      "at": "0x1d1346",
+      "bytes": "0021",
+      "mnemonic": "movs",
+      "operands": "r1, #0"
+    },
+    {
+      "at": "0x1d1348",
+      "bytes": "95f7b0be",
+      "mnemonic": "b.w",
+      "operands": "#0x1670ac"
+    },
+    {
+      "at": "0x1670be",
+      "bytes": "e969",
+      "mnemonic": "ldr",
+      "operands": "r1, [r5, #0x1c]"
+    },
+    {
+      "at": "0x1670c0",
+      "bytes": "07f8110c",
+      "mnemonic": "strb",
+      "operands": "r0, [r7, #-0x11]"
+    },
+    {
+      "at": "0x1670d2",
+      "bytes": "036b",
+      "mnemonic": "ldr",
+      "operands": "r3, [r0, #0x30]"
+    },
+    {
+      "at": "0x1670d6",
+      "bytes": "9847",
+      "mnemonic": "blx",
+      "operands": "r3"
+    },
+    {
+      "at": "0x1670da",
+      "bytes": "20b9",
+      "mnemonic": "cbnz",
+      "operands": "r0, #0x1670e6"
+    },
+    {
+      "at": "0x1670dc",
+      "bytes": "17f8110c",
+      "mnemonic": "ldrb",
+      "operands": "r0, [r7, #-0x11]"
+    },
+    {
+      "at": "0x1670e4",
+      "bytes": "6c74",
+      "mnemonic": "strbne",
+      "operands": "r4, [r5, #0x11]"
+    },
+    {
+      "at": "0x166ea8",
+      "bytes": "0020",
+      "mnemonic": "movs",
+      "operands": "r0, #0"
+    },
+    {
+      "at": "0x166eaa",
+      "bytes": "7047",
+      "mnemonic": "bx",
+      "operands": "lr"
+    },
+    {
+      "at": "0x1388fe",
+      "bytes": "dde90256",
+      "mnemonic": "ldrd",
+      "operands": "r5, r6, [sp, #8]"
+    },
+    {
+      "at": "0x138912",
+      "bytes": "dde90045",
+      "mnemonic": "ldrd",
+      "operands": "r4, r5, [sp]"
+    },
+    {
+      "at": "0x138946",
+      "bytes": "d0f88460",
+      "mnemonic": "ldr.w",
+      "operands": "r6, [r0, #0x84]"
+    },
+    {
+      "at": "0x13894c",
+      "bytes": "b047",
+      "mnemonic": "blx",
+      "operands": "r6"
+    },
+    {
+      "at": "0x15bdf6",
+      "bytes": "d0f88840",
+      "mnemonic": "ldr.w",
+      "operands": "r4, [r0, #0x88]"
+    },
+    {
+      "at": "0x15bdfe",
+      "bytes": "a047",
+      "mnemonic": "blx",
+      "operands": "r4"
+    }
+  ],
+  "direct_branches": [
+    {
+      "at": "0x62ea",
+      "target": "0x16442c"
+    },
+    {
+      "at": "0x630c",
+      "target": "0x166a6c"
+    },
+    {
+      "at": "0x166a76",
+      "target": "0x1ce1e4"
+    },
+    {
+      "at": "0x166a86",
+      "target": "0x1d3d9c"
+    },
+    {
+      "at": "0x166fc6",
+      "target": "0x166fca"
+    },
+    {
+      "at": "0x166fc8",
+      "target": "0x166fce"
+    },
+    {
+      "at": "0x1ce1ea",
+      "target": "0x166fa4"
+    },
+    {
+      "at": "0x1d6f98",
+      "target": "0x15c024"
+    },
+    {
+      "at": "0x1388d8",
+      "target": "0x1d1346"
+    },
+    {
+      "at": "0x1388de",
+      "target": "0x138984"
+    },
+    {
+      "at": "0x1388e0",
+      "target": "0x1c93a2"
+    },
+    {
+      "at": "0x1388e4",
+      "target": "0x1cdce0"
+    },
+    {
+      "at": "0x1388ea",
+      "target": "0x1ce458"
+    },
+    {
+      "at": "0x1388f4",
+      "target": "0x1ceaec"
+    },
+    {
+      "at": "0x138902",
+      "target": "0x1b7124"
+    },
+    {
+      "at": "0x138916",
+      "target": "0x13893e"
+    },
+    {
+      "at": "0x13893e",
+      "target": "0x1d1cc6"
+    },
+    {
+      "at": "0x13894e",
+      "target": "0x138958"
+    },
+    {
+      "at": "0x138954",
+      "target": "0x1ca1f4"
+    },
+    {
+      "at": "0x1d1348",
+      "target": "0x1670ac"
+    },
+    {
+      "at": "0x1670c6",
+      "target": "0x168300"
+    },
+    {
+      "at": "0x1670da",
+      "target": "0x1670e6"
+    },
+    {
+      "at": "0x1670e8",
+      "target": "0x16834c"
+    },
+    {
+      "at": "0x15bdd6",
+      "target": "0x15bf64"
+    },
+    {
+      "at": "0x15bdde",
+      "target": "0x1281ac"
+    },
+    {
+      "at": "0x15bde6",
+      "target": "0x15b388"
+    }
+  ],
+  "baseline_files": {
+    "audio-ingress-20261212/clock-subscribers/proof-spec.json": "9964ad33de12ccd0d78d19c504ddaa65ab1b3cdc58eb196af65cc28dea7cf9cb",
+    "audio-ingress-20261212/clock-subscribers/replay_clock_subscribers.py": "01dfc7b0fcd8f978b28d2b6f806aa1844dda49746b7356ce16aacd85e6474fab",
+    "audio-lifecycle-20261211/tracker/proof-spec.json": "aa0457173daac8a892f0de516ea44ce1dd2d76053ad4d50ca9f78821eb2133e1",
+    "audio-lifecycle-20261211/tracker/replay_lifecycle.py": "71262318f94d308959321c45b183e15bcd4ed2b9007e00a3bb46cf10a3aadc6e",
+    "audio-lifecycle-20261211/tracker/replay_routing.py": "1803c84d832acb4d9cb22179029c317a34159426907cd30bcbcef07b73ea49a4",
+    "audio-start-targets-20261212/bt-completion/proof-spec.json": "a67813a0b25235160e44e30d4c965a8453e4b271996e59d36fccf6a4c3eac1d0",
+    "audio-start-targets-20261212/bt-completion/replay_bt_completion.py": "fadc27b49f1bfa43f34d78775dee6e1cb604d93dd1049e5de9d921cc0c9b3a69",
+    "audio-teardown-ordering-20261212/lp-idle-effects/proof-spec.json": "f2cc0873bd65f0ac7d693fc2c072326e6061cdd7164b6093573c80ec0b885b54",
+    "audio-teardown-ordering-20261212/lp-idle-effects/replay_lp_idle.py": "2333b373d30c3312d76fe75a9323489761d852fadabd5dd19c069268f39dd072",
+    "audio-service-periodic-20261212/lp-service/replay_lp_service.py": "d8a998da60dec769373fc5d689ec54c4f2ca59761588f121bacab0fe6860631b",
+    "audio-service-periodic-20261212/lp-service/proof-spec.json": "22d30f2d19254b0befe3e7626083c34ff64b3b34f33209926f4f27f051b3d88b",
+    "audio-reset-pll-notifications-20261212/lrs-reset/proof-spec.json": "010e3b5a824a39d83ea06e19a2f0c5fd6c4696f1537d98f298955e7c509ed6ee",
+    "audio-reset-pll-notifications-20261212/lrs-reset/replay_lrs_reset.py": "55744c0279d01b84616f04573a3f435cb29d6cc01047ffc1f7d5ce13c4b1ceea",
+    "audio-reset-pll-notifications-20261212/pll-preparation/replay-results.json": "fb1b20cff89443e9f5e574daa513f99dc64fb4c6d77f65c5141db5ffdcd77a5a"
+  },
+  "controlled_boundaries": [
+    "Thirteen inherited replay/proof files retain previous subscriber, queue, tracker, component, LRS-disable and LRS-reset fixtures; the fourteenth pin is the published initialized-PLL receipt used solely for explicit arithmetic seed values. No baseline file is edited.",
+    "Source constructor and bootstrap establish PLL RAM0x2001126c, installed vtable0x242158, guard0x20011260, bus0x2000e798 and audp+0x28 binding. Full boot and service registration do not execute. Enabled byte1, saved nominal arithmetic and changed byte1 are compatible explicit seeds, not a reconstruction of current device state.",
+    "Original generic wrapper0x1670ac, installed PLL slot30 body0x166ea8, the enabled-byte store and native audp generic resource continuation execute. Neither a whole-PLL disable return nor a resource return is supplied. The ordinary slot30 implementation itself returns zero without register operations.",
+    "Original guard wrappers execute using the inherited finite guard interface. Its guard-mode status is controlled at0x2e0600 for source PLL guard RAM0x20011260, with enable1 then disable0. No mutex contention, hardware effect or concurrency is emulated.",
+    "Native audp diagnostics0x1388e0->0x1388fe are bypassed, retaining the original r5/r6 stack restore. Logging interface0x1b7124 receives a recorded zero at caller return0x138906. Original r4/r5 restore0x138912 and subsequent generic resource delegate execute; no claim is made about omitted production logging side effects.",
+    "Both connected cases stop at pmgr native operation0x12d304, operation0x6a, before executing its entry instruction; no return is supplied. Its service/hardware dependencies remain unresolved. The entry is counted as a hook observation only.",
+    "The earlier explicit IRQ/register and diagnostic controls still apply to LRS cancellation, disable and reset. Unicorn Cortex-A15 remains only an execution profile for the inherited UDIV helper, not a physical CPU claim.",
+    "The fixtures do not complete the component transition or LP closure, deliver LP0x105, reset PLL saved dividers, exercise PLL reset0x161f08, claim PLL hardware off, drain a completion, or establish live recovery/playback results."
+  ]
+}

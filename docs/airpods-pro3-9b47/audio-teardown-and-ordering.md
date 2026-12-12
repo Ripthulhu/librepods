@@ -13,6 +13,10 @@ package's original boundaries as historical evidence. The subsequent
 executes generic LRS reset and advances the connected graph to `audp` disable;
 it also connects the ordinary periodic path to actual encoding and a copied
 notification's outgoing boundary.
+The later [channel, credit and PLL-disable continuation](audio-channel-credit-and-pll-disable.md)
+resolves that audio-port service to the installed PLL, executes ordinary disable
+and reaches `pmgr` operation0x6a. LP completion and complete graph teardown remain
+open; the ordinary PLL disable preserves saved correction fields.
 
 The new tracker experiment also shows why event order matters: a retained
 completion can affect a newer request under separately ordered local calls,

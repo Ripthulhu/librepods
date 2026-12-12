@@ -4,6 +4,7 @@ This directory contains a compact, redacted reference for the [capture findings]
 
 | File | Purpose |
 |---|---|
+| [12 December channel6, completion credit and PLL disable](audio-channel-credit-disable-20261212/README.md) | Ten fixtures: three installed service/channel controls, three original registration/completion-credit controls and four actual PLL-disable/graph controls. Final carrier destination, delivery and the next `pmgr` transition remain explicit boundaries. |
 | [12 December LRS reset, PLL preparation and notification queue](audio-reset-pll-notifications-20261212/README.md) | Twenty-two fixtures: twelve reset/continuation controls, five actual PLL-preparation controls and five copied-notification/credit controls; source-bound audio-port and outgoing transport limits remain explicit. |
 | [12 December LRS service, periodic update and Android contract](audio-service-periodic-20261212/README.md) | Fifteen firmware fixtures: six lower-service disable controls and nine ordinary PI/history/notification/step controls; separate pinned source audit of current logical closure and MTIC retention/interpretation. |
 | [12 December audio teardown and completion ordering](audio-teardown-ordering-20261212/README.md) | Nineteen fixtures: seven retained-completion/new-update ordering cases, eight ST5 context/notification cases, and four last-LP graph/vote cases. Separately ordered local behavior, actual scanner order, undelivered policy and exclusive lower-service limits are distinguished. |
@@ -27,7 +28,15 @@ This directory contains a compact, redacted reference for the [capture findings]
 | [Implementation-opportunity evidence](implementation-opportunities/README.md) | Gesture mask/ownership and native-dispatch bypass, camera raw-event/XPC boundary, battery charging reasons and temporary DEOC window, plus the historical logical-close receive gap at its pinned app revision. |
 | [Temporary charging evidence](charging-override/README.md) | Apple inner writer and Unix clock, 9B47 DEOC/OBC handlers, actual policy replay retaining the enabled preference, expiry and constructed per-key cancellation; physical charging still untested. |
 
-The latest [LRS reset, PLL preparation and notification reference](../audio-reset-pll-notifications.md)
+The latest [channel, credit and PLL-disable reference](../audio-channel-credit-and-pll-disable.md)
+adds **10 fixtures** with **260 declared regions / 5,322 selected bytes** across
+three packages. It executes the installed adapter into the channel6 queue,
+traces lower completion to status-independent boolean credit rearm, and binds
+`audp` to the actual PLL before the next `pmgr` transition. Restored credit does
+not prove delivery, and ordinary PLL disable does not restore its saved
+correction state. Final transport and complete resource shutdown remain open.
+
+The preceding [LRS reset, PLL preparation and notification reference](../audio-reset-pll-notifications.md)
 adds **22 fixtures** with **445 declared regions / 15,330 selected bytes** across
 three packages. It advances the reset to the next `audp` disable, replaces the
 opaque periodic PLL-preparation reply with actual encoding, and follows a copied

@@ -1,0 +1,829 @@
+{
+  "result": "PASS",
+  "source_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "source_bytes": 2546848,
+  "fixture_count": 3,
+  "unicorn_version": "2.1.4",
+  "dependencies": [
+    {
+      "path": "audio-reset-pll-notifications-20261212/notification-queue/replay_notification_queue.py",
+      "sha256": "754899f76398e67f65e06bcbe3966b1d5182a1d0d6005044b3143ef3b1042c5f"
+    },
+    {
+      "path": "audio-reset-pll-notifications-20261212/notification-queue/replay-results.json",
+      "sha256": "4817d48b92bd54d63a358ec79741b5e909921ba7c8bd8aaa7d821425a06cfb1b"
+    },
+    {
+      "path": "audio-service-periodic-20261212/periodic-update/replay-results.json",
+      "sha256": "226d52e0510ecd9d21091e35c8b518ab6bd890ac86090ddf59f8d9719c744f50"
+    }
+  ],
+  "executed_firmware_address_count": 412,
+  "executed_firmware_address_sha256": "c31c3d0f70872440b90e5959f8d7569164d27db4a2f3f4f4027ee8e1a81f3aee",
+  "controlled_entries": [
+    "0x36b7c",
+    "0x3c614",
+    "0x418ac",
+    "0x41990",
+    "0x6f09c",
+    "0xddb18",
+    "0x12643c",
+    "0x1429d2",
+    "0x142dbe",
+    "0x142e30",
+    "0x159340",
+    "0x1a10dc",
+    "0x1a1334",
+    "0x1a43d0",
+    "0x1a43f6",
+    "0x1bd2c0"
+  ],
+  "cases": [
+    {
+      "case": "zero_status_completion_rearms_credit",
+      "inputs": {
+        "channel": 6,
+        "selector": 5,
+        "status": 0,
+        "length": 16,
+        "payload": "d8470300000000003000000000000000"
+      },
+      "registration": {
+        "entry": "0xddae4",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x0",
+        "calls": [
+          {
+            "operation": "controlled_mutex_acquire",
+            "mutex": "0x200cc030",
+            "depth": 1
+          },
+          {
+            "operation": "controlled_mutex_release",
+            "mutex": "0x200cc030",
+            "depth": 0
+          },
+          {
+            "operation": "controlled_critical_enter",
+            "depth": 1
+          },
+          {
+            "operation": "controlled_channel_queue_allocator",
+            "bytes": 20,
+            "address": "0x201a0000"
+          },
+          {
+            "operation": "controlled_diagnostic_sink",
+            "id": "0x140a809d"
+          },
+          {
+            "operation": "controlled_critical_exit",
+            "depth": 0
+          }
+        ],
+        "after": {
+          "credits": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "registered_client": 109,
+          "registered_channel": 0,
+          "registered_completion_callback": "0x142959",
+          "channel_completion_callback": "0xf017d",
+          "last_completion_channel": 0,
+          "last_completion_selector": 0,
+          "completion_timestamp_low": "0x0",
+          "completion_timestamp_high": "0x0",
+          "buffer_cleanup_observed": false,
+          "record_free_observed": false,
+          "mutex_depth": 0,
+          "critical_depth": 0
+        }
+      },
+      "connection_fields": {
+        "entry": "0xdda58",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x200cbfe8",
+        "calls": [
+          {
+            "operation": "controlled_mutex_acquire",
+            "mutex": "0x200cc030",
+            "depth": 1
+          },
+          {
+            "operation": "controlled_mutex_release",
+            "mutex": "0x200cc030",
+            "depth": 0
+          }
+        ],
+        "after": {
+          "credits": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "registered_client": 109,
+          "registered_channel": 6,
+          "registered_completion_callback": "0x142959",
+          "channel_completion_callback": "0xf017d",
+          "last_completion_channel": 0,
+          "last_completion_selector": 0,
+          "completion_timestamp_low": "0x0",
+          "completion_timestamp_high": "0x0",
+          "buffer_cleanup_observed": false,
+          "record_free_observed": false,
+          "mutex_depth": 0,
+          "critical_depth": 0
+        }
+      },
+      "before": {
+        "credits": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "registered_client": 109,
+        "registered_channel": 6,
+        "registered_completion_callback": "0x142959",
+        "channel_completion_callback": "0xf017d",
+        "last_completion_channel": 0,
+        "last_completion_selector": 0,
+        "completion_timestamp_low": "0x0",
+        "completion_timestamp_high": "0x0",
+        "buffer_cleanup_observed": false,
+        "record_free_observed": false,
+        "mutex_depth": 0,
+        "critical_depth": 0
+      },
+      "completion": {
+        "entry": "0x36a94",
+        "terminal_pc": "0x36b7c",
+        "returned": null,
+        "calls": [
+          {
+            "operation": "controlled_timestamp",
+            "timer": "0x20001d48",
+            "low": "0x12345678",
+            "high": "0x0"
+          },
+          {
+            "operation": "controlled_buffer_cleanup",
+            "buffer": "0x201a0108"
+          },
+          {
+            "operation": "original_installed_completion",
+            "entry": "0xf017c",
+            "channel": 6,
+            "selector": 5,
+            "payload_pointer": "0x20187000",
+            "length": 16,
+            "status": 0,
+            "additional_flag": 0
+          },
+          {
+            "operation": "controlled_mutex_acquire",
+            "mutex": "0x200cc030",
+            "depth": 1
+          },
+          {
+            "operation": "controlled_mutex_release",
+            "mutex": "0x200cc030",
+            "depth": 0
+          },
+          {
+            "operation": "original_registered_credit_callback",
+            "entry": "0x142958",
+            "channel": 6,
+            "selector": 5,
+            "length": 16,
+            "normalized_status": 0
+          },
+          {
+            "operation": "original_credit_rearm",
+            "entry": "0x1429ac",
+            "credit_before": 0
+          },
+          {
+            "operation": "controlled_guard",
+            "mutex": "0x200767d0"
+          },
+          {
+            "operation": "controlled_record_free",
+            "record": "0x201a0100"
+          },
+          {
+            "operation": "flush_schedule_boundary",
+            "entry": "0x36b7c",
+            "delay_argument": 0
+          }
+        ],
+        "after": {
+          "credits": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "registered_client": 109,
+          "registered_channel": 6,
+          "registered_completion_callback": "0x142959",
+          "channel_completion_callback": "0xf017d",
+          "last_completion_channel": 6,
+          "last_completion_selector": 5,
+          "completion_timestamp_low": "0x12345678",
+          "completion_timestamp_high": "0x0",
+          "buffer_cleanup_observed": true,
+          "record_free_observed": true,
+          "mutex_depth": 0,
+          "critical_depth": 0
+        }
+      }
+    },
+    {
+      "case": "nonzero_status_completion_rearms_credit",
+      "inputs": {
+        "channel": 6,
+        "selector": 5,
+        "status": 1,
+        "length": 16,
+        "payload": "d8470300000000003000000000000000"
+      },
+      "registration": {
+        "entry": "0xddae4",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x0",
+        "calls": [
+          {
+            "operation": "controlled_mutex_acquire",
+            "mutex": "0x200cc030",
+            "depth": 1
+          },
+          {
+            "operation": "controlled_mutex_release",
+            "mutex": "0x200cc030",
+            "depth": 0
+          },
+          {
+            "operation": "controlled_critical_enter",
+            "depth": 1
+          },
+          {
+            "operation": "controlled_channel_queue_allocator",
+            "bytes": 20,
+            "address": "0x201a0000"
+          },
+          {
+            "operation": "controlled_diagnostic_sink",
+            "id": "0x140a809d"
+          },
+          {
+            "operation": "controlled_critical_exit",
+            "depth": 0
+          }
+        ],
+        "after": {
+          "credits": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "registered_client": 109,
+          "registered_channel": 0,
+          "registered_completion_callback": "0x142959",
+          "channel_completion_callback": "0xf017d",
+          "last_completion_channel": 0,
+          "last_completion_selector": 0,
+          "completion_timestamp_low": "0x0",
+          "completion_timestamp_high": "0x0",
+          "buffer_cleanup_observed": false,
+          "record_free_observed": false,
+          "mutex_depth": 0,
+          "critical_depth": 0
+        }
+      },
+      "connection_fields": {
+        "entry": "0xdda58",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x200cbfe8",
+        "calls": [
+          {
+            "operation": "controlled_mutex_acquire",
+            "mutex": "0x200cc030",
+            "depth": 1
+          },
+          {
+            "operation": "controlled_mutex_release",
+            "mutex": "0x200cc030",
+            "depth": 0
+          }
+        ],
+        "after": {
+          "credits": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "registered_client": 109,
+          "registered_channel": 6,
+          "registered_completion_callback": "0x142959",
+          "channel_completion_callback": "0xf017d",
+          "last_completion_channel": 0,
+          "last_completion_selector": 0,
+          "completion_timestamp_low": "0x0",
+          "completion_timestamp_high": "0x0",
+          "buffer_cleanup_observed": false,
+          "record_free_observed": false,
+          "mutex_depth": 0,
+          "critical_depth": 0
+        }
+      },
+      "before": {
+        "credits": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "registered_client": 109,
+        "registered_channel": 6,
+        "registered_completion_callback": "0x142959",
+        "channel_completion_callback": "0xf017d",
+        "last_completion_channel": 0,
+        "last_completion_selector": 0,
+        "completion_timestamp_low": "0x0",
+        "completion_timestamp_high": "0x0",
+        "buffer_cleanup_observed": false,
+        "record_free_observed": false,
+        "mutex_depth": 0,
+        "critical_depth": 0
+      },
+      "completion": {
+        "entry": "0x36a94",
+        "terminal_pc": "0x36b7c",
+        "returned": null,
+        "calls": [
+          {
+            "operation": "controlled_diagnostic_sink",
+            "id": "0x250a808c"
+          },
+          {
+            "operation": "controlled_timestamp",
+            "timer": "0x20001d48",
+            "low": "0x12345678",
+            "high": "0x0"
+          },
+          {
+            "operation": "controlled_buffer_cleanup",
+            "buffer": "0x201a0108"
+          },
+          {
+            "operation": "original_installed_completion",
+            "entry": "0xf017c",
+            "channel": 6,
+            "selector": 5,
+            "payload_pointer": "0x20187000",
+            "length": 16,
+            "status": 1,
+            "additional_flag": 0
+          },
+          {
+            "operation": "controlled_mutex_acquire",
+            "mutex": "0x200cc030",
+            "depth": 1
+          },
+          {
+            "operation": "controlled_mutex_release",
+            "mutex": "0x200cc030",
+            "depth": 0
+          },
+          {
+            "operation": "original_registered_credit_callback",
+            "entry": "0x142958",
+            "channel": 6,
+            "selector": 5,
+            "length": 16,
+            "normalized_status": 1
+          },
+          {
+            "operation": "original_credit_rearm",
+            "entry": "0x1429ac",
+            "credit_before": 0
+          },
+          {
+            "operation": "controlled_guard",
+            "mutex": "0x200767d0"
+          },
+          {
+            "operation": "controlled_record_free",
+            "record": "0x201a0100"
+          },
+          {
+            "operation": "flush_schedule_boundary",
+            "entry": "0x36b7c",
+            "delay_argument": 0
+          }
+        ],
+        "after": {
+          "credits": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "registered_client": 109,
+          "registered_channel": 6,
+          "registered_completion_callback": "0x142959",
+          "channel_completion_callback": "0xf017d",
+          "last_completion_channel": 6,
+          "last_completion_selector": 5,
+          "completion_timestamp_low": "0x12345678",
+          "completion_timestamp_high": "0x0",
+          "buffer_cleanup_observed": true,
+          "record_free_observed": true,
+          "mutex_depth": 0,
+          "critical_depth": 0
+        }
+      }
+    },
+    {
+      "case": "already_rearmed_callback_stays_boolean",
+      "inputs": {
+        "channel": 6,
+        "selector": 5,
+        "initial_credit": 1,
+        "direct_callback_invocations": 2,
+        "carrier_completion_lifecycle_replayed": false
+      },
+      "registration": {
+        "entry": "0xddae4",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x0",
+        "calls": [
+          {
+            "operation": "controlled_mutex_acquire",
+            "mutex": "0x200cc030",
+            "depth": 1
+          },
+          {
+            "operation": "controlled_mutex_release",
+            "mutex": "0x200cc030",
+            "depth": 0
+          },
+          {
+            "operation": "controlled_critical_enter",
+            "depth": 1
+          },
+          {
+            "operation": "controlled_channel_queue_allocator",
+            "bytes": 20,
+            "address": "0x201a0000"
+          },
+          {
+            "operation": "controlled_diagnostic_sink",
+            "id": "0x140a809d"
+          },
+          {
+            "operation": "controlled_critical_exit",
+            "depth": 0
+          }
+        ],
+        "after": {
+          "credits": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "registered_client": 109,
+          "registered_channel": 0,
+          "registered_completion_callback": "0x142959",
+          "channel_completion_callback": "0xf017d",
+          "last_completion_channel": 0,
+          "last_completion_selector": 0,
+          "completion_timestamp_low": "0x0",
+          "completion_timestamp_high": "0x0",
+          "buffer_cleanup_observed": false,
+          "record_free_observed": false,
+          "mutex_depth": 0,
+          "critical_depth": 0
+        }
+      },
+      "connection_fields": {
+        "entry": "0xdda58",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x200cbfe8",
+        "calls": [
+          {
+            "operation": "controlled_mutex_acquire",
+            "mutex": "0x200cc030",
+            "depth": 1
+          },
+          {
+            "operation": "controlled_mutex_release",
+            "mutex": "0x200cc030",
+            "depth": 0
+          }
+        ],
+        "after": {
+          "credits": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "registered_client": 109,
+          "registered_channel": 6,
+          "registered_completion_callback": "0x142959",
+          "channel_completion_callback": "0xf017d",
+          "last_completion_channel": 0,
+          "last_completion_selector": 0,
+          "completion_timestamp_low": "0x0",
+          "completion_timestamp_high": "0x0",
+          "buffer_cleanup_observed": false,
+          "record_free_observed": false,
+          "mutex_depth": 0,
+          "critical_depth": 0
+        }
+      },
+      "callbacks": [
+        {
+          "entry": "0xf017c",
+          "terminal_pc": "0x2ff000",
+          "returned": "0xe00002c5",
+          "calls": [
+            {
+              "operation": "original_installed_completion",
+              "entry": "0xf017c",
+              "channel": 6,
+              "selector": 5,
+              "payload_pointer": "0x20187000",
+              "length": 16,
+              "status": 0,
+              "additional_flag": 0
+            },
+            {
+              "operation": "controlled_mutex_acquire",
+              "mutex": "0x200cc030",
+              "depth": 1
+            },
+            {
+              "operation": "controlled_mutex_release",
+              "mutex": "0x200cc030",
+              "depth": 0
+            },
+            {
+              "operation": "original_registered_credit_callback",
+              "entry": "0x142958",
+              "channel": 6,
+              "selector": 5,
+              "length": 16,
+              "normalized_status": 0
+            },
+            {
+              "operation": "original_credit_rearm",
+              "entry": "0x1429ac",
+              "credit_before": 1
+            },
+            {
+              "operation": "controlled_guard",
+              "mutex": "0x200767d0"
+            },
+            {
+              "operation": "diagnostic_skip",
+              "from": "0x1429d2",
+              "resume": "0x1429ee"
+            }
+          ],
+          "after": {
+            "credits": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "registered_client": 109,
+            "registered_channel": 6,
+            "registered_completion_callback": "0x142959",
+            "channel_completion_callback": "0xf017d",
+            "last_completion_channel": 0,
+            "last_completion_selector": 0,
+            "completion_timestamp_low": "0x0",
+            "completion_timestamp_high": "0x0",
+            "buffer_cleanup_observed": false,
+            "record_free_observed": false,
+            "mutex_depth": 0,
+            "critical_depth": 0
+          }
+        },
+        {
+          "entry": "0xf017c",
+          "terminal_pc": "0x2ff000",
+          "returned": "0xe00002c5",
+          "calls": [
+            {
+              "operation": "original_installed_completion",
+              "entry": "0xf017c",
+              "channel": 6,
+              "selector": 5,
+              "payload_pointer": "0x20187000",
+              "length": 16,
+              "status": 0,
+              "additional_flag": 0
+            },
+            {
+              "operation": "controlled_mutex_acquire",
+              "mutex": "0x200cc030",
+              "depth": 1
+            },
+            {
+              "operation": "controlled_mutex_release",
+              "mutex": "0x200cc030",
+              "depth": 0
+            },
+            {
+              "operation": "original_registered_credit_callback",
+              "entry": "0x142958",
+              "channel": 6,
+              "selector": 5,
+              "length": 16,
+              "normalized_status": 0
+            },
+            {
+              "operation": "original_credit_rearm",
+              "entry": "0x1429ac",
+              "credit_before": 1
+            },
+            {
+              "operation": "controlled_guard",
+              "mutex": "0x200767d0"
+            },
+            {
+              "operation": "diagnostic_skip",
+              "from": "0x1429d2",
+              "resume": "0x1429ee"
+            }
+          ],
+          "after": {
+            "credits": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "registered_client": 109,
+            "registered_channel": 6,
+            "registered_completion_callback": "0x142959",
+            "channel_completion_callback": "0xf017d",
+            "last_completion_channel": 0,
+            "last_completion_selector": 0,
+            "completion_timestamp_low": "0x0",
+            "completion_timestamp_high": "0x0",
+            "buffer_cleanup_observed": false,
+            "record_free_observed": false,
+            "mutex_depth": 0,
+            "critical_depth": 0
+          }
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Only ordinary client0x6d/channel6, selector5 and the pinned sixteen-byte payload are used. No external device, malformed input or general parser exercise.",
+    "Service/vtable and singleton manager pointers, constructed-client sentinel and compatible completion record are explicit fixture bindings; full boot and carrier lifecycle are not replayed.",
+    "Original ddae4/eff04/dd980 registration copies the real seven-word application callback table. Original channel registration installs its descriptor and constructs its queue.",
+    "Original dda58 stores channel6 in the client record. This selected connection-field operation does not replay the full connection callback or event lifecycle.",
+    "The earlier original consumer proves credit consumption; these completion fixtures supply the compatible consumed state instead of inventing a queue-to-radio-to-completion transition.",
+    "Registry mutexes, critical entry/exit, allocation, timestamp, buffer cleanup, record free and notification guard are explicit controlled interfaces.",
+    "Completion status0 and nonzero1 both reach the same original credit store. The lower status meaning and final delivery outcome remain unclassified.",
+    "Positive completion cases stop before post-completion flush scheduling0x36b7c, with no supplied return. Optional state+8 flush callback is absent in these fixtures.",
+    "The already-rearmed case invokes the installed callback directly twice; it does not assert duplicate carrier completion is a valid lifecycle or free a record twice.",
+    "One diagnostic-only already-credit block is skipped with its live destination preserved. Logging effects are excluded.",
+    "A restored credit means eligibility to submit another report. It is not proof of host receipt, a required host application ACK, physical PLL correction or notification delivery."
+  ]
+}

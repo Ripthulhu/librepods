@@ -13,6 +13,12 @@ AirPods Pro 3 / 9B47 image. Register values, synchronization and device interfac
 remain explicit inputs. These are firmware interoperability findings; physical
 clock response, host delivery and the reported audio glitch are not established.
 
+The later [channel, credit and PLL-disable continuation](audio-channel-credit-and-pll-disable.md)
+advances the original boundaries recorded here: `audp` binds the actual PLL and
+completes its selected disable before `pmgr`; the outgoing wrapper reaches an
+internal channel6 queue; and the installed lower completion restores boolean
+credit regardless of its supplied status. The receipts below remain unchanged.
+
 ## 1. LRS reset finishes its child transition, then reaches the audio port
 
 The previously unresolved wrapper `0x1670f6` dispatches installed slot `+0x34`
@@ -170,8 +176,10 @@ bounded proof, source verifier, replay and recorded results. The aggregate
 verifier checks all payload hashes and 17 unique earlier-file pins, and can
 regenerate the six source/replay receipts without modifying the committed files.
 
-The next concrete source questions are the audio-service identity and disable
-behind `audp+0x28`, the outgoing implementation at `0xddb18`, and the ordinary
-credit-replenishment/provider binding for these notifications. PLL preparation
-now reaches the actual pair encoder; device handling of that armed pair and any
-relation to audible distortion still require separate evidence.
+This pass left the audio-service identity/disable, outgoing implementation and
+ordinary credit callback open. The [later continuation](audio-channel-credit-and-pll-disable.md)
+resolves those selected paths and moves their boundaries to `pmgr`, channel6
+flush scheduling and the lower completion producer. Full provider lifecycle,
+final notification framing and delivery remain open. PLL preparation reaches
+the actual pair encoder; device handling of that armed pair and any relation
+to audible distortion still require separate evidence.

@@ -1,0 +1,287 @@
+9B47 bounded audp binding / ordinary PLL disable continuation
+RKOF SHA-256: 576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd
+Code/data offsets are private-image file offsets. RAM identities and fixture handles are separate.
+Only bounded code/data excerpts appear here; this is not a complete firmware image.
+
+## boot_PLL_wrapper_and_constructor: 0x62d6..0x6310 exclusive, code
+SHA-256: 1e7310ae188f6d8c26e6f3c3aff11f5203a0860aa9339ee0f642cca30a41dda1
+000062d6 4af25060   movw       r0, #0xa650
+000062da 41f26025   movw       r5, #0x1260
+000062de c0f21d00   movt       r0, #0x1d
+000062e2 c2f20105   movt       r5, #0x2001
+000062e6 0468       ldr        r4, [r0]
+000062e8 2846       mov        r0, r5
+000062ea 5ef19ff8   bl         #0x16442c
+000062ee 46f63010   movw       r0, #0x6930
+000062f2 c6f27010   movt       r0, #0x6170
+000062f6 45f60026   movw       r6, #0x5a00
+000062fa 00f54f71   add.w      r1, r0, #0x33c
+000062fe c0f26226   movt       r6, #0x262
+00006302 05f10c00   add.w      r0, r5, #0xc
+00006306 2a46       mov        r2, r5
+00006308 2346       mov        r3, r4
+0000630a 0096       str        r6, [sp]
+0000630c 60f1aefb   bl         #0x166a6c
+
+## PLL_constructor: 0x166a6c..0x166a8a exclusive, code
+SHA-256: 90e8aa4ce77b4d7a135c865e1673d5737191b77a9489b86b457335f371c6b5ff
+00166a6c bcb5       push       {r2, r3, r4, r5, r7, lr}
+00166a6e 04af       add        r7, sp, #0x10
+00166a70 1c46       mov        r4, r3
+00166a72 1346       mov        r3, r2
+00166a74 054a       ldr        r2, [pc, #0x14]
+00166a76 67f0b5fb   bl         #0x1ce1e4
+00166a7a b968       ldr        r1, [r7, #8]
+00166a7c c463       str        r4, [r0, #0x3c]
+00166a7e c562       str        r5, [r0, #0x2c]
+00166a80 4562       str        r5, [r0, #0x24]
+00166a82 0162       str        r1, [r0, #0x20]
+00166a84 0249       ldr        r1, [pc, #8]
+00166a86 6df089b9   b.w        #0x1d3d9c
+
+## PLL_constructor_literals: 0x166a8c..0x166a94 exclusive, data
+SHA-256: e1505e48d7dd007b7b88981c8248456ba0782e273588e4c0001079b419b63de0
+00166a8c 6c6c706150212400
+
+## generic_constructor_guard_and_flags: 0x166fa4..0x166fce exclusive, code
+SHA-256: 7d6b7b24a7e19d7441b36a97b0481b7fd411440560e5bc1b3758d20a5ecda083
+00166fa4 b0b5       push       {r4, r5, r7, lr}
+00166fa6 02af       add        r7, sp, #8
+00166fa8 c361       str        r3, [r0, #0x1c]
+00166faa bb68       ldr        r3, [r7, #8]
+00166fac 0446       mov        r4, r0
+00166fae 0125       movs       r5, #1
+00166fb0 a160       str        r1, [r4, #8]
+00166fb2 0021       movs       r1, #0
+00166fb4 2582       strh       r5, [r4, #0x10]
+00166fb6 e260       str        r2, [r4, #0xc]
+00166fb8 8361       str        r3, [r0, #0x18]
+00166fba f868       ldr        r0, [r7, #0xc]
+00166fbc 6160       str        r1, [r4, #4]
+00166fbe 6061       str        r0, [r4, #0x14]
+00166fc0 084a       ldr        r2, [pc, #0x20]
+00166fc2 0832       adds       r2, #8
+00166fc4 2260       str        r2, [r4]
+00166fc6 03b1       cbz        r3, #0x166fca
+00166fc8 08b9       cbnz       r0, #0x166fce
+00166fca a161       str        r1, [r4, #0x18]
+00166fcc 6161       str        r1, [r4, #0x14]
+
+## constructor_zero_arguments: 0x1ce1e4..0x1ce1ee exclusive, code
+SHA-256: 07fe77e1225c7b1af99e6603a5e65f83a2f78b89126153f8ef95121a302f1671
+001ce1e4 0025       movs       r5, #0
+001ce1e6 cde90055   strd       r5, r5, [sp]
+001ce1ea 98f7dbbe   b.w        #0x166fa4
+
+## installed_vtable_header_adjust: 0x1d3d9c..0x1d3da2 exclusive, code
+SHA-256: 45959301a6865b60744b4d8a4f51e5faa9238481572e151db204f22cb8e43384
+001d3d9c 0831       adds       r1, #8
+001d3d9e 0160       str        r1, [r0]
+001d3da0 bcbd       pop        {r2, r3, r4, r5, r7, pc}
+
+## boot_load_PLL_saved_pointer: 0x1d56b2..0x1d56bc exclusive, code
+SHA-256: e39b40de9c18dad3228ac40e44b9079856eb9898780e679f082c0ded0aabdd2d
+001d56b2 6048       ldr        r0, [pc, #0x180]
+001d56b4 0068       ldr        r0, [r0]
+001d56b6 2690       str        r0, [sp, #0x98]
+001d56b8 c4f89c01   str.w      r0, [r4, #0x19c]
+
+## boot_PLL_pointer_literal: 0x1d5834..0x1d5838 exclusive, data
+SHA-256: 9a06c1d00ab379e99906820dec60cb89a73627b84b8684f689a061fab817954e
+001d5834 1ca71d00
+
+## boot_PLL_register_bus_pointer: 0x1da650..0x1da654 exclusive, data
+SHA-256: 1672445d5a8c56e8dfbdd17d8311c92a5a9bd6f11495005602440a33da58f09a
+001da650 98e70020
+
+## boot_PLL_pointer: 0x1da71c..0x1da720 exclusive, data
+SHA-256: f9737ec357aa0636a9df0b4581454b3548833fc749af3b160c7282fe14f7ea08
+001da71c 6c120120
+
+## audp_constructor_and_PLL_binding: 0x1d6f80..0x1d6faa exclusive, code
+SHA-256: 31b55af9adc63a4590cbb6a0f2aadc4430d0ef38efed24c0081d4c55fceb029f
+001d6f80 9348       ldr        r0, [pc, #0x24c]
+001d6f82 944c       ldr        r4, [pc, #0x250]
+001d6f84 04f1a809   add.w      sb, r4, #0xa8
+001d6f88 04f13406   add.w      r6, r4, #0x34
+001d6f8c 00f10805   add.w      r5, r0, #8
+001d6f90 2046       mov        r0, r4
+001d6f92 4946       mov        r1, sb
+001d6f94 3246       mov        r2, r6
+001d6f96 2560       str        r5, [r4]
+001d6f98 85f744f8   bl         #0x15c024
+001d6f9c 8648       ldr        r0, [pc, #0x218]
+001d6f9e 2560       str        r5, [r4]
+001d6fa0 2063       str        r0, [r4, #0x30]
+001d6fa2 8648       ldr        r0, [pc, #0x218]
+001d6fa4 e062       str        r0, [r4, #0x2c]
+001d6fa6 2698       ldr        r0, [sp, #0x98]
+001d6fa8 a062       str        r0, [r4, #0x28]
+
+## audp_boot_runn_pwrd: 0x1d71b8..0x1d71c0 exclusive, data
+SHA-256: b3a85aca8f6e94080c64323e0fa709d99d19e2079f7081c8e9182e0aec68237a
+001d71b8 6e6e757264727770
+
+## audp_boot_vtable_and_object: 0x1d71d0..0x1d71d8 exclusive, data
+SHA-256: 828bf3267afe0b7161036d0cb208bed16285224a135bed4dc20c120bdbc0e82a
+001d71d0 0cdc230010ec0720
+
+## audp_disable_and_native_return: 0x1388d4..0x138918 exclusive, code
+SHA-256: 3258fd0a2a3773abc17dd0f9d2a01325f3828a08eb10f739fa9e9c6b5e3af21e
+001388d4 daf82800   ldr.w      r0, [sl, #0x28]
+001388d8 98f035fd   bl         #0x1d1346
+001388dc 0028       cmp        r0, #0
+001388de 51d1       bne        #0x138984
+001388e0 90f05ffd   bl         #0x1c93a2
+001388e4 95f0fcf9   bl         #0x1cdce0
+001388e8 05a9       add        r1, sp, #0x14
+001388ea 95f0b5fd   bl         #0x1ce458
+001388ee a7f12a09   sub.w      sb, r7, #0x2a
+001388f2 2c49       ldr        r1, [pc, #0xb0]
+001388f4 96f0faf8   bl         #0x1ceaec
+001388f8 3049       ldr        r1, [pc, #0xc0]
+001388fa 3046       mov        r0, r6
+001388fc 4a46       mov        r2, sb
+001388fe dde90256   ldrd       r5, r6, [sp, #8]
+00138902 7ef00ffc   bl         #0x1b7124
+00138906 daf82c00   ldr.w      r0, [sl, #0x2c]
+0013890a 301a       subs       r0, r6, r0
+0013890c 18bf       it         ne
+0013890e 0120       movne      r0, #1
+00138910 2843       orrs       r0, r5
+00138912 dde90045   ldrd       r4, r5, [sp]
+00138916 12d1       bne        #0x13893e
+
+## audp_generic_resource_delegate: 0x13893e..0x138958 exclusive, code
+SHA-256: 34cf68138e58732b89fff5c896c0c7b5523610760fd7155decf665a2f4f97f07
+0013893e 99f0c2f9   bl         #0x1d1cc6
+00138942 4246       mov        r2, r8
+00138944 2b46       mov        r3, r5
+00138946 d0f88460   ldr.w      r6, [r0, #0x84]
+0013894a 5046       mov        r0, sl
+0013894c b047       blx        r6
+0013894e 18b9       cbnz       r0, #0x138958
+00138950 0026       movs       r6, #0
+00138952 3046       mov        r0, r6
+00138954 91f04ebc   b.w        #0x1ca1f4
+
+## audp_vtable_and_requester_load: 0x1d1cc6..0x1d1cce exclusive, code
+SHA-256: 0641cfb5c73eb34c1cffdecd078092be47a4d82a6faa2501ae2aee8f552a5b0f
+001d1cc6 daf80000   ldr.w      r0, [sl]
+001d1cca 2146       mov        r1, r4
+001d1ccc 7047       bx         lr
+
+## disable_argument_adapter: 0x1d1346..0x1d134c exclusive, code
+SHA-256: ef250e3f0391a247d1b1dbbae39fdc0e94f5b45df5f167f0800731b805a85bc9
+001d1346 0021       movs       r1, #0
+001d1348 95f7b0be   b.w        #0x1670ac
+
+## generic_disable_wrapper: 0x1670ac..0x1670f6 exclusive, code
+SHA-256: 572dc9e90820c005995998e78990a7fff68b387f073cef637fc96585cff67f50
+001670ac f0b5       push       {r4, r5, r6, r7, lr}
+001670ae 03af       add        r7, sp, #0xc
+001670b0 4df804bd   str        fp, [sp, #-0x4]!
+001670b4 84b0       sub        sp, #0x10
+001670b6 0546       mov        r5, r0
+001670b8 0c46       mov        r4, r1
+001670ba 0120       movs       r0, #1
+001670bc 0122       movs       r2, #1
+001670be e969       ldr        r1, [r5, #0x1c]
+001670c0 07f8110c   strb       r0, [r7, #-0x11]
+001670c4 01a8       add        r0, sp, #4
+001670c6 01f01bf9   bl         #0x168300
+001670ca 2868       ldr        r0, [r5]
+001670cc a7f11102   sub.w      r2, r7, #0x11
+001670d0 2146       mov        r1, r4
+001670d2 036b       ldr        r3, [r0, #0x30]
+001670d4 2846       mov        r0, r5
+001670d6 9847       blx        r3
+001670d8 0646       mov        r6, r0
+001670da 20b9       cbnz       r0, #0x1670e6
+001670dc 17f8110c   ldrb       r0, [r7, #-0x11]
+001670e0 c007       lsls       r0, r0, #0x1f
+001670e2 18bf       it         ne
+001670e4 6c74       strbne     r4, [r5, #0x11]
+001670e6 01a8       add        r0, sp, #4
+001670e8 01f030f9   bl         #0x16834c
+001670ec 3046       mov        r0, r6
+001670ee 04b0       add        sp, #0x10
+001670f0 5df804bb   ldr        fp, [sp], #4
+001670f4 f0bd       pop        {r4, r5, r6, r7, pc}
+
+## installed_PLL_enable_disable_noop: 0x166ea8..0x166eac exclusive, code
+SHA-256: a7ddd513d149ea16fdd4db3f82267f83087aeaddd06b5dde5468adb704205fc4
+00166ea8 0020       movs       r0, #0
+00166eaa 7047       bx         lr
+
+## PLL_vtable_enable_disable_and_reset: 0x242188..0x242190 exclusive, data
+SHA-256: b19c97267bcd69196e6e2047563fe656bc1deb145202f52f7cf93f87c58c83e9
+00242188 a96e1600091f1600
+
+## audp_generic_and_native_slots: 0x23dc98..0x23dca0 exclusive, data
+SHA-256: eca64185731f0824beae0bf48471ea74e0f7434f0a063fdb0f8656b1a5cb4b33
+0023dc98 19bf150001881300
+
+## pmgr_generic_and_native_slots: 0x23db30..0x23db38 exclusive, data
+SHA-256: ea1b8870a6214817a7e888e949770c92253ecd9cff0bb9cc8eac1383e91b9a21
+0023db30 19bf150005d31200
+
+## resource_native_dispatch_slot88: 0x15bdd0..0x15be00 exclusive, code
+SHA-256: 7dc734f95bf3ee4c46cea2940dbd367ca57edac5fc2a8d63b406a6ecf5addea1
+0015bdd0 d9f80c00   ldr.w      r0, [sb, #0xc]
+0015bdd4 4146       mov        r1, r8
+0015bdd6 00f0c5f8   bl         #0x15bf64
+0015bdda 2846       mov        r0, r5
+0015bddc 4146       mov        r1, r8
+0015bdde ccf7e5f9   bl         #0x1281ac
+0015bde2 0146       mov        r1, r0
+0015bde4 2846       mov        r0, r5
+0015bde6 fff7cffa   bl         #0x15b388
+0015bdea 0246       mov        r2, r0
+0015bdec d9f80000   ldr.w      r0, [sb]
+0015bdf0 ddf814a0   ldr.w      sl, [sp, #0x14]
+0015bdf4 3346       mov        r3, r6
+0015bdf6 d0f88840   ldr.w      r4, [r0, #0x88]
+0015bdfa 4846       mov        r0, sb
+0015bdfc 5146       mov        r1, sl
+0015bdfe a047       blx        r4
+
+## next_pmgr_native_entry_unexecuted: 0x12d304..0x12d306 exclusive, code
+SHA-256: a78826e774b92f92c0c6f1d5ec14fc739b3a9f06cb22a74549700afa5fc597e4
+0012d304 f0b5       push       {r4, r5, r6, r7, lr}
+
+## Independently decoded binding and disable facts
+{
+  "audp_object": "0x2007ec10",
+  "audp_service_field": "0x28",
+  "source_PLL_object": "0x2001126c",
+  "installed_PLL_vtable": "0x242158",
+  "source_PLL_guard": "0x20011260",
+  "source_PLL_bus": "0x2000e798",
+  "source_reference_scalar": 40000000,
+  "binding_chain": [
+    "0x1d5834 -> 0x1da71c -> 0x2001126c",
+    "0x1d56b6 -> sp+0x98",
+    "0x1d6fa6/0x1d6fa8 -> audp+0x28"
+  ],
+  "ordinary_disable": {
+    "native_caller": "0x1388d8",
+    "argument_helper": "0x1d1346",
+    "generic_wrapper": "0x1670ac",
+    "installed_slot_30": "0x166ea8",
+    "complete_body": [
+      "movs r0, #0",
+      "bx lr"
+    ],
+    "generic_software_enabled_byte": "0x11",
+    "installed_separate_PLL_reset_slot_34": "0x161f08",
+    "reset_or_register_operation_in_slot_30": false
+  },
+  "audp_generic_resource_delegate_slot_84": "0x15bf18",
+  "next_boundary": {
+    "resource": "pmgr",
+    "native_slot_88": "0x12d304",
+    "body_executed": false,
+    "return_supplied": false
+  }
+}

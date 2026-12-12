@@ -1,0 +1,282 @@
+{
+  "image": {
+    "name": "rkof.bin",
+    "bytes": 2546848,
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5131,
+      "sha256": "d8b01bb544e4e4963e1becca0f09a06409b78780991709eddb06e4f8a0eed76d"
+    },
+    {
+      "path": "audp-service/FINDINGS.md",
+      "bytes": 8665,
+      "sha256": "b17d7c09378ff41361fec512b52cdf29660e4df1055decb19ccb7a888759b7cc"
+    },
+    {
+      "path": "audp-service/bounded-proof.txt",
+      "bytes": 12000,
+      "sha256": "c5454ce8329500df45627e1faa784066214005d7a496b5becdcd58e33944fd2a"
+    },
+    {
+      "path": "audp-service/proof-spec.json",
+      "bytes": 18876,
+      "sha256": "5225ba030c529d1c73d4628510eedfa2819d75b17a3e19170f1dc014e10a5952"
+    },
+    {
+      "path": "audp-service/replay-results.json",
+      "bytes": 55162,
+      "sha256": "ff299d841c4dcd2f2426363c518586ac089cf6adbdae911d2ca8b31f9a8088ab"
+    },
+    {
+      "path": "audp-service/replay_audp_service.py",
+      "bytes": 10546,
+      "sha256": "291ce2f0d87c448b574b61def2ed2255cd82e18ccd0eac11a38580d9589e5042"
+    },
+    {
+      "path": "audp-service/verification.json",
+      "bytes": 1315,
+      "sha256": "a16eaab48e708d4f3081690d9cae8018be55402c72b4bfc3b3aed3ba1729ff35"
+    },
+    {
+      "path": "audp-service/verify_source.py",
+      "bytes": 9570,
+      "sha256": "d16f8f9aa4e88c11052fe73cbbb383b93ae1d2368659dffd32c4d97850982a36"
+    },
+    {
+      "path": "notification-credit/FINDINGS.md",
+      "bytes": 9351,
+      "sha256": "6968a6523853d6ceae8e9f2e55a4cf2aaf2bfd06b1d464a051280f5be86add8f"
+    },
+    {
+      "path": "notification-credit/bounded-proof.txt",
+      "bytes": 40414,
+      "sha256": "d22a8afa00fb9dbfe052a7171b64c00a2927ca1b2229bca564c61e521f394a74"
+    },
+    {
+      "path": "notification-credit/proof-spec.json",
+      "bytes": 47696,
+      "sha256": "ec0d20b46febdf18659e00e494badce33c184b9ee1420bb749e439de12330779"
+    },
+    {
+      "path": "notification-credit/replay-results.json",
+      "bytes": 23495,
+      "sha256": "d0f853d594fe65949c663f09c079711da03a3be5ddfed9c1771baa578dde15b4"
+    },
+    {
+      "path": "notification-credit/replay_notification_credit.py",
+      "bytes": 18219,
+      "sha256": "e3b77a7441594d8a9352da2dfce007a1bca57450066b7c5c6c2b1b20a3a43e7b"
+    },
+    {
+      "path": "notification-credit/verification.json",
+      "bytes": 1021,
+      "sha256": "659952639e206feada1c547091ba4cb57c06aa180c5bd3fd31c1b24cc673f31a"
+    },
+    {
+      "path": "notification-credit/verify_source.py",
+      "bytes": 7389,
+      "sha256": "0c44d5f70c2ebf8b44c6ba211d328e789f237036982f9b5bc25c8205b0e69367"
+    },
+    {
+      "path": "notification-transport/FINDINGS.md",
+      "bytes": 10466,
+      "sha256": "1c098628f74ed2f17210d6059aecf1041cbf99c5378a268adfd7f6723b0426b0"
+    },
+    {
+      "path": "notification-transport/bounded-proof.txt",
+      "bytes": 69807,
+      "sha256": "e8d4abcd6f11dc9577524e334ac5420489c5774e1a6da1dc1be97dd7c8305423"
+    },
+    {
+      "path": "notification-transport/proof-spec.json",
+      "bytes": 74085,
+      "sha256": "3abf28801eef1f78e1ff4776d07b9e1e323db687c94258f73e0ecfd8a722f9b8"
+    },
+    {
+      "path": "notification-transport/replay-results.json",
+      "bytes": 15100,
+      "sha256": "f6b35c97a605b7476536d28972b2251010d27278fb23ba66222fc1c266c8b0ec"
+    },
+    {
+      "path": "notification-transport/replay_notification_transport.py",
+      "bytes": 16056,
+      "sha256": "9f5bd106995e31a694063ad42908abb70c9e68b1c26c0c8a354742ff930cc8ec"
+    },
+    {
+      "path": "notification-transport/verification.json",
+      "bytes": 951,
+      "sha256": "22df09c741cf3b64d0c69bca221d7f4e3c0a2001259e42e7851d8a49bce0d6a0"
+    },
+    {
+      "path": "notification-transport/verify_source.py",
+      "bytes": 6841,
+      "sha256": "408d6ac091b0db2c52b8e27c755a5bbb8f998700cde4eec83018166c1a029c76"
+    },
+    {
+      "path": "verify_bundle.py",
+      "bytes": 5644,
+      "sha256": "383e910ac4c4058bfe73f624dbfbcec5773b16c709f67ef38f42773ec3056f2d"
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "audio-ingress-20261212/clock-subscribers/proof-spec.json",
+      "sha256": "9964ad33de12ccd0d78d19c504ddaa65ab1b3cdc58eb196af65cc28dea7cf9cb"
+    },
+    {
+      "path": "audio-ingress-20261212/clock-subscribers/replay_clock_subscribers.py",
+      "sha256": "01dfc7b0fcd8f978b28d2b6f806aa1844dda49746b7356ce16aacd85e6474fab"
+    },
+    {
+      "path": "audio-lifecycle-20261211/tracker/proof-spec.json",
+      "sha256": "aa0457173daac8a892f0de516ea44ce1dd2d76053ad4d50ca9f78821eb2133e1"
+    },
+    {
+      "path": "audio-lifecycle-20261211/tracker/replay_lifecycle.py",
+      "sha256": "71262318f94d308959321c45b183e15bcd4ed2b9007e00a3bb46cf10a3aadc6e"
+    },
+    {
+      "path": "audio-lifecycle-20261211/tracker/replay_routing.py",
+      "sha256": "1803c84d832acb4d9cb22179029c317a34159426907cd30bcbcef07b73ea49a4"
+    },
+    {
+      "path": "audio-reset-pll-notifications-20261212/lrs-reset/proof-spec.json",
+      "sha256": "010e3b5a824a39d83ea06e19a2f0c5fd6c4696f1537d98f298955e7c509ed6ee"
+    },
+    {
+      "path": "audio-reset-pll-notifications-20261212/lrs-reset/replay_lrs_reset.py",
+      "sha256": "55744c0279d01b84616f04573a3f435cb29d6cc01047ffc1f7d5ce13c4b1ceea"
+    },
+    {
+      "path": "audio-reset-pll-notifications-20261212/notification-queue/replay-results.json",
+      "sha256": "4817d48b92bd54d63a358ec79741b5e909921ba7c8bd8aaa7d821425a06cfb1b"
+    },
+    {
+      "path": "audio-reset-pll-notifications-20261212/notification-queue/replay_notification_queue.py",
+      "sha256": "754899f76398e67f65e06bcbe3966b1d5182a1d0d6005044b3143ef3b1042c5f"
+    },
+    {
+      "path": "audio-reset-pll-notifications-20261212/pll-preparation/replay-results.json",
+      "sha256": "fb1b20cff89443e9f5e574daa513f99dc64fb4c6d77f65c5141db5ffdcd77a5a"
+    },
+    {
+      "path": "audio-service-periodic-20261212/lp-service/proof-spec.json",
+      "sha256": "22d30f2d19254b0befe3e7626083c34ff64b3b34f33209926f4f27f051b3d88b"
+    },
+    {
+      "path": "audio-service-periodic-20261212/lp-service/replay_lp_service.py",
+      "sha256": "d8a998da60dec769373fc5d689ec54c4f2ca59761588f121bacab0fe6860631b"
+    },
+    {
+      "path": "audio-service-periodic-20261212/periodic-update/replay-results.json",
+      "sha256": "226d52e0510ecd9d21091e35c8b518ab6bd890ac86090ddf59f8d9719c744f50"
+    },
+    {
+      "path": "audio-start-targets-20261212/bt-completion/proof-spec.json",
+      "sha256": "a67813a0b25235160e44e30d4c965a8453e4b271996e59d36fccf6a4c3eac1d0"
+    },
+    {
+      "path": "audio-start-targets-20261212/bt-completion/replay_bt_completion.py",
+      "sha256": "fadc27b49f1bfa43f34d78775dee6e1cb604d93dd1049e5de9d921cc0c9b3a69"
+    },
+    {
+      "path": "audio-teardown-ordering-20261212/lp-idle-effects/proof-spec.json",
+      "sha256": "f2cc0873bd65f0ac7d693fc2c072326e6061cdd7164b6093573c80ec0b885b54"
+    },
+    {
+      "path": "audio-teardown-ordering-20261212/lp-idle-effects/replay_lp_idle.py",
+      "sha256": "2333b373d30c3312d76fe75a9323489761d852fadabd5dd19c069268f39dd072"
+    }
+  ],
+  "packages": [
+    {
+      "name": "notification-transport",
+      "regions": 147,
+      "bytes": 3084,
+      "fixtures": 3,
+      "count_key": "fixture_count",
+      "cases_key": "cases"
+    },
+    {
+      "name": "notification-credit",
+      "regions": 89,
+      "bytes": 1744,
+      "fixtures": 3,
+      "count_key": "fixture_count",
+      "cases_key": "cases"
+    },
+    {
+      "name": "audp-service",
+      "regions": 24,
+      "bytes": 494,
+      "fixtures": 4,
+      "count_key": "case_count",
+      "cases_key": "cases"
+    }
+  ],
+  "reproduction": [
+    {
+      "kind": "source",
+      "script": "notification-transport/verify_source.py",
+      "arguments": [
+        "--rkof",
+        "{rkof}"
+      ],
+      "output_argument": "--out",
+      "receipt": "notification-transport/verification.json"
+    },
+    {
+      "kind": "replay",
+      "script": "notification-transport/replay_notification_transport.py",
+      "arguments": [
+        "--rkof",
+        "{rkof}"
+      ],
+      "output_argument": "--out",
+      "receipt": "notification-transport/replay-results.json"
+    },
+    {
+      "kind": "source",
+      "script": "notification-credit/verify_source.py",
+      "arguments": [
+        "--rkof",
+        "{rkof}"
+      ],
+      "output_argument": "--out",
+      "receipt": "notification-credit/verification.json"
+    },
+    {
+      "kind": "replay",
+      "script": "notification-credit/replay_notification_credit.py",
+      "arguments": [
+        "--rkof",
+        "{rkof}"
+      ],
+      "output_argument": "--out",
+      "receipt": "notification-credit/replay-results.json"
+    },
+    {
+      "kind": "source",
+      "script": "audp-service/verify_source.py",
+      "arguments": [
+        "--rkof",
+        "{rkof}"
+      ],
+      "output_argument": "--out",
+      "receipt": "audp-service/verification.json"
+    },
+    {
+      "kind": "replay",
+      "script": "audp-service/replay_audp_service.py",
+      "arguments": [
+        "--rkof",
+        "{rkof}"
+      ],
+      "output_argument": "--out",
+      "receipt": "audp-service/replay-results.json"
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+{
+  "result": "PASS",
+  "source_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "source_bytes": 2546848,
+  "fixture_count": 3,
+  "unicorn_version": "2.1.4",
+  "dependencies": [
+    {
+      "path": "audio-reset-pll-notifications-20261212/notification-queue/replay_notification_queue.py",
+      "sha256": "754899f76398e67f65e06bcbe3966b1d5182a1d0d6005044b3143ef3b1042c5f"
+    },
+    {
+      "path": "audio-reset-pll-notifications-20261212/notification-queue/replay-results.json",
+      "sha256": "4817d48b92bd54d63a358ec79741b5e909921ba7c8bd8aaa7d821425a06cfb1b"
+    },
+    {
+      "path": "audio-service-periodic-20261212/periodic-update/replay-results.json",
+      "sha256": "226d52e0510ecd9d21091e35c8b518ab6bd890ac86090ddf59f8d9719c744f50"
+    }
+  ],
+  "executed_firmware_address_count": 839,
+  "executed_firmware_address_sha256": "fba077904afc358684e2b87ad6859fdb0c0447aa72df2c0b8b22c751b59d8a8d",
+  "controlled_entries": [
+    "0x36b7c",
+    "0x3c614",
+    "0x418ac",
+    "0x12643c",
+    "0x142dbe",
+    "0x142e30",
+    "0x159340",
+    "0x1a10dc"
+  ],
+  "cases": [
+    {
+      "case": "connected_channel6_queues_copy_stops_before_flush",
+      "inputs": {
+        "client": "0x6d",
+        "channel": 6,
+        "selector": 5,
+        "provider_state": 5,
+        "registered_queue": true,
+        "local_header": "371d03",
+        "payload": "d8470300000000003000000000000000"
+      },
+      "channel_queue_initialization": {
+        "entry": "0x6e540",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x201a0000",
+        "calls": [
+          {
+            "operation": "controlled_allocator",
+            "bytes": 20,
+            "address": "0x201a0000"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 0,
+          "write_index": 0,
+          "selector5_credit": 1,
+          "first_slot_flag": 0,
+          "first_slot_record": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "message": null
+      },
+      "producer_enqueue": {
+        "entry": "0x13b46c",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x10",
+        "calls": [
+          {
+            "operation": "controlled_event_signal",
+            "event": "0x200766e8"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 0,
+          "write_index": 1,
+          "selector5_credit": 1,
+          "first_slot_flag": 1,
+          "first_slot_record": "03000000050000001000d8470300000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "message": null
+      },
+      "payload_storage_reuse_control": {
+        "earlier_input_overwritten": true,
+        "consumer_stack_payload_overwritten_after_boundary": true,
+        "lower_message_unchanged": true
+      },
+      "call": {
+        "entry": "0x142b60",
+        "terminal_pc": "0x36b7c",
+        "returned": null,
+        "calls": [
+          {
+            "operation": "controlled_guard",
+            "mutex": "0x200767d0"
+          },
+          {
+            "operation": "controlled_guard",
+            "mutex": "0x200767d0"
+          },
+          {
+            "operation": "original_outgoing_wrapper",
+            "entry": "0xddb18",
+            "channel": 6,
+            "selector": 5,
+            "header": "371d03",
+            "length": 16
+          },
+          {
+            "operation": "original_installed_service",
+            "entry": "0xeff50",
+            "service": "0x200cbfb0"
+          },
+          {
+            "operation": "original_channel_submission",
+            "entry": "0x37300",
+            "channel": 6,
+            "selector": 5,
+            "descriptor": "031322",
+            "length": 16,
+            "payload": "d8470300000000003000000000000000"
+          },
+          {
+            "operation": "controlled_critical_section_enter",
+            "depth": 1
+          },
+          {
+            "operation": "controlled_allocator",
+            "bytes": 80,
+            "address": "0x201a0100"
+          },
+          {
+            "operation": "controlled_allocator",
+            "bytes": 16,
+            "address": "0x201a0200"
+          },
+          {
+            "operation": "original_channel_queue_append",
+            "queue": "0x201a0000",
+            "message": "0x201a0100",
+            "node_argument": 4
+          },
+          {
+            "operation": "controlled_allocator",
+            "bytes": 8,
+            "address": "0x201a0300"
+          },
+          {
+            "operation": "flush_schedule_boundary",
+            "entry": "0x36b7c",
+            "delay_argument": 0
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 1,
+          "write_index": 1,
+          "selector5_credit": 0,
+          "first_slot_flag": 0,
+          "first_slot_record": "03000000050000001000d8470300000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "message": {
+          "message": "0x201a0100",
+          "channel": 6,
+          "selector": 5,
+          "descriptor": "031322",
+          "segment_count": 2,
+          "logical_length": 18,
+          "segments": [
+            {
+              "kind": 3,
+              "length": 2,
+              "payload": "0605"
+            },
+            {
+              "kind": 0,
+              "length": 16,
+              "payload": "d8470300000000003000000000000000"
+            }
+          ],
+          "logical_bytes": "0605d8470300000000003000000000000000",
+          "channel_queue_count": 1,
+          "queue_head_message": "0x201a0100"
+        }
+      }
+    },
+    {
+      "case": "ordinary_provider_not_ready_returns_failure",
+      "inputs": {
+        "client": "0x6d",
+        "channel": 6,
+        "selector": 5,
+        "provider_state": 4,
+        "registered_queue": true,
+        "local_header": "371d03",
+        "payload": "d8470300000000003000000000000000"
+      },
+      "channel_queue_initialization": {
+        "entry": "0x6e540",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x201a0000",
+        "calls": [
+          {
+            "operation": "controlled_allocator",
+            "bytes": 20,
+            "address": "0x201a0000"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 0,
+          "write_index": 0,
+          "selector5_credit": 1,
+          "first_slot_flag": 0,
+          "first_slot_record": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "message": null
+      },
+      "lower_original_error": "0xe14",
+      "call": {
+        "entry": "0xddb18",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x1",
+        "calls": [
+          {
+            "operation": "original_outgoing_wrapper",
+            "entry": "0xddb18",
+            "channel": 6,
+            "selector": 5,
+            "header": "371d03",
+            "length": 16
+          },
+          {
+            "operation": "original_installed_service",
+            "entry": "0xeff50",
+            "service": "0x200cbfb0"
+          },
+          {
+            "operation": "original_channel_submission",
+            "entry": "0x37300",
+            "channel": 6,
+            "selector": 5,
+            "descriptor": "031322",
+            "length": 16,
+            "payload": "d8470300000000003000000000000000"
+          },
+          {
+            "operation": "controlled_diagnostic_sink",
+            "id": "0x350a80a1"
+          },
+          {
+            "operation": "original_channel_return",
+            "status": "0xe14"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 0,
+          "write_index": 0,
+          "selector5_credit": 1,
+          "first_slot_flag": 0,
+          "first_slot_record": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "message": null
+      }
+    },
+    {
+      "case": "ordinary_channel_unregistered_returns_failure",
+      "inputs": {
+        "client": "0x6d",
+        "channel": 6,
+        "selector": 5,
+        "provider_state": 5,
+        "registered_queue": false,
+        "local_header": "371d03",
+        "payload": "d8470300000000003000000000000000"
+      },
+      "channel_queue_initialization": {
+        "entry": "0x6e540",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x201a0000",
+        "calls": [
+          {
+            "operation": "controlled_allocator",
+            "bytes": 20,
+            "address": "0x201a0000"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 0,
+          "write_index": 0,
+          "selector5_credit": 1,
+          "first_slot_flag": 0,
+          "first_slot_record": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "message": null
+      },
+      "lower_original_error": "0xe1d",
+      "call": {
+        "entry": "0xddb18",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x1",
+        "calls": [
+          {
+            "operation": "original_outgoing_wrapper",
+            "entry": "0xddb18",
+            "channel": 6,
+            "selector": 5,
+            "header": "371d03",
+            "length": 16
+          },
+          {
+            "operation": "original_installed_service",
+            "entry": "0xeff50",
+            "service": "0x200cbfb0"
+          },
+          {
+            "operation": "original_channel_submission",
+            "entry": "0x37300",
+            "channel": 6,
+            "selector": 5,
+            "descriptor": "031322",
+            "length": 16,
+            "payload": "d8470300000000003000000000000000"
+          },
+          {
+            "operation": "controlled_diagnostic_sink",
+            "id": "0x150a809f"
+          },
+          {
+            "operation": "original_channel_return",
+            "status": "0xe1d"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 0,
+          "write_index": 0,
+          "selector5_credit": 1,
+          "first_slot_flag": 0,
+          "first_slot_record": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "message": null
+      }
+    }
+  ],
+  "limits": [
+    "Only source-backed client0x6d/channel6, selector5, localheader371d03 and the pinned sixteen-byte periodic input are exercised.",
+    "Source-installed service/table and registered channel descriptor identities are seeded. Full boot and client registration are not replayed here.",
+    "The earlier boundary-only handle0x0123 is replaced by source-backed channel6; it is not asserted valid for this lower implementation.",
+    "Provider/admission state and the linked-list execution-context byte are explicit compatible inputs. Heap allocation and critical-section entry remain controlled.",
+    "Original header translation, admission checks, message segment construction/copy and linked-queue push execute. Diagnostic output is controlled in the two normal negative controls.",
+    "Positive case stops before flush scheduling0x36b7c executes, with no supplied return. Critical-section release and outer notification drain completion are not reached.",
+    "Logical bytes0605 plus payload are an internal message body, not a complete final wire packet. Host/inter-bud destination and physical delivery remain unresolved.",
+    "Negative controls call the ordinary wrapper directly and return original nonzero adapter status; no parent consumer or credit-rearm completion is invented."
+  ]
+}

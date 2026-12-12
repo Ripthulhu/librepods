@@ -1,0 +1,23 @@
+{
+  "result": "PASS",
+  "source_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "bounded_regions": 147,
+  "bounded_region_bytes": 3084,
+  "words": 80,
+  "instruction_anchors": 54,
+  "direct_branches": 225,
+  "executed_firmware_addresses_covered": 839,
+  "selected_routes": {
+    "service": "0x200cbfb0",
+    "vtable": "0x2330d0",
+    "outgoing_delegate": "0xeff50",
+    "client": "0x6d",
+    "channel": 6,
+    "queue_entry": "0x37300",
+    "next_boundary": "0x36b7c"
+  },
+  "proof_sha256": "e8d4abcd6f11dc9577524e334ac5420489c5774e1a6da1dc1be97dd7c8305423",
+  "limits": [
+    "Three finite ordinary client0x6d/channel6/selector5/length16 fixtures. Original service adapter, message builder and queue push execute under stated source identities and compatible interface inputs. Positive replay stops before flush scheduling0x36b7c; carrier destination, final wire encoding and physical delivery remain unresolved."
+  ]
+}
