@@ -4,6 +4,7 @@ This directory contains a compact, redacted reference for the [capture findings]
 
 | File | Purpose |
 |---|---|
+| [12 December LRS service, periodic update and Android contract](audio-service-periodic-20261212/README.md) | Fifteen firmware fixtures: six lower-service disable controls and nine ordinary PI/history/notification/step controls; separate pinned source audit of current logical closure and MTIC retention/interpretation. |
 | [12 December audio teardown and completion ordering](audio-teardown-ordering-20261212/README.md) | Nineteen fixtures: seven retained-completion/new-update ordering cases, eight ST5 context/notification cases, and four last-LP graph/vote cases. Separately ordered local behavior, actual scanner order, undelivered policy and exclusive lower-service limits are distinguished. |
 | [12 December audio targets and restart](audio-start-targets-20261212/README.md) | ReceiveBuffer active-target propagation and branch-specific range checks, installed START policy/create paths, local restart with retained events, and further Bluetooth-clock completion gates; bounded source and controlled instruction replays. |
 | [12 December audio ingress and recovery](audio-ingress-20261212/README.md) | Actual AVDTP receive callbacks, real workloop pending/enable semantics, selected clock-completion subscribers, and ReceiveBuffer's RKOF-to-ACIB gap-monitor branch; bounded source and controlled original-instruction replay. |
@@ -22,10 +23,18 @@ This directory contains a compact, redacted reference for the [capture findings]
 | [Audio runtime evidence](audio/) | Bounded source-clock PI/reset, decoder lifecycle/histogram, AMP microphone batching and ACIB controller-statistics proofs; pinned firmware identities and offline verifiers. |
 | [Audio transport evidence](audio-transport/README.md) | Installed MTIC producer/layout, iOS AACP/UARP/XPC bridge, eighteen reconstructed Mac telemetry transfers, provider peer gate, legacy logging controls and gated controller tunnel. |
 | [Audio enablement evidence](audio-enablement/README.md) | Remote SDP source/vendor chain, stream-teardown quality snapshot, logger initialization/queue state, MTIC solicitation and capture ordering, and existing app retention boundaries. |
-| [Implementation-opportunity evidence](implementation-opportunities/README.md) | Gesture mask/ownership and native-dispatch bypass, camera raw-event/XPC boundary, battery charging reasons and temporary DEOC window, plus the current logical-close receive gap. |
+| [Implementation-opportunity evidence](implementation-opportunities/README.md) | Gesture mask/ownership and native-dispatch bypass, camera raw-event/XPC boundary, battery charging reasons and temporary DEOC window, plus the historical logical-close receive gap at its pinned app revision. |
 | [Temporary charging evidence](charging-override/README.md) | Apple inner writer and Unix clock, 9B47 DEOC/OBC handlers, actual policy replay retaining the enabled preference, expiry and constructed per-key cancellation; physical charging still untested. |
 
-The latest [audio teardown and completion-ordering reference](../audio-teardown-and-ordering.md)
+The latest [LRS service and periodic-update reference](../audio-service-and-periodic-update.md)
+adds six controls through actual shared-LRS disable, stopping the connected
+last-LP cases before generic reset, and nine controls through the ordinary PI
+calculator and submission path. A separate 20-file Android source audit updates
+current closure and optional MTIC-capture status while identifying the existing
+decoder's missing producer-provenance qualification. These are separate evidence
+types; the source audit adds no firmware fixture or app runtime test.
+
+The preceding [audio teardown and completion-ordering reference](../audio-teardown-and-ordering.md)
 draws on **19 new fixtures**, with **1,026 bounded regions / 28,524 selected
 bytes**, without rerunning the inherited suites as new results. Its
 [seven ordering cases](audio-teardown-ordering-20261212/restart-ordering/FINDINGS.md)

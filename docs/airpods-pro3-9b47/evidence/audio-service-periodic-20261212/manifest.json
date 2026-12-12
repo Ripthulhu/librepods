@@ -1,0 +1,248 @@
+{
+  "image": {
+    "name": "rkof.bin",
+    "bytes": 2546848,
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 7201,
+      "sha256": "203c925b89f136774507535722ca652547fa0154fb65d7f8ef8f975ecd3fd1db"
+    },
+    {
+      "path": "implementation-contract/FINDINGS.md",
+      "bytes": 11705,
+      "sha256": "1750697903b2fd2fdfc639baa04012ceaf466ea892cf431dd5e32c0dcc200571"
+    },
+    {
+      "path": "implementation-contract/source-excerpts.txt",
+      "bytes": 62895,
+      "sha256": "6bea1fbf6bb63f1f3fc0b24e84c3fd03c430d6f8b262ece635792ff0819a466d"
+    },
+    {
+      "path": "implementation-contract/source-index.json",
+      "bytes": 12944,
+      "sha256": "736b21fe873599180078276019bf29297c70180ffe3a30c969d0932e56264a31"
+    },
+    {
+      "path": "implementation-contract/verification.json",
+      "bytes": 328,
+      "sha256": "16d74455b799d329559c083b2fbf9993a413891ee4ad4d7837a6aea798e62421"
+    },
+    {
+      "path": "implementation-contract/verify_source.py",
+      "bytes": 3026,
+      "sha256": "883bfe663ddd4d2b7a064a0d2f42a18399ea27cf8dc3ee230c9a8dba270a1ff5"
+    },
+    {
+      "path": "lp-service/FINDINGS.md",
+      "bytes": 12787,
+      "sha256": "433fb826ae25184fdb641fbd1fa589791a6567ec95b3b2dfee9bfa7d1115e456"
+    },
+    {
+      "path": "lp-service/bounded-proof.txt",
+      "bytes": 38072,
+      "sha256": "8938b99b5bfe7f494e99ba0c6f6d6c8d8cb317d1fb1d82749d4c172c1dfee75a"
+    },
+    {
+      "path": "lp-service/proof-spec.json",
+      "bytes": 29457,
+      "sha256": "22d30f2d19254b0befe3e7626083c34ff64b3b34f33209926f4f27f051b3d88b"
+    },
+    {
+      "path": "lp-service/replay-results.json",
+      "bytes": 44429,
+      "sha256": "00d7a2d67de5a31a173c9547f801e33c72d31b1396ae004594eecab129c813cd"
+    },
+    {
+      "path": "lp-service/replay_lp_service.py",
+      "bytes": 14596,
+      "sha256": "d8a998da60dec769373fc5d689ec54c4f2ca59761588f121bacab0fe6860631b"
+    },
+    {
+      "path": "lp-service/verification.json",
+      "bytes": 1016,
+      "sha256": "d479d61e57fa92afb18d0051671ce668782500eb8cdebd0036dd917f78989c38"
+    },
+    {
+      "path": "lp-service/verify_source.py",
+      "bytes": 7381,
+      "sha256": "2193a4b51a05304cb7896e56b8f25c3a0d13ab8558bf85a4c808251fa46283dc"
+    },
+    {
+      "path": "periodic-update/FINDINGS.md",
+      "bytes": 12235,
+      "sha256": "a59f8e4c2f6062e76e3ba31c5beafa38fd7fbd403246e9848cd3c4b060bca559"
+    },
+    {
+      "path": "periodic-update/bounded-proof.txt",
+      "bytes": 171828,
+      "sha256": "4e0e95dcb6fa5575e3e526d14e6b0362ea427017091d74050fb42554542e3142"
+    },
+    {
+      "path": "periodic-update/proof-spec.json",
+      "bytes": 154624,
+      "sha256": "45b758a410deac5bff9cc184094ab326226147c01f8ae48766a1ee2406764f2d"
+    },
+    {
+      "path": "periodic-update/replay-results.json",
+      "bytes": 146899,
+      "sha256": "226d52e0510ecd9d21091e35c8b518ab6bd890ac86090ddf59f8d9719c744f50"
+    },
+    {
+      "path": "periodic-update/replay_periodic_update.py",
+      "bytes": 15505,
+      "sha256": "2bf327988f2fbe5ed5bc9d90291fda41fca73da0bf852bc12e3c30d5484fcbcc"
+    },
+    {
+      "path": "periodic-update/verification.json",
+      "bytes": 748,
+      "sha256": "d607ffdc31a42a040094aa54ed60550fb18a6d645f5dcbec0c76cf14a7e9628d"
+    },
+    {
+      "path": "periodic-update/verify_source.py",
+      "bytes": 6501,
+      "sha256": "b4c1c87d7ce520b54548044977a1125729bcf0829859d9b61339b2d02e26d7db"
+    },
+    {
+      "path": "verify_bundle.py",
+      "bytes": 6182,
+      "sha256": "3aa101008e6a5d313b372c5701af65f2073ce8f5a6a30efba2eb683197c30654"
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "audio-ingress-20261212/clock-subscribers/proof-spec.json",
+      "sha256": "9964ad33de12ccd0d78d19c504ddaa65ab1b3cdc58eb196af65cc28dea7cf9cb"
+    },
+    {
+      "path": "audio-ingress-20261212/clock-subscribers/replay_clock_subscribers.py",
+      "sha256": "01dfc7b0fcd8f978b28d2b6f806aa1844dda49746b7356ce16aacd85e6474fab"
+    },
+    {
+      "path": "audio-ingress-20261212/workloop-queue/replay_workloop.py",
+      "sha256": "71d553144408d183524b0915d531def067f3cec6dbbb78c6b663504a3ce8e524"
+    },
+    {
+      "path": "audio-lifecycle-20261211/pll/replay_scheduler.py",
+      "sha256": "28329feca1e19826b7e2205c60814984e647738b43af336462c75172e7c18c2d"
+    },
+    {
+      "path": "audio-lifecycle-20261211/tracker/proof-spec.json",
+      "sha256": "aa0457173daac8a892f0de516ea44ce1dd2d76053ad4d50ca9f78821eb2133e1"
+    },
+    {
+      "path": "audio-lifecycle-20261211/tracker/replay_lifecycle.py",
+      "sha256": "71262318f94d308959321c45b183e15bcd4ed2b9007e00a3bb46cf10a3aadc6e"
+    },
+    {
+      "path": "audio-lifecycle-20261211/tracker/replay_routing.py",
+      "sha256": "1803c84d832acb4d9cb22179029c317a34159426907cd30bcbcef07b73ea49a4"
+    },
+    {
+      "path": "audio-start-targets-20261212/bt-completion/proof-spec.json",
+      "sha256": "a67813a0b25235160e44e30d4c965a8453e4b271996e59d36fccf6a4c3eac1d0"
+    },
+    {
+      "path": "audio-start-targets-20261212/bt-completion/replay_bt_completion.py",
+      "sha256": "fadc27b49f1bfa43f34d78775dee6e1cb604d93dd1049e5de9d921cc0c9b3a69"
+    },
+    {
+      "path": "audio-start-targets-20261212/tracker-restart/replay_tracker_restart.py",
+      "sha256": "3e67086cfc83296f5a17bf828d89e59b8542cf265d1d3ee99a7a5a77d2b5c8e4"
+    },
+    {
+      "path": "audio-teardown-ordering-20261212/lp-idle-effects/proof-spec.json",
+      "sha256": "f2cc0873bd65f0ac7d693fc2c072326e6061cdd7164b6093573c80ec0b885b54"
+    },
+    {
+      "path": "audio-teardown-ordering-20261212/lp-idle-effects/replay_lp_idle.py",
+      "sha256": "2333b373d30c3312d76fe75a9323489761d852fadabd5dd19c069268f39dd072"
+    },
+    {
+      "path": "audio-teardown-ordering-20261212/restart-ordering/replay_restart_ordering.py",
+      "sha256": "f12da5f395e2135b92b8baa9a0000d10240b774ffdc532f3a3f1108648e05daf"
+    }
+  ],
+  "packages": [
+    {
+      "name": "lp-service",
+      "regions": 51,
+      "bytes": 2120,
+      "fixtures": 6,
+      "count_key": "case_count",
+      "cases_key": "cases"
+    },
+    {
+      "name": "periodic-update",
+      "regions": 331,
+      "bytes": 9546,
+      "fixtures": 9,
+      "count_key": "fixture_count",
+      "cases_key": "cases"
+    }
+  ],
+  "source_audits": [
+    {
+      "name": "implementation-contract",
+      "commit": "f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6",
+      "source_files": 20,
+      "excerpts": 35,
+      "selected_lines": 958,
+      "selected_bytes": 51848
+    }
+  ],
+  "reproduction": [
+    {
+      "kind": "source",
+      "script": "lp-service/verify_source.py",
+      "arguments": [
+        "--rkof",
+        "{rkof}"
+      ],
+      "output_argument": "--out",
+      "receipt": "lp-service/verification.json"
+    },
+    {
+      "kind": "replay",
+      "script": "lp-service/replay_lp_service.py",
+      "arguments": [
+        "--rkof",
+        "{rkof}"
+      ],
+      "output_argument": "--out",
+      "receipt": "lp-service/replay-results.json"
+    },
+    {
+      "kind": "source",
+      "script": "periodic-update/verify_source.py",
+      "arguments": [
+        "--rkof",
+        "{rkof}"
+      ],
+      "output_argument": "--out",
+      "receipt": "periodic-update/verification.json"
+    },
+    {
+      "kind": "replay",
+      "script": "periodic-update/replay_periodic_update.py",
+      "arguments": [
+        "--rkof",
+        "{rkof}"
+      ],
+      "output_argument": "--out",
+      "receipt": "periodic-update/replay-results.json"
+    },
+    {
+      "kind": "repository",
+      "script": "implementation-contract/verify_source.py",
+      "arguments": [
+        "--repo",
+        "{repo}"
+      ],
+      "output_argument": "--out",
+      "receipt": "implementation-contract/verification.json"
+    }
+  ]
+}

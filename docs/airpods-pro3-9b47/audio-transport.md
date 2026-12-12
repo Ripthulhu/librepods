@@ -24,7 +24,8 @@ not published.
 
 The subsequent [enablement follow-up](audio-enablement.md) resolves the remote
 SDP input and ordinary stream-teardown trigger, distinguishes solicitation from
-measurement, and audits the current app's unknown-record discard boundary.
+measurement, and records the unknown-record discard boundary in its pinned
+historical app revision.
 The **11 December 2026** [collector-mode correction](evidence/protocol-audit-20261211/mtic/FINDINGS.md)
 qualifies the histogram interpretation below with exact branch/copy evidence
 and an offline replay of the actual collector instructions.
@@ -32,6 +33,9 @@ The [next mode-source trace](clock-and-sensor-followup.md#3-alternate-telemetry-
 identifies the alternate receivers as ULLA and ULLA Lite and closes the cached
 mode's producer. It does not establish a reliable discriminator in a delivered
 audio record.
+The **12 December 2026** [Android implementation audit](evidence/audio-service-periodic-20261212/implementation-contract/FINDINGS.md)
+records optional bounded retention/export already present at `f47e29a`, together
+with the current parser's missing collection-provenance check.
 
 ## 1. The route and its evidence boundaries
 
@@ -41,7 +45,7 @@ audio record.
 | Quality snapshot to asset | The installed provider uses native ID `0x11`/version `1`; scheduler and UARP read callback define a 451-byte MTIC payload | The [follow-up](audio-enablement.md) traces the normal teardown trigger; live eligibility and shared-cache freshness remain unobserved |
 | Earbud to Apple host | Existing Mac capture has 18 complete MTIC transfers over AACP `0x4f` | None has native type `0x00110001` |
 | iPhone transport | iOS `bluetoothd` receives and sends `0x4f`, bridging UARP bytes to XPC | The MTIC decoder beyond that XPC boundary is not traced |
-| LibrePods reuse | Current `FirmwareUpdateSession` and `CaseMtic` already consume MTIC assets for battery health | The app does not retain/decode this audio-quality record |
+| LibrePods reuse | The existing session supports battery extraction and optional bounded diagnostic retention/export | Live receipt of the target row is unobserved; the current audio parser labels fields without proving the producing collection mode |
 
 The data path supported by those pieces is:
 
@@ -328,7 +332,9 @@ and [phone PERF_STATS decoder](evidence/audio-transport/host-route/FINDINGS.md).
 
 ## 7. Implementation direction
 
-The fork already has the transport work needed to begin observation:
+The original source observations at repository base commit
+`150717eda6f5e29bbfdaef02c5042b67518174be` identified the transport needed to begin
+observation:
 
 - [`FirmwareUpdateSession.kt`](../../android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/FirmwareUpdateSession.kt)
   handles MTIC offers, root/downstream UARP messages, range requests and transfer
@@ -336,30 +342,37 @@ The fork already has the transport work needed to begin observation:
 - [`CaseMtic.kt`](../../android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/CaseMtic.kt)
   validates the SuperBinary structure and consumes its sections.
 - [`MticBatteryHealth.kt`](../../android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/MticBatteryHealth.kt)
-  selects known battery layouts. Unknown layouts are traversed without retaining
-  their native payload as a new diagnostic record.
+  selects known battery layouts. At that audited revision, unknown layouts were
+  traversed without retaining their native payload as a new diagnostic record.
 
-Those observations refer to repository base commit `150717eda6f5e29bbfdaef02c5042b67518174be`.
-The existing [paired MTIC contract](../../android/PROTOCOL.md) describes the
-battery-health behavior. The present contribution changes none of that code.
+At the later audited commit `f47e29a`, the proposed diagnostic sink is already
+implemented. `MticDiagnosticCollector` captures bounded copies from the existing
+validated traversal, including unknown metadata/payload schemas. Capture is an
+explicit opt-in; its memory archive and manual JSON export do not themselves
+solicit an asset. The [paired MTIC contract](../../android/PROTOCOL.md) and
+[current implementation audit](evidence/audio-service-periodic-20261212/implementation-contract/FINDINGS.md)
+record the limits, omission markers and capture-token/socket/session guards.
+Export completion means local validation, and timestamps are host wall-clock
+observations. The source does not establish receipt of the target audio row.
 
-A useful next implementation is a bounded diagnostic sink attached to the
-existing MTIC reader: retain descriptor/model/native type/version/length,
-connection generation, offer/completion times and the complete privately
-exportable payload. Recognize the `0x00110001` record family only with the
-verified 451-byte layout. Assign PLC/GAP histogram labels only with established
-`dwn0` provenance; retain alternate or unknown-mode fields as raw values.
-Preserve unknown records without guessing names. Keep the existing
-asset-size, range, generation and lifecycle checks.
+A separate interpretation correction remains. The current
+[`MticAudioQualityParser`](../../android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/MticDiagnostics.kt)
+checks the reviewed model/event/firmware/451-byte family, then labels the selected
+words as PLC/GAP without checking `dwn0` provenance. Its UI and export labels
+therefore exceed the producer-dependent interpretation established above. Keep
+raw bytes and family recognition available; histogram meanings require a
+trustworthy collection discriminator or independent record-specific provenance.
+This documentation records that gap without changing runtime behavior.
 
 The first device experiment should establish **whether the audio row appears
 and under what connection/stream conditions**. Correlate any received row with
 stream transitions and the decoder's reset semantics before treating multiple
 reports as deltas. A missing row does not imply zero PLC or zero gaps. The
 subsequent [enablement investigation](audio-enablement.md) identifies the SDP
-gate input and ordinary stream-stop trigger. Its app audit shows why retaining
-unknown records is needed before a passive collection or solicitation trial can
-answer the remaining live-delivery question.
+gate input and ordinary stream-stop trigger. Its historical app audit explains
+the need for raw retention; the current optional collector provides a bounded
+way to preserve those observations. Capture configuration and omissions must
+remain part of any passive-collection or solicitation result.
 
 This gives a concrete path toward receiver-side evidence during long listening
 sessions. It does not yet establish a continuous jitter feed, a measured audio

@@ -6,6 +6,11 @@ also names messages for which LibrePods has no implemented feature. Opcode,
 control-identifier, capability-entry and HID-report numbers are separate
 namespaces even when their numeric values coincide.
 
+Firmware stream-broker notifications such as ST5, application events `5`/`9`
+and policy message `0x10c` also have separate internal namespaces. The reviewed
+firmware paths establish no direct AACP encoding for them. See the
+[firmware-to-Android namespace contract](airpods-pro3-9b47/evidence/audio-service-periodic-20261212/implementation-contract/FINDINGS.md).
+
 ## Outer packet types
 
 The opcode table below applies to **type 4** messages. Outer types `0x00` and
@@ -23,9 +28,14 @@ code or derive a lease from the disconnect's timing. The pinned 9B47 client and
 server receivers retire the logical service, so later type-4 restoration writes
 would target a retired service. See the
 [firmware locators and lifecycle boundary](airpods-pro3-9b47/host-features.md#logical-service-disconnect-is-terminal).
-The [current-app audit](airpods-pro3-9b47/evidence/implementation-opportunities/reliability/FINDINGS.md)
-identifies an unhandled receive case and specifies handling before sensor
-delivery as well as before the ordinary-message guard.
+The [historical app audit](airpods-pro3-9b47/evidence/implementation-opportunities/reliability/FINDINGS.md)
+identified an unhandled receive case at commit `12c7de6`. At the later audited
+commit `f47e29a`, the validated request is handled before sensor delivery and
+the ordinary-message guard. Retirement clears readiness and pending work; a
+terminal response is selected only for an accepted settings socket, with a
+bounded closing path even if writing fails. The
+[current implementation contract](airpods-pro3-9b47/evidence/audio-service-periodic-20261212/implementation-contract/FINDINGS.md)
+records those conditions without implying physical ACL loss or audio recovery.
 
 ## Type-4 service-4 opcodes
 

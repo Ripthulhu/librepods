@@ -1,0 +1,18 @@
+{
+  "result": "PASS",
+  "source_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "bounded_regions": 331,
+  "bounded_region_bytes": 9546,
+  "words": 99,
+  "instruction_anchors": 36,
+  "direct_branches": 491,
+  "executed_firmware_addresses_covered": 2310,
+  "selected_transitions": {
+    "runn+ustr": "updt",
+    "updt+ucmp": "runn"
+  },
+  "proof_sha256": "4e0e95dcb6fa5575e3e526d14e6b0362ea427017091d74050fb42554542e3142",
+  "limits": [
+    "Ordinary periodic execution under explicit sample, target, offset-object and state inputs; original PI arithmetic/history and cap/arm flow execute, while listed diagnostic blocks and interfaces remain controlled. The both-pending control retains completion-first order."
+  ]
+}

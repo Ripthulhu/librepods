@@ -5,6 +5,11 @@ This **12 December 2026** continuation follows the
 It separates application-context cleanup, component graph state requests and
 tracker scheduling. Each has a different completion boundary.
 
+The later [LRS service and periodic-update pass](audio-service-and-periodic-update.md)
+executes the lower disable body and completes the ordinary periodic calculation
+left open here. Its 15 firmware fixtures and Android source audit retain this
+package's original boundaries as historical evidence.
+
 The new tracker experiment also shows why event order matters: a retained
 completion can affect a newer request under separately ordered local calls,
 while the installed workloop drains the completion first when both sources are
@@ -58,6 +63,11 @@ With both pending before one scan, the original scanner consumes the completion
 first and rejects it in `runn`. Only then does the periodic source invoke the
 real update wrapper and begin `updt`. That control stops at calculator entry
 `0x1419fc`; it does not supply a calculator result or complete the scan.
+
+The later [periodic-update package](evidence/audio-service-periodic-20261212/periodic-update/FINDINGS.md)
+continues that ordinary path through original residual/output/history and arm
+under explicit inputs. Its completed two-source scan preserves completion-first
+order; it does not establish the separately arranged local ordering on hardware.
 
 Consequently, the problematic local sequence is not established by merely
 having both events pending. Its production reachability would require an
@@ -141,6 +151,11 @@ At that boundary, `lrsM` current property `0xc8` is still `runn`, its intermedia
 state is `pwrd`, and the `lrs0` current state is still `runn`. LP remains state 5,
 BT remains state 16, and no LP completion message `0x105` has been queued.
 
+The later [service package](evidence/audio-service-periodic-20261212/lp-service/FINDINGS.md)
+binds this handle to the same LRS object as the tracker and executes the original
+disable path. Its connected cases advance to the next generic reset `0x1670f6`
+and stop before that entry without a return; full graph completion remains open.
+
 ### Logical component idle can coexist with running resources
 
 Another control retains source-listed clients `pmgr.anc0`, `lrs0.dl0l` and
@@ -188,8 +203,8 @@ coverage total for the whole firmware.
 
 The next unresolved connections are specific:
 
-- The initialized lower-service object behind `lrs0+0x28` and the behavior of
-  `0x1670ac(..., 0)` when resource votes require an actual downward transition.
+- After the later shared-service binding and disable trace, the next lower
+  boundary is generic reset `0x1670f6` and its subsequent graph continuation.
 - Delivery and consumption of the ST5-generated internal policy message `0x10c`,
   plus the actual analytics interface beyond the recorded call boundary.
 - A production caller or scheduling order that could place a new tracker update

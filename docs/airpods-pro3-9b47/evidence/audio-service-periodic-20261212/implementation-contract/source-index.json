@@ -1,0 +1,378 @@
+{
+  "schema": "librepods-current-contract-source-v1",
+  "repository": "Ripthulhu/librepods",
+  "commit": "f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6",
+  "files": [
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/types/Opcodes.kt",
+      "git_blob": "7378c25c2949425a861afcd0cd456d656ad5144d",
+      "bytes": 2562,
+      "sha256": "8a3762da1600336ae9efba716f4c2380aa63f7530991035ea8e449d26f23f2e7",
+      "excerpts": [
+        {
+          "start_line": 3,
+          "end_line": 32,
+          "bytes": 842,
+          "sha256": "29a14e6f78a5219cffbd4bd6c5662097908a53745045a9b2ac1638804f4d10e7"
+        }
+      ]
+    },
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/types/ControlCommand.kt",
+      "git_blob": "1f57353aa8d5f9fb2d0718aee8cee90d3b522f9e",
+      "bytes": 4128,
+      "sha256": "7147ccc651bce9328184220ba29735c2d4ce91911d39d64069ce8491b98961f9",
+      "excerpts": [
+        {
+          "start_line": 46,
+          "end_line": 56,
+          "bytes": 298,
+          "sha256": "770857e4f6ffa3784a1c4cf445ce1bcef0b1afc7c13505a3563371527bed7626"
+        }
+      ]
+    },
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/PacketSafety.kt",
+      "git_blob": "82fccaa03a997ec04e53b17bb659f98e1ac7d8d1",
+      "bytes": 1457,
+      "sha256": "e7fb66da5d399e81b6f591449c6fa37ef0eb9e4f1e0fe60ffe4132efc8a5e2d4",
+      "excerpts": [
+        {
+          "start_line": 7,
+          "end_line": 17,
+          "bytes": 661,
+          "sha256": "47aed9fc530d204710b40723ceea3402fde71f23156141639cac8b1591628d17"
+        }
+      ]
+    },
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/ServiceDisconnect.kt",
+      "git_blob": "aeae65dd8624aa510c555c712a79ead24de16877",
+      "bytes": 1269,
+      "sha256": "e449ee72fd7535f353b5b5e118bc4be252a3533d936e415ecb16e0a8c97ba58b",
+      "excerpts": [
+        {
+          "start_line": 19,
+          "end_line": 30,
+          "bytes": 557,
+          "sha256": "7d73a18f84f52c3ed1cfe729d3faab66a24fac58567ac3e9f5a67e7975139e7e"
+        }
+      ]
+    },
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/AACPManager.kt",
+      "git_blob": "555e3189f0f2ca6dd4adfc0be695c1f94a5d6c6a",
+      "bytes": 89404,
+      "sha256": "153e4a1018e94e54b75659c1ad9244bd04510a49b1e16f8344430bee4a6b5078",
+      "excerpts": [
+        {
+          "start_line": 148,
+          "end_line": 157,
+          "bytes": 640,
+          "sha256": "f0f50cfca13212129f89958c8311a919462a7e7a8727f74a39d07d2353b35adf"
+        },
+        {
+          "start_line": 768,
+          "end_line": 801,
+          "bytes": 1894,
+          "sha256": "4ecc10e82a8499c2f9288e1cac8bad5571e0f2ddc2c76c5d353d5d87d70a718e"
+        },
+        {
+          "start_line": 1103,
+          "end_line": 1117,
+          "bytes": 671,
+          "sha256": "e8ee01c97118a3900a1c9eb1b4521f0d3b1d324ef8686af11777bc565f7ed390"
+        },
+        {
+          "start_line": 1538,
+          "end_line": 1595,
+          "bytes": 3740,
+          "sha256": "1134b4740930702104b6950e8583c0cf43533dc52df2c3d6ea1386112e364188"
+        },
+        {
+          "start_line": 1611,
+          "end_line": 1648,
+          "bytes": 1823,
+          "sha256": "76d6585185eb011c80695f09a5f27eed972ac1c246f942fe1ed9f52715398ed3"
+        }
+      ]
+    },
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/MticDiagnostics.kt",
+      "git_blob": "cbe0829070a789cc8a9c5d6dcbb222313fd0dd92",
+      "bytes": 8567,
+      "sha256": "5e899bd9adb6e40c081724b208539d16111b52936786789b9057f547a71c7cdd",
+      "excerpts": [
+        {
+          "start_line": 8,
+          "end_line": 19,
+          "bytes": 490,
+          "sha256": "f722fbf26e01b28e80a2421af27ed7a377cd200c12b413fffc1cc52b040647fc"
+        },
+        {
+          "start_line": 73,
+          "end_line": 90,
+          "bytes": 1239,
+          "sha256": "a811b36771c446ce7d0ac5703ebc0a9e9a7474991fe718693687b4f85cdf289f"
+        },
+        {
+          "start_line": 126,
+          "end_line": 186,
+          "bytes": 2883,
+          "sha256": "dba231e176a32b51f54a88a70e2ce6665e28f90c925e56b51eee974a8c79bce6"
+        }
+      ]
+    },
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/MticDiagnosticCollector.kt",
+      "git_blob": "552bffcbb30517237c62656180c576bf33a0016a",
+      "bytes": 4454,
+      "sha256": "d8dee64e83b10bfd49d3d284956fb73a548b491a39cdf3572b4ccb4022df7298",
+      "excerpts": [
+        {
+          "start_line": 14,
+          "end_line": 96,
+          "bytes": 4024,
+          "sha256": "f042aee5230d9efdcdaa111568a2a2f4883784a9f97cff8d2bee169b40f1aa80"
+        }
+      ]
+    },
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/MticDiagnosticsExport.kt",
+      "git_blob": "fd93b45d64a67bbdc7e3660288df99f79a805d56",
+      "bytes": 4901,
+      "sha256": "54ad6336e65627bb64d1f3087de89c193a65896714673ca293f05325a72ce1d3",
+      "excerpts": [
+        {
+          "start_line": 7,
+          "end_line": 25,
+          "bytes": 1390,
+          "sha256": "43060389f042d3ee488563188086c1750471d90da28b439a28a84696fb7ecda3"
+        },
+        {
+          "start_line": 57,
+          "end_line": 88,
+          "bytes": 1330,
+          "sha256": "a3ad37e56642fd6fd5807518e39a20fbf435fa0106a574333d48b53cc4573207"
+        }
+      ]
+    },
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/FirmwareUpdateController.kt",
+      "git_blob": "70f8d2240094d274222572d5b0716f2967001f92",
+      "bytes": 18628,
+      "sha256": "ec39a4cef601d6d73e27603d3a1db22953d803409f9fa0b4d1c9934a97089746",
+      "excerpts": [
+        {
+          "start_line": 239,
+          "end_line": 263,
+          "bytes": 1230,
+          "sha256": "b9745897eeece57906af757dcb1eef8c2c4bdbf641fd94614b4f28b89313336b"
+        }
+      ]
+    },
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/FirmwareUpdateSession.kt",
+      "git_blob": "90a4035881e36e17083cd975a587f2c1a19ead8c",
+      "bytes": 33983,
+      "sha256": "4e4553491be976b713d30e8c5c07b2ed22c5edd38023c46127248031c77c0c63",
+      "excerpts": [
+        {
+          "start_line": 588,
+          "end_line": 635,
+          "bytes": 2574,
+          "sha256": "586f57a325ecc1915cd1c3a387c0169a17d899bd46f7b9a5c9bb78a4340f231f"
+        },
+        {
+          "start_line": 662,
+          "end_line": 692,
+          "bytes": 1645,
+          "sha256": "a77fafdd578ba85cb46d396b4a11680b3a3cc4dcbb82f668027eeea679172e6c"
+        }
+      ]
+    },
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/FirmwareUpdatePeer.kt",
+      "git_blob": "aeba3fada44c99d597709885093073882f17933c",
+      "bytes": 5864,
+      "sha256": "b591a2df4b62eaecbbd97e7d6352fbb791e489af4070e1ab14e3f6b1e5a6e487",
+      "excerpts": [
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "bytes": 57,
+          "sha256": "31aa23d6e77e2ff7b1458c0c368637d32d8c4d0bf5a1751fb9933945dfe044d0"
+        }
+      ]
+    },
+    {
+      "path": "android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/CaseMtic.kt",
+      "git_blob": "4768d30c77582ad1bfd93711603762db6b7348b4",
+      "bytes": 7460,
+      "sha256": "8caa0d3f00da9e5ac0bbe014ae5a547d506431123760701a322823533202877c",
+      "excerpts": [
+        {
+          "start_line": 28,
+          "end_line": 40,
+          "bytes": 622,
+          "sha256": "744d54f6af3466f87fb89299f5587272a42d9f5d7dae9d8a308b0ea02e581745"
+        },
+        {
+          "start_line": 59,
+          "end_line": 73,
+          "bytes": 618,
+          "sha256": "46f8fb494f23aa4ccc4b540318d9b2d26d7d625250f139937f6867c2184ca08f"
+        },
+        {
+          "start_line": 75,
+          "end_line": 96,
+          "bytes": 1014,
+          "sha256": "439c6ee5b0bd40a8fdbf43935d7d2fa275469054d0c6b671d82326076ef63822"
+        },
+        {
+          "start_line": 133,
+          "end_line": 170,
+          "bytes": 1529,
+          "sha256": "32c44b943c6a1bdeefbe4ae9124c24cbfd9478c27dd034a4d59f723233e229cb"
+        }
+      ]
+    },
+    {
+      "path": "android/app/src/main/kotlin/me/kavishdevar/librepods/presentation/screens/apple/AudioDiagnosticsScreen.kt",
+      "git_blob": "290267270491478b044a2177899dd4c47268011e",
+      "bytes": 10251,
+      "sha256": "55d5ffefb4bbc802f3f2c65d6ed55a7bc262e5c99a42230c6a81e2b3a7b6da3c",
+      "excerpts": [
+        {
+          "start_line": 49,
+          "end_line": 109,
+          "bytes": 3946,
+          "sha256": "3fe5890f1c6f6136ed87c8c0807c13d2c5132332582c88f466fd53e776c67ec4"
+        },
+        {
+          "start_line": 141,
+          "end_line": 176,
+          "bytes": 2341,
+          "sha256": "a1425a4dab0fa04488009c5854bf5d93fbf72e2cc0b4a5fda7359c0f9adf6e14"
+        }
+      ]
+    },
+    {
+      "path": "docs/opcodes.md",
+      "git_blob": "a161b2217b7ac37c93e5a84600248f1a6ec842db",
+      "bytes": 6574,
+      "sha256": "f9fbca134e027bc9d3ac4c11e0b958bf1dd457bca7abd60525c2fb257ca67c08",
+      "excerpts": [
+        {
+          "start_line": 3,
+          "end_line": 28,
+          "bytes": 1521,
+          "sha256": "f75b6197381e6ead7d27382a1be08e0df1cd8c1a694f216d372aa687bb668089"
+        }
+      ]
+    },
+    {
+      "path": "android/PROTOCOL.md",
+      "git_blob": "95001d2da43ad6f7d2c46cc65695461cc4a548c5",
+      "bytes": 101438,
+      "sha256": "5788db079faa8c10cb2ce63c8e1a12e50ee5145b3be265537de438fd1d0f413c",
+      "excerpts": [
+        {
+          "start_line": 1507,
+          "end_line": 1516,
+          "bytes": 768,
+          "sha256": "266ae88e4d11285f5d8db8ed3573638bd04957c758fd7adb52fc83d19f827e3b"
+        }
+      ]
+    },
+    {
+      "path": "docs/airpods-pro3-9b47/audio-enablement.md",
+      "git_blob": "a78ef96d7a49bf06ca520d3c7e7f922ebce6011e",
+      "bytes": 11696,
+      "sha256": "993b3aaf57cc932c3193183fb81db5993bef4022715a0d852810dd5e0d6f4719",
+      "excerpts": [
+        {
+          "start_line": 140,
+          "end_line": 184,
+          "bytes": 2874,
+          "sha256": "79f18e471ff71f3933f51e79cfb4c6e1039412583dbb30926a3db17b9d85b423"
+        }
+      ]
+    },
+    {
+      "path": "docs/airpods-pro3-9b47/audio-transport.md",
+      "git_blob": "fe93f54d96ab8facda4bf1ac1f06594e0a2be7fa",
+      "bytes": 21214,
+      "sha256": "69c7a4bfde5a64dbbb85f299864531d8be10ecc509fffed6a7ccb45e1293aaf0",
+      "excerpts": [
+        {
+          "start_line": 94,
+          "end_line": 140,
+          "bytes": 2854,
+          "sha256": "2b244f645029bebb049f8d1d6e852035cdb54ab5e214bbbd59a8e75f43c2f1a7"
+        },
+        {
+          "start_line": 329,
+          "end_line": 362,
+          "bytes": 2215,
+          "sha256": "d97ed8508492bef6e04d0c127a1b37bf1349807c4e167114dfe635077762d254"
+        }
+      ]
+    },
+    {
+      "path": "docs/airpods-pro3-9b47/evidence/implementation-opportunities/reliability/FINDINGS.md",
+      "git_blob": "a14d7eb53002492ffc991ed0a4c550156504eedc",
+      "bytes": 4856,
+      "sha256": "9f96d6d28589583fe4e04b16ef7944f91b0a1d8d3630d4faee52a096464be542",
+      "excerpts": [
+        {
+          "start_line": 3,
+          "end_line": 11,
+          "bytes": 529,
+          "sha256": "704b69272ea0c85ba5e21726c6455f8b612fab023ce191ff3e8660420d9f422b"
+        }
+      ]
+    },
+    {
+      "path": "docs/airpods-pro3-9b47/evidence/audio-ingress-20261212/clock-subscribers/FINDINGS.md",
+      "git_blob": "c58ea55a6436d2f42b2165328dba8f120817d6d5",
+      "bytes": 16428,
+      "sha256": "8cb8e30e86f103ebc772660fe40216e503f2c90811d57c3b87acc9ca7853cb7f",
+      "excerpts": [
+        {
+          "start_line": 9,
+          "end_line": 17,
+          "bytes": 624,
+          "sha256": "b11be2227994a4def77076d9126cc048ee2607e1800d2768aa787433079bc238"
+        },
+        {
+          "start_line": 191,
+          "end_line": 198,
+          "bytes": 554,
+          "sha256": "ca8b2845c0eb0aae83da01d0a8715024b89bd1d309b903eaae41be1b993519cc"
+        }
+      ]
+    },
+    {
+      "path": "docs/airpods-pro3-9b47/evidence/audio-teardown-ordering-20261212/st5-stream-effects/FINDINGS.md",
+      "git_blob": "48cb5a79e3e77316a7709e3f2fd8ee377234e4dd",
+      "bytes": 8055,
+      "sha256": "7f34c43ec31eeb0a16402567fcef9d584016a44b146dd7a7d8f3c3938fbe09e4",
+      "excerpts": [
+        {
+          "start_line": 39,
+          "end_line": 46,
+          "bytes": 374,
+          "sha256": "cbf8c62daf4b0c066394a633edebd8e6e1f4d25763cb65e9fdf5303b7282f080"
+        },
+        {
+          "start_line": 69,
+          "end_line": 96,
+          "bytes": 1477,
+          "sha256": "3b77b0f53c053f2e5d930d7a2c8be4b0b58a9d1761db3eae7ea2c2769770cb44"
+        }
+      ]
+    }
+  ],
+  "source_excerpts_sha256": "6bea1fbf6bb63f1f3fc0b24e84c3fd03c430d6f8b262ece635792ff0819a466d"
+}

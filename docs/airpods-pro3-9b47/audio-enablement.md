@@ -6,7 +6,8 @@ This **9 December 2026** follow-up resolves several conditions left open in the
 audio-stream teardown, one provider gate is populated from remote Bluetooth
 Device ID SDP, and an MTIC solicitation retries queued metrics in an applicable
 logger state. The existing LibrePods receiver can consume an audio asset without
-retaining its content.
+retaining its unknown content; retention now depends on optional diagnostic
+capture and its bounds, described below.
 
 These are static firmware/source findings and a recheck of the existing Mac
 capture. **No native `0x00110001` audio record has been captured on the user's
@@ -16,6 +17,9 @@ the pinned proof, sanitized capture receipts and reproducible checks.
 The **11 December 2026** [collector-mode correction](evidence/protocol-audit-20261211/mtic/FINDINGS.md)
 adds a separate interpretation boundary: matching native ID/version and length
 does not establish that the shared fields came from the `dwn0` histogram path.
+The **12 December 2026** [Android implementation audit](evidence/audio-service-periodic-20261212/implementation-contract/FINDINGS.md)
+pins the current source to `f47e29a`: bounded MTIC capture/export is implemented,
+while the existing audio parser still lacks that collection-provenance gate.
 
 ## 1. What must happen before the phone can use a report
 
@@ -26,11 +30,12 @@ does not establish that the shared fields came from the `dwn0` histogram path.
 | Queueing | The exporter uses native metric `0x11`, version 1; the logger initializes locally | Successful source collection and enqueue on Android have not been observed |
 | MTIC solicitation | UARP type `0x11` with tag `MTIC` reaches the logger's queue-reconsideration event | It neither starts measurement nor guarantees an offer in every state |
 | Asset transport | MTIC offers/range transfers use UARP over AACP `0x4f` | The existing capture contains other metrics, not this audio record |
-| App retention | LibrePods already consumes eligible unsolicited MTIC assets | Its battery reader discards unknown metadata/payloads; diagnostic retention must be implemented |
+| App retention | The existing session supports optional bounded copies of validated MTIC records and manual export | Capture must be enabled; caps can omit content, and the current audio parser lacks the required collection-provenance check |
 
 Keep these stages distinct when investigating an absent row. Receiving battery
 telemetry demonstrates part of the transport, not eligibility or production of
-the audio metric. An empty app result can also reflect discarded content.
+the audio metric. Missing retained or decoded content can also reflect disabled
+capture, diagnostic limits or an unrecognized record family.
 
 ## 2. Device ID SDP supplies the peer gate
 
@@ -137,20 +142,20 @@ event `0x00110001`, so metric-specific dependencies also remain open.
 [logger state](evidence/audio-enablement/mtic-state/FINDINGS.md),
 [capture ordering](evidence/audio-enablement/capture/FINDINGS.md).
 
-## 5. The existing app discards unknown MTIC content
+## 5. Historical app audit and current optional retention
 
 The source audit is pinned to LibrePods
 `bc556f1111cf98b838dd7d57e4605353ce15517e`. Its normal accepted control connection
 starts the discovery session for bonded Pro 3 earbuds. A firmware install is
 not required to receive eligible unsolicited MTIC assets.
 
-| Component/boundary | Existing behavior |
+| Component/boundary | Behavior at the audited `bc556f1` revision |
 | --- | --- |
 | `FirmwareUpdateSession` | Receives offers, requests ranges and completes transfers for supported peers/protocols |
 | `CaseMtic` | Validates structure and traverses metadata/payload sections without retaining a whole raw asset |
 | `MticBatteryHealth` | Recognizes selected battery layouts; other schemas produce no battery readings |
 | Unknown metadata/payload | Read and discarded; a structurally valid asset can still complete with result `1` |
-| Ordinary packet history | Automatic UARP traffic is not appended by its current send/receive path |
+| Ordinary packet history | Automatic UARP traffic is not appended by that revision's send/receive path |
 | Temporary offer probe | Takes the `0x4f` consumer and does not serve as a replacement MTIC collector |
 
 The audited built-in session and offer-probe senders contain no UARP
@@ -158,21 +163,40 @@ message-type-`0x11` solicitation. This bounded negative does not exclude the
 generic raw-packet facility or an independent probe. Native metric `0x11`, UARP
 message type `0x11`, and range-response status `0x11` are different namespaces.
 
-Adding a request alone could therefore finish a transfer while leaving us with
-no useful audio diagnostic data. The implementation target is **bounded
-retention, decoding and export attached to the existing session**. Preserve its
-asset-size/range/overlap validation, peer/model checks, current socket ownership,
-connection generation, cancellation and timeout behavior.
+At that revision, adding a request alone could finish a transfer without
+retaining useful audio diagnostic data. The proposed bounded diagnostic sink
+has since been implemented. At the later audited commit `f47e29a`,
+`MticDiagnosticCollector` observes the existing validated range traversal and
+retains descriptors, metadata and payloads under an explicit capture token.
+Unknown schemas can be retained without successful native-field decoding;
+battery extraction continues through the same transfer.
 
-**Evidence:** [app receive and persistence audit](evidence/audio-enablement/app-audit/FINDINGS.md).
+Capture starts disabled and uses a memory-only archive. Opening Audio Diagnostics
+or changing its capture toggle does not itself solicit an MTIC asset. Retention
+is limited to 4 KiB per metadata section, 64 KiB per payload, and 128 KiB / 64 rows
+per asset. The archive retains at most 16 assets / 1 MiB; manual JSON export is
+capped at 4 MiB. Omission metadata identifies diagnostic copies dropped by those
+limits; the underlying transfer's validation and limits remain separate.
 
-## 6. Concrete diagnostic implementation and first experiment
+Capture-token, current-socket and control-session checks guard publication, and
+retired generations cannot publish delayed results. The exported completion
+stage is locally validated, before the later accessory completion acknowledgement;
+its timestamps use the host wall clock. Neither that stage nor those timestamps
+establish a device measurement interval or live delivery of the audio record.
 
-A diagnostic record should retain its original metadata and payload alongside
-model/firmware, source peer, asset/descriptor identity, type/version, payload
-size, connection generation and host offer/completion timestamps. Keep unknown
-schemas exportable without assigning speculative field names. Battery extraction
-must continue to operate through the same validated transfer.
+**Evidence:** [historical receive/persistence audit](evidence/audio-enablement/app-audit/FINDINGS.md)
+and [current implementation contract](evidence/audio-service-periodic-20261212/implementation-contract/FINDINGS.md).
+
+## 6. Current interpretation boundary and first experiment
+
+The implemented collector retains bounded raw copies alongside model/firmware,
+source peer, asset/descriptor identity, connection generation and host
+offer/completion timestamps. Raw preservation is separate from semantic decoding.
+At `f47e29a`, `MticAudioQualityParser` checks the record family and firmware but
+then labels the selected words as `plc` and `gap` without a collection-mode input
+or provenance check. The UI and exporter use those labels. This remains an
+implementation correction; the following evidence-based interpretation rule
+does not describe a gate already enforced by the current parser.
 
 Recognize the [reviewed audio record family](audio-transport.md#2-a-concrete-decoder-target)
 only when the firmware/model scope, MTIC tag, native event `0x00110001`, version
@@ -192,7 +216,8 @@ The first experiment should establish:
    AirPods received.
 2. Whether the audio stream reaches the snapshot/export teardown path while its
    control connection remains available.
-3. Which complete MTIC records arrive and are retained, including unknown types.
+3. Which locally validated MTIC records arrive, which raw copies are retained,
+   and which sections or rows are omitted by diagnostic limits.
 4. Whether a bounded solicitation changes delivery of already queued records.
 
 Successful battery MTIC, a request acknowledgement, and a decoded audio record

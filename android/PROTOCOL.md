@@ -58,6 +58,21 @@ headers include the full little-endian opcode; high-byte aliases are rejected.
 Malformed reports preserve the last accepted state. Connection-specific capability
 and hearing reports are cleared when their transport is replaced or retired.
 
+Logical service closure uses an exact six-byte outer type-2/service-4 request;
+its final word remains opaque. The current receiver handles it before sensor
+delivery and ordinary-message validation, after checking source-socket ownership.
+Retirement clears readiness/session state and pending work. A type-3 success
+response is captured only for the accepted settings socket and uses the terminal
+closing path, with a 250 ms close fallback and closure after write failure.
+Peer closure does not send ordinary gesture-restoration commands. These host
+transport actions do not establish physical ACL loss or firmware audio recovery.
+
+Firmware ST5, application events `5`/`9` and policy message `0x10c` belong to
+internal notification namespaces. They are not aliases for AACP ear-detection
+opcode `0x0005`, control opcode `0x0009` or smart-routing opcode `0x0010`.
+See the [implementation contract pinned to `f47e29a`](../docs/airpods-pro3-9b47/evidence/audio-service-periodic-20261212/implementation-contract/FINDINGS.md)
+for the current receive path and its distinction from the older missing-close audit.
+
 The capability request is `04 00 04 00 01 00 08`. A response starts
 `04 00 04 00 02 00`, followed by a count and fixed-width ID/value entries. IDs
 `03..08` and `30` carry four little-endian bytes; other recognized IDs carry one.
@@ -1505,7 +1520,7 @@ are separate assets flowing in opposite directions. LibrePods and the tester
 use the same MTIC reader during an explicit update.
 
 On AirPods Pro 3, LibrePods also reads announced MTIC assets over the normal
-paired control session. It retains only the last reported battery-health
+paired control session. Its battery-health state retains the last reported
 fields for each component. The battery decoder matches the model, event and
 payload length from the 9B47 telemetry schema before reading cycle count,
 capacity, charging time or historical battery temperatures. The earbud reports identify physical side
@@ -1514,6 +1529,39 @@ field leaves capacity unavailable unless another supported report supplies it.
 Temperature reports contain maximum, average and minimum in that order as
 little-endian 16-bit integers in whole degrees Celsius. The case triplet
 starts at payload offset `0x5f` and the earbud triplet at `0x87`.
+
+Optional Audio Diagnostics capture retains bounded copies from the same
+validated MTIC traversal, including unknown schemas. Capture starts disabled,
+keeps data in memory and persists it only through a manual JSON export. Opening
+the screen or changing its capture toggle does not itself solicit an MTIC asset.
+Battery extraction continues through the existing transfer.
+
+| Diagnostic-copy limit | Bound |
+| --- | ---: |
+| Metadata section | 4 KiB |
+| Payload | 64 KiB |
+| Retained asset | 128 KiB / 64 rows |
+| Archive | 1 MiB / 16 assets |
+| JSON export | 4 MiB |
+
+These limits can omit diagnostic sections or rows without changing the existing
+transfer validation; omission fields accompany the retained copy. Capture tokens,
+current-socket/control-session guards and retired-generation checks prevent an
+old capture from publishing into a replacement session. Exported completion is
+locally validated, before the later accessory completion acknowledgement, and
+timestamps use the host wall clock. They do not measure a device sample interval
+or acoustic latency.
+
+At audited commit `f47e29a`, the diagnostic parser recognizes the reviewed
+model/event/firmware/451-byte record family and then labels selected words as
+PLC/GAP without a collection-mode provenance gate. The
+[later producer evidence](../docs/airpods-pro3-9b47/audio-transport.md#the-same-positions-carry-alternate-values-in-modes-4-and-5)
+shows alternate values at the same offsets in modes 4/5. Those existing labels
+therefore do not confirm histogram semantics for an individual record. Raw
+retention remains useful; qualifying interpretation is an outstanding runtime
+correction. The [current source audit](../docs/airpods-pro3-9b47/evidence/audio-service-periodic-20261212/implementation-contract/FINDINGS.md)
+pins the implementation and its limits, without claiming live receipt of the
+target audio row or a playback fix.
 
 The case starts a firmware pull by reading the 44-byte SuperBinary header and
 40-byte payload descriptors. Its first payload in the Tahoe capture was BAPP at

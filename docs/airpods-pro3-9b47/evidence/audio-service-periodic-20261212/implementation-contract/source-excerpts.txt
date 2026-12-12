@@ -1,0 +1,1097 @@
+FILE android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/types/Opcodes.kt
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 3-32
+    3|sealed interface Opcode { val value: Byte }
+    4|
+    5|data class UnknownOpcode(override val value: Byte): Opcode
+    6|
+    7|enum class ConnectOpcode(override val value: Byte): Opcode {
+    8|    SOMETHING (0x01);
+    9|
+   10|    companion object {
+   11|        fun fromByte(value: Byte): Opcode =
+   12|            entries.firstOrNull { it.value == value }?: UnknownOpcode(value)
+   13|    }
+   14|}
+   15|
+   16|enum class MessageOpcode(override val value: Byte): Opcode {
+   17|    CAPABILITIES_REQUEST(0x01),
+   18|    CAPABILITIES(0x02),
+   19|    BATTERY_INFO_REQUEST(0x03),
+   20|    BATTERY_INFO(0x04),
+   21|    EAR_DETECTION_REQUEST(0x05),
+   22|    EAR_DETECTION(0x06),
+   23|    BUD_ROLE_REQUEST(0x07),
+   24|    BUD_ROLE(0x08),
+   25|    CONTROL_COMMAND(0x09),
+   26|    DEVICE_LIST(0x0B),
+   27|    MAC_ADDRESS(0x0C),
+   28|    AUDIO_SOURCE_REQUEST(0x0D),
+   29|    AUDIO_SOURCE(0x0E),
+   30|    REQUEST_NOTIFICATIONS(0x0F),
+   31|    SMART_ROUTING(0x10),
+   32|    SMART_ROUTING_RESPONSE(0x11),
+
+FILE android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/types/ControlCommand.kt
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 46-56
+   46|enum class ControlCommandIdentifier(val value: Byte) {
+   47|    MIC_MODE(0x01),
+   48|    SCAN(0x02),
+   49|    RESET(0x03),
+   50|    BASIC_DOUBLE_TAP_MODE(0x04),
+   51|    BUTTON_SEND_MODE(0x05),
+   52|    OWNS_CONNECTION(0x06),
+   53|    TAP_INTERVAL(0x07),
+   54|    BUD_ROLE(0x08),
+   55|    DEBUG_GET_DATA(0x09),
+   56|    EAR_DETECTION_CONFIG(0x0A),
+
+FILE android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/PacketSafety.kt
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 7-17
+    7|internal fun validRawAacpPacket(data: ByteArray): Boolean = data.size in 6..65_535 &&
+    8|    data[1] == 0.toByte() && data[3] == 0.toByte() && data[5] == 0.toByte()
+    9|
+   10|internal fun validAacpMessage(data: ByteArray): Boolean = validRawAacpPacket(data) &&
+   11|    data[0] == 4.toByte() && data[2] == 4.toByte()
+   12|
+   13|/** Outer type 2/service 4. The last word is opaque, not a message opcode or reason. */
+   14|internal fun settingsDisconnectRequest(data: ByteArray): Boolean = data.size == 6 &&
+   15|    data[0] == 2.toByte() && data[1] == 0.toByte() && data[2] == 4.toByte() && data[3] == 0.toByte()
+   16|
+   17|internal fun settingsDisconnectResponse(): ByteArray = byteArrayOf(3, 0, 4, 0, 0, 0)
+
+FILE android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/ServiceDisconnect.kt
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 19-30
+   19|/** Readiness must already be retired. Closing BluetoothSocket aborts a blocked write. */
+   20|internal fun finishLogicalServiceClose(writeResponse: () -> Unit, close: () -> Unit,
+   21|    timeoutMillis: Long = 250) {
+   22|    val closed = AtomicBoolean()
+   23|    val closeOnce = { if (closed.compareAndSet(false, true)) close() }
+   24|    var timeout: ScheduledFuture<*>? = null
+   25|    try {
+   26|        timeout = serviceCloseTimer.schedule({ closeOnce() }, timeoutMillis, TimeUnit.MILLISECONDS)
+   27|        writeResponse()
+   28|    } finally {
+   29|        timeout?.cancel(false)
+   30|        closeOnce()
+
+FILE android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/AACPManager.kt
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 148-157
+  148|    private val updateController = lazy {
+  149|        FirmwareUpdateController(firmwareHistory, ::sendAudioPacket, resumeDevice = device.bluetoothDevice,
+  150|            diagnosticsCapture = { device.audioDiagnostics.captureToken },
+  151|            onMticDiagnostics = { expected, asset ->
+  152|                val session = device.state.value.controlSession
+  153|                connectionScope?.launch {
+  154|                    publishForTransport(this@AACPManager, expected, ::captureSettingsSocket) {
+  155|                        if (device.state.value.controlSession == session) device.audioDiagnostics.retain(session, asset)
+  156|                    }
+  157|                }
+
+FILE android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/AACPManager.kt
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 768-801
+  768|    fun processPacket(packet: ByteArray, sourceSocket: BluetoothSocket? = captureAudioSocket(), readAtNanos: Long = 0) {
+  769|        if (sourceSocket == null || !ownsAudioSocket(sourceSocket)) return
+  770|        // A logical close is terminal even while the physical socket survives. Do this before
+  771|        // sensor reconciliation, which can itself send ordinary start/stop commands.
+  772|        if (settingsDisconnectRequest(packet)) {
+  773|            disconnectInternal(sourceSocket, notifyDevice = true, temporaryFirmwareLoss = true,
+  774|                peerServiceClose = true)
+  775|            return
+  776|        }
+  777|        // A protobuf record can span reads; feed continuation bytes before the AACP header guard.
+  778|        val sensors = synchronized(this) {
+  779|            if (ownsAudioSocket(sourceSocket)) rtBuddyManager else null
+  780|        }
+  781|        sensors?.feed(packet, readAtNanos)
+  782|        if (successfulSettingsConnectResponse(packet)) {
+  783|            settingsReady(sourceSocket)
+  784|            return
+  785|        }
+  786|        if (!validAacpMessage(packet)) {
+  787|            Log.w(TAG, "Ignoring malformed AACP message (${packet.size} bytes)")
+  788|            return
+  789|        }
+  790|        val opcode = packet[4]
+  791|        if (opcode.toInt() in 0x47..0x4a) publishForTransport(this, sourceSocket, ::captureAudioSocket) {
+  792|            firmwareRouteChanged()
+  793|            if (opcode.toInt() in 0x47..0x48) {
+  794|                if (updateController.isInitialized()) updateController.value.primaryChanged(sourceSocket)
+  795|            } else if (device.metadata.value.model == AirPodsModel.AIRPODS_PRO_3) beginFirmwareSession()
+  796|        }
+  797|        when (MessageOpcode.fromByte(opcode)) {
+  798|            MessageOpcode.UARP_DATA -> {
+  799|                val probe = firmwareProbe
+  800|                if (probe?.first === sourceSocket) probe.second.feed(packet)
+  801|                else if (updateController.isInitialized()) updateController.value.feed(sourceSocket, packet)
+
+FILE android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/AACPManager.kt
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 1103-1117
+ 1103|            else -> {
+ 1104|                val packet = AACPPacket.createUnknownPacket(
+ 1105|                    opcode = MessageOpcode.fromByte(opcode),
+ 1106|                    payload = packet.copyOfRange(6, packet.size)
+ 1107|                )
+ 1108|                publishForTransport(this, sourceSocket, ::captureAudioSocket) {
+ 1109|                    device.updateState {
+ 1110|                        it.copy(
+ 1111|                            aacpPackets = it.aacpPackets + packet
+ 1112|                        )
+ 1113|                    }
+ 1114|                }
+ 1115|                if (Log.isLoggable(TAG, Log.DEBUG))
+ 1116|                    Log.d(TAG, "Unhandled messageOpcode received: ${opcode.toHexString()}")
+ 1117|            }
+
+FILE android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/AACPManager.kt
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 1538-1595
+ 1538|    private fun disconnectInternal(expected: BluetoothSocket?, notifyDevice: Boolean = false,
+ 1539|        preserveControlState: Boolean = false, hearingRefresh: ControlSessionRefresh? = null,
+ 1540|        temporaryFirmwareLoss: Boolean = false, peerServiceClose: Boolean = false,
+ 1541|        clearStemDelegation: Boolean = false): Boolean {
+ 1542|        var retiredSensors: RTBuddyManager? = null
+ 1543|        var finalPackets: List<ByteArray> = emptyList()
+ 1544|        val retired = retireForTransport(this, expected, { socket }) {
+ 1545|            finalPackets = finalServicePackets(expected, peerServiceClose, clearStemDelegation)
+ 1546|            device.audioDiagnostics.retireSession(device.state.value.controlSession)
+ 1547|            val preserveNearbyBattery = pendingConnect?.takeIf { it.socket === expected }?.preserveNearbyBattery == true
+ 1548|            retiredSensors = rtBuddyManager
+ 1549|            if (hearingRefresh == null || hearingRefresh.cancelled) {
+ 1550|                motionOwners.clear()
+ 1551|                motionOwners = MotionOwners()
+ 1552|            }
+ 1553|            HeadTracking.reset()
+ 1554|            resetFirmwareConnection(temporary = temporaryFirmwareLoss)
+ 1555|            socket = null
+ 1556|            pendingConnect = null
+ 1557|            rtBuddyManager = null
+ 1558|            settingsStartup = null
+ 1559|            microphoneRequested = null
+ 1560|            connectionEpoch.incrementAndGet()
+ 1561|            device.att.disconnect()
+ 1562|            connectionScope?.cancel()
+ 1563|            connectionScope = null
+ 1564|            controlTimeouts.values.forEach { it.cancel() }
+ 1565|            controlTimeouts.clear()
+ 1566|            listeningModeWrites.clear()
+ 1567|            eqTimeout?.cancel()
+ 1568|            eqTimeout = null
+ 1569|            device.updateState {
+ 1570|                val retainedBatteries = batteryAfterDisconnect(it.battery,
+ 1571|                    preserveNearbyBattery || (preserveControlState && !notifyDevice))
+ 1572|                it.copy(battery = retainedBatteries, connectedDevices = emptyList(), capabilities = emptySet(), budRoleRaw = emptyList(), caseInfo = null,
+ 1573|                    conversationAwarenessState = 0, conversationAwarenessSequence = 0, lastListeningModeRequest = null,
+ 1574|                    quietListeningModeReport = null,
+ 1575|                    controlStates = if (preserveControlState)
+ 1576|                        it.cachedControlStates(device.settings.value, device.metadata.value.modelNumber) else emptyMap(),
+ 1577|                    requestedControls = emptyMap(), liveControlReports = emptySet(), requestedCustomEq = null,
+ 1578|                    aacpPackets = emptyList(), liveFirmwareMetadata = null,
+ 1579|                    hearingModes = hearingStateAfterRefresh(hearingRefresh), controlSession = 0, accommodationsRequest = accommodationsStateAfterRefresh(hearingRefresh), hearingAidData = byteArrayOf(), transparencyData = byteArrayOf(),
+ 1580|                    hearingAidReadStatus = SettingsReadStatus.WAITING, transparencyReadStatus = SettingsReadStatus.WAITING,
+ 1581|                    loudSoundReductionReadStatus = SettingsReadStatus.WAITING,
+ 1582|                    headTrackingState = BuddyState.INACTIVE, hrmState = BuddyState.INACTIVE, currentHeartRate = null)
+ 1583|            }
+ 1584|            // The notification belongs to this retirement, before a replacement can be published.
+ 1585|            if (notifyDevice) runCatching { device.onAacpDisconnected() }.onFailure {
+ 1586|                Log.w(TAG, "Disconnect notification failed: ${it.javaClass.simpleName}")
+ 1587|            }
+ 1588|        }
+ 1589|        if (!retired) return false
+ 1590|        closeRetiredTransport(expected, finalPackets)
+ 1591|        // Outside the manager monitor and after close releases any in-flight gesture writer.
+ 1592|        if (expected != null) device.retireStemGestures(expected)
+ 1593|        retiredSensors?.close()
+ 1594|        Log.i(TAG, "disconnected")
+ 1595|        return true
+
+FILE android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/AACPManager.kt
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 1611-1648
+ 1611|    /** Called under retirement's publication guard, before readiness is cleared. */
+ 1612|    private fun finalServicePackets(expected: BluetoothSocket?, peerServiceClose: Boolean,
+ 1613|        clearStemDelegation: Boolean): List<ByteArray> {
+ 1614|        if (expected == null || captureSettingsSocket() !== expected) return emptyList()
+ 1615|        return when {
+ 1616|            peerServiceClose -> listOf(settingsDisconnectResponse())
+ 1617|            clearStemDelegation -> buildList {
+ 1618|                if (device.needsStemButtonSendCleanup(expected)) add(stemButtonSendReleasePacket())
+ 1619|                add(stemGestureReleasePacket())
+ 1620|            }
+ 1621|            else -> emptyList()
+ 1622|        }
+ 1623|    }
+ 1624|
+ 1625|    /** Only captured terminal packets may be written after retirement; ordinary sends are already disabled. */
+ 1626|    private fun closeRetiredTransport(expected: BluetoothSocket?, closingPackets: List<ByteArray>) {
+ 1627|        val closeSocket = {
+ 1628|            runCatching { expected?.close() }.onFailure { error ->
+ 1629|                Log.e(TAG, "Error closing socket: ${error.javaClass.simpleName}")
+ 1630|            }
+ 1631|            Unit
+ 1632|        }
+ 1633|        if (closingPackets.isNotEmpty() && expected != null) {
+ 1634|            runCatching {
+ 1635|                finishLogicalServiceClose(writeResponse = {
+ 1636|                    synchronized(expected) {
+ 1637|                        if (expected.isConnected) {
+ 1638|                            for (packet in closingPackets) {
+ 1639|                                expected.outputStream.write(packet)
+ 1640|                                expected.outputStream.flush()
+ 1641|                            }
+ 1642|                        }
+ 1643|                    }
+ 1644|                }, close = closeSocket)
+ 1645|            }.onFailure { error ->
+ 1646|                Log.w(TAG, "Final service write failed: ${error.javaClass.simpleName}")
+ 1647|            }
+ 1648|        } else closeSocket()
+
+FILE android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/MticDiagnostics.kt
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 8-19
+    8|/** Limits apply to diagnostic copies only. The existing one-MiB UARP transfer limit is unchanged. */
+    9|object MticDiagnosticLimits {
+   10|    const val MAX_METADATA_BYTES = 4 * 1024
+   11|    const val MAX_PAYLOAD_BYTES = 64 * 1024
+   12|    const val MAX_ASSET_BYTES = 128 * 1024
+   13|    const val MAX_ROWS = 64
+   14|    const val MAX_ARCHIVE_BYTES = 1024 * 1024
+   15|    const val MAX_ASSETS = 16
+   16|    const val MAX_EXPORT_BYTES = 4 * 1024 * 1024
+   17|}
+   18|
+   19|enum class MticOmission { METADATA_LIMIT, PAYLOAD_LIMIT, ASSET_LIMIT }
+
+FILE android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/MticDiagnostics.kt
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 73-90
+   73|object MticAudioQualityParser {
+   74|    const val EVENT = 0x00110001
+   75|    const val PAYLOAD_SIZE = 451
+   76|
+   77|    /** 9B47 proof: docs/airpods-pro3-9b47/audio-transport.md, “A concrete decoder target”. */
+   78|    fun parse(row: MticDiagnosticRow, peerModel: String?, activeFirmware: String?,
+   79|        assetVersion: List<Long>): MticAudioQuality? {
+   80|        if (row.tag != CaseMtic.TAG || !reviewedFirmware(peerModel, activeFirmware, assetVersion)) return null
+   81|        val identity = row.identity ?: return null
+   82|        if (identity.model != "A3064" || identity.event != EVENT || row.payloadLength != PAYLOAD_SIZE) return null
+   83|        val payload = row.payloadBytes?.takeIf { it.size == PAYLOAD_SIZE } ?: return null
+   84|        fun bin(offset: Int) = (payload[offset].toInt() and 255) or ((payload[offset + 1].toInt() and 255) shl 8)
+   85|        // The fifth slots at 0x5d/0x67 and scalar counters have no established meaning here.
+   86|        return MticAudioQuality(List(4) { bin(0x55 + it * 2) }, List(4) { bin(0x5f + it * 2) })
+   87|    }
+   88|
+   89|    private fun reviewedFirmware(peerModel: String?, activeFirmware: String?, assetVersion: List<Long>): Boolean =
+   90|        peerModel in firmwareBudModels && activeFirmware == "9B47" && assetVersion == listOf(9L, 1L, 47L, 0L)
+
+FILE android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/MticDiagnostics.kt
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 126-186
+  126|data class MticDiagnosticsState(
+  127|    val enabled: Boolean = false,
+  128|    val assets: List<ArchivedMticAsset> = emptyList(),
+  129|    val retainedBytes: Int = 0,
+  130|    val evictedAssets: Long = 0,
+  131|) {
+  132|    val audioRecordCount: Int get() = assets.sumOf { it.asset.audioRecordCount }
+  133|    val rowCount: Int get() = assets.sumOf { it.asset.rows.size }
+  134|}
+  135|
+  136|/** Explicit opt-in, memory-only ring. Manual export is the only persistence path. */
+  137|class MticDiagnosticsArchive {
+  138|    private val mutableState = MutableStateFlow(MticDiagnosticsState())
+  139|    val state = mutableState.asStateFlow()
+  140|    private var token = 0L
+  141|    private var retiredThrough = 0L
+  142|
+  143|    val isEnabled: Boolean get() = mutableState.value.enabled
+  144|    val captureToken: Long? @Synchronized get() = token.takeIf { isEnabled }
+  145|
+  146|    @Synchronized fun setEnabled(enabled: Boolean) {
+  147|        if (enabled == isEnabled) return
+  148|        token++
+  149|        mutableState.value = MticDiagnosticsState(enabled = enabled)
+  150|    }
+  151|
+  152|    @Synchronized fun clear() {
+  153|        token++
+  154|        mutableState.value = MticDiagnosticsState(enabled = isEnabled)
+  155|    }
+  156|
+  157|    /** Call within the current-socket publication guard, using that accepted control session. */
+  158|    @Synchronized fun retain(connectionGeneration: Long, asset: MticDiagnosticAsset): Boolean {
+  159|        val prior = mutableState.value
+  160|        if (!prior.enabled || asset.captureToken != token || connectionGeneration <= retiredThrough) return false
+  161|        if (asset.retainedBytes > MticDiagnosticLimits.MAX_ASSET_BYTES || asset.rows.size > MticDiagnosticLimits.MAX_ROWS) return false
+  162|        if (prior.assets.any { it.asset.sessionId == asset.sessionId && it.asset.sequence == asset.sequence }) return false
+  163|        val kept = prior.assets.toMutableList()
+  164|        var bytes = prior.retainedBytes
+  165|        var evicted = prior.evictedAssets
+  166|        while (kept.isNotEmpty() && (kept.size >= MticDiagnosticLimits.MAX_ASSETS ||
+  167|                bytes + asset.retainedBytes > MticDiagnosticLimits.MAX_ARCHIVE_BYTES)) {
+  168|            bytes -= kept.removeAt(0).asset.retainedBytes
+  169|            evicted++
+  170|        }
+  171|        kept += ArchivedMticAsset(connectionGeneration, asset)
+  172|        mutableState.value = prior.copy(assets = kept.toList(), retainedBytes = bytes + asset.retainedBytes, evictedAssets = evicted)
+  173|        return true
+  174|    }
+  175|
+  176|    /** Keep completed history for review; reject delayed publication from retired generations. */
+  177|    @Synchronized fun retireSession(connectionGeneration: Long) {
+  178|        if (connectionGeneration <= 0) return
+  179|        retiredThrough = maxOf(retiredThrough, connectionGeneration)
+  180|        val prior = mutableState.value
+  181|        mutableState.value = prior.copy(assets = prior.assets.map {
+  182|            if (it.connectionGeneration <= retiredThrough) it.copy(retired = true) else it
+  183|        })
+  184|    }
+  185|
+  186|    fun exportJson(): String = MticDiagnosticsExport.encode(state.value)
+
+FILE android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/MticDiagnosticCollector.kt
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 14-96
+   14|/** Observes CaseMtic's validated traversal. It does not choose ranges or change protocol validation. */
+   15|internal class MticDiagnosticCollector(private val context: MticCaptureContext) {
+   16|    private val header = ByteArray(44)
+   17|    private var globalMetadata: ByteArray? = null
+   18|    private var globalMetadataOmitted = false
+   19|    private var retainedBytes = 44 + 30 // Header and announcement are always included.
+   20|    private val rows = mutableListOf<MticDiagnosticRow>()
+   21|    private var descriptor: ByteArray? = null
+   22|    private var metadata: ByteArray? = null
+   23|    private var payload: ByteArray? = null
+   24|    private val omissions = mutableSetOf<MticOmission>()
+   25|    private var rowIndex = 0
+   26|
+   27|    fun select(section: CaseMtic.Section, part: Int, structure: ByteArray, length: Int) {
+   28|        when (section) {
+   29|            CaseMtic.Section.GLOBAL_METADATA -> {
+   30|                globalMetadata = reserve(length, MticDiagnosticLimits.MAX_METADATA_BYTES)
+   31|                globalMetadataOmitted = globalMetadata == null
+   32|            }
+   33|            CaseMtic.Section.METADATA -> {
+   34|                rowIndex = part
+   35|                omissions.clear()
+   36|                descriptor = null
+   37|                metadata = null
+   38|                payload = null
+   39|                if (part >= MticDiagnosticLimits.MAX_ROWS ||
+   40|                    retainedBytes + 40 > MticDiagnosticLimits.MAX_ASSET_BYTES) return
+   41|                descriptor = structure.copyOf(40)
+   42|                retainedBytes += 40
+   43|                metadata = reserve(length, MticDiagnosticLimits.MAX_METADATA_BYTES)
+   44|                if (metadata == null) omissions += if (length > MticDiagnosticLimits.MAX_METADATA_BYTES)
+   45|                    MticOmission.METADATA_LIMIT else MticOmission.ASSET_LIMIT
+   46|            }
+   47|            CaseMtic.Section.PAYLOAD -> if (descriptor != null) {
+   48|                payload = reserve(length, MticDiagnosticLimits.MAX_PAYLOAD_BYTES)
+   49|                if (payload == null) omissions += if (length > MticDiagnosticLimits.MAX_PAYLOAD_BYTES)
+   50|                    MticOmission.PAYLOAD_LIMIT else MticOmission.ASSET_LIMIT
+   51|            }
+   52|            else -> Unit
+   53|        }
+   54|    }
+   55|
+   56|    private fun reserve(length: Int, maximum: Int): ByteArray? {
+   57|        if (length !in 0..maximum || retainedBytes + length > MticDiagnosticLimits.MAX_ASSET_BYTES) return null
+   58|        retainedBytes += length
+   59|        return ByteArray(length)
+   60|    }
+   61|
+   62|    fun collect(section: CaseMtic.Section, data: ByteBuffer, offset: Int) {
+   63|        val target = when (section) {
+   64|            CaseMtic.Section.HEADER -> header
+   65|            CaseMtic.Section.GLOBAL_METADATA -> globalMetadata
+   66|            CaseMtic.Section.METADATA -> metadata
+   67|            CaseMtic.Section.PAYLOAD -> payload
+   68|            CaseMtic.Section.DESCRIPTOR -> null
+   69|        } ?: return
+   70|        data.duplicate().get(target, offset, data.remaining())
+   71|    }
+   72|
+   73|    fun finishRow() {
+   74|        val bytes = descriptor ?: return
+   75|        val fields = ByteBuffer.wrap(bytes)
+   76|        rows += MticDiagnosticRow(rowIndex, fields.getInt(4), fields.getInt(24), fields.getInt(28),
+   77|            fields.getInt(32), fields.getInt(36), bytes, metadata, payload, omissions.toSet())
+   78|        descriptor = null
+   79|        metadata = null
+   80|        payload = null
+   81|    }
+   82|
+   83|    fun finish(announcement: ByteArray, source: MticSourcePeer, completedAtMillis: Long): MticDiagnosticAsset {
+   84|        val offer = ByteBuffer.wrap(announcement)
+   85|        val id = offer.getShort(6).toInt() and 0xffff
+   86|        val size = offer.getInt(24)
+   87|        val parts = offer.getShort(28).toInt() and 0xffff
+   88|        return MticDiagnosticAsset(
+   89|            context.token, context.sessionId, context.sequence, context.routeGeneration,
+   90|            source.endpointId, source.model, source.activeFirmware, source.protocolVersion, id, size,
+   91|            List(4) { offer.getInt(8 + it * 4).toLong() and 0xffff_ffffL },
+   92|            context.offeredAtMillis, completedAtMillis, parts, rows.toList(), parts - rows.size,
+   93|            globalMetadataOmitted, announcement.copyOf(), header, globalMetadata,
+   94|        )
+   95|    }
+   96|}
+
+FILE android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/MticDiagnosticsExport.kt
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 7-25
+    7|object MticDiagnosticsExport {
+    8|    fun encode(state: MticDiagnosticsState): String {
+    9|        require(state.assets.size <= MticDiagnosticLimits.MAX_ASSETS &&
+   10|            state.assets.sumOf { it.asset.retainedBytes } <= MticDiagnosticLimits.MAX_ARCHIVE_BYTES)
+   11|        return buildString {
+   12|            append("{\"format\":\"librepods-mtic-diagnostics\",\"version\":1,")
+   13|            append("\"rawEncoding\":\"base64\",\"captureEnabled\":${state.enabled},")
+   14|            append("\"completionStage\":\"locally-validated\",\"timestampSource\":\"host-wall-clock\",")
+   15|            append("\"retainedBytes\":${state.retainedBytes},\"evictedAssets\":${state.evictedAssets},")
+   16|            append("\"interpretation\":")
+   17|            quoted("Complete MTIC records only. Unknown raw fields may contain identifiers. Audio bins are saturating run-length histograms; interval, cache freshness and scalar loss counts are unknown. PLC final bin includes zero or eight-plus. GAP final bin is eight-plus. No matching record does not mean zero errors.")
+   18|            append(",\"assets\":[")
+   19|            state.assets.forEachIndexed { index, archived ->
+   20|                if (index > 0) append(',')
+   21|                asset(archived)
+   22|            }
+   23|            append("]}")
+   24|        }.also {
+   25|            check(it.toByteArray(Charsets.UTF_8).size <= MticDiagnosticLimits.MAX_EXPORT_BYTES) { "Diagnostic export exceeds limit" }
+
+FILE android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/MticDiagnosticsExport.kt
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 57-88
+   57|        append(",\"payload\":"); binary(value.payloadBytes)
+   58|        append(",\"omissions\":[")
+   59|        value.omissions.forEachIndexed { index, omission ->
+   60|            if (index > 0) append(',')
+   61|            quoted(omission.name)
+   62|        }
+   63|        append(']')
+   64|        value.identity?.let {
+   65|            append(",\"model\":"); quoted(it.model)
+   66|            append(",\"nativeEvent\":${it.event.toLong() and 0xffff_ffffL},\"nativeMetric\":${it.metric},\"nativeVersion\":${it.version}")
+   67|        }
+   68|        asset.audioQuality(value)?.let {
+   69|            append(",\"audioQuality9B47\":{\"plc\":[${it.plc.joinToString(",")}],\"gap\":[${it.gap.joinToString(",")}]}")
+   70|        }
+   71|        append('}')
+   72|    }
+   73|
+   74|    private fun StringBuilder.binary(bytes: ByteArray?) = quoted(bytes?.let { Base64.getEncoder().encodeToString(it) })
+   75|
+   76|    private fun StringBuilder.quoted(value: String?) {
+   77|        if (value == null) { append("null"); return }
+   78|        append('"')
+   79|        value.forEach { char ->
+   80|            when (char) {
+   81|                '"' -> append("\\\"")
+   82|                '\\' -> append("\\\\")
+   83|                '\n' -> append("\\n")
+   84|                '\r' -> append("\\r")
+   85|                '\t' -> append("\\t")
+   86|                else -> if (char.code < 32) append("\\u${char.code.toString(16).padStart(4, '0')}") else append(char)
+   87|            }
+   88|        }
+
+FILE android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/FirmwareUpdateController.kt
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 239-263
+  239|            onIdentity = { identity -> if (current === run) onIdentity(identity) },
+  240|            onBatteryHealth = onBatteryHealth?.let { publish ->
+  241|                { reading -> if (current === run) publish(run.socket, reading) }
+  242|            },
+  243|            diagnosticsCapture = { captureDiagnostics(run) },
+  244|            onMticDiagnostics = mticDiagnosticsPublisher(run),
+  245|            shouldExpirePassiveMtic = { current === run && !run.install.isCompleted },
+  246|            onCaseRouteEnded = {
+  247|                synchronized(this) { if (current === run) history.caseRouteEnded() }
+  248|            },
+  249|            scheduleReadRetry = { retry -> scope.launch { delay(5_000); retry() } },
+  250|            onRootReset = {
+  251|                synchronized(this) {
+  252|                    if (current === run) {
+  253|                        history.disconnected()
+  254|                        onRootReset()
+  255|                    }
+  256|                }
+  257|            })
+  258|
+  259|    private fun captureDiagnostics(run: Run): Long? = if (current === run) diagnosticsCapture() else null
+  260|
+  261|    private fun mticDiagnosticsPublisher(run: Run): ((MticDiagnosticAsset) -> Unit)? = onMticDiagnostics?.let { publish ->
+  262|        { record -> if (current === run) publish(run.socket, record) }
+  263|    }
+
+FILE android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/FirmwareUpdateSession.kt
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 588-635
+  588|    private fun incomingMtic(peer: FirmwareUpdatePeer, body: ByteArray) {
+  589|        if (!peer.transferProtocol || (peer.id == 0 && !hasBudMticConsumer(peer))) return
+  590|        if (peer.model != null && !canReadMticFrom(peer)) return
+  591|        val mtic = peer.mtic
+  592|        if (mtic == null) {
+  593|            val context = if (onMticDiagnostics != null) diagnosticsCapture()?.let { token ->
+  594|                MticCaptureContext(token, diagnosticSessionId, ++diagnosticSequence, diagnosticRouteGeneration, diagnosticsClock())
+  595|            } else null
+  596|            val incoming = CaseMtic.from(body, readBatteryHealth = onBatteryHealth != null, diagnosticContext = context) ?: return
+  597|            if (peer.challenge?.id == incoming.id) return
+  598|            peer.mtic = incoming
+  599|        } else if (!mtic.announcement.contentEquals(body)) return
+  600|        startMtic(peer, repeatOffer = true)
+  601|    }
+  602|
+  603|    private fun canReadMticFrom(peer: FirmwareUpdatePeer): Boolean =
+  604|        (peer.id != 0 && peer.model == CASE) || (hasBudMticConsumer(peer) && peer.model in firmwareBudModels)
+  605|
+  606|    private fun hasBudMticConsumer(peer: FirmwareUpdatePeer): Boolean = onBatteryHealth != null ||
+  607|        (onMticDiagnostics != null && (peer.mtic?.diagnosticToken != null || diagnosticsCapture() != null))
+  608|
+  609|    private fun finishMtic(peer: FirmwareUpdatePeer, data: ByteBuffer) {
+  610|        val mtic = peer.mtic ?: return
+  611|        if (data.remaining() != 4 || mtic.result == 0) return
+  612|        if (data.u16() != mtic.id || data.u16() != mtic.result) return
+  613|        peer.mtic = null
+  614|        noteProgress(peer)
+  615|        // Some cases leave version reads unanswered while sending MTIC.
+  616|        if (mtic.result == 1) requestMissingVersions(peer)
+  617|    }
+  618|
+  619|    private fun startMtic(peer: FirmwareUpdatePeer, repeatOffer: Boolean = false) {
+  620|        val mtic = peer.mtic ?: return
+  621|        val root = peers[0] ?: return
+  622|        if (!canReadMticFrom(peer) || !hasMticTransferConsumer(mtic)) return
+  623|        if (root.model !in firmwareBudModels || !root.transferProtocol) return
+  624|        val firstAcknowledgement = !mtic.acknowledged
+  625|        if (!mtic.acknowledged || repeatOffer) {
+  626|            mtic.acknowledged = true
+  627|            send(peer, 0x0d, mtic.announcement)
+  628|            if (mtic.result != 0) send(peer, 9, words(mtic.id, mtic.result))
+  629|        }
+  630|        requestMticRange(peer, mtic)
+  631|        if (!closed && firstAcknowledgement && asset == null) watchPassiveMtic(peer, mtic)
+  632|    }
+  633|
+  634|    private fun hasMticTransferConsumer(mtic: CaseMtic): Boolean =
+  635|        asset != null || onBatteryHealth != null || mtic.diagnosticToken != null
+
+FILE android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/FirmwareUpdateSession.kt
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 662-692
+  662|    private fun receiveMticRange(peer: FirmwareUpdatePeer, data: ByteBuffer): Boolean {
+  663|        val mtic = peer.mtic ?: return false
+  664|        if (data.remaining() < 12 || (data.getShort(data.position() + 2).toInt() and 0xffff) != mtic.id) return false
+  665|        val status = data.u16()
+  666|        data.short // Asset ID already matched.
+  667|        val offset = data.uint32()
+  668|        val requested = data.u16()
+  669|        val count = data.u16()
+  670|        if (!mtic.awaiting || offset != mtic.offset.toLong() || requested != mtic.requested) return true
+  671|        mtic.awaiting = false
+  672|        if (mtic.diagnosticToken != diagnosticsCapture()) mtic.discardDiagnostics()
+  673|        if (status != 0 || count != data.remaining() || count !in 1..requested) mtic.reject() else mtic.consume(data)
+  674|        noteProgress(peer)
+  675|        peer.mticProgress++
+  676|        if (mtic.result == 0) {
+  677|            requestMticRange(peer, mtic)
+  678|        } else {
+  679|            send(peer, 9, words(mtic.id, mtic.result))
+  680|            if (!closed && mtic.result == 1) {
+  681|                for (reading in mtic.batteryHealth) {
+  682|                    val matchingModel = reading.model == peer.model ||
+  683|                        (reading.model in firmwareBudModels && peer.model in firmwareBudModels)
+  684|                    if (matchingModel) onBatteryHealth?.invoke(reading)
+  685|                }
+  686|                if (!closed && peers[peer.id] === peer) {
+  687|                    mtic.takeDiagnostics(peer.id, peer.model, peer.active?.displayVersion(), peer.protocolVersion,
+  688|                        diagnosticsClock())?.let { onMticDiagnostics?.invoke(it) }
+  689|                }
+  690|            }
+  691|        }
+  692|        return true
+
+FILE android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/FirmwareUpdatePeer.kt
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 8-8
+    8|internal val firmwareBudModels = setOf("A3063", "A3064")
+
+FILE android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/CaseMtic.kt
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 28-40
+   28|    private var diagnostics = diagnosticContext?.let(::MticDiagnosticCollector)
+   29|
+   30|    val diagnosticToken: Long? get() = diagnosticContext?.token
+   31|
+   32|    fun discardDiagnostics() { diagnostics = null }
+   33|
+   34|    fun takeDiagnostics(endpointId: Int, peerModel: String?, activeFirmware: String?, protocolVersion: Int,
+   35|        completedAtMillis: Long): MticDiagnosticAsset? {
+   36|        if (result != 1) return null
+   37|        val collected = diagnostics ?: return null
+   38|        diagnostics = null
+   39|        return collected.finish(announcement, MticSourcePeer(endpointId, peerModel, activeFirmware, protocolVersion), completedAtMillis)
+   40|    }
+
+FILE android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/CaseMtic.kt
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 59-73
+   59|
+   60|    fun consume(data: ByteBuffer) {
+   61|        val count = data.remaining()
+   62|        if (result != 0 || count !in 1..requested) {
+   63|            reject()
+   64|            return
+   65|        }
+   66|        diagnostics?.collect(section, data, offset - start)
+   67|        if (section == Section.HEADER || section == Section.DESCRIPTOR ||
+   68|            section == Section.METADATA && readHealthMetadata) {
+   69|            data.get(structure, offset - start, count)
+   70|        }
+   71|        if (section == Section.PAYLOAD) healthLayout?.collect(data, offset - start, healthFields)
+   72|        offset += count
+   73|        while (offset == end && result == 0) advance()
+
+FILE android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/CaseMtic.kt
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 75-96
+   75|
+   76|    private fun advance() {
+   77|        val fields = ByteBuffer.wrap(structure)
+   78|        when (section) {
+   79|            Section.HEADER -> {
+   80|                val offer = ByteBuffer.wrap(announcement)
+   81|                val validHeader = fields.getInt(0) == 2 && fields.getInt(4) == 44 && fields.getInt(8) == size
+   82|                val sameVersion = fields.getLong(12) == offer.getLong(8) && fields.getLong(20) == offer.getLong(16)
+   83|                val validTable = fields.getInt(36) == 44 && fields.getInt(40) == parts * 40
+   84|                if (!validHeader || !sameVersion || !validTable) {
+   85|                    reject()
+   86|                    return
+   87|                }
+   88|                dataSection(Section.GLOBAL_METADATA, fields.getInt(28), fields.getInt(32))
+   89|            }
+   90|            Section.GLOBAL_METADATA -> descriptor()
+   91|            Section.DESCRIPTOR -> {
+   92|                if (fields.getInt(0) != 40) {
+   93|                    reject()
+   94|                    return
+   95|                }
+   96|                payloadOffset = fields.getInt(32)
+
+FILE android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/CaseMtic.kt
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 133-170
+  133|    private fun descriptor() = select(Section.DESCRIPTOR, 44 + part * 40, 40)
+  134|
+  135|    private fun dataSection(next: Section, pos: Int, length: Int) {
+  136|        val firstOffset = if (length == 0) 0 else tableEnd
+  137|        if (length !in 0..size || pos !in firstOffset..size - length) {
+  138|            reject()
+  139|            return
+  140|        }
+  141|        val nextUsed = dataSections.nextSetBit(pos)
+  142|        if (nextUsed in pos until pos + length) {
+  143|            reject()
+  144|            return
+  145|        }
+  146|        dataSections.set(pos, pos + length)
+  147|        select(next, pos, length)
+  148|    }
+  149|
+  150|    private fun select(next: Section, pos: Int, length: Int) {
+  151|        section = next
+  152|        start = pos
+  153|        offset = pos
+  154|        end = pos + length
+  155|        diagnostics?.select(next, part, structure, length)
+  156|    }
+  157|
+  158|    companion object {
+  159|        const val TAG = 0x4d544943
+  160|        fun from(body: ByteArray, readBatteryHealth: Boolean = false,
+  161|            diagnosticContext: MticCaptureContext? = null): CaseMtic? {
+  162|            if (body.size != 30) return null
+  163|            val fields = ByteBuffer.wrap(body)
+  164|            val id = fields.getShort(6).toInt() and 0xffff
+  165|            val size = fields.getInt(24)
+  166|            val parts = fields.getShort(28).toInt() and 0xffff
+  167|            if (fields.int != TAG || fields.short.toInt() != 10 || id !in 1..65534) return null
+  168|            if (parts == 0 || size !in (44 + 40 * parts)..(1024 * 1024)) return null
+  169|            return CaseMtic(body.copyOf(), id, size, parts, readBatteryHealth, diagnosticContext)
+  170|        }
+
+FILE android/app/src/main/kotlin/me/kavishdevar/librepods/presentation/screens/apple/AudioDiagnosticsScreen.kt
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 49-109
+   49|/** Observes the existing UARP session; opening this screen never sends a request. */
+   50|@Composable
+   51|fun AudioDiagnosticsScreen(archive: MticDiagnosticsArchive, navigateBack: (() -> Unit)? = null) {
+   52|    val state by archive.state.collectAsState()
+   53|    val context = LocalContext.current
+   54|    val scope = rememberCoroutineScope()
+   55|    var pendingExport by remember { mutableStateOf<MticDiagnosticsState?>(null) }
+   56|    var exporting by remember { mutableStateOf(false) }
+   57|    var exportResult by remember { mutableStateOf<Boolean?>(null) }
+   58|    val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+   59|        val snapshot = pendingExport
+   60|        pendingExport = null
+   61|        if (uri == null || snapshot == null) {
+   62|            exporting = false
+   63|        } else scope.launch {
+   64|            try {
+   65|                exportResult = withContext(Dispatchers.IO) {
+   66|                    runCatching {
+   67|                        val bytes = MticDiagnosticsExport.encode(snapshot).toByteArray(Charsets.UTF_8)
+   68|                        requireNotNull(context.contentResolver.openOutputStream(uri, "wt")).use { it.write(bytes) }
+   69|                    }.isSuccess
+   70|                }
+   71|            } finally { exporting = false }
+   72|        }
+   73|    }
+   74|    StyledScaffold(title = stringResource(R.string.audio_diagnostics_title), navigateBack = navigateBack) { top, bottom ->
+   75|        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+   76|            LazyColumn(
+   77|                modifier = Modifier.widthIn(max = 544.dp).fillMaxSize(),
+   78|                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = top + 8.dp, bottom = bottom + 24.dp),
+   79|                verticalArrangement = Arrangement.spacedBy(16.dp),
+   80|            ) {
+   81|                item {
+   82|                    StyledList(description = stringResource(R.string.audio_diagnostics_opt_in_description)) {
+   83|                        styledToggle(label = stringResource(R.string.audio_diagnostics_capture), checked = state.enabled,
+   84|                            onCheckedChange = archive::setEnabled)
+   85|                    }
+   86|                }
+   87|                item {
+   88|                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+   89|                        Text(stringResource(R.string.audio_diagnostics_summary, state.assets.size, state.rowCount,
+   90|                            state.retainedBytes / 1024), style = MaterialTheme.typography.titleMedium)
+   91|                        Text(stringResource(if (state.audioRecordCount == 0) R.string.audio_diagnostics_no_audio
+   92|                            else R.string.audio_diagnostics_audio_count, state.audioRecordCount),
+   93|                            style = MaterialTheme.typography.bodyMedium)
+   94|                        Text(stringResource(R.string.audio_diagnostics_interpretation), style = MaterialTheme.typography.bodySmall)
+   95|                        if (state.evictedAssets > 0) Text(stringResource(R.string.audio_diagnostics_evicted, state.evictedAssets),
+   96|                            style = MaterialTheme.typography.bodySmall)
+   97|                    }
+   98|                }
+   99|                item {
+  100|                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+  101|                        StyledButton(modifier = Modifier.weight(1f), enabled = state.assets.isNotEmpty() && !exporting,
+  102|                            onClick = {
+  103|                                pendingExport = state
+  104|                                exporting = true
+  105|                                exportResult = null
+  106|                                export.launch("librepods-mtic-${System.currentTimeMillis()}.json")
+  107|                            }) { Text(stringResource(R.string.audio_diagnostics_export)) }
+  108|                        StyledButton(modifier = Modifier.weight(1f), enabled = state.assets.isNotEmpty() && !exporting,
+  109|                            onClick = archive::clear) { Text(stringResource(R.string.audio_diagnostics_clear)) }
+
+FILE android/app/src/main/kotlin/me/kavishdevar/librepods/presentation/screens/apple/AudioDiagnosticsScreen.kt
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 141-176
+  141|            val preview = asset.rows.sortedByDescending { asset.audioQuality(it) != null }.take(4)
+  142|            preview.forEach { row ->
+  143|                HorizontalDivider()
+  144|                val type = row.identity?.event?.let { "0x${it.toUInt().toString(16).padStart(8, '0')}" }
+  145|                    ?: stringResource(R.string.audio_diagnostics_unknown)
+  146|                Text(stringResource(R.string.audio_diagnostics_row, row.index + 1, type, row.payloadLength),
+  147|                    style = MaterialTheme.typography.labelMedium)
+  148|                val audio = asset.audioQuality(row)
+  149|                if (audio != null) Histogram(audio)
+  150|                else Text(stringResource(R.string.audio_diagnostics_raw_only), style = MaterialTheme.typography.bodySmall)
+  151|                if (row.omissions.isNotEmpty()) Text(stringResource(R.string.audio_diagnostics_row_capped),
+  152|                    style = MaterialTheme.typography.bodySmall)
+  153|            }
+  154|            if (asset.rows.size > preview.size) Text(stringResource(R.string.audio_diagnostics_more_rows,
+  155|                asset.rows.size - preview.size), style = MaterialTheme.typography.bodySmall)
+  156|            if (asset.omittedRows > 0 || asset.globalMetadataOmitted) Text(
+  157|                stringResource(R.string.audio_diagnostics_asset_capped, asset.omittedRows), style = MaterialTheme.typography.bodySmall)
+  158|        }
+  159|    }
+  160|}
+  161|
+  162|@Composable
+  163|private fun Histogram(quality: MticAudioQuality) {
+  164|    val columns = listOf("1", "2–3", "4–7", "8+")
+  165|    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+  166|        Text(stringResource(R.string.audio_diagnostics_run_length), Modifier.weight(1.3f), style = MaterialTheme.typography.labelSmall)
+  167|        columns.forEach { Text(it, Modifier.weight(1f), style = MaterialTheme.typography.labelSmall) }
+  168|    }
+  169|    listOf(R.string.audio_diagnostics_plc to quality.plc, R.string.audio_diagnostics_gap to quality.gap).forEach { (label, bins) ->
+  170|        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+  171|            Text(stringResource(label), Modifier.weight(1.3f), style = MaterialTheme.typography.bodySmall)
+  172|            bins.forEach { Text(it.toString(), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall) }
+  173|        }
+  174|    }
+  175|    Text(stringResource(R.string.audio_diagnostics_plc_last_bin), style = MaterialTheme.typography.labelSmall)
+  176|}
+
+FILE docs/opcodes.md
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 3-28
+    3|AACP messages on service `0x04` normally start with `04 00 04 00`, followed by
+    4|a little-endian 16-bit opcode and its payload. The [Android opcode enum](../android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/types/Opcodes.kt)
+    5|also names messages for which LibrePods has no implemented feature. Opcode,
+    6|control-identifier, capability-entry and HID-report numbers are separate
+    7|namespaces even when their numeric values coincide.
+    8|
+    9|## Outer packet types
+   10|
+   11|The opcode table below applies to **type 4** messages. Outer types `0x00` and
+   12|`0x01` are connect request and response, while `0x02` and `0x03` are logical
+   13|service disconnect request and response. In the observed service-4 shape:
+   14|
+   15|```text
+   16|02 00 04 00 00 00    disconnect request
+   17|03 00 04 00 00 00    successful disconnect response
+   18|```
+   19|
+   20|This is not opcode zero, and it does not by itself establish physical Bluetooth
+   21|ACL loss. The request's trailing word is uninterpreted; do not label it a reason
+   22|code or derive a lease from the disconnect's timing. The pinned 9B47 client and
+   23|server receivers retire the logical service, so later type-4 restoration writes
+   24|would target a retired service. See the
+   25|[firmware locators and lifecycle boundary](airpods-pro3-9b47/host-features.md#logical-service-disconnect-is-terminal).
+   26|The [current-app audit](airpods-pro3-9b47/evidence/implementation-opportunities/reliability/FINDINGS.md)
+   27|identifies an unhandled receive case and specifies handling before sensor
+   28|delivery as well as before the ordinary-message guard.
+
+FILE android/PROTOCOL.md
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 1507-1516
+ 1507|On AirPods Pro 3, LibrePods also reads announced MTIC assets over the normal
+ 1508|paired control session. It retains only the last reported battery-health
+ 1509|fields for each component. The battery decoder matches the model, event and
+ 1510|payload length from the 9B47 telemetry schema before reading cycle count,
+ 1511|capacity, charging time or historical battery temperatures. The earbud reports identify physical side
+ 1512|independently of relay endpoint and current primary role. A zero capacity
+ 1513|field leaves capacity unavailable unless another supported report supplies it.
+ 1514|Temperature reports contain maximum, average and minimum in that order as
+ 1515|little-endian 16-bit integers in whole degrees Celsius. The case triplet
+ 1516|starts at payload offset `0x5f` and the earbud triplet at `0x87`.
+
+FILE docs/airpods-pro3-9b47/audio-enablement.md
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 140-184
+  140|## 5. The existing app discards unknown MTIC content
+  141|
+  142|The source audit is pinned to LibrePods
+  143|`bc556f1111cf98b838dd7d57e4605353ce15517e`. Its normal accepted control connection
+  144|starts the discovery session for bonded Pro 3 earbuds. A firmware install is
+  145|not required to receive eligible unsolicited MTIC assets.
+  146|
+  147|| Component/boundary | Existing behavior |
+  148|| --- | --- |
+  149|| `FirmwareUpdateSession` | Receives offers, requests ranges and completes transfers for supported peers/protocols |
+  150|| `CaseMtic` | Validates structure and traverses metadata/payload sections without retaining a whole raw asset |
+  151|| `MticBatteryHealth` | Recognizes selected battery layouts; other schemas produce no battery readings |
+  152|| Unknown metadata/payload | Read and discarded; a structurally valid asset can still complete with result `1` |
+  153|| Ordinary packet history | Automatic UARP traffic is not appended by its current send/receive path |
+  154|| Temporary offer probe | Takes the `0x4f` consumer and does not serve as a replacement MTIC collector |
+  155|
+  156|The audited built-in session and offer-probe senders contain no UARP
+  157|message-type-`0x11` solicitation. This bounded negative does not exclude the
+  158|generic raw-packet facility or an independent probe. Native metric `0x11`, UARP
+  159|message type `0x11`, and range-response status `0x11` are different namespaces.
+  160|
+  161|Adding a request alone could therefore finish a transfer while leaving us with
+  162|no useful audio diagnostic data. The implementation target is **bounded
+  163|retention, decoding and export attached to the existing session**. Preserve its
+  164|asset-size/range/overlap validation, peer/model checks, current socket ownership,
+  165|connection generation, cancellation and timeout behavior.
+  166|
+  167|**Evidence:** [app receive and persistence audit](evidence/audio-enablement/app-audit/FINDINGS.md).
+  168|
+  169|## 6. Concrete diagnostic implementation and first experiment
+  170|
+  171|A diagnostic record should retain its original metadata and payload alongside
+  172|model/firmware, source peer, asset/descriptor identity, type/version, payload
+  173|size, connection generation and host offer/completion timestamps. Keep unknown
+  174|schemas exportable without assigning speculative field names. Battery extraction
+  175|must continue to operate through the same validated transfer.
+  176|
+  177|Recognize the [reviewed audio record family](audio-transport.md#2-a-concrete-decoder-target)
+  178|only when the firmware/model scope, MTIC tag, native event `0x00110001`, version
+  179|and **451-byte** payload match. Interpret four PLC and four GAP `uint16le` bins
+  180|only after establishing `dwn0` collection provenance. Modes `4`/`5` put
+  181|alternate, narrowed values and explicit zeros at the same offsets, so matching
+  182|type/length or seeing zeros cannot supply that provenance. A reliable
+  183|discriminator in the delivered record remains unproven; preserve the complete
+  184|payload and keep unknown-mode fields unlabeled. The adjacent fifth slots
+
+FILE docs/airpods-pro3-9b47/audio-transport.md
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 94-140
+   94|These are offsets into **one descriptor's decoded payload**. They are not
+   95|offsets into a Bluetooth packet, the UARP range-response body or the complete
+   96|SuperBinary asset. Require the firmware/model scope, MTIC tag, native type,
+   97|version and payload length together to recognize the reviewed record family.
+   98|Those checks alone do not establish that the words are `dwn0` histograms.
+   99|
+  100|### The same positions carry alternate values in modes 4 and 5
+  101|
+  102|Collector `0x135cec` obtains a mode and chooses a different source for modes
+  103|`4` and `5`. Mode `4` reads a 56-byte property-`0x132` reply from graph component
+  104|`0x64756c6c` (`dull`); mode `5` reads a 20-byte reply from `0x64756c74` (`dult`).
+  105|The [installed proxy bindings](evidence/protocol-followup-20261211/mtic/FINDINGS.md)
+  106|identify `dull` as the ULLA receiver and `dult` as the ULLA Lite receiver.
+  107|Neither branch reads the `dwn0` PLC/GAP histogram properties. The callback
+  108|copies the resulting fields into the same shared quality-cache positions
+  109|without checking the mode.
+  110|
+  111|Let `R[n]` denote the little-endian 32-bit word at byte offset `n` of that
+  112|mode's property reply. `low16` means truncation to the low 16 bits.
+  113|
+  114|| Decoded MTIC position | Mode `4` value | Mode `5` value |
+  115|| --- | --- | --- |
+  116|| Four words at `+0x55`, `+0x57`, `+0x59`, `+0x5b` | All zero | All zero |
+  117|| `+0x5f` | `low16(R[0x20])` | `low16(R[0x04])` |
+  118|| `+0x61` | `low16(R[0x24])` | `low16(R[0x08])` |
+  119|| `+0x63` | `low16(R[0x28] + R[0x2c])` | `low16(R[0x0c] + R[0x10])` |
+  120|| `+0x65` | Literal zero | Literal zero |
+  121|
+  122|The actual collector/callback replay verifies these copies and narrowing. The
+  123|common provider supplies the established payload offsets; the replay does not
+  124|execute UARP delivery. This pass does not prove a live mode-`4`/`5` MTIC offer
+  125|or resolve their complete counter semantics. It does establish that the shared
+  126|cache and copy methods do not provide one unconditional histogram schema.
+  127|
+  128|Keep these words unlabeled until a trustworthy mode discriminator or other
+  129|evidence establishes `dwn0` provenance for the particular record. The fetched
+  130|mode is not copied by this snapshot callback, but this local omission does not
+  131|prove that every other field in the complete payload lacks a discriminator.
+  132|Zeros in the apparent PLC slots cannot independently prove zero concealment.
+  133|
+  134|The subsequent mode-source trace follows internal audio-mode request types
+  135|`3` and `4` to cached sequence modes `4` and `5`, respectively. The accepted
+  136|setter copies the configuration before its later transition/application work,
+  137|so reading that cache alone does not establish synchronized physical state at
+  138|the sample instant. Existing stream-type and codec-related cache bytes occupy
+  139|native payload `+0x51/+0x52`; neither is yet proved to be a collector-mode tag.
+  140|Keep request type, cached sequence mode and stream type as separate namespaces.
+
+FILE docs/airpods-pro3-9b47/audio-transport.md
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 329-362
+  329|## 7. Implementation direction
+  330|
+  331|The fork already has the transport work needed to begin observation:
+  332|
+  333|- [`FirmwareUpdateSession.kt`](../../android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/FirmwareUpdateSession.kt)
+  334|  handles MTIC offers, root/downstream UARP messages, range requests and transfer
+  335|  completion during a normal paired session.
+  336|- [`CaseMtic.kt`](../../android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/CaseMtic.kt)
+  337|  validates the SuperBinary structure and consumes its sections.
+  338|- [`MticBatteryHealth.kt`](../../android/core/src/main/kotlin/me/kavishdevar/librepods/core/bluetooth/aacp/MticBatteryHealth.kt)
+  339|  selects known battery layouts. Unknown layouts are traversed without retaining
+  340|  their native payload as a new diagnostic record.
+  341|
+  342|Those observations refer to repository base commit `150717eda6f5e29bbfdaef02c5042b67518174be`.
+  343|The existing [paired MTIC contract](../../android/PROTOCOL.md) describes the
+  344|battery-health behavior. The present contribution changes none of that code.
+  345|
+  346|A useful next implementation is a bounded diagnostic sink attached to the
+  347|existing MTIC reader: retain descriptor/model/native type/version/length,
+  348|connection generation, offer/completion times and the complete privately
+  349|exportable payload. Recognize the `0x00110001` record family only with the
+  350|verified 451-byte layout. Assign PLC/GAP histogram labels only with established
+  351|`dwn0` provenance; retain alternate or unknown-mode fields as raw values.
+  352|Preserve unknown records without guessing names. Keep the existing
+  353|asset-size, range, generation and lifecycle checks.
+  354|
+  355|The first device experiment should establish **whether the audio row appears
+  356|and under what connection/stream conditions**. Correlate any received row with
+  357|stream transitions and the decoder's reset semantics before treating multiple
+  358|reports as deltas. A missing row does not imply zero PLC or zero gaps. The
+  359|subsequent [enablement investigation](audio-enablement.md) identifies the SDP
+  360|gate input and ordinary stream-stop trigger. Its app audit shows why retaining
+  361|unknown records is needed before a passive collection or solicitation trial can
+  362|answer the remaining live-delivery question.
+
+FILE docs/airpods-pro3-9b47/evidence/implementation-opportunities/reliability/FINDINGS.md
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 3-11
+    3|## Result
+    4|
+    5|The protocol already documents the terminal service-4 request
+    6|`02 00 04 00 00 00` and its success response `03 00 04 00 00 00`.
+    7|The current application's receive path does not handle that request: after
+    8|offering the bytes to the sensor framer, it rejects the six-byte request as a
+    9|malformed ordinary AACP message and returns. There is no acknowledgement or
+   10|logical-service retirement in that path. This is a source finding at revision
+   11|`12c7de6763dfa473e0d0afcce3ba94f385272449`, not a newly reproduced device failure.
+
+FILE docs/airpods-pro3-9b47/evidence/audio-ingress-20261212/clock-subscribers/FINDINGS.md
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 9-17
+    9|It does not retry the failed tracker cancellation at this stage.
+   10|
+   11|A connected, controlled execution now continues the earlier cancellation-error
+   12|fixture through the original broker, subscriber and state engines. With another
+   13|BT-clock client still active, the selected client release completes locally;
+   14|the sync machine reaches `109`, the shared stream reaches terminal state `40`,
+   15|and the stream emits namespace `0x5354`, code `5` (ST5). **The underlying
+   16|source tracker remains `updt`, with zero scheduling words and unchanged checked PI fields.**
+   17|The upper teardown notification therefore still does not establish that the
+
+FILE docs/airpods-pro3-9b47/evidence/audio-ingress-20261212/clock-subscribers/FINDINGS.md
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 191-198
+  191|| Sync `109`, entry action `55` | Invoke associated stream virtual `+0x5c` |
+  192|| Installed A2DP stream `+0x5c` | `0x10425c` builds stream message `0x126` |
+  193|| Shared stream `39`, event `38` | Enter terminal shared state `40` |
+  194|| Shared `40`, entry action `39` | Invoke stream virtual `+0x7c → 0x104390` |
+  195|| Stream completion method | Call `0x1044b4` with namespace `0x5354`, code `5`, and stream ID |
+  196|
+  197|This joins the selected clock-completion route to the ST5 boundary previously
+  198|documented by the audio-trigger package. It does not execute the later ST5
+
+FILE docs/airpods-pro3-9b47/evidence/audio-teardown-ordering-20261212/st5-stream-effects/FINDINGS.md
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 39-46
+   39|
+   40|The installed ST5 listener queues `0x10ed00`, retaining stream type, event and ID.
+   41|For selected stream ID `0x55aa`, its original callback executes:
+   42|
+   43|| Class | Actual lower call | Reason-1 branch | Later app event |
+   44|| --- | --- | --- | ---: |
+   45|| A2DP, type `2` | `0x789f4(0x55aa, 1, 0, 0)` | `0x78a70` | `5` |
+   46|| HFP, type `1` | `0x7d4ec(0x55aa, 1, 0, 0)` | `0x7d556` | `9` |
+
+FILE docs/airpods-pro3-9b47/evidence/audio-teardown-ordering-20261212/st5-stream-effects/FINDINGS.md
+COMMIT f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6
+LINES 69-96
+   69|
+   70|Actual receiver **`0x8f988`** runs after the lower API. Its event still carries
+   71|`0x55aa`, and its recorded context snapshot already reflects the clearing for
+   72|matched, ready cases. It does not reconstruct the ID from the cleared field.
+   73|
+   74|The receiver switch selects `0x8fa76` for app event `5` and `0x8fa8e` for `9`, then
+   75|allocates a 16-byte message for the policy manager published through RAM
+   76|`0x201148d4 +0x38`:
+   77|
+   78|| Checked field | A2DP event `5` | HFP event `9` |
+   79|| --- | --- | --- |
+   80|| Message ID | `0x10c` | `0x10c` |
+   81|| Halfword `+0x0c`, link type | `0` | `1` |
+   82|| Halfword `+0x0e`, stream ID | `0x55aa` | `0x55aa` |
+   83|
+   84|Construction and queuing execute, but **the policy message is not delivered**.
+   85|Its internal manager namespace is distinct from AACP controls and START request
+   86|`0x116`. Mismatch and lower-not-ready controls still queue this notification
+   87|because later readiness is independently enabled. Notification alone would not
+   88|prove that the lower API found and cleared its context.
+   89|
+   90|The receiver also reaches a recorded analytics interface with a 16-byte record,
+   91|namespace `0x4158`. Selected code-table entries are `0x20` for app `5` and `0x22`
+   92|for app `9`. The supplied interface returns zero; this does not establish actual
+   93|export, MTIC transport or the production consumer's effects. Application, policy
+   94|and analytics records contain synthetic residual bytes outside checked fields;
+   95|their opaque raw bytes are not canonical wire formats or fully decoded payloads.
+   96|

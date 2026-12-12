@@ -6,8 +6,14 @@ through **12 December 2026**. It describes the evidence needed to implement and 
 protocols. Probe behavior is separate from LibrePods runtime support: adding this
 documentation does not add a raw-stem feature to the LibrePods application.
 
-Start with the [audio teardown and completion-ordering follow-up](audio-teardown-and-ordering.md)
-for retained completion versus a newer local update, matched A2DP/HFP context
+Start with the [LRS service and periodic-update follow-up](audio-service-and-periodic-update.md)
+for the shared lower LRS object, actual service-disable effects, the complete
+ordinary PI dispatch, and current Android protocol-contract corrections. Its
+[evidence bundle](evidence/audio-service-periodic-20261212/README.md) contains
+15 firmware fixtures and a separate pinned source audit of logical closure,
+optional MTIC retention and the remaining histogram-provenance gap. The preceding
+[audio teardown and completion-ordering follow-up](audio-teardown-and-ordering.md)
+covers retained completion versus a newer local update, matched A2DP/HFP context
 retirement, and last-LP graph state and resource votes. Its
 [19-fixture evidence bundle](evidence/audio-teardown-ordering-20261212/README.md)
 separates the selected local ordering from production reachability, internal
@@ -40,6 +46,7 @@ camera actions, custom stem controls and charging behavior.
 
 | Reference | Contents |
 | --- | --- |
+| [LRS service and periodic update](audio-service-and-periodic-update.md) | Six shared-LRS disable controls, nine ordinary PI/history/notification/step controls, and current Android closure/MTIC contract corrections; the next connected lower boundary is generic reset |
 | [Audio teardown and completion ordering](audio-teardown-and-ordering.md) | Seven retained-completion ordering fixtures, eight ST5 context/notification fixtures, and four last-LP graph/vote fixtures; production ordering, policy delivery and exclusive lower-service effects remain bounded |
 | [Audio targets and restart](audio-start-and-targets.md) | ReceiveBuffer common-tail active propagation and upper-bound asymmetry, selected START policy/create paths, local restart with retained pending work, and further Bluetooth-clock completion gates |
 | [Audio ingress and recovery](audio-ingress-and-recovery.md) | Raw AVDTP stop ingress and START policy boundary, real workloop coalescing/enable gates, selected teardown subscribers and internal FC35 gap-monitor behavior |
@@ -53,7 +60,7 @@ camera actions, custom stem controls and charging behavior.
 | [Off-ear controls](off-ear-controls.md) | Continued tabletop telemetry, separate Neo recognition/rate controls, IED injection and motion-output boundaries, unresolved restoration, and the implemented Android no-playback control gate |
 | [Audio runtime](audio-runtime.md) | Source-clock correction and reset scopes, decoder statistics lifecycle and histogram meanings, microphone batching, and internal controller read semantics |
 | [Audio telemetry transport](audio-transport.md) | Installed MTIC audio-quality exporter, mode-dependent layout, iOS UARP/AACP bridge, captured asset transfers, peer eligibility, and separate legacy/controller diagnostics |
-| [Audio telemetry enablement](audio-enablement.md) | Device ID SDP gate, stream-teardown snapshot trigger, state-dependent MTIC solicitation, and the existing app's unknown-record discard boundary |
+| [Audio telemetry enablement](audio-enablement.md) | Device ID SDP gate, stream-teardown snapshot trigger, state-dependent MTIC solicitation, historical discard audit, and current optional diagnostic retention/interpretation limits |
 | [Host features](host-features.md) | Camera capability and unresolved activation, Intel/ARM host findings, raw-gesture API behavior, audio-route distinctions and pinned binary evidence |
 | [Implementation opportunities](implementation-opportunities.md) | Pinned app baseline, selective gesture ownership and native-action suppression, camera integration, charging reasons, temporary charging-window research and logical-service closure |
 | [Temporary full charge](charging-override.md) | Unix clock and Apple payload writer, paired DEOC/OBC operations, unchanged normal preference, actual firmware policy replays, expiry and device-test boundaries |
@@ -87,6 +94,7 @@ must not be silently replaced with the separate stem layouts documented here.
 | Neo rate and classified-output activation are separate | C0 gates automatic updates and DE=2 enables recognition/output; D0=4 alone only changes scan policy. C0 clear has no immediate natural-state resync; no off-ear override was sent or implemented |
 | Driver feature 83 exposes internal communication rings | Two complete native snapshots match firmware capacity initializers; these are non-atomic processor diagnostics, not audio-latency or RF counters |
 | A2DP target changes feed a stateful source-clock controller | The traced PI calculation retains its integral across target changes; this is firmware behaviour, not a new stability defect or measured convergence time |
+| Ordinary periodic dispatch preserves distinct correction stages | Nine fixtures connect original PI calculation, history, notification, limits and arm. Raw zero remains zero in history but becomes request one under selected nominal inputs; raw/notification 486 can produce first step 122. The counter hint retains the integral |
 | The installed source tracker has downstream total and step limits | Closed PLL/ASRC setup profiles select different native frequency caps; this does not map them to Game Mode or prove closed-loop stability |
 | Tracker lifecycle has state-dependent reset scopes | Ordinary pause/resume retains the PI integral; a start cancelling a pending stop skips initialization. Internal sync pause is not yet mapped to a host Pause action |
 | Cancellation and outer disable have separate failure boundaries | Scheduling words are cleared before cancellation; an error can leave the tracker updating while the outer handler clears its active path. The 11 December fixture omits installed callbacks; the 12 December follow-up checks their continuation separately |
@@ -97,6 +105,7 @@ must not be silently replaced with the separate stem layouts documented here.
 | A retained completion can advance a newer update's bookkeeping in a selected local ordering | Seven later fixtures include busy-error completion and zero-remaining completion while the newer LRS request stays armed. The actual scanner drains completion before periodic update when both sources are already pending; production reachability and glitch causation remain open |
 | Selected ST5 lower APIs retire matching, ready application contexts before notification | Eight fixtures execute A2DP/HFP field clearing and preserve the original stream ID in queued policy `0x10c`. Mismatch/readiness controls preserve contexts; policy delivery and the actual analytics interface remain unexecuted, and checked tracker snapshots do not establish global reset behavior |
 | Last-LP component idle depends on resource votes | Four fixtures execute generic graph handling. Exclusive votes stop before lower `0x1670ac` without a return; already-idle and other-votes-held controls obtain original graph success, reach LP state 0 and leave BT `0x109` pending. Other resource votes can retain `runn` while the component reaches `idle` |
+| The LP resource and tracker share the lower LRS object | Later six-fixture service work binds `lrs0+0x28` and tracker `+0x218` to RAM `0x20011008`. A later disable can clear trigger/enable state while the checked tracker remains `updt`; connected cases then stop before generic reset `0x1670f6` |
 | DSP client requests are aggregated before lifecycle notifications | The guarded effective target is the maximum requested rank with an idle floor. Downward `runn` steps to `pwrd`; a client's request change alone does not establish a decoder reset |
 | PLL offsets use an initialized baseline | Repeating the same offset does not accumulate in the translator. The accepted `+1` fraction encodes to a word the shared getter decodes as zero; runtime reachability and audible effects are unproved |
 | Local PLL reset status does not guarantee restoration | Its setter-failure path returns zero and leaves the changed flag unchanged; a host pause/resume route to that callback remains unproved |
@@ -108,7 +117,9 @@ must not be silently replaced with the separate stem layouts documented here.
 | Decoder histograms have a mode-dependent MTIC export route | Installed 9B47 provider submits event `0x00110001` with a 451-byte payload; the `dwn0` branch supplies PLC/GAP histograms, while modes 4/5 select ULLA/ULLA Lite and populate shared positions differently. No native audio row has been captured |
 | Audio-provider eligibility has a remote SDP input | Device ID source/vendor fields reach the Apple-pattern gate; the existing identity setting supplies an accepted pair, but initialized/cached positives and multipoint ownership prevent a universal prerequisite claim |
 | The audio-quality snapshot has a stream-teardown trigger | The ordinary A2DP/HFP stop lifecycle collects before completion and reaches the exporter; a UI pause and every eventual record's freshness remain unproved |
-| MTIC requests and app retention are separate requirements | Solicitation reconsiders queued metrics in an applicable state; the current battery reader can complete an unknown asset while discarding its audio content |
+| MTIC requests and app retention are separate requirements | Solicitation reconsiders queued metrics in an applicable state; the current session supports optional bounded raw retention and manual export. Disabled capture or copy limits can still leave content unretained |
+| The current MTIC audio parser needs a producer-provenance qualification | Source at `f47e29a` recognizes the model/event/firmware/length family but labels shared fields as PLC/GAP without a collection-mode gate. Mode-4/5 evidence prevents treating those labels as confirmed histograms solely from family recognition |
+| Current Android handles logical-service closure before ordinary dispatch | The exact type-2/service-4 request retires owned state before sensor delivery; the terminal response is conditional on the accepted settings socket. Physical ACL loss, reconnection and audio recovery are separate questions |
 | Internal controller statistics have consuming read semantics | ACIB's `0xfe09` returns 74 data bytes then clears 108 state bytes; `0xfe0b` returns a 244-byte ring snapshot and updates pending-count accounting. A compiled AACP tunnel is traced, but its production-related gate and retail acceptance remain unobserved |
 | Camera capability was already advertised | Width-aware capabilities parsing plus named Apple host consumer; that host activation trace remains incomplete. Current Android camera actions are documented separately in the app contract |
 | Classified delegation bypasses a native action dispatcher | Six mask bits, per-peer storage, media/call dispatch bypass and single-press takeover's secondary multi-click suppression; separate swipe and context paths prevent a universal side-effect claim |
@@ -185,8 +196,8 @@ code namespaces or count duplicate service routes as extra physical actions.
   precedes retained completion. When both installed sources are already pending,
   the real scanner drains completion before entering periodic update; the selected local
   experiment does not establish a production race or the reported glitch's cause.
-- Exclusive last-LP lower-service effects through `lrs0+0x28` / `0x1670ac`, beyond
-  the now-traced generic graph and vote handling; delivery of ST5 policy `0x10c`,
+- The generic LRS reset at `0x1670f6` and subsequent last-LP graph effects, beyond
+  the now-bound shared service and executed disable path; delivery of ST5 policy `0x10c`,
   the actual analytics interface and other observers beyond the checked contexts;
   ReceiveBuffer configuration/secondary notifications, E2 and later property effects;
   the runtime gate and continuation of controller diagnostic `0x806f`.
@@ -198,7 +209,8 @@ code namespaces or count duplicate service routes as extra physical actions.
 - A live native MTIC audio-quality record on the user's stream, including actual
   SDP identity, the mapping of phone actions to stream teardown and shared-cache
   freshness, plus a proved collection-mode discriminator before assigning
-  histogram meanings; retail availability of the separate gated controller tunnel. Keep
+  histogram meanings and qualification of the current parser/export labels;
+  retail availability of the separate gated controller tunnel. Keep
   their distinct reset and consuming read boundaries.
 - Standard LE Audio/LC3 or Vision ULLA interoperability with a non-Apple host;
   static Apple-host code is not an end-to-end implementation.
