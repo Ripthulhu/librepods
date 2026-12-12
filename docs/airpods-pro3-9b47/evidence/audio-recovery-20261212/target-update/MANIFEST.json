@@ -1,0 +1,46 @@
+{
+  "package": "9B47 internal target-update route",
+  "source": {
+    "image": "rkof.bin",
+    "bytes": 2546848,
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+  },
+  "scope": "Bounded source excerpts and synthetic offline replay; no raw firmware or device traffic.",
+  "files": [
+    {
+      "path": "FINDINGS.md",
+      "bytes": 12911,
+      "sha256": "63f61d4552a5cf569cd8bc115bb99f1971a6ce25d6447dc6f987494248d3e7f0"
+    },
+    {
+      "path": "bounded-proof.txt",
+      "bytes": 38756,
+      "sha256": "55c4675ef292e33fe8538ac58277c863ce1cc28a0a684537904302a07acd730b"
+    },
+    {
+      "path": "proof-spec.json",
+      "bytes": 17653,
+      "sha256": "984a6f0f2acd95c129127216be058b44f90f11ff2e302f3e8d13067ec87fd885"
+    },
+    {
+      "path": "verify_target_update.py",
+      "bytes": 5542,
+      "sha256": "6f50b47eb8d9c32a4d646fd0a09aa2c93d9357bcadb43af2d3e03266b1e78ef8"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 2517,
+      "sha256": "d153dc3fc10dcaf9e1438749cf9ecc63c2e447d6fabe1ecaf6af4706240eaed3"
+    },
+    {
+      "path": "replay_target_update.py",
+      "bytes": 12119,
+      "sha256": "dc887b1eee8bb3a93673be91d8e7d7584e973c5122c46bd299b8286792d6d151"
+    },
+    {
+      "path": "replay-results.json",
+      "bytes": 60035,
+      "sha256": "49f195422773e1d5c552316a3e8a78119d4ac115034bcc5452bd39ed64d71170"
+    }
+  ]
+}

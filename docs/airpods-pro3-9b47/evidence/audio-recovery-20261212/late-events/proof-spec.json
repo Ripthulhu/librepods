@@ -1,0 +1,514 @@
+{
+  "image": {
+    "name": "rkof.bin",
+    "bytes": 2546848,
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+  },
+  "baseline": {
+    "filename": "audio-lifecycle-20261211/pll/replay_scheduler.py",
+    "sha256": "28329feca1e19826b7e2205c60814984e647738b43af336462c75172e7c18c2d"
+  },
+  "regions": [
+    {
+      "label": "workloop event adapter",
+      "start": "0x141446",
+      "end_exclusive": "0x14144e",
+      "kind": "code",
+      "sha256": "6f6628d7ebfd5c910ce3da51cf2bc323baf1a571bb97e73211aeea23bbb3d020"
+    },
+    {
+      "label": "workloop continuation with time mutation before state check",
+      "start": "0x141324",
+      "end_exclusive": "0x1413ba",
+      "kind": "code",
+      "sha256": "0c183ef9cd5c03334f233a5b87d700386c3daf2ac8e5ad815b26552cf628dc7a"
+    },
+    {
+      "label": "tracker payload copy and event signal",
+      "start": "0x1413d4",
+      "end_exclusive": "0x141446",
+      "kind": "code",
+      "sha256": "5b44e279917491b1fe09aef5d827952614ab433e19f10392ab31c2bddc1cbae3"
+    },
+    {
+      "label": "next correction step including state gate and zero completion",
+      "start": "0x141810",
+      "end_exclusive": "0x14195e",
+      "kind": "code",
+      "sha256": "12685ca1c2ffa1c14bb42718882f2a0a105a6ba87282f0de8755e5bf0e384598"
+    },
+    {
+      "label": "next step state constants and error literal",
+      "start": "0x141960",
+      "end_exclusive": "0x141984",
+      "kind": "data",
+      "sha256": "3215639a51ee43ff90815dc43ff2eab496419f6c24e31dd017e6154b643c2f2b"
+    },
+    {
+      "label": "public update completion transitions and deferred methods",
+      "start": "0x13098c",
+      "end_exclusive": "0x130ae8",
+      "kind": "code",
+      "sha256": "bbac8e9863731c85fb01ec98f85b5ca9fadf100ee630a84ff9e97fb8d2d291de"
+    },
+    {
+      "label": "apply pending dynamic configuration",
+      "start": "0x130b20",
+      "end_exclusive": "0x130b78",
+      "kind": "code",
+      "sha256": "b4b91351495d1714e477b2bc4eb5aa0761b720a4492662e28635e0b3e76484a0"
+    },
+    {
+      "label": "installed calculator dynamic adapter",
+      "start": "0x1416fc",
+      "end_exclusive": "0x14170a",
+      "kind": "code",
+      "sha256": "89cb5e1ead8be3a209f03820dff03bf13767f0e72490837a6fbad132da5cf713"
+    },
+    {
+      "label": "installed calculator configuration no op",
+      "start": "0x12cee6",
+      "end_exclusive": "0x12ceea",
+      "kind": "code",
+      "sha256": "a7ddd513d149ea16fdd4db3f82267f83087aeaddd06b5dde5468adb704205fc4"
+    },
+    {
+      "label": "dynamic copy adapter",
+      "start": "0x1d1f0c",
+      "end_exclusive": "0x1d1f12",
+      "kind": "code",
+      "sha256": "e4dda7f81889c3472e63dcf66165150e8e0471acdc5312cf1c014f1d04772351"
+    },
+    {
+      "label": "dynamic callback selector",
+      "start": "0x1d2d3e",
+      "end_exclusive": "0x1d2d48",
+      "kind": "code",
+      "sha256": "7646205105fdc38aec8507adebc1088c2429f8bb2dc51d4c6701b2fc6dbd146b"
+    },
+    {
+      "label": "dynamic record size selector",
+      "start": "0x1cceaa",
+      "end_exclusive": "0x1cceb2",
+      "kind": "code",
+      "sha256": "73eca8b6ccdf1c207e24b0e1232489a32e0ba7fc803f65e867cd88b7143d3f71"
+    },
+    {
+      "label": "dynamic record size",
+      "start": "0x131f8a",
+      "end_exclusive": "0x131f8e",
+      "kind": "code",
+      "sha256": "1fbc95c3d82b152876ec82b53bca667f724700f463fa2f64707a80b1a5e090f2"
+    },
+    {
+      "label": "base tracker constructor buffer and hook initialization",
+      "start": "0x131398",
+      "end_exclusive": "0x1313dc",
+      "kind": "code",
+      "sha256": "268e8f484ca9ce5514b0f1b974903c1da9c39f345efd89e329a5f6a87cbd66a3"
+    },
+    {
+      "label": "tracker bootstrap active and pending buffer arguments",
+      "start": "0x1d58a4",
+      "end_exclusive": "0x1d58da",
+      "kind": "code",
+      "sha256": "e0ae83e3ae5a31f498ba9a78e06939f30dcfcee0d5ae7a50445cf6a64f329446"
+    },
+    {
+      "label": "derived tracker constructor",
+      "start": "0x142158",
+      "end_exclusive": "0x142186",
+      "kind": "code",
+      "sha256": "9a9f52016b9a530a00238877776d6ea896f299a9179695809ae55e696fa6af97"
+    },
+    {
+      "label": "public cancel stop wrapper",
+      "start": "0x1302f8",
+      "end_exclusive": "0x130316",
+      "kind": "code",
+      "sha256": "65e0050a0abbe1eac58a3df87c1e1955b1c625c4cd19ac3c9b6e8a095c9c6e80"
+    },
+    {
+      "label": "public cancel stop wrapper literals",
+      "start": "0x130318",
+      "end_exclusive": "0x130324",
+      "kind": "data",
+      "sha256": "c129146202216dccc9921bc2e16e87eb3a9c2aee104177499fdd5d03a42c74e7"
+    },
+    {
+      "label": "public cancel pause wrapper",
+      "start": "0x130324",
+      "end_exclusive": "0x130342",
+      "kind": "code",
+      "sha256": "859b8f76c58f55e0f24ae7d59048cf5a70e47149ff64306c533b929d6bfe128c"
+    },
+    {
+      "label": "public cancel pause wrapper literals",
+      "start": "0x130344",
+      "end_exclusive": "0x130350",
+      "kind": "data",
+      "sha256": "f5105c75d7b1cb874da9918c932b9cc3a952730573d675589a393050e919ab9a"
+    },
+    {
+      "label": "tracker clear request and conditional scheduler cancellation",
+      "start": "0x141048",
+      "end_exclusive": "0x14108a",
+      "kind": "code",
+      "sha256": "36a2cb629ef025bd68053a4cc150e144dfbf8aa2765c0d0b1c4ba0917be161b0"
+    },
+    {
+      "label": "interrupt cleanup success boundary",
+      "start": "0x164c4a",
+      "end_exclusive": "0x164c66",
+      "kind": "code",
+      "sha256": "48547b4073cf29956b3fa437b63011029b653e619d7b04807abd6e4e8da06064"
+    },
+    {
+      "label": "interrupt state recheck and callback delivery",
+      "start": "0x164cc8",
+      "end_exclusive": "0x164d16",
+      "kind": "code",
+      "sha256": "ab79b3b78dee5211c66dfee65e5a2045f82b69e0805756f410813107731e352a"
+    },
+    {
+      "label": "global reporter null callback boundary",
+      "start": "0x132d10",
+      "end_exclusive": "0x132d3c",
+      "kind": "code",
+      "sha256": "531a724f6a6018d068187799f3ff4850dbb72961f9390106d07bce7d0861408f"
+    },
+    {
+      "label": "updating state transitions",
+      "start": "0x23ece0",
+      "end_exclusive": "0x23ed30",
+      "kind": "data",
+      "sha256": "e5a72c814fda6cbcee0f957c884104f291b5c5cbbd182a1d6e8e5d5a9a1016da"
+    },
+    {
+      "label": "pending pause state transitions",
+      "start": "0x23f040",
+      "end_exclusive": "0x23f090",
+      "kind": "data",
+      "sha256": "072108bc74c802a762a9f99851ed2898afddfae96b92b48e043b42111e4dc0ef"
+    },
+    {
+      "label": "pending stop state transitions",
+      "start": "0x23f0d0",
+      "end_exclusive": "0x23f110",
+      "kind": "data",
+      "sha256": "3e99a773a3710a3431912cf0ecaf8dd2a4ee45ccad35034ae8f5338a6a71f078"
+    }
+  ],
+  "words": [
+    {
+      "label": "next gate pending pause",
+      "at": "0x141960",
+      "value": "0x70617570"
+    },
+    {
+      "label": "next gate pending stop",
+      "at": "0x141964",
+      "value": "0x73747570"
+    },
+    {
+      "label": "next gate updating",
+      "at": "0x141968",
+      "value": "0x75706474"
+    },
+    {
+      "label": "nominal negative frequency",
+      "at": "0x14196c",
+      "value": "0xff448000"
+    },
+    {
+      "label": "bad state error",
+      "at": "0x141970",
+      "value": "0xe00002c9"
+    },
+    {
+      "label": "reporter object",
+      "at": "0x132d3c",
+      "value": "0x20116a70"
+    },
+    {
+      "label": "tracker completion installed",
+      "at": "0x23f410",
+      "value": "0x13098d"
+    },
+    {
+      "label": "tracker apply dynamic installed",
+      "at": "0x23f414",
+      "value": "0x130b21"
+    },
+    {
+      "label": "tracker calculator dynamic adapter installed",
+      "at": "0x23f444",
+      "value": "0x1416fd"
+    },
+    {
+      "label": "tracker dynamic size installed",
+      "at": "0x23f454",
+      "value": "0x131f8b"
+    },
+    {
+      "label": "tracker next step installed",
+      "at": "0x23f4ac",
+      "value": "0x141811"
+    },
+    {
+      "label": "tracker scheduled step installed",
+      "at": "0x23f4b0",
+      "value": "0x141155"
+    },
+    {
+      "label": "tracker workloop installed",
+      "at": "0x23f4b4",
+      "value": "0x141325"
+    },
+    {
+      "label": "tracker callback installed",
+      "at": "0x23f4b8",
+      "value": "0x1413d5"
+    },
+    {
+      "label": "calculator dynamic installed",
+      "at": "0x23ea94",
+      "value": "0x12cee7"
+    },
+    {
+      "label": "bootstrap tracker RAM",
+      "at": "0x1d5c44",
+      "value": "0x20076f00"
+    },
+    {
+      "label": "updating completion command",
+      "at": "0x23ece8",
+      "value": "0x75636d70"
+    },
+    {
+      "label": "updating completion target",
+      "at": "0x23ecec",
+      "value": "0x72756e6e"
+    },
+    {
+      "label": "pending pause completion command",
+      "at": "0x23f078",
+      "value": "0x75636d70"
+    },
+    {
+      "label": "pending pause completion target",
+      "at": "0x23f07c",
+      "value": "0x70617573"
+    },
+    {
+      "label": "pending stop completion command",
+      "at": "0x23f0f8",
+      "value": "0x75636d70"
+    },
+    {
+      "label": "pending stop completion target",
+      "at": "0x23f0fc",
+      "value": "0x69646c65"
+    }
+  ],
+  "instruction_anchors": [
+    {
+      "at": "0x14133c",
+      "bytes": "4ff47a71",
+      "mnemonic": "mov.w",
+      "operands": "r1, #0x3e8"
+    },
+    {
+      "at": "0x141362",
+      "bytes": "2066",
+      "mnemonic": "str",
+      "operands": "r0, [r4, #0x60]"
+    },
+    {
+      "at": "0x14136a",
+      "bytes": "6166",
+      "mnemonic": "str",
+      "operands": "r1, [r4, #0x64]"
+    },
+    {
+      "at": "0x141374",
+      "bytes": "d11a",
+      "mnemonic": "subs",
+      "operands": "r1, r2, r3"
+    },
+    {
+      "at": "0x14137a",
+      "bytes": "a847",
+      "mnemonic": "blx",
+      "operands": "r5"
+    },
+    {
+      "at": "0x1413b4",
+      "bytes": "0020",
+      "mnemonic": "movs",
+      "operands": "r0, #0"
+    },
+    {
+      "at": "0x141824",
+      "bytes": "9042",
+      "mnemonic": "cmp",
+      "operands": "r0, r2"
+    },
+    {
+      "at": "0x14182a",
+      "bytes": "9042",
+      "mnemonic": "cmp",
+      "operands": "r0, r2"
+    },
+    {
+      "at": "0x141830",
+      "bytes": "9042",
+      "mnemonic": "cmp",
+      "operands": "r0, r2"
+    },
+    {
+      "at": "0x141832",
+      "bytes": "67d1",
+      "mnemonic": "bne",
+      "operands": "#0x141904"
+    },
+    {
+      "at": "0x141894",
+      "bytes": "90b1",
+      "mnemonic": "cbz",
+      "operands": "r0, #0x1418bc"
+    },
+    {
+      "at": "0x1418be",
+      "bytes": "e066",
+      "mnemonic": "str",
+      "operands": "r0, [r4, #0x6c]"
+    },
+    {
+      "at": "0x1418f4",
+      "bytes": "816e",
+      "mnemonic": "ldr",
+      "operands": "r1, [r0, #0x68]"
+    },
+    {
+      "at": "0x141902",
+      "bytes": "0847",
+      "mnemonic": "bx",
+      "operands": "r1"
+    },
+    {
+      "at": "0x141916",
+      "bytes": "164d",
+      "mnemonic": "ldr",
+      "operands": "r5, [pc, #0x58]"
+    },
+    {
+      "at": "0x1309c6",
+      "bytes": "00f090f9",
+      "mnemonic": "bl",
+      "operands": "#0x130cea"
+    },
+    {
+      "at": "0x130b2c",
+      "bytes": "007d",
+      "mnemonic": "ldrb",
+      "operands": "r0, [r0, #0x14]"
+    },
+    {
+      "at": "0x130b42",
+      "bytes": "2c75",
+      "mnemonic": "strb",
+      "operands": "r4, [r5, #0x14]"
+    },
+    {
+      "at": "0x130b4c",
+      "bytes": "a1f0def9",
+      "mnemonic": "bl",
+      "operands": "#0x1d1f0c"
+    },
+    {
+      "at": "0x1313b8",
+      "bytes": "2e61",
+      "mnemonic": "str",
+      "operands": "r6, [r5, #0x10]"
+    },
+    {
+      "at": "0x1313ba",
+      "bytes": "c5f80c80",
+      "mnemonic": "str.w",
+      "operands": "r8, [r5, #0xc]"
+    },
+    {
+      "at": "0x164cea",
+      "bytes": "84f82c00",
+      "mnemonic": "strb.w",
+      "operands": "r0, [r4, #0x2c]"
+    },
+    {
+      "at": "0x164d0a",
+      "bytes": "9047",
+      "mnemonic": "blx",
+      "operands": "r2"
+    },
+    {
+      "at": "0x141414",
+      "bytes": "5df804bb",
+      "mnemonic": "ldr",
+      "operands": "fp, [sp], #4"
+    }
+  ],
+  "direct_branches": [
+    {
+      "at": "0x141832",
+      "target": "0x141904"
+    },
+    {
+      "at": "0x141894",
+      "target": "0x1418bc"
+    },
+    {
+      "at": "0x141384",
+      "target": "0x1cc83e"
+    },
+    {
+      "at": "0x130b32",
+      "target": "0x1d2d3e"
+    },
+    {
+      "at": "0x130b44",
+      "target": "0x1cceaa"
+    },
+    {
+      "at": "0x130b4c",
+      "target": "0x1d1f0c"
+    },
+    {
+      "at": "0x1d1f0e",
+      "target": "0x19354"
+    },
+    {
+      "at": "0x142160",
+      "target": "0x131398"
+    },
+    {
+      "at": "0x1d58d6",
+      "target": "0x142158"
+    },
+    {
+      "at": "0x13030e",
+      "target": "0x130dac"
+    },
+    {
+      "at": "0x13033a",
+      "target": "0x130dac"
+    },
+    {
+      "at": "0x164c4e",
+      "target": "0x1644b8"
+    },
+    {
+      "at": "0x164c56",
+      "target": "0x164f10"
+    }
+  ]
+}

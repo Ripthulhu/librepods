@@ -6,6 +6,12 @@ internal pause/resume, ordinary stop/start, full tracker disable, scheduled
 clock completion, and the DSP graph transition that resets decoder statistics.
 The input remains AirPods Pro 3 / **9B47**.
 
+The subsequent [12 December recovery follow-up](audio-recovery.md) closes the
+installed error-recorder and disable-completion callbacks through the clock
+notification API, and adds ordered delayed-event fixtures. The findings below
+retain the scope of the original 11 December package; the follow-up identifies
+which formerly open boundaries are now closed and which remain unresolved.
+
 The central correction is that **these operations have different state and
 failure semantics**. A pause can retain the PI controller's integral; a start
 can merely rescind a pending stop; and an outer disable can continue after a

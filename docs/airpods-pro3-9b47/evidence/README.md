@@ -4,6 +4,7 @@ This directory contains a compact, redacted reference for the [capture findings]
 
 | File | Purpose |
 |---|---|
+| [12 December audio recovery](audio-recovery-20261212/README.md) | Installed diagnostic and disable-completion callbacks, delayed-workloop state guards, controlled failure continuation and target-update routing; pinned source and bounded execution. |
 | [11 December audio lifecycle](audio-lifecycle-20261211/README.md) | Installed stream/clock callers, ten-state tracker table, retained PI state, ordinary baseline versus local reset, scheduler and cancellation failures, DSP client aggregation and graph reset boundaries; bounded source and controlled instruction replays. |
 | [11 December protocol audit](protocol-audit-20261211/README.md) | Receiver width/range and canonical ingress, local control-dispatch coverage, mode-dependent MTIC counter meaning, named Neo double/triple classifiers and input-frame words; bounded proofs and controlled replay. |
 | [11 December clock and sensor follow-up](protocol-followup-20261211/README.md) | Installed tracker limits and PLL/ASRC selection, PLL baseline/encoding/reset errors, ULLA mode bindings, SCM source metadata and adjustable header clock; pinned source checks and original-instruction replays. |

@@ -1,0 +1,319 @@
+{
+  "firmware_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "cases": [
+    {
+      "case": "bootstrap_fragments_install_reporter_and_completion",
+      "reporter_object": "0x20115f10",
+      "reporter_vtable": "0x23ec3c",
+      "disable_completion": "0x12d64d",
+      "manager_completion": "0x10b1f5",
+      "instructions": 38
+    },
+    {
+      "case": "installed_reporter_wraps_ring_without_clock_callbacks",
+      "reports": [
+        {
+          "source": "HeadsetLRSClientManager.cpp",
+          "line": 499,
+          "error": "0xe00002bc"
+        },
+        {
+          "source": "HeadsetLRSClientManager.cpp",
+          "line": 500,
+          "error": "0xe00002bd"
+        },
+        {
+          "source": "HeadsetLRSClientManager.cpp",
+          "line": 501,
+          "error": "0xe00002be"
+        }
+      ],
+      "counter": 22,
+      "written_slots": [
+        {
+          "slot": 19,
+          "line": 499,
+          "error": "0xe00002bc",
+          "timestamp_words": [
+            "0x1",
+            "0x0"
+          ],
+          "source": "HeadsetLRSClientManager.cpp"
+        },
+        {
+          "slot": 0,
+          "line": 500,
+          "error": "0xe00002bd",
+          "timestamp_words": [
+            "0x2",
+            "0x0"
+          ],
+          "source": "HeadsetLRSClientManager.cpp"
+        },
+        {
+          "slot": 1,
+          "line": 501,
+          "error": "0xe00002be",
+          "timestamp_words": [
+            "0x3",
+            "0x0"
+          ],
+          "source": "HeadsetLRSClientManager.cpp"
+        }
+      ],
+      "instructions": 177
+    },
+    {
+      "case": "installed_disable_success",
+      "return": 0,
+      "before": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0xcafe0060",
+          "0xcafe0064",
+          "0xcafe0068",
+          "0xcafe006c"
+        ]
+      },
+      "after": {
+        "state": "idle",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0x0",
+        "pi_scaled_residual": 0.0,
+        "pending_update_words": [
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x0"
+        ]
+      },
+      "completion_callbacks": [
+        {
+          "callback": "0x12d64c",
+          "context": "0x20118154",
+          "count_before": 2,
+          "request_type": 0,
+          "tracker_state": "updt"
+        },
+        {
+          "callback": "0x12d64c",
+          "context": "0x20118154",
+          "count_before": 1,
+          "request_type": 0,
+          "tracker_state": "idle"
+        }
+      ],
+      "messages": [
+        {
+          "address": "0x201f2040",
+          "recipient": "0x200742e8",
+          "bytes": "5c7423000501341200000000",
+          "type": "0x105",
+          "u16_at_6": "0x1234",
+          "u32_at_8": "0x0",
+          "count_at_send": 0,
+          "request_type_at_send": 0,
+          "tracker_state_at_send": "idle"
+        },
+        {
+          "address": "0x201f2080",
+          "recipient": "0x200742e8",
+          "bytes": "487123000901000000000000",
+          "type": "0x109",
+          "u16_at_6": "0x0",
+          "u32_at_8": "0x0",
+          "count_at_send": 0,
+          "request_type_at_send": 4,
+          "tracker_state_at_send": "idle"
+        }
+      ],
+      "subscriber_notifications": [
+        {
+          "object": "0x20074318",
+          "code": 7,
+          "handle": "0x5678"
+        }
+      ],
+      "report_entries": [],
+      "crashlog": [],
+      "events": [
+        "companion_reader_cancel_stop",
+        "cancel_update",
+        {
+          "scheduler_cancel_return": "0x0"
+        },
+        "perform_stop",
+        {
+          "pll_adjust_s0_bits": 0,
+          "pll_object": "0x20080400",
+          "return": "0x0"
+        },
+        "pi_stop",
+        "reader_stop",
+        "lrs_disable_hardware_register_boundary"
+      ],
+      "instructions": 713
+    },
+    {
+      "case": "installed_disable_cancel_error",
+      "return": 0,
+      "before": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0xcafe0060",
+          "0xcafe0064",
+          "0xcafe0068",
+          "0xcafe006c"
+        ]
+      },
+      "after": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x0"
+        ]
+      },
+      "completion_callbacks": [
+        {
+          "callback": "0x12d64c",
+          "context": "0x20118154",
+          "count_before": 2,
+          "request_type": 0,
+          "tracker_state": "updt"
+        },
+        {
+          "callback": "0x12d64c",
+          "context": "0x20118154",
+          "count_before": 1,
+          "request_type": 0,
+          "tracker_state": "updt"
+        }
+      ],
+      "messages": [
+        {
+          "address": "0x201f2040",
+          "recipient": "0x200742e8",
+          "bytes": "5c7423000501341200000000",
+          "type": "0x105",
+          "u16_at_6": "0x1234",
+          "u32_at_8": "0x0",
+          "count_at_send": 0,
+          "request_type_at_send": 0,
+          "tracker_state_at_send": "updt"
+        },
+        {
+          "address": "0x201f2080",
+          "recipient": "0x200742e8",
+          "bytes": "487123000901000000000000",
+          "type": "0x109",
+          "u16_at_6": "0x0",
+          "u32_at_8": "0x0",
+          "count_at_send": 0,
+          "request_type_at_send": 4,
+          "tracker_state_at_send": "updt"
+        }
+      ],
+      "subscriber_notifications": [
+        {
+          "object": "0x20074318",
+          "code": 7,
+          "handle": "0x5678"
+        }
+      ],
+      "report_entries": [
+        {
+          "source": "Tracker.cpp",
+          "line": 896,
+          "error": "0xe00002bc"
+        },
+        {
+          "source": "HeadsetLRSClientManager.cpp",
+          "line": 499,
+          "error": "0xe00002bc"
+        }
+      ],
+      "crashlog": [
+        {
+          "slot": 0,
+          "line": 896,
+          "error": "0xe00002bc",
+          "timestamp_words": [
+            "0x1",
+            "0x0"
+          ],
+          "source": "Tracker.cpp"
+        },
+        {
+          "slot": 1,
+          "line": 499,
+          "error": "0xe00002bc",
+          "timestamp_words": [
+            "0x2",
+            "0x0"
+          ],
+          "source": "HeadsetLRSClientManager.cpp"
+        }
+      ],
+      "events": [
+        "companion_reader_cancel_stop",
+        "cancel_update",
+        {
+          "scheduler_cancel_return": "0xe00002bc"
+        },
+        "error_reporter_with_installed_crashlog",
+        "preoperation_error_log",
+        "error_reporter_with_installed_crashlog",
+        "lrs_cancel_stop_error_log",
+        "lrs_disable_hardware_register_boundary"
+      ],
+      "instructions": 618
+    }
+  ],
+  "case_count": 4,
+  "all_passed": true,
+  "boundaries": {
+    "baseline": "published tracker replay_lifecycle.py and replay_routing.py",
+    "controlled": "clock timestamp, locks, scheduler result, companion reader, hardware-register helper, graph lookup, snprintf, allocator, asynchronous queue",
+    "completion": "installed callbacks through clock action 6 and action 12; state table is checked separately, engine scheduling not replayed",
+    "stops_at": "subscriber notification API 0xfe334; listeners and real hardware not executed"
+  }
+}

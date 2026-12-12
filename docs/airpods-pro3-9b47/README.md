@@ -2,11 +2,14 @@
 
 This reference records the firmware and host analysis, standalone Android Probe
 experiments, and marked AirPods Pro 3 captures, with firmware corrections
-through **11 December 2026**. It describes the evidence needed to implement and investigate these
+through **12 December 2026**. It describes the evidence needed to implement and investigate these
 protocols. Probe behavior is separate from LibrePods runtime support: adding this
 documentation does not add a raw-stem feature to the LibrePods application.
 
-Start with the [audio lifecycle follow-up](audio-lifecycle.md) for installed
+Start with the [audio recovery follow-up](audio-recovery.md) for the installed
+diagnostic recorder, disable-completion propagation, delayed tracker events
+and selected internal target-update routing.
+The preceding [audio lifecycle follow-up](audio-lifecycle.md) covers installed
 stream callers, state-dependent tracker retention, cancellation/completion
 failure boundaries and DSP client-state aggregation. The preceding
 [clock and sensor follow-up](clock-and-sensor-followup.md) covers tracker limits,
@@ -23,6 +26,7 @@ camera actions, custom stem controls and charging behavior.
 
 | Reference | Contents |
 | --- | --- |
+| [Audio recovery](audio-recovery.md) | Installed error recorder and disable-completion callbacks, delayed event state guards, controlled cancellation-error continuation, target-update routing and remaining host boundaries |
 | [Audio lifecycle](audio-lifecycle.md) | Installed stream-to-clock route, pending pause/stop cancellation, PI retention, ordinary PLL-zero versus local reset, scheduler failure boundaries and DSP effective-state/reset rules |
 | [Clock and sensor follow-up](clock-and-sensor-followup.md) | Tracker step/total limits and PLL/ASRC selector, initialized PLL baseline and encoder endpoint, reset errors, ULLA/ULLA Lite mode producer, SCM source metadata and adjustable header clock |
 | [11 December corrections](protocol-corrections.md) | Rechecked control ingress/validation, local dispatch coverage, mode-dependent MTIC fields and completed Neo field provenance |
@@ -68,7 +72,8 @@ must not be silently replaced with the separate stem layouts documented here.
 | A2DP target changes feed a stateful source-clock controller | The traced PI calculation retains its integral across target changes; this is firmware behaviour, not a new stability defect or measured convergence time |
 | The installed source tracker has downstream total and step limits | Closed PLL/ASRC setup profiles select different native frequency caps; this does not map them to Game Mode or prove closed-loop stability |
 | Tracker lifecycle has state-dependent reset scopes | Ordinary pause/resume retains the PI integral; a start cancelling a pending stop skips initialization. Internal sync pause is not yet mapped to a host Pause action |
-| Cancellation and outer disable have separate failure boundaries | Scheduling words are cleared before cancellation; an error can leave the tracker updating while the outer handler clears its active path. Installed completion/reporting callbacks remain outside that controlled failure fixture |
+| Cancellation and outer disable have separate failure boundaries | Scheduling words are cleared before cancellation; an error can leave the tracker updating while the outer handler clears its active path. The 11 December fixture omits installed callbacks; the 12 December follow-up checks their continuation separately |
+| Installed completion callbacks can propagate success after a cancellation error | The added callback fixture logs the failure and reaches clock notification code 7 while the tracker remains updating. Subscriber recovery and real fault occurrence remain unproved |
 | DSP client requests are aggregated before lifecycle notifications | The guarded effective target is the maximum requested rank with an idle floor. Downward `runn` steps to `pwrd`; a client's request change alone does not establish a decoder reset |
 | PLL offsets use an initialized baseline | Repeating the same offset does not accumulate in the translator. The accepted `+1` fraction encodes to a word the shared getter decodes as zero; runtime reachability and audible effects are unproved |
 | Local PLL reset status does not guarantee restoration | Its setter-failure path returns zero and leaves the changed flag unchanged; a host pause/resume route to that callback remains unproved |

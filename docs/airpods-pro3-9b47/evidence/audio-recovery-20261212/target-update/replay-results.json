@@ -1,0 +1,2381 @@
+{
+  "rkof_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "unicorn_version": "2.1.4",
+  "case_count": 171,
+  "state_engine_cases": 157,
+  "handled_states": {
+    "sync": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81
+    ],
+    "clock": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "result": "pass",
+  "not_tested": [
+    "host ReceiveBuffer/Game Mode or AVDTP ingress",
+    "production reachability of synthetic state starts",
+    "optional state-engine callback side effects; object+8 is zero in fixtures",
+    "scheduler ordering or other concurrently arriving messages",
+    "generic property bookkeeping after the LRS target store",
+    "whole PI update, hardware, acoustic performance"
+  ],
+  "cases": [
+    {
+      "scope": "A2DP stream target virtual",
+      "target_ms": 15,
+      "sync_present": true,
+      "stream_e0_nonzero": false,
+      "instructions": 47,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x20181000",
+          "message": "0x111",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "A2DP stream target virtual",
+      "target_ms": 150,
+      "sync_present": true,
+      "stream_e0_nonzero": false,
+      "instructions": 47,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x20181000",
+          "message": "0x111",
+          "target_us": 150000
+        }
+      ]
+    },
+    {
+      "scope": "A2DP stream target virtual",
+      "target_ms": 1000,
+      "sync_present": true,
+      "stream_e0_nonzero": false,
+      "instructions": 47,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x20181000",
+          "message": "0x111",
+          "target_us": 1000000
+        }
+      ]
+    },
+    {
+      "scope": "A2DP stream target virtual",
+      "target_ms": 15,
+      "sync_present": false,
+      "stream_e0_nonzero": false,
+      "instructions": 6,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "A2DP stream target virtual",
+      "target_ms": 15,
+      "sync_present": true,
+      "stream_e0_nonzero": true,
+      "instructions": 18,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 0,
+      "state_after": 0,
+      "target_us": 15000,
+      "instructions": 60,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 1,
+      "state_after": 1,
+      "target_us": 15000,
+      "instructions": 96,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 2,
+      "state_after": 2,
+      "target_us": 15000,
+      "instructions": 141,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 3,
+      "state_after": 3,
+      "target_us": 15000,
+      "instructions": 81,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 4,
+      "state_after": 4,
+      "target_us": 15000,
+      "instructions": 102,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 5,
+      "state_after": 5,
+      "target_us": 15000,
+      "instructions": 183,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 6,
+      "state_after": 6,
+      "target_us": 15000,
+      "instructions": 249,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 7,
+      "state_after": 7,
+      "target_us": 15000,
+      "instructions": 234,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 8,
+      "state_after": 8,
+      "target_us": 15000,
+      "instructions": 183,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 9,
+      "state_after": 9,
+      "target_us": 15000,
+      "instructions": 249,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 10,
+      "state_after": 10,
+      "target_us": 15000,
+      "instructions": 168,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 11,
+      "state_after": 11,
+      "target_us": 15000,
+      "instructions": 183,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 12,
+      "state_after": 12,
+      "target_us": 15000,
+      "instructions": 264,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 13,
+      "state_after": 13,
+      "target_us": 15000,
+      "instructions": 249,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 14,
+      "state_after": 14,
+      "target_us": 15000,
+      "instructions": 249,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 15,
+      "state_after": 15,
+      "target_us": 15000,
+      "instructions": 234,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 16,
+      "state_after": 16,
+      "target_us": 15000,
+      "instructions": 198,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 17,
+      "state_after": 17,
+      "target_us": 15000,
+      "instructions": 279,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 18,
+      "state_after": 18,
+      "target_us": 15000,
+      "instructions": 146,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 19,
+      "state_after": 19,
+      "target_us": 15000,
+      "instructions": 197,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 20,
+      "state_after": 20,
+      "target_us": 15000,
+      "instructions": 278,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 21,
+      "state_after": 21,
+      "target_us": 15000,
+      "instructions": 329,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 22,
+      "state_after": 22,
+      "target_us": 15000,
+      "instructions": 248,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 23,
+      "state_after": 23,
+      "target_us": 15000,
+      "instructions": 299,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 24,
+      "state_after": 24,
+      "target_us": 15000,
+      "instructions": 284,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 25,
+      "state_after": 25,
+      "target_us": 15000,
+      "instructions": 212,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 26,
+      "state_after": 26,
+      "target_us": 15000,
+      "instructions": 233,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 27,
+      "state_after": 27,
+      "target_us": 15000,
+      "instructions": 233,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 28,
+      "state_after": 28,
+      "target_us": 15000,
+      "instructions": 212,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 29,
+      "state_after": 29,
+      "target_us": 15000,
+      "instructions": 227,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 30,
+      "state_after": 30,
+      "target_us": 15000,
+      "instructions": 278,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 31,
+      "state_after": 31,
+      "target_us": 15000,
+      "instructions": 278,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 32,
+      "state_after": 32,
+      "target_us": 15000,
+      "instructions": 278,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 33,
+      "state_after": 33,
+      "target_us": 15000,
+      "instructions": 278,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 34,
+      "state_after": 34,
+      "target_us": 15000,
+      "instructions": 278,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 35,
+      "state_after": 35,
+      "target_us": 15000,
+      "instructions": 123,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 36,
+      "state_after": 36,
+      "target_us": 15000,
+      "instructions": 144,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 37,
+      "state_after": 37,
+      "target_us": 15000,
+      "instructions": 195,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 38,
+      "state_after": 38,
+      "target_us": 15000,
+      "instructions": 180,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 39,
+      "state_after": 39,
+      "target_us": 15000,
+      "instructions": 189,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 40,
+      "state_after": 40,
+      "target_us": 15000,
+      "instructions": 174,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 41,
+      "state_after": 41,
+      "target_us": 15000,
+      "instructions": 195,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 42,
+      "state_after": 42,
+      "target_us": 15000,
+      "instructions": 195,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 43,
+      "state_after": 43,
+      "target_us": 15000,
+      "instructions": 159,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 44,
+      "state_after": 44,
+      "target_us": 15000,
+      "instructions": 168,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 45,
+      "state_after": 45,
+      "target_us": 15000,
+      "instructions": 138,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 46,
+      "state_after": 46,
+      "target_us": 15000,
+      "instructions": 138,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 47,
+      "state_after": 47,
+      "target_us": 15000,
+      "instructions": 117,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 48,
+      "state_after": 48,
+      "target_us": 15000,
+      "instructions": 183,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 49,
+      "state_after": 49,
+      "target_us": 15000,
+      "instructions": 204,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 50,
+      "state_after": 50,
+      "target_us": 15000,
+      "instructions": 204,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 51,
+      "state_after": 51,
+      "target_us": 15000,
+      "instructions": 234,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 52,
+      "state_after": 52,
+      "target_us": 15000,
+      "instructions": 234,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 53,
+      "state_after": 53,
+      "target_us": 15000,
+      "instructions": 183,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 54,
+      "state_after": 54,
+      "target_us": 15000,
+      "instructions": 204,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 55,
+      "state_after": 55,
+      "target_us": 15000,
+      "instructions": 204,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 56,
+      "state_after": 56,
+      "target_us": 15000,
+      "instructions": 234,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 57,
+      "state_after": 57,
+      "target_us": 15000,
+      "instructions": 116,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 58,
+      "state_after": 58,
+      "target_us": 15000,
+      "instructions": 167,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 59,
+      "state_after": 59,
+      "target_us": 15000,
+      "instructions": 203,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 60,
+      "state_after": 60,
+      "target_us": 15000,
+      "instructions": 167,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 61,
+      "state_after": 61,
+      "target_us": 15000,
+      "instructions": 203,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 62,
+      "state_after": 62,
+      "target_us": 15000,
+      "instructions": 137,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 63,
+      "state_after": 63,
+      "target_us": 15000,
+      "instructions": 188,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 64,
+      "state_after": 64,
+      "target_us": 15000,
+      "instructions": 224,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 65,
+      "state_after": 65,
+      "target_us": 15000,
+      "instructions": 209,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 66,
+      "state_after": 66,
+      "target_us": 15000,
+      "instructions": 173,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 67,
+      "state_after": 67,
+      "target_us": 15000,
+      "instructions": 224,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 68,
+      "state_after": 68,
+      "target_us": 15000,
+      "instructions": 239,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 69,
+      "state_after": 69,
+      "target_us": 15000,
+      "instructions": 305,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 70,
+      "state_after": 70,
+      "target_us": 15000,
+      "instructions": 305,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 71,
+      "state_after": 71,
+      "target_us": 15000,
+      "instructions": 275,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 72,
+      "state_after": 72,
+      "target_us": 15000,
+      "instructions": 254,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 73,
+      "state_after": 73,
+      "target_us": 15000,
+      "instructions": 335,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 74,
+      "state_after": 74,
+      "target_us": 15000,
+      "instructions": 254,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 75,
+      "state_after": 75,
+      "target_us": 15000,
+      "instructions": 335,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 76,
+      "state_after": 76,
+      "target_us": 15000,
+      "instructions": 188,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 77,
+      "state_after": 77,
+      "target_us": 15000,
+      "instructions": 239,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 78,
+      "state_after": 78,
+      "target_us": 15000,
+      "instructions": 158,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 79,
+      "state_after": 79,
+      "target_us": 15000,
+      "instructions": 224,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 80,
+      "state_after": 80,
+      "target_us": 15000,
+      "instructions": 224,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 81,
+      "state_after": 81,
+      "target_us": 15000,
+      "instructions": 260,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x103",
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 82,
+      "state_after": 82,
+      "target_us": 15000,
+      "instructions": 153,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 83,
+      "state_after": 83,
+      "target_us": 15000,
+      "instructions": 153,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 84,
+      "state_after": 84,
+      "target_us": 15000,
+      "instructions": 81,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 85,
+      "state_after": 85,
+      "target_us": 15000,
+      "instructions": 162,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 86,
+      "state_after": 86,
+      "target_us": 15000,
+      "instructions": 213,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 87,
+      "state_after": 87,
+      "target_us": 15000,
+      "instructions": 213,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 88,
+      "state_after": 88,
+      "target_us": 15000,
+      "instructions": 147,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 89,
+      "state_after": 89,
+      "target_us": 15000,
+      "instructions": 228,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 90,
+      "state_after": 90,
+      "target_us": 15000,
+      "instructions": 279,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 91,
+      "state_after": 91,
+      "target_us": 15000,
+      "instructions": 198,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 92,
+      "state_after": 92,
+      "target_us": 15000,
+      "instructions": 162,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 93,
+      "state_after": 93,
+      "target_us": 15000,
+      "instructions": 162,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 94,
+      "state_after": 94,
+      "target_us": 15000,
+      "instructions": 198,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 95,
+      "state_after": 95,
+      "target_us": 15000,
+      "instructions": 213,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 96,
+      "state_after": 96,
+      "target_us": 15000,
+      "instructions": 228,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 97,
+      "state_after": 97,
+      "target_us": 15000,
+      "instructions": 279,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 98,
+      "state_after": 98,
+      "target_us": 15000,
+      "instructions": 279,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 99,
+      "state_after": 99,
+      "target_us": 15000,
+      "instructions": 198,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 100,
+      "state_after": 100,
+      "target_us": 15000,
+      "instructions": 102,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 101,
+      "state_after": 101,
+      "target_us": 15000,
+      "instructions": 138,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 102,
+      "state_after": 102,
+      "target_us": 15000,
+      "instructions": 174,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 103,
+      "state_after": 103,
+      "target_us": 15000,
+      "instructions": 153,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 104,
+      "state_after": 104,
+      "target_us": 15000,
+      "instructions": 204,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 105,
+      "state_after": 105,
+      "target_us": 15000,
+      "instructions": 189,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 106,
+      "state_after": 106,
+      "target_us": 15000,
+      "instructions": 225,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 107,
+      "state_after": 107,
+      "target_us": 15000,
+      "instructions": 138,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 108,
+      "state_after": 108,
+      "target_us": 15000,
+      "instructions": 174,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 109,
+      "state_after": 109,
+      "target_us": 15000,
+      "instructions": 81,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 110,
+      "state_after": 110,
+      "target_us": 15000,
+      "instructions": 81,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 111,
+      "state_after": 111,
+      "target_us": 15000,
+      "instructions": 81,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 112,
+      "state_after": 112,
+      "target_us": 15000,
+      "instructions": 102,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 113,
+      "state_after": 113,
+      "target_us": 15000,
+      "instructions": 153,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 114,
+      "state_after": 114,
+      "target_us": 15000,
+      "instructions": 189,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 115,
+      "state_after": 115,
+      "target_us": 15000,
+      "instructions": 153,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 116,
+      "state_after": 116,
+      "target_us": 15000,
+      "instructions": 204,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 117,
+      "state_after": 117,
+      "target_us": 15000,
+      "instructions": 204,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 118,
+      "state_after": 118,
+      "target_us": 15000,
+      "instructions": 240,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 119,
+      "state_after": 119,
+      "target_us": 15000,
+      "instructions": 153,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 120,
+      "state_after": 120,
+      "target_us": 15000,
+      "instructions": 189,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 121,
+      "state_after": 121,
+      "target_us": 15000,
+      "instructions": 147,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 122,
+      "state_after": 122,
+      "target_us": 15000,
+      "instructions": 198,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 123,
+      "state_after": 123,
+      "target_us": 15000,
+      "instructions": 102,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 124,
+      "state_after": 124,
+      "target_us": 15000,
+      "instructions": 168,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 125,
+      "state_after": 125,
+      "target_us": 15000,
+      "instructions": 219,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 126,
+      "state_after": 126,
+      "target_us": 15000,
+      "instructions": 219,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 127,
+      "state_after": 127,
+      "target_us": 15000,
+      "instructions": 168,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 128,
+      "state_after": 128,
+      "target_us": 15000,
+      "instructions": 204,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 129,
+      "state_after": 129,
+      "target_us": 15000,
+      "instructions": 81,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 130,
+      "state_after": 130,
+      "target_us": 15000,
+      "instructions": 102,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 131,
+      "state_after": 131,
+      "target_us": 15000,
+      "instructions": 153,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 132,
+      "state_after": 132,
+      "target_us": 15000,
+      "instructions": 189,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 133,
+      "state_after": 133,
+      "target_us": 15000,
+      "instructions": 153,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 134,
+      "state_after": 134,
+      "target_us": 15000,
+      "instructions": 189,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 135,
+      "state_after": 135,
+      "target_us": 15000,
+      "instructions": 147,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 136,
+      "state_after": 136,
+      "target_us": 15000,
+      "instructions": 198,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 137,
+      "state_after": 137,
+      "target_us": 15000,
+      "instructions": 102,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 138,
+      "state_after": 138,
+      "target_us": 15000,
+      "instructions": 168,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 139,
+      "state_after": 139,
+      "target_us": 15000,
+      "instructions": 219,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 140,
+      "state_after": 140,
+      "target_us": 15000,
+      "instructions": 219,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 141,
+      "state_after": 141,
+      "target_us": 15000,
+      "instructions": 168,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 142,
+      "state_after": 142,
+      "target_us": 15000,
+      "instructions": 204,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 143,
+      "state_after": 143,
+      "target_us": 15000,
+      "instructions": 168,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 144,
+      "state_after": 144,
+      "target_us": 15000,
+      "instructions": 219,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 145,
+      "state_after": 145,
+      "target_us": 15000,
+      "instructions": 234,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 146,
+      "state_after": 146,
+      "target_us": 15000,
+      "instructions": 285,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "sync original message adapter and state engine",
+      "state_before": 147,
+      "state_after": 147,
+      "target_us": 15000,
+      "instructions": 270,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "clock original message adapter and state engine",
+      "state_before": 0,
+      "state_after": 0,
+      "target_us": 15000,
+      "instructions": 105,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "clock original message adapter and state engine",
+      "state_before": 1,
+      "state_after": 1,
+      "target_us": 15000,
+      "instructions": 103,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "record target implementation and return success",
+          "implementation": "0x10afa8",
+          "handle": 13124,
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "clock original message adapter and state engine",
+      "state_before": 2,
+      "state_after": 2,
+      "target_us": 15000,
+      "instructions": 154,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "record target implementation and return success",
+          "implementation": "0x10afa8",
+          "handle": 13124,
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "clock original message adapter and state engine",
+      "state_before": 3,
+      "state_after": 3,
+      "target_us": 15000,
+      "instructions": 190,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "record target implementation and return success",
+          "implementation": "0x10afa8",
+          "handle": 13124,
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "clock original message adapter and state engine",
+      "state_before": 4,
+      "state_after": 4,
+      "target_us": 15000,
+      "instructions": 154,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "record target implementation and return success",
+          "implementation": "0x10afa8",
+          "handle": 13124,
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "clock original message adapter and state engine",
+      "state_before": 5,
+      "state_after": 5,
+      "target_us": 15000,
+      "instructions": 154,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "record target implementation and return success",
+          "implementation": "0x10afa8",
+          "handle": 13124,
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "clock original message adapter and state engine",
+      "state_before": 6,
+      "state_after": 6,
+      "target_us": 15000,
+      "instructions": 139,
+      "r0_at_stop": 1,
+      "returned_to_caller": true,
+      "events": [
+        {
+          "stub": "record target implementation and return success",
+          "implementation": "0x10afa8",
+          "handle": 13124,
+          "target_us": 15000
+        }
+      ]
+    },
+    {
+      "scope": "clock original message adapter and state engine",
+      "state_before": 7,
+      "state_after": 7,
+      "target_us": 15000,
+      "instructions": 150,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "clock original message adapter and state engine",
+      "state_before": 8,
+      "state_after": 8,
+      "target_us": 15000,
+      "instructions": 186,
+      "r0_at_stop": 0,
+      "returned_to_caller": true,
+      "events": []
+    },
+    {
+      "scope": "clock action through installed LRS target store",
+      "target_ms": 15,
+      "instructions": 98,
+      "r0_at_stop": 537402960,
+      "returned_to_caller": false,
+      "events": [
+        {
+          "stub": "graph component lookup",
+          "component": "lrsM",
+          "property": "0x207",
+          "bytes": 4,
+          "target_us": 15000
+        },
+        {
+          "stub": "logging helper",
+          "pc": "0x1c9c1c"
+        },
+        {
+          "stub": "logging helper",
+          "pc": "0x1cfa42"
+        },
+        {
+          "stub": "logging helper",
+          "pc": "0x1ca8f2"
+        },
+        {
+          "boundary": "LRS target stored, before generic property bookkeeping",
+          "target_us": 15000,
+          "pc": "0x12c5f6"
+        }
+      ]
+    },
+    {
+      "scope": "installed target getter, subsequent independent call",
+      "target_us": 15000,
+      "returned_ms": 15
+    },
+    {
+      "scope": "clock action through installed LRS target store",
+      "target_ms": 150,
+      "instructions": 98,
+      "r0_at_stop": 537402960,
+      "returned_to_caller": false,
+      "events": [
+        {
+          "stub": "graph component lookup",
+          "component": "lrsM",
+          "property": "0x207",
+          "bytes": 4,
+          "target_us": 150000
+        },
+        {
+          "stub": "logging helper",
+          "pc": "0x1c9c1c"
+        },
+        {
+          "stub": "logging helper",
+          "pc": "0x1cfa42"
+        },
+        {
+          "stub": "logging helper",
+          "pc": "0x1ca8f2"
+        },
+        {
+          "boundary": "LRS target stored, before generic property bookkeeping",
+          "target_us": 150000,
+          "pc": "0x12c5f6"
+        }
+      ]
+    },
+    {
+      "scope": "installed target getter, subsequent independent call",
+      "target_us": 150000,
+      "returned_ms": 150
+    },
+    {
+      "scope": "clock action through installed LRS target store",
+      "target_ms": 1000,
+      "instructions": 98,
+      "r0_at_stop": 537402960,
+      "returned_to_caller": false,
+      "events": [
+        {
+          "stub": "graph component lookup",
+          "component": "lrsM",
+          "property": "0x207",
+          "bytes": 4,
+          "target_us": 1000000
+        },
+        {
+          "stub": "logging helper",
+          "pc": "0x1c9c1c"
+        },
+        {
+          "stub": "logging helper",
+          "pc": "0x1cfa42"
+        },
+        {
+          "stub": "logging helper",
+          "pc": "0x1ca8f2"
+        },
+        {
+          "boundary": "LRS target stored, before generic property bookkeeping",
+          "target_us": 1000000,
+          "pc": "0x12c5f6"
+        }
+      ]
+    },
+    {
+      "scope": "installed target getter, subsequent independent call",
+      "target_us": 1000000,
+      "returned_ms": 1000
+    },
+    {
+      "scope": "calculator changed-target branch only",
+      "target_ms": 15,
+      "changed_object_field": "+0x128",
+      "unchanged_checked_range_except_target": "+0x120..+0x173",
+      "instructions": 20,
+      "r0_at_stop": 0,
+      "returned_to_caller": false,
+      "events": [
+        {
+          "stub": "logging helper",
+          "pc": "0x1c9c1c"
+        },
+        {
+          "stub": "logging helper",
+          "pc": "0x1cfa42"
+        },
+        {
+          "stub": "logging helper",
+          "pc": "0x1cae82"
+        },
+        {
+          "boundary": "calculator changed-target branch complete",
+          "target_ticks": 184320,
+          "pc": "0x12d000"
+        }
+      ]
+    },
+    {
+      "scope": "calculator changed-target branch only",
+      "target_ms": 150,
+      "changed_object_field": "+0x128",
+      "unchanged_checked_range_except_target": "+0x120..+0x173",
+      "instructions": 20,
+      "r0_at_stop": 0,
+      "returned_to_caller": false,
+      "events": [
+        {
+          "stub": "logging helper",
+          "pc": "0x1c9c1c"
+        },
+        {
+          "stub": "logging helper",
+          "pc": "0x1cfa42"
+        },
+        {
+          "stub": "logging helper",
+          "pc": "0x1cae82"
+        },
+        {
+          "boundary": "calculator changed-target branch complete",
+          "target_ticks": 1843200,
+          "pc": "0x12d000"
+        }
+      ]
+    },
+    {
+      "scope": "calculator changed-target branch only",
+      "target_ms": 1000,
+      "changed_object_field": "+0x128",
+      "unchanged_checked_range_except_target": "+0x120..+0x173",
+      "instructions": 20,
+      "r0_at_stop": 0,
+      "returned_to_caller": false,
+      "events": [
+        {
+          "stub": "logging helper",
+          "pc": "0x1c9c1c"
+        },
+        {
+          "stub": "logging helper",
+          "pc": "0x1cfa42"
+        },
+        {
+          "stub": "logging helper",
+          "pc": "0x1cae82"
+        },
+        {
+          "boundary": "calculator changed-target branch complete",
+          "target_ticks": 12288000,
+          "pc": "0x12d000"
+        }
+      ]
+    }
+  ]
+}
