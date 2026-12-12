@@ -1,0 +1,196 @@
+{
+  "rkof_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "unicorn_version": "2.1.4",
+  "case_count": 11,
+  "scope": "original dispatch/actions and message construction with synthetic installed objects",
+  "not_tested": [
+    "Bluetooth/AVDTP ingress",
+    "UI pause mapping",
+    "scheduler ordering",
+    "full state-machine traversal",
+    "implementation methods after the recorded boundary",
+    "live audio recovery"
+  ],
+  "cases": [
+    {
+      "scope": "shared stream action",
+      "action": 14,
+      "instructions": 40,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x20181000",
+          "message": "0x100",
+          "payload_6_15": "00000000000000000000"
+        }
+      ]
+    },
+    {
+      "scope": "shared stream action",
+      "action": 38,
+      "instructions": 39,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x20181000",
+          "message": "0x101",
+          "payload_6_15": "00000000000000000000"
+        }
+      ]
+    },
+    {
+      "scope": "A2DP sync action",
+      "action": 27,
+      "instructions": 61,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x100",
+          "payload_6_15": "00000000000011000200"
+        }
+      ]
+    },
+    {
+      "scope": "A2DP sync action",
+      "action": 50,
+      "instructions": 60,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x100",
+          "payload_6_15": "00000100000022000200"
+        }
+      ]
+    },
+    {
+      "scope": "A2DP sync action",
+      "action": 42,
+      "instructions": 47,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x101",
+          "payload_6_15": "00000000000000000000"
+        }
+      ]
+    },
+    {
+      "scope": "A2DP sync action",
+      "action": 32,
+      "instructions": 43,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x107",
+          "payload_6_15": "00000000000000000000"
+        }
+      ]
+    },
+    {
+      "scope": "A2DP sync action",
+      "action": 33,
+      "instructions": 43,
+      "events": [
+        {
+          "stub": "successful message allocation"
+        },
+        {
+          "stub": "recording asynchronous queue",
+          "recipient": "0x200742e8",
+          "message": "0x108",
+          "payload_6_15": "00000000000000000000"
+        }
+      ]
+    },
+    {
+      "scope": "clock manager action",
+      "action": 0,
+      "instructions": 20,
+      "events": [
+        {
+          "boundary": "enable",
+          "pc": "0x10af1c",
+          "arguments": [
+            "0x2011598c",
+            "0x2007432c",
+            "0x22",
+            "0x1"
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "clock manager action",
+      "action": 9,
+      "instructions": 15,
+      "events": [
+        {
+          "boundary": "disable",
+          "pc": "0x10af84",
+          "arguments": [
+            "0x2011598c",
+            "0x2007432c",
+            "0x10af85",
+            "0x0"
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "clock manager action",
+      "action": 10,
+      "instructions": 17,
+      "events": [
+        {
+          "boundary": "pause",
+          "pc": "0x10ae1c",
+          "arguments": [
+            "0x2011598c",
+            "0x3344",
+            "0x10ae1d",
+            "0x0"
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "clock manager action",
+      "action": 11,
+      "instructions": 17,
+      "events": [
+        {
+          "boundary": "resume",
+          "pc": "0x10ae9c",
+          "arguments": [
+            "0x2011598c",
+            "0x3344",
+            "0x10ae9d",
+            "0x0"
+          ]
+        }
+      ]
+    }
+  ]
+}

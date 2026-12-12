@@ -1,0 +1,1048 @@
+{
+  "source_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "state_table": [
+    {
+      "address": "0x23ec50",
+      "state": "runn",
+      "transitions": {
+        "ustr": "updt",
+        "sedc": "runn",
+        "paus": "paus",
+        "uclp": "paus",
+        "stop": "idle",
+        "ucls": "idle",
+        "eror": "eror",
+        "rest": "idle",
+        "stsu": "runn"
+      }
+    },
+    {
+      "address": "0x23ece0",
+      "state": "updt",
+      "transitions": {
+        "ucmp": "runn",
+        "sedc": "updt",
+        "paus": "paup",
+        "uclp": "paus",
+        "stop": "stup",
+        "ucls": "idle",
+        "eror": "eror",
+        "rest": "idle",
+        "stsu": "updt"
+      }
+    },
+    {
+      "address": "0x23ed70",
+      "state": "unin",
+      "transitions": {
+        "init": "idle"
+      }
+    },
+    {
+      "address": "0x23ee00",
+      "state": "idle",
+      "transitions": {
+        "rest": "idle",
+        "eror": "eror",
+        "sesc": "conf",
+        "deit": "unin"
+      }
+    },
+    {
+      "address": "0x23ee90",
+      "state": "conf",
+      "transitions": {
+        "rest": "idle",
+        "eror": "eror",
+        "clsc": "idle",
+        "sedc": "redy",
+        "stsu": "conf"
+      }
+    },
+    {
+      "address": "0x23ef20",
+      "state": "redy",
+      "transitions": {
+        "rest": "idle",
+        "eror": "eror",
+        "sedc": "redy",
+        "cldc": "conf",
+        "strt": "runn",
+        "stsu": "redy"
+      }
+    },
+    {
+      "address": "0x23efb0",
+      "state": "paus",
+      "transitions": {
+        "eror": "eror",
+        "rest": "idle",
+        "sedc": "paus",
+        "stop": "idle",
+        "ucls": "idle",
+        "resm": "runn",
+        "stsu": "paus"
+      }
+    },
+    {
+      "address": "0x23f040",
+      "state": "paup",
+      "transitions": {
+        "eror": "eror",
+        "rest": "idle",
+        "sedc": "paup",
+        "ucls": "idle",
+        "stop": "stup",
+        "resm": "updt",
+        "ucmp": "paus",
+        "uclp": "paus",
+        "stsu": "paup"
+      }
+    },
+    {
+      "address": "0x23f0d0",
+      "state": "stup",
+      "transitions": {
+        "eror": "eror",
+        "rest": "idle",
+        "sedc": "stup",
+        "ucls": "idle",
+        "ucmp": "idle",
+        "strt": "updt",
+        "stsu": "stup"
+      }
+    },
+    {
+      "address": "0x23f160",
+      "state": "eror",
+      "transitions": {
+        "eror": "eror",
+        "rest": "idle"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "case": "ready_start",
+      "calls": [
+        {
+          "method": "start",
+          "return": "0x0",
+          "before": {
+            "state": "redy",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "after": {
+            "state": "runn",
+            "pi_integral": 0.0,
+            "pi_counter": 0,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "events": [
+            "start_preoperation",
+            "perform_start",
+            "pi_initialize",
+            "reader_start"
+          ],
+          "immediate_completion_byte": 0
+        }
+      ],
+      "instructions": 403
+    },
+    {
+      "case": "ordinary_pause_resume",
+      "calls": [
+        {
+          "method": "pause",
+          "return": "0x0",
+          "before": {
+            "state": "runn",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "after": {
+            "state": "paus",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "events": [
+            "perform_pause",
+            {
+              "pll_adjust_s0_bits": 0,
+              "pll_object": "0x20080400",
+              "return": "0x0"
+            },
+            "pi_pause_noop"
+          ],
+          "immediate_completion_byte": 1
+        },
+        {
+          "method": "resume",
+          "return": "0x0",
+          "before": {
+            "state": "paus",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "after": {
+            "state": "runn",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "events": [
+            "resume_preoperation",
+            "perform_resume",
+            "pi_resume_noop"
+          ],
+          "immediate_completion_byte": 1
+        }
+      ],
+      "instructions": 646
+    },
+    {
+      "case": "pending_pause_resume",
+      "calls": [
+        {
+          "method": "pause",
+          "return": "0x0",
+          "before": {
+            "state": "updt",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "after": {
+            "state": "paup",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "events": [],
+          "immediate_completion_byte": 0
+        },
+        {
+          "method": "resume",
+          "return": "0x0",
+          "before": {
+            "state": "paup",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "after": {
+            "state": "updt",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "events": [
+            "resume_preoperation"
+          ],
+          "immediate_completion_byte": 0
+        }
+      ],
+      "instructions": 633
+    },
+    {
+      "case": "pending_pause_complete",
+      "calls": [
+        {
+          "method": "pause",
+          "return": "0x0",
+          "before": {
+            "state": "updt",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "after": {
+            "state": "paup",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "events": [],
+          "immediate_completion_byte": 0
+        },
+        {
+          "method": "complete",
+          "return": "0x0",
+          "before": {
+            "state": "paup",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "after": {
+            "state": "paus",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "events": [
+            "perform_pause",
+            {
+              "pll_adjust_s0_bits": 0,
+              "pll_object": "0x20080400",
+              "return": "0x0"
+            },
+            "pi_pause_noop"
+          ],
+          "immediate_completion_byte": 0
+        }
+      ],
+      "instructions": 673
+    },
+    {
+      "case": "pending_stop_start",
+      "calls": [
+        {
+          "method": "stop",
+          "return": "0x0",
+          "before": {
+            "state": "updt",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "after": {
+            "state": "stup",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "events": [],
+          "immediate_completion_byte": 0
+        },
+        {
+          "method": "start",
+          "return": "0x0",
+          "before": {
+            "state": "stup",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "after": {
+            "state": "updt",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "events": [
+            "start_preoperation"
+          ],
+          "immediate_completion_byte": 0
+        }
+      ],
+      "instructions": 666
+    },
+    {
+      "case": "pending_stop_complete",
+      "calls": [
+        {
+          "method": "stop",
+          "return": "0x0",
+          "before": {
+            "state": "updt",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "after": {
+            "state": "stup",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "events": [],
+          "immediate_completion_byte": 0
+        },
+        {
+          "method": "complete",
+          "return": "0x0",
+          "before": {
+            "state": "stup",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "after": {
+            "state": "idle",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0x0",
+            "pi_scaled_residual": 0.0,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "events": [
+            "perform_stop",
+            {
+              "pll_adjust_s0_bits": 0,
+              "pll_object": "0x20080400",
+              "return": "0x0"
+            },
+            "pi_stop",
+            "reader_stop"
+          ],
+          "immediate_completion_byte": 0
+        }
+      ],
+      "instructions": 729
+    },
+    {
+      "case": "ordinary_stop",
+      "calls": [
+        {
+          "method": "stop",
+          "return": "0x0",
+          "before": {
+            "state": "runn",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "after": {
+            "state": "idle",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0x0",
+            "pi_scaled_residual": 0.0,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "events": [
+            "perform_stop",
+            {
+              "pll_adjust_s0_bits": 0,
+              "pll_object": "0x20080400",
+              "return": "0x0"
+            },
+            "pi_stop",
+            "reader_stop"
+          ],
+          "immediate_completion_byte": 1
+        }
+      ],
+      "instructions": 363
+    },
+    {
+      "case": "cancel_stop",
+      "calls": [
+        {
+          "method": "cancel_stop",
+          "return": "0x0",
+          "before": {
+            "state": "updt",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "after": {
+            "state": "idle",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0x0",
+            "pi_scaled_residual": 0.0,
+            "pending_update_words": [
+              "0x0",
+              "0x0",
+              "0x0",
+              "0x0"
+            ]
+          },
+          "events": [
+            "cancel_update",
+            {
+              "scheduler_cancel_return": "0x0"
+            },
+            "perform_stop",
+            {
+              "pll_adjust_s0_bits": 0,
+              "pll_object": "0x20080400",
+              "return": "0x0"
+            },
+            "pi_stop",
+            "reader_stop"
+          ],
+          "immediate_completion_byte": 0
+        }
+      ],
+      "instructions": 399
+    },
+    {
+      "case": "cancel_pause",
+      "calls": [
+        {
+          "method": "cancel_pause",
+          "return": "0x0",
+          "before": {
+            "state": "updt",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "after": {
+            "state": "paus",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0x0",
+              "0x0",
+              "0x0",
+              "0x0"
+            ]
+          },
+          "events": [
+            "cancel_update",
+            {
+              "scheduler_cancel_return": "0x0"
+            },
+            "perform_pause",
+            {
+              "pll_adjust_s0_bits": 0,
+              "pll_object": "0x20080400",
+              "return": "0x0"
+            },
+            "pi_pause_noop"
+          ],
+          "immediate_completion_byte": 0
+        }
+      ],
+      "instructions": 334
+    },
+    {
+      "case": "pause_pll_failure",
+      "calls": [
+        {
+          "method": "pause",
+          "return": "0x0",
+          "before": {
+            "state": "runn",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "after": {
+            "state": "paus",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "events": [
+            "perform_pause",
+            {
+              "pll_adjust_s0_bits": 0,
+              "pll_object": "0x20080400",
+              "return": "0xe00002bc"
+            },
+            "pause_pll_error_log",
+            "pi_pause_noop"
+          ],
+          "immediate_completion_byte": 1
+        }
+      ],
+      "instructions": 300
+    },
+    {
+      "case": "stop_pll_failure",
+      "calls": [
+        {
+          "method": "stop",
+          "return": "0x0",
+          "before": {
+            "state": "runn",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "after": {
+            "state": "idle",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0x0",
+            "pi_scaled_residual": 0.0,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "events": [
+            "perform_stop",
+            {
+              "pll_adjust_s0_bits": 0,
+              "pll_object": "0x20080400",
+              "return": "0xe00002bc"
+            },
+            "stop_pll_error_log",
+            "pi_stop",
+            "reader_stop"
+          ],
+          "immediate_completion_byte": 1
+        }
+      ],
+      "instructions": 364
+    },
+    {
+      "case": "cancel_stop_failure",
+      "calls": [
+        {
+          "method": "cancel_stop",
+          "return": "0xe00002bc",
+          "before": {
+            "state": "updt",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "after": {
+            "state": "updt",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0x0",
+              "0x0",
+              "0x0",
+              "0x0"
+            ]
+          },
+          "events": [
+            "cancel_update",
+            {
+              "scheduler_cancel_return": "0xe00002bc"
+            },
+            "error_reporter_with_null_callback",
+            "preoperation_error_log"
+          ],
+          "immediate_completion_byte": 0
+        }
+      ],
+      "instructions": 189
+    }
+  ],
+  "lookup_replay": {
+    "accepted_edges": 59,
+    "rejected_commands": 10
+  }
+}

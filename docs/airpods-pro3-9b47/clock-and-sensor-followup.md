@@ -22,6 +22,12 @@ The [evidence index](evidence/protocol-followup-20261211/README.md) contains exa
 input hashes, bounded code and data, reproducible source checks and machine-code
 replays. No complete firmware image or private capture is published.
 
+The subsequent [audio lifecycle follow-up](audio-lifecycle.md) traces installed
+stream callers, pending tracker operations, ordinary pause/stop baseline
+requests, scheduler cancellation/completion failures, and DSP client-request
+aggregation. It preserves the remaining boundary between those internal
+operations and actual host playback controls.
+
 ## 1. The audio correction path has two limits
 
 The earlier [PI analysis](audio-runtime.md#1-playback-target-changes-retain-clock-controller-state)

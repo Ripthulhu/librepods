@@ -17,6 +17,10 @@ identities and SCM timestamp provenance. The five corrections below retain
 their original evidence boundary; the linked follow-up records what was
 closed next.
 
+The later [audio lifecycle pass](audio-lifecycle.md) adds state-dependent
+tracker reset scopes, cancellation and completion errors, and DSP effective
+state rules. These internal lifecycle findings do not add a host reset opcode.
+
 ## Corrections at a glance
 
 | Area | Earlier wording or gap | Corrected interpretation |

@@ -1,0 +1,57 @@
+{
+  "result": "PASS",
+  "source_sha256": "c8db94988a85b38004b9700ecd1c1e4042c05d25fcf9722ce34ead9727fd55bf",
+  "bounded_regions": 30,
+  "direct_branches": 20,
+  "qwords": 2,
+  "rank_states": [
+    "undf",
+    "err ",
+    "idle",
+    "pw0 ",
+    "pw1 ",
+    "pwrd",
+    "prme",
+    "runn"
+  ],
+  "segments": [
+    {
+      "name": "__TEXT",
+      "vm": "0x1000000",
+      "file_offset": "0x0",
+      "file_bytes": 1144536,
+      "memory_bytes": 1144536
+    },
+    {
+      "name": "__DATA",
+      "vm": "0x1118000",
+      "file_offset": "0x118000",
+      "file_bytes": 97632,
+      "memory_bytes": 220672
+    },
+    {
+      "name": "__D1DATA",
+      "vm": "0x114e000",
+      "file_offset": "0x130000",
+      "file_bytes": 39616,
+      "memory_bytes": 710096
+    },
+    {
+      "name": "__D2DATA",
+      "vm": "0x11fc000",
+      "file_offset": "0x13a000",
+      "file_bytes": 295736,
+      "memory_bytes": 741856
+    },
+    {
+      "name": "__ROM",
+      "vm": "0x3000000",
+      "file_offset": "0x0",
+      "file_bytes": 0,
+      "memory_bytes": 655844
+    }
+  ],
+  "limits": [
+    "Finite source checks do not establish host pause mapping or live hardware behavior."
+  ]
+}

@@ -21,6 +21,12 @@ PLL baseline calculation. The controller and decoder routines below retain
 their original scope; these findings do not establish the cause of the
 reported distortion.
 
+The later [audio lifecycle trace](audio-lifecycle.md) closes installed stream
+callers, the tracker's state-dependent public operations, cancellation and
+completion failures, and DSP client-request aggregation. It qualifies a
+generic “tracker start”: a start cancelling a pending stop skips the actual
+initializer. The ordinary host pause/resume mapping remains open.
+
 ## What this pass establishes
 
 | Area | New result | Practical consequence |
@@ -76,7 +82,7 @@ There are several distinct reset scopes:
 | --- | --- |
 | Construction | Initializes the history index to `0xffff`; the initial calculation is suppressed |
 | Calculation with virgin history | Returns raw zero without changing the integral; its wrapper then appends history |
-| Timing-tracker start | Reaches calculator initialization through virtual dispatch, clearing the integral and calculation bookkeeping without explicitly recreating the virgin-history sentinel |
+| Actual timing-tracker start implementation | Reaches calculator initialization through virtual dispatch, clearing the integral and calculation bookkeeping without explicitly recreating the virgin-history sentinel; a public start cancelling a pending stop skips this implementation |
 | Timing-offset hint | Clears the calculation counter at `+0x124`; it does not clear the integral or history |
 | Target-value change | Updates the target; this branch does not perform those reset operations |
 

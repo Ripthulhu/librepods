@@ -6,9 +6,12 @@ through **11 December 2026**. It describes the evidence needed to implement and 
 protocols. Probe behavior is separate from LibrePods runtime support: adding this
 documentation does not add a raw-stem feature to the LibrePods application.
 
-Start with the [clock and sensor follow-up](clock-and-sensor-followup.md) for the
-latest tracker limits, PLL arithmetic and encoding edge, ULLA receiver identities
-and SCM timestamp provenance. The preceding
+Start with the [audio lifecycle follow-up](audio-lifecycle.md) for installed
+stream callers, state-dependent tracker retention, cancellation/completion
+failure boundaries and DSP client-state aggregation. The preceding
+[clock and sensor follow-up](clock-and-sensor-followup.md) covers tracker limits,
+PLL arithmetic and encoding edge, ULLA receiver identities and SCM timestamp
+provenance. The earlier
 [11 December correction pass](protocol-corrections.md) covers the receiver
 target's width/range, mode-dependent audio telemetry, newly named Neo classifiers
 and the distinction between host control names and local setters.
@@ -20,6 +23,7 @@ camera actions, custom stem controls and charging behavior.
 
 | Reference | Contents |
 | --- | --- |
+| [Audio lifecycle](audio-lifecycle.md) | Installed stream-to-clock route, pending pause/stop cancellation, PI retention, ordinary PLL-zero versus local reset, scheduler failure boundaries and DSP effective-state/reset rules |
 | [Clock and sensor follow-up](clock-and-sensor-followup.md) | Tracker step/total limits and PLL/ASRC selector, initialized PLL baseline and encoder endpoint, reset errors, ULLA/ULLA Lite mode producer, SCM source metadata and adjustable header clock |
 | [11 December corrections](protocol-corrections.md) | Rechecked control ingress/validation, local dispatch coverage, mode-dependent MTIC fields and completed Neo field provenance |
 | [Stem input](stem-input.md) | Classified gestures versus numeric telemetry, control-channel experiments, exact provider binding, feature GET/SET sequence, report layouts, signed fields and cleanup |
@@ -63,6 +67,9 @@ must not be silently replaced with the separate stem layouts documented here.
 | Driver feature 83 exposes internal communication rings | Two complete native snapshots match firmware capacity initializers; these are non-atomic processor diagnostics, not audio-latency or RF counters |
 | A2DP target changes feed a stateful source-clock controller | The traced PI calculation retains its integral across target changes; this is firmware behaviour, not a new stability defect or measured convergence time |
 | The installed source tracker has downstream total and step limits | Closed PLL/ASRC setup profiles select different native frequency caps; this does not map them to Game Mode or prove closed-loop stability |
+| Tracker lifecycle has state-dependent reset scopes | Ordinary pause/resume retains the PI integral; a start cancelling a pending stop skips initialization. Internal sync pause is not yet mapped to a host Pause action |
+| Cancellation and outer disable have separate failure boundaries | Scheduling words are cleared before cancellation; an error can leave the tracker updating while the outer handler clears its active path. Installed completion/reporting callbacks remain outside that controlled failure fixture |
+| DSP client requests are aggregated before lifecycle notifications | The guarded effective target is the maximum requested rank with an idle floor. Downward `runn` steps to `pwrd`; a client's request change alone does not establish a decoder reset |
 | PLL offsets use an initialized baseline | Repeating the same offset does not accumulate in the translator. The accepted `+1` fraction encodes to a word the shared getter decodes as zero; runtime reachability and audible effects are unproved |
 | Local PLL reset status does not guarantee restoration | Its setter-failure path returns zero and leaves the changed flag unchanged; a host pause/resume route to that callback remains unproved |
 | Receiver target validation reads a 16-bit value | Control `0x0b` permits 15–1000 inclusive before its setter; zero does not request a default in this path. This is not a measured physical latency range |

@@ -1,0 +1,15 @@
+{
+  "rkof_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "code_regions_verified": 46,
+  "data_regions_verified": 76,
+  "selected_states_verified": 41,
+  "direct_branches_verified": 53,
+  "result": "pass",
+  "closed_boundary": "shared stream \u2192 A2DP sync \u2192 clock manager \u2192 installed implementation",
+  "unresolved": [
+    "AVDTP wire Start/Suspend/Stop mapping",
+    "UI pause mapping",
+    "all-path asynchronous state reachability",
+    "live recovery"
+  ]
+}

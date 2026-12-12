@@ -1,0 +1,399 @@
+{
+  "image": {
+    "bytes": 2546848,
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+  },
+  "regions": [
+    {
+      "label": "installed LRS runtime object constructor call",
+      "start": "0x6278",
+      "end_exclusive": "0x629a",
+      "sha256": "9577dc6ed159ad70acc4fa9d3f87c4ecceed5c2033d500720a72c335039010a1"
+    },
+    {
+      "label": "LRS wrapper constructor",
+      "start": "0x4d16",
+      "end_exclusive": "0x4d6c",
+      "sha256": "cea508cb39fa08aa8e758e58381fa363ba86fdeadf2c4c43fcb0461533a59b44"
+    },
+    {
+      "label": "LRS constructor",
+      "start": "0x16551c",
+      "end_exclusive": "0x165572",
+      "sha256": "21d452772ee148c704118a12a498f1aecabf38c2aaccbfad414b8f0636efe9ed"
+    },
+    {
+      "label": "tracker active predicate and submit/cancel delegates",
+      "start": "0x131fdc",
+      "end_exclusive": "0x131ffa",
+      "sha256": "acab4133eebda22b43298b13e28b5af2e9605eab35361f611a7d67f15079b079"
+    },
+    {
+      "label": "tracker ordinary zero adjustment adapter",
+      "start": "0x132060",
+      "end_exclusive": "0x132070",
+      "sha256": "ee052ddd0a6da9674020f4a1895d4c6093a8a88958f7914ecd7a029e8acbd088"
+    },
+    {
+      "label": "tracker cancel bookkeeping",
+      "start": "0x141048",
+      "end_exclusive": "0x14108a",
+      "sha256": "36a2cb629ef025bd68053a4cc150e144dfbf8aa2765c0d0b1c4ba0917be161b0"
+    },
+    {
+      "label": "tracker prepared-pair scheduling",
+      "start": "0x141154",
+      "end_exclusive": "0x141308",
+      "sha256": "4a4a44fdf413534ddaeca29bc9502652a2ed4a5ccc78cb106f531626cf147982"
+    },
+    {
+      "label": "tracker next completion step",
+      "start": "0x141324",
+      "end_exclusive": "0x1413ba",
+      "sha256": "0c183ef9cd5c03334f233a5b87d700386c3daf2ac8e5ad815b26552cf628dc7a"
+    },
+    {
+      "label": "tracker completion payload delivery and thunks",
+      "start": "0x1413d4",
+      "end_exclusive": "0x141456",
+      "sha256": "d59f78f3a4467c55a2bdfc7461648472024e4970b113f8553c0026a0802f6042"
+    },
+    {
+      "label": "LRS clear trigger",
+      "start": "0x162850",
+      "end_exclusive": "0x16298e",
+      "sha256": "f6a5f61154914439742f7030c5b67e982f5d164724613af8436af6f75e44efdd"
+    },
+    {
+      "label": "LRS submission",
+      "start": "0x163040",
+      "end_exclusive": "0x163330",
+      "sha256": "c7434c1f107e548f70ba87894104d39e83d8fcfd7b7732933f09d8e871204df7"
+    },
+    {
+      "label": "LRS hardware interrupt completion",
+      "start": "0x164a14",
+      "end_exclusive": "0x164d30",
+      "sha256": "f4f352450bfbd229ed1d956568b4c80e2272eba1d3fd71bda3d046a2ff6262eb"
+    },
+    {
+      "label": "LRS hardware trigger clear",
+      "start": "0x164f10",
+      "end_exclusive": "0x164f3e",
+      "sha256": "23fd17f075fea81d19f60ad88b7b33fbd8649135b4cc5fa49de10667575cd3c5"
+    },
+    {
+      "label": "LRS trigger programming",
+      "start": "0x16505e",
+      "end_exclusive": "0x165114",
+      "sha256": "0784199c0edf215c8178c615703e52b72980da24f2f36313a20b70089465bee9"
+    },
+    {
+      "label": "LRS scheduled timestamp conversion",
+      "start": "0x165376",
+      "end_exclusive": "0x1653b8",
+      "sha256": "1fb933e78bda0ca63db9f339427c4ea8978d2857e2c9b8f67fc5ac4729ebbe57"
+    },
+    {
+      "label": "generic component reset wrapper",
+      "start": "0x1670f6",
+      "end_exclusive": "0x167112",
+      "sha256": "0fd96a68629d84cfa6e52172aebde8200f7e6bf8c19f1560b031472bfb136c13"
+    },
+    {
+      "label": "generic component reset slot dispatch",
+      "start": "0x1d146c",
+      "end_exclusive": "0x1d1474",
+      "sha256": "6d87484c749c90316c0b8bd49518f9df5c338617b239691121ba8f99af22bbb3"
+    },
+    {
+      "label": "LRS active state predicate helper",
+      "start": "0x1d2264",
+      "end_exclusive": "0x1d226c",
+      "sha256": "215586ad4df1c8bd7008c0b13118873240e93cc648d9aece5012b28aea95b7e8"
+    },
+    {
+      "label": "error report forwarding callback",
+      "start": "0x132d10",
+      "end_exclusive": "0x132d3c",
+      "sha256": "531a724f6a6018d068187799f3ff4850dbb72961f9390106d07bce7d0861408f"
+    },
+    {
+      "label": "descriptor copy helper",
+      "start": "0x1d1e0c",
+      "end_exclusive": "0x1d1e12",
+      "sha256": "b70efeb8df52dfb66a62019c0aea6f19bcb48be4156c325e66db05b2f363fcbb"
+    }
+  ],
+  "anchors": [
+    {
+      "label": "LRS pointer load",
+      "at": "0x131fdc",
+      "bytes": "d0f81802"
+    },
+    {
+      "label": "active is state2",
+      "at": "0x131fe0",
+      "bytes": "90f82c000238"
+    },
+    {
+      "label": "zero adapter loads PLL pointer",
+      "at": "0x132060",
+      "bytes": "d0f81c02"
+    },
+    {
+      "label": "zero adapter loads float literal",
+      "at": "0x132064",
+      "bytes": "9fed010a"
+    },
+    {
+      "label": "cancel zero stores",
+      "at": "0x141056",
+      "bytes": "45660566c5668566"
+    },
+    {
+      "label": "cancel gets active predicate",
+      "at": "0x141060",
+      "bytes": "d0f8d010"
+    },
+    {
+      "label": "submit virtual slot6c",
+      "at": "0x1632e0",
+      "bytes": "c26e"
+    },
+    {
+      "label": "state2 store after submission",
+      "at": "0x163304",
+      "bytes": "0220002485f82c00"
+    },
+    {
+      "label": "clear IRQ condition and call",
+      "at": "0x1628dc",
+      "bytes": "286b017f012903d1002101f0e7fd"
+    },
+    {
+      "label": "clear success state0",
+      "at": "0x1628fa",
+      "bytes": "002485f82c40"
+    },
+    {
+      "label": "completion changes state3 before callback",
+      "at": "0x164ce4",
+      "bytes": "d4f88020032084f82c00"
+    },
+    {
+      "label": "completion callback invocation",
+      "at": "0x164d08",
+      "bytes": "14a99047"
+    },
+    {
+      "label": "clear failure callback exclusion",
+      "at": "0x164c52",
+      "bytes": "18b9204600f05bf9a8b3"
+    },
+    {
+      "label": "DMA flag check",
+      "at": "0x165094",
+      "bytes": "95f8200001280fd1"
+    },
+    {
+      "label": "address register offset",
+      "at": "0x1650a2",
+      "bytes": "2822"
+    },
+    {
+      "label": "value register offset",
+      "at": "0x1650b2",
+      "bytes": "2c22"
+    },
+    {
+      "label": "record store callback source",
+      "at": "0x141290",
+      "bytes": "21481090"
+    },
+    {
+      "label": "next remaining subtract",
+      "at": "0x14136c",
+      "bytes": "a26ee36ed0f80451d11a"
+    },
+    {
+      "label": "next step returns zero",
+      "at": "0x1413b4",
+      "bytes": "0020"
+    },
+    {
+      "label": "slot34 dispatch",
+      "at": "0x1d146c",
+      "bytes": "2068416b20460847"
+    }
+  ],
+  "words": [
+    {
+      "label": "bound LRS runtime address",
+      "at": "0x1da718",
+      "value": "0x20011008"
+    },
+    {
+      "label": "bound PLL runtime address",
+      "at": "0x1da71c",
+      "value": "0x2001126c"
+    },
+    {
+      "label": "LRS table header literal plus8",
+      "at": "0x165578",
+      "value": "0x241e98"
+    },
+    {
+      "label": "LRS installed completion",
+      "at": "0x241eb4",
+      "value": "0x164a15"
+    },
+    {
+      "label": "LRS installed clear",
+      "at": "0x241ef4",
+      "value": "0x164f11"
+    },
+    {
+      "label": "LRS installed trigger programmer",
+      "at": "0x241f0c",
+      "value": "0x16505f"
+    },
+    {
+      "label": "tracker active predicate",
+      "at": "0x23f478",
+      "value": "0x131fdd"
+    },
+    {
+      "label": "tracker submit delegate",
+      "at": "0x23f47c",
+      "value": "0x131feb"
+    },
+    {
+      "label": "tracker clear delegate",
+      "at": "0x23f480",
+      "value": "0x131ff3"
+    },
+    {
+      "label": "tracker ordinary zero method",
+      "at": "0x23f498",
+      "value": "0x132061"
+    },
+    {
+      "label": "tracker schedule",
+      "at": "0x23f4b0",
+      "value": "0x141155"
+    },
+    {
+      "label": "tracker continuation",
+      "at": "0x23f4b4",
+      "value": "0x141325"
+    },
+    {
+      "label": "tracker copy signal",
+      "at": "0x23f4b8",
+      "value": "0x1413d5"
+    },
+    {
+      "label": "trigger callback literal",
+      "at": "0x141318",
+      "value": "0x14141f"
+    },
+    {
+      "label": "zero adjustment literal",
+      "at": "0x13206c",
+      "value": "0x0"
+    },
+    {
+      "label": "PLL local reset slot",
+      "at": "0x24218c",
+      "value": "0x161f09"
+    },
+    {
+      "label": "reporter global object",
+      "at": "0x132d3c",
+      "value": "0x20116a70"
+    }
+  ],
+  "direct_branches": [
+    {
+      "label": "delegate submit",
+      "at": "0x131fee",
+      "target": "0x163040"
+    },
+    {
+      "label": "delegate cancel",
+      "at": "0x131ff6",
+      "target": "0x162850"
+    },
+    {
+      "label": "ordinary zero direct adjustment",
+      "at": "0x132068",
+      "target": "0x162034"
+    },
+    {
+      "label": "cancel invokes d8 helper",
+      "at": "0x141080",
+      "target": "0x1d2bea"
+    },
+    {
+      "label": "submission IRQ enable",
+      "at": "0x1632f0",
+      "target": "0x1644b8"
+    },
+    {
+      "label": "completion IRQ disable",
+      "at": "0x164c4e",
+      "target": "0x1644b8"
+    },
+    {
+      "label": "completion hardware clear",
+      "at": "0x164c56",
+      "target": "0x164f10"
+    },
+    {
+      "label": "trigger program clear first",
+      "at": "0x16508a",
+      "target": "0x164f10"
+    },
+    {
+      "label": "trigger address write",
+      "at": "0x1650a4",
+      "target": "0x1cadcc"
+    },
+    {
+      "label": "trigger value write",
+      "at": "0x1650b4",
+      "target": "0x1cadcc"
+    },
+    {
+      "label": "trigger schedule timestamp",
+      "at": "0x1650ea",
+      "target": "0x165376"
+    },
+    {
+      "label": "trigger arm masked write",
+      "at": "0x16510e",
+      "target": "0x1cf3b8"
+    },
+    {
+      "label": "generic reset wrapper",
+      "at": "0x167102",
+      "target": "0x1d146c"
+    },
+    {
+      "label": "copy64bytes",
+      "at": "0x1d1e0e",
+      "target": "0x19354"
+    },
+    {
+      "label": "next step error forwarding",
+      "at": "0x141384",
+      "target": "0x1cc83e"
+    },
+    {
+      "label": "error helper forwards",
+      "at": "0x1cc840",
+      "target": "0x132d10"
+    }
+  ]
+}

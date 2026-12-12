@@ -1,0 +1,383 @@
+{
+  "source_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "omitted_installed_completion_callback": "GLOBAL+0x20 is null in fixtures; bootstrap installs 0x12d64d. Its count decrement and downstream completion callback are not replayed.",
+  "source_path_routing_cases": [
+    {
+      "case": "source_regular_pause_resume",
+      "payloads": [
+        {
+          "component": "lrsM",
+          "property": "0x202",
+          "length": 16,
+          "bytes": "00000000000000000000000001000000",
+          "path": 1
+        },
+        {
+          "component": "lrsM",
+          "property": "0x203",
+          "length": 8,
+          "bytes": "0000000001000000",
+          "path": 1
+        }
+      ],
+      "calls": [
+        {
+          "operation": "pause",
+          "return": "0x0",
+          "before": {
+            "state": "runn",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "after": {
+            "state": "paus",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "events": [
+            "companion_reader_pause",
+            "perform_pause",
+            {
+              "pll_adjust_s0_bits": 0,
+              "pll_object": "0x20080400",
+              "return": "0x0"
+            },
+            "pi_pause_noop"
+          ]
+        },
+        {
+          "operation": "resume",
+          "return": "0x0",
+          "before": {
+            "state": "paus",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "after": {
+            "state": "runn",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "events": [
+            "companion_reader_resume",
+            "resume_preoperation",
+            "perform_resume",
+            "pi_resume_noop"
+          ]
+        }
+      ],
+      "instructions": 863
+    },
+    {
+      "case": "source_pending_pause_resume",
+      "payloads": [
+        {
+          "component": "lrsM",
+          "property": "0x202",
+          "length": 16,
+          "bytes": "00000000000000000000000001000000",
+          "path": 1
+        },
+        {
+          "component": "lrsM",
+          "property": "0x203",
+          "length": 8,
+          "bytes": "0000000001000000",
+          "path": 1
+        }
+      ],
+      "calls": [
+        {
+          "operation": "pause",
+          "return": "0x0",
+          "before": {
+            "state": "updt",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "after": {
+            "state": "paup",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "events": [
+            "companion_reader_pause"
+          ]
+        },
+        {
+          "operation": "resume",
+          "return": "0x0",
+          "before": {
+            "state": "paup",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "after": {
+            "state": "updt",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "events": [
+            "companion_reader_resume",
+            "resume_preoperation"
+          ]
+        }
+      ],
+      "instructions": 850
+    },
+    {
+      "case": "source_disable_while_updating",
+      "payloads": [
+        {
+          "component": "lrsM",
+          "property": "0x201",
+          "length": 16,
+          "bytes": "00000000548111200000000001000000",
+          "path": 1
+        }
+      ],
+      "calls": [
+        {
+          "operation": "disable",
+          "return": "0x0",
+          "before": {
+            "state": "updt",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "after": {
+            "state": "idle",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0x0",
+            "pi_scaled_residual": 0.0,
+            "pending_update_words": [
+              "0x0",
+              "0x0",
+              "0x0",
+              "0x0"
+            ]
+          },
+          "events": [
+            "companion_reader_cancel_stop",
+            "cancel_update",
+            {
+              "scheduler_cancel_return": "0x0"
+            },
+            "perform_stop",
+            {
+              "pll_adjust_s0_bits": 0,
+              "pll_object": "0x20080400",
+              "return": "0x0"
+            },
+            "pi_stop",
+            "reader_stop",
+            "lrs_disable_hardware_register_boundary"
+          ]
+        }
+      ],
+      "instructions": 573
+    },
+    {
+      "case": "source_disable_cancel_failure",
+      "payloads": [
+        {
+          "component": "lrsM",
+          "property": "0x201",
+          "length": 16,
+          "bytes": "00000000548111200000000001000000",
+          "path": 1
+        }
+      ],
+      "calls": [
+        {
+          "operation": "disable",
+          "return": "0x0",
+          "before": {
+            "state": "updt",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0xcafe0060",
+              "0xcafe0064",
+              "0xcafe0068",
+              "0xcafe006c"
+            ]
+          },
+          "after": {
+            "state": "updt",
+            "pi_integral": 125.25,
+            "pi_counter": 19,
+            "preserved_128_12c_bits": [
+              "0x12345678",
+              "0x11223344"
+            ],
+            "pi_history_index": 5,
+            "pi_owner": "0x20076f00",
+            "pi_field_170": "0xc18c0000",
+            "pi_scaled_residual": -17.5,
+            "pending_update_words": [
+              "0x0",
+              "0x0",
+              "0x0",
+              "0x0"
+            ]
+          },
+          "events": [
+            "companion_reader_cancel_stop",
+            "cancel_update",
+            {
+              "scheduler_cancel_return": "0xe00002bc"
+            },
+            "error_reporter_with_null_callback",
+            "preoperation_error_log",
+            "error_reporter_with_null_callback",
+            "lrs_cancel_stop_error_log",
+            "lrs_disable_hardware_register_boundary"
+          ]
+        }
+      ],
+      "instructions": 380
+    }
+  ]
+}

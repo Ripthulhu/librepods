@@ -1,0 +1,483 @@
+Bounded 9B47 LRS scheduler / PLL lifecycle source excerpts
+RKOF sha256 576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd
+These are selected code windows. Literal/vtable words are listed separately.
+
+## installed LRS runtime object constructor call: 0x6280..0x629a
+00006280  40f6f074      movw       r4, #0xff0
+00006284  089d          ldr        r5, [sp, #0x20]
+00006286  0668          ldr        r6, [r0]
+00006288  c2f20104      movt       r4, #0x2001
+0000628c  2046          mov        r0, r4
+0000628e  0021          movs       r1, #0
+00006290  3122          movs       r2, #0x31
+00006292  2b46          mov        r3, r5
+00006294  0096          str        r6, [sp]
+00006296  fef73efd      bl         #0x4d16
+
+## constructor passes hardware/lock arguments: 0x4d52..0x4d6c
+00004d52  04f11800      add.w      r0, r4, #0x18
+00004d56  62f31f21      bfi        r1, r2, #8, #0x18
+00004d5a  04f1b805      add.w      r5, r4, #0xb8
+00004d5e  2246          mov        r2, r4
+00004d60  3346          mov        r3, r6
+00004d62  cde9019b      strd       sb, fp, [sp, #4]
+00004d66  0095          str        r5, [sp]
+00004d68  60f1d8fb      bl         #0x16551c
+
+## constructor stores state and timing bounds: 0x16552a..0x165572
+0016552a  0921          movs       r1, #9
+0016552c  4565          str        r5, [r0, #0x54]
+0016552e  0565          str        r5, [r0, #0x50]
+00165530  4564          str        r5, [r0, #0x44]
+00165532  80f82c50      strb.w     r5, [r0, #0x2c]
+00165536  8562          str        r5, [r0, #0x28]
+00165538  4562          str        r5, [r0, #0x24]
+0016553a  0562          str        r5, [r0, #0x20]
+0016553c  80f88850      strb.w     r5, [r0, #0x88]
+00165540  8563          str        r5, [r0, #0x38]
+00165542  0463          str        r4, [r0, #0x30]
+00165544  c0f89850      str.w      r5, [r0, #0x98]
+00165548  c164          str        r1, [r0, #0x4c]
+0016554a  4ff04441      mov.w      r1, #-0x3c000000
+0016554e  8164          str        r1, [r0, #0x48]
+00165550  40f6b831      movw       r1, #0xbb8
+00165554  0164          str        r1, [r0, #0x40]
+00165556  40f20311      movw       r1, #0x103
+0016555a  8187          strh       r1, [r0, #0x3c]
+0016555c  b968          ldr        r1, [r7, #8]
+0016555e  4163          str        r1, [r0, #0x34]
+00165560  f968          ldr        r1, [r7, #0xc]
+00165562  c0f89410      str.w      r1, [r0, #0x94]
+00165566  3969          ldr        r1, [r7, #0x10]
+00165568  c0f89010      str.w      r1, [r0, #0x90]
+0016556c  0249          ldr        r1, [pc, #8]
+0016556e  6ef015bc      b.w        #0x1d3d9c
+
+## tracker active predicate and submit/cancel delegates: 0x131fdc..0x131ffa
+00131fdc  d0f81802      ldr.w      r0, [r0, #0x218]
+00131fe0  90f82c00      ldrb.w     r0, [r0, #0x2c]
+00131fe4  0238          subs       r0, #2
+00131fe6  98f009b9      b.w        #0x1ca1fc
+00131fea  d0f81802      ldr.w      r0, [r0, #0x218]
+00131fee  31f027b8      b.w        #0x163040
+00131ff2  d0f81802      ldr.w      r0, [r0, #0x218]
+00131ff6  30f02bbc      b.w        #0x162850
+
+## tracker ordinary zero adjustment adapter (zero literal listed separately): 0x132060..0x13206c
+00132060  d0f81c02      ldr.w      r0, [r0, #0x21c]
+00132064  9fed010a      vldr       s0, [pc, #4]
+00132068  2ff0e4bf      b.w        #0x162034
+
+## cancel clears tracker bookkeeping before predicate/clear: 0x141052..0x14106e
+00141052  0025          movs       r5, #0
+00141054  0446          mov        r4, r0
+00141056  4566          str        r5, [r0, #0x64]
+00141058  0566          str        r5, [r0, #0x60]
+0014105a  c566          str        r5, [r0, #0x6c]
+0014105c  8566          str        r5, [r0, #0x68]
+0014105e  0068          ldr        r0, [r0]
+00141060  d0f8d010      ldr.w      r1, [r0, #0xd0]
+00141064  2046          mov        r0, r4
+00141066  8847          blx        r1
+00141068  68b1          cbz        r0, #0x141086
+0014106a  8df01bfa      bl         #0x1ce4a4
+
+## cancel returns clear status: 0x141080..0x14108a
+00141080  91f0b3fd      bl         #0x1d2bea
+00141084  0546          mov        r5, r0
+00141086  88f09eba      b.w        #0x1c95c6
+
+## schedule first prepares PLL pair: 0x141154..0x141176
+00141154  f0b5          push       {r4, r5, r6, r7, lr}
+00141156  03af          add        r7, sp, #0xc
+00141158  2de90007      push.w     {r8, sb, sl}
+0014115c  9eb0          sub        sp, #0x78
+0014115e  0446          mov        r4, r0
+00141160  0068          ldr        r0, [r0]
+00141162  9146          mov        sb, r2
+00141164  d0f8e450      ldr.w      r5, [r0, #0xe4]
+00141168  1aaa          add        r2, sp, #0x68
+0014116a  1dab          add        r3, sp, #0x74
+0014116c  2046          mov        r0, r4
+0014116e  a847          blx        r5
+00141170  0028          cmp        r0, #0
+00141172  40f0a180      bne.w      #0x1412b8
+
+## schedule assembles trigger record and submits: 0x14125e..0x1412b8
+0014125e  8ff011f9      bl         #0x1d0484
+00141262  cde90401      strd       r0, r1, [sp, #0x10]
+00141266  91f0cafc      bl         #0x1d2bfe
+0014126a  8df81800      strb.w     r0, [sp, #0x18]
+0014126e  91f0c6fc      bl         #0x1d2bfe
+00141272  0021          movs       r1, #0
+00141274  0122          movs       r2, #1
+00141276  8df81900      strb.w     r0, [sp, #0x19]
+0014127a  1194          str        r4, [sp, #0x44]
+0014127c  cde90a11      strd       r1, r1, [sp, #0x28]
+00141280  8df83020      strb.w     r2, [sp, #0x30]
+00141284  8df82010      strb.w     r1, [sp, #0x20]
+00141288  8df81a20      strb.w     r2, [sp, #0x1a]
+0014128c  8df84810      strb.w     r1, [sp, #0x48]
+00141290  2148          ldr        r0, [pc, #0x84]
+00141292  1090          str        r0, [sp, #0x40]
+00141294  dde91a01      ldrd       r0, r1, [sp, #0x68]
+00141298  cde90e01      strd       r0, r1, [sp, #0x38]
+0014129c  1d98          ldr        r0, [sp, #0x74]
+0014129e  0d90          str        r0, [sp, #0x34]
+001412a0  2068          ldr        r0, [r4]
+001412a2  d0f8d420      ldr.w      r2, [r0, #0xd4]
+001412a6  04a9          add        r1, sp, #0x10
+001412a8  2046          mov        r0, r4
+001412aa  9047          blx        r2
+001412ac  0646          mov        r6, r0
+001412ae  e8b9          cbnz       r0, #0x1412ec
+001412b0  3046          mov        r0, r6
+001412b2  1eb0          add        sp, #0x78
+001412b4  8bf0f4ba      b.w        #0x1cc8a0
+
+## completion next time and remaining request: 0x141338..0x141388
+00141338  8cf0baff      bl         #0x1ce2b0
+0014133c  4ff47a71      mov.w      r1, #0x3e8
+00141340  626e          ldr        r2, [r4, #0x64]
+00141342  4843          muls       r0, r1, r0
+00141344  216e          ldr        r1, [r4, #0x60]
+00141346  4018          adds       r0, r0, r1
+00141348  42f10001      adc        r1, r2, #0
+0014134c  b1f1ff3f      cmp.w      r1, #-1
+00141350  05dc          bgt        #0x14135e
+00141352  87f010ff      bl         #0x1c9176
+00141356  90f00afd      bl         #0x1d1d6e
+0014135a  8df0befb      bl         #0x1ceada
+0014135e  88f0d3f8      bl         #0x1c9508
+00141362  2066          str        r0, [r4, #0x60]
+00141364  cde90001      strd       r0, r1, [sp]
+00141368  2068          ldr        r0, [r4]
+0014136a  6166          str        r1, [r4, #0x64]
+0014136c  a26e          ldr        r2, [r4, #0x68]
+0014136e  e36e          ldr        r3, [r4, #0x6c]
+00141370  d0f80451      ldr.w      r5, [r0, #0x104]
+00141374  d11a          subs       r1, r2, r3
+00141376  6a46          mov        r2, sp
+00141378  2046          mov        r0, r4
+0014137a  a847          blx        r5
+0014137c  a0b1          cbz        r0, #0x1413a8
+0014137e  0446          mov        r4, r0
+00141380  0f48          ldr        r0, [pc, #0x3c]
+00141382  b221          movs       r1, #0xb2
+00141384  8bf05bfa      bl         #0x1cc83e
+
+## completion continuation returns zero if reporting returns: 0x1413a8..0x1413ba
+001413a8  0448          ldr        r0, [pc, #0x10]
+001413aa  0399          ldr        r1, [sp, #0xc]
+001413ac  8142          cmp        r1, r0
+001413ae  01d0          beq        #0x1413b4
+001413b0  89f090ff      bl         #0x1cb2d4
+001413b4  0020          movs       r0, #0
+001413b6  88f0dcbc      b.w        #0x1c9d72
+
+## completion copy and workloop signal: 0x1413e8..0x14141e
+001413e8  3068          ldr        r0, [r6]
+001413ea  2246          mov        r2, r4
+001413ec  7168          ldr        r1, [r6, #4]
+001413ee  42f8480f      str        r0, [r2, #0x48]!
+001413f2  b242          cmp        r2, r6
+001413f4  5160          str        r1, [r2, #4]
+001413f6  03d0          beq        #0x141400
+001413f8  b068          ldr        r0, [r6, #8]
+001413fa  f168          ldr        r1, [r6, #0xc]
+001413fc  2065          str        r0, [r4, #0x50]
+001413fe  6165          str        r1, [r4, #0x54]
+00141400  3069          ldr        r0, [r6, #0x10]
+00141402  7169          ldr        r1, [r6, #0x14]
+00141404  a065          str        r0, [r4, #0x58]
+00141406  2846          mov        r0, r5
+00141408  e165          str        r1, [r4, #0x5c]
+0014140a  1af035f8      bl         #0x15b478
+0014140e  206c          ldr        r0, [r4, #0x40]
+00141410  0168          ldr        r1, [r0]
+00141412  4969          ldr        r1, [r1, #0x14]
+00141414  5df804bb      ldr        fp, [sp], #4
+00141418  bde8f040      pop.w      {r4, r5, r6, r7, lr}
+0014141c  0847          bx         r1
+
+## completion thunk and event callbacks: 0x141424..0x141456
+00141424  0a68          ldr        r2, [r1]
+00141426  4b68          ldr        r3, [r1, #4]
+00141428  8c68          ldr        r4, [r1, #8]
+0014142a  cd68          ldr        r5, [r1, #0xc]
+0014142c  8de83c00      stm.w      sp, {r2, r3, r4, r5}
+00141430  4a69          ldr        r2, [r1, #0x14]
+00141432  0969          ldr        r1, [r1, #0x10]
+00141434  0491          str        r1, [sp, #0x10]
+00141436  0168          ldr        r1, [r0]
+00141438  0592          str        r2, [sp, #0x14]
+0014143a  d1f81021      ldr.w      r2, [r1, #0x110]
+0014143e  6946          mov        r1, sp
+00141440  9047          blx        r2
+00141442  06b0          add        sp, #0x18
+00141444  b0bd          pop        {r4, r5, r7, pc}
+00141446  0168          ldr        r1, [r0]
+00141448  d1f80c11      ldr.w      r1, [r1, #0x10c]
+0014144c  0847          bx         r1
+0014144e  0168          ldr        r1, [r0]
+00141450  d1f8ec10      ldr.w      r1, [r1, #0xec]
+00141454  0847          bx         r1
+
+## LRS clear active path: 0x1628d6..0x162900
+001628d6  95f82c00      ldrb.w     r0, [r5, #0x2c]
+001628da  60b1          cbz        r0, #0x1628f6
+001628dc  286b          ldr        r0, [r5, #0x30]
+001628de  017f          ldrb       r1, [r0, #0x1c]
+001628e0  0129          cmp        r1, #1
+001628e2  03d1          bne        #0x1628ec
+001628e4  0021          movs       r1, #0
+001628e6  01f0e7fd      bl         #0x1644b8
+001628ea  10b9          cbnz       r0, #0x1628f2
+001628ec  69f04ffa      bl         #0x1cbd8e
+001628f0  18b1          cbz        r0, #0x1628fa
+001628f2  0446          mov        r4, r0
+001628f4  04e0          b          #0x162900
+001628f6  0d34          adds       r4, #0xd
+001628f8  02e0          b          #0x162900
+001628fa  0024          movs       r4, #0
+001628fc  85f82c40      strb.w     r4, [r5, #0x2c]
+
+## submission rejects unready/busy: 0x163136..0x163170
+00163136  95f83d00      ldrb.w     r0, [r5, #0x3d]
+0016313a  7d4c          ldr        r4, [pc, #0x1f4]
+0016313c  0028          cmp        r0, #0
+0016313e  00f0e680      beq.w      #0x16330e
+00163142  687c          ldrb       r0, [r5, #0x11]
+00163144  0128          cmp        r0, #1
+00163146  07d1          bne        #0x163158
+00163148  a86b          ldr        r0, [r5, #0x38]
+0016314a  38b1          cbz        r0, #0x16315c
+0016314c  95f82c00      ldrb.w     r0, [r5, #0x2c]
+00163150  0228          cmp        r0, #2
+00163152  05d1          bne        #0x163160
+00163154  2034          adds       r4, #0x20
+00163156  7be0          b          #0x163250
+00163158  1634          adds       r4, #0x16
+0016315a  79e0          b          #0x163250
+0016315c  1734          adds       r4, #0x17
+0016315e  77e0          b          #0x163250
+00163160  717a          ldrb       r1, [r6, #9]
+00163162  1caa          add        r2, sp, #0x70
+00163164  2846          mov        r0, r5
+00163166  00f04bf9      bl         #0x163400
+0016316a  08b1          cbz        r0, #0x163170
+0016316c  0446          mov        r4, r0
+0016316e  6fe0          b          #0x163250
+
+## submission programs then enables then stores/marks active: 0x1632dc..0x16330c
+001632dc  2868          ldr        r0, [r5]
+001632de  3146          mov        r1, r6
+001632e0  c26e          ldr        r2, [r0, #0x6c]
+001632e2  2846          mov        r0, r5
+001632e4  9047          blx        r2
+001632e6  0028          cmp        r0, #0
+001632e8  7ff440af      bne.w      #0x16316c
+001632ec  286b          ldr        r0, [r5, #0x30]
+001632ee  0121          movs       r1, #1
+001632f0  01f0e2f8      bl         #0x1644b8
+001632f4  0028          cmp        r0, #0
+001632f6  7ff439af      bne.w      #0x16316c
+001632fa  05f15000      add.w      r0, r5, #0x50
+001632fe  3146          mov        r1, r6
+00163300  6ef084fd      bl         #0x1d1e0c
+00163304  0220          movs       r0, #2
+00163306  0024          movs       r4, #0
+00163308  85f82c00      strb.w     r0, [r5, #0x2c]
+
+## interrupt entry state check: 0x164a1e..0x164a30
+00164a1e  c169          ldr        r1, [r0, #0x1c]
+00164a20  0446          mov        r4, r0
+00164a22  2ba8          add        r0, sp, #0xac
+00164a24  68f0a5f9      bl         #0x1ccd72
+00164a28  6df01cfc      bl         #0x1d2264
+00164a2c  c048          ldr        r0, [pc, #0x300]
+00164a2e  28d1          bne        #0x164a82
+
+## interrupt failures skip callback: 0x164c4a..0x164c66
+00164c4a  206b          ldr        r0, [r4, #0x30]
+00164c4c  0021          movs       r1, #0
+00164c4e  fff733fc      bl         #0x1644b8
+00164c52  18b9          cbnz       r0, #0x164c5c
+00164c54  2046          mov        r0, r4
+00164c56  00f05bf9      bl         #0x164f10
+00164c5a  a8b3          cbz        r0, #0x164cc8
+00164c5c  0546          mov        r5, r0
+00164c5e  94f83c00      ldrb.w     r0, [r4, #0x3c]
+00164c62  0428          cmp        r0, #4
+00164c64  29d3          blo        #0x164cba
+
+## interrupt optional hook, unlock/recheck, state3 and callback: 0x164cc8..0x164d16
+00164cc8  d4f89800      ldr.w      r0, [r4, #0x98]
+00164ccc  18b1          cbz        r0, #0x164cd6
+00164cce  0168          ldr        r1, [r0]
+00164cd0  896d          ldr        r1, [r1, #0x58]
+00164cd2  8847          blx        r1
+00164cd4  f8b9          cbnz       r0, #0x164d16
+00164cd6  2ba8          add        r0, sp, #0xac
+00164cd8  0021          movs       r1, #0
+00164cda  03f05dfb      bl         #0x168398
+00164cde  6df0c1fa      bl         #0x1d2264
+00164ce2  13d1          bne        #0x164d0c
+00164ce4  d4f88020      ldr.w      r2, [r4, #0x80]
+00164ce8  0320          movs       r0, #3
+00164cea  84f82c00      strb.w     r0, [r4, #0x2c]
+00164cee  6ab1          cbz        r2, #0x164d0c
+00164cf0  1399          ldr        r1, [sp, #0x4c]
+00164cf2  d4f88400      ldr.w      r0, [r4, #0x84]
+00164cf6  cdf86490      str.w      sb, [sp, #0x64]
+00164cfa  cde914ab      strd       sl, fp, [sp, #0x50]
+00164cfe  1891          str        r1, [sp, #0x60]
+00164d00  1099          ldr        r1, [sp, #0x40]
+00164d02  1791          str        r1, [sp, #0x5c]
+00164d04  1199          ldr        r1, [sp, #0x44]
+00164d06  1691          str        r1, [sp, #0x58]
+00164d08  14a9          add        r1, sp, #0x50
+00164d0a  9047          blx        r2
+00164d0c  2ba8          add        r0, sp, #0xac
+00164d0e  0121          movs       r1, #1
+00164d10  03f042fb      bl         #0x168398
+00164d14  c1e6          b          #0x164a9a
+
+## hardware clear requests: 0x164f10..0x164f3e
+00164f10  bcb5          push       {r2, r3, r4, r5, r7, lr}
+00164f12  04af          add        r7, sp, #0x10
+00164f14  0446          mov        r4, r0
+00164f16  d0f89000      ldr.w      r0, [r0, #0x90]
+00164f1a  0421          movs       r1, #4
+00164f1c  0422          movs       r2, #4
+00164f1e  0023          movs       r3, #0
+00164f20  0025          movs       r5, #0
+00164f22  0091          str        r1, [sp]
+00164f24  01f010f9      bl         #0x166148
+00164f28  00b1          cbz        r0, #0x164f2c
+00164f2a  bcbd          pop        {r2, r3, r4, r5, r7, pc}
+00164f2c  d4f89000      ldr.w      r0, [r4, #0x90]
+00164f30  1e21          movs       r1, #0x1e
+00164f32  0022          movs       r2, #0
+00164f34  0023          movs       r3, #0
+00164f36  0195          str        r5, [sp, #4]
+00164f38  6af03efa      bl         #0x1cf3b8
+00164f3c  bcbd          pop        {r2, r3, r4, r5, r7, pc}
+
+## program address and value before route/time/arm: 0x16508a..0x165114
+0016508a  fff741ff      bl         #0x164f10
+0016508e  08b1          cbz        r0, #0x165094
+00165090  67f0bbbd      b.w        #0x1ccc0a
+00165094  95f82000      ldrb.w     r0, [r5, #0x20]
+00165098  0128          cmp        r0, #1
+0016509a  0fd1          bne        #0x1650bc
+0016509c  d4f89000      ldr.w      r0, [r4, #0x90]
+001650a0  a96a          ldr        r1, [r5, #0x28]
+001650a2  2822          movs       r2, #0x28
+001650a4  65f092fe      bl         #0x1cadcc
+001650a8  0028          cmp        r0, #0
+001650aa  f1d1          bne        #0x165090
+001650ac  d4f89000      ldr.w      r0, [r4, #0x90]
+001650b0  696a          ldr        r1, [r5, #0x24]
+001650b2  2c22          movs       r2, #0x2c
+001650b4  65f08afe      bl         #0x1cadcc
+001650b8  0028          cmp        r0, #0
+001650ba  e9d1          bne        #0x165090
+001650bc  287c          ldrb       r0, [r5, #0x10]
+001650be  0128          cmp        r0, #1
+001650c0  06d1          bne        #0x1650d0
+001650c2  aa69          ldr        r2, [r5, #0x18]
+001650c4  eb69          ldr        r3, [r5, #0x1c]
+001650c6  2046          mov        r0, r4
+001650c8  00f040f9      bl         #0x16534c
+001650cc  0028          cmp        r0, #0
+001650ce  dfd1          bne        #0x165090
+001650d0  d4f89000      ldr.w      r0, [r4, #0x90]
+001650d4  0321          movs       r1, #3
+001650d6  3422          movs       r2, #0x34
+001650d8  0023          movs       r3, #0
+001650da  0196          str        r6, [sp, #4]
+001650dc  6af06cf9      bl         #0x1cf3b8
+001650e0  0028          cmp        r0, #0
+001650e2  d5d1          bne        #0x165090
+001650e4  2a68          ldr        r2, [r5]
+001650e6  6b68          ldr        r3, [r5, #4]
+001650e8  2046          mov        r0, r4
+001650ea  00f044f9      bl         #0x165376
+001650ee  0028          cmp        r0, #0
+001650f0  ced1          bne        #0x165090
+001650f2  4fea4a00      lsl.w      r0, sl, #1
+001650f6  0022          movs       r2, #0
+001650f8  0023          movs       r3, #0
+001650fa  40ea8900      orr.w      r0, r0, sb, lsl #2
+001650fe  40eac800      orr.w      r0, r0, r8, lsl #3
+00165102  1030          adds       r0, #0x10
+00165104  c1b2          uxtb       r1, r0
+00165106  d4f89000      ldr.w      r0, [r4, #0x90]
+0016510a  0191          str        r1, [sp, #4]
+0016510c  1e21          movs       r1, #0x1e
+0016510e  6af053f9      bl         #0x1cf3b8
+00165112  bde7          b          #0x165090
+
+## component reset wrapper and dispatch: 0x1670f6..0x167112
+001670f6  bcb5          push       {r2, r3, r4, r5, r7, lr}
+001670f8  04af          add        r7, sp, #0x10
+001670fa  c169          ldr        r1, [r0, #0x1c]
+001670fc  6d46          mov        r5, sp
+001670fe  6bf0b5fd      bl         #0x1d2c6c
+00167102  6af0b3f9      bl         #0x1d146c
+00167106  0446          mov        r4, r0
+00167108  2846          mov        r0, r5
+0016710a  01f01ff9      bl         #0x16834c
+0016710e  2046          mov        r0, r4
+00167110  bcbd          pop        {r2, r3, r4, r5, r7, pc}
+
+## component reset slot: 0x1d146c..0x1d1474
+001d146c  2068          ldr        r0, [r4]
+001d146e  416b          ldr        r1, [r0, #0x34]
+001d1470  2046          mov        r0, r4
+001d1472  0847          bx         r1
+
+## active state predicate: 0x1d2264..0x1d226c
+001d2264  94f82c00      ldrb.w     r0, [r4, #0x2c]
+001d2268  0228          cmp        r0, #2
+001d226a  7047          bx         lr
+
+## error reporter optional callback: 0x132d1a..0x132d3c
+00132d1a  0848          ldr        r0, [pc, #0x20]
+00132d1c  4469          ldr        r4, [r0, #0x14]
+00132d1e  5cb1          cbz        r4, #0x132d38
+00132d20  9046          mov        r8, r2
+00132d22  8946          mov        sb, r1
+00132d24  f3f780fb      bl         #0x126428
+00132d28  2268          ldr        r2, [r4]
+00132d2a  4346          mov        r3, r8
+00132d2c  9568          ldr        r5, [r2, #8]
+00132d2e  9bf0d5f8      bl         #0x1cdedc
+00132d32  3146          mov        r1, r6
+00132d34  4a46          mov        r2, sb
+00132d36  a847          blx        r5
+00132d38  9af094b9      b.w        #0x1cd064
+
+## descriptor copy is64bytes: 0x1d1e0c..0x1d1e12
+001d1e0c  4022          movs       r2, #0x40
+001d1e0e  47f6a1ba      b.w        #0x19354
+
+## Literal and vtable words
+001da718: 20011008  bound LRS runtime address
+001da71c: 2001126c  bound PLL runtime address
+00165578: 00241e98  LRS table header literal plus8
+00241eb4: 00164a15  LRS installed completion
+00241ef4: 00164f11  LRS installed clear
+00241f0c: 0016505f  LRS installed trigger programmer
+0023f478: 00131fdd  tracker active predicate
+0023f47c: 00131feb  tracker submit delegate
+0023f480: 00131ff3  tracker clear delegate
+0023f498: 00132061  tracker ordinary zero method
+0023f4b0: 00141155  tracker schedule
+0023f4b4: 00141325  tracker continuation
+0023f4b8: 001413d5  tracker copy signal
+00141318: 0014141f  trigger callback literal
+0013206c: 00000000  zero adjustment literal
+0024218c: 00161f09  PLL local reset slot
+00132d3c: 20116a70  reporter global object

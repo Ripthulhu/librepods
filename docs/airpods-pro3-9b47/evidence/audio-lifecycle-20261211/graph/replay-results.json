@@ -1,0 +1,702 @@
+{
+  "firmware": {
+    "name": "sbd1.bin",
+    "sha256": "c8db94988a85b38004b9700ecd1c1e4042c05d25fcf9722ce34ead9727fd55bf",
+    "bytes": 1582080
+  },
+  "unicorn": "2.1.4",
+  "entry": "TEXT+0x20574",
+  "scope": "Original node request instructions with synthetic registered clients and property objects.",
+  "controlled_boundaries": [
+    "0x1fc28: registered client lookup returns synthetic vector and index",
+    "0x1c2cc: property lookup returns synthetic typed properties 0x64/0x65",
+    "0x9a2d8: installed decoder notification entry records arguments and returns a chosen status",
+    "logger virtual call returns fixture logger; listed logging-only instruction ranges are skipped"
+  ],
+  "limits": [
+    "Decoder reset and asynchronous completion instructions are not run in this replay.",
+    "A successful callback does not automatically acknowledge target as current in this fixture.",
+    "Client IDs are synthetic and are not identified with physical devices or host applications.",
+    "Rejected request postconditions describe this local function, not later framework recovery."
+  ],
+  "passed": 24,
+  "node_request_cases": [
+    {
+      "name": "single client primes to running",
+      "before": {
+        "current": "prme",
+        "target": "prme",
+        "requests": {
+          "11": "prme",
+          "22": "idle"
+        }
+      },
+      "request": {
+        "client": 11,
+        "state": "runn"
+      },
+      "return": "0x0",
+      "current_after": "prme",
+      "target_after": "runn",
+      "requests_after": {
+        "11": "runn",
+        "22": "idle"
+      },
+      "notifications": [
+        {
+          "client": 11,
+          "notification": "0x5",
+          "controlled_status": "0x0"
+        }
+      ],
+      "flag_after": 0,
+      "steps": 1572,
+      "controlled_lookups": [
+        {
+          "kind": "registered-client",
+          "id": 11
+        },
+        {
+          "kind": "registered-client",
+          "id": 11
+        },
+        {
+          "kind": "property",
+          "id": "0x65"
+        },
+        {
+          "kind": "property",
+          "id": "0x65"
+        }
+      ],
+      "logging_only_skips": [],
+      "passed": true
+    },
+    {
+      "name": "running request is idempotent",
+      "before": {
+        "current": "runn",
+        "target": "runn",
+        "requests": {
+          "11": "runn",
+          "22": "idle"
+        }
+      },
+      "request": {
+        "client": 11,
+        "state": "runn"
+      },
+      "return": "0x0",
+      "current_after": "runn",
+      "target_after": "runn",
+      "requests_after": {
+        "11": "runn",
+        "22": "idle"
+      },
+      "notifications": [],
+      "flag_after": 0,
+      "steps": 958,
+      "controlled_lookups": [
+        {
+          "kind": "registered-client",
+          "id": 11
+        },
+        {
+          "kind": "registered-client",
+          "id": 11
+        },
+        {
+          "kind": "property",
+          "id": "0x65"
+        }
+      ],
+      "logging_only_skips": [],
+      "passed": true
+    },
+    {
+      "name": "other running client prevents downward transition",
+      "before": {
+        "current": "runn",
+        "target": "runn",
+        "requests": {
+          "11": "runn",
+          "22": "runn"
+        }
+      },
+      "request": {
+        "client": 11,
+        "state": "prme"
+      },
+      "return": "0x0",
+      "current_after": "runn",
+      "target_after": "runn",
+      "requests_after": {
+        "11": "prme",
+        "22": "runn"
+      },
+      "notifications": [],
+      "flag_after": 0,
+      "steps": 999,
+      "controlled_lookups": [
+        {
+          "kind": "registered-client",
+          "id": 11
+        },
+        {
+          "kind": "registered-client",
+          "id": 11
+        },
+        {
+          "kind": "property",
+          "id": "0x65"
+        }
+      ],
+      "logging_only_skips": [],
+      "passed": true
+    },
+    {
+      "name": "resuming client under running aggregate has no notification",
+      "before": {
+        "current": "runn",
+        "target": "runn",
+        "requests": {
+          "11": "prme",
+          "22": "runn"
+        }
+      },
+      "request": {
+        "client": 11,
+        "state": "runn"
+      },
+      "return": "0x0",
+      "current_after": "runn",
+      "target_after": "runn",
+      "requests_after": {
+        "11": "runn",
+        "22": "runn"
+      },
+      "notifications": [],
+      "flag_after": 0,
+      "steps": 906,
+      "controlled_lookups": [
+        {
+          "kind": "registered-client",
+          "id": 11
+        },
+        {
+          "kind": "registered-client",
+          "id": 11
+        },
+        {
+          "kind": "property",
+          "id": "0x65"
+        }
+      ],
+      "logging_only_skips": [],
+      "passed": true
+    },
+    {
+      "name": "last running client moves aggregate down to powered",
+      "before": {
+        "current": "runn",
+        "target": "runn",
+        "requests": {
+          "11": "runn",
+          "22": "pwrd"
+        }
+      },
+      "request": {
+        "client": 11,
+        "state": "pwrd"
+      },
+      "return": "0x0",
+      "current_after": "runn",
+      "target_after": "pwrd",
+      "requests_after": {
+        "11": "pwrd",
+        "22": "pwrd"
+      },
+      "notifications": [
+        {
+          "client": 11,
+          "notification": "0x6a",
+          "controlled_status": "0x0"
+        }
+      ],
+      "flag_after": 0,
+      "steps": 2010,
+      "controlled_lookups": [
+        {
+          "kind": "registered-client",
+          "id": 11
+        },
+        {
+          "kind": "registered-client",
+          "id": 11
+        },
+        {
+          "kind": "property",
+          "id": "0x65"
+        },
+        {
+          "kind": "property",
+          "id": "0x65"
+        }
+      ],
+      "logging_only_skips": [],
+      "passed": true
+    },
+    {
+      "name": "lower client request does not change higher aggregate",
+      "before": {
+        "current": "prme",
+        "target": "prme",
+        "requests": {
+          "11": "prme",
+          "22": "pwrd"
+        }
+      },
+      "request": {
+        "client": 22,
+        "state": "idle"
+      },
+      "return": "0x0",
+      "current_after": "prme",
+      "target_after": "prme",
+      "requests_after": {
+        "11": "prme",
+        "22": "idle"
+      },
+      "notifications": [],
+      "flag_after": 0,
+      "steps": 1174,
+      "controlled_lookups": [
+        {
+          "kind": "registered-client",
+          "id": 22
+        },
+        {
+          "kind": "registered-client",
+          "id": 22
+        },
+        {
+          "kind": "property",
+          "id": "0x65"
+        }
+      ],
+      "logging_only_skips": [],
+      "passed": true
+    },
+    {
+      "name": "upward callback failure restores target and this request",
+      "before": {
+        "current": "prme",
+        "target": "prme",
+        "requests": {
+          "11": "idle",
+          "22": "prme"
+        }
+      },
+      "request": {
+        "client": 11,
+        "state": "runn"
+      },
+      "return": "0xe00002d6",
+      "current_after": "prme",
+      "target_after": "prme",
+      "requests_after": {
+        "11": "idle",
+        "22": "prme"
+      },
+      "notifications": [
+        {
+          "client": 11,
+          "notification": "0x5",
+          "controlled_status": "0xe00002d6"
+        }
+      ],
+      "flag_after": 0,
+      "steps": 1765,
+      "controlled_lookups": [
+        {
+          "kind": "registered-client",
+          "id": 11
+        },
+        {
+          "kind": "registered-client",
+          "id": 11
+        },
+        {
+          "kind": "property",
+          "id": "0x65"
+        },
+        {
+          "kind": "property",
+          "id": "0x65"
+        },
+        {
+          "kind": "property",
+          "id": "0x65"
+        },
+        {
+          "kind": "registered-client",
+          "id": 11
+        }
+      ],
+      "logging_only_skips": [
+        [
+          "0x20718",
+          "0x20794"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "downward callback failure commits target to current locally",
+      "before": {
+        "current": "runn",
+        "target": "runn",
+        "requests": {
+          "11": "runn",
+          "22": "pwrd"
+        }
+      },
+      "request": {
+        "client": 11,
+        "state": "pwrd"
+      },
+      "return": "0xe00002d6",
+      "current_after": "pwrd",
+      "target_after": "pwrd",
+      "requests_after": {
+        "11": "pwrd",
+        "22": "pwrd"
+      },
+      "notifications": [
+        {
+          "client": 11,
+          "notification": "0x6a",
+          "controlled_status": "0xe00002d6"
+        }
+      ],
+      "flag_after": 0,
+      "steps": 2264,
+      "controlled_lookups": [
+        {
+          "kind": "registered-client",
+          "id": 11
+        },
+        {
+          "kind": "registered-client",
+          "id": 11
+        },
+        {
+          "kind": "property",
+          "id": "0x65"
+        },
+        {
+          "kind": "property",
+          "id": "0x65"
+        },
+        {
+          "kind": "property",
+          "id": "0x65"
+        },
+        {
+          "kind": "property",
+          "id": "0x64"
+        }
+      ],
+      "logging_only_skips": [
+        [
+          "0x20718",
+          "0x20794"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "pending different target rejects after request record update",
+      "before": {
+        "current": "prme",
+        "target": "runn",
+        "requests": {
+          "11": "runn",
+          "22": "idle"
+        }
+      },
+      "request": {
+        "client": 11,
+        "state": "prme"
+      },
+      "return": "0xe00002bc",
+      "current_after": "prme",
+      "target_after": "runn",
+      "requests_after": {
+        "11": "prme",
+        "22": "idle"
+      },
+      "notifications": [],
+      "flag_after": 165,
+      "steps": 1012,
+      "controlled_lookups": [
+        {
+          "kind": "registered-client",
+          "id": 11
+        },
+        {
+          "kind": "registered-client",
+          "id": 11
+        },
+        {
+          "kind": "property",
+          "id": "0x65"
+        },
+        {
+          "kind": "property",
+          "id": "0x65"
+        }
+      ],
+      "logging_only_skips": [
+        [
+          "0x20870",
+          "0x208ac"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "pending matching target can dispatch again",
+      "before": {
+        "current": "prme",
+        "target": "runn",
+        "requests": {
+          "11": "runn",
+          "22": "idle"
+        }
+      },
+      "request": {
+        "client": 11,
+        "state": "runn"
+      },
+      "return": "0x0",
+      "current_after": "prme",
+      "target_after": "runn",
+      "requests_after": {
+        "11": "runn",
+        "22": "idle"
+      },
+      "notifications": [
+        {
+          "client": 11,
+          "notification": "0x5",
+          "controlled_status": "0x0"
+        }
+      ],
+      "flag_after": 0,
+      "steps": 1618,
+      "controlled_lookups": [
+        {
+          "kind": "registered-client",
+          "id": 11
+        },
+        {
+          "kind": "registered-client",
+          "id": 11
+        },
+        {
+          "kind": "property",
+          "id": "0x65"
+        },
+        {
+          "kind": "property",
+          "id": "0x65"
+        },
+        {
+          "kind": "property",
+          "id": "0x65"
+        }
+      ],
+      "logging_only_skips": [],
+      "passed": true
+    },
+    {
+      "name": "nonadjacent aggregate rejects after request record update",
+      "before": {
+        "current": "idle",
+        "target": "idle",
+        "requests": {
+          "11": "idle",
+          "22": "idle"
+        }
+      },
+      "request": {
+        "client": 11,
+        "state": "runn"
+      },
+      "return": "0xe00002c9",
+      "current_after": "idle",
+      "target_after": "idle",
+      "requests_after": {
+        "11": "runn",
+        "22": "idle"
+      },
+      "notifications": [],
+      "flag_after": 165,
+      "steps": 1703,
+      "controlled_lookups": [
+        {
+          "kind": "registered-client",
+          "id": 11
+        },
+        {
+          "kind": "registered-client",
+          "id": 11
+        },
+        {
+          "kind": "property",
+          "id": "0x65"
+        }
+      ],
+      "logging_only_skips": [
+        [
+          "0x20890",
+          "0x208ac"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "running downward step skips primed and rejects it",
+      "before": {
+        "current": "runn",
+        "target": "runn",
+        "requests": {
+          "11": "runn",
+          "22": "idle"
+        }
+      },
+      "request": {
+        "client": 11,
+        "state": "prme"
+      },
+      "return": "0xe00002c9",
+      "current_after": "runn",
+      "target_after": "runn",
+      "requests_after": {
+        "11": "prme",
+        "22": "idle"
+      },
+      "notifications": [],
+      "flag_after": 165,
+      "steps": 1422,
+      "controlled_lookups": [
+        {
+          "kind": "registered-client",
+          "id": 11
+        },
+        {
+          "kind": "registered-client",
+          "id": 11
+        },
+        {
+          "kind": "property",
+          "id": "0x65"
+        }
+      ],
+      "logging_only_skips": [
+        [
+          "0x20890",
+          "0x208ac"
+        ]
+      ],
+      "passed": true
+    }
+  ],
+  "state_step_cases": [
+    {
+      "state": "idle",
+      "direction": "up",
+      "next": "pw0 ",
+      "notification": "0x1",
+      "passed": true
+    },
+    {
+      "state": "idle",
+      "direction": "down",
+      "next": "undf",
+      "notification": "0x0",
+      "passed": true
+    },
+    {
+      "state": "pw0 ",
+      "direction": "up",
+      "next": "pw1 ",
+      "notification": "0x2",
+      "passed": true
+    },
+    {
+      "state": "pw0 ",
+      "direction": "down",
+      "next": "idle",
+      "notification": "0x6d",
+      "passed": true
+    },
+    {
+      "state": "pw1 ",
+      "direction": "up",
+      "next": "pwrd",
+      "notification": "0x3",
+      "passed": true
+    },
+    {
+      "state": "pw1 ",
+      "direction": "down",
+      "next": "pw0 ",
+      "notification": "0x6c",
+      "passed": true
+    },
+    {
+      "state": "pwrd",
+      "direction": "up",
+      "next": "prme",
+      "notification": "0x4",
+      "passed": true
+    },
+    {
+      "state": "pwrd",
+      "direction": "down",
+      "next": "pw1 ",
+      "notification": "0x6b",
+      "passed": true
+    },
+    {
+      "state": "prme",
+      "direction": "up",
+      "next": "runn",
+      "notification": "0x5",
+      "passed": true
+    },
+    {
+      "state": "prme",
+      "direction": "down",
+      "next": "pwrd",
+      "notification": "0x6a",
+      "passed": true
+    },
+    {
+      "state": "runn",
+      "direction": "up",
+      "next": "undf",
+      "notification": "0x0",
+      "passed": true
+    },
+    {
+      "state": "runn",
+      "direction": "down",
+      "next": "pwrd",
+      "notification": "0x6a",
+      "passed": true
+    }
+  ]
+}

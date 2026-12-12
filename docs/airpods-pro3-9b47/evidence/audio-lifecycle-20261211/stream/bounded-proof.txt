@@ -1,0 +1,826 @@
+# Bounded 9B47 stream-to-clock lifecycle proof
+RKOF bytes: 2546848
+RKOF SHA256: 576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd
+Addresses are image-relative code/file offsets unless marked RAM.
+
+## A2DP_stream_type: 0x103ae0..0x103ae4 exclusive
+00103ae0 0220       movs       r0, #2
+00103ae2 7047       bx         lr
+
+## factory_stream_type_dispatch: 0x1061ac..0x1061cc exclusive
+001061ac f0b5       push       {r4, r5, r6, r7, lr}
+001061ae 03af       add        r7, sp, #0xc
+001061b0 2de9000f   push.w     {r8, sb, sl, fp}
+001061b4 89b0       sub        sp, #0x24
+001061b6 0646       mov        r6, r0
+001061b8 0868       ldr        r0, [r1]
+001061ba 0d46       mov        r5, r1
+001061bc 9146       mov        sb, r2
+001061be c7f0d8f8   bl         #0x1cd372
+001061c2 0928       cmp        r0, #9
+001061c4 00f23085   bhi.w      #0x106c28
+001061c8 dfe810f0   tbh        [pc, r0, lsl #1] ; literal[0x1061cc]=0x29101de
+
+## factory_A2DP_processor_selection: 0x106420..0x106448 exclusive
+00106420 c4f0a9fe   bl         #0x1cb176
+00106424 c6f045fe   bl         #0x1cd0b2
+00106428 0028       cmp        r0, #0
+0010642a 00f0d483   beq.w      #0x106bd6
+0010642e 8046       mov        r8, r0
+00106430 95f8c000   ldrb.w     r0, [r5, #0xc0]
+00106434 811e       subs       r1, r0, #2
+00106436 0229       cmp        r1, #2
+00106438 c0f00d82   blo.w      #0x106856
+0010643c 0128       cmp        r0, #1
+0010643e 00f02783   beq.w      #0x106a90
+00106442 0028       cmp        r0, #0
+00106444 40f0c783   bne.w      #0x106bd6
+
+## factory_A2DP_sync_descriptor_and_vtable: 0x106a90..0x106b0c exclusive
+00106a90 6b48       ldr        r0, [pc, #0x1ac] ; literal[0x106c40]=0x20115e10
+00106a92 c9f053fb   bl         #0x1d013c
+00106a96 00f09e80   beq.w      #0x106bd6
+00106a9a ccf017fd   bl         #0x1d34cc
+00106a9e 6948       ldr        r0, [pc, #0x1a4] ; literal[0x106c44]=0x20074644
+00106aa0 0390       str        r0, [sp, #0xc]
+00106aa2 6948       ldr        r0, [pc, #0x1a4] ; literal[0x106c48]=0x20074d68
+00106aa4 0290       str        r0, [sp, #8]
+00106aa6 6948       ldr        r0, [pc, #0x1a4] ; literal[0x106c4c]=0x20074698
+00106aa8 0190       str        r0, [sp, #4]
+00106aaa 6948       ldr        r0, [pc, #0x1a4] ; literal[0x106c50]=0x20115ef0
+00106aac 0090       str        r0, [sp]
+00106aae 5846       mov        r0, fp
+00106ab0 684a       ldr        r2, [pc, #0x1a0] ; literal[0x106c54]=0x20074458
+00106ab2 694b       ldr        r3, [pc, #0x1a4] ; literal[0x106c58]=0x200742e8
+00106ab4 f5f754fb   bl         #0xfc160
+00106ab8 6848       ldr        r0, [pc, #0x1a0] ; literal[0x106c5c]=0x2370a0
+00106aba 0830       adds       r0, #8
+00106abc cbf80000   str.w      r0, [fp]
+00106ac0 5f48       ldr        r0, [pc, #0x17c] ; literal[0x106c40]=0x20115e10
+00106ac2 c46d       ldr        r4, [r0, #0x5c]
+00106ac4 002c       cmp        r4, #0
+00106ac6 00f08880   beq.w      #0x106bda
+00106aca 2168       ldr        r1, [r4]
+00106acc 6b8d       ldrh       r3, [r5, #0x2a]
+00106ace c165       str        r1, [r0, #0x5c]
+00106ad0 6448       ldr        r0, [pc, #0x190] ; literal[0x106c64]=0x201162f4
+00106ad2 5030       adds       r0, #0x50
+00106ad4 0190       str        r0, [sp, #4]
+00106ad6 5b48       ldr        r0, [pc, #0x16c] ; literal[0x106c44]=0x20074644
+00106ad8 0090       str        r0, [sp]
+00106ada 6348       ldr        r0, [pc, #0x18c] ; literal[0x106c68]=0x201176b8
+00106adc 0890       str        r0, [sp, #0x20]
+00106ade 00f1200a   add.w      sl, r0, #0x20
+00106ae2 2046       mov        r0, r4
+00106ae4 6149       ldr        r1, [pc, #0x184] ; literal[0x106c6c]=0x23a394
+00106ae6 5246       mov        r2, sl
+00106ae8 fbf710fb   bl         #0x10210c
+00106aec 6048       ldr        r0, [pc, #0x180] ; literal[0x106c70]=0x237a80
+00106aee 0021       movs       r1, #0
+00106af0 2646       mov        r6, r4
+00106af2 6167       str        r1, [r4, #0x74]
+00106af4 2167       str        r1, [r4, #0x70]
+00106af6 0830       adds       r0, #8
+00106af8 2060       str        r0, [r4]
+00106afa 5e48       ldr        r0, [pc, #0x178] ; literal[0x106c74]=0x20074200
+00106afc 6066       str        r0, [r4, #0x64]
+00106afe 554a       ldr        r2, [pc, #0x154] ; literal[0x106c54]=0x20074458
+00106b00 a265       str        r2, [r4, #0x58]
+00106b02 2246       mov        r2, r4
+00106b04 42f8681f   str        r1, [r2, #0x68]!
+00106b08 5b49       ldr        r1, [pc, #0x16c] ; literal[0x106c78]=0x237acc
+00106b0a a467       str        r4, [r4, #0x78]
+
+## factory_A2DP_sync_bindings: 0x106b50..0x106b86 exclusive
+00106b50 4a48       ldr        r0, [pc, #0x128] ; literal[0x106c7c]=0x200745d8
+00106b52 c4f89c50   str.w      r5, [r4, #0x9c]
+00106b56 5146       mov        r1, sl
+00106b58 2346       mov        r3, r4
+00106b5a c4f8a000   str.w      r0, [r4, #0xa0]
+00106b5e 4848       ldr        r0, [pc, #0x120] ; literal[0x106c80]=0x20074598
+00106b60 c4f894b0   str.w      fp, [r4, #0x94]
+00106b64 c4f89800   str.w      r0, [r4, #0x98]
+00106b68 3848       ldr        r0, [pc, #0xe0] ; literal[0x106c4c]=0x20074698
+00106b6a c4f89000   str.w      r0, [r4, #0x90]
+00106b6e 3848       ldr        r0, [pc, #0xe0] ; literal[0x106c50]=0x20115ef0
+00106b70 c4f88c00   str.w      r0, [r4, #0x8c]
+00106b74 3848       ldr        r0, [pc, #0xe0] ; literal[0x106c58]=0x200742e8
+00106b76 c4f88800   str.w      r0, [r4, #0x88]
+00106b7a 4248       ldr        r0, [pc, #0x108] ; literal[0x106c84]=0x20074840
+00106b7c c4f88400   str.w      r0, [r4, #0x84]
+00106b80 4148       ldr        r0, [pc, #0x104] ; literal[0x106c88]=0x200747b0
+00106b82 c4f88000   str.w      r0, [r4, #0x80]
+
+## factory_A2DP_stream_attach: 0x106bb8..0x106bd6 exclusive
+00106bb8 4046       mov        r0, r8
+00106bba cdf021f8   bl         #0x1d3c00
+00106bbe 2846       mov        r0, r5
+00106bc0 4146       mov        r1, r8
+00106bc2 0022       movs       r2, #0
+00106bc4 2346       mov        r3, r4
+00106bc6 c5f8d4b0   str.w      fp, [r5, #0xd4]
+00106bca fdf7b7fe   bl         #0x10493c
+00106bce 4846       mov        r0, sb
+00106bd0 2146       mov        r1, r4
+00106bd2 5a46       mov        r2, fp
+00106bd4 18e0       b          #0x106c08
+
+## attach_stream_sync: 0x10493c..0x104948 exclusive
+0010493c dfb5       push       {r0, r1, r2, r3, r4, r6, r7, lr}
+0010493e 06af       add        r7, sp, #0x18
+00104940 0446       mov        r4, r0
+00104942 8364       str        r3, [r0, #0x48]
+00104944 4264       str        r2, [r0, #0x44]
+00104946 0164       str        r1, [r0, #0x40]
+
+## clock_interface_bootstrap: 0x1104ba..0x1104ec exclusive
+001104ba 0124       movs       r4, #1
+001104bc 2846       mov        r0, r5
+001104be 85f84840   strb.w     r4, [r5, #0x48]
+001104c2 70f765f9   bl         #0x80790
+001104c6 1695       str        r5, [sp, #0x58]
+001104c8 3565       str        r5, [r6, #0x50]
+001104ca 4748       ldr        r0, [pc, #0x11c] ; literal[0x1105e8]=0x238b38
+001104cc 0168       ldr        r1, [r0]
+001104ce 4068       ldr        r0, [r0, #4]
+001104d0 cde93210   strd       r1, r0, [sp, #0xc8]
+001104d4 32a8       add        r0, sp, #0xc8
+001104d6 2bf01ffc   bl         #0x13bd18
+001104da 444e       ldr        r6, [pc, #0x110] ; literal[0x1105ec]=0x2011598c
+001104dc d946       mov        sb, fp
+001104de b460       str        r4, [r6, #8]
+001104e0 4348       ldr        r0, [pc, #0x10c] ; literal[0x1105f0]=0x238b40
+001104e2 0830       adds       r0, #8
+001104e4 3060       str        r0, [r6]
+001104e6 dbf86400   ldr.w      r0, [fp, #0x64]
+001104ea 7060       str        r0, [r6, #4]
+
+## clock_manager_bootstrap: 0x11066a..0x1106a6 exclusive
+0011066a fb4c       ldr        r4, [pc, #0x3ec] ; literal[0x110a58]=0x200742e8
+0011066c fb49       ldr        r1, [pc, #0x3ec] ; literal[0x110a5c]=0x807ff
+0011066e fc4a       ldr        r2, [pc, #0x3f0] ; literal[0x110a60]=0x23954c
+00110670 fc4d       ldr        r5, [pc, #0x3f0] ; literal[0x110a64]=0x80685
+00110672 2046       mov        r0, r4
+00110674 1f95       str        r5, [sp, #0x7c]
+00110676 8b46       mov        fp, r1
+00110678 1991       str        r1, [sp, #0x64]
+0011067a a847       blx        r5
+0011067c fa48       ldr        r0, [pc, #0x3e8] ; literal[0x110a68]=0x2373f0
+0011067e 44f25432   movw       r2, #0x4354
+00110682 bdf033f8   bl         #0x1cd6ec
+00110686 f94b       ldr        r3, [pc, #0x3e4] ; literal[0x110a6c]=0x80539
+00110688 ddf87480   ldr.w      r8, [sp, #0x74]
+0011068c 4146       mov        r1, r8
+0011068e 2193       str        r3, [sp, #0x84]
+00110690 9847       blx        r3
+00110692 4ff0ff31   mov.w      r1, #-1
+00110696 0220       movs       r0, #2
+00110698 2664       str        r6, [r4, #0x40]
+0011069a 84f84600   strb.w     r0, [r4, #0x46]
+0011069e a4f84810   strh.w     r1, [r4, #0x48]
+001106a2 a4f84410   strh.w     r1, [r4, #0x44]
+
+## shared_stream_action_dispatch: 0x115e84..0x115e96 exclusive
+00115e84 bfb5       push       {r0, r1, r2, r3, r4, r5, r7, lr}
+00115e86 06af       add        r7, sp, #0x18
+00115e88 2729       cmp        r1, #0x27
+00115e8a 00f2f880   bhi.w      #0x11607e
+00115e8e 0446       mov        r4, r0
+00115e90 bd68       ldr        r5, [r7, #8]
+00115e92 dfe811f0   tbh        [pc, r1, lsl #1] ; literal[0x115e94]=0x28f011
+
+## shared_stream_starts_sync: 0x115fb4..0x115fc2 exclusive
+00115fb4 a06c       ldr        r0, [r4, #0x48]
+00115fb6 0028       cmp        r0, #0
+00115fb8 00f0dc80   beq.w      #0x116174
+00115fbc 0168       ldr        r1, [r0]
+00115fbe c968       ldr        r1, [r1, #0xc]
+00115fc0 dee0       b          #0x116180
+
+## shared_stream_stops_sync: 0x116120..0x11612a exclusive
+00116120 a06c       ldr        r0, [r4, #0x48]
+00116122 50b3       cbz        r0, #0x11617a
+00116124 0168       ldr        r1, [r0]
+00116126 4969       ldr        r1, [r1, #0x14]
+00116128 2ae0       b          #0x116180
+
+## shared_stream_tailcall: 0x116180..0x116188 exclusive
+00116180 04b0       add        sp, #0x10
+00116182 bde8b040   pop.w      {r4, r5, r7, lr}
+00116186 0847       bx         r1
+
+## sync_start_message: 0x1021a4..0x1021ca exclusive
+001021a4 d0b5       push       {r4, r6, r7, lr}
+001021a6 02af       add        r7, sp, #8
+001021a8 caf0b7fb   bl         #0x1cc91a
+001021ac 38b1       cbz        r0, #0x1021be
+001021ae c7f021ff   bl         #0x1c9ff4
+001021b2 0648       ldr        r0, [pc, #0x18] ; literal[0x1021cc]=0x237140
+001021b4 c6f02ffd   bl         #0x1c8c16
+001021b8 bde8d040   pop.w      {r4, r6, r7, lr}
+001021bc 1847       bx         r3
+001021be 2046       mov        r0, r4
+001021c0 0021       movs       r1, #0
+001021c2 bde8d040   pop.w      {r4, r6, r7, lr}
+001021c6 7ef7f3ba   b.w        #0x807b0
+
+## sync_source_filename_assertion: 0x1021d0..0x1021f8 exclusive
+001021d0 8978       ldrb       r1, [r1, #2]
+001021d2 0129       cmp        r1, #1
+001021d4 06d1       bne        #0x1021e4
+001021d6 042a       cmp        r2, #4
+001021d8 07d1       bne        #0x1021ea
+001021da d0f89400   ldr.w      r0, [r0, #0x94]
+001021de 1988       ldrh       r1, [r3]
+001021e0 faf71cb8   b.w        #0xfc21c
+001021e4 0448       ldr        r0, [pc, #0x10] ; literal[0x1021f8]=0x5dd9a01
+001021e6 0bf0c1b8   b.w        #0x10d36c
+001021ea 80b5       push       {r7, lr}
+001021ec 6f46       mov        r7, sp
+001021ee 0348       ldr        r0, [pc, #0xc] ; literal[0x1021fc]=0x251834
+001021f0 0349       ldr        r1, [pc, #0xc] ; literal[0x102200]=0x251165
+001021f2 f122       movs       r2, #0xf1
+001021f4 22f7baf9   bl         #0x2456c
+
+## sync_stop_message: 0x102204..0x10222a exclusive
+00102204 d0b5       push       {r4, r6, r7, lr}
+00102206 02af       add        r7, sp, #8
+00102208 caf087fb   bl         #0x1cc91a
+0010220c 38b1       cbz        r0, #0x10221e
+0010220e c7f0a0ff   bl         #0x1ca152
+00102212 0648       ldr        r0, [pc, #0x18] ; literal[0x10222c]=0x237140
+00102214 c6f0fffc   bl         #0x1c8c16
+00102218 bde8d040   pop.w      {r4, r6, r7, lr}
+0010221c 1847       bx         r3
+0010221e 2046       mov        r0, r4
+00102220 0021       movs       r1, #0
+00102222 bde8d040   pop.w      {r4, r6, r7, lr}
+00102226 7ef7c3ba   b.w        #0x807b0
+
+## sync_clock_action_dispatch: 0x1147f0..0x114808 exclusive
+001147f0 f0b5       push       {r4, r5, r6, r7, lr}
+001147f2 03af       add        r7, sp, #0xc
+001147f4 2de9000b   push.w     {r8, sb, fp}
+001147f8 94b0       sub        sp, #0x50
+001147fa 3829       cmp        r1, #0x38
+001147fc 00f2a182   bhi.w      #0x114d42
+00114800 0446       mov        r4, r0
+00114802 be68       ldr        r6, [r7, #8]
+00114804 dfe811f0   tbh        [pc, r1, lsl #1] ; literal[0x114808]=0x2d002ce
+
+## sync_pause_resume: 0x1148da..0x1148ea exclusive
+001148da b9f0b7fa   bl         #0x1cde4c
+001148de 8969       ldr        r1, [r1, #0x18]
+001148e0 92e1       b          #0x114c08
+001148e2 b9f0b3fa   bl         #0x1cde4c
+001148e6 4969       ldr        r1, [r1, #0x14]
+001148e8 8ee1       b          #0x114c08
+
+## sync_pause_and_flag: 0x11488a..0x11489a exclusive
+0011488a d4f88800   ldr.w      r0, [r4, #0x88]
+0011488e b8f08df9   bl         #0x1ccbac
+00114892 0120       movs       r0, #1
+00114894 84f84d00   strb.w     r0, [r4, #0x4d]
+00114898 53e2       b          #0x114d42
+
+## sync_resume_and_child_start: 0x114b9c..0x114bb6 exclusive
+00114b9c b9f056f9   bl         #0x1cde4c
+00114ba0 8969       ldr        r1, [r1, #0x18]
+00114ba2 8847       blx        r1
+00114ba4 04f12c00   add.w      r0, r4, #0x2c
+00114ba8 14b0       add        sp, #0x50
+00114baa bde8000b   pop.w      {r8, sb, fp}
+00114bae bde8f040   pop.w      {r4, r5, r6, r7, lr}
+00114bb2 f3f763b8   b.w        #0x107c7c
+
+## sync_clock_tailcall: 0x114c08..0x114c14 exclusive
+00114c08 14b0       add        sp, #0x50
+00114c0a bde8000b   pop.w      {r8, sb, fp}
+00114c0e bde8f040   pop.w      {r4, r5, r6, r7, lr}
+00114c12 0847       bx         r1
+
+## sync_clock_type0_enable: 0x114c14..0x114c24 exclusive
+00114c14 d4f88800   ldr.w      r0, [r4, #0x88]
+00114c18 d4f88410   ldr.w      r1, [r4, #0x84]
+00114c1c bbf01cfd   bl         #0x1d0658
+00114c20 0022       movs       r2, #0
+00114c22 31e0       b          #0x114c88
+
+## sync_clock_disable: 0x114c24..0x114c48 exclusive
+00114c24 d4f89c00   ldr.w      r0, [r4, #0x9c]
+00114c28 006c       ldr        r0, [r0, #0x40]
+00114c2a 0028       cmp        r0, #0
+00114c2c 00f09280   beq.w      #0x114d54
+00114c30 d4f88800   ldr.w      r0, [r4, #0x88]
+00114c34 b4f8b010   ldrh.w     r1, [r4, #0xb0]
+00114c38 0268       ldr        r2, [r0]
+00114c3a 126a       ldr        r2, [r2, #0x20]
+00114c3c 14b0       add        sp, #0x50
+00114c3e bde8000b   pop.w      {r8, sb, fp}
+00114c42 bde8f040   pop.w      {r4, r5, r6, r7, lr}
+00114c46 1047       bx         r2
+
+## sync_clock_type1_enable: 0x114c7a..0x114c8e exclusive
+00114c7a d4f88800   ldr.w      r0, [r4, #0x88]
+00114c7e d4f88010   ldr.w      r1, [r4, #0x80]
+00114c82 bbf0e9fc   bl         #0x1d0658
+00114c86 0122       movs       r2, #1
+00114c88 9847       blx        r3
+00114c8a a4f8b000   strh.w     r0, [r4, #0xb0]
+
+## clock_pause_request: 0xfe214..0xfe23a exclusive
+000fe214 d0b5       push       {r4, r6, r7, lr}
+000fe216 02af       add        r7, sp, #8
+000fe218 cef07ffb   bl         #0x1cc91a
+000fe21c 38b1       cbz        r0, #0xfe22e
+000fe21e ccf0e2f9   bl         #0x1ca5e6
+000fe222 0648       ldr        r0, [pc, #0x18] ; literal[0xfe23c]=0x237140
+000fe224 caf0f7fc   bl         #0x1c8c16
+000fe228 bde8d040   pop.w      {r4, r6, r7, lr}
+000fe22c 1847       bx         r3
+000fe22e 2046       mov        r0, r4
+000fe230 0021       movs       r1, #0
+000fe232 bde8d040   pop.w      {r4, r6, r7, lr}
+000fe236 82f7bbba   b.w        #0x807b0
+
+## clock_resume_request: 0xfe240..0xfe266 exclusive
+000fe240 d0b5       push       {r4, r6, r7, lr}
+000fe242 02af       add        r7, sp, #8
+000fe244 cef069fb   bl         #0x1cc91a
+000fe248 38b1       cbz        r0, #0xfe25a
+000fe24a ccf02ff9   bl         #0x1ca4ac
+000fe24e 0648       ldr        r0, [pc, #0x18] ; literal[0xfe268]=0x237140
+000fe250 caf0e1fc   bl         #0x1c8c16
+000fe254 bde8d040   pop.w      {r4, r6, r7, lr}
+000fe258 1847       bx         r3
+000fe25a 2046       mov        r0, r4
+000fe25c 0021       movs       r1, #0
+000fe25e bde8d040   pop.w      {r4, r6, r7, lr}
+000fe262 82f7a5ba   b.w        #0x807b0
+
+## clock_enable_request: 0xfe26c..0xfe29e exclusive
+000fe26c f0b5       push       {r4, r5, r6, r7, lr}
+000fe26e 03af       add        r7, sp, #0xc
+000fe270 4df8048d   str        r8, [sp, #-0x4]!
+000fe274 90f84640   ldrb.w     r4, [r0, #0x46]
+000fe278 0546       mov        r5, r0
+000fe27a 9046       mov        r8, r2
+000fe27c d2f0b8fd   bl         #0x1d0df0
+000fe280 48b1       cbz        r0, #0xfe296
+000fe282 cbf0b7fe   bl         #0x1c9ff4
+000fe286 0648       ldr        r0, [pc, #0x18] ; literal[0xfe2a0]=0x237444
+000fe288 d481       strh       r4, [r2, #0xe]
+000fe28a 1673       strb       r6, [r2, #0xc]
+000fe28c c2f80880   str.w      r8, [r2, #8]
+000fe290 caf0bafc   bl         #0x1c8c08
+000fe294 01e0       b          #0xfe29a
+000fe296 ccf058fb   bl         #0x1ca94a
+000fe29a ccf096b9   b.w        #0x1ca5ca
+
+## clock_disable_request_and_handle_check: 0xfe2a4..0xfe2de exclusive
+000fe2a4 d0b5       push       {r4, r6, r7, lr}
+000fe2a6 02af       add        r7, sp, #8
+000fe2a8 0446       mov        r4, r0
+000fe2aa b0f84800   ldrh.w     r0, [r0, #0x48]
+000fe2ae 8842       cmp        r0, r1
+000fe2b0 10d1       bne        #0xfe2d4
+000fe2b2 fef78dfc   bl         #0xfcbd0
+000fe2b6 38b1       cbz        r0, #0xfe2c8
+000fe2b8 cbf04bff   bl         #0x1ca152
+000fe2bc 0848       ldr        r0, [pc, #0x20] ; literal[0xfe2e0]=0x237140
+000fe2be caf0aafc   bl         #0x1c8c16
+000fe2c2 bde8d040   pop.w      {r4, r6, r7, lr}
+000fe2c6 1847       bx         r3
+000fe2c8 2046       mov        r0, r4
+000fe2ca 0021       movs       r1, #0
+000fe2cc bde8d040   pop.w      {r4, r6, r7, lr}
+000fe2d0 82f76eba   b.w        #0x807b0
+000fe2d4 0348       ldr        r0, [pc, #0xc] ; literal[0xfe2e4]=0x251834
+000fe2d6 0449       ldr        r1, [pc, #0x10] ; literal[0xfe2e8]=0x250ffb
+000fe2d8 e122       movs       r2, #0xe1
+000fe2da 26f747f9   bl         #0x2456c
+
+## clock_manager_action_dispatch: 0x113a94..0x113aa6 exclusive
+00113a94 d0b5       push       {r4, r6, r7, lr}
+00113a96 02af       add        r7, sp, #8
+00113a98 1529       cmp        r1, #0x15
+00113a9a 00f29780   bhi.w      #0x113bcc
+00113a9e 0446       mov        r4, r0
+00113aa0 ba68       ldr        r2, [r7, #8]
+00113aa2 dfe801f0   tbb        [pc, r1] ; literal[0x113aa4]=0xd90bf001
+
+## clock_manager_enable: 0x113abc..0x113ad6 exclusive
+00113abc d089       ldrh       r0, [r2, #0xe]
+00113abe 9368       ldr        r3, [r2, #8]
+00113ac0 127b       ldrb       r2, [r2, #0xc]
+00113ac2 a4f84800   strh.w     r0, [r4, #0x48]
+00113ac6 206c       ldr        r0, [r4, #0x40]
+00113ac8 bef0d0fc   bl         #0x1d246c
+00113acc 04f14401   add.w      r1, r4, #0x44
+00113ad0 bde8d040   pop.w      {r4, r6, r7, lr}
+00113ad4 6047       bx         ip
+
+## clock_manager_disable: 0x113b42..0x113b4e exclusive
+00113b42 206c       ldr        r0, [r4, #0x40]
+00113b44 0168       ldr        r1, [r0]
+00113b46 4a69       ldr        r2, [r1, #0x14]
+00113b48 04f14401   add.w      r1, r4, #0x44
+00113b4c 49e0       b          #0x113be2
+
+## clock_manager_pause_resume: 0x113b86..0x113b96 exclusive
+00113b86 bff0c1fe   bl         #0x1d390c
+00113b8a d268       ldr        r2, [r2, #0xc]
+00113b8c 29e0       b          #0x113be2
+00113b8e bff0bdfe   bl         #0x1d390c
+00113b92 9268       ldr        r2, [r2, #8]
+00113b94 25e0       b          #0x113be2
+
+## clock_manager_tailcall: 0x113be2..0x113be8 exclusive
+00113be2 bde8d040   pop.w      {r4, r6, r7, lr}
+00113be6 1047       bx         r2
+
+## sync_to_clock_receiver: 0x1cde4c..0x1cde54 exclusive
+001cde4c d4f88800   ldr.w      r0, [r4, #0x88]
+001cde50 0168       ldr        r1, [r0]
+001cde52 7047       bx         lr
+
+## sync_clock_enable_arguments: 0x1d0658..0x1d0662 exclusive
+001d0658 0268       ldr        r2, [r0]
+001d065a 91f83010   ldrb.w     r1, [r1, #0x30]
+001d065e d369       ldr        r3, [r2, #0x1c]
+001d0660 7047       bx         lr
+
+## clock_impl_enable_slot: 0x1d246c..0x1d2474 exclusive
+001d246c 0168       ldr        r1, [r0]
+001d246e d1f810c0   ldr.w      ip, [r1, #0x10]
+001d2472 7047       bx         lr
+
+## clock_impl_pause_resume_arguments: 0x1d390c..0x1d3916 exclusive
+001d390c 206c       ldr        r0, [r4, #0x40]
+001d390e b4f84410   ldrh.w     r1, [r4, #0x44]
+001d3912 0268       ldr        r2, [r0]
+001d3914 7047       bx         lr
+
+## virtual_slot14_tailcall: 0x1ccbac..0x1ccbb2 exclusive
+001ccbac 0168       ldr        r1, [r0]
+001ccbae 4969       ldr        r1, [r1, #0x14]
+001ccbb0 0847       bx         r1
+
+## message_allocate_preserve_receiver: 0x1cc91a..0x1cc920 exclusive
+001cc91a 0446       mov        r4, r0
+001cc91c 30f758b9   b.w        #0xfcbd0
+
+## clock_enable_request_generation: 0x1d0df0..0x1d0dfc exclusive
+001d0df0 0e46       mov        r6, r1
+001d0df2 601c       adds       r0, r4, #1
+001d0df4 85f84600   strb.w     r0, [r5, #0x46]
+001d0df8 2bf7eabe   b.w        #0xfcbd0
+
+## factory_stream_type_getter: 0x1cd372..0x1cd378 exclusive
+001cd372 4169       ldr        r1, [r0, #0x14]
+001cd374 2846       mov        r0, r5
+001cd376 0847       bx         r1
+
+## message100: 0x1c9ff4..0x1c9ffe exclusive
+001c9ff4 0246       mov        r2, r0
+001c9ff6 4ff48070   mov.w      r0, #0x100
+001c9ffa 9080       strh       r0, [r2, #4]
+001c9ffc 7047       bx         lr
+
+## message101: 0x1ca152..0x1ca15c exclusive
+001ca152 0246       mov        r2, r0
+001ca154 40f20110   movw       r0, #0x101
+001ca158 9080       strh       r0, [r2, #4]
+001ca15a 7047       bx         lr
+
+## message107: 0x1ca5e6..0x1ca5f0 exclusive
+001ca5e6 0246       mov        r2, r0
+001ca5e8 40f20710   movw       r0, #0x107
+001ca5ec 9080       strh       r0, [r2, #4]
+001ca5ee 7047       bx         lr
+
+## message108: 0x1ca4ac..0x1ca4b6 exclusive
+001ca4ac 0246       mov        r2, r0
+001ca4ae 4ff48470   mov.w      r0, #0x108
+001ca4b2 9080       strh       r0, [r2, #4]
+001ca4b4 7047       bx         lr
+
+## message_queue: 0x1c8c08..0x1c8c24 exclusive
+001c8c08 0830       adds       r0, #8
+001c8c0a 1060       str        r0, [r2]
+001c8c0c e869       ldr        r0, [r5, #0x1c]
+001c8c0e 0168       ldr        r1, [r0]
+001c8c10 0b69       ldr        r3, [r1, #0x10]
+001c8c12 2946       mov        r1, r5
+001c8c14 1847       bx         r3
+001c8c16 0830       adds       r0, #8
+001c8c18 1060       str        r0, [r2]
+001c8c1a e069       ldr        r0, [r4, #0x1c]
+001c8c1c 0168       ldr        r1, [r0]
+001c8c1e 0b69       ldr        r3, [r1, #0x10]
+001c8c20 2146       mov        r1, r4
+001c8c22 7047       bx         lr
+
+## DATA factory_type_dispatch_table: 0x1061cc..0x1061e0 exclusive
+001061cc de 01 91 02 2a 01 7b 01 be 00 0a 00 0a 00 1d 01
+001061dc 6d 00 6d 00
+
+## DATA factory_bindings_literals: 0x106c50..0x106c90 exclusive
+00106c50 f0 5e 11 20 58 44 07 20 e8 42 07 20 a0 70 23 00
+00106c60 54 70 23 00 f4 62 11 20 b8 76 11 20 94 a3 23 00
+00106c70 80 7a 23 00 00 42 07 20 cc 7a 23 00 d8 45 07 20
+00106c80 98 45 07 20 40 48 07 20 b0 47 07 20 01 27 10 00
+
+## DATA clock_impl_bootstrap_literals: 0x1105ec..0x1105f4 exclusive
+001105ec 8c 59 11 20 40 8b 23 00
+
+## DATA clock_manager_bootstrap_literals: 0x110a58..0x110a6c exclusive
+00110a58 e8 42 07 20 ff 07 08 00 4c 95 23 00 85 06 08 00
+00110a68 f0 73 23 00
+
+## DATA clock_impl_vtable: 0x238b48..0x238b64 exclusive
+00238b48 f9 ac 10 00 a5 ad 10 00 1d ae 10 00 9d ae 10 00
+00238b58 1d af 10 00 85 af 10 00 a9 af 10 00
+
+## DATA clock_manager_vtable: 0x2373f8..0x237424 exclusive
+002373f8 e5 05 08 00 89 e1 0f 00 7f 06 08 00 9d e1 0f 00
+00237408 cd e1 0f 00 15 e2 0f 00 41 e2 0f 00 6d e2 0f 00
+00237418 a5 e2 0f 00 ed e2 0f 00 19 e3 0f 00
+
+## DATA clock_manager_states: 0x2394bc..0x239504 exclusive
+002394bc 00 00 13 ff ff ff 00 03 03 00 ff ff ff 02 00 05
+002394cc 08 00 ff ff 01 ff 01 02 0a 00 ff ff 02 ff 02 01
+002394dc 0b 00 ff ff 01 ff 01 02 0d 00 ff ff 01 ff 01 02
+002394ec 0f 00 ff ff 01 ff 01 01 10 00 14 ff ff ff 00 06
+002394fc 16 00 15 ff 07 ff 01 01
+
+## DATA clock_manager_transitions: 0x239504..0x239549 exclusive
+00239504 00 00 01 01 01 ff ff 02 07 02 00 ff 03 03 ff 04
+00239514 02 ff 05 04 ff 06 05 ff 07 06 04 ff 01 03 08 06
+00239524 06 09 01 06 0a 07 05 09 01 06 0b 08 04 0c 09 00
+00239534 0d 00 ff 0e 02 ff 0f 0a ff 10 0b 00 11 0c 00 ff
+00239544 0d 08 12 0e 00
+
+## DATA clock_manager_descriptor: 0x23954c..0x239558 exclusive
+0023954c bc 94 23 00 04 95 23 00 95 3a 11 00
+
+## DATA clock_manager_action_table: 0x113aa6..0x113abc exclusive
+00113aa6 0b d9 45 69 43 54 34 30 49 4e 74 70 22 28 26 84
+00113ab6 65 94 2c 18 78 9b
+
+## DATA A2DP_sync_vtable: 0x237a88..0x237ac8 exclusive
+00237a88 65 21 10 00 95 21 10 00 7f 06 08 00 a5 21 10 00
+00237a98 d1 21 10 00 05 22 10 00 31 22 10 00 95 22 10 00
+00237aa8 29 23 10 00 55 23 10 00 65 23 10 00 91 23 10 00
+00237ab8 dd 23 10 00 09 24 10 00 4d 24 10 00 79 24 10 00
+
+## DATA A2DP_sync_descriptor: 0x23a394..0x23a3a0 exclusive
+0023a394 b8 9b 23 00 58 a0 23 00 f1 47 11 00
+
+## DATA A2DP_sync_source_filename: 0x251165..0x25117a exclusive
+00251165 73 74 72 65 61 6d 5f 73 79 6e 63 5f 61 32 64 70
+00251175 2e 63 70 70 00
+
+## DATA A2DP_sync_action_table: 0x114808..0x11487a exclusive
+00114808 ce 02 d0 02 39 00 97 01 dd 01 fd 01 8e 01 cc 02
+00114818 6d 01 fa 01 23 01 d2 02 18 01 ca 02 4c 01 b6 01
+00114828 e3 01 65 01 d4 02 d7 01 ed 00 0f 01 c8 02 c6 02
+00114838 91 00 24 02 87 00 06 02 c8 00 7f 01 c0 01 ad 00
+00114848 6d 00 69 00 c3 00 64 00 71 00 f4 00 ce 01 45 00
+00114858 db 00 49 00 0e 02 8c 00 41 00 ca 01 60 02 b0 00
+00114868 ef 01 56 00 39 02 2e 01 51 00 44 02 02 01 3d 00
+00114878 2a 01
+
+## DATA shared_stream_descriptor: 0x23b308..0x23b314 exclusive
+0023b308 dc b0 23 00 24 b2 23 00 85 5e 11 00
+
+## DATA shared_stream_action_table: 0x115e96..0x115ee6 exclusive
+00115e96 28 00 e4 00 d8 00 dc 00 96 00 05 01 18 01 e0 00
+00115ea6 2f 01 b6 00 7e 01 3f 01 5f 00 9e 00 8f 00 48 00
+00115eb6 f5 00 40 00 67 00 30 00 3b 01 4e 01 6f 00 4a 01
+00115ec6 5b 00 44 00 7f 00 2c 00 9a 00 4e 00 be 00 83 00
+00115ed6 c6 00 37 01 c2 00 ba 00 a4 00 33 01 45 01 6b 00
+
+## DATA sync_state_1: 0x239bc0..0x239bc8 exclusive
+00239bc0 00 00 ff ff 00 ff 01 01
+
+## DATA sync_state_1_transitions: 0x23a058..0x23a05b exclusive
+0023a058 ff 00 02
+
+## DATA sync_state_2: 0x239bc8..0x239bd0 exclusive
+00239bc8 01 00 18 ff 00 ff 01 04
+
+## DATA sync_state_2_transitions: 0x23a05b..0x23a067 exclusive
+0023a05b ff 01 6d ff 02 03 ff 03 2f ff 04 54
+
+## DATA sync_state_5: 0x239be0..0x239be8 exclusive
+00239be0 05 00 19 ff 04 ff 03 04
+
+## DATA sync_state_5_transitions: 0x23a067..0x23a073 exclusive
+0023a067 ff 05 08 ff 06 07 ff 07 32 ff 01 06
+
+## DATA sync_state_8: 0x239bf8..0x239c00 exclusive
+00239bf8 0e 00 1b ff 04 ff 03 04
+
+## DATA sync_state_8_transitions: 0x23a082..0x23a08e exclusive
+0023a082 ff 09 0a 01 0a ff ff 07 37 ff 01 09
+
+## DATA sync_state_9: 0x239c00..0x239c08 exclusive
+00239c00 12 00 ff ff 08 ff 04 03
+
+## DATA sync_state_9_transitions: 0x23a08e..0x23a097 exclusive
+0023a08e ff 09 2d 01 0a ff ff 07 38
+
+## DATA sync_state_10: 0x239c08..0x239c10 exclusive
+00239c08 15 00 1c ff 04 ff 03 03
+
+## DATA sync_state_10_transitions: 0x23a097..0x23a0a0 exclusive
+0023a097 ff 0b 0b ff 01 2d 02 07 3c
+
+## DATA sync_state_11: 0x239c10..0x239c18 exclusive
+00239c10 18 00 1d ff 04 ff 03 04
+
+## DATA sync_state_11_transitions: 0x23a0a0..0x23a0ac exclusive
+0023a0a0 ff 0c 0c ff 0d 10 02 07 3c ff 01 2d
+
+## DATA sync_state_16: 0x239c38..0x239c40 exclusive
+00239c38 28 00 1f ff 04 ff 03 05
+
+## DATA sync_state_16_transitions: 0x23a0d0..0x23a0df exclusive
+0023a0d0 02 08 12 02 0e 12 ff 01 11 ff 07 1e ff 0f 1e
+
+## DATA sync_state_18: 0x239c48..0x239c50 exclusive
+00239c48 31 00 ff ff 04 13 03 04
+
+## DATA sync_state_18_transitions: 0x23a0eb..0x23a0f7 exclusive
+0023a0eb ff 01 28 03 10 27 04 11 ff 05 07 41
+
+## DATA sync_state_19: 0x239c50..0x239c58 exclusive
+00239c50 35 00 20 21 12 14 04 02
+
+## DATA sync_state_19_transitions: 0x23a0f7..0x23a0fd exclusive
+0023a0f7 05 07 1f 05 0f 1f
+
+## DATA sync_state_20: 0x239c58..0x239c60 exclusive
+00239c58 37 00 22 ff 13 ff 05 04
+
+## DATA sync_state_20_transitions: 0x23a0fd..0x23a109 exclusive
+0023a0fd 06 08 15 ff 12 16 05 07 21 05 0f 21
+
+## DATA sync_state_25: 0x239c80..0x239c88 exclusive
+00239c80 42 00 26 27 12 1a 04 03
+
+## DATA sync_state_25_transitions: 0x23a11e..0x23a127 exclusive
+0023a11e ff 15 6f ff 16 1c 09 0f 20
+
+## DATA sync_state_40: 0x239cf8..0x239d00 exclusive
+00239cf8 5c 00 ff ff 23 29 04 02
+
+## DATA sync_state_40_transitions: 0x23a16c..0x23a172 exclusive
+0023a16c ff 08 2c ff 0f 2c
+
+## DATA sync_state_44: 0x239d18..0x239d20 exclusive
+00239d18 5f 00 1d ff 04 ff 03 03
+
+## DATA sync_state_44_transitions: 0x23a175..0x23a17e exclusive
+0023a175 0a 0c ff ff 0d 2d ff 17 2d
+
+## DATA sync_state_45: 0x239d20..0x239d28 exclusive
+00239d20 62 00 2a ff 04 ff 03 01
+
+## DATA sync_state_45_transitions: 0x23a17e..0x23a181 exclusive
+0023a17e ff 18 2e
+
+## DATA sync_state_46: 0x239d28..0x239d30 exclusive
+00239d28 63 00 2b ff 04 ff 03 01
+
+## DATA sync_state_46_transitions: 0x23a181..0x23a184 exclusive
+0023a181 ff 17 6d
+
+## DATA sync_state_54: 0x239d68..0x239d70 exclusive
+00239d68 6f 00 1b ff 35 ff 04 00
+
+## DATA sync_state_66: 0x239dc8..0x239dd0 exclusive
+00239dc8 7c 00 2c 2d 3e 43 05 01
+
+## DATA sync_state_66_transitions: 0x23a1cc..0x23a1cf exclusive
+0023a1cc ff 07 41
+
+## DATA sync_state_82: 0x239e48..0x239e50 exclusive
+00239e48 a4 00 2a ff 2f ff 03 01
+
+## DATA sync_state_82_transitions: 0x23a244..0x23a247 exclusive
+0023a244 ff 18 53
+
+## DATA sync_state_89: 0x239e80..0x239e88 exclusive
+00239e80 b1 00 32 ff 58 ff 03 04
+
+## DATA sync_state_89_transitions: 0x23a26b..0x23a277 exclusive
+0023a26b ff 09 5c ff 0a 5b 0f 1b 5a ff 01 5a
+
+## DATA sync_state_105: 0x239f00..0x239f08 exclusive
+00239f00 d2 00 2a ff 67 ff 04 01
+
+## DATA sync_state_105_transitions: 0x23a2ce..0x23a2d1 exclusive
+0023a2ce ff 18 6b
+
+## DATA sync_state_109: 0x239f20..0x239f28 exclusive
+00239f20 d6 00 37 ff 00 ff 01 00
+
+## DATA sync_state_113: 0x239f40..0x239f48 exclusive
+00239f40 d6 00 2a ff 70 ff 03 02
+
+## DATA sync_state_113_transitions: 0x23a2da..0x23a2e0 exclusive
+0023a2da ff 18 73 ff 01 72
+
+## DATA sync_state_127: 0x239fb0..0x239fb8 exclusive
+00239fb0 ef 00 32 ff 7b ff 03 03
+
+## DATA sync_state_127_transitions: 0x23a325..0x23a32e exclusive
+0023a325 15 09 63 16 0a ff ff 01 80
+
+## DATA sync_state_131: 0x239fd0..0x239fd8 exclusive
+00239fd0 f3 00 2a ff 82 ff 03 02
+
+## DATA sync_state_131_transitions: 0x23a331..0x23a337 exclusive
+0023a331 ff 18 85 ff 01 84
+
+## DATA sync_state_141: 0x23a020..0x23a028 exclusive
+0023a020 05 01 1b ff 89 ff 03 03
+
+## DATA sync_state_141_transitions: 0x23a367..0x23a370 exclusive
+0023a367 ff 09 8f 17 0a ff ff 01 8e
+
+## DATA stream_state_5: 0x23b104..0x23b10c exclusive
+0023b104 08 00 0e ff 03 ff 02 04
+
+## DATA stream_state_5_transitions: 0x23b23c..0x23b248 exclusive
+0023b23c ff 06 27 ff 07 07 ff 08 06 ff 02 27
+
+## DATA stream_state_24: 0x23b19c..0x23b1a4 exclusive
+0023b19c 2d 00 1a 1b 01 ff 01 09
+
+## DATA stream_state_24_transitions: 0x23b2ab..0x23b2c6 exclusive
+0023b2ab 02 16 ff 03 17 ff 04 18 ff 03 19 ff 05 02 1b 06
+0023b2bb 06 1b 07 1a ff 08 1b 19 ff 1c 1c
+
+## DATA stream_state_29: 0x23b1c4..0x23b1cc exclusive
+0023b1c4 3b 00 1f ff 01 1e 01 00
+
+## DATA stream_state_31: 0x23b1d4..0x23b1dc exclusive
+0023b1d4 3e 00 21 ff 1d ff 02 01
+
+## DATA stream_state_31_transitions: 0x23b2de..0x23b2e1 exclusive
+0023b2de ff 21 20
+
+## DATA stream_state_39: 0x23b214..0x23b21c exclusive
+0023b214 49 00 26 ff 1d ff 02 02
+
+## DATA stream_state_39_transitions: 0x23b2ff..0x23b305 exclusive
+0023b2ff ff 08 28 ff 26 28
+
+## DATA stream_state_40: 0x23b21c..0x23b224 exclusive
+0023b21c 4b 00 27 ff ff ff 00 00
+
+## Decoded selected states: rows are (action, event, destination)
+{"child": 255, "depth": 1, "entry": 255, "exit": 255, "first_transition": 0, "machine": "sync", "parent": 0, "record": "0x239bc0", "rows": [[255, 0, 2]], "state": 1}
+{"child": 255, "depth": 1, "entry": 24, "exit": 255, "first_transition": 1, "machine": "sync", "parent": 0, "record": "0x239bc8", "rows": [[255, 1, 109], [255, 2, 3], [255, 3, 47], [255, 4, 84]], "state": 2}
+{"child": 255, "depth": 3, "entry": 25, "exit": 255, "first_transition": 5, "machine": "sync", "parent": 4, "record": "0x239be0", "rows": [[255, 5, 8], [255, 6, 7], [255, 7, 50], [255, 1, 6]], "state": 5}
+{"child": 255, "depth": 3, "entry": 27, "exit": 255, "first_transition": 14, "machine": "sync", "parent": 4, "record": "0x239bf8", "rows": [[255, 9, 10], [1, 10, 255], [255, 7, 55], [255, 1, 9]], "state": 8}
+{"child": 255, "depth": 4, "entry": 255, "exit": 255, "first_transition": 18, "machine": "sync", "parent": 8, "record": "0x239c00", "rows": [[255, 9, 45], [1, 10, 255], [255, 7, 56]], "state": 9}
+{"child": 255, "depth": 3, "entry": 28, "exit": 255, "first_transition": 21, "machine": "sync", "parent": 4, "record": "0x239c08", "rows": [[255, 11, 11], [255, 1, 45], [2, 7, 60]], "state": 10}
+{"child": 255, "depth": 3, "entry": 29, "exit": 255, "first_transition": 24, "machine": "sync", "parent": 4, "record": "0x239c10", "rows": [[255, 12, 12], [255, 13, 16], [2, 7, 60], [255, 1, 45]], "state": 11}
+{"child": 255, "depth": 3, "entry": 31, "exit": 255, "first_transition": 40, "machine": "sync", "parent": 4, "record": "0x239c38", "rows": [[2, 8, 18], [2, 14, 18], [255, 1, 17], [255, 7, 30], [255, 15, 30]], "state": 16}
+{"child": 19, "depth": 3, "entry": 255, "exit": 255, "first_transition": 49, "machine": "sync", "parent": 4, "record": "0x239c48", "rows": [[255, 1, 40], [3, 16, 39], [4, 17, 255], [5, 7, 65]], "state": 18}
+{"child": 20, "depth": 4, "entry": 32, "exit": 33, "first_transition": 53, "machine": "sync", "parent": 18, "record": "0x239c50", "rows": [[5, 7, 31], [5, 15, 31]], "state": 19}
+{"child": 255, "depth": 5, "entry": 34, "exit": 255, "first_transition": 55, "machine": "sync", "parent": 19, "record": "0x239c58", "rows": [[6, 8, 21], [255, 18, 22], [5, 7, 33], [5, 15, 33]], "state": 20}
+{"child": 26, "depth": 4, "entry": 38, "exit": 39, "first_transition": 66, "machine": "sync", "parent": 18, "record": "0x239c80", "rows": [[255, 21, 111], [255, 22, 28], [9, 15, 32]], "state": 25}
+{"child": 41, "depth": 4, "entry": 255, "exit": 255, "first_transition": 92, "machine": "sync", "parent": 35, "record": "0x239cf8", "rows": [[255, 8, 44], [255, 15, 44]], "state": 40}
+{"child": 255, "depth": 3, "entry": 29, "exit": 255, "first_transition": 95, "machine": "sync", "parent": 4, "record": "0x239d18", "rows": [[10, 12, 255], [255, 13, 45], [255, 23, 45]], "state": 44}
+{"child": 255, "depth": 3, "entry": 42, "exit": 255, "first_transition": 98, "machine": "sync", "parent": 4, "record": "0x239d20", "rows": [[255, 24, 46]], "state": 45}
+{"child": 255, "depth": 3, "entry": 43, "exit": 255, "first_transition": 99, "machine": "sync", "parent": 4, "record": "0x239d28", "rows": [[255, 23, 109]], "state": 46}
+{"child": 255, "depth": 4, "entry": 27, "exit": 255, "first_transition": 111, "machine": "sync", "parent": 53, "record": "0x239d68", "rows": [], "state": 54}
+{"child": 67, "depth": 5, "entry": 44, "exit": 45, "first_transition": 124, "machine": "sync", "parent": 62, "record": "0x239dc8", "rows": [[255, 7, 65]], "state": 66}
+{"child": 255, "depth": 3, "entry": 42, "exit": 255, "first_transition": 164, "machine": "sync", "parent": 47, "record": "0x239e48", "rows": [[255, 24, 83]], "state": 82}
+{"child": 255, "depth": 3, "entry": 50, "exit": 255, "first_transition": 177, "machine": "sync", "parent": 88, "record": "0x239e80", "rows": [[255, 9, 92], [255, 10, 91], [15, 27, 90], [255, 1, 90]], "state": 89}
+{"child": 255, "depth": 4, "entry": 42, "exit": 255, "first_transition": 210, "machine": "sync", "parent": 103, "record": "0x239f00", "rows": [[255, 24, 107]], "state": 105}
+{"child": 255, "depth": 1, "entry": 55, "exit": 255, "first_transition": 214, "machine": "sync", "parent": 0, "record": "0x239f20", "rows": [], "state": 109}
+{"child": 255, "depth": 3, "entry": 42, "exit": 255, "first_transition": 214, "machine": "sync", "parent": 112, "record": "0x239f40", "rows": [[255, 24, 115], [255, 1, 114]], "state": 113}
+{"child": 255, "depth": 3, "entry": 50, "exit": 255, "first_transition": 239, "machine": "sync", "parent": 123, "record": "0x239fb0", "rows": [[21, 9, 99], [22, 10, 255], [255, 1, 128]], "state": 127}
+{"child": 255, "depth": 3, "entry": 42, "exit": 255, "first_transition": 243, "machine": "sync", "parent": 130, "record": "0x239fd0", "rows": [[255, 24, 133], [255, 1, 132]], "state": 131}
+{"child": 255, "depth": 3, "entry": 27, "exit": 255, "first_transition": 261, "machine": "sync", "parent": 137, "record": "0x23a020", "rows": [[255, 9, 143], [23, 10, 255], [255, 1, 142]], "state": 141}
+{"child": 255, "depth": 2, "entry": 14, "exit": 255, "first_transition": 8, "machine": "stream", "parent": 3, "record": "0x23b104", "rows": [[255, 6, 39], [255, 7, 7], [255, 8, 6], [255, 2, 39]], "state": 5}
+{"child": 255, "depth": 1, "entry": 26, "exit": 27, "first_transition": 45, "machine": "stream", "parent": 1, "record": "0x23b19c", "rows": [[2, 22, 255], [3, 23, 255], [4, 24, 255], [3, 25, 255], [5, 2, 27], [6, 6, 27], [7, 26, 255], [8, 27, 25], [255, 28, 28]], "state": 24}
+{"child": 30, "depth": 1, "entry": 31, "exit": 255, "first_transition": 59, "machine": "stream", "parent": 1, "record": "0x23b1c4", "rows": [], "state": 29}
+{"child": 255, "depth": 2, "entry": 33, "exit": 255, "first_transition": 62, "machine": "stream", "parent": 29, "record": "0x23b1d4", "rows": [[255, 33, 32]], "state": 31}
+{"child": 255, "depth": 2, "entry": 38, "exit": 255, "first_transition": 73, "machine": "stream", "parent": 29, "record": "0x23b214", "rows": [[255, 8, 40], [255, 38, 40]], "state": 39}
+{"child": 255, "depth": 0, "entry": 39, "exit": 255, "first_transition": 75, "machine": "stream", "parent": 255, "record": "0x23b21c", "rows": [], "state": 40}
+{"child": 255, "depth": 0, "entry": 19, "exit": 255, "first_transition": 0, "machine": "clock", "parent": 255, "record": "0x2394bc", "rows": [[0, 0, 1], [1, 1, 255], [255, 2, 7]], "state": 0}
+{"child": 2, "depth": 0, "entry": 255, "exit": 255, "first_transition": 3, "machine": "clock", "parent": 255, "record": "0x2394c4", "rows": [[2, 0, 255], [3, 3, 255], [4, 2, 255], [5, 4, 255], [6, 5, 255]], "state": 1}
+{"child": 255, "depth": 1, "entry": 255, "exit": 255, "first_transition": 8, "machine": "clock", "parent": 1, "record": "0x2394cc", "rows": [[7, 6, 4], [255, 1, 3]], "state": 2}
+{"child": 255, "depth": 2, "entry": 255, "exit": 255, "first_transition": 10, "machine": "clock", "parent": 2, "record": "0x2394d4", "rows": [[8, 6, 6]], "state": 3}
+{"child": 255, "depth": 1, "entry": 255, "exit": 255, "first_transition": 11, "machine": "clock", "parent": 1, "record": "0x2394dc", "rows": [[9, 1, 6], [10, 7, 5]], "state": 4}
+{"child": 255, "depth": 1, "entry": 255, "exit": 255, "first_transition": 13, "machine": "clock", "parent": 1, "record": "0x2394e4", "rows": [[9, 1, 6], [11, 8, 4]], "state": 5}
+{"child": 255, "depth": 1, "entry": 255, "exit": 255, "first_transition": 15, "machine": "clock", "parent": 1, "record": "0x2394ec", "rows": [[12, 9, 0]], "state": 6}
+{"child": 255, "depth": 0, "entry": 20, "exit": 255, "first_transition": 16, "machine": "clock", "parent": 255, "record": "0x2394f4", "rows": [[13, 0, 255], [14, 2, 255], [15, 10, 255], [16, 11, 0], [17, 12, 0], [255, 13, 8]], "state": 7}
+{"child": 255, "depth": 1, "entry": 21, "exit": 255, "first_transition": 22, "machine": "clock", "parent": 7, "record": "0x2394fc", "rows": [[18, 14, 0]], "state": 8}

@@ -1,0 +1,312 @@
+{
+  "image": {
+    "name": "sbd1.bin",
+    "bytes": 1582080,
+    "sha256": "c8db94988a85b38004b9700ecd1c1e4042c05d25fcf9722ce34ead9727fd55bf"
+  },
+  "addresses": "raw file offsets; TEXT VM=file+0x01000000; other sections mapped using fwsg",
+  "regions": [
+    {
+      "label": "state normalization",
+      "kind": "code",
+      "start": "0x1f060",
+      "end_exclusive": "0x1f0a0",
+      "sha256": "64778e5a6934676156fc826b51ce0e867e2e8032228777f625ef55ed50e0190a"
+    },
+    {
+      "label": "state direction and unequal comparison",
+      "kind": "code",
+      "start": "0x1f3c8",
+      "end_exclusive": "0x1f42c",
+      "sha256": "693f950d8eac5f51a1c34a56f2a79069bb61bf458a8a35e8bc30b38c99a557c9"
+    },
+    {
+      "label": "asymmetric next-state selector",
+      "kind": "code",
+      "start": "0x1f42c",
+      "end_exclusive": "0x1f4dc",
+      "sha256": "a9b6ff693e6c54add3a3aa8ecc0be0dfd9fd4768f15c5c5e84d292f4eb0a70d0"
+    },
+    {
+      "label": "allowed step and rank validity",
+      "kind": "code",
+      "start": "0x1f6d0",
+      "end_exclusive": "0x1f770",
+      "sha256": "473e391798e33bf9665a83131db3ebebb5ab049e37740c24affac8ac874a780f"
+    },
+    {
+      "label": "state ranks",
+      "kind": "code",
+      "start": "0x1f770",
+      "end_exclusive": "0x1f81c",
+      "sha256": "de3833472e8057b1fc78651c3e999e06a27b49e3d0bd5b7be21d00fbcc156237"
+    },
+    {
+      "label": "equal rank and notification translator",
+      "kind": "code",
+      "start": "0x1f9f0",
+      "end_exclusive": "0x1faf4",
+      "sha256": "d06570aa9bb095ec32c3568f59ead67858ca4112c6e5e8e2a30c55402c659fc0"
+    },
+    {
+      "label": "greater rank comparison",
+      "kind": "code",
+      "start": "0x1faf4",
+      "end_exclusive": "0x1fb18",
+      "sha256": "d54bd5a1aa6b63572807b7ec00f2b62a27db7b0a212db7cc00d0bc8e96fe59f4"
+    },
+    {
+      "label": "registered client request update",
+      "kind": "code",
+      "start": "0x1fc58",
+      "end_exclusive": "0x1fcd8",
+      "sha256": "3e1a93b1fd1f821b2c0d1825c12f5b069c36998315f43003564df678c89c5274"
+    },
+    {
+      "label": "registered client request read",
+      "kind": "code",
+      "start": "0x1fdb0",
+      "end_exclusive": "0x1fe10",
+      "sha256": "5b200d80f01b673905985dcf67da4298ae65acb121e04923c800eeecfed7f843"
+    },
+    {
+      "label": "node request aggregate validation and dispatch",
+      "kind": "code",
+      "start": "0x20574",
+      "end_exclusive": "0x20718",
+      "sha256": "78ef459f832efec7fd366ff46e86b16abe2c3bffcbb6ae77461f11b384169e61"
+    },
+    {
+      "label": "node callback error handling and return",
+      "kind": "code",
+      "start": "0x20794",
+      "end_exclusive": "0x207f8",
+      "sha256": "bdd25094456535fde62f5c8ff40f45e87496f0bbc46f84f22277212e584ca008"
+    },
+    {
+      "label": "node validation error codes",
+      "kind": "code",
+      "start": "0x207f8",
+      "end_exclusive": "0x208b0",
+      "sha256": "cc5f090666234df8ffcc5d8908a3ecb5622589c2aa96ea0d19b89bb3e568c478"
+    },
+    {
+      "label": "node current and target property helpers",
+      "kind": "code",
+      "start": "0x208d8",
+      "end_exclusive": "0x20960",
+      "sha256": "86a48bcdd083396c7f498d8e73afab716db0d31b93b00df3f2bf7e096d413bc8"
+    },
+    {
+      "label": "node current-state property binding",
+      "kind": "code",
+      "start": "0x20a4c",
+      "end_exclusive": "0x20ab4",
+      "sha256": "f5e6bee396a77d19aa5b3862fd50a071c94c06d1703cbaf6ea45075816ec3340"
+    },
+    {
+      "label": "property pointer registration helper",
+      "kind": "code",
+      "start": "0xf04a4",
+      "end_exclusive": "0xf04b0",
+      "sha256": "5b1889a89e5c8555685697778e5086e04ef04f02238f8fdd76b1eb415f71d0f5"
+    },
+    {
+      "label": "initial idle target helper",
+      "kind": "code",
+      "start": "0xef400",
+      "end_exclusive": "0xef40c",
+      "sha256": "638e1255a212a07cbb69437461c600e543881c1ed9540927f96e9620273fb40a"
+    },
+    {
+      "label": "typed property setter",
+      "kind": "code",
+      "start": "0x1bf7c",
+      "end_exclusive": "0x1bfbc",
+      "sha256": "4dea2d126c25f570ee7f423ef8c86c6e7577f2f5280fba35c75b26d57121eba4"
+    },
+    {
+      "label": "typed property listener absence guard",
+      "kind": "code",
+      "start": "0x1c020",
+      "end_exclusive": "0x1c040",
+      "sha256": "8c77d68ddf9567d5a495c3317b373fd7b2bbc19e9e86b13905817f37de214148"
+    },
+    {
+      "label": "typed property getter",
+      "kind": "code",
+      "start": "0x1c0f0",
+      "end_exclusive": "0x1c130",
+      "sha256": "e82820f5b71d8238b24c964d989c8e76d82cc549a051a131fc05ef5d4e2de37a"
+    },
+    {
+      "label": "two rank comparison helper",
+      "kind": "code",
+      "start": "0xedd3c",
+      "end_exclusive": "0xedd64",
+      "sha256": "0c48dc127c110f022d49d9dc665d3c4f6ea573ab488283efb0cebcce35d7ab88"
+    },
+    {
+      "label": "state parameter helper",
+      "kind": "code",
+      "start": "0xf21e0",
+      "end_exclusive": "0xf21ec",
+      "sha256": "861aaafeeaa968477a0f62426a5edc9bcede3fba755d75f8e86607799e957d78"
+    },
+    {
+      "label": "notification parameter helper",
+      "kind": "code",
+      "start": "0xf23a0",
+      "end_exclusive": "0xf23ac",
+      "sha256": "fc08e74221a4eed24555ae3aabdd278a7efbc778f042597b29a6f26c4ce8a174"
+    },
+    {
+      "label": "client vector bounds helper",
+      "kind": "code",
+      "start": "0xf30d8",
+      "end_exclusive": "0xf30e4",
+      "sha256": "eb3e19a845411d35c98affffb7a69b1a7e3d4a8e50d4908fa3dd1382ebf27d4d"
+    },
+    {
+      "label": "error code high word and logger dispatch",
+      "kind": "code",
+      "start": "0xeb7b8",
+      "end_exclusive": "0xeb7c8",
+      "sha256": "385230a0f9bba0ecb2cb248809f1f0f5265d220c1cfe678a46ee3b47c13f43e1"
+    },
+    {
+      "label": "installed decoder notification branch",
+      "kind": "code",
+      "start": "0x9a2d8",
+      "end_exclusive": "0x9a320",
+      "sha256": "a6b1949f42aa74d1c24e93ac6a8151104ddf5df97f108836006cbf0cd8c489c4"
+    },
+    {
+      "label": "decoder reset branch already documented",
+      "kind": "code",
+      "start": "0x9a40c",
+      "end_exclusive": "0x9a478",
+      "sha256": "0a66c7de2d575b5d4af86f18db063d26091334801df3d4702020c3aed386316f"
+    },
+    {
+      "label": "decoder vtable constructor already documented",
+      "kind": "code",
+      "start": "0x9bd3c",
+      "end_exclusive": "0x9bd50",
+      "sha256": "be6f75a1e053d9d60fbe0c724a4349a1576d87809271ab8ba1a9d94166fb82ab"
+    },
+    {
+      "label": "rank to FourCC state table",
+      "kind": "data",
+      "start": "0x103f64",
+      "end_exclusive": "0x103f84",
+      "sha256": "49890bc7b0e2b6e1ea23b689057a7e457f83e9eb0dab44846603606256f49e8b"
+    },
+    {
+      "label": "decoder request and notification slots",
+      "kind": "data",
+      "start": "0x1348e0",
+      "end_exclusive": "0x134900",
+      "sha256": "84723fa68121e23dc339f8aa977a948cbc53c321b7b966b7465c3242e562362f"
+    },
+    {
+      "label": "fwsg mapping descriptors and footer header",
+      "kind": "data",
+      "start": "0x182340",
+      "end_exclusive": "0x1823e8",
+      "sha256": "c4ac477e26f09ca3a8fa1fc5ea6761e2b94f0373b89ba2b0bb70bbb8a318939c"
+    }
+  ],
+  "direct_branches": [
+    {
+      "at": "0x205c0",
+      "target": "0x1fdb0"
+    },
+    {
+      "at": "0x205ec",
+      "target": "0x1fc58"
+    },
+    {
+      "at": "0x20644",
+      "target": "0x1faf4"
+    },
+    {
+      "at": "0x206bc",
+      "target": "0x1f6d0"
+    },
+    {
+      "at": "0x206d0",
+      "target": "0x1f408"
+    },
+    {
+      "at": "0x206e0",
+      "target": "0x20938"
+    },
+    {
+      "at": "0x206e8",
+      "target": "0x1f3c8"
+    },
+    {
+      "at": "0x206f0",
+      "target": "0xf23a0"
+    },
+    {
+      "at": "0x2079c",
+      "target": "0x1faf4"
+    },
+    {
+      "at": "0x207ac",
+      "target": "0x20938"
+    },
+    {
+      "at": "0x207bc",
+      "target": "0x1fc58"
+    },
+    {
+      "at": "0x207d0",
+      "target": "0x208d8"
+    },
+    {
+      "at": "0x1fc80",
+      "target": "0x1fc28"
+    },
+    {
+      "at": "0x1fdd4",
+      "target": "0x1fc28"
+    },
+    {
+      "at": "0x1f6f8",
+      "target": "0x1f42c"
+    },
+    {
+      "at": "0x1f70c",
+      "target": "0x1f42c"
+    },
+    {
+      "at": "0x20a68",
+      "target": "0x1c2cc"
+    },
+    {
+      "at": "0x20a7c",
+      "target": "0xf04a4"
+    },
+    {
+      "at": "0x20a94",
+      "target": "0xef400"
+    },
+    {
+      "at": "0xef408",
+      "target": "0x1bf7c"
+    }
+  ],
+  "qwords": [
+    {
+      "at": "0x1348e0",
+      "value": "0x1020574"
+    },
+    {
+      "at": "0x1348f8",
+      "value": "0x109a2d8"
+    }
+  ]
+}
