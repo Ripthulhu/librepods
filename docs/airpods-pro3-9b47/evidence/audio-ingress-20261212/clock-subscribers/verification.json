@@ -1,0 +1,124 @@
+{
+  "rkof_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "result": "pass",
+  "code_regions": 84,
+  "data_regions": 25,
+  "bounded_bytes": 6260,
+  "literal_words": 47,
+  "direct_branches": 85,
+  "state_records": {
+    "clock": 9,
+    "sync": 148,
+    "bt": 20,
+    "stream": 41
+  },
+  "clock_code7_sync_event24_routes": [
+    {
+      "state": 45,
+      "declared_in": 45,
+      "action": 255,
+      "destination": 46
+    },
+    {
+      "state": 82,
+      "declared_in": 82,
+      "action": 255,
+      "destination": 83
+    },
+    {
+      "state": 105,
+      "declared_in": 105,
+      "action": 255,
+      "destination": 107
+    },
+    {
+      "state": 106,
+      "declared_in": 106,
+      "action": 255,
+      "destination": 108
+    },
+    {
+      "state": 113,
+      "declared_in": 113,
+      "action": 255,
+      "destination": 115
+    },
+    {
+      "state": 114,
+      "declared_in": 114,
+      "action": 255,
+      "destination": 116
+    },
+    {
+      "state": 131,
+      "declared_in": 131,
+      "action": 255,
+      "destination": 133
+    },
+    {
+      "state": 132,
+      "declared_in": 132,
+      "action": 255,
+      "destination": 134
+    }
+  ],
+  "clock_code6_sync_event30_routes": [
+    {
+      "state": 91,
+      "declared_in": 91,
+      "action": 255,
+      "destination": 89
+    }
+  ],
+  "selected_action_targets": [
+    {
+      "machine": "clock",
+      "action": 6,
+      "target": "0x113b0e"
+    },
+    {
+      "machine": "clock",
+      "action": 12,
+      "target": "0x113aea"
+    },
+    {
+      "machine": "clock",
+      "action": 19,
+      "target": "0x113ad6"
+    },
+    {
+      "machine": "sync",
+      "action": 43,
+      "target": "0x114920"
+    },
+    {
+      "machine": "sync",
+      "action": 55,
+      "target": "0x114882"
+    },
+    {
+      "machine": "sync",
+      "action": 50,
+      "target": "0x114c7a"
+    },
+    {
+      "machine": "bt",
+      "action": 7,
+      "target": "0x1136e0"
+    },
+    {
+      "machine": "bt",
+      "action": 26,
+      "target": "0x113810"
+    },
+    {
+      "machine": "stream",
+      "action": 39,
+      "target": "0x115f6c"
+    }
+  ],
+  "baseline_scripts": {
+    "replay_lifecycle.py": "71262318f94d308959321c45b183e15bcd4ed2b9007e00a3bb46cf10a3aadc6e",
+    "replay_routing.py": "1803c84d832acb4d9cb22179029c317a34159426907cd30bcbcef07b73ea49a4"
+  }
+}

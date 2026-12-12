@@ -1,0 +1,3541 @@
+9B47 bounded AVDTP ingress proof
+
+Image offsets are code/data file offsets; runtime addresses are labeled RAM.
+Private RKOF is not included. Code and data are rendered separately.
+RKOF bytes: 2546848; SHA-256: 576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd
+91 code regions; 114 data regions; 205 direct branches.
+The replay covers synthetic inputs/objects and explicitly declared asynchronous boundaries.
+
+CODE replayed_helper_019470 [0x19470,0x1948a) sha256=c505fbc6af422399f3d5f2685dc1e05edfac682b30c7c0452fc926d77d285695
+00019470 91b5       push       {r0, r4, r7, lr}
+00019472 02af       add        r7, sp, #8
+00019474 01f0ff01   and        r1, r1, #0xff
+00019478 042a       cmp        r2, #4
+0001947a 41ea0121   orr.w      r1, r1, r1, lsl #8
+0001947e 2dd3       blo        #0x194dc
+00019480 41ea0141   orr.w      r1, r1, r1, lsl #16
+00019484 10f0030f   tst.w      r0, #3
+00019488 1cbf       itt        ne
+
+CODE replayed_helper_019490 [0x19490,0x194dc) sha256=bd6a984f7dc91f1423dc45ee42e314995a1c7164b17dfc8c6f937edf4f67bf4d
+00019490 f8d1       bne        #0x19484
+00019492 0b46       mov        r3, r1
+00019494 0c46       mov        r4, r1
+00019496 403a       subs       r2, #0x40
+00019498 8c46       mov        ip, r1
+0001949a 11d3       blo        #0x194c0
+0001949c 2de96003   push.w     {r5, r6, r8, sb}
+000194a0 0d46       mov        r5, r1
+000194a2 0e46       mov        r6, r1
+000194a4 8846       mov        r8, r1
+000194a6 8946       mov        sb, r1
+000194a8 00bf       nop
+000194aa 00bf       nop
+000194ac 00bf       nop
+000194ae 00bf       nop
+000194b0 a0e87a13   stm.w      r0!, {r1, r3, r4, r5, r6, r8, sb, ip}
+000194b4 403a       subs       r2, #0x40
+000194b6 a0e87a13   stm.w      r0!, {r1, r3, r4, r5, r6, r8, sb, ip}
+000194ba f9d2       bhs        #0x194b0
+000194bc bde86003   pop.w      {r5, r6, r8, sb}
+000194c0 3032       adds       r2, #0x30
+000194c2 03d3       blo        #0x194cc
+000194c4 103a       subs       r2, #0x10
+000194c6 a0e81a10   stm.w      r0!, {r1, r3, r4, ip}
+000194ca fbd2       bhs        #0x194c4
+000194cc 0c32       adds       r2, #0xc
+000194ce 03d3       blo        #0x194d8
+000194d0 121f       subs       r2, r2, #4
+000194d2 40f8041b   str        r1, [r0], #4
+000194d6 fbd2       bhs        #0x194d0
+000194d8 8150       str        r1, [r0, r2]
+000194da 91bd       pop        {r0, r4, r7, pc}
+
+CODE endpoint_to_handle [0x4f0a8,0x4f0d4) sha256=fcf5b68bdde02b924a64bb07a8474c8faafbdd0d1933318f26ff912425fde405
+0004f0a8 b0b5       push       {r4, r5, r7, lr}
+0004f0aa 0a49       ldr        r1, [pc, #0x28] ; [0x4f0d4]=0x20114380
+0004f0ac 5824       movs       r4, #0x58
+0004f0ae 0a6e       ldr        r2, [r1, #0x60]
+0004f0b0 0021       movs       r1, #0
+0004f0b2 92f82930   ldrb.w     r3, [r2, #0x29]
+0004f0b6 9942       cmp        r1, r3
+0004f0b8 04bf       itt        eq
+0004f0ba 0020       moveq      r0, #0
+0004f0bc b0bd       popeq      {r4, r5, r7, pc}
+0004f0be 5568       ldr        r5, [r2, #4]
+0004f0c0 01fb0455   mla        r5, r1, r4, r5
+0004f0c4 8542       cmp        r5, r0
+0004f0c6 01d0       beq        #0x4f0cc
+0004f0c8 0131       adds       r1, #1
+0004f0ca f4e7       b          #0x4f0b6
+0004f0cc 0120       movs       r0, #1
+0004f0ce 50fa81f0   uxtab      r0, r0, r1
+0004f0d2 b0bd       pop        {r4, r5, r7, pc}
+
+CODE endpoint_to_SEP [0x4f240,0x4f25e) sha256=b0ad01498cd281addaf96a0f722162dfbb488859b9168ffad714ba0a1f19d891
+0004f240 58b1       cbz        r0, #0x4f25a
+0004f242 90f85400   ldrb.w     r0, [r0, #0x54]
+0004f246 ff28       cmp        r0, #0xff
+0004f248 07d0       beq        #0x4f25a
+0004f24a 0549       ldr        r1, [pc, #0x14] ; [0x4f260]=0x20114380
+0004f24c 00eb4000   add.w      r0, r0, r0, lsl #1
+0004f250 096e       ldr        r1, [r1, #0x60]
+0004f252 0968       ldr        r1, [r1]
+0004f254 01ebc000   add.w      r0, r1, r0, lsl #3
+0004f258 7047       bx         lr
+0004f25a 0020       movs       r0, #0
+0004f25c 7047       bx         lr
+
+CODE PSM19_initializer [0x4f610,0x4f630) sha256=57cde2d5f5af4a1a0f3de20db49505e8339e2143c946f3e8e586d39ba0e97ea9
+0004f610 074b       ldr        r3, [pc, #0x1c] ; [0x4f630]=0x20114380
+0004f612 1b6e       ldr        r3, [r3, #0x60]
+0004f614 1033       adds       r3, #0x10
+0004f616 0b60       str        r3, [r1]
+0004f618 0021       movs       r1, #0
+0004f61a 8160       str        r1, [r0, #8]
+0004f61c 0549       ldr        r1, [pc, #0x14] ; [0x4f634]=0x4f7cd
+0004f61e c160       str        r1, [r0, #0xc]
+0004f620 0549       ldr        r1, [pc, #0x14] ; [0x4f638]=0x4f645
+0004f622 4160       str        r1, [r0, #4]
+0004f624 0549       ldr        r1, [pc, #0x14] ; [0x4f63c]=0x4f0d9
+0004f626 0160       str        r1, [r0]
+0004f628 0548       ldr        r0, [pc, #0x14] ; [0x4f640]=0x2000b37c
+0004f62a 406c       ldr        r0, [r0, #0x44]
+0004f62c 1060       str        r0, [r2]
+0004f62e 7047       bx         lr
+
+CODE receive_packet_type_and_single_packet_tail [0x4f644,0x4f65c) sha256=da9fb0e9f0e05df95ffa8358bad2376892ae49a1b6c3b455f230753089149c95
+0004f644 f0b5       push       {r4, r5, r6, r7, lr}
+0004f646 03af       add        r7, sp, #0xc
+0004f648 2de9800f   push.w     {r7, r8, sb, sl, fp}
+0004f64c a2b1       cbz        r2, #0x4f678
+0004f64e 0d78       ldrb       r5, [r1]
+0004f650 9346       mov        fp, r2
+0004f652 0e46       mov        r6, r1
+0004f654 0446       mov        r4, r0
+0004f656 15f00c0a   ands       sl, r5, #0xc
+0004f65a 0fd0       beq        #0x4f67c
+
+CODE single_packet_parser_tail [0x4f67c,0x4f68e) sha256=1eebe72abe0b454eed59c28494ebb5a4d8fdd52035ec7806c3c32fe874cb8598
+0004f67c 2046       mov        r0, r4
+0004f67e 3146       mov        r1, r6
+0004f680 5a46       mov        r2, fp
+0004f682 bde8080f   pop.w      {r3, r8, sb, sl, fp}
+0004f686 bde8f040   pop.w      {r4, r5, r6, r7, lr}
+0004f68a 00f0d5b8   b.w        #0x4f838
+
+CODE header_reader_and_signal_switch [0x4f838,0x4f8d8) sha256=f95f2a84b308deacf2b00953414199f42fcc3e630157d586b34ee3be2107f116
+0004f838 f0b5       push       {r4, r5, r6, r7, lr}
+0004f83a 03af       add        r7, sp, #0xc
+0004f83c 2de9f00b   push.w     {r4, r5, r6, r7, r8, sb, fp}
+0004f840 8146       mov        sb, r0
+0004f842 0020       movs       r0, #0
+0004f844 002a       cmp        r2, #0
+0004f846 07f8250c   strb       r0, [r7, #-0x25]
+0004f84a 07f8260c   strb       r0, [r7, #-0x26]
+0004f84e 00f08e80   beq.w      #0x4f96e
+0004f852 0390       str        r0, [sp, #0xc]
+0004f854 0191       str        r1, [sp, #4]
+0004f856 adf80a20   strh.w     r2, [sp, #0xa]
+0004f85a adf80820   strh.w     r2, [sp, #8]
+0004f85e 8df80f00   strb.w     r0, [sp, #0xf]
+0004f862 01ad       add        r5, sp, #4
+0004f864 0121       movs       r1, #1
+0004f866 7ef1fafd   bl         #0x1ce45e
+0004f86a a7f12501   sub.w      r1, r7, #0x25
+0004f86e 7ff1aafc   bl         #0x1cf1c6
+0004f872 17f8256c   ldrb       r6, [r7, #-0x25]
+0004f876 9df80f40   ldrb.w     r4, [sp, #0xf]
+0004f87a a7f12601   sub.w      r1, r7, #0x26
+0004f87e 7ff1a2fc   bl         #0x1cf1c6
+0004f882 4ff0ff35   mov.w      r5, #-1
+0004f886 002c       cmp        r4, #0
+0004f888 08bf       it         eq
+0004f88a 3509       lsreq      r5, r6, #4
+0004f88c 9df80f00   ldrb.w     r0, [sp, #0xf]
+0004f890 78b1       cbz        r0, #0x4f8b2
+0004f892 3848       ldr        r0, [pc, #0xe0] ; [0x4f974]=0x503802f
+0004f894 ecf7befe   bl         #0x3c614
+0004f898 002c       cmp        r4, #0
+0004f89a 66d1       bne        #0x4f96a
+0004f89c 17f8262c   ldrb       r2, [r7, #-0x26]
+0004f8a0 3109       lsrs       r1, r6, #4
+0004f8a2 4846       mov        r0, sb
+0004f8a4 04b0       add        sp, #0x10
+0004f8a6 bde8000b   pop.w      {r8, sb, fp}
+0004f8aa bde8f040   pop.w      {r4, r5, r6, r7, lr}
+0004f8ae fef709bd   b.w        #0x4e2c4
+0004f8b2 16f00308   ands       r8, r6, #3
+0004f8b6 03d0       beq        #0x4f8c0
+0004f8b8 e9b2       uxtb       r1, r5
+0004f8ba 4846       mov        r0, sb
+0004f8bc fef710fb   bl         #0x4dee0
+0004f8c0 17f8266c   ldrb       r6, [r7, #-0x26]
+0004f8c4 2c48       ldr        r0, [pc, #0xb0] ; [0x4f978]=0x24038030
+0004f8c6 4a46       mov        r2, sb
+0004f8c8 81f1e1fc   bl         #0x1d128e
+0004f8cc 701e       subs       r0, r6, #1
+0004f8ce 0c28       cmp        r0, #0xc
+0004f8d0 0bd8       bhi        #0x4f8ea
+0004f8d2 3a4e       ldr        r6, [pc, #0xe8] ; [0x4f9bc]=0x50b59
+0004f8d4 dfe800f0   tbb        [pc, r0]
+
+CODE signal_dispatch_cases [0x4f8e6,0x4f974) sha256=bec76f778a18d3d72ab44709ecbdd6f9ff4c51d993ea34b3835a94a143fd895f
+0004f8e6 344e       ldr        r6, [pc, #0xd0] ; [0x4f9b8]=0x4f9c1
+0004f8e8 35e0       b          #0x4f956
+0004f8ea 3c2e       cmp        r6, #0x3c
+0004f8ec 10d0       beq        #0x4f910
+0004f8ee 3d2e       cmp        r6, #0x3d
+0004f8f0 18d0       beq        #0x4f924
+0004f8f2 fe2e       cmp        r6, #0xfe
+0004f8f4 10d0       beq        #0x4f918
+0004f8f6 ff2e       cmp        r6, #0xff
+0004f8f8 18d1       bne        #0x4f92c
+0004f8fa b8f1000f   cmp.w      r8, #0
+0004f8fe 34d1       bne        #0x4f96a
+0004f900 1e48       ldr        r0, [pc, #0x78] ; [0x4f97c]=0x15038031
+0004f902 ff21       movs       r1, #0xff
+0004f904 ecf786fe   bl         #0x3c614
+0004f908 e9b2       uxtb       r1, r5
+0004f90a 4846       mov        r0, sb
+0004f90c ff22       movs       r2, #0xff
+0004f90e c9e7       b          #0x4f8a4
+0004f910 284e       ldr        r6, [pc, #0xa0] ; [0x4f9b4]=0x50af1
+0004f912 20e0       b          #0x4f956
+0004f914 254e       ldr        r6, [pc, #0x94] ; [0x4f9ac]=0x50959
+0004f916 1ee0       b          #0x4f956
+0004f918 204e       ldr        r6, [pc, #0x80] ; [0x4f99c]=0x50649
+0004f91a 1ce0       b          #0x4f956
+0004f91c 1a4e       ldr        r6, [pc, #0x68] ; [0x4f988]=0x4fd59
+0004f91e 1ae0       b          #0x4f956
+0004f920 214e       ldr        r6, [pc, #0x84] ; [0x4f9a8]=0x508c5
+0004f922 18e0       b          #0x4f956
+0004f924 224e       ldr        r6, [pc, #0x88] ; [0x4f9b0]=0x50a49
+0004f926 16e0       b          #0x4f956
+0004f928 1d4e       ldr        r6, [pc, #0x74] ; [0x4f9a0]=0x50699
+0004f92a 14e0       b          #0x4f956
+0004f92c 1348       ldr        r0, [pc, #0x4c] ; [0x4f97c]=0x15038031
+0004f92e 3146       mov        r1, r6
+0004f930 7df1d3ff   bl         #0x1cd8da
+0004f934 e9b2       uxtb       r1, r5
+0004f936 4846       mov        r0, sb
+0004f938 3246       mov        r2, r6
+0004f93a b3e7       b          #0x4f8a4
+0004f93c 104e       ldr        r6, [pc, #0x40] ; [0x4f980]=0x4faad
+0004f93e 0ae0       b          #0x4f956
+0004f940 104e       ldr        r6, [pc, #0x40] ; [0x4f984]=0x4fc7d
+0004f942 08e0       b          #0x4f956
+0004f944 134e       ldr        r6, [pc, #0x4c] ; [0x4f994]=0x50351
+0004f946 06e0       b          #0x4f956
+0004f948 104e       ldr        r6, [pc, #0x40] ; [0x4f98c]=0x5006d
+0004f94a 04e0       b          #0x4f956
+0004f94c 104e       ldr        r6, [pc, #0x40] ; [0x4f990]=0x501b5
+0004f94e 02e0       b          #0x4f956
+0004f950 144e       ldr        r6, [pc, #0x50] ; [0x4f9a4]=0x507b5
+0004f952 00e0       b          #0x4f956
+0004f954 104e       ldr        r6, [pc, #0x40] ; [0x4f998]=0x50489
+0004f956 eab2       uxtb       r2, r5
+0004f958 01a9       add        r1, sp, #4
+0004f95a 4846       mov        r0, sb
+0004f95c 4346       mov        r3, r8
+0004f95e b047       blx        r6
+0004f960 18b1       cbz        r0, #0x4f96a
+0004f962 0146       mov        r1, r0
+0004f964 0548       ldr        r0, [pc, #0x14] ; [0x4f97c]=0x15038031
+0004f966 7df148fd   bl         #0x1cd3fa
+0004f96a 7ef1fbba   b.w        #0x1cdf64
+0004f96e ecf7b1f9   bl         #0x3bcd4
+0004f972 00bf       nop
+
+CODE Start_signal_handler [0x501b4,0x5034c) sha256=96acfd6f475b3b5011f36fe8da9a1a8a0ebe644a7735d7045b195c65cb95f321
+000501b4 f0b5       push       {r4, r5, r6, r7, lr}
+000501b6 03af       add        r7, sp, #0xc
+000501b8 2de9000f   push.w     {r8, sb, sl, fp}
+000501bc a7b0       sub        sp, #0x9c
+000501be 0df11c0b   add.w      fp, sp, #0x1c
+000501c2 7bf1c3ff   bl         #0x1cc14c
+000501c6 07f89d9c   strb       sb, [r7, #-0x9d]
+000501ca 07f89e9c   strb       sb, [r7, #-0x9e]
+000501ce 35b3       cbz        r5, #0x5021e
+000501d0 032d       cmp        r5, #3
+000501d2 0ed0       beq        #0x501f2
+000501d4 022d       cmp        r5, #2
+000501d6 40f0b480   bne.w      #0x50342
+000501da 07aa       add        r2, sp, #0x1c
+000501dc 7af1cefc   bl         #0x1cab7c
+000501e0 17f89d4c   ldrb       r4, [r7, #-0x9d]
+000501e4 a4b3       cbz        r4, #0x50250
+000501e6 07a8       add        r0, sp, #0x1c
+000501e8 2146       mov        r1, r4
+000501ea 0422       movs       r2, #4
+000501ec 00f05aff   bl         #0x510a4
+000501f0 30e0       b          #0x50254
+000501f2 07aa       add        r2, sp, #0x1c
+000501f4 7af1c2fc   bl         #0x1cab7c
+000501f8 17f89d4c   ldrb       r4, [r7, #-0x9d]
+000501fc c4b1       cbz        r4, #0x50230
+000501fe a7f11d01   sub.w      r1, r7, #0x1d
+00050202 7df1e7fd   bl         #0x1cddd4
+00050206 17f81d5c   ldrb       r5, [r7, #-0x1d]
+0005020a a7f19e01   sub.w      r1, r7, #0x9e
+0005020e 7df1e1fd   bl         #0x1cddd4
+00050212 f17a       ldrb       r1, [r6, #0xb]
+00050214 a808       lsrs       r0, r5, #2
+00050216 41b3       cbz        r1, #0x5026a
+00050218 4ff01109   mov.w      sb, #0x11
+0005021c 2ce0       b          #0x50278
+0005021e f07a       ldrb       r0, [r6, #0xb]
+00050220 50b1       cbz        r0, #0x50238
+00050222 1ef0cbfa   bl         #0x6e7bc
+00050226 4ff01809   mov.w      sb, #0x18
+0005022a 0026       movs       r6, #0
+0005022c 0022       movs       r2, #0
+0005022e 6ce0       b          #0x5030a
+00050230 4ff00109   mov.w      sb, #1
+00050234 0020       movs       r0, #0
+00050236 1fe0       b          #0x50278
+00050238 3089       ldrh       r0, [r6, #8]
+0005023a f188       ldrh       r1, [r6, #6]
+0005023c 0a1a       subs       r2, r1, r0
+0005023e 1346       mov        r3, r2
+00050240 d2b2       uxtb       r2, r2
+00050242 3e2a       cmp        r2, #0x3e
+00050244 27d9       bls        #0x50296
+00050246 0022       movs       r2, #0
+00050248 4ff08109   mov.w      sb, #0x81
+0005024c 1e46       mov        r6, r3
+0005024e 5ce0       b          #0x5030a
+00050250 4ff00109   mov.w      sb, #1
+00050254 3d48       ldr        r0, [pc, #0xf4] ; [0x5034c]=0x20114380
+00050256 2246       mov        r2, r4
+00050258 0023       movs       r3, #0
+0005025a 006e       ldr        r0, [r0, #0x60]
+0005025c c068       ldr        r0, [r0, #0xc]
+0005025e 456b       ldr        r5, [r0, #0x34]
+00050260 cdf80090   str.w      sb, [sp]
+00050264 07a9       add        r1, sp, #0x1c
+00050266 4046       mov        r0, r8
+00050268 13e0       b          #0x50292
+0005026a 17f89e9c   ldrb       sb, [r7, #-0x9e]
+0005026e b9f1000f   cmp.w      sb, #0
+00050272 08bf       it         eq
+00050274 4ff01809   moveq.w    sb, #0x18
+00050278 3449       ldr        r1, [pc, #0xd0] ; [0x5034c]=0x20114380
+0005027a 096e       ldr        r1, [r1, #0x60]
+0005027c c968       ldr        r1, [r1, #0xc]
+0005027e 4d6b       ldr        r5, [r1, #0x34]
+00050280 5146       mov        r1, sl
+00050282 00f025ff   bl         #0x510d0
+00050286 0346       mov        r3, r0
+00050288 cdf80090   str.w      sb, [sp]
+0005028c 07a9       add        r1, sp, #0x1c
+0005028e 4046       mov        r0, r8
+00050290 2246       mov        r2, r4
+00050292 a847       blx        r5
+00050294 55e0       b          #0x50342
+00050296 c0b2       uxtb       r0, r0
+00050298 c9b2       uxtb       r1, r1
+0005029a 8142       cmp        r1, r0
+0005029c c3d0       beq        #0x50226
+0005029e cdf80880   str.w      r8, [sp, #8]
+000502a2 4ff00008   mov.w      r8, #0
+000502a6 0020       movs       r0, #0
+000502a8 0490       str        r0, [sp, #0x10]
+000502aa d8b2       uxtb       r0, r3
+000502ac 0393       str        r3, [sp, #0xc]
+000502ae 0590       str        r0, [sp, #0x14]
+000502b0 0598       ldr        r0, [sp, #0x14]
+000502b2 8045       cmp        r8, r0
+000502b4 20d2       bhs        #0x502f8
+000502b6 3046       mov        r0, r6
+000502b8 7cf126fe   bl         #0x1ccf08
+000502bc 81f117fb   bl         #0x1d18ee
+000502c0 1dd1       bne        #0x502fe
+000502c2 2846       mov        r0, r5
+000502c4 5146       mov        r1, sl
+000502c6 00f047fd   bl         #0x50d58
+000502ca 0446       mov        r4, r0
+000502cc fef7ecfe   bl         #0x4f0a8
+000502d0 2bf81800   strh.w     r0, [fp, r8, lsl #1]
+000502d4 34b1       cbz        r4, #0x502e4
+000502d6 94f85200   ldrb.w     r0, [r4, #0x52]
+000502da 0328       cmp        r0, #3
+000502dc 05d1       bne        #0x502ea
+000502de 08f10108   add.w      r8, r8, #1
+000502e2 e5e7       b          #0x502b0
+000502e4 4ff01209   mov.w      sb, #0x12
+000502e8 01e0       b          #0x502ee
+000502ea 4ff03109   mov.w      sb, #0x31
+000502ee 08f10108   add.w      r8, r8, #1
+000502f2 0495       str        r5, [sp, #0x10]
+000502f4 4346       mov        r3, r8
+000502f6 d8e7       b          #0x502aa
+000502f8 dde90286   ldrd       r8, r6, [sp, #8]
+000502fc 04e0       b          #0x50308
+000502fe 4646       mov        r6, r8
+00050300 ddf80880   ldr.w      r8, [sp, #8]
+00050304 4ff01109   mov.w      sb, #0x11
+00050308 049a       ldr        r2, [sp, #0x10]
+0005030a 104c       ldr        r4, [pc, #0x40] ; [0x5034c]=0x20114380
+0005030c 206e       ldr        r0, [r4, #0x60]
+0005030e c16a       ldr        r1, [r0, #0x2c]
+00050310 11b9       cbnz       r1, #0x50318
+00050312 5fea0961   lsls.w     r1, sb, #0x18
+00050316 0cd0       beq        #0x50332
+00050318 5ffa89f5   uxtb.w     r5, sb
+0005031c d0b2       uxtb       r0, r2
+0005031e f3b2       uxtb       r3, r6
+00050320 4146       mov        r1, r8
+00050322 0090       str        r0, [sp]
+00050324 0195       str        r5, [sp, #4]
+00050326 07aa       add        r2, sp, #0x1c
+00050328 5046       mov        r0, sl
+0005032a 00f019ff   bl         #0x51160
+0005032e 45b9       cbnz       r5, #0x50342
+00050330 206e       ldr        r0, [r4, #0x60]
+00050332 c068       ldr        r0, [r0, #0xc]
+00050334 f2b2       uxtb       r2, r6
+00050336 036b       ldr        r3, [r0, #0x30]
+00050338 07a9       add        r1, sp, #0x1c
+0005033a 4046       mov        r0, r8
+0005033c 9847       blx        r3
+0005033e 4ff00009   mov.w      sb, #0
+00050342 5ffa89f0   uxtb.w     r0, sb
+00050346 27b0       add        sp, #0x9c
+00050348 7cf18cba   b.w        #0x1cc864
+
+CODE Close_signal_handler [0x50350,0x50480) sha256=e8721ea9fb7219608c92d8c1727216863b073024e17508ddcc669ac7c4324360
+00050350 f0b5       push       {r4, r5, r6, r7, lr}
+00050352 03af       add        r7, sp, #0xc
+00050354 2de9c007   push.w     {r6, r7, r8, sb, sl}
+00050358 0025       movs       r5, #0
+0005035a 9146       mov        sb, r2
+0005035c 0c46       mov        r4, r1
+0005035e 0646       mov        r6, r0
+00050360 07f8195c   strb       r5, [r7, #-0x19]
+00050364 6bb3       cbz        r3, #0x503c2
+00050366 032b       cmp        r3, #3
+00050368 1dd0       beq        #0x503a6
+0005036a 022b       cmp        r3, #2
+0005036c 75d1       bne        #0x5045a
+0005036e 4846       mov        r0, sb
+00050370 7ff1abf8   bl         #0x1cf4ca
+00050374 0646       mov        r6, r0
+00050376 0028       cmp        r0, #0
+00050378 4bd0       beq        #0x50412
+0005037a 3046       mov        r0, r6
+0005037c 81f108ff   bl         #0x1d2190
+00050380 62d0       beq        #0x50448
+00050382 0446       mov        r4, r0
+00050384 0520       movs       r0, #5
+00050386 84f85200   strb.w     r0, [r4, #0x52]
+0005038a 80f18dfa   bl         #0x1d08a8
+0005038e 0028       cmp        r0, #0
+00050390 65d0       beq        #0x5045e
+00050392 3b48       ldr        r0, [pc, #0xec] ; [0x50480]=0x5038025
+00050394 ecf73ef9   bl         #0x3c614
+00050398 0020       movs       r0, #0
+0005039a a4f84c00   strh.w     r0, [r4, #0x4c]
+0005039e 83f16dfe   bl         #0x1d407c
+000503a2 3125       movs       r5, #0x31
+000503a4 51e0       b          #0x5044a
+000503a6 4846       mov        r0, sb
+000503a8 7ff18ff8   bl         #0x1cf4ca
+000503ac 0646       mov        r6, r0
+000503ae 80b3       cbz        r0, #0x50412
+000503b0 a7f11901   sub.w      r1, r7, #0x19
+000503b4 7df1fff9   bl         #0x1cd7b6
+000503b8 e07a       ldrb       r0, [r4, #0xb]
+000503ba 0028       cmp        r0, #0
+000503bc 3ed0       beq        #0x5043c
+000503be 1125       movs       r5, #0x11
+000503c0 43e0       b          #0x5044a
+000503c2 a7f11a01   sub.w      r1, r7, #0x1a
+000503c6 2046       mov        r0, r4
+000503c8 07f81a5c   strb       r5, [r7, #-0x1a]
+000503cc 1ef06dfa   bl         #0x6e8aa
+000503d0 e07a       ldrb       r0, [r4, #0xb]
+000503d2 00b3       cbz        r0, #0x50416
+000503d4 4ff0000a   mov.w      sl, #0
+000503d8 1125       movs       r5, #0x11
+000503da 4ff00008   mov.w      r8, #0
+000503de 294c       ldr        r4, [pc, #0xa4] ; [0x50484]=0x20114380
+000503e0 206e       ldr        r0, [r4, #0x60]
+000503e2 c16a       ldr        r1, [r0, #0x2c]
+000503e4 11b9       cbnz       r1, #0x503ec
+000503e6 baf1000f   cmp.w      sl, #0
+000503ea 09d1       bne        #0x50400
+000503ec 3046       mov        r0, r6
+000503ee 0821       movs       r1, #8
+000503f0 4a46       mov        r2, sb
+000503f2 2b46       mov        r3, r5
+000503f4 fdf72cff   bl         #0x4e250
+000503f8 baf1000f   cmp.w      sl, #0
+000503fc 2dd0       beq        #0x5045a
+000503fe 206e       ldr        r0, [r4, #0x60]
+00050400 c068       ldr        r0, [r0, #0xc]
+00050402 846a       ldr        r4, [r0, #0x28]
+00050404 4046       mov        r0, r8
+00050406 fef74ffe   bl         #0x4f0a8
+0005040a 0146       mov        r1, r0
+0005040c 4846       mov        r0, sb
+0005040e a047       blx        r4
+00050410 23e0       b          #0x5045a
+00050412 0125       movs       r5, #1
+00050414 19e0       b          #0x5044a
+00050416 17f81a0c   ldrb       r0, [r7, #-0x1a]
+0005041a 3146       mov        r1, r6
+0005041c 7ff124fd   bl         #0x1cfe68
+00050420 00b3       cbz        r0, #0x50464
+00050422 8046       mov        r8, r0
+00050424 90f85200   ldrb.w     r0, [r0, #0x52]
+00050428 0338       subs       r0, #3
+0005042a 0128       cmp        r0, #1
+0005042c 1ed8       bhi        #0x5046c
+0005042e b8f84c00   ldrh.w     r0, [r8, #0x4c]
+00050432 f8b1       cbz        r0, #0x50474
+00050434 0520       movs       r0, #5
+00050436 88f85200   strb.w     r0, [r8, #0x52]
+0005043a 1ee0       b          #0x5047a
+0005043c 17f8195c   ldrb       r5, [r7, #-0x19]
+00050440 002d       cmp        r5, #0
+00050442 08bf       it         eq
+00050444 1825       moveq      r5, #0x18
+00050446 00e0       b          #0x5044a
+00050448 1225       movs       r5, #0x12
+0005044a 0e48       ldr        r0, [pc, #0x38] ; [0x50484]=0x20114380
+0005044c 3146       mov        r1, r6
+0005044e 2a46       mov        r2, r5
+00050450 006e       ldr        r0, [r0, #0x60]
+00050452 c068       ldr        r0, [r0, #0xc]
+00050454 c36a       ldr        r3, [r0, #0x2c]
+00050456 4846       mov        r0, sb
+00050458 9847       blx        r3
+0005045a 7af183be   b.w        #0x1cb164
+0005045e 84f85190   strb.w     sb, [r4, #0x51]
+00050462 fae7       b          #0x5045a
+00050464 4ff0000a   mov.w      sl, #0
+00050468 1225       movs       r5, #0x12
+0005046a b6e7       b          #0x503da
+0005046c 3125       movs       r5, #0x31
+0005046e 4ff0000a   mov.w      sl, #0
+00050472 b4e7       b          #0x503de
+00050474 4046       mov        r0, r8
+00050476 fef78ffe   bl         #0x4f198
+0005047a 4ff0010a   mov.w      sl, #1
+0005047e aee7       b          #0x503de
+
+CODE Suspend_signal_handler [0x50488,0x50642) sha256=580bfeb918f3f340efa4184bd4aa152d6a886cf531c7045c1aff54eb86373c56
+00050488 f0b5       push       {r4, r5, r6, r7, lr}
+0005048a 03af       add        r7, sp, #0xc
+0005048c 2de9000f   push.w     {r8, sb, sl, fp}
+00050490 a9b0       sub        sp, #0xa4
+00050492 0df1240b   add.w      fp, sp, #0x24
+00050496 7bf159fe   bl         #0x1cc14c
+0005049a 07f89d9c   strb       sb, [r7, #-0x9d]
+0005049e 07f89e9c   strb       sb, [r7, #-0x9e]
+000504a2 3db3       cbz        r5, #0x504f4
+000504a4 032d       cmp        r5, #3
+000504a6 0ed0       beq        #0x504c6
+000504a8 022d       cmp        r5, #2
+000504aa 40f0c580   bne.w      #0x50638
+000504ae 09aa       add        r2, sp, #0x24
+000504b0 7af164fb   bl         #0x1cab7c
+000504b4 17f89d4c   ldrb       r4, [r7, #-0x9d]
+000504b8 e4b3       cbz        r4, #0x50534
+000504ba 09a8       add        r0, sp, #0x24
+000504bc 2146       mov        r1, r4
+000504be 0322       movs       r2, #3
+000504c0 00f0f0fd   bl         #0x510a4
+000504c4 38e0       b          #0x50538
+000504c6 09aa       add        r2, sp, #0x24
+000504c8 7af158fb   bl         #0x1cab7c
+000504cc 17f89d4c   ldrb       r4, [r7, #-0x9d]
+000504d0 b4b1       cbz        r4, #0x50500
+000504d2 a7f11d01   sub.w      r1, r7, #0x1d
+000504d6 7df17dfc   bl         #0x1cddd4
+000504da 17f81d5c   ldrb       r5, [r7, #-0x1d]
+000504de a7f19e01   sub.w      r1, r7, #0x9e
+000504e2 7df177fc   bl         #0x1cddd4
+000504e6 f17a       ldrb       r1, [r6, #0xb]
+000504e8 a808       lsrs       r0, r5, #2
+000504ea 0029       cmp        r1, #0
+000504ec 61d0       beq        #0x505b2
+000504ee 4ff01109   mov.w      sb, #0x11
+000504f2 65e0       b          #0x505c0
+000504f4 f07a       ldrb       r0, [r6, #0xb]
+000504f6 38b1       cbz        r0, #0x50508
+000504f8 1ef060f9   bl         #0x6e7bc
+000504fc 0021       movs       r1, #0
+000504fe 06e0       b          #0x5050e
+00050500 4ff00109   mov.w      sb, #1
+00050504 0020       movs       r0, #0
+00050506 5be0       b          #0x505c0
+00050508 b079       ldrb       r0, [r6, #6]
+0005050a 317a       ldrb       r1, [r6, #8]
+0005050c 411a       subs       r1, r0, r1
+0005050e 4d48       ldr        r0, [pc, #0x134] ; [0x50644]=0x20114380
+00050510 0590       str        r0, [sp, #0x14]
+00050512 006e       ldr        r0, [r0, #0x60]
+00050514 c068       ldr        r0, [r0, #0xc]
+00050516 806b       ldr        r0, [r0, #0x38]
+00050518 38b1       cbz        r0, #0x5052a
+0005051a c8b2       uxtb       r0, r1
+0005051c 3e28       cmp        r0, #0x3e
+0005051e 18d9       bls        #0x50552
+00050520 0691       str        r1, [sp, #0x18]
+00050522 0022       movs       r2, #0
+00050524 4ff08109   mov.w      sb, #0x81
+00050528 68e0       b          #0x505fc
+0005052a 0022       movs       r2, #0
+0005052c 4ff01909   mov.w      sb, #0x19
+00050530 0691       str        r1, [sp, #0x18]
+00050532 63e0       b          #0x505fc
+00050534 4ff00109   mov.w      sb, #1
+00050538 4248       ldr        r0, [pc, #0x108] ; [0x50644]=0x20114380
+0005053a 006e       ldr        r0, [r0, #0x60]
+0005053c c068       ldr        r0, [r0, #0xc]
+0005053e c56b       ldr        r5, [r0, #0x3c]
+00050540 002d       cmp        r5, #0
+00050542 79d0       beq        #0x50638
+00050544 cdf80090   str.w      sb, [sp]
+00050548 09a9       add        r1, sp, #0x24
+0005054a 4046       mov        r0, r8
+0005054c 2246       mov        r2, r4
+0005054e 0023       movs       r3, #0
+00050550 44e0       b          #0x505dc
+00050552 0806       lsls       r0, r1, #0x18
+00050554 44d0       beq        #0x505e0
+00050556 cdf80c80   str.w      r8, [sp, #0xc]
+0005055a 4ff00008   mov.w      r8, #0
+0005055e 0020       movs       r0, #0
+00050560 cdf81ca0   str.w      sl, [sp, #0x1c]
+00050564 0490       str        r0, [sp, #0x10]
+00050566 5ffa81fa   uxtb.w     sl, r1
+0005056a 0691       str        r1, [sp, #0x18]
+0005056c d045       cmp        r8, sl
+0005056e 41d2       bhs        #0x505f4
+00050570 3046       mov        r0, r6
+00050572 7cf1c9fc   bl         #0x1ccf08
+00050576 81f1baf9   bl         #0x1d18ee
+0005057a 37d1       bne        #0x505ec
+0005057c 0799       ldr        r1, [sp, #0x1c]
+0005057e 2846       mov        r0, r5
+00050580 00f0eafb   bl         #0x50d58
+00050584 0446       mov        r4, r0
+00050586 fef78ffd   bl         #0x4f0a8
+0005058a 2bf81800   strh.w     r0, [fp, r8, lsl #1]
+0005058e 34b1       cbz        r4, #0x5059e
+00050590 94f85200   ldrb.w     r0, [r4, #0x52]
+00050594 0428       cmp        r0, #4
+00050596 05d1       bne        #0x505a4
+00050598 08f10108   add.w      r8, r8, #1
+0005059c e6e7       b          #0x5056c
+0005059e 4ff01209   mov.w      sb, #0x12
+000505a2 01e0       b          #0x505a8
+000505a4 4ff03109   mov.w      sb, #0x31
+000505a8 08f10108   add.w      r8, r8, #1
+000505ac 0495       str        r5, [sp, #0x10]
+000505ae 4146       mov        r1, r8
+000505b0 d9e7       b          #0x50566
+000505b2 17f89e9c   ldrb       sb, [r7, #-0x9e]
+000505b6 b9f1000f   cmp.w      sb, #0
+000505ba 08bf       it         eq
+000505bc 4ff01809   moveq.w    sb, #0x18
+000505c0 2049       ldr        r1, [pc, #0x80] ; [0x50644]=0x20114380
+000505c2 096e       ldr        r1, [r1, #0x60]
+000505c4 c968       ldr        r1, [r1, #0xc]
+000505c6 cd6b       ldr        r5, [r1, #0x3c]
+000505c8 b5b3       cbz        r5, #0x50638
+000505ca 5146       mov        r1, sl
+000505cc 00f080fd   bl         #0x510d0
+000505d0 0346       mov        r3, r0
+000505d2 cdf80090   str.w      sb, [sp]
+000505d6 09a9       add        r1, sp, #0x24
+000505d8 4046       mov        r0, r8
+000505da 2246       mov        r2, r4
+000505dc a847       blx        r5
+000505de 2be0       b          #0x50638
+000505e0 0020       movs       r0, #0
+000505e2 4ff01809   mov.w      sb, #0x18
+000505e6 0022       movs       r2, #0
+000505e8 0690       str        r0, [sp, #0x18]
+000505ea 07e0       b          #0x505fc
+000505ec 4ff01109   mov.w      sb, #0x11
+000505f0 cdf81880   str.w      r8, [sp, #0x18]
+000505f4 ddf81ca0   ldr.w      sl, [sp, #0x1c]
+000505f8 dde90382   ldrd       r8, r2, [sp, #0xc]
+000505fc 059d       ldr        r5, [sp, #0x14]
+000505fe 286e       ldr        r0, [r5, #0x60]
+00050600 c16a       ldr        r1, [r0, #0x2c]
+00050602 11b9       cbnz       r1, #0x5060a
+00050604 5fea0961   lsls.w     r1, sb, #0x18
+00050608 0dd0       beq        #0x50626
+0005060a d0b2       uxtb       r0, r2
+0005060c 5ffa89f4   uxtb.w     r4, sb
+00050610 4146       mov        r1, r8
+00050612 0090       str        r0, [sp]
+00050614 0698       ldr        r0, [sp, #0x18]
+00050616 0194       str        r4, [sp, #4]
+00050618 09aa       add        r2, sp, #0x24
+0005061a c3b2       uxtb       r3, r0
+0005061c 5046       mov        r0, sl
+0005061e 00f087fd   bl         #0x51130
+00050622 4cb9       cbnz       r4, #0x50638
+00050624 286e       ldr        r0, [r5, #0x60]
+00050626 c068       ldr        r0, [r0, #0xc]
+00050628 836b       ldr        r3, [r0, #0x38]
+0005062a 0698       ldr        r0, [sp, #0x18]
+0005062c 09a9       add        r1, sp, #0x24
+0005062e c2b2       uxtb       r2, r0
+00050630 4046       mov        r0, r8
+00050632 9847       blx        r3
+00050634 4ff00009   mov.w      sb, #0
+00050638 5ffa89f0   uxtb.w     r0, sb
+0005063c 29b0       add        sp, #0xa4
+0005063e 7cf111b9   b.w        #0x1cc864
+
+CODE Abort_signal_handler [0x50698,0x507aa) sha256=4817f56daf49bd334dfcbe47e3bd3b8ab9870ae37ed8d08a565ece1986a05976
+00050698 f0b5       push       {r4, r5, r6, r7, lr}
+0005069a 03af       add        r7, sp, #0xc
+0005069c 4df8048d   str        r8, [sp, #-0x4]!
+000506a0 82b0       sub        sp, #8
+000506a2 7ff191fb   bl         #0x1cfdc8
+000506a6 07f8115c   strb       r5, [r7, #-0x11]
+000506aa 2cd0       beq        #0x50706
+000506ac 022b       cmp        r3, #2
+000506ae 0ed0       beq        #0x506ce
+000506b0 032b       cmp        r3, #3
+000506b2 4ad1       bne        #0x5074a
+000506b4 a7f11101   sub.w      r1, r7, #0x11
+000506b8 7df17df8   bl         #0x1cd7b6
+000506bc e07a       ldrb       r0, [r4, #0xb]
+000506be 18b9       cbnz       r0, #0x506c8
+000506c0 17f8110c   ldrb       r0, [r7, #-0x11]
+000506c4 ff28       cmp        r0, #0xff
+000506c6 02d0       beq        #0x506ce
+000506c8 3848       ldr        r0, [pc, #0xe0] ; [0x507ac]=0x5038026
+000506ca ebf7a3ff   bl         #0x3c614
+000506ce 7cf1fefc   bl         #0x1cd0ce
+000506d2 0646       mov        r6, r0
+000506d4 58b3       cbz        r0, #0x5072e
+000506d6 3046       mov        r0, r6
+000506d8 81f15afd   bl         #0x1d2190
+000506dc 29d0       beq        #0x50732
+000506de 0446       mov        r4, r0
+000506e0 0620       movs       r0, #6
+000506e2 84f85200   strb.w     r0, [r4, #0x52]
+000506e6 80f1dff8   bl         #0x1d08a8
+000506ea 0028       cmp        r0, #0
+000506ec 56d0       beq        #0x5079c
+000506ee b4f84c00   ldrh.w     r0, [r4, #0x4c]
+000506f2 28b1       cbz        r0, #0x50700
+000506f4 2d48       ldr        r0, [pc, #0xb4] ; [0x507ac]=0x5038026
+000506f6 7df147fa   bl         #0x1cdb88
+000506fa 0020       movs       r0, #0
+000506fc a4f84c00   strh.w     r0, [r4, #0x4c]
+00050700 83f1bcfc   bl         #0x1d407c
+00050704 19e0       b          #0x5073a
+00050706 07f8125c   strb       r5, [r7, #-0x12]
+0005070a 294d       ldr        r5, [pc, #0xa4] ; [0x507b0]=0x20114380
+0005070c 286e       ldr        r0, [r5, #0x60]
+0005070e c06a       ldr        r0, [r0, #0x2c]
+00050710 28b1       cbz        r0, #0x5071e
+00050712 3046       mov        r0, r6
+00050714 0a21       movs       r1, #0xa
+00050716 4246       mov        r2, r8
+00050718 0023       movs       r3, #0
+0005071a fdf799fd   bl         #0x4e250
+0005071e a7f11201   sub.w      r1, r7, #0x12
+00050722 7df148f8   bl         #0x1cd7b6
+00050726 e07a       ldrb       r0, [r4, #0xb]
+00050728 88b1       cbz        r0, #0x5074e
+0005072a 1125       movs       r5, #0x11
+0005072c 0de0       b          #0x5074a
+0005072e 0125       movs       r5, #1
+00050730 00e0       b          #0x50734
+00050732 1225       movs       r5, #0x12
+00050734 1d48       ldr        r0, [pc, #0x74] ; [0x507ac]=0x5038026
+00050736 7ef12bfc   bl         #0x1cef90
+0005073a 1d48       ldr        r0, [pc, #0x74] ; [0x507b0]=0x20114380
+0005073c 006e       ldr        r0, [r0, #0x60]
+0005073e c068       ldr        r0, [r0, #0xc]
+00050740 836d       ldr        r3, [r0, #0x58]
+00050742 4046       mov        r0, r8
+00050744 3146       mov        r1, r6
+00050746 0022       movs       r2, #0
+00050748 9847       blx        r3
+0005074a 78f17bbf   b.w        #0x1c9644
+0005074e 17f8120c   ldrb       r0, [r7, #-0x12]
+00050752 3146       mov        r1, r6
+00050754 7ff188fb   bl         #0x1cfe68
+00050758 28b3       cbz        r0, #0x507a6
+0005075a 0446       mov        r4, r0
+0005075c 0620       movs       r0, #6
+0005075e 84f85200   strb.w     r0, [r4, #0x52]
+00050762 83f1befc   bl         #0x1d40e2
+00050766 0646       mov        r6, r0
+00050768 286e       ldr        r0, [r5, #0x60]
+0005076a 3146       mov        r1, r6
+0005076c c068       ldr        r0, [r0, #0xc]
+0005076e 426d       ldr        r2, [r0, #0x54]
+00050770 4046       mov        r0, r8
+00050772 9047       blx        r2
+00050774 286e       ldr        r0, [r5, #0x60]
+00050776 c06a       ldr        r0, [r0, #0x2c]
+00050778 98b1       cbz        r0, #0x507a2
+0005077a 80f195f8   bl         #0x1d08a8
+0005077e 80b1       cbz        r0, #0x507a2
+00050780 b4f84c00   ldrh.w     r0, [r4, #0x4c]
+00050784 28b1       cbz        r0, #0x50792
+00050786 0948       ldr        r0, [pc, #0x24] ; [0x507ac]=0x5038026
+00050788 7df13cfe   bl         #0x1ce404
+0005078c 0020       movs       r0, #0
+0005078e a4f84c00   strh.w     r0, [r4, #0x4c]
+00050792 83f173fc   bl         #0x1d407c
+00050796 286e       ldr        r0, [r5, #0x60]
+00050798 0025       movs       r5, #0
+0005079a d0e7       b          #0x5073e
+0005079c 84f85180   strb.w     r8, [r4, #0x51]
+000507a0 d3e7       b          #0x5074a
+000507a2 0025       movs       r5, #0
+000507a4 d1e7       b          #0x5074a
+000507a6 1225       movs       r5, #0x12
+000507a8 cfe7       b          #0x5074a
+
+CODE endpoint_lookup [0x50d58,0x50da8) sha256=6efd932d0be7ef95934765b20a84107650e662332e80d28a6c49e1905ab64317
+00050d58 f0b5       push       {r4, r5, r6, r7, lr}
+00050d5a 03af       add        r7, sp, #0xc
+00050d5c 2de9800f   push.w     {r7, r8, sb, sl, fp}
+00050d60 8146       mov        sb, r0
+00050d62 1148       ldr        r0, [pc, #0x44] ; [0x50da8]=0x20114380
+00050d64 8846       mov        r8, r1
+00050d66 5821       movs       r1, #0x58
+00050d68 0025       movs       r5, #0
+00050d6a d0f860a0   ldr.w      sl, [r0, #0x60]
+00050d6e 9af82900   ldrb.w     r0, [sl, #0x29]
+00050d72 00fb01fb   mul        fp, r0, r1
+00050d76 ab45       cmp        fp, r5
+00050d78 13d0       beq        #0x50da2
+00050d7a daf80400   ldr.w      r0, [sl, #4]
+00050d7e 4619       adds       r6, r0, r5
+00050d80 3046       mov        r0, r6
+00050d82 fef75dfa   bl         #0x4f240
+00050d86 0446       mov        r4, r0
+00050d88 3046       mov        r0, r6
+00050d8a 00f00ff8   bl         #0x50dac
+00050d8e 34b1       cbz        r4, #0x50d9e
+00050d90 617b       ldrb       r1, [r4, #0xd]
+00050d92 4945       cmp        r1, sb
+00050d94 03d1       bne        #0x50d9e
+00050d96 10b1       cbz        r0, #0x50d9e
+00050d98 c08a       ldrh       r0, [r0, #0x16]
+00050d9a 4045       cmp        r0, r8
+00050d9c 02d0       beq        #0x50da4
+00050d9e 5835       adds       r5, #0x58
+00050da0 e9e7       b          #0x50d76
+00050da2 0026       movs       r6, #0
+00050da4 79f1e4bf   b.w        #0x1cad70
+
+CODE endpoint_to_connection [0x50dac,0x50dc6) sha256=b32ffc10627349aa8e3c99a891b4083808a833e5c9aa0f2395e50a7489583f81
+00050dac 48b1       cbz        r0, #0x50dc2
+00050dae 90f85300   ldrb.w     r0, [r0, #0x53]
+00050db2 ff28       cmp        r0, #0xff
+00050db4 05d0       beq        #0x50dc2
+00050db6 0449       ldr        r1, [pc, #0x10] ; [0x50dc8]=0x20114380
+00050db8 7246       mov        r2, lr
+00050dba 7ff168ff   bl         #0x1d0c8e
+00050dbe 9646       mov        lr, r2
+00050dc0 7047       bx         lr
+00050dc2 0020       movs       r0, #0
+00050dc4 7047       bx         lr
+
+CODE PSM_registration_table_writer [0x6847c,0x684d6) sha256=d30849cb0b1caf28e1e0b3f08a95522e72a799f4c22b4dc3c8882d3e90246062
+0006847c 40f20112   movw       r2, #0x101
+00068480 0240       ands       r2, r0
+00068482 012a       cmp        r2, #1
+00068484 1cbf       itt        ne
+00068486 4ff4f170   movne.w    r0, #0x1e2
+0006848a 7047       bxne       lr
+0006848c 70b5       push       {r4, r5, r6, lr}
+0006848e 124a       ldr        r2, [pc, #0x48] ; [0x684d8]=0x20114478
+00068490 d2f868c0   ldr.w      ip, [r2, #0x68]
+00068494 114b       ldr        r3, [pc, #0x44] ; [0x684dc]=0x2005609c
+00068496 5b6b       ldr        r3, [r3, #0x34]
+00068498 6446       mov        r4, ip
+0006849a 1b88       ldrh       r3, [r3]
+0006849c 1d46       mov        r5, r3
+0006849e 3db1       cbz        r5, #0x684b0
+000684a0 34f8086b   ldrh       r6, [r4], #8
+000684a4 013d       subs       r5, #1
+000684a6 b042       cmp        r0, r6
+000684a8 f9d1       bne        #0x6849e
+000684aa 4ff4c970   mov.w      r0, #0x192
+000684ae 70bd       pop        {r4, r5, r6, pc}
+000684b0 acf10804   sub.w      r4, ip, #8
+000684b4 0026       movs       r6, #0
+000684b6 b342       cmp        r3, r6
+000684b8 0bd0       beq        #0x684d2
+000684ba 34f8082f   ldrh       r2, [r4, #8]!
+000684be 3546       mov        r5, r6
+000684c0 0136       adds       r6, #1
+000684c2 002a       cmp        r2, #0
+000684c4 f7d1       bne        #0x684b6
+000684c6 2080       strh       r0, [r4]
+000684c8 0cebc500   add.w      r0, ip, r5, lsl #3
+000684cc 4160       str        r1, [r0, #4]
+000684ce 0020       movs       r0, #0
+000684d0 70bd       pop        {r4, r5, r6, pc}
+000684d2 6820       movs       r0, #0x68
+000684d4 70bd       pop        {r4, r5, r6, pc}
+
+CODE iterator_context_guard [0x6e58c,0x6e5b8) sha256=8a7e27fc4ce9a90418fd8f5e00ac0a4395a80e003378967650cf7f5b9051fa33
+0006e58c d0b5       push       {r4, r6, r7, lr}
+0006e58e 02af       add        r7, sp, #8
+0006e590 0446       mov        r4, r0
+0006e592 0a48       ldr        r0, [pc, #0x28] ; [0x6e5bc]=0x20114008
+0006e594 90f83100   ldrb.w     r0, [r0, #0x31]
+0006e598 58b9       cbnz       r0, #0x6e5b2
+0006e59a d3f74dfa   bl         #0x41a38
+0006e59e 40b9       cbnz       r0, #0x6e5b2
+0006e5a0 4ef11cfd   bl         #0x1bcfdc
+0006e5a4 0146       mov        r1, r0
+0006e5a6 0448       ldr        r0, [pc, #0x10] ; [0x6e5b8]=0x25008075
+0006e5a8 5ef15eff   bl         #0x1cd468
+0006e5ac b6f79cfe   bl         #0x252e8
+0006e5b0 00b1       cbz        r0, #0x6e5b4
+0006e5b2 d0bd       pop        {r4, r6, r7, pc}
+0006e5b4 cdf78efb   bl         #0x3bcd4
+
+CODE linked_list_iterators [0x6e708,0x6e742) sha256=b41cbe5360b790099f4984436a1a17169abcda9aa6170727f7b94c49b958dbea
+0006e708 d0b5       push       {r4, r6, r7, lr}
+0006e70a 02af       add        r7, sp, #8
+0006e70c 28b1       cbz        r0, #0x6e71a
+0006e70e 0446       mov        r4, r0
+0006e710 0920       movs       r0, #9
+0006e712 fff73bff   bl         #0x6e58c
+0006e716 a068       ldr        r0, [r4, #8]
+0006e718 d0bd       pop        {r4, r6, r7, pc}
+0006e71a cdf7dbfa   bl         #0x3bcd4
+0006e71e d0b5       push       {r4, r6, r7, lr}
+0006e720 02af       add        r7, sp, #8
+0006e722 0446       mov        r4, r0
+0006e724 0a20       movs       r0, #0xa
+0006e726 fff731ff   bl         #0x6e58c
+0006e72a 2068       ldr        r0, [r4]
+0006e72c 4068       ldr        r0, [r0, #4]
+0006e72e 2060       str        r0, [r4]
+0006e730 d0bd       pop        {r4, r6, r7, pc}
+0006e732 d0b5       push       {r4, r6, r7, lr}
+0006e734 02af       add        r7, sp, #8
+0006e736 0446       mov        r4, r0
+0006e738 0b20       movs       r0, #0xb
+0006e73a fff727ff   bl         #0x6e58c
+0006e73e 2068       ldr        r0, [r4]
+0006e740 d0bd       pop        {r4, r6, r7, pc}
+
+CODE bounded_reader_byte [0x6e8aa,0x6e8d6) sha256=4e4a56e19107bcd13ac2c7a402b72d14997c43604ddecdcde4a0f4c8af3171c5
+0006e8aa d0b5       push       {r4, r6, r7, lr}
+0006e8ac 02af       add        r7, sp, #8
+0006e8ae 63f11afa   bl         #0x1d1ce6
+0006e8b2 10d1       bne        #0x6e8d6
+0006e8b4 e07a       ldrb       r0, [r4, #0xb]
+0006e8b6 10b1       cbz        r0, #0x6e8be
+0006e8b8 fff780ff   bl         #0x6e7bc
+0006e8bc 03e0       b          #0x6e8c6
+0006e8be 2089       ldrh       r0, [r4, #8]
+0006e8c0 e288       ldrh       r2, [r4, #6]
+0006e8c2 8242       cmp        r2, r0
+0006e8c4 01d1       bne        #0x6e8ca
+0006e8c6 62f125bc   b.w        #0x1d1114
+0006e8ca 421c       adds       r2, r0, #1
+0006e8cc 2281       strh       r2, [r4, #8]
+0006e8ce 2268       ldr        r2, [r4]
+0006e8d0 105c       ldrb       r0, [r2, r0]
+0006e8d2 0870       strb       r0, [r1]
+0006e8d4 d0bd       pop        {r4, r6, r7, pc}
+
+CODE bounded_reader_initializer [0x6edbc,0x6edce) sha256=a00bc8fd20c0559ab8adc8d6b4df2194359d110b2d9eab6a3d8c6ac5f64263d4
+0006edbc 0268       ldr        r2, [r0]
+0006edbe 32b1       cbz        r2, #0x6edce
+0006edc0 8288       ldrh       r2, [r0, #4]
+0006edc2 22b1       cbz        r2, #0x6edce
+0006edc4 8172       strb       r1, [r0, #0xa]
+0006edc6 0021       movs       r1, #0
+0006edc8 c280       strh       r2, [r0, #6]
+0006edca 0181       strh       r1, [r0, #8]
+0006edcc 7047       bx         lr
+
+CODE Close_installed_callback [0x76a48,0x76a98) sha256=e2c1e94f74a3973c85d7d0bc2c9f55379cab22a51e9d4d98b2cc09ca319e7343
+00076a48 b0b5       push       {r4, r5, r7, lr}
+00076a4a 02af       add        r7, sp, #8
+00076a4c 0446       mov        r4, r0
+00076a4e 1448       ldr        r0, [pc, #0x50] ; [0x76aa0]=0x200523f8
+00076a50 8069       ldr        r0, [r0, #0x18]
+00076a52 b8b1       cbz        r0, #0x76a84
+00076a54 0d46       mov        r5, r1
+00076a56 1048       ldr        r0, [pc, #0x40] ; [0x76a98]=0x2403807b
+00076a58 56f14bfb   bl         #0x1cd0f2
+00076a5c 5df1befa   bl         #0x1d3fdc
+00076a60 08b1       cbz        r0, #0x76a66
+00076a62 58f1f4fe   bl         #0x1cf84e
+00076a66 0f48       ldr        r0, [pc, #0x3c] ; [0x76aa4]=0x2005e918
+00076a68 c068       ldr        r0, [r0, #0xc]
+00076a6a 60b1       cbz        r0, #0x76a86
+00076a6c 2846       mov        r0, r5
+00076a6e daf772fd   bl         #0x51556
+00076a72 58b1       cbz        r0, #0x76a8c
+00076a74 c08a       ldrh       r0, [r0, #0x16]
+00076a76 0821       movs       r1, #8
+00076a78 2246       mov        r2, r4
+00076a7a 0023       movs       r3, #0
+00076a7c d7f7e8fb   bl         #0x4e250
+00076a80 0146       mov        r1, r0
+00076a82 20b9       cbnz       r0, #0x76a8e
+00076a84 b0bd       pop        {r4, r5, r7, pc}
+00076a86 4ff4cc71   mov.w      r1, #0x198
+00076a8a 00e0       b          #0x76a8e
+00076a8c 7821       movs       r1, #0x78
+00076a8e 0348       ldr        r0, [pc, #0xc] ; [0x76a9c]=0x1503807c
+00076a90 bde8b040   pop.w      {r4, r5, r7, lr}
+00076a94 c5f7bebd   b.w        #0x3c614
+
+CODE Start_installed_callback [0x76b04,0x76bb4) sha256=336369678b895d3d785b2249a8e18b654fe6c8fa793cdb698be2d18b83967767
+00076b04 f0b5       push       {r4, r5, r6, r7, lr}
+00076b06 03af       add        r7, sp, #0xc
+00076b08 2de9000b   push.w     {r8, sb, fp}
+00076b0c 8ab0       sub        sp, #0x28
+00076b0e 8146       mov        sb, r0
+00076b10 2a48       ldr        r0, [pc, #0xa8] ; [0x76bbc]=0x200523f8
+00076b12 0c46       mov        r4, r1
+00076b14 8169       ldr        r1, [r0, #0x18]
+00076b16 0029       cmp        r1, #0
+00076b18 4ad0       beq        #0x76bb0
+00076b1a 0021       movs       r1, #0
+00076b1c 1646       mov        r6, r2
+00076b1e 0ab1       cbz        r2, #0x76b24
+00076b20 2388       ldrh       r3, [r4]
+00076b22 00e0       b          #0x76b26
+00076b24 0023       movs       r3, #0
+00076b26 0079       ldrb       r0, [r0, #4]
+00076b28 3246       mov        r2, r6
+00076b2a 0428       cmp        r0, #4
+00076b2c 88bf       it         hi
+00076b2e 0121       movhi      r1, #1
+00076b30 2048       ldr        r0, [pc, #0x80] ; [0x76bb4]=0x44038071
+00076b32 0091       str        r1, [sp]
+00076b34 4946       mov        r1, sb
+00076b36 c5f76dfd   bl         #0x3c614
+00076b3a 1f4d       ldr        r5, [pc, #0x7c] ; [0x76bb8]=0x15038072
+00076b3c 012e       cmp        r6, #1
+00076b3e 16d1       bne        #0x76b6e
+00076b40 2088       ldrh       r0, [r4]
+00076b42 00f0d1fb   bl         #0x772e8
+00076b46 b0b1       cbz        r0, #0x76b76
+00076b48 0021       movs       r1, #0
+00076b4a 2422       movs       r2, #0x24
+00076b4c a0f86410   strh.w     r1, [r0, #0x64]
+00076b50 01ae       add        r6, sp, #4
+00076b52 55f18aff   bl         #0x1cca6a
+00076b56 0520       movs       r0, #5
+00076b58 8df82490   strb.w     sb, [sp, #0x24]
+00076b5c adf80c00   strh.w     r0, [sp, #0xc]
+00076b60 2088       ldrh       r0, [r4]
+00076b62 adf82200   strh.w     r0, [sp, #0x22]
+00076b66 3046       mov        r0, r6
+00076b68 01f060f8   bl         #0x77c2c
+00076b6c 20e0       b          #0x76bb0
+00076b6e 2846       mov        r0, r5
+00076b70 56f1eafa   bl         #0x1cd148
+00076b74 04e0       b          #0x76b80
+00076b76 2188       ldrh       r1, [r4]
+00076b78 681c       adds       r0, r5, #1
+00076b7a c5f74bfd   bl         #0x3c614
+00076b7e 0126       movs       r6, #1
+00076b80 a81c       adds       r0, r5, #2
+00076b82 1221       movs       r1, #0x12
+00076b84 4ff01208   mov.w      r8, #0x12
+00076b88 c5f744fd   bl         #0x3c614
+00076b8c 2388       ldrh       r3, [r4]
+00076b8e 4846       mov        r0, sb
+00076b90 2146       mov        r1, r4
+00076b92 3246       mov        r2, r6
+00076b94 cdf80080   str.w      r8, [sp]
+00076b98 daf714fd   bl         #0x515c4
+00076b9c 40b1       cbz        r0, #0x76bb0
+00076b9e 0146       mov        r1, r0
+00076ba0 0020       movs       r0, #0
+00076ba2 0ab0       add        sp, #0x28
+00076ba4 bde8000b   pop.w      {r8, sb, fp}
+00076ba8 bde8f040   pop.w      {r4, r5, r6, r7, lr}
+00076bac 00f0b2bb   b.w        #0x77314
+00076bb0 54f128b8   b.w        #0x1cac04
+
+CODE Suspend_installed_callback [0x76c68,0x76d3c) sha256=07810609cd999efe114c72e531b4da0ccd7a28f95c50d611240b04c874866629
+00076c68 f0b5       push       {r4, r5, r6, r7, lr}
+00076c6a 03af       add        r7, sp, #0xc
+00076c6c 2de9e00f   push.w     {r5, r6, r7, r8, sb, sl, fp}
+00076c70 8046       mov        r8, r0
+00076c72 3448       ldr        r0, [pc, #0xd0] ; [0x76d44]=0x200523f8
+00076c74 8069       ldr        r0, [r0, #0x18]
+00076c76 0028       cmp        r0, #0
+00076c78 5ed0       beq        #0x76d38
+00076c7a 1446       mov        r4, r2
+00076c7c 8a46       mov        sl, r1
+00076c7e 12b1       cbz        r2, #0x76c86
+00076c80 baf80030   ldrh.w     r3, [sl]
+00076c84 00e0       b          #0x76c88
+00076c86 0023       movs       r3, #0
+00076c88 2c48       ldr        r0, [pc, #0xb0] ; [0x76d3c]=0x34038076
+00076c8a 5af1ddf9   bl         #0x1d1048
+00076c8e 0021       movs       r1, #0
+00076c90 0e46       mov        r6, r1
+00076c92 8c42       cmp        r4, r1
+00076c94 0bd0       beq        #0x76cae
+00076c96 3af81600   ldrh.w     r0, [sl, r6, lsl #1]
+00076c9a 00f025fb   bl         #0x772e8
+00076c9e 711c       adds       r1, r6, #1
+00076ca0 0028       cmp        r0, #0
+00076ca2 f5d0       beq        #0x76c90
+00076ca4 56f1fdfd   bl         #0x1cd8a2
+00076ca8 00f006ff   bl         #0x77ab8
+00076cac 00e0       b          #0x76cb0
+00076cae 1225       movs       r5, #0x12
+00076cb0 2548       ldr        r0, [pc, #0x94] ; [0x76d48]=0x2005e918
+00076cb2 c068       ldr        r0, [r0, #0xc]
+00076cb4 70b1       cbz        r0, #0x76cd4
+00076cb6 baf800b0   ldrh.w     fp, [sl]
+00076cba 5846       mov        r0, fp
+00076cbc daf74bfc   bl         #0x51556
+00076cc0 58b1       cbz        r0, #0x76cda
+00076cc2 8146       mov        sb, r0
+00076cc4 b442       cmp        r4, r6
+00076cc6 0ad1       bne        #0x76cde
+00076cc8 5846       mov        r0, fp
+00076cca daf761fa   bl         #0x51190
+00076cce f8b1       cbz        r0, #0x76d10
+00076cd0 417b       ldrb       r1, [r0, #0xd]
+00076cd2 1ee0       b          #0x76d12
+00076cd4 4ff4cc71   mov.w      r1, #0x198
+00076cd8 26e0       b          #0x76d28
+00076cda 7821       movs       r1, #0x78
+00076cdc 24e0       b          #0x76d28
+00076cde ab46       mov        fp, r5
+00076ce0 2646       mov        r6, r4
+00076ce2 5546       mov        r5, sl
+00076ce4 5eb1       cbz        r6, #0x76cfe
+00076ce6 2888       ldrh       r0, [r5]
+00076ce8 5bf152fa   bl         #0x1d2190
+00076cec 0ad0       beq        #0x76d04
+00076cee 90f85200   ldrb.w     r0, [r0, #0x52]
+00076cf2 013e       subs       r6, #1
+00076cf4 0235       adds       r5, #2
+00076cf6 0428       cmp        r0, #4
+00076cf8 f4d0       beq        #0x76ce4
+00076cfa c4f7ebff   bl         #0x3bcd4
+00076cfe 0021       movs       r1, #0
+00076d00 5d46       mov        r5, fp
+00076d02 06e0       b          #0x76d12
+00076d04 5220       movs       r0, #0x52
+00076d06 0078       ldrb       r0, [r0]
+00076d08 0428       cmp        r0, #4
+00076d0a f6d1       bne        #0x76cfa
+00076d0c 6521       movs       r1, #0x65
+00076d0e 0be0       b          #0x76d28
+00076d10 0021       movs       r1, #0
+00076d12 b9f81600   ldrh.w     r0, [sb, #0x16]
+00076d16 cde90015   strd       r1, r5, [sp]
+00076d1a 4146       mov        r1, r8
+00076d1c 5246       mov        r2, sl
+00076d1e 2346       mov        r3, r4
+00076d20 daf706fa   bl         #0x51130
+00076d24 0146       mov        r1, r0
+00076d26 38b1       cbz        r0, #0x76d38
+00076d28 0548       ldr        r0, [pc, #0x14] ; [0x76d40]=0x15038077
+00076d2a 03b0       add        sp, #0xc
+00076d2c bde8000f   pop.w      {r8, sb, sl, fp}
+00076d30 bde8f040   pop.w      {r4, r5, r6, r7, lr}
+00076d34 c5f76ebc   b.w        #0x3c614
+00076d38 55f170bf   b.w        #0x1ccc1c
+
+CODE Abort_installed_callback [0x76f40,0x76ff8) sha256=78d8884d2dae37b40406635f7de8f45718a30bf96b0420732df84ab019f77589
+00076f40 bfb5       push       {r0, r1, r2, r3, r4, r5, r7, lr}
+00076f42 06af       add        r7, sp, #0x18
+00076f44 0446       mov        r4, r0
+00076f46 2f48       ldr        r0, [pc, #0xbc] ; [0x77004]=0x200523f8
+00076f48 8069       ldr        r0, [r0, #0x18]
+00076f4a 0028       cmp        r0, #0
+00076f4c 48d0       beq        #0x76fe0
+00076f4e 0d46       mov        r5, r1
+00076f50 2948       ldr        r0, [pc, #0xa4] ; [0x76ff8]=0x25038080
+00076f52 56f1cef8   bl         #0x1cd0f2
+00076f56 5df141f8   bl         #0x1d3fdc
+00076f5a 08b1       cbz        r0, #0x76f60
+00076f5c 58f177fc   bl         #0x1cf84e
+00076f60 2948       ldr        r0, [pc, #0xa4] ; [0x77008]=0x2005e918
+00076f62 c068       ldr        r0, [r0, #0xc]
+00076f64 0028       cmp        r0, #0
+00076f66 3ed0       beq        #0x76fe6
+00076f68 2846       mov        r0, r5
+00076f6a 5bf111f9   bl         #0x1d2190
+00076f6e 38d0       beq        #0x76fe2
+00076f70 0546       mov        r5, r0
+00076f72 90f85300   ldrb.w     r0, [r0, #0x53]
+00076f76 ff28       cmp        r0, #0xff
+00076f78 33d0       beq        #0x76fe2
+00076f7a 2449       ldr        r1, [pc, #0x90] ; [0x7700c]=0x20114380
+00076f7c 096e       ldr        r1, [r1, #0x60]
+00076f7e 8968       ldr        r1, [r1, #8]
+00076f80 79b3       cbz        r1, #0x76fe2
+00076f82 0022       movs       r2, #0
+00076f84 00eb8000   add.w      r0, r0, r0, lsl #2
+00076f88 0023       movs       r3, #0
+00076f8a 01ebc000   add.w      r0, r1, r0, lsl #3
+00076f8e 0392       str        r2, [sp, #0xc]
+00076f90 cde90122   strd       r2, r2, [sp, #4]
+00076f94 0822       movs       r2, #8
+00076f96 0a21       movs       r1, #0xa
+00076f98 c08a       ldrh       r0, [r0, #0x16]
+00076f9a 0092       str        r2, [sp]
+00076f9c 2246       mov        r2, r4
+00076f9e d7f757f9   bl         #0x4e250
+00076fa2 0146       mov        r1, r0
+00076fa4 08bb       cbnz       r0, #0x76fea
+00076fa6 b5f84c00   ldrh.w     r0, [r5, #0x4c]
+00076faa f0f7b5ff   bl         #0x67f18
+00076fae b8b1       cbz        r0, #0x76fe0
+00076fb0 b5f84c00   ldrh.w     r0, [r5, #0x4c]
+00076fb4 28b1       cbz        r0, #0x76fc2
+00076fb6 1148       ldr        r0, [pc, #0x44] ; [0x76ffc]=0x503801d
+00076fb8 c5f72cfb   bl         #0x3c614
+00076fbc 0020       movs       r0, #0
+00076fbe a5f84c00   strh.w     r0, [r5, #0x4c]
+00076fc2 2846       mov        r0, r5
+00076fc4 d8f7e8f8   bl         #0x4f198
+00076fc8 0395       str        r5, [sp, #0xc]
+00076fca 8df80840   strb.w     r4, [sp, #8]
+00076fce 02a8       add        r0, sp, #8
+00076fd0 6946       mov        r1, sp
+00076fd2 2a46       mov        r2, r5
+00076fd4 0190       str        r0, [sp, #4]
+00076fd6 0e48       ldr        r0, [pc, #0x38] ; [0x77010]=0x51661
+00076fd8 c5f7d2f8   bl         #0x3c180
+00076fdc 0146       mov        r1, r0
+00076fde 20b9       cbnz       r0, #0x76fea
+00076fe0 bfbd       pop        {r0, r1, r2, r3, r4, r5, r7, pc}
+00076fe2 7821       movs       r1, #0x78
+00076fe4 01e0       b          #0x76fea
+00076fe6 4ff4cc71   mov.w      r1, #0x198
+00076fea 0548       ldr        r0, [pc, #0x14] ; [0x77000]=0x15038081
+00076fec 04b0       add        sp, #0x10
+00076fee bde8b040   pop.w      {r4, r5, r7, lr}
+00076ff2 c5f70fbb   b.w        #0x3c614
+00076ff6 00bf       nop
+
+CODE application_context_lookup [0x772e8,0x77310) sha256=6d8d079118ba950007d29d4db49e2a4811d9f4373cf1ee039dce6b4e0b6e80a7
+000772e8 bcb5       push       {r2, r3, r4, r5, r7, lr}
+000772ea 04af       add        r7, sp, #0x10
+000772ec 0446       mov        r4, r0
+000772ee 0848       ldr        r0, [pc, #0x20] ; [0x77310]=0x20114570
+000772f0 55f102f9   bl         #0x1cc4f8
+000772f4 0190       str        r0, [sp, #4]
+000772f6 01ad       add        r5, sp, #4
+000772f8 40b1       cbz        r0, #0x7730c
+000772fa f7f71afa   bl         #0x6e732
+000772fe 0189       ldrh       r1, [r0, #8]
+00077300 a142       cmp        r1, r4
+00077302 04d0       beq        #0x7730e
+00077304 55f12cfd   bl         #0x1ccd60
+00077308 0198       ldr        r0, [sp, #4]
+0007730a f5e7       b          #0x772f8
+0007730c 0020       movs       r0, #0
+0007730e bcbd       pop        {r2, r3, r4, r5, r7, pc}
+
+CODE application_cleanup_state_dispatch [0x77ab8,0x77ade) sha256=34c6305206b7fcee33e984b92e785d84a2e2b4b5e14c9fa1d7bfaaf1361676a0
+00077ab8 bcb5       push       {r2, r3, r4, r5, r7, lr}
+00077aba 04af       add        r7, sp, #0x10
+00077abc 0446       mov        r4, r0
+00077abe 837a       ldrb       r3, [r0, #0xa]
+00077ac0 90f85e00   ldrb.w     r0, [r0, #0x5e]
+00077ac4 0d46       mov        r5, r1
+00077ac6 2146       mov        r1, r4
+00077ac8 cde90020   strd       r2, r0, [sp]
+00077acc 2248       ldr        r0, [pc, #0x88] ; [0x77b58]=0x44038046
+00077ace 2a46       mov        r2, r5
+00077ad0 c4f73cfd   bl         #0x3c54c
+00077ad4 a07a       ldrb       r0, [r4, #0xa]
+00077ad6 0628       cmp        r0, #6
+00077ad8 2cd8       bhi        #0x77b34
+00077ada dfe800f0   tbb        [pc, r0]
+
+CODE application_cleanup_actions [0x77ae6,0x77b58) sha256=d1302c8d77d517e1535587f56cd726d5314dd7349f8966612e0c8328dce24293
+00077ae6 002d       cmp        r5, #0
+00077ae8 08bf       it         eq
+00077aea 4ff47465   moveq.w    r5, #0xf40
+00077aee 2046       mov        r0, r4
+00077af0 2946       mov        r1, r5
+00077af2 bde8bc40   pop.w      {r2, r3, r4, r5, r7, lr}
+00077af6 00f035b8   b.w        #0x77b64
+00077afa 94f85e00   ldrb.w     r0, [r4, #0x5e]
+00077afe 10f0fb0f   tst.w      r0, #0xfb
+00077b02 17d0       beq        #0x77b34
+00077b04 17e0       b          #0x77b36
+00077b06 94f85e00   ldrb.w     r0, [r4, #0x5e]
+00077b0a 10f0fb0f   tst.w      r0, #0xfb
+00077b0e 02bf       ittt       eq
+00077b10 0020       moveq      r0, #0
+00077b12 a072       strbeq     r0, [r4, #0xa]
+00077b14 bcbd       popeq      {r2, r3, r4, r5, r7, pc}
+00077b16 0ee0       b          #0x77b36
+00077b18 1048       ldr        r0, [pc, #0x40] ; [0x77b5c]=0x14038045
+00077b1a 53f1e3fb   bl         #0x1cb2e4
+00077b1e a07a       ldrb       r0, [r4, #0xa]
+00077b20 0428       cmp        r0, #4
+00077b22 08d1       bne        #0x77b36
+00077b24 0020       movs       r0, #0
+00077b26 2946       mov        r1, r5
+00077b28 a072       strb       r0, [r4, #0xa]
+00077b2a 2046       mov        r0, r4
+00077b2c 00f052f8   bl         #0x77bd4
+00077b30 e068       ldr        r0, [r4, #0xc]
+00077b32 10b1       cbz        r0, #0x77b3a
+00077b34 bcbd       pop        {r2, r3, r4, r5, r7, pc}
+00077b36 c4f7cdf8   bl         #0x3bcd4
+00077b3a 0948       ldr        r0, [pc, #0x24] ; [0x77b60]=0x20114570
+00077b3c c06b       ldr        r0, [r0, #0x3c]
+00077b3e 0168       ldr        r1, [r0]
+00077b40 0029       cmp        r1, #0
+00077b42 f7d0       beq        #0x77b34
+00077b44 4b69       ldr        r3, [r1, #0x14]
+00077b46 002b       cmp        r3, #0
+00077b48 f4d0       beq        #0x77b34
+00077b4a 4268       ldr        r2, [r0, #4]
+00077b4c 2046       mov        r0, r4
+00077b4e 2946       mov        r1, r5
+00077b50 02b0       add        sp, #8
+00077b52 bde8b040   pop.w      {r4, r5, r7, lr}
+00077b56 1847       bx         r3
+
+CODE application_audio_stop_states [0x77bd4,0x77c1c) sha256=ca84c355ebe859ea1faadd84effc850eebed2f69f7b7cd70fad05f4ba4e759ab
+00077bd4 d0b5       push       {r4, r6, r7, lr}
+00077bd6 02af       add        r7, sp, #8
+00077bd8 0446       mov        r4, r0
+00077bda 1048       ldr        r0, [pc, #0x40] ; [0x77c1c]=0x1403804d
+00077bdc 0a46       mov        r2, r1
+00077bde 59f1b3fa   bl         #0x1d1148
+00077be2 94f85e00   ldrb.w     r0, [r4, #0x5e]
+00077be6 411e       subs       r1, r0, #1
+00077be8 0329       cmp        r1, #3
+00077bea 0fd2       bhs        #0x77c0c
+00077bec 0420       movs       r0, #4
+00077bee 84f85e00   strb.w     r0, [r4, #0x5e]
+00077bf2 b4f86000   ldrh.w     r0, [r4, #0x60]
+00077bf6 0c49       ldr        r1, [pc, #0x30] ; [0x77c28]=0x20114570
+00077bf8 c96b       ldr        r1, [r1, #0x3c]
+00077bfa c96f       ldr        r1, [r1, #0x7c]
+00077bfc 8847       blx        r1
+00077bfe 60b1       cbz        r0, #0x77c1a
+00077c00 0146       mov        r1, r0
+00077c02 0748       ldr        r0, [pc, #0x1c] ; [0x77c20]=0x1503804e
+00077c04 bde8d040   pop.w      {r4, r6, r7, lr}
+00077c08 c4f704bd   b.w        #0x3c614
+00077c0c 0428       cmp        r0, #4
+00077c0e 04d1       bne        #0x77c1a
+00077c10 0448       ldr        r0, [pc, #0x10] ; [0x77c24]=0x503804f
+00077c12 bde8d040   pop.w      {r4, r6, r7, lr}
+00077c16 c4f7fdbc   b.w        #0x3c614
+00077c1a d0bd       pop        {r4, r6, r7, pc}
+
+CODE application_event_dispatch [0x77c2c,0x77c50) sha256=d79ea82f0dbfccf500d41b6aad7fd783dc587a2a150844528e5ba14b12b018ee
+00077c2c f0b5       push       {r4, r5, r6, r7, lr}
+00077c2e 03af       add        r7, sp, #0xc
+00077c30 2de90007   push.w     {r8, sb, sl}
+00077c34 8cb0       sub        sp, #0x30
+00077c36 0546       mov        r5, r0
+00077c38 c268       ldr        r2, [r0, #0xc]
+00077c3a 0189       ldrh       r1, [r0, #8]
+00077c3c c348       ldr        r0, [pc, #0x30c] ; [0x77f4c]=0x24038087
+00077c3e c4f7e9fc   bl         #0x3c614
+00077c42 2889       ldrh       r0, [r5, #8]
+00077c44 0138       subs       r0, #1
+00077c46 0a28       cmp        r0, #0xa
+00077c48 00f20c83   bhi.w      #0x78264
+00077c4c dfe810f0   tbh        [pc, r0, lsl #1]
+
+CODE application_Start_event5 [0x77c80,0x77ca8) sha256=46fa30a6fa4ef0287b4b57894e58fd9ebe9f1e9f3d0a48edfc52d67a61210977
+00077c80 e88b       ldrh       r0, [r5, #0x1e]
+00077c82 fff731fb   bl         #0x772e8
+00077c86 0028       cmp        r0, #0
+00077c88 00f02c81   beq.w      #0x77ee4
+00077c8c 817a       ldrb       r1, [r0, #0xa]
+00077c8e 0446       mov        r4, r0
+00077c90 0029       cmp        r1, #0
+00077c92 00f0ca81   beq.w      #0x7802a
+00077c96 0629       cmp        r1, #6
+00077c98 00f0b481   beq.w      #0x78004
+00077c9c 0129       cmp        r1, #1
+00077c9e 40f0d981   bne.w      #0x78054
+00077ca2 ac48       ldr        r0, [pc, #0x2b0] ; [0x77f54]=0x5038049
+00077ca4 4930       adds       r0, #0x49
+00077ca6 43e1       b          #0x77f30
+
+CODE Start_event6_audio_creation_gate_static_only [0x77e04,0x77e4e) sha256=68e71f2c6eba37fad07598c86fe11e3741a26d8892d50c9cbffbda0d7fb542e3
+00077e04 1835       adds       r5, #0x18
+00077e06 5af154f9   bl         #0x1d20b2
+00077e0a 0028       cmp        r0, #0
+00077e0c 00f08a80   beq.w      #0x77f24
+00077e10 0446       mov        r4, r0
+00077e12 807a       ldrb       r0, [r0, #0xa]
+00077e14 0628       cmp        r0, #6
+00077e16 00f02582   beq.w      #0x78264
+00077e1a 0128       cmp        r0, #1
+00077e1c 40f04e81   bne.w      #0x780bc
+00077e20 e07c       ldrb       r0, [r4, #0x13]
+00077e22 ff28       cmp        r0, #0xff
+00077e24 00f04a81   beq.w      #0x780bc
+00077e28 0220       movs       r0, #2
+00077e2a a26e       ldr        r2, [r4, #0x68]
+00077e2c 2146       mov        r1, r4
+00077e2e a072       strb       r0, [r4, #0xa]
+00077e30 4b48       ldr        r0, [pc, #0x12c] ; [0x77f60]=0x14038048
+00077e32 c4f78bfb   bl         #0x3c54c
+00077e36 94f85e00   ldrb.w     r0, [r4, #0x5e]
+00077e3a 411e       subs       r1, r0, #1
+00077e3c 0329       cmp        r1, #3
+00077e3e 80f06781   bhs.w      #0x78110
+00077e42 4448       ldr        r0, [pc, #0x110] ; [0x77f54]=0x5038049
+00077e44 c4f7e6fb   bl         #0x3c614
+00077e48 40f63e75   movw       r5, #0xf3e
+00077e4c e0e1       b          #0x78210
+
+CODE Start_state0_to_policy_callback [0x7802a,0x78054) sha256=d1aed6066c980ffb66148411bf0fb18088cc1c1c41c84b8493200102eea9caeb
+0007802a 0120       movs       r0, #1
+0007802c a072       strb       r0, [r4, #0xa]
+0007802e 95f82000   ldrb.w     r0, [r5, #0x20]
+00078032 e074       strb       r0, [r4, #0x13]
+00078034 9248       ldr        r0, [pc, #0x248] ; [0x78280]=0x20114570
+00078036 c06b       ldr        r0, [r0, #0x3c]
+00078038 0168       ldr        r1, [r0]
+0007803a 0029       cmp        r1, #0
+0007803c 4bd0       beq        #0x780d6
+0007803e ca68       ldr        r2, [r1, #0xc]
+00078040 002a       cmp        r2, #0
+00078042 48d0       beq        #0x780d6
+00078044 4168       ldr        r1, [r0, #4]
+00078046 2046       mov        r0, r4
+00078048 0cb0       add        sp, #0x30
+0007804a bde80007   pop.w      {r8, sb, sl}
+0007804e bde8f040   pop.w      {r4, r5, r6, r7, lr}
+00078052 1047       bx         r2
+
+CODE Start_audio_state_gate_and_config_prepare_static_only [0x78110,0x7813e) sha256=b18c861f17bfb0e13056db453f4822bdb06bc170d1a47d84ba08f79efcf33c5b
+00078110 20b1       cbz        r0, #0x7811c
+00078112 0428       cmp        r0, #4
+00078114 67d1       bne        #0x781e6
+00078116 5648       ldr        r0, [pc, #0x158] ; [0x78270]=0x403804a
+00078118 c4f77cfa   bl         #0x3c614
+0007811c 0120       movs       r0, #1
+0007811e 0021       movs       r1, #0
+00078120 1422       movs       r2, #0x14
+00078122 84f85e00   strb.w     r0, [r4, #0x5e]
+00078126 02ad       add        r5, sp, #8
+00078128 54f1f1fb   bl         #0x1cc90e
+0007812c 2046       mov        r0, r4
+0007812e 2946       mov        r1, r5
+00078130 00f03ef9   bl         #0x783b0
+00078134 0028       cmp        r0, #0
+00078136 59d0       beq        #0x781ec
+00078138 0546       mov        r5, r0
+0007813a 4e48       ldr        r0, [pc, #0x138] ; [0x78274]=0x1503804b
+0007813c 63e0       b          #0x78206
+
+CODE Start_audio_create_virtual_static_only [0x781ec,0x781fe) sha256=4f1b64682b35b96cb8f2c14e3e0e230ae816dfb8b29b5e690387886ae15f8e43
+000781ec b4f85c00   ldrh.w     r0, [r4, #0x5c]
+000781f0 2349       ldr        r1, [pc, #0x8c] ; [0x78280]=0x20114570
+000781f2 04f16002   add.w      r2, r4, #0x60
+000781f6 c96b       ldr        r1, [r1, #0x3c]
+000781f8 0b6f       ldr        r3, [r1, #0x70]
+000781fa 02a9       add        r1, sp, #8
+000781fc 9847       blx        r3
+
+CODE original_HSM_lookup_and_transition_engine [0x7efee,0x7f26c) sha256=77c5099189279ad361597cda61bebd32f2d21d6c4c63f4c3b837aa9f07c77f26
+0007efee f0b5       push       {r4, r5, r6, r7, lr}
+0007eff0 03af       add        r7, sp, #0xc
+0007eff2 2de9fe0f   push.w     {r1, r2, r3, r4, r5, r6, r7, r8, sb, sl, fp}
+0007eff6 0028       cmp        r0, #0
+0007eff8 44d0       beq        #0x7f084
+0007effa 8b46       mov        fp, r1
+0007effc 017b       ldrb       r1, [r0, #0xc]
+0007effe 0446       mov        r4, r0
+0007f000 ff29       cmp        r1, #0xff
+0007f002 3fd0       beq        #0x7f084
+0007f004 2069       ldr        r0, [r4, #0x10]
+0007f006 1546       mov        r5, r2
+0007f008 0491       str        r1, [sp, #0x10]
+0007f00a 0592       str        r2, [sp, #0x14]
+0007f00c 0690       str        r0, [sp, #0x18]
+0007f00e 0846       mov        r0, r1
+0007f010 c143       mvns       r1, r0
+0007f012 0906       lsls       r1, r1, #0x18
+0007f014 38d0       beq        #0x7f088
+0007f016 2568       ldr        r5, [r4]
+0007f018 c6b2       uxtb       r6, r0
+0007f01a 2968       ldr        r1, [r5]
+0007f01c 31f83600   ldrh.w     r0, [r1, r6, lsl #3]
+0007f020 01ebc608   add.w      r8, r1, r6, lsl #3
+0007f024 8146       mov        sb, r0
+0007f026 98f80710   ldrb.w     r1, [r8, #7]
+0007f02a 0144       add        r1, r0
+0007f02c 8945       cmp        sb, r1
+0007f02e 20d2       bhs        #0x7f072
+0007f030 6a68       ldr        r2, [r5, #4]
+0007f032 dab1       cbz        r2, #0x7f06c
+0007f034 1ffa89f1   uxth.w     r1, sb
+0007f038 4b00       lsls       r3, r1, #1
+0007f03a 13fa89f3   uxtah      r3, r3, sb
+0007f03e 02eb030a   add.w      sl, r2, r3
+0007f042 9af80120   ldrb.w     r2, [sl, #1]
+0007f046 5a45       cmp        r2, fp
+0007f048 10d1       bne        #0x7f06c
+0007f04a ea7c       ldrb       r2, [r5, #0x13]
+0007f04c e868       ldr        r0, [r5, #0xc]
+0007f04e 012a       cmp        r2, #1
+0007f050 2cdb       blt        #0x7f0ac
+0007f052 8388       ldrh       r3, [r0, #4]
+0007f054 8b42       cmp        r3, r1
+0007f056 02d0       beq        #0x7f05e
+0007f058 013a       subs       r2, #1
+0007f05a 0830       adds       r0, #8
+0007f05c f7e7       b          #0x7f04e
+0007f05e 0168       ldr        r1, [r0]
+0007f060 21b3       cbz        r1, #0x7f0ac
+0007f062 0698       ldr        r0, [sp, #0x18]
+0007f064 8847       blx        r1
+0007f066 08bb       cbnz       r0, #0x7f0ac
+0007f068 b8f80000   ldrh.w     r0, [r8]
+0007f06c 09f10109   add.w      sb, sb, #1
+0007f070 d9e7       b          #0x7f026
+0007f072 2968       ldr        r1, [r5]
+0007f074 ff20       movs       r0, #0xff
+0007f076 059d       ldr        r5, [sp, #0x14]
+0007f078 0029       cmp        r1, #0
+0007f07a c9d0       beq        #0x7f010
+0007f07c 01ebc600   add.w      r0, r1, r6, lsl #3
+0007f080 0079       ldrb       r0, [r0, #4]
+0007f082 c5e7       b          #0x7f010
+0007f084 0026       movs       r6, #0
+0007f086 45e0       b          #0x7f114
+0007f088 2068       ldr        r0, [r4]
+0007f08a 0022       movs       r2, #0
+0007f08c 0168       ldr        r1, [r0]
+0007f08e 0988       ldrh       r1, [r1]
+0007f090 01eb4101   add.w      r1, r1, r1, lsl #1
+0007f094 9142       cmp        r1, r2
+0007f096 40d0       beq        #0x7f11a
+0007f098 4368       ldr        r3, [r0, #4]
+0007f09a 2bb1       cbz        r3, #0x7f0a8
+0007f09c 03eb020a   add.w      sl, r3, r2
+0007f0a0 9af80130   ldrb.w     r3, [sl, #1]
+0007f0a4 5b45       cmp        r3, fp
+0007f0a6 01d0       beq        #0x7f0ac
+0007f0a8 0332       adds       r2, #3
+0007f0aa f3e7       b          #0x7f094
+0007f0ac 6668       ldr        r6, [r4, #4]
+0007f0ae 9af80080   ldrb.w     r8, [sl]
+0007f0b2 9af80250   ldrb.w     r5, [sl, #2]
+0007f0b6 ddf81490   ldr.w      sb, [sp, #0x14]
+0007f0ba 4eb1       cbz        r6, #0x7f0d0
+0007f0bc 0120       movs       r0, #1
+0007f0be 2146       mov        r1, r4
+0007f0c0 5a46       mov        r2, fp
+0007f0c2 4b46       mov        r3, sb
+0007f0c4 cde90150   strd       r5, r0, [sp, #4]
+0007f0c8 0498       ldr        r0, [sp, #0x10]
+0007f0ca 0090       str        r0, [sp]
+0007f0cc 0698       ldr        r0, [sp, #0x18]
+0007f0ce b047       blx        r6
+0007f0d0 ff2d       cmp        r5, #0xff
+0007f0d2 0fd0       beq        #0x7f0f4
+0007f0d4 2068       ldr        r0, [r4]
+0007f0d6 0068       ldr        r0, [r0]
+0007f0d8 e9b2       uxtb       r1, r5
+0007f0da 00ebc102   add.w      r2, r0, r1, lsl #3
+0007f0de 5579       ldrb       r5, [r2, #5]
+0007f0e0 ff2d       cmp        r5, #0xff
+0007f0e2 f9d1       bne        #0x7f0d8
+0007f0e4 2046       mov        r0, r4
+0007f0e6 4246       mov        r2, r8
+0007f0e8 5b46       mov        r3, fp
+0007f0ea cdf80090   str.w      sb, [sp]
+0007f0ee 00f024f8   bl         #0x7f13a
+0007f0f2 0be0       b          #0x7f10c
+0007f0f4 b8f1ff0f   cmp.w      r8, #0xff
+0007f0f8 08d0       beq        #0x7f10c
+0007f0fa 2068       ldr        r0, [r4]
+0007f0fc 4146       mov        r1, r8
+0007f0fe 2246       mov        r2, r4
+0007f100 5b46       mov        r3, fp
+0007f102 8568       ldr        r5, [r0, #8]
+0007f104 0698       ldr        r0, [sp, #0x18]
+0007f106 cdf80090   str.w      sb, [sp]
+0007f10a a847       blx        r5
+0007f10c a068       ldr        r0, [r4, #8]
+0007f10e 0126       movs       r6, #1
+0007f110 0130       adds       r0, #1
+0007f112 a060       str        r0, [r4, #8]
+0007f114 3046       mov        r0, r6
+0007f116 4af1c4be   b.w        #0x1c9ea2
+0007f11a d4f804c0   ldr.w      ip, [r4, #4]
+0007f11e 0026       movs       r6, #0
+0007f120 bcf1000f   cmp.w      ip, #0
+0007f124 f6d0       beq        #0x7f114
+0007f126 0498       ldr        r0, [sp, #0x10]
+0007f128 2146       mov        r1, r4
+0007f12a 5a46       mov        r2, fp
+0007f12c 2b46       mov        r3, r5
+0007f12e 0296       str        r6, [sp, #8]
+0007f130 cde90000   strd       r0, r0, [sp]
+0007f134 0698       ldr        r0, [sp, #0x18]
+0007f136 e047       blx        ip
+0007f138 ece7       b          #0x7f114
+0007f13a f0b5       push       {r4, r5, r6, r7, lr}
+0007f13c 03af       add        r7, sp, #0xc
+0007f13e 2de9f80f   push.w     {r3, r4, r5, r6, r7, r8, sb, sl, fp}
+0007f142 0546       mov        r5, r0
+0007f144 0068       ldr        r0, [r0]
+0007f146 47f82c1c   str        r1, [r7, #-0x2c]
+0007f14a 47f8302c   str        r2, [r7, #-0x30]
+0007f14e 0f22       movs       r2, #0xf
+0007f150 47f8243c   str        r3, [r7, #-0x24]
+0007f154 d5f810a0   ldr.w      sl, [r5, #0x10]
+0007f158 0068       ldr        r0, [r0]
+0007f15a 00ebc109   add.w      sb, r0, r1, lsl #3
+0007f15e 99f80610   ldrb.w     r1, [sb, #6]
+0007f162 02eb8101   add.w      r1, r2, r1, lsl #2
+0007f166 2a7b       ldrb       r2, [r5, #0xc]
+0007f168 21f00701   bic        r1, r1, #7
+0007f16c adeb0104   sub.w      r4, sp, r1
+0007f170 a546       mov        sp, r4
+0007f172 0021       movs       r1, #0
+0007f174 00ebc208   add.w      r8, r0, r2, lsl #3
+0007f178 47f8289c   str        sb, [r7, #-0x28]
+0007f17c 2160       str        r1, [r4]
+0007f17e 99f80600   ldrb.w     r0, [sb, #6]
+0007f182 10b9       cbnz       r0, #0x7f18a
+0007f184 98f80610   ldrb.w     r1, [r8, #6]
+0007f188 21b1       cbz        r1, #0x7f194
+0007f18a c145       cmp        sb, r8
+0007f18c 02d0       beq        #0x7f194
+0007f18e 4ff0000b   mov.w      fp, #0
+0007f192 01e0       b          #0x7f198
+0007f194 4ff0010b   mov.w      fp, #1
+0007f198 98f80620   ldrb.w     r2, [r8, #6]
+0007f19c 8242       cmp        r2, r0
+0007f19e 02d8       bhi        #0x7f1a6
+0007f1a0 16d1       bne        #0x7f1d0
+0007f1a2 c145       cmp        sb, r8
+0007f1a4 32d0       beq        #0x7f20c
+0007f1a6 98f80310   ldrb.w     r1, [r8, #3]
+0007f1aa ff29       cmp        r1, #0xff
+0007f1ac 0ed0       beq        #0x7f1cc
+0007f1ae 2868       ldr        r0, [r5]
+0007f1b0 8668       ldr        r6, [r0, #8]
+0007f1b2 82b0       sub        sp, #8
+0007f1b4 b868       ldr        r0, [r7, #8]
+0007f1b6 57f8243c   ldr        r3, [r7, #-0x24]
+0007f1ba 2a46       mov        r2, r5
+0007f1bc 0090       str        r0, [sp]
+0007f1be 5046       mov        r0, sl
+0007f1c0 b047       blx        r6
+0007f1c2 02b0       add        sp, #8
+0007f1c4 99f80600   ldrb.w     r0, [sb, #6]
+0007f1c8 98f80620   ldrb.w     r2, [r8, #6]
+0007f1cc 0121       movs       r1, #1
+0007f1ce 00e0       b          #0x7f1d2
+0007f1d0 0021       movs       r1, #0
+0007f1d2 8242       cmp        r2, r0
+0007f1d4 05d8       bhi        #0x7f1e2
+0007f1d6 c145       cmp        sb, r8
+0007f1d8 07d1       bne        #0x7f1ea
+0007f1da 57f8280c   ldr        r0, [r7, #-0x28]
+0007f1de 8045       cmp        r8, r0
+0007f1e0 03d0       beq        #0x7f1ea
+0007f1e2 79b1       cbz        r1, #0x7f204
+0007f1e4 2868       ldr        r0, [r5]
+0007f1e6 0068       ldr        r0, [r0]
+0007f1e8 08e0       b          #0x7f1fc
+0007f1ea 2868       ldr        r0, [r5]
+0007f1ec 44f8049f   str        sb, [r4, #4]!
+0007f1f0 99f80420   ldrb.w     r2, [sb, #4]
+0007f1f4 0068       ldr        r0, [r0]
+0007f1f6 00ebc209   add.w      sb, r0, r2, lsl #3
+0007f1fa 19b1       cbz        r1, #0x7f204
+0007f1fc 98f80410   ldrb.w     r1, [r8, #4]
+0007f200 00ebc108   add.w      r8, r0, r1, lsl #3
+0007f204 bbf1000f   cmp.w      fp, #0
+0007f208 b9d0       beq        #0x7f17e
+0007f20a 01e0       b          #0x7f210
+0007f20c 0021       movs       r1, #0
+0007f20e e2e7       b          #0x7f1d6
+0007f210 287b       ldrb       r0, [r5, #0xc]
+0007f212 57f82c6c   ldr        r6, [r7, #-0x2c]
+0007f216 d7f80890   ldr.w      sb, [r7, #8]
+0007f21a 8642       cmp        r6, r0
+0007f21c 1cbf       itt        ne
+0007f21e 0020       movne      r0, #0
+0007f220 a860       strne      r0, [r5, #8]
+0007f222 57f8301c   ldr        r1, [r7, #-0x30]
+0007f226 57f8248c   ldr        r8, [r7, #-0x24]
+0007f22a ff29       cmp        r1, #0xff
+0007f22c 0ad0       beq        #0x7f244
+0007f22e 2868       ldr        r0, [r5]
+0007f230 d0f808c0   ldr.w      ip, [r0, #8]
+0007f234 82b0       sub        sp, #8
+0007f236 5046       mov        r0, sl
+0007f238 2a46       mov        r2, r5
+0007f23a 4346       mov        r3, r8
+0007f23c cdf80090   str.w      sb, [sp]
+0007f240 e047       blx        ip
+0007f242 02b0       add        sp, #8
+0007f244 2e73       strb       r6, [r5, #0xc]
+0007f246 2068       ldr        r0, [r4]
+0007f248 68b1       cbz        r0, #0x7f266
+0007f24a 8178       ldrb       r1, [r0, #2]
+0007f24c ff29       cmp        r1, #0xff
+0007f24e 08d0       beq        #0x7f262
+0007f250 2868       ldr        r0, [r5]
+0007f252 8668       ldr        r6, [r0, #8]
+0007f254 82b0       sub        sp, #8
+0007f256 5046       mov        r0, sl
+0007f258 2a46       mov        r2, r5
+0007f25a 4346       mov        r3, r8
+0007f25c 54f1d1f9   bl         #0x1d3602
+0007f260 02b0       add        sp, #8
+0007f262 043c       subs       r4, #4
+0007f264 efe7       b          #0x7f246
+0007f266 4af149fe   bl         #0x1c9efc
+0007f26a f0bd       pop        {r4, r5, r6, r7, pc}
+
+CODE active_object_message_adapter [0x807d4,0x807de) sha256=7f90d571e8ffdef91815bf8779efba4be3a82f16bb07b11ed2d0b2481c844363
+000807d4 0a46       mov        r2, r1
+000807d6 0979       ldrb       r1, [r1, #4]
+000807d8 0430       adds       r0, #4
+000807da fef708bc   b.w        #0x7efee
+
+CODE core_registry_bootstrap_binding [0x984d4,0x98550) sha256=4c0e03d12a9b010a9a2cf5b3c7869e4d7343a4c0b8d977278932b0ea4d830e3b
+000984d4 584c       ldr        r4, [pc, #0x160] ; [0x98638]=0x20114380
+000984d6 0021       movs       r1, #0
+000984d8 0422       movs       r2, #4
+000984da 04f10800   add.w      r0, r4, #8
+000984de b047       blx        r6
+000984e0 564e       ldr        r6, [pc, #0x158] ; [0x9863c]=0x20116e98
+000984e2 1521       movs       r1, #0x15
+000984e4 0122       movs       r2, #1
+000984e6 06f13800   add.w      r0, r6, #0x38
+000984ea 21f141fa   bl         #0x1b9970
+000984ee 0028       cmp        r0, #0
+000984f0 42f08d83   bne.w      #0x9ac0e
+000984f4 04f10c00   add.w      r0, r4, #0xc
+000984f8 24f178fe   bl         #0x1bd1ec
+000984fc 04f1100a   add.w      sl, r4, #0x10
+00098500 5046       mov        r0, sl
+00098502 23f13dfb   bl         #0x1bbb80
+00098506 4e48       ldr        r0, [pc, #0x138] ; [0x98640]=0x14008006
+00098508 4ff48051   mov.w      r1, #0x1000
+0009850c 6560       str        r5, [r4, #4]
+0009850e 8bf83950   strb.w     r5, [fp, #0x39]
+00098512 a4f77ff8   bl         #0x3c614
+00098516 1420       movs       r0, #0x14
+00098518 39f1c0ff   bl         #0x1d249c
+0009851c 0090       str        r0, [sp]
+0009851e 4948       ldr        r0, [pc, #0x124] ; [0x98644]=0x201174d8
+00098520 4949       ldr        r1, [pc, #0x124] ; [0x98648]=0x24d248
+00098522 00f12005   add.w      r5, r0, #0x20
+00098526 2846       mov        r0, r5
+00098528 25f1d6fc   bl         #0x1bded8
+0009852c 0b96       str        r6, [sp, #0x2c]
+0009852e 1c36       adds       r6, #0x1c
+00098530 0022       movs       r2, #0
+00098532 4649       ldr        r1, [pc, #0x118] ; [0x9864c]=0x41e41
+00098534 3bf144fc   bl         #0x1d3dc0
+00098538 2846       mov        r0, r5
+0009853a 37f108fd   bl         #0x1cff4e
+0009853e 08f12000   add.w      r0, r8, #0x20
+00098542 a9f7d3fb   bl         #0x41cec
+00098546 8bf84090   strb.w     sb, [fp, #0x40]
+0009854a 4148       ldr        r0, [pc, #0x104] ; [0x98650]=0x2005cd28
+0009854c 2194       str        r4, [sp, #0x84]
+0009854e e061       str        r0, [r4, #0x1c]
+
+CODE PSM19_registration_and_core_callback_installation [0x99394,0x993e0) sha256=46d0e701ceb98e203dc4ae56d38141094d7f5f6999a3160a0ed0f749526a98aa
+00099394 2199       ldr        r1, [sp, #0x84]
+00099396 0124       movs       r4, #1
+00099398 d1f86080   ldr.w      r8, [r1, #0x60]
+0009939c c8f80800   str.w      r0, [r8, #8]
+000993a0 3078       ldrb       r0, [r6]
+000993a2 88f83140   strb.w     r4, [r8, #0x31]
+000993a6 88f82800   strb.w     r0, [r8, #0x28]
+000993aa b6f80100   ldrh.w     r0, [r6, #1]
+000993ae a8f82900   strh.w     r0, [r8, #0x29]
+000993b2 1920       movs       r0, #0x19
+000993b4 9a49       ldr        r1, [pc, #0x268] ; [0x99620]=0x4f611
+000993b6 cff761f8   bl         #0x6847c
+000993ba 2098       ldr        r0, [sp, #0x80]
+000993bc c460       str        r4, [r0, #0xc]
+000993be 0020       movs       r0, #0
+000993c0 08f1100c   add.w      ip, r8, #0x10
+000993c4 c8f82c00   str.w      r0, [r8, #0x2c]
+000993c8 9648       ldr        r0, [pc, #0x258] ; [0x99624]=0x200029a4
+000993ca c8f80c00   str.w      r0, [r8, #0xc]
+000993ce 9649       ldr        r1, [pc, #0x258] ; [0x99628]=0x22e298
+000993d0 91e87d00   ldm.w      r1, {r0, r2, r3, r4, r5, r6}
+000993d4 8ce87d00   stm.w      ip, {r0, r2, r3, r4, r5, r6}
+000993d8 1920       movs       r0, #0x19
+000993da 9449       ldr        r1, [pc, #0x250] ; [0x9962c]=0x51201
+000993dc cff780f8   bl         #0x684e0
+
+CODE A2DP_stream_stop_override [0x103afe,0x103b22) sha256=7e07472ef48e11b7603de7181a369d3440c8dbf12fc628fdf6e80da706ea6b5f
+00103afe d0b5       push       {r4, r6, r7, lr}
+00103b00 02af       add        r7, sp, #8
+00103b02 0446       mov        r4, r0
+00103b04 0068       ldr        r0, [r0]
+00103b06 c7f080f9   bl         #0x1cae0a
+00103b0a 28b1       cbz        r0, #0x103b18
+00103b0c d4f8e000   ldr.w      r0, [r4, #0xe0]
+00103b10 0168       ldr        r1, [r0]
+00103b12 d1f8d010   ldr.w      r1, [r1, #0xd0]
+00103b16 8847       blx        r1
+00103b18 2046       mov        r0, r4
+00103b1a bde8d040   pop.w      {r4, r6, r7, lr}
+00103b1e 00f037bb   b.w        #0x104190
+
+CODE A2DP_stream_optional_child_guard [0x103f84,0x103f90) sha256=c5ed349dfb6a35de07be4bdc4b0e22b5ec797870d8d7deaf21757e2437499730
+00103f84 d0f8e000   ldr.w      r0, [r0, #0xe0]
+00103f88 0028       cmp        r0, #0
+00103f8a 18bf       it         ne
+00103f8c 0120       movne      r0, #1
+00103f8e 7047       bx         lr
+
+CODE shared_stream_stop_message [0x104190,0x1041b8) sha256=1496fc0c2c13ed99fea0ebe201d65e4b93466b24d51dcf9575048c6c3cc9ec6c
+00104190 d0b5       push       {r4, r6, r7, lr}
+00104192 02af       add        r7, sp, #8
+00104194 c8f0c1fb   bl         #0x1cc91a
+00104198 28b1       cbz        r0, #0x1041a6
+0010419a c6f022f8   bl         #0x1ca1e2
+0010419e 0648       ldr        r0, [pc, #0x18] ; [0x1041b8]=0x237140
+001041a0 c4f0adfc   bl         #0x1c8afe
+001041a4 01e0       b          #0x1041aa
+001041a6 c5f021ff   bl         #0x1c9fec
+001041aa 628d       ldrh       r2, [r4, #0x2a]
+001041ac 206b       ldr        r0, [r4, #0x30]
+001041ae 0321       movs       r1, #3
+001041b0 bde8d040   pop.w      {r4, r6, r7, lr}
+001041b4 00f07eb9   b.w        #0x1044b4
+
+CODE stream_list_stop_method [0x105570,0x1055a6) sha256=4085e37ffd755aad67ff184b23e52b82c55c70ee6fc6978a711ceeafebbf5ca7
+00105570 b0b5       push       {r4, r5, r7, lr}
+00105572 02af       add        r7, sp, #8
+00105574 0d46       mov        r5, r1
+00105576 0446       mov        r4, r0
+00105578 00f05cf8   bl         #0x105634
+0010557c 50b1       cbz        r0, #0x105594
+0010557e f7f727fb   bl         #0xfcbd0
+00105582 50b1       cbz        r0, #0x10559a
+00105584 c4f02dfe   bl         #0x1ca1e2
+00105588 0748       ldr        r0, [pc, #0x1c] ; [0x1055a8]=0x2382a8
+0010558a d580       strh       r5, [r2, #6]
+0010558c c3f0b7fa   bl         #0x1c8afe
+00105590 0025       movs       r5, #0
+00105592 06e0       b          #0x1055a2
+00105594 40f6ec65   movw       r5, #0xeec
+00105598 03e0       b          #0x1055a2
+0010559a caf039f8   bl         #0x1cf610
+0010559e 7bf707f9   bl         #0x807b0
+001055a2 2846       mov        r0, r5
+001055a4 b0bd       pop        {r4, r5, r7, pc}
+
+CODE stream_list_find_stream_method [0x1055ac,0x1055c4) sha256=19f82c72858efc7285bfff5103aea9bd0779d127ac6ac4d7d67f3de2a655a414
+001055ac 31b1       cbz        r1, #0x1055bc
+001055ae 80b5       push       {r7, lr}
+001055b0 6f46       mov        r7, sp
+001055b2 00f03ff8   bl         #0x105634
+001055b6 18b1       cbz        r0, #0x1055c0
+001055b8 0068       ldr        r0, [r0]
+001055ba 80bd       pop        {r7, pc}
+001055bc 0020       movs       r0, #0
+001055be 7047       bx         lr
+001055c0 0020       movs       r0, #0
+001055c2 80bd       pop        {r7, pc}
+
+CODE stream_list_id_lookup [0x105634,0x10564a) sha256=9a377f48399118f8b5990057b86d098c29f7f3063226c5f070175e77d5d18276
+00105634 7030       adds       r0, #0x70
+00105636 0068       ldr        r0, [r0]
+00105638 28b1       cbz        r0, #0x105646
+0010563a 0268       ldr        r2, [r0]
+0010563c 528d       ldrh       r2, [r2, #0x2a]
+0010563e 8a42       cmp        r2, r1
+00105640 02d0       beq        #0x105648
+00105642 0c30       adds       r0, #0xc
+00105644 f7e7       b          #0x105636
+00105646 0020       movs       r0, #0
+00105648 7047       bx         lr
+
+CODE audio_stop_work_submission [0x10f624,0x10f644) sha256=34ff57403633923b1433fc8fb91f2e58583f44db53705dd639fa35e8450f2547
+0010f624 dcb5       push       {r2, r3, r4, r6, r7, lr}
+0010f626 04af       add        r7, sp, #0x10
+0010f628 27f80a0c   strh       r0, [r7, #-0xa]
+0010f62c 1723       movs       r3, #0x17
+0010f62e 0548       ldr        r0, [pc, #0x14] ; [0x10f644]=0x20114cb8
+0010f630 406e       ldr        r0, [r0, #0x64]
+0010f632 0549       ldr        r1, [pc, #0x14] ; [0x10f648]=0x201189b4
+0010f634 896b       ldr        r1, [r1, #0x38]
+0010f636 0c69       ldr        r4, [r1, #0x10]
+0010f638 044a       ldr        r2, [pc, #0x10] ; [0x10f64c]=0x10f9fd
+0010f63a a7f10a01   sub.w      r1, r7, #0xa
+0010f63e a047       blx        r4
+0010f640 80b2       uxth       r0, r0
+0010f642 dcbd       pop        {r2, r3, r4, r6, r7, pc}
+
+CODE audio_stop_work_callback [0x10f9fc,0x10fa38) sha256=2e45c831114677ec15540e975c6cbd7e8bf8af14b912108ac41cff1749fd0874
+0010f9fc f0b5       push       {r4, r5, r6, r7, lr}
+0010f9fe 03af       add        r7, sp, #0xc
+0010fa00 4df804bd   str        fp, [sp, #-0x4]!
+0010fa04 82b0       sub        sp, #8
+0010fa06 0446       mov        r4, r0
+0010fa08 0288       ldrh       r2, [r0]
+0010fa0a 0b48       ldr        r0, [pc, #0x2c] ; [0x10fa38]=0x14ee1e0d
+0010fa0c c1f0d2fe   bl         #0x1d17b4
+0010fa10 2188       ldrh       r1, [r4]
+0010fa12 0b48       ldr        r0, [pc, #0x2c] ; [0x10fa40]=0x20114cb8
+0010fa14 006f       ldr        r0, [r0, #0x70]
+0010fa16 0b4a       ldr        r2, [pc, #0x2c] ; [0x10fa44]=0x20074bc0
+0010fa18 1268       ldr        r2, [r2]
+0010fa1a d269       ldr        r2, [r2, #0x1c]
+0010fa1c 9047       blx        r2
+0010fa1e 0546       mov        r5, r0
+0010fa20 0004       lsls       r0, r0, #0x10
+0010fa22 07d0       beq        #0x10fa34
+0010fa24 a8b2       uxth       r0, r5
+0010fa26 2288       ldrh       r2, [r4]
+0010fa28 0023       movs       r3, #0
+0010fa2a 0196       str        r6, [sp, #4]
+0010fa2c 0090       str        r0, [sp]
+0010fa2e 0348       ldr        r0, [pc, #0xc] ; [0x10fa3c]=0x25ee1e0e
+0010fa30 fdf79cfc   bl         #0x10d36c
+0010fa34 b9f0c7bd   b.w        #0x1c95c6
+
+CODE stream_list_bootstrap [0x11136c,0x1113be) sha256=4cb7773fc9fd17725588e0f77255faeec8a839894866c1322663e0f7633bcc67
+0011136c ae4d       ldr        r5, [pc, #0x2b8] ; [0x111628]=0x20074bc0
+0011136e af49       ldr        r1, [pc, #0x2bc] ; [0x11162c]=0x807ff
+00111370 af4a       ldr        r2, [pc, #0x2bc] ; [0x111630]=0x23b330
+00111372 249b       ldr        r3, [sp, #0x90]
+00111374 1f9c       ldr        r4, [sp, #0x7c]
+00111376 2846       mov        r0, r5
+00111378 a047       blx        r4
+0011137a c5f844b0   str.w      fp, [r5, #0x44]
+0011137e c5f840b0   str.w      fp, [r5, #0x40]
+00111382 c5f834a0   str.w      sl, [r5, #0x34]
+00111386 40f838bf   str        fp, [r0, #0x38]!
+0011138a 2c46       mov        r4, r5
+0011138c a949       ldr        r1, [pc, #0x2a4] ; [0x111634]=0x238294
+0011138e c2f0fafe   bl         #0x1d4186
+00111392 44f8301f   str        r1, [r4, #0x30]!
+00111396 daf80010   ldr.w      r1, [sl]
+0011139a 1460       str        r4, [r2]
+0011139c ea63       str        r2, [r5, #0x3c]
+0011139e caf80800   str.w      r0, [sl, #8]
+001113a2 2246       mov        r2, r4
+001113a4 a448       ldr        r0, [pc, #0x290] ; [0x111638]=0x238260
+001113a6 ad64       str        r5, [r5, #0x48]
+001113a8 4b68       ldr        r3, [r1, #4]
+001113aa 44f24d41   movw       r1, #0x444d
+001113ae c0f0a5f8   bl         #0x1d14fc
+001113b2 686b       ldr        r0, [r5, #0x34]
+001113b4 2246       mov        r2, r4
+001113b6 b8f01bfc   bl         #0x1c9bf0
+001113ba 2598       ldr        r0, [sp, #0x94]
+001113bc 2299       ldr        r1, [sp, #0x88]
+
+CODE audio_callback_table_copy [0x111bd0,0x111c06) sha256=7026d7785dd1b3c0561e30201f4260fea35c1caf181086ba3079729e1055e42c
+00111bd0 9a4d       ldr        r5, [pc, #0x268] ; [0x111e3c]=0x20114570
+00111bd2 a046       mov        r8, r4
+00111bd4 4c22       movs       r2, #0x4c
+00111bd6 286e       ldr        r0, [r5, #0x60]
+00111bd8 994c       ldr        r4, [pc, #0x264] ; [0x111e40]=0x238fc0
+00111bda 3830       adds       r0, #0x38
+00111bdc bdf055fc   bl         #0x1cf48a
+00111be0 984e       ldr        r6, [pc, #0x260] ; [0x111e44]=0x41991
+00111be2 b047       blx        r6
+00111be4 c047       blx        r8
+00111be6 286d       ldr        r0, [r5, #0x50]
+00111be8 2146       mov        r1, r4
+00111bea 4c22       movs       r2, #0x4c
+00111bec 3c30       adds       r0, #0x3c
+00111bee 07f7b1fb   bl         #0x19354
+00111bf2 b047       blx        r6
+00111bf4 c047       blx        r8
+00111bf6 e86b       ldr        r0, [r5, #0x3c]
+00111bf8 2146       mov        r1, r4
+00111bfa 4c22       movs       r2, #0x4c
+00111bfc 5c30       adds       r0, #0x5c
+00111bfe 07f7a9fb   bl         #0x19354
+00111c02 b047       blx        r6
+00111c04 c047       blx        r8
+
+CODE A2DP_stream_class_installation [0x111eba,0x111ec2) sha256=669b92524357ccebd652894fabee62ba1d371556ca58ca0fffe858b58816d817
+00111eba 1b48       ldr        r0, [pc, #0x6c] ; [0x111f28]=0x237d64
+00111ebc 2246       mov        r2, r4
+00111ebe 0830       adds       r0, #8
+00111ec0 2060       str        r0, [r4]
+
+CODE shared_stream_action_dispatch_static [0x115e84,0x115e96) sha256=d56ea250937017d21d271bbffd0f990df81cbed1432c6c62eb5a2500ba5f2a50
+00115e84 bfb5       push       {r0, r1, r2, r3, r4, r5, r7, lr}
+00115e86 06af       add        r7, sp, #0x18
+00115e88 2729       cmp        r1, #0x27
+00115e8a 00f2f880   bhi.w      #0x11607e
+00115e8e 0446       mov        r4, r0
+00115e90 bd68       ldr        r5, [r7, #8]
+00115e92 dfe811f0   tbh        [pc, r1, lsl #1]
+
+CODE shared_stream_stop_action5_static [0x1160a0,0x1160c6) sha256=30aa1fbe03b16f5ee2aed09bc1c3d9e734269d14d8c98a5e10c662646e2a99ff
+001160a0 b5f029fc   bl         #0x1cb8f6
+001160a4 f0b1       cbz        r0, #0x1160e4
+001160a6 a06c       ldr        r0, [r4, #0x48]
+001160a8 e0b1       cbz        r0, #0x1160e4
+001160aa 0168       ldr        r1, [r0]
+001160ac ca69       ldr        r2, [r1, #0x1c]
+001160ae 02a9       add        r1, sp, #8
+001160b0 9047       blx        r2
+001160b2 dde90223   ldrd       r2, r3, [sp, #8]
+001160b6 42ea0300   orr.w      r0, r2, r3
+001160ba b8f057fd   bl         #0x1ceb6c
+001160be 2046       mov        r0, r4
+001160c0 eef7a4fc   bl         #0x104a0c
+001160c4 bfbd       pop        {r0, r1, r2, r3, r4, r5, r7, pc}
+
+CODE shared_stream_stop_no_decoder_fallback_static [0x1160e4,0x1160f4) sha256=1a734df17f4ceabc72b974169b2bb9b5c424168186b575a48552a203515eada0
+001160e4 e6f774fd   bl         #0xfcbd0
+001160e8 0028       cmp        r0, #0
+001160ea 3cd0       beq        #0x116166
+001160ec 0246       mov        r2, r0
+001160ee 4ff48f70   mov.w      r0, #0x11e
+001160f2 2ee0       b          #0x116152
+
+CODE stream_list_action_dispatch [0x1161ac,0x1161c6) sha256=bb363ae6c517ffe09fd43e6d61b85b052db6adef15dabc619d8760e56b61fcf0
+001161ac f0b5       push       {r4, r5, r6, r7, lr}
+001161ae 03af       add        r7, sp, #0xc
+001161b0 2de9800f   push.w     {r7, r8, sb, sl, fp}
+001161b4 8046       mov        r8, r0
+001161b6 b868       ldr        r0, [r7, #8]
+001161b8 0229       cmp        r1, #2
+001161ba 53d0       beq        #0x116264
+001161bc 0129       cmp        r1, #1
+001161be 38d0       beq        #0x116232
+001161c0 0029       cmp        r1, #0
+001161c2 40f0d780   bne.w      #0x116374
+
+CODE stream_list_action2 [0x116264,0x116284) sha256=fba5f0c24938ad366b8e3e1f9e0af01e47b669d3aaf365ebbc5838e0b60175a5
+00116264 c188       ldrh       r1, [r0, #6]
+00116266 d8f80000   ldr.w      r0, [r8]
+0011626a 026a       ldr        r2, [r0, #0x20]
+0011626c 4046       mov        r0, r8
+0011626e 9047       blx        r2
+00116270 0028       cmp        r0, #0
+00116272 00f07f80   beq.w      #0x116374
+00116276 0168       ldr        r1, [r0]
+00116278 896c       ldr        r1, [r1, #0x48]
+0011627a bde8080f   pop.w      {r3, r8, sb, sl, fp}
+0011627e bde8f040   pop.w      {r4, r5, r6, r7, lr}
+00116282 0847       bx         r1
+
+CODE replayed_helper_1c8afe [0x1c8afe,0x1c8b0c) sha256=35829f194a6b796d6943bafc09e56184c2c5cce1584b10ed018a95d55c6488cf
+001c8afe 0830       adds       r0, #8
+001c8b00 1060       str        r0, [r2]
+001c8b02 e069       ldr        r0, [r4, #0x1c]
+001c8b04 0168       ldr        r1, [r0]
+001c8b06 0b69       ldr        r3, [r1, #0x10]
+001c8b08 2146       mov        r1, r4
+001c8b0a 1847       bx         r3
+
+CODE replayed_helper_1c95c6 [0x1c95c6,0x1c95d0) sha256=d65577c04f30a64121f6771b1be072f989769f8ab51ab9a5edc05da7783eae4e
+001c95c6 2846       mov        r0, r5
+001c95c8 02b0       add        sp, #8
+001c95ca 5df804bb   ldr        fp, [sp], #4
+001c95ce f0bd       pop        {r4, r5, r6, r7, pc}
+
+CODE replayed_helper_1c9644 [0x1c9644,0x1c964e) sha256=8aa527f60d7e290e5886708aafaadf7a218959a4f07e0c797ffdb360676c75ce
+001c9644 2846       mov        r0, r5
+001c9646 02b0       add        sp, #8
+001c9648 5df8048b   ldr        r8, [sp], #4
+001c964c f0bd       pop        {r4, r5, r6, r7, pc}
+
+CODE replayed_helper_1c9ea2 [0x1c9ea2,0x1c9eaa) sha256=efb64b3294b9bbceb140db1ee50aef02edfa525af4954fd0ee66dcf3acaafeed
+001c9ea2 07b0       add        sp, #0x1c
+001c9ea4 bde8000f   pop.w      {r8, sb, sl, fp}
+001c9ea8 f0bd       pop        {r4, r5, r6, r7, pc}
+
+CODE replayed_helper_1c9efc [0x1c9efc,0x1c9f08) sha256=672943ea701929049b8056f9028cf158fa2a6803894f56a5442d5b7142fbbe74
+001c9efc a7f11c04   sub.w      r4, r7, #0x1c
+001c9f00 a546       mov        sp, r4
+001c9f02 bde8000f   pop.w      {r8, sb, sl, fp}
+001c9f06 7047       bx         lr
+
+CODE replayed_helper_1ca1e2 [0x1ca1e2,0x1ca1ec) sha256=7777eb8cb2bea23f67b89bb5ee0b973d8a3af13f20ed3515bd010db27f9e78c8
+001ca1e2 0246       mov        r2, r0
+001ca1e4 4ff48170   mov.w      r0, #0x102
+001ca1e8 9080       strh       r0, [r2, #4]
+001ca1ea 7047       bx         lr
+
+CODE replayed_helper_1cad70 [0x1cad70,0x1cad78) sha256=4a26fd515a5c3dcf2b125dcbf4692356314d606592c09d8ed3d897c461b5cb33
+001cad70 3046       mov        r0, r6
+001cad72 bde8080f   pop.w      {r3, r8, sb, sl, fp}
+001cad76 f0bd       pop        {r4, r5, r6, r7, pc}
+
+CODE replayed_helper_1cae0a [0x1cae0a,0x1cae12) sha256=e7f02fce783373b65fd2722eaa9743e953a166b1c6490c62fd7b6dde8166c8bc
+001cae0a d0f8c410   ldr.w      r1, [r0, #0xc4]
+001cae0e 2046       mov        r0, r4
+001cae10 0847       bx         r1
+
+CODE replayed_helper_1cb2e4 [0x1cb2e4,0x1cb2ec) sha256=a35d3f7916f20e2d347e96bc32ddae18f7cfdf8ccf11be81dffd02d19467a99a
+001cb2e4 2146       mov        r1, r4
+001cb2e6 2a46       mov        r2, r5
+001cb2e8 71f630b9   b.w        #0x3c54c
+
+CODE replayed_helper_1cc14c [0x1cc14c,0x1cc166) sha256=72c30df356c68deeea65e568dbef26803e55d74b681789aba2747384a0e22845
+001cc14c 9046       mov        r8, r2
+001cc14e 0e46       mov        r6, r1
+001cc150 8246       mov        sl, r0
+001cc152 4ff00009   mov.w      sb, #0
+001cc156 0021       movs       r1, #0
+001cc158 7c22       movs       r2, #0x7c
+001cc15a 1d46       mov        r5, r3
+001cc15c 5846       mov        r0, fp
+001cc15e 07f81d9c   strb       sb, [r7, #-0x1d]
+001cc162 4df685b9   b.w        #0x19470
+
+CODE replayed_helper_1cc4f8 [0x1cc4f8,0x1cc500) sha256=3661d80f5b97b9501ed76529a34a7a932d36beafea1ab7318754f09d4eed8608
+001cc4f8 c06b       ldr        r0, [r0, #0x3c]
+001cc4fa c068       ldr        r0, [r0, #0xc]
+001cc4fc a2f604b9   b.w        #0x6e708
+
+CODE replayed_helper_1cc864 [0x1cc864,0x1cc86a) sha256=ee9c563a21fd28bf385f9794c418ee9ddc04b3f59d857556bc694ad540b74434
+001cc864 bde8000f   pop.w      {r8, sb, sl, fp}
+001cc868 f0bd       pop        {r4, r5, r6, r7, pc}
+
+CODE replayed_helper_1cc91a [0x1cc91a,0x1cc920) sha256=67b6d969b64c97be9476cb999a857aeb9bd551acf5c1e522ed095200cdca4222
+001cc91a 0446       mov        r4, r0
+001cc91c 30f758b9   b.w        #0xfcbd0
+
+CODE replayed_helper_1cca6a [0x1cca6a,0x1cca70) sha256=e25fe172d7fd28d4528490c2386086d6b0b91d224bde64233c89549c5d52728a
+001cca6a 3046       mov        r0, r6
+001cca6c 4cf600bd   b.w        #0x19470
+
+CODE replayed_helper_1ccc1c [0x1ccc1c,0x1ccc22) sha256=ff55998e57dd0c51be8a1653271c3ac1299cac49fcb07c87da4a203736e4b434
+001ccc1c bde80e0f   pop.w      {r1, r2, r3, r8, sb, sl, fp}
+001ccc20 f0bd       pop        {r4, r5, r6, r7, pc}
+
+CODE replayed_helper_1ccf08 [0x1ccf08,0x1ccf10) sha256=20c2e6a3169b59cb219d6b1f1c3552a0c3dce4fffb0963b50f03f0879c19e0e3
+001ccf08 a7f11d01   sub.w      r1, r7, #0x1d
+001ccf0c a1f6cdbc   b.w        #0x6e8aa
+
+CODE replayed_helper_1cd0f2 [0x1cd0f2,0x1cd0fa) sha256=f8ff351e26ab2bbeb2932404f77eb4420d6d7618103eeb9f28276bd1c04390af
+001cd0f2 2146       mov        r1, r4
+001cd0f4 2a46       mov        r2, r5
+001cd0f6 6ff68dba   b.w        #0x3c614
+
+CODE replayed_helper_1cd3fa [0x1cd3fa,0x1cd400) sha256=0007859973a6c120f1f853c329902052584dab9749c41e7b09a44e19bc7bbc8c
+001cd3fa 0230       adds       r0, #2
+001cd3fc 6ff60ab9   b.w        #0x3c614
+
+CODE replayed_helper_1cd7b6 [0x1cd7b6,0x1cd7bc) sha256=60daf084f37ac4081647f45c28d3452afeadbb19f1cccd9fd5fa0ae79d599de3
+001cd7b6 2046       mov        r0, r4
+001cd7b8 a1f677b8   b.w        #0x6e8aa
+
+CODE replayed_helper_1cd8a2 [0x1cd8a2,0x1cd8aa) sha256=5007a08b421c3a8eb094ae94ca77f61d389913a6f59f2ddaf7600720cd25fb41
+001cd8a2 0021       movs       r1, #0
+001cd8a4 0022       movs       r2, #0
+001cd8a6 0025       movs       r5, #0
+001cd8a8 7047       bx         lr
+
+CODE replayed_helper_1cdf64 [0x1cdf64,0x1cdf6a) sha256=61bb206727a8970c0531b53ff0bdff2b2150b898cea84f82e03a9db717860b0d
+001cdf64 bde80f0b   pop.w      {r0, r1, r2, r3, r8, sb, fp}
+001cdf68 f0bd       pop        {r4, r5, r6, r7, pc}
+
+CODE replayed_helper_1ce45e [0x1ce45e,0x1ce464) sha256=0d09bda3854b667e4bfef769bbf1fadd6366343ebacce887d5e16677b3632e6f
+001ce45e 2846       mov        r0, r5
+001ce460 a0f6acbc   b.w        #0x6edbc
+
+CODE replayed_helper_1cf1c6 [0x1cf1c6,0x1cf1cc) sha256=04eee6aa298824aeb0d3073f7fc45481330acc08354e1dd5c1af12e8f091fe4f
+001cf1c6 2846       mov        r0, r5
+001cf1c8 9ff66fbb   b.w        #0x6e8aa
+
+CODE replayed_helper_1cf84e [0x1cf84e,0x1cf85c) sha256=872d288b6bd3f746046e77e1718064ad56a449834fd05f73f5183149e6cb4ee4
+001cf84e 0021       movs       r1, #0
+001cf850 0022       movs       r2, #0
+001cf852 c176       strb       r1, [r0, #0x1b]
+001cf854 80f86210   strb.w     r1, [r0, #0x62]
+001cf858 a8f62eb9   b.w        #0x77ab8
+
+CODE replayed_helper_1cfdc8 [0x1cfdc8,0x1cfdd4) sha256=ccf7340da66611bef26fbdd5263d298f3d42bd5fac6289404e472d9b0d684ce8
+001cfdc8 0025       movs       r5, #0
+001cfdca 9046       mov        r8, r2
+001cfdcc 0c46       mov        r4, r1
+001cfdce 0646       mov        r6, r0
+001cfdd0 002b       cmp        r3, #0
+001cfdd2 7047       bx         lr
+
+CODE replayed_helper_1cfe68 [0x1cfe68,0x1cfe6e) sha256=a82ba7d16b656554a326b86493bf3f042091f7d7a947ff841c77903244ff596e
+001cfe68 8008       lsrs       r0, r0, #2
+001cfe6a 80f675bf   b.w        #0x50d58
+
+CODE replayed_helper_1d0c8e [0x1d0c8e,0x1d0c9c) sha256=5a0c3294a3045251fe225115f34dc7bad65bfeaa61fd5680a4456ce210a6293c
+001d0c8e 00eb8000   add.w      r0, r0, r0, lsl #2
+001d0c92 096e       ldr        r1, [r1, #0x60]
+001d0c94 8968       ldr        r1, [r1, #8]
+001d0c96 01ebc000   add.w      r0, r1, r0, lsl #3
+001d0c9a 7047       bx         lr
+
+CODE replayed_helper_1d1048 [0x1d1048,0x1d1050) sha256=2656304160fd09a9ce18117ac0504dfa22af0663f13a49ebe41a02deba24c3be
+001d1048 4146       mov        r1, r8
+001d104a 2246       mov        r2, r4
+001d104c 6bf6e2ba   b.w        #0x3c614
+
+CODE replayed_helper_1d1148 [0x1d1148,0x1d114e) sha256=0d1472a71d874a80f885abf046a2cbb8901b208f1373ebae94597c8dff4997ca
+001d1148 2146       mov        r1, r4
+001d114a 6bf6ffb9   b.w        #0x3c54c
+
+CODE replayed_helper_1d128e [0x1d128e,0x1d1294) sha256=ef8ded804491fb12b29f9b415ead7be16f4ec1d967b4c08062a7aff770cde7d0
+001d128e 3146       mov        r1, r6
+001d1290 6bf6c0b9   b.w        #0x3c614
+
+CODE stream_list_bootstrap_vtable_plus8_helper [0x1d14fc,0x1d1504) sha256=b105e9e989a0d50804c5d41db1385e0f8378bb65fc7d54a89a0e21f4da40f4a0
+001d14fc 0830       adds       r0, #8
+001d14fe 2860       str        r0, [r5]
+001d1500 5046       mov        r0, sl
+001d1502 1847       bx         r3
+
+CODE replayed_helper_1d17b4 [0x1d17b4,0x1d17bc) sha256=8dd0ce2cb3ffd1306bf29fe3d9cb6d4af7889dca86c306faae8e06622085e3b1
+001d17b4 0023       movs       r3, #0
+001d17b6 0026       movs       r6, #0
+001d17b8 3bf7d8bd   b.w        #0x10d36c
+
+CODE replayed_helper_1d18ee [0x1d18ee,0x1d18fe) sha256=10850c229060da7bf2ed1d7abc4c11b438e55cdcaff72cda85fb2b5a881dd307
+001d18ee 17f81d0c   ldrb       r0, [r7, #-0x1d]
+001d18f2 8508       lsrs       r5, r0, #2
+001d18f4 f07a       ldrb       r0, [r6, #0xb]
+001d18f6 07f81d5c   strb       r5, [r7, #-0x1d]
+001d18fa 0028       cmp        r0, #0
+001d18fc 7047       bx         lr
+
+CODE replayed_helper_1d1ce6 [0x1d1ce6,0x1d1cee) sha256=c11a5651e4844474ebacf4de1e046a9f1055a25f0a7a9f80e5917bd1f570bcfe
+001d1ce6 0446       mov        r4, r0
+001d1ce8 807a       ldrb       r0, [r0, #0xa]
+001d1cea 0128       cmp        r0, #1
+001d1cec 7047       bx         lr
+
+CODE replayed_helper_1d3602 [0x1d3602,0x1d3608) sha256=23ed1ec4436ea475fb8f42216bd6a5cf202c6d0616c5e4ddfc7a3c0f34d72752
+001d3602 cdf80090   str.w      sb, [sp]
+001d3606 3047       bx         r6
+
+CODE replayed_helper_1d3fdc [0x1d3fdc,0x1d3fe2) sha256=8689cf507222180d00dd2ff1ed1da161676c83c2e53bc5f796f5f9de6825a44f
+001d3fdc 2846       mov        r0, r5
+001d3fde a3f683b9   b.w        #0x772e8
+
+CODE replayed_helper_1d40e2 [0x1d40e2,0x1d40e8) sha256=71af1a64427be03f6ef1377fde51b6ae1592a56e1fc5382051c2e536c94f1d68
+001d40e2 2046       mov        r0, r4
+001d40e4 7af6e0bf   b.w        #0x4f0a8
+
+DATA literal_04f0d4 [0x4f0d4,0x4f0d8) sha256=02f859ae8a3ef30a832c686f635215a3c1e06de1a73d81ce5a4dd5ac9454b39d
+0004f0d4 80 43 11 20
+
+DATA literal_04f260 [0x4f260,0x4f264) sha256=02f859ae8a3ef30a832c686f635215a3c1e06de1a73d81ce5a4dd5ac9454b39d
+0004f260 80 43 11 20
+
+DATA literal_04f630 [0x4f630,0x4f634) sha256=02f859ae8a3ef30a832c686f635215a3c1e06de1a73d81ce5a4dd5ac9454b39d
+0004f630 80 43 11 20
+
+DATA literal_04f634 [0x4f634,0x4f638) sha256=dbcb4654791d0bba70cb15400ecefb25daff247c2d5f44ca655748f09ae50804
+0004f634 cd f7 04 00
+
+DATA literal_04f638 [0x4f638,0x4f63c) sha256=634e6be07d682d43f24fcfc487aea025a850f9ccda04e9cb816457e4933f78f8
+0004f638 45 f6 04 00
+
+DATA literal_04f63c [0x4f63c,0x4f640) sha256=ea130a73161abd5c49484a7856bf9fa7b8db6a469e0368ba0b797c20c90b0939
+0004f63c d9 f0 04 00
+
+DATA literal_04f640 [0x4f640,0x4f644) sha256=6afda57c14685bf54aee81509c2614f4ca14c28085e77e041a4b746be1cd8807
+0004f640 7c b3 00 20
+
+DATA signal_TBB [0x4f8d8,0x4f8e5) sha256=2a25b9859fd0bbf40cc804eb1d763483b1e82d11a9e7e43af9064eb46400ca01
+0004f8d8 3f 07 32 34 22 38 3a 36 3e 28 3c 1e 24
+
+DATA literal_04f974 [0x4f974,0x4f978) sha256=c5d34108a6d457bf6f61ebba773ddabeab897ca9c18d630c1a76847b18869168
+0004f974 2f 80 03 05
+
+DATA literal_04f978 [0x4f978,0x4f97c) sha256=44014d8a7462eb8d77b5aa40480cffa211e92f4c700c64d28ab28cf5080ac45f
+0004f978 30 80 03 24
+
+DATA literal_04f97c [0x4f97c,0x4f980) sha256=dc5c0997da131b656b9c3119f4ca14579eab857403a759ab386e590ca547869c
+0004f97c 31 80 03 15
+
+DATA literal_04f980 [0x4f980,0x4f984) sha256=7aa2106a6ce478259c33ff1b64264fbf7b25fa9c28c1a9d9b78bab27a62180d4
+0004f980 ad fa 04 00
+
+DATA literal_04f984 [0x4f984,0x4f988) sha256=784d4b6b762725c9ff0dbb119052fdc3aaed588f7840658141b140ae5d057352
+0004f984 7d fc 04 00
+
+DATA literal_04f988 [0x4f988,0x4f98c) sha256=2ebe18176f13855017e056c10ed729cde59acf380085e4619389449c63a979eb
+0004f988 59 fd 04 00
+
+DATA literal_04f98c [0x4f98c,0x4f990) sha256=e0283648f8b0ef1d86f4b2a476b5fbd664b7655409bb01e50ceb35eb45bc17c8
+0004f98c 6d 00 05 00
+
+DATA literal_04f990 [0x4f990,0x4f994) sha256=c6065cb1aeec8d3d0a976e736ea577e0b6c5ecc0cc7efee0cae986c9c908f266
+0004f990 b5 01 05 00
+
+DATA literal_04f994 [0x4f994,0x4f998) sha256=7f7cf470340fc2c11e473e6feb5756af275b37bbc5809fa8a98e668a4ff72968
+0004f994 51 03 05 00
+
+DATA literal_04f998 [0x4f998,0x4f99c) sha256=1b9c05ec20db5cfef94484289735333de08babf6d5ed3280ae8d6eb4607c034f
+0004f998 89 04 05 00
+
+DATA literal_04f99c [0x4f99c,0x4f9a0) sha256=b1bb3c8603b772e0d90d86c6e82328938d2272344d6e9db4a6c19cfd5dc80e58
+0004f99c 49 06 05 00
+
+DATA literal_04f9a0 [0x4f9a0,0x4f9a4) sha256=803f94a95975c9d1fa3ba713c56d2d2ba0bc92b5b5594ff96680f62fabd2cc9c
+0004f9a0 99 06 05 00
+
+DATA literal_04f9a4 [0x4f9a4,0x4f9a8) sha256=17df2a8bbbc467b458a93fe852b8442663607a94cbd6ced344293be7dd1e8236
+0004f9a4 b5 07 05 00
+
+DATA literal_04f9a8 [0x4f9a8,0x4f9ac) sha256=7a67b58add87c2b8000edc47571b4c4a7ddbdc36a5dfbbfe1fb9a9298fa041d9
+0004f9a8 c5 08 05 00
+
+DATA literal_04f9ac [0x4f9ac,0x4f9b0) sha256=c3dac09f6b8e17296169247bdf513da200c20f58c4e9c620cffb7e6f639e7c5a
+0004f9ac 59 09 05 00
+
+DATA literal_04f9b0 [0x4f9b0,0x4f9b4) sha256=c2d9704372d3225debe3795e794303fe3fa04e7535b6c6859c3b4b97e2a6db3a
+0004f9b0 49 0a 05 00
+
+DATA literal_04f9b4 [0x4f9b4,0x4f9b8) sha256=4e9271a009645a22db7d204683e2cba3e022563406f1c65c863537c6345e566a
+0004f9b4 f1 0a 05 00
+
+DATA literal_04f9b8 [0x4f9b8,0x4f9bc) sha256=c5267cfe2706bfafe2667de64f53ad670af1ec70da5d427925699a25634baec8
+0004f9b8 c1 f9 04 00
+
+DATA literal_04f9bc [0x4f9bc,0x4f9c0) sha256=3485d904e1571346e19d763dbc40b15dc0cc3e23790f3cab91fce95b861bd560
+0004f9bc 59 0b 05 00
+
+DATA literal_05034c [0x5034c,0x50350) sha256=02f859ae8a3ef30a832c686f635215a3c1e06de1a73d81ce5a4dd5ac9454b39d
+0005034c 80 43 11 20
+
+DATA literal_050480 [0x50480,0x50484) sha256=a2d931136a4725b0a75de22de5005e8fa98461db463249aa64119c33364a1fbe
+00050480 25 80 03 05
+
+DATA literal_050484 [0x50484,0x50488) sha256=02f859ae8a3ef30a832c686f635215a3c1e06de1a73d81ce5a4dd5ac9454b39d
+00050484 80 43 11 20
+
+DATA literal_050644 [0x50644,0x50648) sha256=02f859ae8a3ef30a832c686f635215a3c1e06de1a73d81ce5a4dd5ac9454b39d
+00050644 80 43 11 20
+
+DATA literal_0507ac [0x507ac,0x507b0) sha256=a3a6f60c3794537584b9473cca60ba90e5f03fa0c6aeefd8f5e8579fae20a74e
+000507ac 26 80 03 05
+
+DATA literal_0507b0 [0x507b0,0x507b4) sha256=02f859ae8a3ef30a832c686f635215a3c1e06de1a73d81ce5a4dd5ac9454b39d
+000507b0 80 43 11 20
+
+DATA literal_050da8 [0x50da8,0x50dac) sha256=02f859ae8a3ef30a832c686f635215a3c1e06de1a73d81ce5a4dd5ac9454b39d
+00050da8 80 43 11 20
+
+DATA literal_050dc8 [0x50dc8,0x50dcc) sha256=02f859ae8a3ef30a832c686f635215a3c1e06de1a73d81ce5a4dd5ac9454b39d
+00050dc8 80 43 11 20
+
+DATA literal_0684d8 [0x684d8,0x684dc) sha256=cc86b18d0f9abe8c2fb5573b14a963bd6c9ae966777f34b4f5f9e06dc020934e
+000684d8 78 44 11 20
+
+DATA literal_0684dc [0x684dc,0x684e0) sha256=077714b95adc36df3a51f20be650b4d7160adf23a7fe74a29a466f5123a44682
+000684dc 9c 60 05 20
+
+DATA literal_06e5b8 [0x6e5b8,0x6e5bc) sha256=cfbadd0fcbb73aa3df08d956f0e636646b7f9cfd779285a4a5e92ea2a77aeb39
+0006e5b8 75 80 00 25
+
+DATA literal_06e5bc [0x6e5bc,0x6e5c0) sha256=a40266437e6218fb3bef5aefa328c8e0f86a37508a38fa9e8a417ee88679d116
+0006e5bc 08 40 11 20
+
+DATA literal_076a98 [0x76a98,0x76a9c) sha256=e381a823414ce56141884e95962e140957a0e364db98a1ece2323185cfbcbc9e
+00076a98 7b 80 03 24
+
+DATA literal_076a9c [0x76a9c,0x76aa0) sha256=104bf28a7bfa3fc318874c0c4e3533bc590ed75f9a140b4d7d9ee37f538c08f3
+00076a9c 7c 80 03 15
+
+DATA literal_076aa0 [0x76aa0,0x76aa4) sha256=e5e8ee23b3cb432ef7df1654eea63abdfabcc39e4d6ccfabe9b27d5bdf77891a
+00076aa0 f8 23 05 20
+
+DATA literal_076aa4 [0x76aa4,0x76aa8) sha256=7c5b3b7d4b2859c480e8f45f3b7eb15dd7096805b22ba88f8e6d2068caef21ec
+00076aa4 18 e9 05 20
+
+DATA literal_076bb4 [0x76bb4,0x76bb8) sha256=86554fceee58bda45ea962959e6770531087e487f6f5c16c026793acf0c9fbbd
+00076bb4 71 80 03 44
+
+DATA literal_076bb8 [0x76bb8,0x76bbc) sha256=695c53146efa8531057157369531ae4fdb2d9667bf026eab6e3c7fab44f6f778
+00076bb8 72 80 03 15
+
+DATA literal_076bbc [0x76bbc,0x76bc0) sha256=e5e8ee23b3cb432ef7df1654eea63abdfabcc39e4d6ccfabe9b27d5bdf77891a
+00076bbc f8 23 05 20
+
+DATA literal_076d3c [0x76d3c,0x76d40) sha256=823d76278af47e559e77af30220a76f6c32dc0fabc894f041d0444f2cfda037f
+00076d3c 76 80 03 34
+
+DATA literal_076d40 [0x76d40,0x76d44) sha256=95550644f2c4816e8ceaac026e1bac8ab67856c96376fc69d73d2f9ff23221a3
+00076d40 77 80 03 15
+
+DATA literal_076d44 [0x76d44,0x76d48) sha256=e5e8ee23b3cb432ef7df1654eea63abdfabcc39e4d6ccfabe9b27d5bdf77891a
+00076d44 f8 23 05 20
+
+DATA literal_076d48 [0x76d48,0x76d4c) sha256=7c5b3b7d4b2859c480e8f45f3b7eb15dd7096805b22ba88f8e6d2068caef21ec
+00076d48 18 e9 05 20
+
+DATA literal_076ff8 [0x76ff8,0x76ffc) sha256=4027c4d28e9194fec83a9be359635d41b0f511995a9dd1a3d311bf4655013630
+00076ff8 80 80 03 25
+
+DATA literal_076ffc [0x76ffc,0x77000) sha256=26b9f193bb3bc1d4b5b535215719f3093538b70353c3b82ce92770242f63de72
+00076ffc 1d 80 03 05
+
+DATA literal_077000 [0x77000,0x77004) sha256=c3039541ee60f08f78e2100a38888a8a33f689c64992659b63c7eec7dcffc200
+00077000 81 80 03 15
+
+DATA literal_077004 [0x77004,0x77008) sha256=e5e8ee23b3cb432ef7df1654eea63abdfabcc39e4d6ccfabe9b27d5bdf77891a
+00077004 f8 23 05 20
+
+DATA literal_077008 [0x77008,0x7700c) sha256=7c5b3b7d4b2859c480e8f45f3b7eb15dd7096805b22ba88f8e6d2068caef21ec
+00077008 18 e9 05 20
+
+DATA literal_07700c [0x7700c,0x77010) sha256=02f859ae8a3ef30a832c686f635215a3c1e06de1a73d81ce5a4dd5ac9454b39d
+0007700c 80 43 11 20
+
+DATA literal_077010 [0x77010,0x77014) sha256=e92202e61078e1bf784819453f4cc9085ea19d3d6192b4ac225f447e6b91a32e
+00077010 61 16 05 00
+
+DATA literal_077310 [0x77310,0x77314) sha256=720505e5dc1d7f339b4f14077d3f1c24063b0944ecddb4430e3a7af8571686d8
+00077310 70 45 11 20
+
+DATA application_cleanup_TBB [0x77ade,0x77ae5) sha256=387e5c5d4cdfda386794d0ac0e7fa53234a0b04a9fe6b82db8ab46e51d70b037
+00077ade 0e 14 04 04 1d 04 04
+
+DATA literal_077b58 [0x77b58,0x77b5c) sha256=24629d553191bf7c5d65f40c5e70263af337b8a4ba2d33f86f0696b9c111a104
+00077b58 46 80 03 44
+
+DATA literal_077b5c [0x77b5c,0x77b60) sha256=bf2e980fb12e36547a4e45261f5b8da15624124189288a598723446cef055993
+00077b5c 45 80 03 14
+
+DATA literal_077b60 [0x77b60,0x77b64) sha256=720505e5dc1d7f339b4f14077d3f1c24063b0944ecddb4430e3a7af8571686d8
+00077b60 70 45 11 20
+
+DATA literal_077c1c [0x77c1c,0x77c20) sha256=e4407da4f2ed7459977c9664e64ade8a9d9488b6925cc5e8a8d705c5b30af4b9
+00077c1c 4d 80 03 14
+
+DATA literal_077c20 [0x77c20,0x77c24) sha256=c7d4f9532c3cf62e0e1b6b666c00eeca0173f899b8df1efdafcb84113acf9fa7
+00077c20 4e 80 03 15
+
+DATA literal_077c24 [0x77c24,0x77c28) sha256=e337c1ef6208c9ad81a1ef467f37360cdd55b24f7947b5f48d54145ae9a136ad
+00077c24 4f 80 03 05
+
+DATA literal_077c28 [0x77c28,0x77c2c) sha256=720505e5dc1d7f339b4f14077d3f1c24063b0944ecddb4430e3a7af8571686d8
+00077c28 70 45 11 20
+
+DATA application_event_TBH [0x77c50,0x77c66) sha256=c3037a17f63d8c3b019096c8ce8956f6eada32873d8c291c1c52de5bddf21959
+00077c50 0b 00 b8 00 56 00 70 00 18 00 da 00 ff 00 9c 00
+00077c60 2c 01 2c 00 1e 01
+
+DATA literal_077f4c [0x77f4c,0x77f50) sha256=2cc4533f4a6cbaad73056c38a4dd6791df8689cda3ec3a458f0a15287908e49c
+00077f4c 87 80 03 24
+
+DATA literal_077f54 [0x77f54,0x77f58) sha256=113d71d14491dab8943c771d83e32d89981c2409cb5f5f7b282f98606b2b136f
+00077f54 49 80 03 05
+
+DATA literal_077f60 [0x77f60,0x77f64) sha256=36563ae110777c6588eda387ebcac14c770d3ad58b9f812a969a090d9fcad924
+00077f60 48 80 03 14
+
+DATA literal_078270 [0x78270,0x78274) sha256=5f2a75fca90596d5fe6fc360c2a05ff0632bfbf7e9c10789668127344f1fd677
+00078270 4a 80 03 04
+
+DATA literal_078274 [0x78274,0x78278) sha256=63a6b10c5229c81e169c6133c895169fec76658d09104f1e82c2727aabe85687
+00078274 4b 80 03 15
+
+DATA literal_078280 [0x78280,0x78284) sha256=720505e5dc1d7f339b4f14077d3f1c24063b0944ecddb4430e3a7af8571686d8
+00078280 70 45 11 20
+
+DATA literal_098638 [0x98638,0x9863c) sha256=02f859ae8a3ef30a832c686f635215a3c1e06de1a73d81ce5a4dd5ac9454b39d
+00098638 80 43 11 20
+
+DATA literal_09863c [0x9863c,0x98640) sha256=5ac511ad477cb0c0baec8416822337289b2cf3708dda7e42d37d4933638a32a0
+0009863c 98 6e 11 20
+
+DATA literal_098640 [0x98640,0x98644) sha256=5f4d88376adf20bb53eafa79375a98861d0165a469b20f352325e3a41153efc0
+00098640 06 80 00 14
+
+DATA literal_098644 [0x98644,0x98648) sha256=ed3ac67869487383f745dfda3b16e7fc20cba429ce4fb2910cdf20ba22508825
+00098644 d8 74 11 20
+
+DATA literal_098648 [0x98648,0x9864c) sha256=2b0707ba0cc50678bd0550a549276f64c4ae4e292498f36796ac442304dc15e7
+00098648 48 d2 24 00
+
+DATA literal_09864c [0x9864c,0x98650) sha256=98a86f15b58b4ae9fff50d823bb8cd1b4f4491650fd9d35c6e860fcad77538d7
+0009864c 41 1e 04 00
+
+DATA literal_098650 [0x98650,0x98654) sha256=25398da8467648e725f49e1aac664d5b34aa044cdd28e7e4ab75808e65751e2d
+00098650 28 cd 05 20
+
+DATA literal_099620 [0x99620,0x99624) sha256=6f49a7e951de50aa761f5d6d075d47f2054fc7f92294bfba1dcc21da5e2701e1
+00099620 11 f6 04 00
+
+DATA literal_099624 [0x99624,0x99628) sha256=c24ef040f701e4f448ba75a31fb76ba84415c9e79410d311d998ff68868626f7
+00099624 a4 29 00 20
+
+DATA literal_099628 [0x99628,0x9962c) sha256=5e4f7011fea484e890c2a8ce5b61dfb40e6f1dbe64c6fd873e4d9dfb1102a8b6
+00099628 98 e2 22 00
+
+DATA literal_09962c [0x9962c,0x99630) sha256=4a162b8950eadbe67eb7c5dcd8490c5c7e840d9b4a94c22238e7f5ffef0e29cc
+0009962c 01 12 05 00
+
+DATA literal_1041b8 [0x1041b8,0x1041bc) sha256=b8caecb943547a352e986d46c6a9aba1ed0283149ef17e1b30d1e3cce583589e
+001041b8 40 71 23 00
+
+DATA literal_1055a8 [0x1055a8,0x1055ac) sha256=c800001e2ee7d9890f151073814b92d87bd429b40efc05cc8d45c5a52acc6c95
+001055a8 a8 82 23 00
+
+DATA literal_10f644 [0x10f644,0x10f648) sha256=f9d1ebf977780f32f9d9b70e21dfb6886438f5ce13599f411ddc579b147041d4
+0010f644 b8 4c 11 20
+
+DATA literal_10f648 [0x10f648,0x10f64c) sha256=fc0f4da4bf51d9d3c8698d528ee7019a67591f16fc9df2854fdd8e723c13a4df
+0010f648 b4 89 11 20
+
+DATA literal_10f64c [0x10f64c,0x10f650) sha256=fb9cf94ef81e77926c81651769b50e4c652721d762cb5dea5af834719e0abe96
+0010f64c fd f9 10 00
+
+DATA literal_10fa38 [0x10fa38,0x10fa3c) sha256=19ee28453b9be53ec4160ee2e158d0aca6033d32ed4f0dd080b342b08278c04f
+0010fa38 0d 1e ee 14
+
+DATA literal_10fa3c [0x10fa3c,0x10fa40) sha256=06b23d2e7ecc7e6ac955579b75a62c0ece3fb3f2e81dbcf97537e1363f873825
+0010fa3c 0e 1e ee 25
+
+DATA literal_10fa40 [0x10fa40,0x10fa44) sha256=f9d1ebf977780f32f9d9b70e21dfb6886438f5ce13599f411ddc579b147041d4
+0010fa40 b8 4c 11 20
+
+DATA literal_10fa44 [0x10fa44,0x10fa48) sha256=b86855141a2e8e3ac73b3b0ce72d7ace3ad1dcb9ab463b04dc44687e8fffa78d
+0010fa44 c0 4b 07 20
+
+DATA literal_111628 [0x111628,0x11162c) sha256=b86855141a2e8e3ac73b3b0ce72d7ace3ad1dcb9ab463b04dc44687e8fffa78d
+00111628 c0 4b 07 20
+
+DATA literal_11162c [0x11162c,0x111630) sha256=6ba643b79de1163859f802b9b6d4f49b317e1b6c4da7c6bb7e549fed1ac9e3bd
+0011162c ff 07 08 00
+
+DATA literal_111630 [0x111630,0x111634) sha256=36405bb340f8136377f714589f2552d38ef9bfc3f434416d4e9bef97560c4e68
+00111630 30 b3 23 00
+
+DATA literal_111634 [0x111634,0x111638) sha256=07332a8a500ef528195f4d4b6cbdb037d3f23ac6c65b82e9b19581699bbc13cc
+00111634 94 82 23 00
+
+DATA literal_111638 [0x111638,0x11163c) sha256=3fc406f35f3fad1647a6c401e4cbc7ad5cd052cf7b70aa8b5e6b22d3aee034ac
+00111638 60 82 23 00
+
+DATA literal_111e3c [0x111e3c,0x111e40) sha256=720505e5dc1d7f339b4f14077d3f1c24063b0944ecddb4430e3a7af8571686d8
+00111e3c 70 45 11 20
+
+DATA literal_111e40 [0x111e40,0x111e44) sha256=afed53b1aeb05a1d7be9cd6505b91e5f84d33c28b3c363fc38f09c8cd7076d8b
+00111e40 c0 8f 23 00
+
+DATA literal_111e44 [0x111e44,0x111e48) sha256=13395f0e0413332f879a9bdd6d3ac64f8dcadfec0c5f3edeb4f45c45f454280c
+00111e44 91 19 04 00
+
+DATA literal_111f28 [0x111f28,0x111f2c) sha256=8ad3a8a7b13802351bee60f744d39a2d05ea7f5bbde9055fa12858dcfb15e972
+00111f28 64 7d 23 00
+
+DATA shared_stream_action_TBH [0x115e96,0x115ee6) sha256=3faee8b3dbb6d2e0c14a66255e8b7c2ffc09f5cd5e86e2b7e5cc630df5e4d79c
+00115e96 28 00 e4 00 d8 00 dc 00 96 00 05 01 18 01 e0 00
+00115ea6 2f 01 b6 00 7e 01 3f 01 5f 00 9e 00 8f 00 48 00
+00115eb6 f5 00 40 00 67 00 30 00 3b 01 4e 01 6f 00 4a 01
+00115ec6 5b 00 44 00 7f 00 2c 00 9a 00 4e 00 be 00 83 00
+00115ed6 c6 00 37 01 c2 00 ba 00 a4 00 33 01 45 01 6b 00
+
+DATA A2DP_stream_virtual_stop_slot [0x237db4,0x237db8) sha256=e3aebcb6fd3aa76e3265de80727027df03c00edc0cb409aacd7a60c0004b5b6c
+00237db4 ff 3a 10 00
+
+DATA A2DP_stream_virtual_child_guard_slot [0x237e30,0x237e34) sha256=8fd42ea240b8cb0bd374d765f753a1debdf2c6cae30516fee77a46d1e44a216d
+00237e30 85 3f 10 00
+
+DATA stream_list_virtual_table [0x238260,0x238294) sha256=9644486ccf8c036a5126e8ead5bc55910dc9ddc3212e024085ae1b5fab3d659c
+00238260 00 00 00 00 00 00 00 00 f5 52 10 00 29 53 10 00
+00238270 7f 06 08 00 3b 53 10 00 3f 53 10 00 61 53 10 00
+00238280 5d 54 10 00 71 55 10 00 ad 55 10 00 c5 55 10 00
+00238290 f5 55 10 00
+
+DATA audio_callback_table [0x238fc0,0x23900c) sha256=476db5138da7694a59ed645866cc6ac41d67d08251efd44b0fabea7d111096d5
+00238fc0 59 f2 10 00 e9 f4 10 00 15 f5 10 00 41 f5 10 00
+00238fd0 6d f5 10 00 99 f5 10 00 c5 f5 10 00 f9 f5 10 00
+00238fe0 25 f6 10 00 51 f6 10 00 7d f6 10 00 00 00 00 00
+00238ff0 6d 21 11 00 bd 20 11 00 81 f6 10 00 85 f6 10 00
+00239000 89 f6 10 00 c5 f6 10 00 fd f6 10 00
+
+DATA shared_stream_state_records [0x23b0dc,0x23b224) sha256=d174aee627f0a84a9bff0ce01af4694f414da1611aba939781afa5b446858bd9
+0023b0dc 00 00 0b ff ff ff 00 03 03 00 0c ff ff 02 00 00
+0023b0ec 03 00 01 ff 01 ff 01 03 06 00 ff ff 01 04 01 01
+0023b0fc 07 00 0d ff 03 ff 02 01 08 00 0e ff 03 ff 02 04
+0023b10c 0c 00 ff ff 03 ff 02 02 0e 00 ff ff 03 08 02 00
+0023b11c 0e 00 0f ff 07 ff 03 03 11 00 ff ff 08 ff 04 01
+0023b12c 12 00 10 ff 07 ff 03 02 14 00 11 ff 07 ff 03 01
+0023b13c 15 00 12 ff 07 ff 03 03 18 00 ff ff 0c ff 04 01
+0023b14c 19 00 13 ff 07 ff 03 02 1b 00 14 ff 07 ff 03 03
+0023b15c 1e 00 ff ff 0f ff 04 01 1f 00 15 ff 07 ff 03 01
+0023b16c 20 00 16 ff 07 ff 03 02 22 00 17 ff 07 ff 03 03
+0023b17c 25 00 ff ff 13 ff 04 01 26 00 18 ff 07 ff 03 03
+0023b18c 29 00 19 ff 07 ff 03 03 2c 00 ff ff 16 ff 04 01
+0023b19c 2d 00 1a 1b 01 ff 01 09 36 00 ff ff 18 ff 02 01
+0023b1ac 37 00 1c 1d 18 ff 02 00 37 00 ff ff 18 ff 02 03
+0023b1bc 3a 00 1e ff 18 ff 02 01 3b 00 1f ff 01 1e 01 00
+0023b1cc 3b 00 20 ff 1d ff 02 03 3e 00 21 ff 1d ff 02 01
+0023b1dc 3f 00 22 ff 1d ff 02 01 40 00 16 ff 1d ff 02 02
+0023b1ec 42 00 23 ff 1d ff 02 01 43 00 13 ff 1d ff 02 02
+0023b1fc 45 00 24 ff 1d ff 02 01 46 00 10 ff 1d ff 02 02
+0023b20c 48 00 25 ff 1d ff 02 01 49 00 26 ff 1d ff 02 02
+0023b21c 4b 00 27 ff ff ff 00 00
+
+DATA shared_stream_transition_rows [0x23b224,0x23b308) sha256=181dfb2cbf9af70ee253f81e50d3c965ae205b24eb9ff0fefcecbfa48d60f961
+0023b224 00 00 ff ff 01 01 ff 02 28 ff 03 03 01 04 ff ff
+0023b234 02 28 ff 02 28 ff 05 05 ff 06 27 ff 07 07 ff 08
+0023b244 06 ff 02 27 ff 02 28 ff 06 28 ff 09 0a ff 06 09
+0023b254 ff 02 09 ff 09 27 ff 0a 0b ff 0b 0e ff 0c 0c ff
+0023b264 0d 0e ff 06 0d ff 02 0d ff 0d 26 ff 0e 0f ff 0f
+0023b274 12 ff 10 11 ff 06 10 ff 02 10 ff 10 24 ff 0c 12
+0023b284 ff 11 13 ff 12 15 ff 13 15 ff 06 14 ff 02 14 ff
+0023b294 13 22 ff 14 16 ff 06 21 ff 02 21 ff 15 18 ff 06
+0023b2a4 17 ff 02 17 ff 15 20 02 16 ff 03 17 ff 04 18 ff
+0023b2b4 03 19 ff 05 02 1b 06 06 1b 07 1a ff 08 1b 19 ff
+0023b2c4 1c 1c ff 1d 1a ff 16 ff ff 1d 1d ff 1e 1d 09 1d
+0023b2d4 ff ff 1f 1f ff 20 1f 0a 1d ff ff 21 20 ff 22 21
+0023b2e4 ff 11 22 ff 12 23 ff 23 23 ff 0e 24 ff 0f 25 ff
+0023b2f4 24 25 ff 0a 26 ff 0b 27 ff 25 27 ff 08 28 ff 26
+0023b304 28 00 00 00
+
+DATA shared_stream_descriptor [0x23b308,0x23b31c) sha256=cdf3715a000ade8e6c514947c3d24683358b38e9fb3eda0695aa981d06f7394d
+0023b308 dc b0 23 00 24 b2 23 00 85 5e 11 00 00 00 00 00
+0023b318 4a ef 00 00
+
+DATA stream_list_state_and_rows [0x23b31c,0x23b330) sha256=4467eec45c26e4695d20ba3acca557c21bdc99ea9fbc4c09c1f0edc31075fcc8
+0023b31c 00 00 ff ff ff ff 00 03 00 00 ff 01 01 ff 02 02
+0023b32c ff 00 00 00
+
+DATA stream_list_descriptor [0x23b330,0x23b344) sha256=263d085357a4634489f6aa7ca0146baaba714a3ca48806f0068c9903cd1bb586
+0023b330 1c b3 23 00 24 b3 23 00 ad 61 11 00 00 00 00 00
+0023b340 8f 04 00 00
+
+DATA core_AVDTP_callback_table_initialized_RAM [0x2629a4,0x262a1c) sha256=54282b437a2604e2a9862e77e1d239d41b6734ab1ab42272c69ce4d13aeefa0c
+002629a4 2d 64 07 00 55 64 07 00 95 64 07 00 e1 64 07 00
+002629b4 b5 65 07 00 c1 66 07 00 7d 68 07 00 0d 69 07 00
+002629c4 3d 69 07 00 d5 69 07 00 49 6a 07 00 a9 6a 07 00
+002629d4 05 6b 07 00 c1 6b 07 00 69 6c 07 00 4d 6d 07 00
+002629e4 d1 6d 07 00 39 6e 07 00 b5 6e 07 00 b9 6e 07 00
+002629f4 3d 6f 07 00 41 6f 07 00 15 70 07 00 71 70 07 00
+00262a04 49 71 07 00 4d 71 07 00 00 00 00 00 69 72 07 00
+00262a14 e5 72 07 00 e7 72 07 00
+
+DATA DATA_mapping_descriptor [0x26dc60,0x26dc80) sha256=0ba2458a2d360db6580cfcf6f5e5f0a0bc46f719e95a220c982f08e1d8f1383f
+0026dc60 00 00 00 20 00 00 00 00 00 00 26 00 28 dc 00 00
+0026dc70 20 a2 11 00 00 00 00 00 5f 5f 44 41 54 41 00 00
+
+DECODED stream-list states
+[
+  {
+    "state": 0,
+    "record": "0x23b31c",
+    "first_transition": 0,
+    "entry": 255,
+    "exit": 255,
+    "parent": 255,
+    "child": 255,
+    "depth": 0,
+    "rows": [
+      [
+        0,
+        0,
+        255
+      ],
+      [
+        1,
+        1,
+        255
+      ],
+      [
+        2,
+        2,
+        255
+      ]
+    ]
+  }
+]
+DECODED shared-stream states
+[
+  {
+    "state": 0,
+    "record": "0x23b0dc",
+    "first_transition": 0,
+    "entry": 11,
+    "exit": 255,
+    "parent": 255,
+    "child": 255,
+    "depth": 0,
+    "rows": [
+      [
+        0,
+        0,
+        255
+      ],
+      [
+        255,
+        1,
+        1
+      ],
+      [
+        255,
+        2,
+        40
+      ]
+    ]
+  },
+  {
+    "state": 1,
+    "record": "0x23b0e4",
+    "first_transition": 3,
+    "entry": 12,
+    "exit": 255,
+    "parent": 255,
+    "child": 2,
+    "depth": 0,
+    "rows": []
+  },
+  {
+    "state": 2,
+    "record": "0x23b0ec",
+    "first_transition": 3,
+    "entry": 1,
+    "exit": 255,
+    "parent": 1,
+    "child": 255,
+    "depth": 1,
+    "rows": [
+      [
+        255,
+        3,
+        3
+      ],
+      [
+        1,
+        4,
+        255
+      ],
+      [
+        255,
+        2,
+        40
+      ]
+    ]
+  },
+  {
+    "state": 3,
+    "record": "0x23b0f4",
+    "first_transition": 6,
+    "entry": 255,
+    "exit": 255,
+    "parent": 1,
+    "child": 4,
+    "depth": 1,
+    "rows": [
+      [
+        255,
+        2,
+        40
+      ]
+    ]
+  },
+  {
+    "state": 4,
+    "record": "0x23b0fc",
+    "first_transition": 7,
+    "entry": 13,
+    "exit": 255,
+    "parent": 3,
+    "child": 255,
+    "depth": 2,
+    "rows": [
+      [
+        255,
+        5,
+        5
+      ]
+    ]
+  },
+  {
+    "state": 5,
+    "record": "0x23b104",
+    "first_transition": 8,
+    "entry": 14,
+    "exit": 255,
+    "parent": 3,
+    "child": 255,
+    "depth": 2,
+    "rows": [
+      [
+        255,
+        6,
+        39
+      ],
+      [
+        255,
+        7,
+        7
+      ],
+      [
+        255,
+        8,
+        6
+      ],
+      [
+        255,
+        2,
+        39
+      ]
+    ]
+  },
+  {
+    "state": 6,
+    "record": "0x23b10c",
+    "first_transition": 12,
+    "entry": 255,
+    "exit": 255,
+    "parent": 3,
+    "child": 255,
+    "depth": 2,
+    "rows": [
+      [
+        255,
+        2,
+        40
+      ],
+      [
+        255,
+        6,
+        40
+      ]
+    ]
+  },
+  {
+    "state": 7,
+    "record": "0x23b114",
+    "first_transition": 14,
+    "entry": 255,
+    "exit": 255,
+    "parent": 3,
+    "child": 8,
+    "depth": 2,
+    "rows": []
+  },
+  {
+    "state": 8,
+    "record": "0x23b11c",
+    "first_transition": 14,
+    "entry": 15,
+    "exit": 255,
+    "parent": 7,
+    "child": 255,
+    "depth": 3,
+    "rows": [
+      [
+        255,
+        9,
+        10
+      ],
+      [
+        255,
+        6,
+        9
+      ],
+      [
+        255,
+        2,
+        9
+      ]
+    ]
+  },
+  {
+    "state": 9,
+    "record": "0x23b124",
+    "first_transition": 17,
+    "entry": 255,
+    "exit": 255,
+    "parent": 8,
+    "child": 255,
+    "depth": 4,
+    "rows": [
+      [
+        255,
+        9,
+        39
+      ]
+    ]
+  },
+  {
+    "state": 10,
+    "record": "0x23b12c",
+    "first_transition": 18,
+    "entry": 16,
+    "exit": 255,
+    "parent": 7,
+    "child": 255,
+    "depth": 3,
+    "rows": [
+      [
+        255,
+        10,
+        11
+      ],
+      [
+        255,
+        11,
+        14
+      ]
+    ]
+  },
+  {
+    "state": 11,
+    "record": "0x23b134",
+    "first_transition": 20,
+    "entry": 17,
+    "exit": 255,
+    "parent": 7,
+    "child": 255,
+    "depth": 3,
+    "rows": [
+      [
+        255,
+        12,
+        12
+      ]
+    ]
+  },
+  {
+    "state": 12,
+    "record": "0x23b13c",
+    "first_transition": 21,
+    "entry": 18,
+    "exit": 255,
+    "parent": 7,
+    "child": 255,
+    "depth": 3,
+    "rows": [
+      [
+        255,
+        13,
+        14
+      ],
+      [
+        255,
+        6,
+        13
+      ],
+      [
+        255,
+        2,
+        13
+      ]
+    ]
+  },
+  {
+    "state": 13,
+    "record": "0x23b144",
+    "first_transition": 24,
+    "entry": 255,
+    "exit": 255,
+    "parent": 12,
+    "child": 255,
+    "depth": 4,
+    "rows": [
+      [
+        255,
+        13,
+        38
+      ]
+    ]
+  },
+  {
+    "state": 14,
+    "record": "0x23b14c",
+    "first_transition": 25,
+    "entry": 19,
+    "exit": 255,
+    "parent": 7,
+    "child": 255,
+    "depth": 3,
+    "rows": [
+      [
+        255,
+        14,
+        15
+      ],
+      [
+        255,
+        15,
+        18
+      ]
+    ]
+  },
+  {
+    "state": 15,
+    "record": "0x23b154",
+    "first_transition": 27,
+    "entry": 20,
+    "exit": 255,
+    "parent": 7,
+    "child": 255,
+    "depth": 3,
+    "rows": [
+      [
+        255,
+        16,
+        17
+      ],
+      [
+        255,
+        6,
+        16
+      ],
+      [
+        255,
+        2,
+        16
+      ]
+    ]
+  },
+  {
+    "state": 16,
+    "record": "0x23b15c",
+    "first_transition": 30,
+    "entry": 255,
+    "exit": 255,
+    "parent": 15,
+    "child": 255,
+    "depth": 4,
+    "rows": [
+      [
+        255,
+        16,
+        36
+      ]
+    ]
+  },
+  {
+    "state": 17,
+    "record": "0x23b164",
+    "first_transition": 31,
+    "entry": 21,
+    "exit": 255,
+    "parent": 7,
+    "child": 255,
+    "depth": 3,
+    "rows": [
+      [
+        255,
+        12,
+        18
+      ]
+    ]
+  },
+  {
+    "state": 18,
+    "record": "0x23b16c",
+    "first_transition": 32,
+    "entry": 22,
+    "exit": 255,
+    "parent": 7,
+    "child": 255,
+    "depth": 3,
+    "rows": [
+      [
+        255,
+        17,
+        19
+      ],
+      [
+        255,
+        18,
+        21
+      ]
+    ]
+  },
+  {
+    "state": 19,
+    "record": "0x23b174",
+    "first_transition": 34,
+    "entry": 23,
+    "exit": 255,
+    "parent": 7,
+    "child": 255,
+    "depth": 3,
+    "rows": [
+      [
+        255,
+        19,
+        21
+      ],
+      [
+        255,
+        6,
+        20
+      ],
+      [
+        255,
+        2,
+        20
+      ]
+    ]
+  },
+  {
+    "state": 20,
+    "record": "0x23b17c",
+    "first_transition": 37,
+    "entry": 255,
+    "exit": 255,
+    "parent": 19,
+    "child": 255,
+    "depth": 4,
+    "rows": [
+      [
+        255,
+        19,
+        34
+      ]
+    ]
+  },
+  {
+    "state": 21,
+    "record": "0x23b184",
+    "first_transition": 38,
+    "entry": 24,
+    "exit": 255,
+    "parent": 7,
+    "child": 255,
+    "depth": 3,
+    "rows": [
+      [
+        255,
+        20,
+        22
+      ],
+      [
+        255,
+        6,
+        33
+      ],
+      [
+        255,
+        2,
+        33
+      ]
+    ]
+  },
+  {
+    "state": 22,
+    "record": "0x23b18c",
+    "first_transition": 41,
+    "entry": 25,
+    "exit": 255,
+    "parent": 7,
+    "child": 255,
+    "depth": 3,
+    "rows": [
+      [
+        255,
+        21,
+        24
+      ],
+      [
+        255,
+        6,
+        23
+      ],
+      [
+        255,
+        2,
+        23
+      ]
+    ]
+  },
+  {
+    "state": 23,
+    "record": "0x23b194",
+    "first_transition": 44,
+    "entry": 255,
+    "exit": 255,
+    "parent": 22,
+    "child": 255,
+    "depth": 4,
+    "rows": [
+      [
+        255,
+        21,
+        32
+      ]
+    ]
+  },
+  {
+    "state": 24,
+    "record": "0x23b19c",
+    "first_transition": 45,
+    "entry": 26,
+    "exit": 27,
+    "parent": 1,
+    "child": 255,
+    "depth": 1,
+    "rows": [
+      [
+        2,
+        22,
+        255
+      ],
+      [
+        3,
+        23,
+        255
+      ],
+      [
+        4,
+        24,
+        255
+      ],
+      [
+        3,
+        25,
+        255
+      ],
+      [
+        5,
+        2,
+        27
+      ],
+      [
+        6,
+        6,
+        27
+      ],
+      [
+        7,
+        26,
+        255
+      ],
+      [
+        8,
+        27,
+        25
+      ],
+      [
+        255,
+        28,
+        28
+      ]
+    ]
+  },
+  {
+    "state": 25,
+    "record": "0x23b1a4",
+    "first_transition": 54,
+    "entry": 255,
+    "exit": 255,
+    "parent": 24,
+    "child": 255,
+    "depth": 2,
+    "rows": [
+      [
+        255,
+        29,
+        26
+      ]
+    ]
+  },
+  {
+    "state": 26,
+    "record": "0x23b1ac",
+    "first_transition": 55,
+    "entry": 28,
+    "exit": 29,
+    "parent": 24,
+    "child": 255,
+    "depth": 2,
+    "rows": []
+  },
+  {
+    "state": 27,
+    "record": "0x23b1b4",
+    "first_transition": 55,
+    "entry": 255,
+    "exit": 255,
+    "parent": 24,
+    "child": 255,
+    "depth": 2,
+    "rows": [
+      [
+        255,
+        22,
+        255
+      ],
+      [
+        255,
+        29,
+        29
+      ],
+      [
+        255,
+        30,
+        29
+      ]
+    ]
+  },
+  {
+    "state": 28,
+    "record": "0x23b1bc",
+    "first_transition": 58,
+    "entry": 30,
+    "exit": 255,
+    "parent": 24,
+    "child": 255,
+    "depth": 2,
+    "rows": [
+      [
+        9,
+        29,
+        255
+      ]
+    ]
+  },
+  {
+    "state": 29,
+    "record": "0x23b1c4",
+    "first_transition": 59,
+    "entry": 31,
+    "exit": 255,
+    "parent": 1,
+    "child": 30,
+    "depth": 1,
+    "rows": []
+  },
+  {
+    "state": 30,
+    "record": "0x23b1cc",
+    "first_transition": 59,
+    "entry": 32,
+    "exit": 255,
+    "parent": 29,
+    "child": 255,
+    "depth": 2,
+    "rows": [
+      [
+        255,
+        31,
+        31
+      ],
+      [
+        255,
+        32,
+        31
+      ],
+      [
+        10,
+        29,
+        255
+      ]
+    ]
+  },
+  {
+    "state": 31,
+    "record": "0x23b1d4",
+    "first_transition": 62,
+    "entry": 33,
+    "exit": 255,
+    "parent": 29,
+    "child": 255,
+    "depth": 2,
+    "rows": [
+      [
+        255,
+        33,
+        32
+      ]
+    ]
+  },
+  {
+    "state": 32,
+    "record": "0x23b1dc",
+    "first_transition": 63,
+    "entry": 34,
+    "exit": 255,
+    "parent": 29,
+    "child": 255,
+    "depth": 2,
+    "rows": [
+      [
+        255,
+        34,
+        33
+      ]
+    ]
+  },
+  {
+    "state": 33,
+    "record": "0x23b1e4",
+    "first_transition": 64,
+    "entry": 22,
+    "exit": 255,
+    "parent": 29,
+    "child": 255,
+    "depth": 2,
+    "rows": [
+      [
+        255,
+        17,
+        34
+      ],
+      [
+        255,
+        18,
+        35
+      ]
+    ]
+  },
+  {
+    "state": 34,
+    "record": "0x23b1ec",
+    "first_transition": 66,
+    "entry": 35,
+    "exit": 255,
+    "parent": 29,
+    "child": 255,
+    "depth": 2,
+    "rows": [
+      [
+        255,
+        35,
+        35
+      ]
+    ]
+  },
+  {
+    "state": 35,
+    "record": "0x23b1f4",
+    "first_transition": 67,
+    "entry": 19,
+    "exit": 255,
+    "parent": 29,
+    "child": 255,
+    "depth": 2,
+    "rows": [
+      [
+        255,
+        14,
+        36
+      ],
+      [
+        255,
+        15,
+        37
+      ]
+    ]
+  },
+  {
+    "state": 36,
+    "record": "0x23b1fc",
+    "first_transition": 69,
+    "entry": 36,
+    "exit": 255,
+    "parent": 29,
+    "child": 255,
+    "depth": 2,
+    "rows": [
+      [
+        255,
+        36,
+        37
+      ]
+    ]
+  },
+  {
+    "state": 37,
+    "record": "0x23b204",
+    "first_transition": 70,
+    "entry": 16,
+    "exit": 255,
+    "parent": 29,
+    "child": 255,
+    "depth": 2,
+    "rows": [
+      [
+        255,
+        10,
+        38
+      ],
+      [
+        255,
+        11,
+        39
+      ]
+    ]
+  },
+  {
+    "state": 38,
+    "record": "0x23b20c",
+    "first_transition": 72,
+    "entry": 37,
+    "exit": 255,
+    "parent": 29,
+    "child": 255,
+    "depth": 2,
+    "rows": [
+      [
+        255,
+        37,
+        39
+      ]
+    ]
+  },
+  {
+    "state": 39,
+    "record": "0x23b214",
+    "first_transition": 73,
+    "entry": 38,
+    "exit": 255,
+    "parent": 29,
+    "child": 255,
+    "depth": 2,
+    "rows": [
+      [
+        255,
+        8,
+        40
+      ],
+      [
+        255,
+        38,
+        40
+      ]
+    ]
+  },
+  {
+    "state": 40,
+    "record": "0x23b21c",
+    "first_transition": 75,
+    "entry": 39,
+    "exit": 255,
+    "parent": 255,
+    "child": 255,
+    "depth": 0,
+    "rows": []
+  }
+]

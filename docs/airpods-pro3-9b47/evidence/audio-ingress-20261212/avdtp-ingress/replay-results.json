@@ -1,0 +1,1912 @@
+{
+  "firmware": {
+    "bytes": 2546848,
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+  },
+  "unicorn": "2.1.4",
+  "result": "pass",
+  "case_count": 76,
+  "cases": [
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Start transaction 0",
+      "signal": 7,
+      "payload_hex": "00072c",
+      "fixture_changes": {},
+      "instructions": 555,
+      "stop": "Start policy callback; no approval synthesized",
+      "return_register": 538468352,
+      "endpoint_state": 3,
+      "application_state": 1,
+      "audio_state": 0,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": [
+        {
+          "observation": "installed AVDTP callback",
+          "signal": 7,
+          "name": "Start",
+          "pc": "0x76b04",
+          "transaction": 0,
+          "handles": [
+            1
+          ],
+          "count": 1
+        },
+        {
+          "observation": "application event",
+          "event": 5,
+          "handle": 1,
+          "transaction": 0
+        },
+        {
+          "boundary": "application Start policy callback",
+          "context": "0x20186000",
+          "policy_context": "0x2018b100"
+        }
+      ]
+    },
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Start transaction 1",
+      "signal": 7,
+      "payload_hex": "10072c",
+      "fixture_changes": {},
+      "instructions": 555,
+      "stop": "Start policy callback; no approval synthesized",
+      "return_register": 538468352,
+      "endpoint_state": 3,
+      "application_state": 1,
+      "audio_state": 0,
+      "transaction_saved": 1,
+      "stream_state": 0,
+      "events": [
+        {
+          "observation": "installed AVDTP callback",
+          "signal": 7,
+          "name": "Start",
+          "pc": "0x76b04",
+          "transaction": 1,
+          "handles": [
+            1
+          ],
+          "count": 1
+        },
+        {
+          "observation": "application event",
+          "event": 5,
+          "handle": 1,
+          "transaction": 1
+        },
+        {
+          "boundary": "application Start policy callback",
+          "context": "0x20186000",
+          "policy_context": "0x2018b100"
+        }
+      ]
+    },
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Start transaction 7",
+      "signal": 7,
+      "payload_hex": "70072c",
+      "fixture_changes": {},
+      "instructions": 555,
+      "stop": "Start policy callback; no approval synthesized",
+      "return_register": 538468352,
+      "endpoint_state": 3,
+      "application_state": 1,
+      "audio_state": 0,
+      "transaction_saved": 7,
+      "stream_state": 0,
+      "events": [
+        {
+          "observation": "installed AVDTP callback",
+          "signal": 7,
+          "name": "Start",
+          "pc": "0x76b04",
+          "transaction": 7,
+          "handles": [
+            1
+          ],
+          "count": 1
+        },
+        {
+          "observation": "application event",
+          "event": 5,
+          "handle": 1,
+          "transaction": 7
+        },
+        {
+          "boundary": "application Start policy callback",
+          "context": "0x20186000",
+          "policy_context": "0x2018b100"
+        }
+      ]
+    },
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Start transaction 15",
+      "signal": 7,
+      "payload_hex": "f0072c",
+      "fixture_changes": {},
+      "instructions": 555,
+      "stop": "Start policy callback; no approval synthesized",
+      "return_register": 538468352,
+      "endpoint_state": 3,
+      "application_state": 1,
+      "audio_state": 0,
+      "transaction_saved": 15,
+      "stream_state": 0,
+      "events": [
+        {
+          "observation": "installed AVDTP callback",
+          "signal": 7,
+          "name": "Start",
+          "pc": "0x76b04",
+          "transaction": 15,
+          "handles": [
+            1
+          ],
+          "count": 1
+        },
+        {
+          "observation": "application event",
+          "event": 5,
+          "handle": 1,
+          "transaction": 15
+        },
+        {
+          "boundary": "application Start policy callback",
+          "context": "0x20186000",
+          "policy_context": "0x2018b100"
+        }
+      ]
+    },
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Close transaction 0",
+      "signal": 8,
+      "payload_hex": "00082c",
+      "fixture_changes": {},
+      "instructions": 389,
+      "stop": "audio work submitted; scheduler not executed",
+      "return_register": 538484736,
+      "endpoint_state": 5,
+      "application_state": 0,
+      "audio_state": 4,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": [
+        {
+          "observation": "installed AVDTP callback",
+          "signal": 8,
+          "name": "Close",
+          "pc": "0x76a48",
+          "transaction": 0,
+          "handles": [
+            1
+          ],
+          "count": 1
+        },
+        {
+          "observation": "application cleanup",
+          "context": "0x20186000",
+          "reason": 0,
+          "flag": 0
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "work": "0x2018a000",
+          "operation": "0x17",
+          "callback": "0x10f9fc",
+          "stream_id": 28929
+        }
+      ]
+    },
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Close transaction 1",
+      "signal": 8,
+      "payload_hex": "10082c",
+      "fixture_changes": {},
+      "instructions": 389,
+      "stop": "audio work submitted; scheduler not executed",
+      "return_register": 538484736,
+      "endpoint_state": 5,
+      "application_state": 0,
+      "audio_state": 4,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": [
+        {
+          "observation": "installed AVDTP callback",
+          "signal": 8,
+          "name": "Close",
+          "pc": "0x76a48",
+          "transaction": 1,
+          "handles": [
+            1
+          ],
+          "count": 1
+        },
+        {
+          "observation": "application cleanup",
+          "context": "0x20186000",
+          "reason": 0,
+          "flag": 0
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "work": "0x2018a000",
+          "operation": "0x17",
+          "callback": "0x10f9fc",
+          "stream_id": 28929
+        }
+      ]
+    },
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Close transaction 7",
+      "signal": 8,
+      "payload_hex": "70082c",
+      "fixture_changes": {},
+      "instructions": 389,
+      "stop": "audio work submitted; scheduler not executed",
+      "return_register": 538484736,
+      "endpoint_state": 5,
+      "application_state": 0,
+      "audio_state": 4,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": [
+        {
+          "observation": "installed AVDTP callback",
+          "signal": 8,
+          "name": "Close",
+          "pc": "0x76a48",
+          "transaction": 7,
+          "handles": [
+            1
+          ],
+          "count": 1
+        },
+        {
+          "observation": "application cleanup",
+          "context": "0x20186000",
+          "reason": 0,
+          "flag": 0
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "work": "0x2018a000",
+          "operation": "0x17",
+          "callback": "0x10f9fc",
+          "stream_id": 28929
+        }
+      ]
+    },
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Close transaction 15",
+      "signal": 8,
+      "payload_hex": "f0082c",
+      "fixture_changes": {},
+      "instructions": 389,
+      "stop": "audio work submitted; scheduler not executed",
+      "return_register": 538484736,
+      "endpoint_state": 5,
+      "application_state": 0,
+      "audio_state": 4,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": [
+        {
+          "observation": "installed AVDTP callback",
+          "signal": 8,
+          "name": "Close",
+          "pc": "0x76a48",
+          "transaction": 15,
+          "handles": [
+            1
+          ],
+          "count": 1
+        },
+        {
+          "observation": "application cleanup",
+          "context": "0x20186000",
+          "reason": 0,
+          "flag": 0
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "work": "0x2018a000",
+          "operation": "0x17",
+          "callback": "0x10f9fc",
+          "stream_id": 28929
+        }
+      ]
+    },
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Suspend transaction 0",
+      "signal": 9,
+      "payload_hex": "00092c",
+      "fixture_changes": {},
+      "instructions": 491,
+      "stop": "audio work submitted; scheduler not executed",
+      "return_register": 538484736,
+      "endpoint_state": 4,
+      "application_state": 0,
+      "audio_state": 4,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": [
+        {
+          "observation": "installed AVDTP callback",
+          "signal": 9,
+          "name": "Suspend",
+          "pc": "0x76c68",
+          "transaction": 0,
+          "handles": [
+            1
+          ],
+          "count": 1
+        },
+        {
+          "observation": "application cleanup",
+          "context": "0x20186000",
+          "reason": 0,
+          "flag": 0
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "work": "0x2018a000",
+          "operation": "0x17",
+          "callback": "0x10f9fc",
+          "stream_id": 28929
+        }
+      ]
+    },
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Suspend transaction 1",
+      "signal": 9,
+      "payload_hex": "10092c",
+      "fixture_changes": {},
+      "instructions": 491,
+      "stop": "audio work submitted; scheduler not executed",
+      "return_register": 538484736,
+      "endpoint_state": 4,
+      "application_state": 0,
+      "audio_state": 4,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": [
+        {
+          "observation": "installed AVDTP callback",
+          "signal": 9,
+          "name": "Suspend",
+          "pc": "0x76c68",
+          "transaction": 1,
+          "handles": [
+            1
+          ],
+          "count": 1
+        },
+        {
+          "observation": "application cleanup",
+          "context": "0x20186000",
+          "reason": 0,
+          "flag": 0
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "work": "0x2018a000",
+          "operation": "0x17",
+          "callback": "0x10f9fc",
+          "stream_id": 28929
+        }
+      ]
+    },
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Suspend transaction 7",
+      "signal": 9,
+      "payload_hex": "70092c",
+      "fixture_changes": {},
+      "instructions": 491,
+      "stop": "audio work submitted; scheduler not executed",
+      "return_register": 538484736,
+      "endpoint_state": 4,
+      "application_state": 0,
+      "audio_state": 4,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": [
+        {
+          "observation": "installed AVDTP callback",
+          "signal": 9,
+          "name": "Suspend",
+          "pc": "0x76c68",
+          "transaction": 7,
+          "handles": [
+            1
+          ],
+          "count": 1
+        },
+        {
+          "observation": "application cleanup",
+          "context": "0x20186000",
+          "reason": 0,
+          "flag": 0
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "work": "0x2018a000",
+          "operation": "0x17",
+          "callback": "0x10f9fc",
+          "stream_id": 28929
+        }
+      ]
+    },
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Suspend transaction 15",
+      "signal": 9,
+      "payload_hex": "f0092c",
+      "fixture_changes": {},
+      "instructions": 491,
+      "stop": "audio work submitted; scheduler not executed",
+      "return_register": 538484736,
+      "endpoint_state": 4,
+      "application_state": 0,
+      "audio_state": 4,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": [
+        {
+          "observation": "installed AVDTP callback",
+          "signal": 9,
+          "name": "Suspend",
+          "pc": "0x76c68",
+          "transaction": 15,
+          "handles": [
+            1
+          ],
+          "count": 1
+        },
+        {
+          "observation": "application cleanup",
+          "context": "0x20186000",
+          "reason": 0,
+          "flag": 0
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "work": "0x2018a000",
+          "operation": "0x17",
+          "callback": "0x10f9fc",
+          "stream_id": 28929
+        }
+      ]
+    },
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Abort transaction 0",
+      "signal": 10,
+      "payload_hex": "000a2c",
+      "fixture_changes": {},
+      "instructions": 387,
+      "stop": "audio work submitted; scheduler not executed",
+      "return_register": 538484736,
+      "endpoint_state": 6,
+      "application_state": 0,
+      "audio_state": 4,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": [
+        {
+          "observation": "installed AVDTP callback",
+          "signal": 10,
+          "name": "Abort",
+          "pc": "0x76f40",
+          "transaction": 0,
+          "handles": [
+            1
+          ],
+          "count": 1
+        },
+        {
+          "observation": "application cleanup",
+          "context": "0x20186000",
+          "reason": 0,
+          "flag": 0
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "work": "0x2018a000",
+          "operation": "0x17",
+          "callback": "0x10f9fc",
+          "stream_id": 28929
+        }
+      ]
+    },
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Abort transaction 1",
+      "signal": 10,
+      "payload_hex": "100a2c",
+      "fixture_changes": {},
+      "instructions": 387,
+      "stop": "audio work submitted; scheduler not executed",
+      "return_register": 538484736,
+      "endpoint_state": 6,
+      "application_state": 0,
+      "audio_state": 4,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": [
+        {
+          "observation": "installed AVDTP callback",
+          "signal": 10,
+          "name": "Abort",
+          "pc": "0x76f40",
+          "transaction": 1,
+          "handles": [
+            1
+          ],
+          "count": 1
+        },
+        {
+          "observation": "application cleanup",
+          "context": "0x20186000",
+          "reason": 0,
+          "flag": 0
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "work": "0x2018a000",
+          "operation": "0x17",
+          "callback": "0x10f9fc",
+          "stream_id": 28929
+        }
+      ]
+    },
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Abort transaction 7",
+      "signal": 10,
+      "payload_hex": "700a2c",
+      "fixture_changes": {},
+      "instructions": 387,
+      "stop": "audio work submitted; scheduler not executed",
+      "return_register": 538484736,
+      "endpoint_state": 6,
+      "application_state": 0,
+      "audio_state": 4,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": [
+        {
+          "observation": "installed AVDTP callback",
+          "signal": 10,
+          "name": "Abort",
+          "pc": "0x76f40",
+          "transaction": 7,
+          "handles": [
+            1
+          ],
+          "count": 1
+        },
+        {
+          "observation": "application cleanup",
+          "context": "0x20186000",
+          "reason": 0,
+          "flag": 0
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "work": "0x2018a000",
+          "operation": "0x17",
+          "callback": "0x10f9fc",
+          "stream_id": 28929
+        }
+      ]
+    },
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Abort transaction 15",
+      "signal": 10,
+      "payload_hex": "f00a2c",
+      "fixture_changes": {},
+      "instructions": 387,
+      "stop": "audio work submitted; scheduler not executed",
+      "return_register": 538484736,
+      "endpoint_state": 6,
+      "application_state": 0,
+      "audio_state": 4,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": [
+        {
+          "observation": "installed AVDTP callback",
+          "signal": 10,
+          "name": "Abort",
+          "pc": "0x76f40",
+          "transaction": 15,
+          "handles": [
+            1
+          ],
+          "count": 1
+        },
+        {
+          "observation": "application cleanup",
+          "context": "0x20186000",
+          "reason": 0,
+          "flag": 0
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "work": "0x2018a000",
+          "operation": "0x17",
+          "callback": "0x10f9fc",
+          "stream_id": 28929
+        }
+      ]
+    },
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Suspend audio state 1",
+      "signal": 9,
+      "payload_hex": "50092c",
+      "fixture_changes": {
+        "audio_state": 1
+      },
+      "instructions": 491,
+      "stop": "audio work submitted; scheduler not executed",
+      "return_register": 538484736,
+      "endpoint_state": 4,
+      "application_state": 0,
+      "audio_state": 4,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": [
+        {
+          "observation": "installed AVDTP callback",
+          "signal": 9,
+          "name": "Suspend",
+          "pc": "0x76c68",
+          "transaction": 5,
+          "handles": [
+            1
+          ],
+          "count": 1
+        },
+        {
+          "observation": "application cleanup",
+          "context": "0x20186000",
+          "reason": 0,
+          "flag": 0
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "work": "0x2018a000",
+          "operation": "0x17",
+          "callback": "0x10f9fc",
+          "stream_id": 28929
+        }
+      ]
+    },
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Suspend audio state 3",
+      "signal": 9,
+      "payload_hex": "50092c",
+      "fixture_changes": {
+        "audio_state": 3
+      },
+      "instructions": 491,
+      "stop": "audio work submitted; scheduler not executed",
+      "return_register": 538484736,
+      "endpoint_state": 4,
+      "application_state": 0,
+      "audio_state": 4,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": [
+        {
+          "observation": "installed AVDTP callback",
+          "signal": 9,
+          "name": "Suspend",
+          "pc": "0x76c68",
+          "transaction": 5,
+          "handles": [
+            1
+          ],
+          "count": 1
+        },
+        {
+          "observation": "application cleanup",
+          "context": "0x20186000",
+          "reason": 0,
+          "flag": 0
+        },
+        {
+          "boundary": "asynchronous audio work submission",
+          "work": "0x2018a000",
+          "operation": "0x17",
+          "callback": "0x10f9fc",
+          "stream_id": 28929
+        }
+      ]
+    },
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Suspend audio state 0",
+      "signal": 9,
+      "payload_hex": "50092c",
+      "fixture_changes": {
+        "audio_state": 0
+      },
+      "instructions": 499,
+      "stop": "returned",
+      "return_register": 1342767104,
+      "endpoint_state": 4,
+      "application_state": 0,
+      "audio_state": 0,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": [
+        {
+          "observation": "installed AVDTP callback",
+          "signal": 9,
+          "name": "Suspend",
+          "pc": "0x76c68",
+          "transaction": 5,
+          "handles": [
+            1
+          ],
+          "count": 1
+        },
+        {
+          "observation": "application cleanup",
+          "context": "0x20186000",
+          "reason": 0,
+          "flag": 0
+        }
+      ]
+    },
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Suspend audio state 4",
+      "signal": 9,
+      "payload_hex": "50092c",
+      "fixture_changes": {
+        "audio_state": 4
+      },
+      "instructions": 502,
+      "stop": "returned",
+      "return_register": 1342767104,
+      "endpoint_state": 4,
+      "application_state": 0,
+      "audio_state": 4,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": [
+        {
+          "observation": "installed AVDTP callback",
+          "signal": 9,
+          "name": "Suspend",
+          "pc": "0x76c68",
+          "transaction": 5,
+          "handles": [
+            1
+          ],
+          "count": 1
+        },
+        {
+          "observation": "application cleanup",
+          "context": "0x20186000",
+          "reason": 0,
+          "flag": 0
+        }
+      ]
+    },
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Start invalid endpoint state",
+      "signal": 7,
+      "payload_hex": "30072c",
+      "fixture_changes": {
+        "endpoint_state": 4
+      },
+      "instructions": 359,
+      "stop": "response construction not executed",
+      "return_register": 64,
+      "endpoint_state": 4,
+      "application_state": 0,
+      "audio_state": 0,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": [
+        {
+          "boundary": "response construction",
+          "pc": "0x51160",
+          "arguments": [
+            64,
+            3,
+            540008236,
+            1
+          ],
+          "stack_words": [
+            11,
+            49
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Close invalid endpoint state",
+      "signal": 8,
+      "payload_hex": "30082c",
+      "fixture_changes": {
+        "endpoint_state": 2
+      },
+      "instructions": 238,
+      "stop": "response construction not executed",
+      "return_register": 64,
+      "endpoint_state": 2,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": [
+        {
+          "boundary": "response construction",
+          "pc": "0x4e250",
+          "arguments": [
+            64,
+            8,
+            3,
+            49
+          ],
+          "stack_words": [
+            328529,
+            2940872
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Suspend invalid endpoint state",
+      "signal": 9,
+      "payload_hex": "30092c",
+      "fixture_changes": {
+        "endpoint_state": 3
+      },
+      "instructions": 358,
+      "stop": "response construction not executed",
+      "return_register": 64,
+      "endpoint_state": 3,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": [
+        {
+          "boundary": "response construction",
+          "pc": "0x51130",
+          "arguments": [
+            64,
+            3,
+            540008236,
+            1
+          ],
+          "stack_words": [
+            11,
+            49
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Start unknown endpoint",
+      "signal": 7,
+      "payload_hex": "200730",
+      "fixture_changes": {
+        "wire_seid": 12
+      },
+      "instructions": 361,
+      "stop": "response construction not executed",
+      "return_register": 64,
+      "endpoint_state": 3,
+      "application_state": 0,
+      "audio_state": 0,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": [
+        {
+          "boundary": "response construction",
+          "pc": "0x51160",
+          "arguments": [
+            64,
+            2,
+            540008236,
+            1
+          ],
+          "stack_words": [
+            12,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Close unknown endpoint",
+      "signal": 8,
+      "payload_hex": "200830",
+      "fixture_changes": {
+        "wire_seid": 12
+      },
+      "instructions": 235,
+      "stop": "response construction not executed",
+      "return_register": 64,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": [
+        {
+          "boundary": "response construction",
+          "pc": "0x4e250",
+          "arguments": [
+            64,
+            8,
+            2,
+            18
+          ],
+          "stack_words": [
+            328529,
+            3203016
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Suspend unknown endpoint",
+      "signal": 9,
+      "payload_hex": "200930",
+      "fixture_changes": {
+        "wire_seid": 12
+      },
+      "instructions": 360,
+      "stop": "response construction not executed",
+      "return_register": 64,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": [
+        {
+          "boundary": "response construction",
+          "pc": "0x51130",
+          "arguments": [
+            64,
+            2,
+            540008236,
+            1
+          ],
+          "stack_words": [
+            12,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Abort unknown endpoint",
+      "signal": 10,
+      "payload_hex": "200a30",
+      "fixture_changes": {
+        "wire_seid": 12
+      },
+      "instructions": 245,
+      "stop": "returned",
+      "return_register": 537526272,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": []
+    },
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Start empty endpoint payload",
+      "signal": 7,
+      "payload_hex": "4007",
+      "fixture_changes": {
+        "empty_payload": true
+      },
+      "instructions": 226,
+      "stop": "response construction not executed",
+      "return_register": 64,
+      "endpoint_state": 3,
+      "application_state": 0,
+      "audio_state": 0,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": [
+        {
+          "boundary": "response construction",
+          "pc": "0x51160",
+          "arguments": [
+            64,
+            4,
+            540008236,
+            0
+          ],
+          "stack_words": [
+            0,
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Suspend empty endpoint payload",
+      "signal": 9,
+      "payload_hex": "4009",
+      "fixture_changes": {
+        "empty_payload": true
+      },
+      "instructions": 230,
+      "stop": "response construction not executed",
+      "return_register": 64,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": [
+        {
+          "boundary": "response construction",
+          "pc": "0x51130",
+          "arguments": [
+            64,
+            4,
+            540008236,
+            0
+          ],
+          "stack_words": [
+            0,
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "raw single-packet signaling receive",
+      "name": "Suspend application disabled",
+      "signal": 9,
+      "payload_hex": "90092c",
+      "fixture_changes": {
+        "enabled": 0
+      },
+      "instructions": 370,
+      "stop": "returned",
+      "return_register": 2416508928,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": [
+        {
+          "observation": "installed AVDTP callback",
+          "signal": 9,
+          "name": "Suspend",
+          "pc": "0x76c68",
+          "transaction": 9,
+          "handles": [
+            1
+          ],
+          "count": 1
+        }
+      ]
+    },
+    {
+      "scope": "segmented audio work callback",
+      "instructions": 64,
+      "stop": "returned",
+      "return_register": 0,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": [
+        {
+          "stub": "successful message allocation",
+          "message_ptr": "0x20189000"
+        },
+        {
+          "boundary": "message queue",
+          "recipient": "0x20074bc0",
+          "message": "0x102",
+          "payload_halfword": 28929
+        }
+      ]
+    },
+    {
+      "scope": "audio work callback unknown stream ID",
+      "instructions": 58,
+      "stop": "returned",
+      "return_register": 3820,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": []
+    },
+    {
+      "scope": "segmented stream-list dispatch",
+      "instructions": 165,
+      "stop": "shared stream stop message queued; notification tail not executed",
+      "return_register": 538476544,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 0,
+      "events": [
+        {
+          "stub": "successful message allocation",
+          "message_ptr": "0x20189000"
+        },
+        {
+          "boundary": "message queue",
+          "recipient": "0x20187000",
+          "message": "0x102",
+          "payload_halfword": 0
+        }
+      ]
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 0,
+      "instructions": 196,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 40,
+      "events": [
+        {
+          "stub": "record shared stream action without side effects",
+          "action": 39,
+          "event": 2
+        }
+      ]
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 1,
+      "instructions": 60,
+      "stop": "returned",
+      "return_register": 0,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 1,
+      "events": []
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 2,
+      "instructions": 222,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 40,
+      "events": [
+        {
+          "stub": "record shared stream action without side effects",
+          "action": 39,
+          "event": 2
+        }
+      ]
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 3,
+      "instructions": 192,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 40,
+      "events": [
+        {
+          "stub": "record shared stream action without side effects",
+          "action": 39,
+          "event": 2
+        }
+      ]
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 4,
+      "instructions": 254,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 40,
+      "events": [
+        {
+          "stub": "record shared stream action without side effects",
+          "action": 39,
+          "event": 2
+        }
+      ]
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 5,
+      "instructions": 282,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 39,
+      "events": [
+        {
+          "stub": "record shared stream action without side effects",
+          "action": 31,
+          "event": 2
+        },
+        {
+          "stub": "record shared stream action without side effects",
+          "action": 38,
+          "event": 2
+        }
+      ]
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 6,
+      "instructions": 218,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 40,
+      "events": [
+        {
+          "stub": "record shared stream action without side effects",
+          "action": 39,
+          "event": 2
+        }
+      ]
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 7,
+      "instructions": 239,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 40,
+      "events": [
+        {
+          "stub": "record shared stream action without side effects",
+          "action": 39,
+          "event": 2
+        }
+      ]
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 8,
+      "instructions": 199,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 9,
+      "events": []
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 9,
+      "instructions": 215,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 9,
+      "events": []
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 10,
+      "instructions": 316,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 40,
+      "events": [
+        {
+          "stub": "record shared stream action without side effects",
+          "action": 39,
+          "event": 2
+        }
+      ]
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 11,
+      "instructions": 301,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 40,
+      "events": [
+        {
+          "stub": "record shared stream action without side effects",
+          "action": 39,
+          "event": 2
+        }
+      ]
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 12,
+      "instructions": 199,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 13,
+      "events": []
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 13,
+      "instructions": 215,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 13,
+      "events": []
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 14,
+      "instructions": 316,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 40,
+      "events": [
+        {
+          "stub": "record shared stream action without side effects",
+          "action": 39,
+          "event": 2
+        }
+      ]
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 15,
+      "instructions": 199,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 16,
+      "events": []
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 16,
+      "instructions": 215,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 16,
+      "events": []
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 17,
+      "instructions": 301,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 40,
+      "events": [
+        {
+          "stub": "record shared stream action without side effects",
+          "action": 39,
+          "event": 2
+        }
+      ]
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 18,
+      "instructions": 316,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 40,
+      "events": [
+        {
+          "stub": "record shared stream action without side effects",
+          "action": 39,
+          "event": 2
+        }
+      ]
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 19,
+      "instructions": 199,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 20,
+      "events": []
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 20,
+      "instructions": 215,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 20,
+      "events": []
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 21,
+      "instructions": 291,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 33,
+      "events": [
+        {
+          "stub": "record shared stream action without side effects",
+          "action": 31,
+          "event": 2
+        },
+        {
+          "stub": "record shared stream action without side effects",
+          "action": 22,
+          "event": 2
+        }
+      ]
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 22,
+      "instructions": 199,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 23,
+      "events": []
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 23,
+      "instructions": 215,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 23,
+      "events": []
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 24,
+      "instructions": 239,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 27,
+      "events": [
+        {
+          "stub": "record shared stream action without side effects",
+          "action": 5,
+          "event": 2
+        }
+      ]
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 25,
+      "instructions": 283,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 27,
+      "events": [
+        {
+          "stub": "record shared stream action without side effects",
+          "action": 5,
+          "event": 2
+        }
+      ]
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 26,
+      "instructions": 281,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 27,
+      "events": [
+        {
+          "stub": "record shared stream action without side effects",
+          "action": 29,
+          "event": 2
+        },
+        {
+          "stub": "record shared stream action without side effects",
+          "action": 5,
+          "event": 2
+        }
+      ]
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 27,
+      "instructions": 285,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 27,
+      "events": [
+        {
+          "stub": "record shared stream action without side effects",
+          "action": 5,
+          "event": 2
+        }
+      ]
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 28,
+      "instructions": 283,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 27,
+      "events": [
+        {
+          "stub": "record shared stream action without side effects",
+          "action": 5,
+          "event": 2
+        }
+      ]
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 29,
+      "instructions": 81,
+      "stop": "returned",
+      "return_register": 0,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 29,
+      "events": []
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 30,
+      "instructions": 147,
+      "stop": "returned",
+      "return_register": 0,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 30,
+      "events": []
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 31,
+      "instructions": 117,
+      "stop": "returned",
+      "return_register": 0,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 31,
+      "events": []
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 32,
+      "instructions": 117,
+      "stop": "returned",
+      "return_register": 0,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 32,
+      "events": []
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 33,
+      "instructions": 132,
+      "stop": "returned",
+      "return_register": 0,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 33,
+      "events": []
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 34,
+      "instructions": 117,
+      "stop": "returned",
+      "return_register": 0,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 34,
+      "events": []
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 35,
+      "instructions": 132,
+      "stop": "returned",
+      "return_register": 0,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 35,
+      "events": []
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 36,
+      "instructions": 117,
+      "stop": "returned",
+      "return_register": 0,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 36,
+      "events": []
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 37,
+      "instructions": 132,
+      "stop": "returned",
+      "return_register": 0,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 37,
+      "events": []
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 38,
+      "instructions": 117,
+      "stop": "returned",
+      "return_register": 0,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 38,
+      "events": []
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 39,
+      "instructions": 132,
+      "stop": "returned",
+      "return_register": 0,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 39,
+      "events": []
+    },
+    {
+      "scope": "shared stream event2 table replay; actions recorded only",
+      "start_state": 40,
+      "instructions": 60,
+      "stop": "returned",
+      "return_register": 0,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 40,
+      "events": []
+    },
+    {
+      "scope": "shared stream state27 completion table replay; actions recorded only",
+      "event": 29,
+      "instructions": 270,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 30,
+      "events": [
+        {
+          "stub": "record shared stream action without side effects",
+          "action": 27,
+          "event": 29
+        },
+        {
+          "stub": "record shared stream action without side effects",
+          "action": 31,
+          "event": 29
+        },
+        {
+          "stub": "record shared stream action without side effects",
+          "action": 32,
+          "event": 29
+        }
+      ]
+    },
+    {
+      "scope": "shared stream state27 completion table replay; actions recorded only",
+      "event": 30,
+      "instructions": 285,
+      "stop": "returned",
+      "return_register": 1,
+      "endpoint_state": 4,
+      "application_state": 4,
+      "audio_state": 2,
+      "transaction_saved": 0,
+      "stream_state": 30,
+      "events": [
+        {
+          "stub": "record shared stream action without side effects",
+          "action": 27,
+          "event": 30
+        },
+        {
+          "stub": "record shared stream action without side effects",
+          "action": 31,
+          "event": 30
+        },
+        {
+          "stub": "record shared stream action without side effects",
+          "action": 32,
+          "event": 30
+        }
+      ]
+    }
+  ],
+  "unique_executed_instruction_addresses": 1166,
+  "boundaries": [
+    "Single complete AVDTP command payloads; L2CAP/channel establishment and fragmentation are not executed.",
+    "Endpoint/channel and app-context lookups execute against synthetic objects; their production lifetime and reachability are not established.",
+    "Logging backends and successful message allocation are substituted; work submission and queue delivery are segmented.",
+    "Incoming Start stops at its application policy callback. Approval and audio creation are not synthesized.",
+    "Close uses an existing media-channel fixture; successful teardown stops before response construction and media-channel shutdown.",
+    "Stream-list dispatch executes installed action and virtual methods, stopping when shared stream message102 is queued, before the notification tail.",
+    "Shared stream state tests execute the original HSM but record actions without side effects; they do not prove asynchronous teardown completion.",
+    "Optional HSM callback object+8/engine+4 is zero; production callbacks can run before handled actions and on unhandled events."
+  ]
+}

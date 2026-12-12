@@ -7,6 +7,14 @@ the earlier controlled fixtures deliberately left absent, examines the state
 guard reached by a delayed tracker event, and closes the selected internal
 receiver-target update route.
 
+The later [audio ingress and recovery pass](audio-ingress-and-recovery.md)
+closes the selected subscribers and original workloop scanner left outside
+this pass. In particular, a successful stop disables the source and the real
+scanner retains/skips its pending event; the manually delivered callback below
+does not establish delivery through that gate. The later pass also identifies
+ReceiveBuffer's separate controller gap-monitor branch. The receipts here
+remain the original bounded experiments.
+
 The main correction is that **completion of an outer disable request does not
 establish that tracker cancellation succeeded**. With the installed callbacks
 present, the bounded error sequence records the cancellation failure and can

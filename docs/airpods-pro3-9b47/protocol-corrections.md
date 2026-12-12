@@ -67,10 +67,17 @@ earlier finding that a target change retains clock-controller state remains
 separate and unchanged.
 
 **Evidence:** [ReceiveBuffer ingress, validation and storage](evidence/protocol-audit-20261211/receive-buffer/FINDINGS.md).
-The standard-library verifier decodes the relevant branches and exhausts all
-65,536 halfword values; exactly 986 reach the modeled setter branch. That
+
+The validation package's standard-library verifier decodes the relevant branches
+and exhausts all 65,536 halfword values; exactly 986 reach the modeled setter branch. That
 exhaustive check models the inspected validation, rather than executing the
 entire firmware.
+
+The [later controller follow-up](audio-ingress-and-recovery.md#4-receivebuffer-has-a-separate-controller-gap-monitor-consumer)
+resolves internal operation `0x35` to controller command FC35. That branch
+configures a packet-gap threshold/selector and resets its monitor history,
+including on an unchanged value. It is separate from the still-unclosed
+host-to-active-source-clock target propagation.
 
 ## 2. MTIC positions do not have one unconditional histogram meaning
 

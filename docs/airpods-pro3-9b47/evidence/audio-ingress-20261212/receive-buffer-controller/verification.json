@@ -1,0 +1,27 @@
+{
+  "result": "PASS",
+  "images": {
+    "rkof": {
+      "bytes": 2546848,
+      "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+    },
+    "acib": {
+      "bytes": 1066208,
+      "sha256": "c40f76a92fb0afbdeb2a77a6526e7a087ccf8b548535df73f18799a603558047"
+    }
+  },
+  "bounded_regions": 42,
+  "bounded_bytes": 3118,
+  "code_regions": 26,
+  "data_regions": 16,
+  "literal_words": 22,
+  "instruction_anchors": 17,
+  "alternate_dispatch_entries": 35,
+  "alternate_window": [
+    "0xfc10",
+    "0xfc9c"
+  ],
+  "controller_command": "0xfc35",
+  "table_index": 32,
+  "handler": "0x1f9f8"
+}

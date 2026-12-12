@@ -144,6 +144,15 @@ or stable playback. It does not change the app's chosen 15–60 ms range.
 See the [target and restoration contract](../android/GAME-MODE.md) and the
 [bounded receiver proof](airpods-pro3-9b47/evidence/protocol-audit-20261211/receive-buffer/FINDINGS.md).
 
+One later branch is now traced through RKOF internal operation `0x35` to ACIB
+controller command **FC35**. It configures a packet-gap threshold/selector and
+clears that controller monitor's timing words and shared history, including
+when the same controller value is sent again. This is separate from the
+source-clock PI state and does not establish a buffer allocation, reset,
+host-visible acknowledgment or stable playback. The complete bridge from this
+host control to the active source-clock target API remains open. See the
+[controller-consumer follow-up](airpods-pro3-9b47/audio-ingress-and-recovery.md#4-receivebuffer-has-a-separate-controller-gap-monitor-consumer).
+
 ### 0x12 - VoiceTrigger for Siri
 Format: Single value (1 byte)
 Values: `0x01` = enabled, `0x02` = disabled.

@@ -1,0 +1,172 @@
+{
+  "image": {
+    "bytes": 2546848,
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+  },
+  "result": "pass",
+  "code_regions": 91,
+  "code_bytes": 5238,
+  "data_regions": 114,
+  "data_bytes": 1422,
+  "direct_branches": 205,
+  "literal_words": 99,
+  "wire_dispatch": [
+    {
+      "signal": 7,
+      "name": "Start",
+      "handler": "0x501b4",
+      "callback_slot": "0x30",
+      "installed_callback": "0x76b04"
+    },
+    {
+      "signal": 8,
+      "name": "Close",
+      "handler": "0x50350",
+      "callback_slot": "0x28",
+      "installed_callback": "0x76a48"
+    },
+    {
+      "signal": 9,
+      "name": "Suspend",
+      "handler": "0x50488",
+      "callback_slot": "0x38",
+      "installed_callback": "0x76c68"
+    },
+    {
+      "signal": 10,
+      "name": "Abort",
+      "handler": "0x50698",
+      "callback_slot": "0x54",
+      "installed_callback": "0x76f40"
+    }
+  ],
+  "shared_stream_event2_declarations": [
+    {
+      "state": 0,
+      "rows": [
+        [
+          255,
+          2,
+          40
+        ]
+      ]
+    },
+    {
+      "state": 2,
+      "rows": [
+        [
+          255,
+          2,
+          40
+        ]
+      ]
+    },
+    {
+      "state": 3,
+      "rows": [
+        [
+          255,
+          2,
+          40
+        ]
+      ]
+    },
+    {
+      "state": 5,
+      "rows": [
+        [
+          255,
+          2,
+          39
+        ]
+      ]
+    },
+    {
+      "state": 6,
+      "rows": [
+        [
+          255,
+          2,
+          40
+        ]
+      ]
+    },
+    {
+      "state": 8,
+      "rows": [
+        [
+          255,
+          2,
+          9
+        ]
+      ]
+    },
+    {
+      "state": 12,
+      "rows": [
+        [
+          255,
+          2,
+          13
+        ]
+      ]
+    },
+    {
+      "state": 15,
+      "rows": [
+        [
+          255,
+          2,
+          16
+        ]
+      ]
+    },
+    {
+      "state": 19,
+      "rows": [
+        [
+          255,
+          2,
+          20
+        ]
+      ]
+    },
+    {
+      "state": 21,
+      "rows": [
+        [
+          255,
+          2,
+          33
+        ]
+      ]
+    },
+    {
+      "state": 22,
+      "rows": [
+        [
+          255,
+          2,
+          23
+        ]
+      ]
+    },
+    {
+      "state": 24,
+      "rows": [
+        [
+          5,
+          2,
+          27
+        ]
+      ]
+    }
+  ],
+  "closed_boundary": "registered PSM19 receive parser to installed app callbacks; selected cleanup to audio work, list message102 and shared-stream message102/event2",
+  "remaining_boundaries": [
+    "Complete transport, connection setup, fragmentation, and production object reachability.",
+    "Start policy callback identity/approval path; no Start-to-internal-resume equivalence.",
+    "Response transmission, media-channel shutdown and asynchronous teardown completion.",
+    "Stream-state action effects and optional HSM observer side effects are outside the table replay."
+  ]
+}

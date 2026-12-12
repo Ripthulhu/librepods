@@ -1,0 +1,55 @@
+{
+  "package": "9B47 AVDTP ingress and selected shared-stream stop requests",
+  "image": {
+    "bytes": 2546848,
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+  },
+  "result": "pass",
+  "replay_cases": 76,
+  "files": [
+    {
+      "name": "FINDINGS.md",
+      "bytes": 15211,
+      "sha256": "436732a1a56943acf4c5d3cc66acdcedfad9a6a31ae1e0d63480b2979ed420cf"
+    },
+    {
+      "name": "bounded-proof.txt",
+      "bytes": 131088,
+      "sha256": "bf82e60cb1b2f945cb2af1c1a32f47c3f44871a18507261345f98b107fbbabdb"
+    },
+    {
+      "name": "proof-spec.json",
+      "bytes": 74294,
+      "sha256": "6515e524b31d41b767aac850f9d5affd4ffaa5a599b42d0576af230dfa23908b"
+    },
+    {
+      "name": "verify_avdtp_ingress.py",
+      "bytes": 7630,
+      "sha256": "6c90b44f16058b15ab7a60e8fcfedc5702cf355305753f5573a10dd136630a21"
+    },
+    {
+      "name": "verification.json",
+      "bytes": 2943,
+      "sha256": "3c73df4c0e4f39710d15bdc31178d6068bc8ba98fbf104ad49ae16cf9240a10c"
+    },
+    {
+      "name": "replay_avdtp_ingress.py",
+      "bytes": 17786,
+      "sha256": "665da441ad722d687aca7f260d6e967672af8dbecc3dc731809e50aa2a6d9451"
+    },
+    {
+      "name": "replay-results.json",
+      "bytes": 49932,
+      "sha256": "df842eabb77a49ca5b59dcae7fb2687636e3a47144d7793dfd0e74afccd67913"
+    }
+  ],
+  "self_note": "MANIFEST.json is the eighth allowlisted file and does not hash itself.",
+  "excluded": [
+    "private firmware",
+    "dependencies",
+    "module-loads.json",
+    "build_bounded.py",
+    "exploratory disassembly",
+    "__pycache__"
+  ]
+}
