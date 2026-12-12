@@ -1,0 +1,92 @@
+{
+  "result": "PASS",
+  "source_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "bounded_regions": 346,
+  "bounded_region_bytes": 8232,
+  "words": 148,
+  "instruction_anchors": 32,
+  "direct_branches": 18,
+  "pinned_baseline_files": 7,
+  "proof_sha256": "1b13d12151491fe95a3601784f697fa4bd43b5680afdde958348f1a42d6fc6f0",
+  "network_component": {
+    "name": "lrsM",
+    "object_RAM": "0x20081e50",
+    "vtable": "0x23e1fc",
+    "property_method": "0x12c200",
+    "network_method": "0x15c1f0"
+  },
+  "ascending_default_key6": [
+    "pmgr",
+    "lrs0",
+    "audp"
+  ],
+  "descending_default_key110": [
+    "lrs0",
+    "audp",
+    "pmgr"
+  ],
+  "precheck_sorted_child_names": [
+    "audp",
+    "lrs0",
+    "pmgr"
+  ],
+  "state_rank_order": [
+    "undf",
+    "err ",
+    "idle",
+    "pw0 ",
+    "pw1 ",
+    "pwrd",
+    "prme",
+    "runn"
+  ],
+  "installed_resources": {
+    "pmgr": {
+      "object_RAM": "0x2007e5a4",
+      "vtable": "0x23daac",
+      "native_operation": "0x12d304"
+    },
+    "lrs0": {
+      "object_RAM": "0x2007e870",
+      "vtable": "0x23db64",
+      "native_operation": "0x128b84"
+    },
+    "audp": {
+      "object_RAM": "0x2007ec10",
+      "vtable": "0x23dc14",
+      "native_operation": "0x138800"
+    }
+  },
+  "pmgr_client_names": [
+    "anc0",
+    "dl0p",
+    "al1p",
+    "icc0",
+    "tts0",
+    "din0",
+    "dinA",
+    "din1",
+    "ctaP",
+    "post",
+    "sclk",
+    "clkS",
+    "lrsM",
+    "mcin",
+    "mcup"
+  ],
+  "lrs0_and_audp_client_names": [
+    "lrsM",
+    "dl0l",
+    "al1l",
+    "al2l",
+    "ulla",
+    "ulll",
+    "icc0"
+  ],
+  "exclusive_fixture_next_boundary": {
+    "wrapper": "0x1d1346",
+    "entry": "0x1670ac",
+    "argument1": 0,
+    "body_executed": false
+  }
+}

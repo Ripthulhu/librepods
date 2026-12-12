@@ -1,0 +1,254 @@
+{
+  "image": {
+    "name": "rkof.bin",
+    "bytes": 2546848,
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 7753,
+      "sha256": "88a6af410f9c20e626b6925fb893f426ec0e661811609d662b92d5a9736cdaa6"
+    },
+    {
+      "path": "lp-idle-effects/FINDINGS.md",
+      "bytes": 17749,
+      "sha256": "865041dc7c5b53d6d02283c36bfb8dfc9a695bb83d92403de722d63b28a8e494"
+    },
+    {
+      "path": "lp-idle-effects/bounded-proof.txt",
+      "bytes": 172834,
+      "sha256": "1b13d12151491fe95a3601784f697fa4bd43b5680afdde958348f1a42d6fc6f0"
+    },
+    {
+      "path": "lp-idle-effects/proof-spec.json",
+      "bytes": 99490,
+      "sha256": "f2cc0873bd65f0ac7d693fc2c072326e6061cdd7164b6093573c80ec0b885b54"
+    },
+    {
+      "path": "lp-idle-effects/replay-results.json",
+      "bytes": 57906,
+      "sha256": "cfa04877083a156c10d2d6eae488dbaff9cc0c7792319c4d41746e2eb9e29d21"
+    },
+    {
+      "path": "lp-idle-effects/replay_lp_idle.py",
+      "bytes": 20482,
+      "sha256": "2333b373d30c3312d76fe75a9323489761d852fadabd5dd19c069268f39dd072"
+    },
+    {
+      "path": "lp-idle-effects/verification.json",
+      "bytes": 1737,
+      "sha256": "3321375df5042665118d7c0c1df2f50a2a3667e82a37b3982643394a1e670851"
+    },
+    {
+      "path": "lp-idle-effects/verify_source.py",
+      "bytes": 8136,
+      "sha256": "819729d8e2d58c8be06174f6a7c93ff871bc0361326d05f35063a367de419c56"
+    },
+    {
+      "path": "restart-ordering/FINDINGS.md",
+      "bytes": 11033,
+      "sha256": "c263d7be8f9a2b4843b1a50db50d8b349fcbf8daf53cdf66c6c205bcd6340be5"
+    },
+    {
+      "path": "restart-ordering/bounded-proof.txt",
+      "bytes": 157412,
+      "sha256": "0498c0f74092e514ec51bc2c71f1d797616d51783ca9ec1dcad9dd00b7b3c438"
+    },
+    {
+      "path": "restart-ordering/proof-spec.json",
+      "bytes": 147599,
+      "sha256": "b86e92ac3bd06ab2b4bf808d32bf0133cf39061cc973de6b3a205e9d2de05588"
+    },
+    {
+      "path": "restart-ordering/replay-results.json",
+      "bytes": 312946,
+      "sha256": "eea665d46f2dc74037b50fe9cc786d1d295cb51bc214a71165e69b6d6106ba2d"
+    },
+    {
+      "path": "restart-ordering/replay_restart_ordering.py",
+      "bytes": 17938,
+      "sha256": "f12da5f395e2135b92b8baa9a0000d10240b774ffdc532f3a3f1108648e05daf"
+    },
+    {
+      "path": "restart-ordering/verification.json",
+      "bytes": 646,
+      "sha256": "3c10873226301426a15bff5385cfa29335379da4d1769a047848011bf3ca5e27"
+    },
+    {
+      "path": "restart-ordering/verify_source.py",
+      "bytes": 6365,
+      "sha256": "ec5d9fff0590e3aaeb0383310a8802025c1a05e01dbebb727ca51026e205108e"
+    },
+    {
+      "path": "st5-stream-effects/FINDINGS.md",
+      "bytes": 8055,
+      "sha256": "7f34c43ec31eeb0a16402567fcef9d584016a44b146dd7a7d8f3c3938fbe09e4"
+    },
+    {
+      "path": "st5-stream-effects/bounded-proof.txt",
+      "bytes": 163234,
+      "sha256": "3b8346623e3df4583bd9d1266d3a65bafa7859464acfa0319dd7c1e7212e0c0c"
+    },
+    {
+      "path": "st5-stream-effects/proof-spec.json",
+      "bytes": 205156,
+      "sha256": "e1e7d86b2198f80277c9e46335186867de16006f1465e411c4e74147c2d4bf59"
+    },
+    {
+      "path": "st5-stream-effects/replay-results.json",
+      "bytes": 64707,
+      "sha256": "4767e9e2761e02be1731be05a5ea1876514f0549b46be9be168bf7442b55ea11"
+    },
+    {
+      "path": "st5-stream-effects/replay_st5_effects.py",
+      "bytes": 14304,
+      "sha256": "b309d4b0281cf06d99517d5cd6256d62343836d9e54673648cffd6a7b2de8cb3"
+    },
+    {
+      "path": "st5-stream-effects/verification.json",
+      "bytes": 644,
+      "sha256": "ff6177d9022335b0e2d903d6d24250f05a6e6c846e1408756d16d1390815db25"
+    },
+    {
+      "path": "st5-stream-effects/verify_source.py",
+      "bytes": 4619,
+      "sha256": "42f369a5b97b36aae02fd826f5bae087efc6e48b821ed2714ed00eb0a2afff27"
+    },
+    {
+      "path": "verify_bundle.py",
+      "bytes": 4976,
+      "sha256": "7e43ed6c42ffbd8b15c5f7defcb9f8bdc716aedd4bb9200407a5331767ee24b1"
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "audio-ingress-20261212/clock-subscribers/proof-spec.json",
+      "sha256": "9964ad33de12ccd0d78d19c504ddaa65ab1b3cdc58eb196af65cc28dea7cf9cb"
+    },
+    {
+      "path": "audio-ingress-20261212/clock-subscribers/replay_clock_subscribers.py",
+      "sha256": "01dfc7b0fcd8f978b28d2b6f806aa1844dda49746b7356ce16aacd85e6474fab"
+    },
+    {
+      "path": "audio-ingress-20261212/workloop-queue/replay_workloop.py",
+      "sha256": "71d553144408d183524b0915d531def067f3cec6dbbb78c6b663504a3ce8e524"
+    },
+    {
+      "path": "audio-lifecycle-20261211/pll/replay_scheduler.py",
+      "sha256": "28329feca1e19826b7e2205c60814984e647738b43af336462c75172e7c18c2d"
+    },
+    {
+      "path": "audio-lifecycle-20261211/tracker/proof-spec.json",
+      "sha256": "aa0457173daac8a892f0de516ea44ce1dd2d76053ad4d50ca9f78821eb2133e1"
+    },
+    {
+      "path": "audio-lifecycle-20261211/tracker/replay_lifecycle.py",
+      "sha256": "71262318f94d308959321c45b183e15bcd4ed2b9007e00a3bb46cf10a3aadc6e"
+    },
+    {
+      "path": "audio-lifecycle-20261211/tracker/replay_routing.py",
+      "sha256": "1803c84d832acb4d9cb22179029c317a34159426907cd30bcbcef07b73ea49a4"
+    },
+    {
+      "path": "audio-start-targets-20261212/bt-completion/proof-spec.json",
+      "sha256": "a67813a0b25235160e44e30d4c965a8453e4b271996e59d36fccf6a4c3eac1d0"
+    },
+    {
+      "path": "audio-start-targets-20261212/bt-completion/replay_bt_completion.py",
+      "sha256": "fadc27b49f1bfa43f34d78775dee6e1cb604d93dd1049e5de9d921cc0c9b3a69"
+    },
+    {
+      "path": "audio-start-targets-20261212/tracker-restart/replay_tracker_restart.py",
+      "sha256": "3e67086cfc83296f5a17bf828d89e59b8542cf265d1d3ee99a7a5a77d2b5c8e4"
+    }
+  ],
+  "packages": [
+    {
+      "name": "restart-ordering",
+      "regions": 324,
+      "bytes": 8580,
+      "fixtures": 7,
+      "count_key": "fixture_count",
+      "cases_key": "cases"
+    },
+    {
+      "name": "st5-stream-effects",
+      "regions": 356,
+      "bytes": 11712,
+      "fixtures": 8,
+      "count_key": "fixture_count",
+      "cases_key": "cases"
+    },
+    {
+      "name": "lp-idle-effects",
+      "regions": 346,
+      "bytes": 8232,
+      "fixtures": 4,
+      "count_key": "case_count",
+      "cases_key": "cases"
+    }
+  ],
+  "reproduction": [
+    {
+      "kind": "source",
+      "script": "restart-ordering/verify_source.py",
+      "arguments": [
+        "--rkof",
+        "{rkof}"
+      ],
+      "output_argument": "--out",
+      "receipt": "restart-ordering/verification.json"
+    },
+    {
+      "kind": "replay",
+      "script": "restart-ordering/replay_restart_ordering.py",
+      "arguments": [
+        "--rkof",
+        "{rkof}"
+      ],
+      "output_argument": "--out",
+      "receipt": "restart-ordering/replay-results.json"
+    },
+    {
+      "kind": "source",
+      "script": "st5-stream-effects/verify_source.py",
+      "arguments": [
+        "--rkof",
+        "{rkof}"
+      ],
+      "output_argument": "--out",
+      "receipt": "st5-stream-effects/verification.json"
+    },
+    {
+      "kind": "replay",
+      "script": "st5-stream-effects/replay_st5_effects.py",
+      "arguments": [
+        "--rkof",
+        "{rkof}"
+      ],
+      "output_argument": "--out",
+      "receipt": "st5-stream-effects/replay-results.json"
+    },
+    {
+      "kind": "source",
+      "script": "lp-idle-effects/verify_source.py",
+      "arguments": [
+        "--rkof",
+        "{rkof}"
+      ],
+      "output_argument": "--out",
+      "receipt": "lp-idle-effects/verification.json"
+    },
+    {
+      "kind": "replay",
+      "script": "lp-idle-effects/replay_lp_idle.py",
+      "arguments": [
+        "--rkof",
+        "{rkof}"
+      ],
+      "output_argument": "--out",
+      "receipt": "lp-idle-effects/replay-results.json"
+    }
+  ]
+}

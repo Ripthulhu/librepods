@@ -14,6 +14,12 @@ These are pinned source findings and controlled executions of original firmware
 instructions. They do not form one live host-to-speaker trace or identify the
 cause of the reported distorted-audio state.
 
+The later [audio teardown and completion-ordering follow-up](audio-teardown-and-ordering.md)
+adds 19 fixtures for retained completion versus a newer update, selected ST5
+lower effects and the generic last-LP graph request left open here. The original
+49-fixture bundle's boundaries below remain historical; successful START arbitration and
+audio-create delivery remain open.
+
 ## 1. ReceiveBuffer has a separate active-target route
 
 The normalized control callback at `0x9640c` reads control `0x0B`'s value as an
@@ -161,9 +167,15 @@ pending callback is rejected and consumed whether scanned in `paus` before
 resume or in `runn` afterward. A music application's Pause button is not yet
 mapped to these local APIs.
 
-A **new update before the retained scan** remains an open ordering. These
-fixtures do not insert one, prove every stale completion harmless, or show that
-disabling a source retracts a callback already in flight.
+This package does not insert a **new update before the retained scan**, prove
+every stale completion harmless, or show that disabling a source retracts a
+callback already in flight. The later
+[seven-fixture ordering replay](evidence/audio-teardown-ordering-20261212/restart-ordering/FINDINGS.md)
+executes that separately arranged local sequence: an old completion can advance
+new request bookkeeping and return the tracker to `runn` while the newer LRS
+request remains armed. Its actual two-source scanner control drains the old
+completion before starting periodic update when both are already pending.
+Production reachability of the separately ordered sequence remains open.
 
 **Evidence:** [local restart and pending-work replay](evidence/audio-start-targets-20261212/tracker-restart/FINDINGS.md).
 
@@ -182,7 +194,8 @@ status instead queues `0x108` and reaches an original assertion boundary. The
 replay does not assume that the latter is a recoverable error.
 
 The successful path then releases a second provider, identified here by its
-**LP namespace `0x4c50`**. Its client count changes what can complete next:
+**LP namespace `0x4c50`**. Its client count changes what can complete next in
+this package's fixtures:
 
 | Second-provider condition | Executed result | Remaining boundary |
 | --- | --- | --- |
@@ -191,11 +204,20 @@ The successful path then releases a second provider, identified here by its
 | LP completion has the wrong handle | Does not queue Bluetooth `0x109` | The selected BT release remains pending |
 
 The last-LP request is a 40-byte record with the target state at payload
-`+0x14`, built through sequence method `0x133c78`. The replay records it at the
+`+0x14`, built through sequence method `0x133c78`. This package records it at the
 graph interface before the request can execute. A static source continuation
 through `0x12c200` → `0x15a9cc` → `0x15ae0c` is pinned, but its lower state-change
-effects are not replayed. A successful graph return or later LP completion is
-not supplied to join the unfinished route.
+effects are not replayed here. A successful graph return or later LP completion
+is not supplied to join this package's unfinished route.
+
+The later [four-fixture last-LP replay](evidence/audio-teardown-ordering-20261212/lp-idle-effects/FINDINGS.md)
+executes that generic dispatch, component state ladder and child resource votes.
+With exclusive votes, it stops before the lower service at `0x1670ac`, reached
+through `lrs0+0x28`, and supplies no return. The controls with an already-idle
+component or resources held by other clients obtain zero from original graph
+code, deliver LP `0x105` to reach state 0, and leave BT `0x109` pending. Other clients can hold all three resources
+at `runn` while the component reaches `idle`; physical shutdown and the exclusive
+lower-service continuation remain open.
 
 ### ST5 can precede unresolved lower effects
 
@@ -206,7 +228,7 @@ PI integral `125.25`. The corresponding successful-cancellation control has
 already reached local `idle`. The upper completion alone therefore does not
 establish that the local tracker recovered.
 
-Two selected consumers further qualify that result:
+Two selected consumers further qualify that result in this package:
 
 | Consumer | Executed ST5 behavior | Scope |
 | --- | --- | --- |
@@ -214,9 +236,19 @@ Two selected consumers further qualify that result:
 | Audio manager `0x10ea8c` | Queues `0x10ed00`; A2DP calls `0x789f4(stream, 1, 0, 0)` before app event `5`, while HFP calls `0x7d4ec` before app event `9` | Lower API bodies have controlled zero returns; the app receiver is a recording boundary |
 
 The HFP consumer fixture is separate from the A2DP teardown sequence. Neither
-the unchanged metrics cache nor the pre-consumer tracker snapshot establishes
-that the unexecuted lower APIs have no reset effects. ST5 is an upper-layer
-observation with further downstream work, not a complete recovery guarantee.
+the unchanged metrics cache nor this package's pre-consumer tracker snapshot
+establishes that its unexecuted lower APIs have no reset effects.
+
+The later [eight-fixture ST5 replay](evidence/audio-teardown-ordering-20261212/st5-stream-effects/FINDINGS.md)
+executes the original lower API bodies and app receiver. Matching, ready A2DP/HFP
+contexts clear their checked state and identifier fields before notification;
+the receiver preserves the original identifier in internal policy `0x10c`.
+Mismatch/readiness controls preserve the checked contexts while later
+notification still occurs. In the connected failed-cancellation case, the final
+checked tracker snapshot and PI values remain equal to the post-disable
+snapshot. The queued policy message is not delivered, and the analytics
+interface supplies a controlled return. These checks do not establish a global
+absence of reset effects or complete recovery.
 
 **Evidence:** [Bluetooth backend, second-provider release and selected ST5 consumers](evidence/audio-start-targets-20261212/bt-completion/FINDINGS.md).
 
@@ -228,16 +260,18 @@ START completion segments are identified, and the local stop/configure/start
 sequence is executed with retained work. The last Bluetooth-client release now
 has explicit controller and second-provider completion gates.
 
-The next unresolved source boundaries are:
+The [later teardown and ordering work](audio-teardown-and-ordering.md) narrows
+three of this package's original open questions. The remaining boundaries are:
 
-1. The last-LP `lrsM` idle graph request and its concrete lower state-change
-   effects, including `0x15ae0c`.
-2. The A2DP/HFP APIs called by the ST5 audio-manager consumer and the app
-   receiver's subsequent handling.
+1. Exclusive last-LP lower-service handling through `lrs0+0x28` / `0x1670ac`,
+   beyond the now-executed generic graph state ladder and resource votes.
+2. Delivery of ST5 policy message `0x10c`, the actual analytics interface and
+   later consumer effects, beyond the now-traced A2DP/HFP contexts and receiver.
 3. Successful policy arbitration from the original START request through grant,
    followed by delivery of audio-create work `0x11`.
-4. A new tracker update arriving before the retained completion scan after
-   restart, and non-null production error-reporting behavior.
+4. Production reachability of the replayed local sequence in which a new update
+   precedes retained completion, and non-null production error-reporting behavior.
+   The actual scanner drains completion first when both sources are already pending.
 5. ReceiveBuffer configuration message `0x108`, callback `0x112268`, E2 and
    later target-property bookkeeping; the separate ACIB error-policy path also
    remains open.
@@ -246,5 +280,8 @@ The reported audio distortion remains a live-device observation to correlate
 with these paths. In particular, the newly demonstrated above-1000 validation
 asymmetry does not explain a failure while using the ordinary target of 15.
 
-**Reproduction:** [the complete evidence bundle](evidence/audio-start-targets-20261212/README.md)
-contains 49 controlled original-instruction fixtures and the aggregate verifier.
+**Reproduction:** [this chapter's evidence bundle](evidence/audio-start-targets-20261212/README.md)
+contains 49 controlled original-instruction fixtures and its aggregate verifier.
+The later [teardown and ordering bundle](evidence/audio-teardown-ordering-20261212/README.md)
+adds seven ordering, eight ST5 and four last-LP fixtures without recounting the
+inherited suites.

@@ -1,0 +1,18 @@
+{
+  "result": "PASS",
+  "source_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "bounded_regions": 324,
+  "bounded_region_bytes": 8580,
+  "words": 104,
+  "instruction_anchors": 26,
+  "direct_branches": 471,
+  "executed_firmware_addresses_covered": 2114,
+  "selected_transitions": {
+    "runn+ustr": "updt",
+    "updt+ucmp": "runn"
+  },
+  "proof_sha256": "0498c0f74092e514ec51bc2c71f1d797616d51783ca9ec1dcad9dd00b7b3c438",
+  "limits": [
+    "Local ordered calls do not establish production reachability or audible effects; the two-source scanner control drains completion before starting the periodic update."
+  ]
+}

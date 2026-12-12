@@ -6,8 +6,15 @@ through **12 December 2026**. It describes the evidence needed to implement and 
 protocols. Probe behavior is separate from LibrePods runtime support: adding this
 documentation does not add a raw-stem feature to the LibrePods application.
 
-Start with the [audio target and restart follow-up](audio-start-and-targets.md)
-for ReceiveBuffer's active-target route and unequal range checks, installed
+Start with the [audio teardown and completion-ordering follow-up](audio-teardown-and-ordering.md)
+for retained completion versus a newer local update, matched A2DP/HFP context
+retirement, and last-LP graph state and resource votes. Its
+[19-fixture evidence bundle](evidence/audio-teardown-ordering-20261212/README.md)
+separates the selected local ordering from production reachability, internal
+notifications from their undelivered consumers, and component idle from physical
+resource shutdown. The preceding
+[audio target and restart follow-up](audio-start-and-targets.md)
+covers ReceiveBuffer's active-target route and unequal range checks, installed
 START policy/grant paths, retained-event delivery after local restart, and
 additional last-client completion gates. The preceding
 [audio ingress and recovery follow-up](audio-ingress-and-recovery.md) covers
@@ -33,6 +40,7 @@ camera actions, custom stem controls and charging behavior.
 
 | Reference | Contents |
 | --- | --- |
+| [Audio teardown and completion ordering](audio-teardown-and-ordering.md) | Seven retained-completion ordering fixtures, eight ST5 context/notification fixtures, and four last-LP graph/vote fixtures; production ordering, policy delivery and exclusive lower-service effects remain bounded |
 | [Audio targets and restart](audio-start-and-targets.md) | ReceiveBuffer common-tail active propagation and upper-bound asymmetry, selected START policy/create paths, local restart with retained pending work, and further Bluetooth-clock completion gates |
 | [Audio ingress and recovery](audio-ingress-and-recovery.md) | Raw AVDTP stop ingress and START policy boundary, real workloop coalescing/enable gates, selected teardown subscribers and internal FC35 gap-monitor behavior |
 | [Audio recovery](audio-recovery.md) | Installed error recorder and disable-completion callbacks, delayed event state guards, controlled cancellation-error continuation, target-update routing and remaining host boundaries |
@@ -82,10 +90,13 @@ must not be silently replaced with the separate stem layouts documented here.
 | The installed source tracker has downstream total and step limits | Closed PLL/ASRC setup profiles select different native frequency caps; this does not map them to Game Mode or prove closed-loop stability |
 | Tracker lifecycle has state-dependent reset scopes | Ordinary pause/resume retains the PI integral; a start cancelling a pending stop skips initialization. Internal sync pause is not yet mapped to a host Pause action |
 | Cancellation and outer disable have separate failure boundaries | Scheduling words are cleared before cancellation; an error can leave the tracker updating while the outer handler clears its active path. The 11 December fixture omits installed callbacks; the 12 December follow-up checks their continuation separately |
-| Installed completion callbacks can propagate success after a cancellation error | Selected continuations reach shared-stream state 40 and ST5 while the tracker remains updating, with another BT client or with the last BT client and another LP client. Final-LP graph-idle effects, lower ST5 APIs and real fault occurrence remain open |
+| Installed completion callbacks can propagate success after a cancellation error | Selected continuations reach shared-stream state 40 and ST5 while the tracker remains updating, with another BT client or with the last BT client and another LP client. Later graph and ST5 fixtures trace selected downstream effects; real fault occurrence remains open |
 | AVDTP stop signaling reaches the selected audio stop request | Raw single-packet SUSPEND/CLOSE/ABORT traces reach audio work operation 0x17. START's installed policy request and selected grant/create path are now traced separately; complete arbitration and stop/start execution remain open |
 | Tracker stop and pause differ at the event-source enable gate | Stop disables and retains pending work, so the real scanner skips it; pause leaves the source enabled and the controlled late callback reaches the state guard. Re-enable/removal and coalescing are separately replayed |
 | Local reconfiguration/start re-enables retained completion work | Original static/dynamic/start APIs reset the PI integral and enable the pending source. With no intervening new update, its original scan rejects `runn` and submits no trigger. Pause/resume retains the checked PI fields |
+| A retained completion can advance a newer update's bookkeeping in a selected local ordering | Seven later fixtures include busy-error completion and zero-remaining completion while the newer LRS request stays armed. The actual scanner drains completion before periodic update when both sources are already pending; production reachability and glitch causation remain open |
+| Selected ST5 lower APIs retire matching, ready application contexts before notification | Eight fixtures execute A2DP/HFP field clearing and preserve the original stream ID in queued policy `0x10c`. Mismatch/readiness controls preserve contexts; policy delivery and the actual analytics interface remain unexecuted, and checked tracker snapshots do not establish global reset behavior |
+| Last-LP component idle depends on resource votes | Four fixtures execute generic graph handling. Exclusive votes stop before lower `0x1670ac` without a return; already-idle and other-votes-held controls obtain original graph success, reach LP state 0 and leave BT `0x109` pending. Other resource votes can retain `runn` while the component reaches `idle` |
 | DSP client requests are aggregated before lifecycle notifications | The guarded effective target is the maximum requested rank with an idle floor. Downward `runn` steps to `pwrd`; a client's request change alone does not establish a decoder reset |
 | PLL offsets use an initialized baseline | Repeating the same offset does not accumulate in the translator. The accepted `+1` fraction encodes to a word the shared getter decodes as zero; runtime reachability and audible effects are unproved |
 | Local PLL reset status does not guarantee restoration | Its setter-failure path returns zero and leaves the changed flag unchanged; a host pause/resume route to that callback remains unproved |
@@ -166,11 +177,17 @@ code namespaces or count duplicate service routes as extra physical actions.
   values and interpretation of remaining analytics fields; the physical SCM
   timestamp source, its units/reset behavior, and its relationship to the
   independently adjustable report-header clock.
-- Complete START arbitration and audio-create work delivery into tracker, PLL and
-  DSP reset boundaries; actual pause-button signaling, a new tracker update before
-  retained-event scanning, scheduler/divider behavior during a glitch, and reachability
-  of the fractional encoder endpoint under the installed limits.
-- Final LP-provider graph-idle effects, lower A2DP/HFP ST5 APIs and other observers;
+- Successful START arbitration and audio-create work delivery into tracker, PLL and
+  DSP reset boundaries; actual pause-button signaling, scheduler/divider behavior
+  during a glitch, and reachability of the fractional encoder endpoint under the
+  installed limits.
+- Production reachability of the replayed local ordering in which a new update
+  precedes retained completion. When both installed sources are already pending,
+  the real scanner drains completion before entering periodic update; the selected local
+  experiment does not establish a production race or the reported glitch's cause.
+- Exclusive last-LP lower-service effects through `lrs0+0x28` / `0x1670ac`, beyond
+  the now-traced generic graph and vote handling; delivery of ST5 policy `0x10c`,
+  the actual analytics interface and other observers beyond the checked contexts;
   ReceiveBuffer configuration/secondary notifications, E2 and later property effects;
   the runtime gate and continuation of controller diagnostic `0x806f`.
 - The complete Apple-specific camera activation/ownership sequence. LibrePods'

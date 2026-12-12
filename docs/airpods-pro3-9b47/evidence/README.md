@@ -4,6 +4,7 @@ This directory contains a compact, redacted reference for the [capture findings]
 
 | File | Purpose |
 |---|---|
+| [12 December audio teardown and completion ordering](audio-teardown-ordering-20261212/README.md) | Nineteen fixtures: seven retained-completion/new-update ordering cases, eight ST5 context/notification cases, and four last-LP graph/vote cases. Separately ordered local behavior, actual scanner order, undelivered policy and exclusive lower-service limits are distinguished. |
 | [12 December audio targets and restart](audio-start-targets-20261212/README.md) | ReceiveBuffer active-target propagation and branch-specific range checks, installed START policy/create paths, local restart with retained events, and further Bluetooth-clock completion gates; bounded source and controlled instruction replays. |
 | [12 December audio ingress and recovery](audio-ingress-20261212/README.md) | Actual AVDTP receive callbacks, real workloop pending/enable semantics, selected clock-completion subscribers, and ReceiveBuffer's RKOF-to-ACIB gap-monitor branch; bounded source and controlled original-instruction replay. |
 | [12 December audio recovery](audio-recovery-20261212/README.md) | Installed diagnostic and disable-completion callbacks, delayed-workloop state guards, controlled failure continuation and target-update routing; pinned source and bounded execution. |
@@ -23,6 +24,23 @@ This directory contains a compact, redacted reference for the [capture findings]
 | [Audio enablement evidence](audio-enablement/README.md) | Remote SDP source/vendor chain, stream-teardown quality snapshot, logger initialization/queue state, MTIC solicitation and capture ordering, and existing app retention boundaries. |
 | [Implementation-opportunity evidence](implementation-opportunities/README.md) | Gesture mask/ownership and native-dispatch bypass, camera raw-event/XPC boundary, battery charging reasons and temporary DEOC window, plus the current logical-close receive gap. |
 | [Temporary charging evidence](charging-override/README.md) | Apple inner writer and Unix clock, 9B47 DEOC/OBC handlers, actual policy replay retaining the enabled preference, expiry and constructed per-key cancellation; physical charging still untested. |
+
+The latest [audio teardown and completion-ordering reference](../audio-teardown-and-ordering.md)
+draws on **19 new fixtures**, with **1,026 bounded regions / 28,524 selected
+bytes**, without rerunning the inherited suites as new results. Its
+[seven ordering cases](audio-teardown-ordering-20261212/restart-ordering/FINDINGS.md)
+separately arrange a new update before an old completion, while the actual
+scanner control with both sources pending visits completion first; production
+reachability remains open. The
+[eight ST5 cases](audio-teardown-ordering-20261212/st5-stream-effects/FINDINGS.md)
+execute matching/readiness-gated context retirement and preserve the original
+stream ID in queued policy `0x10c`; policy delivery and the actual analytics
+interface remain open. The
+[four last-LP cases](audio-teardown-ordering-20261212/lp-idle-effects/FINDINGS.md)
+execute generic component state and resource-vote handling. Exclusive votes stop
+before lower `0x1670ac` through `lrs0+0x28`; two controls obtain original graph
+success and LP completion while leaving BT `0x109` pending. These findings do
+not close successful START arbitration or establish hardware effects.
 
 The [audio runtime reference](../audio-runtime.md) extends the earlier static
 findings with four separate proof bundles: [receiver](audio/receiver/FINDINGS.md),
