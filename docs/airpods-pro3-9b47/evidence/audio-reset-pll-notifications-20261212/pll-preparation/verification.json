@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "source_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "bounded_regions": 312,
+  "bounded_region_bytes": 11042,
+  "words": 115,
+  "instruction_anchors": 65,
+  "direct_branches": 583,
+  "executed_firmware_addresses_covered": 2675,
+  "pinned_replay_dependencies": 5,
+  "selected_transitions": {
+    "runn+ustr": "updt",
+    "updt+ucmp": "runn"
+  },
+  "proof_sha256": "49673dd9a6a37f059e247e88e95da690bbe64dfeb79b4f782f424bb60710d058",
+  "limits": [
+    "Finite ordinary periodic execution with original initialized PLL arithmetic and pair encoding under explicit register, sample, target, offset-object and state inputs. Listed diagnostics, locks and device interfaces remain controlled. No PLL write, DMA completion or physical clock/audio result is modeled."
+  ]
+}

@@ -8,7 +8,11 @@ tracker scheduling. Each has a different completion boundary.
 The later [LRS service and periodic-update pass](audio-service-and-periodic-update.md)
 executes the lower disable body and completes the ordinary periodic calculation
 left open here. Its 15 firmware fixtures and Android source audit retain this
-package's original boundaries as historical evidence.
+package's original boundaries as historical evidence. The subsequent
+[reset, PLL preparation and notification pass](audio-reset-pll-notifications.md)
+executes generic LRS reset and advances the connected graph to `audp` disable;
+it also connects the ordinary periodic path to actual encoding and a copied
+notification's outgoing boundary.
 
 The new tracker experiment also shows why event order matters: a retained
 completion can affect a newer request under separately ordered local calls,

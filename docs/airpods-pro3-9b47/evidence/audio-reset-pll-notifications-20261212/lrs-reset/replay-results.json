@@ -1,0 +1,4098 @@
+{
+  "result": "PASS",
+  "rkof_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "case_count": 12,
+  "baseline_files": {
+    "audio-ingress-20261212/clock-subscribers/proof-spec.json": "9964ad33de12ccd0d78d19c504ddaa65ab1b3cdc58eb196af65cc28dea7cf9cb",
+    "audio-ingress-20261212/clock-subscribers/replay_clock_subscribers.py": "01dfc7b0fcd8f978b28d2b6f806aa1844dda49746b7356ce16aacd85e6474fab",
+    "audio-lifecycle-20261211/tracker/proof-spec.json": "aa0457173daac8a892f0de516ea44ce1dd2d76053ad4d50ca9f78821eb2133e1",
+    "audio-lifecycle-20261211/tracker/replay_lifecycle.py": "71262318f94d308959321c45b183e15bcd4ed2b9007e00a3bb46cf10a3aadc6e",
+    "audio-lifecycle-20261211/tracker/replay_routing.py": "1803c84d832acb4d9cb22179029c317a34159426907cd30bcbcef07b73ea49a4",
+    "audio-start-targets-20261212/bt-completion/proof-spec.json": "a67813a0b25235160e44e30d4c965a8453e4b271996e59d36fccf6a4c3eac1d0",
+    "audio-start-targets-20261212/bt-completion/replay_bt_completion.py": "fadc27b49f1bfa43f34d78775dee6e1cb604d93dd1049e5de9d921cc0c9b3a69",
+    "audio-teardown-ordering-20261212/lp-idle-effects/proof-spec.json": "f2cc0873bd65f0ac7d693fc2c072326e6061cdd7164b6093573c80ec0b885b54",
+    "audio-teardown-ordering-20261212/lp-idle-effects/replay_lp_idle.py": "2333b373d30c3312d76fe75a9323489761d852fadabd5dd19c069268f39dd072",
+    "audio-service-periodic-20261212/lp-service/replay_lp_service.py": "d8a998da60dec769373fc5d689ec54c4f2ca59761588f121bacab0fe6860631b",
+    "audio-service-periodic-20261212/lp-service/proof-spec.json": "22d30f2d19254b0befe3e7626083c34ff64b3b34f33209926f4f27f051b3d88b"
+  },
+  "execution_profile": "Unicorn Cortex-A15 for UDIV; not a physical CPU claim",
+  "coverage": {
+    "source_hook_addresses": 4016,
+    "local_region_covered": 431,
+    "pinned_baseline_region_covered": 3585,
+    "uncovered": 0,
+    "note": "Includes constructors and intercepted entries; not a retired-instruction count."
+  },
+  "controlled_boundaries": [
+    "The eleven pinned baseline files retain the earlier subscriber, queue, tracker, component-map, guard and original LRS-disable fixtures. No baseline file is edited. Whole-service reset success is not substituted: original 0x1670f6, installed 0x164dc0, selected wrapper/delegate setters and arithmetic helpers execute.",
+    "Real LRS identity remains RAM0x20011008, vtable0x241ea0, guard0x20010ff0 and register bus0x2000e708. Ready configuration [1,12288000,1], initialized byte1 and diagnostic level3 remain explicit seeds. The 64-byte stored record is an opaque sentinel. Isolated variants are input controls, not asserted reachable device lifecycles.",
+    "Unicorn Cortex-A15 is selected before memory mapping to execute the original UDIV helper. It is an emulator execution profile, not a physical firmware CPU identification. The original source address mapping and pinned image are unchanged.",
+    "Register interface entries0x166148,0x1cadcc,0x1cf3b8,0x166270 and the inherited guard/IRQ interfaces receive explicit fixture statuses. This records call requests and early returns; register-bus internals, hardware effects and concurrency are not emulated. Only the inherited successful IRQ-disable input updates its fixture flag.",
+    "Reset precondition and selected error-formatting regions are bypassed only at the listed receipts. Original error loads/saves and epilogues execute. The last-word error cases retain original0x1c97a0/0x1c97ac status restoration and give the logging interface0x1b7124 a recorded zero return; no service success is supplied.",
+    "After successful reset, native lrs0 diagnostic spans0x128cc2->0x128ce0 and0x128cea->0x128cee are bypassed. The intervening original stack restoration at0x128ce6 and subsequent r6 load at0x128cee execute. No absence of production logging/observer side effects is claimed.",
+    "Two connected prior-cancellation variants complete only lrs0 transition to pwrd, then stop before audp generic disable0x1670ac, reached from0x1388d8 via0x1d1346. Its inherited object0x20188000 is a named fixture handle, not a source-resolved physical audio service identity. Its body and downstream installed delegate are not executed and no return is provided.",
+    "Ten isolated reset controls cover a retained completed-trigger sentinel, three preconditions and six selected register-stage errors. No pending-completion scan, new correction, full LP transition, audp/PLL reset, playback result or live error reachability is established."
+  ],
+  "cases": [
+    {
+      "case": "connected_prior_irq_failure_then_disable_and_reset",
+      "connected_last_lp": true,
+      "fixture_inputs": {},
+      "reset_expected_status": "0x0",
+      "service_before": {
+        "enabled_11": 1,
+        "trigger_state_2c": 2,
+        "initialized_3d": 1,
+        "irq_enabled": 1,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "service_after": {
+        "enabled_11": 0,
+        "trigger_state_2c": 0,
+        "initialized_3d": 1,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "tracker_before": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0xcafe0060",
+          "0xcafe0064",
+          "0xcafe0068",
+          "0xcafe006c"
+        ]
+      },
+      "tracker_after_initial_cancel": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x0"
+        ]
+      },
+      "tracker_after": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x0"
+        ]
+      },
+      "service_entries": [
+        {
+          "phase": "initial_tracker_cancel",
+          "entry": "0x162850",
+          "argument1": 1253363,
+          "service": {
+            "enabled_11": 1,
+            "trigger_state_2c": 2,
+            "initialized_3d": 1,
+            "irq_enabled": 1,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        },
+        {
+          "phase": "lrs_disable",
+          "entry": "0x1670ac",
+          "argument1": 0,
+          "service": {
+            "enabled_11": 1,
+            "trigger_state_2c": 2,
+            "initialized_3d": 1,
+            "irq_enabled": 1,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        },
+        {
+          "phase": "lrs_reset",
+          "entry": "0x1670f6",
+          "argument1": 0,
+          "service": {
+            "enabled_11": 0,
+            "trigger_state_2c": 0,
+            "initialized_3d": 1,
+            "irq_enabled": 0,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        }
+      ],
+      "service_returns": [
+        {
+          "phase": "initial_tracker_cancel",
+          "at": "0x141084",
+          "status": "0xe00002bc",
+          "service": {
+            "enabled_11": 1,
+            "trigger_state_2c": 2,
+            "initialized_3d": 1,
+            "irq_enabled": 1,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        },
+        {
+          "phase": "lrs_disable",
+          "at": "0x128cb0",
+          "status": "0x0",
+          "service": {
+            "enabled_11": 0,
+            "trigger_state_2c": 0,
+            "initialized_3d": 1,
+            "irq_enabled": 0,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        },
+        {
+          "phase": "lrs_reset",
+          "at": "0x128cbc",
+          "status": "0x0",
+          "service": {
+            "enabled_11": 0,
+            "trigger_state_2c": 0,
+            "initialized_3d": 1,
+            "irq_enabled": 0,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        }
+      ],
+      "controlled_interface_calls": [
+        {
+          "phase": "initial_tracker_cancel",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "initial_tracker_cancel",
+          "operation": "irq_enable",
+          "enabled": 0,
+          "status": "0xe00002bc"
+        },
+        {
+          "phase": "initial_tracker_cancel",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_disable",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_disable",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_disable",
+          "operation": "irq_enable",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_disable",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x4",
+          "value": 4,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_disable",
+          "operation": "register_masked_write",
+          "entry": "0x1cf3b8",
+          "object": "0x2000e708",
+          "offset": "0x0",
+          "value": 0,
+          "status": "0x0",
+          "mask": "0x1e"
+        },
+        {
+          "phase": "lrs_disable",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_disable",
+          "operation": "register_write",
+          "entry": "0x1cadcc",
+          "object": "0x2000e708",
+          "offset": "0x4",
+          "value": 6,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_disable",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x0",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_disable",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x40",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x38",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x44",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x3c",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x10",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x14",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_masked_write",
+          "entry": "0x166270",
+          "object": "0x2000e708",
+          "offset": "0x4",
+          "value": 8,
+          "status": "0x0",
+          "mask": "0x8"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_masked_write",
+          "entry": "0x1cf3b8",
+          "object": "0x2000e708",
+          "offset": "0x0",
+          "value": 0,
+          "status": "0x0",
+          "mask": "0x1e"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x1cadcc",
+          "object": "0x2000e708",
+          "offset": "0xc",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x8",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        }
+      ],
+      "diagnostic_regions_bypassed": [],
+      "component_before_graph": {
+        "current_C8": "runn",
+        "intermediate_C9": "runn",
+        "stored_request_CA": "00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "recovery_flag": 0,
+        "resources": {
+          "pmgr": {
+            "current_64": "runn",
+            "aggregate_target_65": "runn",
+            "client_votes": {
+              "al1p": "idle",
+              "anc0": "idle",
+              "clkS": "idle",
+              "ctaP": "idle",
+              "din0": "idle",
+              "din1": "idle",
+              "dinA": "idle",
+              "dl0p": "idle",
+              "icc0": "idle",
+              "lrsM": "runn",
+              "mcin": "idle",
+              "mcup": "idle",
+              "post": "idle",
+              "sclk": "idle",
+              "tts0": "idle"
+            }
+          },
+          "lrs0": {
+            "current_64": "runn",
+            "aggregate_target_65": "runn",
+            "client_votes": {
+              "al1l": "idle",
+              "al2l": "idle",
+              "dl0l": "idle",
+              "icc0": "idle",
+              "lrsM": "runn",
+              "ulla": "idle",
+              "ulll": "idle"
+            }
+          },
+          "audp": {
+            "current_64": "runn",
+            "aggregate_target_65": "runn",
+            "client_votes": {
+              "al1l": "idle",
+              "al2l": "idle",
+              "dl0l": "idle",
+              "icc0": "idle",
+              "lrsM": "runn",
+              "ulla": "idle",
+              "ulll": "idle"
+            }
+          }
+        }
+      },
+      "component_after_graph": {
+        "current_C8": "runn",
+        "intermediate_C9": "pwrd",
+        "stored_request_CA": "0000000000000000000000000000000000000000656c646900000000000000000000000000000000",
+        "recovery_flag": 0,
+        "resources": {
+          "pmgr": {
+            "current_64": "runn",
+            "aggregate_target_65": "runn",
+            "client_votes": {
+              "al1p": "idle",
+              "anc0": "idle",
+              "clkS": "idle",
+              "ctaP": "idle",
+              "din0": "idle",
+              "din1": "idle",
+              "dinA": "idle",
+              "dl0p": "idle",
+              "icc0": "idle",
+              "lrsM": "runn",
+              "mcin": "idle",
+              "mcup": "idle",
+              "post": "idle",
+              "sclk": "idle",
+              "tts0": "idle"
+            }
+          },
+          "lrs0": {
+            "current_64": "pwrd",
+            "aggregate_target_65": "pwrd",
+            "client_votes": {
+              "al1l": "idle",
+              "al2l": "idle",
+              "dl0l": "idle",
+              "icc0": "idle",
+              "lrsM": "pwrd",
+              "ulla": "idle",
+              "ulll": "idle"
+            }
+          },
+          "audp": {
+            "current_64": "runn",
+            "aggregate_target_65": "pwrd",
+            "client_votes": {
+              "al1l": "idle",
+              "al2l": "idle",
+              "dl0l": "idle",
+              "icc0": "idle",
+              "lrsM": "pwrd",
+              "ulla": "idle",
+              "ulll": "idle"
+            }
+          }
+        }
+      },
+      "component_state_attempts": [
+        "pwrd"
+      ],
+      "child_prechecks": [
+        {
+          "child": "audp",
+          "requester": "lrsM",
+          "state": "pwrd"
+        },
+        {
+          "child": "lrs0",
+          "requester": "lrsM",
+          "state": "pwrd"
+        },
+        {
+          "child": "pmgr",
+          "requester": "lrsM",
+          "state": "pwrd"
+        }
+      ],
+      "child_state_calls": [
+        {
+          "child": "lrs0",
+          "requester": "lrsM",
+          "state": "pwrd"
+        },
+        {
+          "child": "audp",
+          "requester": "lrsM",
+          "state": "pwrd"
+        }
+      ],
+      "lower_resource_dispatch": [
+        {
+          "entry": "0x128b84",
+          "object": "0x2007e870",
+          "requester": "lrsM",
+          "operation": "0x6a"
+        },
+        {
+          "entry": "0x138800",
+          "object": "0x2007ec10",
+          "requester": "lrsM",
+          "operation": "0x6a"
+        }
+      ],
+      "remaining_boundary": [
+        {
+          "resource": "audp",
+          "entry": "0x1670ac",
+          "caller_return": "0x1388dc",
+          "object": "0x20188000",
+          "object_kind": "inherited named fixture handle",
+          "argument1": "0x0",
+          "body_executed": false,
+          "return_supplied": false
+        }
+      ],
+      "lp_state": 5,
+      "bt_state": 16,
+      "lp_105_queued": false,
+      "initial_cancel_and_nested_clear_calls": 2,
+      "terminal_pc": "0x1670ac",
+      "service_before_reset": {
+        "enabled_11": 0,
+        "trigger_state_2c": 0,
+        "initialized_3d": 1,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "reset_call_entries": [
+        {
+          "entry": "0x164dc0",
+          "object": "0x20011008"
+        },
+        {
+          "entry": "0x1638a8",
+          "object": "0x20011008",
+          "selector": "0x61",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x1652a0",
+          "object": "0x20011008",
+          "selector": "0x61",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x1638a8",
+          "object": "0x20011008",
+          "selector": "0x62",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x1652a0",
+          "object": "0x20011008",
+          "selector": "0x62",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x162d04",
+          "object": "0x20011008",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x165042",
+          "object": "0x20011008",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x16534c",
+          "object": "0x20011008",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x165376",
+          "object": "0x20011008",
+          "input_words": [
+            0,
+            0
+          ]
+        }
+      ],
+      "reset_diagnostic_regions_bypassed": [],
+      "graph_diagnostic_regions_bypassed": [
+        {
+          "from": "0x128cc2",
+          "resume": "0x128ce0"
+        },
+        {
+          "from": "0x128cea",
+          "resume": "0x128cee"
+        }
+      ],
+      "reset_source_hook_addresses": 324
+    },
+    {
+      "case": "connected_prior_cancel_success_then_disable_and_reset",
+      "connected_last_lp": true,
+      "fixture_inputs": {
+        "cancel": 0
+      },
+      "reset_expected_status": "0x0",
+      "service_before": {
+        "enabled_11": 1,
+        "trigger_state_2c": 2,
+        "initialized_3d": 1,
+        "irq_enabled": 1,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "service_after": {
+        "enabled_11": 0,
+        "trigger_state_2c": 0,
+        "initialized_3d": 1,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "tracker_before": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0xcafe0060",
+          "0xcafe0064",
+          "0xcafe0068",
+          "0xcafe006c"
+        ]
+      },
+      "tracker_after_initial_cancel": {
+        "state": "idle",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0x0",
+        "pi_scaled_residual": 0.0,
+        "pending_update_words": [
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x0"
+        ]
+      },
+      "tracker_after": {
+        "state": "idle",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0x0",
+        "pi_scaled_residual": 0.0,
+        "pending_update_words": [
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x0"
+        ]
+      },
+      "service_entries": [
+        {
+          "phase": "initial_tracker_cancel",
+          "entry": "0x162850",
+          "argument1": 1253363,
+          "service": {
+            "enabled_11": 1,
+            "trigger_state_2c": 2,
+            "initialized_3d": 1,
+            "irq_enabled": 1,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        },
+        {
+          "phase": "lrs_disable",
+          "entry": "0x1670ac",
+          "argument1": 0,
+          "service": {
+            "enabled_11": 1,
+            "trigger_state_2c": 0,
+            "initialized_3d": 1,
+            "irq_enabled": 0,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        },
+        {
+          "phase": "lrs_reset",
+          "entry": "0x1670f6",
+          "argument1": 0,
+          "service": {
+            "enabled_11": 0,
+            "trigger_state_2c": 0,
+            "initialized_3d": 1,
+            "irq_enabled": 0,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        }
+      ],
+      "service_returns": [
+        {
+          "phase": "initial_tracker_cancel",
+          "at": "0x141084",
+          "status": "0x0",
+          "service": {
+            "enabled_11": 1,
+            "trigger_state_2c": 0,
+            "initialized_3d": 1,
+            "irq_enabled": 0,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        },
+        {
+          "phase": "lrs_disable",
+          "at": "0x128cb0",
+          "status": "0x0",
+          "service": {
+            "enabled_11": 0,
+            "trigger_state_2c": 0,
+            "initialized_3d": 1,
+            "irq_enabled": 0,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        },
+        {
+          "phase": "lrs_reset",
+          "at": "0x128cbc",
+          "status": "0x0",
+          "service": {
+            "enabled_11": 0,
+            "trigger_state_2c": 0,
+            "initialized_3d": 1,
+            "irq_enabled": 0,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        }
+      ],
+      "controlled_interface_calls": [
+        {
+          "phase": "initial_tracker_cancel",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "initial_tracker_cancel",
+          "operation": "irq_enable",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "initial_tracker_cancel",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x4",
+          "value": 4,
+          "status": "0x0"
+        },
+        {
+          "phase": "initial_tracker_cancel",
+          "operation": "register_masked_write",
+          "entry": "0x1cf3b8",
+          "object": "0x2000e708",
+          "offset": "0x0",
+          "value": 0,
+          "status": "0x0",
+          "mask": "0x1e"
+        },
+        {
+          "phase": "initial_tracker_cancel",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_disable",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_disable",
+          "operation": "register_write",
+          "entry": "0x1cadcc",
+          "object": "0x2000e708",
+          "offset": "0x4",
+          "value": 6,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_disable",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x0",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_disable",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x40",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x38",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x44",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x3c",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x10",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x14",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_masked_write",
+          "entry": "0x166270",
+          "object": "0x2000e708",
+          "offset": "0x4",
+          "value": 8,
+          "status": "0x0",
+          "mask": "0x8"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_masked_write",
+          "entry": "0x1cf3b8",
+          "object": "0x2000e708",
+          "offset": "0x0",
+          "value": 0,
+          "status": "0x0",
+          "mask": "0x1e"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x1cadcc",
+          "object": "0x2000e708",
+          "offset": "0xc",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x8",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        }
+      ],
+      "diagnostic_regions_bypassed": [],
+      "component_before_graph": {
+        "current_C8": "runn",
+        "intermediate_C9": "runn",
+        "stored_request_CA": "00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "recovery_flag": 0,
+        "resources": {
+          "pmgr": {
+            "current_64": "runn",
+            "aggregate_target_65": "runn",
+            "client_votes": {
+              "al1p": "idle",
+              "anc0": "idle",
+              "clkS": "idle",
+              "ctaP": "idle",
+              "din0": "idle",
+              "din1": "idle",
+              "dinA": "idle",
+              "dl0p": "idle",
+              "icc0": "idle",
+              "lrsM": "runn",
+              "mcin": "idle",
+              "mcup": "idle",
+              "post": "idle",
+              "sclk": "idle",
+              "tts0": "idle"
+            }
+          },
+          "lrs0": {
+            "current_64": "runn",
+            "aggregate_target_65": "runn",
+            "client_votes": {
+              "al1l": "idle",
+              "al2l": "idle",
+              "dl0l": "idle",
+              "icc0": "idle",
+              "lrsM": "runn",
+              "ulla": "idle",
+              "ulll": "idle"
+            }
+          },
+          "audp": {
+            "current_64": "runn",
+            "aggregate_target_65": "runn",
+            "client_votes": {
+              "al1l": "idle",
+              "al2l": "idle",
+              "dl0l": "idle",
+              "icc0": "idle",
+              "lrsM": "runn",
+              "ulla": "idle",
+              "ulll": "idle"
+            }
+          }
+        }
+      },
+      "component_after_graph": {
+        "current_C8": "runn",
+        "intermediate_C9": "pwrd",
+        "stored_request_CA": "0000000000000000000000000000000000000000656c646900000000000000000000000000000000",
+        "recovery_flag": 0,
+        "resources": {
+          "pmgr": {
+            "current_64": "runn",
+            "aggregate_target_65": "runn",
+            "client_votes": {
+              "al1p": "idle",
+              "anc0": "idle",
+              "clkS": "idle",
+              "ctaP": "idle",
+              "din0": "idle",
+              "din1": "idle",
+              "dinA": "idle",
+              "dl0p": "idle",
+              "icc0": "idle",
+              "lrsM": "runn",
+              "mcin": "idle",
+              "mcup": "idle",
+              "post": "idle",
+              "sclk": "idle",
+              "tts0": "idle"
+            }
+          },
+          "lrs0": {
+            "current_64": "pwrd",
+            "aggregate_target_65": "pwrd",
+            "client_votes": {
+              "al1l": "idle",
+              "al2l": "idle",
+              "dl0l": "idle",
+              "icc0": "idle",
+              "lrsM": "pwrd",
+              "ulla": "idle",
+              "ulll": "idle"
+            }
+          },
+          "audp": {
+            "current_64": "runn",
+            "aggregate_target_65": "pwrd",
+            "client_votes": {
+              "al1l": "idle",
+              "al2l": "idle",
+              "dl0l": "idle",
+              "icc0": "idle",
+              "lrsM": "pwrd",
+              "ulla": "idle",
+              "ulll": "idle"
+            }
+          }
+        }
+      },
+      "component_state_attempts": [
+        "pwrd"
+      ],
+      "child_prechecks": [
+        {
+          "child": "audp",
+          "requester": "lrsM",
+          "state": "pwrd"
+        },
+        {
+          "child": "lrs0",
+          "requester": "lrsM",
+          "state": "pwrd"
+        },
+        {
+          "child": "pmgr",
+          "requester": "lrsM",
+          "state": "pwrd"
+        }
+      ],
+      "child_state_calls": [
+        {
+          "child": "lrs0",
+          "requester": "lrsM",
+          "state": "pwrd"
+        },
+        {
+          "child": "audp",
+          "requester": "lrsM",
+          "state": "pwrd"
+        }
+      ],
+      "lower_resource_dispatch": [
+        {
+          "entry": "0x128b84",
+          "object": "0x2007e870",
+          "requester": "lrsM",
+          "operation": "0x6a"
+        },
+        {
+          "entry": "0x138800",
+          "object": "0x2007ec10",
+          "requester": "lrsM",
+          "operation": "0x6a"
+        }
+      ],
+      "remaining_boundary": [
+        {
+          "resource": "audp",
+          "entry": "0x1670ac",
+          "caller_return": "0x1388dc",
+          "object": "0x20188000",
+          "object_kind": "inherited named fixture handle",
+          "argument1": "0x0",
+          "body_executed": false,
+          "return_supplied": false
+        }
+      ],
+      "lp_state": 5,
+      "bt_state": 16,
+      "lp_105_queued": false,
+      "initial_cancel_and_nested_clear_calls": 1,
+      "terminal_pc": "0x1670ac",
+      "service_before_reset": {
+        "enabled_11": 0,
+        "trigger_state_2c": 0,
+        "initialized_3d": 1,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "reset_call_entries": [
+        {
+          "entry": "0x164dc0",
+          "object": "0x20011008"
+        },
+        {
+          "entry": "0x1638a8",
+          "object": "0x20011008",
+          "selector": "0x61",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x1652a0",
+          "object": "0x20011008",
+          "selector": "0x61",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x1638a8",
+          "object": "0x20011008",
+          "selector": "0x62",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x1652a0",
+          "object": "0x20011008",
+          "selector": "0x62",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x162d04",
+          "object": "0x20011008",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x165042",
+          "object": "0x20011008",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x16534c",
+          "object": "0x20011008",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x165376",
+          "object": "0x20011008",
+          "input_words": [
+            0,
+            0
+          ]
+        }
+      ],
+      "reset_diagnostic_regions_bypassed": [],
+      "graph_diagnostic_regions_bypassed": [
+        {
+          "from": "0x128cc2",
+          "resume": "0x128ce0"
+        },
+        {
+          "from": "0x128cea",
+          "resume": "0x128cee"
+        }
+      ],
+      "reset_source_hook_addresses": 324
+    },
+    {
+      "case": "isolated_disabled_completed_trigger_reset",
+      "connected_last_lp": false,
+      "fixture_inputs": {
+        "state": 3,
+        "enabled": 0,
+        "irq": 0
+      },
+      "reset_expected_status": "0x0",
+      "service_before": {
+        "enabled_11": 0,
+        "trigger_state_2c": 3,
+        "initialized_3d": 1,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "service_after": {
+        "enabled_11": 0,
+        "trigger_state_2c": 3,
+        "initialized_3d": 1,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "tracker_before": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0xcafe0060",
+          "0xcafe0064",
+          "0xcafe0068",
+          "0xcafe006c"
+        ]
+      },
+      "tracker_after_initial_cancel": null,
+      "tracker_after": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0xcafe0060",
+          "0xcafe0064",
+          "0xcafe0068",
+          "0xcafe006c"
+        ]
+      },
+      "service_entries": [
+        {
+          "phase": "lrs_reset",
+          "entry": "0x1670f6",
+          "argument1": 0,
+          "service": {
+            "enabled_11": 0,
+            "trigger_state_2c": 3,
+            "initialized_3d": 1,
+            "irq_enabled": 0,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        }
+      ],
+      "service_returns": [
+        {
+          "phase": "lrs_reset",
+          "at": "0x2f0000",
+          "status": "0x0",
+          "service": {
+            "enabled_11": 0,
+            "trigger_state_2c": 3,
+            "initialized_3d": 1,
+            "irq_enabled": 0,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        }
+      ],
+      "controlled_interface_calls": [
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x40",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x38",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x44",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x3c",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x10",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x14",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_masked_write",
+          "entry": "0x166270",
+          "object": "0x2000e708",
+          "offset": "0x4",
+          "value": 8,
+          "status": "0x0",
+          "mask": "0x8"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_masked_write",
+          "entry": "0x1cf3b8",
+          "object": "0x2000e708",
+          "offset": "0x0",
+          "value": 0,
+          "status": "0x0",
+          "mask": "0x1e"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x1cadcc",
+          "object": "0x2000e708",
+          "offset": "0xc",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x8",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        }
+      ],
+      "diagnostic_regions_bypassed": [],
+      "component_before_graph": null,
+      "component_after_graph": null,
+      "component_state_attempts": [],
+      "child_prechecks": [],
+      "child_state_calls": [],
+      "lower_resource_dispatch": [],
+      "remaining_boundary": [],
+      "lp_state": 3,
+      "bt_state": 9,
+      "lp_105_queued": false,
+      "initial_cancel_and_nested_clear_calls": 0,
+      "terminal_pc": "0x2f0000",
+      "service_before_reset": {
+        "enabled_11": 0,
+        "trigger_state_2c": 3,
+        "initialized_3d": 1,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "reset_call_entries": [
+        {
+          "entry": "0x164dc0",
+          "object": "0x20011008"
+        },
+        {
+          "entry": "0x1638a8",
+          "object": "0x20011008",
+          "selector": "0x61",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x1652a0",
+          "object": "0x20011008",
+          "selector": "0x61",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x1638a8",
+          "object": "0x20011008",
+          "selector": "0x62",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x1652a0",
+          "object": "0x20011008",
+          "selector": "0x62",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x162d04",
+          "object": "0x20011008",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x165042",
+          "object": "0x20011008",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x16534c",
+          "object": "0x20011008",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x165376",
+          "object": "0x20011008",
+          "input_words": [
+            0,
+            0
+          ]
+        }
+      ],
+      "reset_diagnostic_regions_bypassed": [],
+      "graph_diagnostic_regions_bypassed": [],
+      "reset_source_hook_addresses": 324
+    },
+    {
+      "case": "unconfigured_reset_rejected",
+      "connected_last_lp": false,
+      "fixture_inputs": {
+        "state": 0,
+        "enabled": 0,
+        "irq": 0,
+        "configured": 0
+      },
+      "reset_expected_status": "0xe00002e2",
+      "service_before": {
+        "enabled_11": 0,
+        "trigger_state_2c": 0,
+        "initialized_3d": 1,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          0,
+          12288000,
+          1
+        ]
+      },
+      "service_after": {
+        "enabled_11": 0,
+        "trigger_state_2c": 0,
+        "initialized_3d": 1,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          0,
+          12288000,
+          1
+        ]
+      },
+      "tracker_before": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0xcafe0060",
+          "0xcafe0064",
+          "0xcafe0068",
+          "0xcafe006c"
+        ]
+      },
+      "tracker_after_initial_cancel": null,
+      "tracker_after": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0xcafe0060",
+          "0xcafe0064",
+          "0xcafe0068",
+          "0xcafe006c"
+        ]
+      },
+      "service_entries": [
+        {
+          "phase": "lrs_reset",
+          "entry": "0x1670f6",
+          "argument1": 0,
+          "service": {
+            "enabled_11": 0,
+            "trigger_state_2c": 0,
+            "initialized_3d": 1,
+            "irq_enabled": 0,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              0,
+              12288000,
+              1
+            ]
+          }
+        }
+      ],
+      "service_returns": [
+        {
+          "phase": "lrs_reset",
+          "at": "0x2f0000",
+          "status": "0xe00002e2",
+          "service": {
+            "enabled_11": 0,
+            "trigger_state_2c": 0,
+            "initialized_3d": 1,
+            "irq_enabled": 0,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              0,
+              12288000,
+              1
+            ]
+          }
+        }
+      ],
+      "controlled_interface_calls": [
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        }
+      ],
+      "diagnostic_regions_bypassed": [],
+      "component_before_graph": null,
+      "component_after_graph": null,
+      "component_state_attempts": [],
+      "child_prechecks": [],
+      "child_state_calls": [],
+      "lower_resource_dispatch": [],
+      "remaining_boundary": [],
+      "lp_state": 3,
+      "bt_state": 9,
+      "lp_105_queued": false,
+      "initial_cancel_and_nested_clear_calls": 0,
+      "terminal_pc": "0x2f0000",
+      "service_before_reset": {
+        "enabled_11": 0,
+        "trigger_state_2c": 0,
+        "initialized_3d": 1,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          0,
+          12288000,
+          1
+        ]
+      },
+      "reset_call_entries": [
+        {
+          "entry": "0x164dc0",
+          "object": "0x20011008"
+        }
+      ],
+      "reset_diagnostic_regions_bypassed": [
+        {
+          "from": "0x164e30",
+          "resume": "0x164e36"
+        },
+        {
+          "from": "0x164e42",
+          "resume": "0x164e2a"
+        }
+      ],
+      "graph_diagnostic_regions_bypassed": [],
+      "reset_source_hook_addresses": 73
+    },
+    {
+      "case": "enabled_reset_rejected",
+      "connected_last_lp": false,
+      "fixture_inputs": {
+        "state": 2,
+        "enabled": 1,
+        "irq": 1
+      },
+      "reset_expected_status": "0xe00002d5",
+      "service_before": {
+        "enabled_11": 1,
+        "trigger_state_2c": 2,
+        "initialized_3d": 1,
+        "irq_enabled": 1,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "service_after": {
+        "enabled_11": 1,
+        "trigger_state_2c": 2,
+        "initialized_3d": 1,
+        "irq_enabled": 1,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "tracker_before": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0xcafe0060",
+          "0xcafe0064",
+          "0xcafe0068",
+          "0xcafe006c"
+        ]
+      },
+      "tracker_after_initial_cancel": null,
+      "tracker_after": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0xcafe0060",
+          "0xcafe0064",
+          "0xcafe0068",
+          "0xcafe006c"
+        ]
+      },
+      "service_entries": [
+        {
+          "phase": "lrs_reset",
+          "entry": "0x1670f6",
+          "argument1": 0,
+          "service": {
+            "enabled_11": 1,
+            "trigger_state_2c": 2,
+            "initialized_3d": 1,
+            "irq_enabled": 1,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        }
+      ],
+      "service_returns": [
+        {
+          "phase": "lrs_reset",
+          "at": "0x2f0000",
+          "status": "0xe00002d5",
+          "service": {
+            "enabled_11": 1,
+            "trigger_state_2c": 2,
+            "initialized_3d": 1,
+            "irq_enabled": 1,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        }
+      ],
+      "controlled_interface_calls": [
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        }
+      ],
+      "diagnostic_regions_bypassed": [],
+      "component_before_graph": null,
+      "component_after_graph": null,
+      "component_state_attempts": [],
+      "child_prechecks": [],
+      "child_state_calls": [],
+      "lower_resource_dispatch": [],
+      "remaining_boundary": [],
+      "lp_state": 3,
+      "bt_state": 9,
+      "lp_105_queued": false,
+      "initial_cancel_and_nested_clear_calls": 0,
+      "terminal_pc": "0x2f0000",
+      "service_before_reset": {
+        "enabled_11": 1,
+        "trigger_state_2c": 2,
+        "initialized_3d": 1,
+        "irq_enabled": 1,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "reset_call_entries": [
+        {
+          "entry": "0x164dc0",
+          "object": "0x20011008"
+        }
+      ],
+      "reset_diagnostic_regions_bypassed": [
+        {
+          "from": "0x164e4a",
+          "resume": "0x164e50"
+        },
+        {
+          "from": "0x164e5a",
+          "resume": "0x164e2a"
+        }
+      ],
+      "graph_diagnostic_regions_bypassed": [],
+      "reset_source_hook_addresses": 75
+    },
+    {
+      "case": "uninitialized_selector_rejected",
+      "connected_last_lp": false,
+      "fixture_inputs": {
+        "state": 0,
+        "enabled": 0,
+        "irq": 0,
+        "initialized": 0
+      },
+      "reset_expected_status": "0xe00002d5",
+      "service_before": {
+        "enabled_11": 0,
+        "trigger_state_2c": 0,
+        "initialized_3d": 0,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "service_after": {
+        "enabled_11": 0,
+        "trigger_state_2c": 0,
+        "initialized_3d": 0,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "tracker_before": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0xcafe0060",
+          "0xcafe0064",
+          "0xcafe0068",
+          "0xcafe006c"
+        ]
+      },
+      "tracker_after_initial_cancel": null,
+      "tracker_after": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0xcafe0060",
+          "0xcafe0064",
+          "0xcafe0068",
+          "0xcafe006c"
+        ]
+      },
+      "service_entries": [
+        {
+          "phase": "lrs_reset",
+          "entry": "0x1670f6",
+          "argument1": 0,
+          "service": {
+            "enabled_11": 0,
+            "trigger_state_2c": 0,
+            "initialized_3d": 0,
+            "irq_enabled": 0,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        }
+      ],
+      "service_returns": [
+        {
+          "phase": "lrs_reset",
+          "at": "0x2f0000",
+          "status": "0xe00002d5",
+          "service": {
+            "enabled_11": 0,
+            "trigger_state_2c": 0,
+            "initialized_3d": 0,
+            "irq_enabled": 0,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        }
+      ],
+      "controlled_interface_calls": [
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        }
+      ],
+      "diagnostic_regions_bypassed": [],
+      "component_before_graph": null,
+      "component_after_graph": null,
+      "component_state_attempts": [],
+      "child_prechecks": [],
+      "child_state_calls": [],
+      "lower_resource_dispatch": [],
+      "remaining_boundary": [],
+      "lp_state": 3,
+      "bt_state": 9,
+      "lp_105_queued": false,
+      "initial_cancel_and_nested_clear_calls": 0,
+      "terminal_pc": "0x2f0000",
+      "service_before_reset": {
+        "enabled_11": 0,
+        "trigger_state_2c": 0,
+        "initialized_3d": 0,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "reset_call_entries": [
+        {
+          "entry": "0x164dc0",
+          "object": "0x20011008"
+        },
+        {
+          "entry": "0x1638a8",
+          "object": "0x20011008",
+          "selector": "0x61",
+          "input_words": [
+            0,
+            0
+          ]
+        }
+      ],
+      "reset_diagnostic_regions_bypassed": [
+        {
+          "from": "0x1639c6",
+          "resume": "0x163950"
+        },
+        {
+          "from": "0x164e64",
+          "resume": "0x164e2a"
+        }
+      ],
+      "graph_diagnostic_regions_bypassed": [],
+      "reset_source_hook_addresses": 110
+    },
+    {
+      "case": "selector_61_first_write_error",
+      "connected_last_lp": false,
+      "fixture_inputs": {
+        "state": 0,
+        "enabled": 0,
+        "irq": 0,
+        "reset_error_at": 64
+      },
+      "reset_expected_status": "0xe00002d6",
+      "service_before": {
+        "enabled_11": 0,
+        "trigger_state_2c": 0,
+        "initialized_3d": 1,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "service_after": {
+        "enabled_11": 0,
+        "trigger_state_2c": 0,
+        "initialized_3d": 1,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "tracker_before": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0xcafe0060",
+          "0xcafe0064",
+          "0xcafe0068",
+          "0xcafe006c"
+        ]
+      },
+      "tracker_after_initial_cancel": null,
+      "tracker_after": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0xcafe0060",
+          "0xcafe0064",
+          "0xcafe0068",
+          "0xcafe006c"
+        ]
+      },
+      "service_entries": [
+        {
+          "phase": "lrs_reset",
+          "entry": "0x1670f6",
+          "argument1": 0,
+          "service": {
+            "enabled_11": 0,
+            "trigger_state_2c": 0,
+            "initialized_3d": 1,
+            "irq_enabled": 0,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        }
+      ],
+      "service_returns": [
+        {
+          "phase": "lrs_reset",
+          "at": "0x2f0000",
+          "status": "0xe00002d6",
+          "service": {
+            "enabled_11": 0,
+            "trigger_state_2c": 0,
+            "initialized_3d": 1,
+            "irq_enabled": 0,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        }
+      ],
+      "controlled_interface_calls": [
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x40",
+          "value": 0,
+          "status": "0xe00002d6"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        }
+      ],
+      "diagnostic_regions_bypassed": [],
+      "component_before_graph": null,
+      "component_after_graph": null,
+      "component_state_attempts": [],
+      "child_prechecks": [],
+      "child_state_calls": [],
+      "lower_resource_dispatch": [],
+      "remaining_boundary": [],
+      "lp_state": 3,
+      "bt_state": 9,
+      "lp_105_queued": false,
+      "initial_cancel_and_nested_clear_calls": 0,
+      "terminal_pc": "0x2f0000",
+      "service_before_reset": {
+        "enabled_11": 0,
+        "trigger_state_2c": 0,
+        "initialized_3d": 1,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "reset_call_entries": [
+        {
+          "entry": "0x164dc0",
+          "object": "0x20011008"
+        },
+        {
+          "entry": "0x1638a8",
+          "object": "0x20011008",
+          "selector": "0x61",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x1652a0",
+          "object": "0x20011008",
+          "selector": "0x61",
+          "input_words": [
+            0,
+            0
+          ]
+        }
+      ],
+      "reset_diagnostic_regions_bypassed": [
+        {
+          "from": "0x165302",
+          "resume": "0x1652fc"
+        },
+        {
+          "from": "0x164e64",
+          "resume": "0x164e2a"
+        }
+      ],
+      "graph_diagnostic_regions_bypassed": [],
+      "reset_source_hook_addresses": 180
+    },
+    {
+      "case": "selector_62_second_write_error",
+      "connected_last_lp": false,
+      "fixture_inputs": {
+        "state": 0,
+        "enabled": 0,
+        "irq": 0,
+        "reset_error_at": 60
+      },
+      "reset_expected_status": "0xe00002d6",
+      "service_before": {
+        "enabled_11": 0,
+        "trigger_state_2c": 0,
+        "initialized_3d": 1,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "service_after": {
+        "enabled_11": 0,
+        "trigger_state_2c": 0,
+        "initialized_3d": 1,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "tracker_before": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0xcafe0060",
+          "0xcafe0064",
+          "0xcafe0068",
+          "0xcafe006c"
+        ]
+      },
+      "tracker_after_initial_cancel": null,
+      "tracker_after": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0xcafe0060",
+          "0xcafe0064",
+          "0xcafe0068",
+          "0xcafe006c"
+        ]
+      },
+      "service_entries": [
+        {
+          "phase": "lrs_reset",
+          "entry": "0x1670f6",
+          "argument1": 0,
+          "service": {
+            "enabled_11": 0,
+            "trigger_state_2c": 0,
+            "initialized_3d": 1,
+            "irq_enabled": 0,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        }
+      ],
+      "service_returns": [
+        {
+          "phase": "lrs_reset",
+          "at": "0x2f0000",
+          "status": "0xe00002d6",
+          "service": {
+            "enabled_11": 0,
+            "trigger_state_2c": 0,
+            "initialized_3d": 1,
+            "irq_enabled": 0,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        }
+      ],
+      "controlled_interface_calls": [
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x40",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x38",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x44",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x3c",
+          "value": 0,
+          "status": "0xe00002d6"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        }
+      ],
+      "diagnostic_regions_bypassed": [],
+      "component_before_graph": null,
+      "component_after_graph": null,
+      "component_state_attempts": [],
+      "child_prechecks": [],
+      "child_state_calls": [],
+      "lower_resource_dispatch": [],
+      "remaining_boundary": [],
+      "lp_state": 3,
+      "bt_state": 9,
+      "lp_105_queued": false,
+      "initial_cancel_and_nested_clear_calls": 0,
+      "terminal_pc": "0x2f0000",
+      "service_before_reset": {
+        "enabled_11": 0,
+        "trigger_state_2c": 0,
+        "initialized_3d": 1,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "reset_call_entries": [
+        {
+          "entry": "0x164dc0",
+          "object": "0x20011008"
+        },
+        {
+          "entry": "0x1638a8",
+          "object": "0x20011008",
+          "selector": "0x61",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x1652a0",
+          "object": "0x20011008",
+          "selector": "0x61",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x1638a8",
+          "object": "0x20011008",
+          "selector": "0x62",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x1652a0",
+          "object": "0x20011008",
+          "selector": "0x62",
+          "input_words": [
+            0,
+            0
+          ]
+        }
+      ],
+      "reset_diagnostic_regions_bypassed": [
+        {
+          "from": "0x165320",
+          "resume": "0x165334"
+        },
+        {
+          "interface": "0x1b7124",
+          "return_supplied": "0x0",
+          "caller": "0x1c97ac"
+        },
+        {
+          "from": "0x164e7c",
+          "resume": "0x164e2a"
+        }
+      ],
+      "graph_diagnostic_regions_bypassed": [],
+      "reset_source_hook_addresses": 221
+    },
+    {
+      "case": "counter_first_word_error",
+      "connected_last_lp": false,
+      "fixture_inputs": {
+        "state": 0,
+        "enabled": 0,
+        "irq": 0,
+        "reset_error_at": 16
+      },
+      "reset_expected_status": "0xe00002d6",
+      "service_before": {
+        "enabled_11": 0,
+        "trigger_state_2c": 0,
+        "initialized_3d": 1,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "service_after": {
+        "enabled_11": 0,
+        "trigger_state_2c": 0,
+        "initialized_3d": 1,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "tracker_before": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0xcafe0060",
+          "0xcafe0064",
+          "0xcafe0068",
+          "0xcafe006c"
+        ]
+      },
+      "tracker_after_initial_cancel": null,
+      "tracker_after": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0xcafe0060",
+          "0xcafe0064",
+          "0xcafe0068",
+          "0xcafe006c"
+        ]
+      },
+      "service_entries": [
+        {
+          "phase": "lrs_reset",
+          "entry": "0x1670f6",
+          "argument1": 0,
+          "service": {
+            "enabled_11": 0,
+            "trigger_state_2c": 0,
+            "initialized_3d": 1,
+            "irq_enabled": 0,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        }
+      ],
+      "service_returns": [
+        {
+          "phase": "lrs_reset",
+          "at": "0x2f0000",
+          "status": "0xe00002d6",
+          "service": {
+            "enabled_11": 0,
+            "trigger_state_2c": 0,
+            "initialized_3d": 1,
+            "irq_enabled": 0,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        }
+      ],
+      "controlled_interface_calls": [
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x40",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x38",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x44",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x3c",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x10",
+          "value": 0,
+          "status": "0xe00002d6"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        }
+      ],
+      "diagnostic_regions_bypassed": [],
+      "component_before_graph": null,
+      "component_after_graph": null,
+      "component_state_attempts": [],
+      "child_prechecks": [],
+      "child_state_calls": [],
+      "lower_resource_dispatch": [],
+      "remaining_boundary": [],
+      "lp_state": 3,
+      "bt_state": 9,
+      "lp_105_queued": false,
+      "initial_cancel_and_nested_clear_calls": 0,
+      "terminal_pc": "0x2f0000",
+      "service_before_reset": {
+        "enabled_11": 0,
+        "trigger_state_2c": 0,
+        "initialized_3d": 1,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "reset_call_entries": [
+        {
+          "entry": "0x164dc0",
+          "object": "0x20011008"
+        },
+        {
+          "entry": "0x1638a8",
+          "object": "0x20011008",
+          "selector": "0x61",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x1652a0",
+          "object": "0x20011008",
+          "selector": "0x61",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x1638a8",
+          "object": "0x20011008",
+          "selector": "0x62",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x1652a0",
+          "object": "0x20011008",
+          "selector": "0x62",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x162d04",
+          "object": "0x20011008",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x165042",
+          "object": "0x20011008",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x16534c",
+          "object": "0x20011008",
+          "input_words": [
+            0,
+            0
+          ]
+        }
+      ],
+      "reset_diagnostic_regions_bypassed": [
+        {
+          "from": "0x164e94",
+          "resume": "0x164e2a"
+        }
+      ],
+      "graph_diagnostic_regions_bypassed": [],
+      "reset_source_hook_addresses": 268
+    },
+    {
+      "case": "counter_commit_mask_error",
+      "connected_last_lp": false,
+      "fixture_inputs": {
+        "state": 0,
+        "enabled": 0,
+        "irq": 0,
+        "reset_error_at": 4
+      },
+      "reset_expected_status": "0xe00002d6",
+      "service_before": {
+        "enabled_11": 0,
+        "trigger_state_2c": 0,
+        "initialized_3d": 1,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "service_after": {
+        "enabled_11": 0,
+        "trigger_state_2c": 0,
+        "initialized_3d": 1,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "tracker_before": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0xcafe0060",
+          "0xcafe0064",
+          "0xcafe0068",
+          "0xcafe006c"
+        ]
+      },
+      "tracker_after_initial_cancel": null,
+      "tracker_after": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0xcafe0060",
+          "0xcafe0064",
+          "0xcafe0068",
+          "0xcafe006c"
+        ]
+      },
+      "service_entries": [
+        {
+          "phase": "lrs_reset",
+          "entry": "0x1670f6",
+          "argument1": 0,
+          "service": {
+            "enabled_11": 0,
+            "trigger_state_2c": 0,
+            "initialized_3d": 1,
+            "irq_enabled": 0,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        }
+      ],
+      "service_returns": [
+        {
+          "phase": "lrs_reset",
+          "at": "0x2f0000",
+          "status": "0xe00002d6",
+          "service": {
+            "enabled_11": 0,
+            "trigger_state_2c": 0,
+            "initialized_3d": 1,
+            "irq_enabled": 0,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        }
+      ],
+      "controlled_interface_calls": [
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x40",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x38",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x44",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x3c",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x10",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x14",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_masked_write",
+          "entry": "0x166270",
+          "object": "0x2000e708",
+          "offset": "0x4",
+          "value": 8,
+          "status": "0xe00002d6",
+          "mask": "0x8"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        }
+      ],
+      "diagnostic_regions_bypassed": [],
+      "component_before_graph": null,
+      "component_after_graph": null,
+      "component_state_attempts": [],
+      "child_prechecks": [],
+      "child_state_calls": [],
+      "lower_resource_dispatch": [],
+      "remaining_boundary": [],
+      "lp_state": 3,
+      "bt_state": 9,
+      "lp_105_queued": false,
+      "initial_cancel_and_nested_clear_calls": 0,
+      "terminal_pc": "0x2f0000",
+      "service_before_reset": {
+        "enabled_11": 0,
+        "trigger_state_2c": 0,
+        "initialized_3d": 1,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "reset_call_entries": [
+        {
+          "entry": "0x164dc0",
+          "object": "0x20011008"
+        },
+        {
+          "entry": "0x1638a8",
+          "object": "0x20011008",
+          "selector": "0x61",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x1652a0",
+          "object": "0x20011008",
+          "selector": "0x61",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x1638a8",
+          "object": "0x20011008",
+          "selector": "0x62",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x1652a0",
+          "object": "0x20011008",
+          "selector": "0x62",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x162d04",
+          "object": "0x20011008",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x165042",
+          "object": "0x20011008",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x16534c",
+          "object": "0x20011008",
+          "input_words": [
+            0,
+            0
+          ]
+        }
+      ],
+      "reset_diagnostic_regions_bypassed": [
+        {
+          "from": "0x164e94",
+          "resume": "0x164e2a"
+        }
+      ],
+      "graph_diagnostic_regions_bypassed": [],
+      "reset_source_hook_addresses": 281
+    },
+    {
+      "case": "trigger_control_mask_error",
+      "connected_last_lp": false,
+      "fixture_inputs": {
+        "state": 0,
+        "enabled": 0,
+        "irq": 0,
+        "reset_error_at": 0
+      },
+      "reset_expected_status": "0xe00002d6",
+      "service_before": {
+        "enabled_11": 0,
+        "trigger_state_2c": 0,
+        "initialized_3d": 1,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "service_after": {
+        "enabled_11": 0,
+        "trigger_state_2c": 0,
+        "initialized_3d": 1,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "tracker_before": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0xcafe0060",
+          "0xcafe0064",
+          "0xcafe0068",
+          "0xcafe006c"
+        ]
+      },
+      "tracker_after_initial_cancel": null,
+      "tracker_after": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0xcafe0060",
+          "0xcafe0064",
+          "0xcafe0068",
+          "0xcafe006c"
+        ]
+      },
+      "service_entries": [
+        {
+          "phase": "lrs_reset",
+          "entry": "0x1670f6",
+          "argument1": 0,
+          "service": {
+            "enabled_11": 0,
+            "trigger_state_2c": 0,
+            "initialized_3d": 1,
+            "irq_enabled": 0,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        }
+      ],
+      "service_returns": [
+        {
+          "phase": "lrs_reset",
+          "at": "0x2f0000",
+          "status": "0xe00002d6",
+          "service": {
+            "enabled_11": 0,
+            "trigger_state_2c": 0,
+            "initialized_3d": 1,
+            "irq_enabled": 0,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        }
+      ],
+      "controlled_interface_calls": [
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x40",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x38",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x44",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x3c",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x10",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x14",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_masked_write",
+          "entry": "0x166270",
+          "object": "0x2000e708",
+          "offset": "0x4",
+          "value": 8,
+          "status": "0x0",
+          "mask": "0x8"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_masked_write",
+          "entry": "0x1cf3b8",
+          "object": "0x2000e708",
+          "offset": "0x0",
+          "value": 0,
+          "status": "0xe00002d6",
+          "mask": "0x1e"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        }
+      ],
+      "diagnostic_regions_bypassed": [],
+      "component_before_graph": null,
+      "component_after_graph": null,
+      "component_state_attempts": [],
+      "child_prechecks": [],
+      "child_state_calls": [],
+      "lower_resource_dispatch": [],
+      "remaining_boundary": [],
+      "lp_state": 3,
+      "bt_state": 9,
+      "lp_105_queued": false,
+      "initial_cancel_and_nested_clear_calls": 0,
+      "terminal_pc": "0x2f0000",
+      "service_before_reset": {
+        "enabled_11": 0,
+        "trigger_state_2c": 0,
+        "initialized_3d": 1,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "reset_call_entries": [
+        {
+          "entry": "0x164dc0",
+          "object": "0x20011008"
+        },
+        {
+          "entry": "0x1638a8",
+          "object": "0x20011008",
+          "selector": "0x61",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x1652a0",
+          "object": "0x20011008",
+          "selector": "0x61",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x1638a8",
+          "object": "0x20011008",
+          "selector": "0x62",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x1652a0",
+          "object": "0x20011008",
+          "selector": "0x62",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x162d04",
+          "object": "0x20011008",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x165042",
+          "object": "0x20011008",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x16534c",
+          "object": "0x20011008",
+          "input_words": [
+            0,
+            0
+          ]
+        }
+      ],
+      "reset_diagnostic_regions_bypassed": [
+        {
+          "from": "0x164eac",
+          "resume": "0x164e2a"
+        }
+      ],
+      "graph_diagnostic_regions_bypassed": [],
+      "reset_source_hook_addresses": 290
+    },
+    {
+      "case": "final_time_second_word_error",
+      "connected_last_lp": false,
+      "fixture_inputs": {
+        "state": 0,
+        "enabled": 0,
+        "irq": 0,
+        "reset_error_at": 8
+      },
+      "reset_expected_status": "0xe00002d6",
+      "service_before": {
+        "enabled_11": 0,
+        "trigger_state_2c": 0,
+        "initialized_3d": 1,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "service_after": {
+        "enabled_11": 0,
+        "trigger_state_2c": 0,
+        "initialized_3d": 1,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "tracker_before": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0xcafe0060",
+          "0xcafe0064",
+          "0xcafe0068",
+          "0xcafe006c"
+        ]
+      },
+      "tracker_after_initial_cancel": null,
+      "tracker_after": {
+        "state": "updt",
+        "pi_integral": 125.25,
+        "pi_counter": 19,
+        "preserved_128_12c_bits": [
+          "0x12345678",
+          "0x11223344"
+        ],
+        "pi_history_index": 5,
+        "pi_owner": "0x20076f00",
+        "pi_field_170": "0xc18c0000",
+        "pi_scaled_residual": -17.5,
+        "pending_update_words": [
+          "0xcafe0060",
+          "0xcafe0064",
+          "0xcafe0068",
+          "0xcafe006c"
+        ]
+      },
+      "service_entries": [
+        {
+          "phase": "lrs_reset",
+          "entry": "0x1670f6",
+          "argument1": 0,
+          "service": {
+            "enabled_11": 0,
+            "trigger_state_2c": 0,
+            "initialized_3d": 1,
+            "irq_enabled": 0,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        }
+      ],
+      "service_returns": [
+        {
+          "phase": "lrs_reset",
+          "at": "0x2f0000",
+          "status": "0xe00002d6",
+          "service": {
+            "enabled_11": 0,
+            "trigger_state_2c": 0,
+            "initialized_3d": 1,
+            "irq_enabled": 0,
+            "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+            "configuration_20_24_28": [
+              1,
+              12288000,
+              1
+            ]
+          }
+        }
+      ],
+      "controlled_interface_calls": [
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x40",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x38",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x44",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x3c",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 1,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x10",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x14",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_masked_write",
+          "entry": "0x166270",
+          "object": "0x2000e708",
+          "offset": "0x4",
+          "value": 8,
+          "status": "0x0",
+          "mask": "0x8"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_masked_write",
+          "entry": "0x1cf3b8",
+          "object": "0x2000e708",
+          "offset": "0x0",
+          "value": 0,
+          "status": "0x0",
+          "mask": "0x1e"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x1cadcc",
+          "object": "0x2000e708",
+          "offset": "0xc",
+          "value": 0,
+          "status": "0x0"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "register_write",
+          "entry": "0x166148",
+          "object": "0x2000e708",
+          "offset": "0x8",
+          "value": 0,
+          "status": "0xe00002d6"
+        },
+        {
+          "phase": "lrs_reset",
+          "operation": "guard_mode",
+          "enabled": 0,
+          "status": "0x0"
+        }
+      ],
+      "diagnostic_regions_bypassed": [],
+      "component_before_graph": null,
+      "component_after_graph": null,
+      "component_state_attempts": [],
+      "child_prechecks": [],
+      "child_state_calls": [],
+      "lower_resource_dispatch": [],
+      "remaining_boundary": [],
+      "lp_state": 3,
+      "bt_state": 9,
+      "lp_105_queued": false,
+      "initial_cancel_and_nested_clear_calls": 0,
+      "terminal_pc": "0x2f0000",
+      "service_before_reset": {
+        "enabled_11": 0,
+        "trigger_state_2c": 0,
+        "initialized_3d": 1,
+        "irq_enabled": 0,
+        "stored_record": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+        "configuration_20_24_28": [
+          1,
+          12288000,
+          1
+        ]
+      },
+      "reset_call_entries": [
+        {
+          "entry": "0x164dc0",
+          "object": "0x20011008"
+        },
+        {
+          "entry": "0x1638a8",
+          "object": "0x20011008",
+          "selector": "0x61",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x1652a0",
+          "object": "0x20011008",
+          "selector": "0x61",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x1638a8",
+          "object": "0x20011008",
+          "selector": "0x62",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x1652a0",
+          "object": "0x20011008",
+          "selector": "0x62",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x162d04",
+          "object": "0x20011008",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x165042",
+          "object": "0x20011008",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x16534c",
+          "object": "0x20011008",
+          "input_words": [
+            0,
+            0
+          ]
+        },
+        {
+          "entry": "0x165376",
+          "object": "0x20011008",
+          "input_words": [
+            0,
+            0
+          ]
+        }
+      ],
+      "reset_diagnostic_regions_bypassed": [
+        {
+          "from": "0x164ec8",
+          "resume": "0x164eda"
+        },
+        {
+          "interface": "0x1b7124",
+          "return_supplied": "0x0",
+          "caller": "0x1c97ac"
+        }
+      ],
+      "graph_diagnostic_regions_bypassed": [],
+      "reset_source_hook_addresses": 337
+    }
+  ]
+}

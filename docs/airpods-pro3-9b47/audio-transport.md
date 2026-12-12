@@ -22,6 +22,12 @@ contains pinned inputs, bounded code, sanitized transfer receipts and offline
 verifiers. Original binaries, full telemetry payloads and private captures are
 not published.
 
+The later [source-clock correction notification follow-up](audio-reset-pll-notifications.md#3-correction-notifications-have-an-outgoing-path-with-a-credit-gate)
+traces a separate selector5/16-byte message through its copied queue and credit
+gate to `0xddb18`, supplying local header `37 1d 03`. It stops before that lower
+entry executes; final framing and host delivery remain open. This is not an
+additional captured MTIC audio-quality asset or an AACP opcode assignment.
+
 The subsequent [enablement follow-up](audio-enablement.md) resolves the remote
 SDP input and ordinary stream-teardown trigger, distinguishes solicitation from
 measurement, and records the unknown-record discard boundary in its pinned

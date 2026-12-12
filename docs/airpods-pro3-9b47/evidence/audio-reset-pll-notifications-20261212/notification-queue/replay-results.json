@@ -1,0 +1,531 @@
+{
+  "result": "PASS",
+  "source_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "source_bytes": 2546848,
+  "fixture_count": 5,
+  "unicorn_version": "2.1.4",
+  "dependencies": [
+    {
+      "path": "audio-service-periodic-20261212/periodic-update/replay-results.json",
+      "sha256": "226d52e0510ecd9d21091e35c8b518ab6bd890ac86090ddf59f8d9719c744f50"
+    }
+  ],
+  "executed_firmware_address_count": 506,
+  "executed_firmware_address_sha256": "1d645e1fa477ce31235b8040375b7b6c32d46d714e1f1164455b7a7cddb5067a",
+  "controlled_entries": [
+    "0xddb18",
+    "0x12643c",
+    "0x142dbe",
+    "0x142e30",
+    "0x159340",
+    "0x1a10dc"
+  ],
+  "cases": [
+    {
+      "case": "active_payload_copy_reaches_transport",
+      "inputs": {
+        "active": 1,
+        "first_gate": 1,
+        "second_gate": 1,
+        "selector5_credit": 1,
+        "payload": "d8470300000000003000000000000000"
+      },
+      "initialization": {
+        "entry": "0x15b4d8",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x0",
+        "calls": [
+          {
+            "operation": "controlled_allocator",
+            "bytes": 5607,
+            "address": "0x20190000"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 0,
+          "write_index": 0,
+          "selector5_credit": 0,
+          "first_slot_flag": 0,
+          "first_slot_record": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      },
+      "credit_initialization": {
+        "entry": "0x142b28",
+        "terminal_pc": "0x2ff000",
+        "returned": "0xe00002c5",
+        "calls": [
+          {
+            "operation": "controlled_guard",
+            "mutex": "0x200767d0"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 0,
+          "write_index": 0,
+          "selector5_credit": 1,
+          "first_slot_flag": 0,
+          "first_slot_record": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      },
+      "enqueue": {
+        "entry": "0x13b46c",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x10",
+        "calls": [
+          {
+            "operation": "controlled_event_signal",
+            "event": "0x200766e8"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 0,
+          "write_index": 1,
+          "selector5_credit": 1,
+          "first_slot_flag": 1,
+          "first_slot_record": "03000000050000001000d8470300000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "input_reused_before_drain": true,
+      "drain": {
+        "entry": "0x142b60",
+        "terminal_pc": "0xddb18",
+        "returned": null,
+        "calls": [
+          {
+            "operation": "controlled_guard",
+            "mutex": "0x200767d0"
+          },
+          {
+            "operation": "controlled_guard",
+            "mutex": "0x200767d0"
+          },
+          {
+            "operation": "outgoing_transport_boundary",
+            "handle": 291,
+            "selector": 5,
+            "header": "371d03",
+            "length": 16,
+            "payload": "d8470300000000003000000000000000"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 1,
+          "write_index": 1,
+          "selector5_credit": 0,
+          "first_slot_flag": 0,
+          "first_slot_record": "03000000050000001000d8470300000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "case": "inactive_does_not_enqueue",
+      "inputs": {
+        "active": 0,
+        "first_gate": 1,
+        "second_gate": 1,
+        "selector5_credit": 1,
+        "payload": "d8470300000000003000000000000000"
+      },
+      "initialization": {
+        "entry": "0x15b4d8",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x0",
+        "calls": [
+          {
+            "operation": "controlled_allocator",
+            "bytes": 5607,
+            "address": "0x20190000"
+          }
+        ],
+        "after": {
+          "active": 0,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 0,
+          "write_index": 0,
+          "selector5_credit": 0,
+          "first_slot_flag": 0,
+          "first_slot_record": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      },
+      "credit_initialization": {
+        "entry": "0x142b28",
+        "terminal_pc": "0x2ff000",
+        "returned": "0xe00002c5",
+        "calls": [
+          {
+            "operation": "controlled_guard",
+            "mutex": "0x200767d0"
+          }
+        ],
+        "after": {
+          "active": 0,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 0,
+          "write_index": 0,
+          "selector5_credit": 1,
+          "first_slot_flag": 0,
+          "first_slot_record": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      },
+      "enqueue": {
+        "entry": "0x13b46c",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x10",
+        "calls": [],
+        "after": {
+          "active": 0,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 0,
+          "write_index": 0,
+          "selector5_credit": 1,
+          "first_slot_flag": 0,
+          "first_slot_record": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      },
+      "input_reused_before_drain": true,
+      "drain": {
+        "entry": "0x142b60",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x0",
+        "calls": [],
+        "after": {
+          "active": 0,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 0,
+          "write_index": 0,
+          "selector5_credit": 1,
+          "first_slot_flag": 0,
+          "first_slot_record": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      }
+    },
+    {
+      "case": "first_gate_clear_drains_without_transport",
+      "inputs": {
+        "active": 1,
+        "first_gate": 0,
+        "second_gate": 1,
+        "selector5_credit": 1,
+        "payload": "d8470300000000003000000000000000"
+      },
+      "initialization": {
+        "entry": "0x15b4d8",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x0",
+        "calls": [
+          {
+            "operation": "controlled_allocator",
+            "bytes": 5607,
+            "address": "0x20190000"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 0,
+          "second_gate": 1,
+          "read_index": 0,
+          "write_index": 0,
+          "selector5_credit": 0,
+          "first_slot_flag": 0,
+          "first_slot_record": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      },
+      "credit_initialization": {
+        "entry": "0x142b28",
+        "terminal_pc": "0x2ff000",
+        "returned": "0xe00002c5",
+        "calls": [
+          {
+            "operation": "controlled_guard",
+            "mutex": "0x200767d0"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 0,
+          "second_gate": 1,
+          "read_index": 0,
+          "write_index": 0,
+          "selector5_credit": 1,
+          "first_slot_flag": 0,
+          "first_slot_record": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      },
+      "enqueue": {
+        "entry": "0x13b46c",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x10",
+        "calls": [
+          {
+            "operation": "controlled_event_signal",
+            "event": "0x200766e8"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 0,
+          "second_gate": 1,
+          "read_index": 0,
+          "write_index": 1,
+          "selector5_credit": 1,
+          "first_slot_flag": 1,
+          "first_slot_record": "03000000050000001000d8470300000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "input_reused_before_drain": true,
+      "drain": {
+        "entry": "0x142b60",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x0",
+        "calls": [
+          {
+            "operation": "controlled_guard",
+            "mutex": "0x200767d0"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 0,
+          "second_gate": 1,
+          "read_index": 1,
+          "write_index": 1,
+          "selector5_credit": 1,
+          "first_slot_flag": 0,
+          "first_slot_record": "03000000050000001000d8470300000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "case": "second_gate_clear_drains_without_transport",
+      "inputs": {
+        "active": 1,
+        "first_gate": 1,
+        "second_gate": 0,
+        "selector5_credit": 1,
+        "payload": "d8470300000000003000000000000000"
+      },
+      "initialization": {
+        "entry": "0x15b4d8",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x0",
+        "calls": [
+          {
+            "operation": "controlled_allocator",
+            "bytes": 5607,
+            "address": "0x20190000"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 0,
+          "read_index": 0,
+          "write_index": 0,
+          "selector5_credit": 0,
+          "first_slot_flag": 0,
+          "first_slot_record": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      },
+      "credit_initialization": {
+        "entry": "0x142b28",
+        "terminal_pc": "0x2ff000",
+        "returned": "0xe00002c5",
+        "calls": [
+          {
+            "operation": "controlled_guard",
+            "mutex": "0x200767d0"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 0,
+          "read_index": 0,
+          "write_index": 0,
+          "selector5_credit": 1,
+          "first_slot_flag": 0,
+          "first_slot_record": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      },
+      "enqueue": {
+        "entry": "0x13b46c",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x10",
+        "calls": [
+          {
+            "operation": "controlled_event_signal",
+            "event": "0x200766e8"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 0,
+          "read_index": 0,
+          "write_index": 1,
+          "selector5_credit": 1,
+          "first_slot_flag": 1,
+          "first_slot_record": "03000000050000001000d8470300000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "input_reused_before_drain": true,
+      "drain": {
+        "entry": "0x142b60",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x0",
+        "calls": [
+          {
+            "operation": "controlled_guard",
+            "mutex": "0x200767d0"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 0,
+          "read_index": 1,
+          "write_index": 1,
+          "selector5_credit": 1,
+          "first_slot_flag": 0,
+          "first_slot_record": "03000000050000001000d8470300000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "case": "no_credit_drains_without_transport",
+      "inputs": {
+        "active": 1,
+        "first_gate": 1,
+        "second_gate": 1,
+        "selector5_credit": 0,
+        "payload": "d8470300000000003000000000000000"
+      },
+      "initialization": {
+        "entry": "0x15b4d8",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x0",
+        "calls": [
+          {
+            "operation": "controlled_allocator",
+            "bytes": 5607,
+            "address": "0x20190000"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 0,
+          "write_index": 0,
+          "selector5_credit": 0,
+          "first_slot_flag": 0,
+          "first_slot_record": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      },
+      "credit_initialization": {
+        "entry": "0x142b28",
+        "terminal_pc": "0x2ff000",
+        "returned": "0xe00002c5",
+        "calls": [
+          {
+            "operation": "controlled_guard",
+            "mutex": "0x200767d0"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 0,
+          "write_index": 0,
+          "selector5_credit": 1,
+          "first_slot_flag": 0,
+          "first_slot_record": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      },
+      "enqueue": {
+        "entry": "0x13b46c",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x10",
+        "calls": [
+          {
+            "operation": "controlled_event_signal",
+            "event": "0x200766e8"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 0,
+          "write_index": 1,
+          "selector5_credit": 0,
+          "first_slot_flag": 1,
+          "first_slot_record": "03000000050000001000d8470300000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "input_reused_before_drain": true,
+      "drain": {
+        "entry": "0x142b60",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x0",
+        "calls": [
+          {
+            "operation": "controlled_guard",
+            "mutex": "0x200767d0"
+          },
+          {
+            "operation": "controlled_guard",
+            "mutex": "0x200767d0"
+          },
+          {
+            "operation": "diagnostic_skip",
+            "from": "0x142dbe",
+            "resume": "0x142dda"
+          },
+          {
+            "operation": "diagnostic_skip",
+            "from": "0x142e30",
+            "resume": "0x142bb4"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 1,
+          "write_index": 1,
+          "selector5_credit": 0,
+          "first_slot_flag": 0,
+          "first_slot_record": "03000000050000001000d8470300000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    }
+  ],
+  "limits": [
+    "Only ordinary selector5 with sixteen-byte payload is exercised; no malformed lengths or external device input.",
+    "Replay starts at the known producer wrapper with a compatible supplied manager pointer; the full periodic calculation is a separately pinned earlier evidence package.",
+    "Original queue initialization, copy, no-waiter atomic fast paths, count/pop and selected consumer branch execute; allocator, guard acquisition and event signal remain controlled.",
+    "Active/connection-enable gate bytes and handle are explicit fixture state; the production connection lifecycle and asynchronous event owner are not replayed.",
+    "Original fourteen-credit initialization executes; the no-credit case supplies an already-consumed selector5 credit.",
+    "Two diagnostic-only blocks on the no-credit branch are skipped; logging effects are excluded.",
+    "Positive fixture stops at original outgoing entry0xddb18 with no substitute return. Transport implementation, peer receipt and final wire encoding remain unexecuted.",
+    "The queued kind3 and selector5 are internal routing fields. This package alone does not establish an AACP opcode or a host-enable command."
+  ]
+}

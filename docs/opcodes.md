@@ -11,6 +11,11 @@ and policy message `0x10c` also have separate internal namespaces. The reviewed
 firmware paths establish no direct AACP encoding for them. See the
 [firmware-to-Android namespace contract](airpods-pro3-9b47/evidence/audio-service-periodic-20261212/implementation-contract/FINDINGS.md).
 
+The later [correction-notification queue](airpods-pro3-9b47/audio-reset-pll-notifications.md#3-correction-notifications-have-an-outgoing-path-with-a-credit-gate)
+uses internal kind3, selector5 and a local outgoing header `37 1d 03`. Its replay
+stops before the lower transport executes. Neither selector5 nor `0x1d37` is an
+established AACP opcode; no entry is added to the opcode table on this evidence.
+
 ## Outer packet types
 
 The opcode table below applies to **type 4** messages. Outer types `0x00` and

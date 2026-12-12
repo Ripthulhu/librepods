@@ -10,6 +10,12 @@ The firmware work is finite offline execution with explicit interface inputs.
 The Android work is a source audit pinned to commit
 `f47e29a6283a8ad4eaa123afb7b27d2ce0f14cd6`. Neither establishes a live audio fix.
 
+The later [reset, PLL preparation and notification pass](audio-reset-pll-notifications.md)
+advances three boundaries recorded here: generic LRS reset now completes its
+`lrs0` child transition and reaches `audp` disable; ordinary periodic correction
+runs the actual PLL encoder; and the notification queue reaches a credit-gated
+outgoing entry. This chapter's original receipts remain unchanged.
+
 ## 1. The LP resource uses the same LRS object as the tracker
 
 The earlier last-LP graph replay stopped at `0x1670ac` with the object behind

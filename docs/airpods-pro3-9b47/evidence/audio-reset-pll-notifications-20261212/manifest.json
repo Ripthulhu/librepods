@@ -1,0 +1,282 @@
+{
+  "image": {
+    "name": "rkof.bin",
+    "bytes": 2546848,
+    "sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5195,
+      "sha256": "660904fa6c2f974726f9bb5176767c115d71522bed7297f0c0de777a052cee40"
+    },
+    {
+      "path": "lrs-reset/FINDINGS.md",
+      "bytes": 11018,
+      "sha256": "23b39ded2b2a3851fdaefc08ce10066ecf1169f73ccdc89ae845297b5a351b21"
+    },
+    {
+      "path": "lrs-reset/bounded-proof.txt",
+      "bytes": 41653,
+      "sha256": "5a7e535c24af8542f13d10c52c0df9320cf83be0cdc11fe191b4de578a85462f"
+    },
+    {
+      "path": "lrs-reset/proof-spec.json",
+      "bytes": 31334,
+      "sha256": "010e3b5a824a39d83ea06e19a2f0c5fd6c4696f1537d98f298955e7c509ed6ee"
+    },
+    {
+      "path": "lrs-reset/replay-results.json",
+      "bytes": 112653,
+      "sha256": "4bae712be79f9c352f59a0f34477797158704c8c3a53f98a365c251ec15ed920"
+    },
+    {
+      "path": "lrs-reset/replay_lrs_reset.py",
+      "bytes": 14964,
+      "sha256": "55744c0279d01b84616f04573a3f435cb29d6cc01047ffc1f7d5ce13c4b1ceea"
+    },
+    {
+      "path": "lrs-reset/verification.json",
+      "bytes": 1672,
+      "sha256": "7be2d1b301a3d6cf2935e8eeb2954198ac9c4c1b8db534a2cca1cbc913294844"
+    },
+    {
+      "path": "lrs-reset/verify_source.py",
+      "bytes": 8223,
+      "sha256": "fbd4caea4643a8dd3cccaa63dd5de4d921442ae863bb6a71e84785329edac87c"
+    },
+    {
+      "path": "notification-queue/FINDINGS.md",
+      "bytes": 9214,
+      "sha256": "5a3a50fa9fc5255e8e9e49e0e587206f4c81753684984aa861a76ff54b3679e3"
+    },
+    {
+      "path": "notification-queue/bounded-proof.txt",
+      "bytes": 43050,
+      "sha256": "359afd8cb6b17e533d0173e213badf0407422c28d2b8069ab249f59b2ca97044"
+    },
+    {
+      "path": "notification-queue/proof-spec.json",
+      "bytes": 45096,
+      "sha256": "b2b4799e2720121f733d773fed402f65a487fc38f12efcb1cccd8fca382c0fe3"
+    },
+    {
+      "path": "notification-queue/replay-results.json",
+      "bytes": 25071,
+      "sha256": "4817d48b92bd54d63a358ec79741b5e909921ba7c8bd8aaa7d821425a06cfb1b"
+    },
+    {
+      "path": "notification-queue/replay_notification_queue.py",
+      "bytes": 12732,
+      "sha256": "754899f76398e67f65e06bcbe3966b1d5182a1d0d6005044b3143ef3b1042c5f"
+    },
+    {
+      "path": "notification-queue/verification.json",
+      "bytes": 790,
+      "sha256": "ee8ab07c8e20b08910fcfd9c39cf4733c25abceafd86215b86a424da28323839"
+    },
+    {
+      "path": "notification-queue/verify_source.py",
+      "bytes": 6354,
+      "sha256": "e38502af8692195635ea01fde429aaa5bab37c113be9caad58b211c7cbb488fb"
+    },
+    {
+      "path": "pll-preparation/FINDINGS.md",
+      "bytes": 12765,
+      "sha256": "6c39930e18dc14ba34eb82616a4938e20ce035aaa3f9f561486231fa6226b4e7"
+    },
+    {
+      "path": "pll-preparation/bounded-proof.txt",
+      "bytes": 189156,
+      "sha256": "49673dd9a6a37f059e247e88e95da690bbe64dfeb79b4f782f424bb60710d058"
+    },
+    {
+      "path": "pll-preparation/proof-spec.json",
+      "bytes": 166371,
+      "sha256": "1902ece10b99fe36861990312efb0a667fe5ee6631a7b9a9206645665b99e520"
+    },
+    {
+      "path": "pll-preparation/replay-results.json",
+      "bytes": 102475,
+      "sha256": "fb1b20cff89443e9f5e574daa513f99dc64fb4c6d77f65c5141db5ffdcd77a5a"
+    },
+    {
+      "path": "pll-preparation/replay_pll_preparation.py",
+      "bytes": 16192,
+      "sha256": "1fc122dcca9c6554e9950c09ab211efa9df77863fe8714183d34d6ee6ff13381"
+    },
+    {
+      "path": "pll-preparation/verification.json",
+      "bytes": 821,
+      "sha256": "618a1d40b5f68d1e63cc927affab1b7748629cdec23ac362b2fb2beec63e4559"
+    },
+    {
+      "path": "pll-preparation/verify_source.py",
+      "bytes": 7871,
+      "sha256": "ed95e7b67feb5a5d934ef65fc746e72d28a057ba3f63b4addef39bcc26c70950"
+    },
+    {
+      "path": "verify_bundle.py",
+      "bytes": 5639,
+      "sha256": "9628584e055770f919baad6b257a9b613c5fe780bdf77ebebd03ff2cd2c6bad8"
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "audio-ingress-20261212/clock-subscribers/proof-spec.json",
+      "sha256": "9964ad33de12ccd0d78d19c504ddaa65ab1b3cdc58eb196af65cc28dea7cf9cb"
+    },
+    {
+      "path": "audio-ingress-20261212/clock-subscribers/replay_clock_subscribers.py",
+      "sha256": "01dfc7b0fcd8f978b28d2b6f806aa1844dda49746b7356ce16aacd85e6474fab"
+    },
+    {
+      "path": "audio-ingress-20261212/workloop-queue/replay_workloop.py",
+      "sha256": "71d553144408d183524b0915d531def067f3cec6dbbb78c6b663504a3ce8e524"
+    },
+    {
+      "path": "audio-lifecycle-20261211/pll/replay_scheduler.py",
+      "sha256": "28329feca1e19826b7e2205c60814984e647738b43af336462c75172e7c18c2d"
+    },
+    {
+      "path": "audio-lifecycle-20261211/tracker/proof-spec.json",
+      "sha256": "aa0457173daac8a892f0de516ea44ce1dd2d76053ad4d50ca9f78821eb2133e1"
+    },
+    {
+      "path": "audio-lifecycle-20261211/tracker/replay_lifecycle.py",
+      "sha256": "71262318f94d308959321c45b183e15bcd4ed2b9007e00a3bb46cf10a3aadc6e"
+    },
+    {
+      "path": "audio-lifecycle-20261211/tracker/replay_routing.py",
+      "sha256": "1803c84d832acb4d9cb22179029c317a34159426907cd30bcbcef07b73ea49a4"
+    },
+    {
+      "path": "audio-service-periodic-20261212/lp-service/proof-spec.json",
+      "sha256": "22d30f2d19254b0befe3e7626083c34ff64b3b34f33209926f4f27f051b3d88b"
+    },
+    {
+      "path": "audio-service-periodic-20261212/lp-service/replay_lp_service.py",
+      "sha256": "d8a998da60dec769373fc5d689ec54c4f2ca59761588f121bacab0fe6860631b"
+    },
+    {
+      "path": "audio-service-periodic-20261212/periodic-update/replay-results.json",
+      "sha256": "226d52e0510ecd9d21091e35c8b518ab6bd890ac86090ddf59f8d9719c744f50"
+    },
+    {
+      "path": "audio-service-periodic-20261212/periodic-update/replay_periodic_update.py",
+      "sha256": "2bf327988f2fbe5ed5bc9d90291fda41fca73da0bf852bc12e3c30d5484fcbcc"
+    },
+    {
+      "path": "audio-start-targets-20261212/bt-completion/proof-spec.json",
+      "sha256": "a67813a0b25235160e44e30d4c965a8453e4b271996e59d36fccf6a4c3eac1d0"
+    },
+    {
+      "path": "audio-start-targets-20261212/bt-completion/replay_bt_completion.py",
+      "sha256": "fadc27b49f1bfa43f34d78775dee6e1cb604d93dd1049e5de9d921cc0c9b3a69"
+    },
+    {
+      "path": "audio-start-targets-20261212/tracker-restart/replay_tracker_restart.py",
+      "sha256": "3e67086cfc83296f5a17bf828d89e59b8542cf265d1d3ee99a7a5a77d2b5c8e4"
+    },
+    {
+      "path": "audio-teardown-ordering-20261212/lp-idle-effects/proof-spec.json",
+      "sha256": "f2cc0873bd65f0ac7d693fc2c072326e6061cdd7164b6093573c80ec0b885b54"
+    },
+    {
+      "path": "audio-teardown-ordering-20261212/lp-idle-effects/replay_lp_idle.py",
+      "sha256": "2333b373d30c3312d76fe75a9323489761d852fadabd5dd19c069268f39dd072"
+    },
+    {
+      "path": "audio-teardown-ordering-20261212/restart-ordering/replay_restart_ordering.py",
+      "sha256": "f12da5f395e2135b92b8baa9a0000d10240b774ffdc532f3a3f1108648e05daf"
+    }
+  ],
+  "packages": [
+    {
+      "name": "lrs-reset",
+      "regions": 38,
+      "bytes": 2392,
+      "fixtures": 12,
+      "count_key": "case_count",
+      "cases_key": "cases"
+    },
+    {
+      "name": "pll-preparation",
+      "regions": 312,
+      "bytes": 11042,
+      "fixtures": 5,
+      "count_key": "fixture_count",
+      "cases_key": "cases"
+    },
+    {
+      "name": "notification-queue",
+      "regions": 95,
+      "bytes": 1896,
+      "fixtures": 5,
+      "count_key": "fixture_count",
+      "cases_key": "cases"
+    }
+  ],
+  "reproduction": [
+    {
+      "kind": "source",
+      "script": "lrs-reset/verify_source.py",
+      "arguments": [
+        "--rkof",
+        "{rkof}"
+      ],
+      "output_argument": "--out",
+      "receipt": "lrs-reset/verification.json"
+    },
+    {
+      "kind": "replay",
+      "script": "lrs-reset/replay_lrs_reset.py",
+      "arguments": [
+        "--rkof",
+        "{rkof}"
+      ],
+      "output_argument": "--out",
+      "receipt": "lrs-reset/replay-results.json"
+    },
+    {
+      "kind": "source",
+      "script": "pll-preparation/verify_source.py",
+      "arguments": [
+        "--rkof",
+        "{rkof}"
+      ],
+      "output_argument": "--out",
+      "receipt": "pll-preparation/verification.json"
+    },
+    {
+      "kind": "replay",
+      "script": "pll-preparation/replay_pll_preparation.py",
+      "arguments": [
+        "--rkof",
+        "{rkof}"
+      ],
+      "output_argument": "--out",
+      "receipt": "pll-preparation/replay-results.json"
+    },
+    {
+      "kind": "source",
+      "script": "notification-queue/verify_source.py",
+      "arguments": [
+        "--rkof",
+        "{rkof}"
+      ],
+      "output_argument": "--out",
+      "receipt": "notification-queue/verification.json"
+    },
+    {
+      "kind": "replay",
+      "script": "notification-queue/replay_notification_queue.py",
+      "arguments": [
+        "--rkof",
+        "{rkof}"
+      ],
+      "output_argument": "--out",
+      "receipt": "notification-queue/replay-results.json"
+    }
+  ]
+}

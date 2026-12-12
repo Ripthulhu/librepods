@@ -1,0 +1,75 @@
+{
+  "result": "PASS",
+  "source_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "bounded_regions": 38,
+  "bounded_region_bytes": 2392,
+  "words": 8,
+  "instruction_anchors": 43,
+  "direct_branches": 200,
+  "pinned_baseline_files": 11,
+  "proof_sha256": "5a7e535c24af8542f13d10c52c0df9320cf83be0cdc11fe191b4de578a85462f",
+  "reset_wrapper": "0x1670f6",
+  "installed_reset_slot_34": "0x164dc0",
+  "selector_wrapper": "0x1638a8",
+  "installed_selector_slot_78": "0x1652a0",
+  "counter_wrapper": "0x162d04",
+  "installed_counter_slot_68": "0x165042",
+  "unconfigured_reset_status": "0xe00002e2",
+  "enabled_reset_status": "0xe00002d5",
+  "uninitialized_selector_status": "0xe00002d5",
+  "selected_reset_register_sequence": [
+    {
+      "offset": "0x40",
+      "value": 0
+    },
+    {
+      "offset": "0x38",
+      "value": 0
+    },
+    {
+      "offset": "0x44",
+      "value": 0
+    },
+    {
+      "offset": "0x3c",
+      "value": 0
+    },
+    {
+      "offset": "0x10",
+      "value": 0
+    },
+    {
+      "offset": "0x14",
+      "value": 0
+    },
+    {
+      "offset": "0x4",
+      "value": 8,
+      "mask": "0x8"
+    },
+    {
+      "offset": "0x0",
+      "value": 0,
+      "mask": "0x1e"
+    },
+    {
+      "offset": "0xc",
+      "value": 0
+    },
+    {
+      "offset": "0x8",
+      "value": 0
+    }
+  ],
+  "lrs0_resource_delegate_slot_84": "0x15bf18",
+  "next_resource_boundary": {
+    "resource": "audp",
+    "caller": "0x1388d8",
+    "argument_helper": "0x1d1346",
+    "generic_wrapper": "0x1670ac",
+    "argument1": 0,
+    "body_executed": false,
+    "return_supplied": false,
+    "audio_handle_is_fixture_not_source_binding": true
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "source_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "bounded_regions": 95,
+  "bounded_region_bytes": 1896,
+  "words": 30,
+  "instruction_anchors": 30,
+  "direct_branches": 147,
+  "executed_firmware_addresses_covered": 506,
+  "selected_routes": {
+    "kind2": "0x142c28",
+    "kind3": "0x142c48",
+    "selector5_length": 16
+  },
+  "proof_sha256": "359afd8cb6b17e533d0173e213badf0407422c28d2b8069ab249f59b2ca97044",
+  "limits": [
+    "Finite ordinary selector5/length16 replay with explicit active/flag/handle/credit state. Original queue/consumer gates execute under declared allocator, guard and signal interfaces. Positive replay stops before0xddb18 executes; no outgoing transport return or physical delivery is inferred."
+  ]
+}

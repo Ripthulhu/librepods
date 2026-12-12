@@ -72,6 +72,10 @@ internal notification namespaces. They are not aliases for AACP ear-detection
 opcode `0x0005`, control opcode `0x0009` or smart-routing opcode `0x0010`.
 See the [implementation contract pinned to `f47e29a`](../docs/airpods-pro3-9b47/evidence/audio-service-periodic-20261212/implementation-contract/FINDINGS.md)
 for the current receive path and its distinction from the older missing-close audit.
+A separate [firmware correction notification](../docs/airpods-pro3-9b47/audio-reset-pll-notifications.md#3-correction-notifications-have-an-outgoing-path-with-a-credit-gate)
+uses internal kind3/selector5 and reaches a lower outgoing boundary with local
+header `37 1d 03`; final wire framing is unresolved. This does not assign a new
+AACP opcode or change Android dispatch.
 
 The capability request is `04 00 04 00 01 00 08`. A response starts
 `04 00 04 00 02 00`, followed by a count and fixed-width ID/value entries. IDs

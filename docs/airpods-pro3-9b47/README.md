@@ -6,7 +6,12 @@ through **12 December 2026**. It describes the evidence needed to implement and 
 protocols. Probe behavior is separate from LibrePods runtime support: adding this
 documentation does not add a raw-stem feature to the LibrePods application.
 
-Start with the [LRS service and periodic-update follow-up](audio-service-and-periodic-update.md)
+Start with the [LRS reset, PLL preparation and notification follow-up](audio-reset-pll-notifications.md)
+for the completed LRS child reset, actual correction-pair encoding and the
+credit-gated outgoing notification boundary. Its
+[22-fixture bundle](evidence/audio-reset-pll-notifications-20261212/README.md)
+preserves the remaining audio-port, device and transport limits.
+The preceding [LRS service and periodic-update follow-up](audio-service-and-periodic-update.md) is the baseline
 for the shared lower LRS object, actual service-disable effects, the complete
 ordinary PI dispatch, and current Android protocol-contract corrections. Its
 [evidence bundle](evidence/audio-service-periodic-20261212/README.md) contains
@@ -46,7 +51,8 @@ camera actions, custom stem controls and charging behavior.
 
 | Reference | Contents |
 | --- | --- |
-| [LRS service and periodic update](audio-service-and-periodic-update.md) | Six shared-LRS disable controls, nine ordinary PI/history/notification/step controls, and current Android closure/MTIC contract corrections; the next connected lower boundary is generic reset |
+| [LRS reset, PLL preparation and notifications](audio-reset-pll-notifications.md) | Twelve reset controls through `lrs0` to the next `audp` disable, five actual PLL encoding controls and five copied-notification/credit controls stopping at outgoing transport |
+| [LRS service and periodic update](audio-service-and-periodic-update.md) | Six shared-LRS disable controls, nine ordinary PI/history/notification/step controls, and Android closure/MTIC contract corrections; its generic-reset boundary is advanced by the later pass |
 | [Audio teardown and completion ordering](audio-teardown-and-ordering.md) | Seven retained-completion ordering fixtures, eight ST5 context/notification fixtures, and four last-LP graph/vote fixtures; production ordering, policy delivery and exclusive lower-service effects remain bounded |
 | [Audio targets and restart](audio-start-and-targets.md) | ReceiveBuffer common-tail active propagation and upper-bound asymmetry, selected START policy/create paths, local restart with retained pending work, and further Bluetooth-clock completion gates |
 | [Audio ingress and recovery](audio-ingress-and-recovery.md) | Raw AVDTP stop ingress and START policy boundary, real workloop coalescing/enable gates, selected teardown subscribers and internal FC35 gap-monitor behavior |
@@ -95,6 +101,8 @@ must not be silently replaced with the separate stem layouts documented here.
 | Driver feature 83 exposes internal communication rings | Two complete native snapshots match firmware capacity initializers; these are non-atomic processor diagnostics, not audio-latency or RF counters |
 | A2DP target changes feed a stateful source-clock controller | The traced PI calculation retains its integral across target changes; this is firmware behaviour, not a new stability defect or measured convergence time |
 | Ordinary periodic dispatch preserves distinct correction stages | Nine fixtures connect original PI calculation, history, notification, limits and arm. Raw zero remains zero in history but becomes request one under selected nominal inputs; raw/notification 486 can produce first step 122. The counter hint retains the integral |
+| Ordinary correction reaches the concrete PLL encoder | Five nominal-input fixtures execute actual initialization/readback/preparation and carry the real address/word into original submission; register programming and physical correction are not inferred |
+| Correction notifications use an outgoing branch and per-selector credit | Five valid selector5/length16 fixtures verify copied lifetime and gates; the positive case clears credit and stops before `0xddb18` executes with local header `37 1d 03`, not a confirmed AACP message |
 | The installed source tracker has downstream total and step limits | Closed PLL/ASRC setup profiles select different native frequency caps; this does not map them to Game Mode or prove closed-loop stability |
 | Tracker lifecycle has state-dependent reset scopes | Ordinary pause/resume retains the PI integral; a start cancelling a pending stop skips initialization. Internal sync pause is not yet mapped to a host Pause action |
 | Cancellation and outer disable have separate failure boundaries | Scheduling words are cleared before cancellation; an error can leave the tracker updating while the outer handler clears its active path. The 11 December fixture omits installed callbacks; the 12 December follow-up checks their continuation separately |
@@ -106,6 +114,7 @@ must not be silently replaced with the separate stem layouts documented here.
 | Selected ST5 lower APIs retire matching, ready application contexts before notification | Eight fixtures execute A2DP/HFP field clearing and preserve the original stream ID in queued policy `0x10c`. Mismatch/readiness controls preserve contexts; policy delivery and the actual analytics interface remain unexecuted, and checked tracker snapshots do not establish global reset behavior |
 | Last-LP component idle depends on resource votes | Four fixtures execute generic graph handling. Exclusive votes stop before lower `0x1670ac` without a return; already-idle and other-votes-held controls obtain original graph success, reach LP state 0 and leave BT `0x109` pending. Other resource votes can retain `runn` while the component reaches `idle` |
 | The LP resource and tracker share the lower LRS object | Later six-fixture service work binds `lrs0+0x28` and tracker `+0x218` to RAM `0x20011008`. A later disable can clear trigger/enable state while the checked tracker remains `updt`; connected cases then stop before generic reset `0x1670f6` |
+| Ordinary LRS reset preserves the checked software fields and advances its resource child | Twelve controls execute reset and selected error prefixes. Connected cases commit `lrs0` to `pwrd`, retain the tracker snapshot and stop before the next audio-port disable; whole-graph completion remains open |
 | DSP client requests are aggregated before lifecycle notifications | The guarded effective target is the maximum requested rank with an idle floor. Downward `runn` steps to `pwrd`; a client's request change alone does not establish a decoder reset |
 | PLL offsets use an initialized baseline | Repeating the same offset does not accumulate in the translator. The accepted `+1` fraction encodes to a word the shared getter decodes as zero; runtime reachability and audible effects are unproved |
 | Local PLL reset status does not guarantee restoration | Its setter-failure path returns zero and leaves the changed flag unchanged; a host pause/resume route to that callback remains unproved |
@@ -196,8 +205,12 @@ code namespaces or count duplicate service routes as extra physical actions.
   precedes retained completion. When both installed sources are already pending,
   the real scanner drains completion before entering periodic update; the selected local
   experiment does not establish a production race or the reported glitch's cause.
-- The generic LRS reset at `0x1670f6` and subsequent last-LP graph effects, beyond
-  the now-bound shared service and executed disable path; delivery of ST5 policy `0x10c`,
+- The actual audio service behind `audp+0x28` and its disable after the now-executed
+  LRS reset and `lrs0` transition to `pwrd`; whole-graph and LP completion remain open.
+- The correction-notification transport at `0xddb18`, production provider/flag
+  setup and normal per-selector credit replenishment. The copied payload and local
+  header are established; final framing and host receipt remain open.
+- Delivery of ST5 policy `0x10c`,
   the actual analytics interface and other observers beyond the checked contexts;
   ReceiveBuffer configuration/secondary notifications, E2 and later property effects;
   the runtime gate and continuation of controller diagnostic `0x806f`.
