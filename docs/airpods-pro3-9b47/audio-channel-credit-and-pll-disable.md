@@ -18,6 +18,13 @@ contains **10 finite fixtures** using the same pinned AirPods Pro 3 / 9B47 image
 It preserves the difference between executed firmware, supplied compatible
 state, controlled runtime interfaces and the next unexecuted boundary.
 
+The later [UTP carrier and completion-source continuation](audio-utp-carrier-and-completion.md)
+advances these historical boundaries: ordinary drains build the inner frame,
+the carrier adds type4/service16 framing before the lower L2CAP interface, and
+local availability/error events reach the credit callback. It also executes
+pmgr0x6a, commits component `pwrd` and reaches LRS configuration removal in
+`pw1 `. The original receipts below remain unchanged.
+
 ## 1. The outgoing notification uses internal channel 6
 
 The prior replay stopped at `0xddb18` with local header `37 1d 03`, selector5
@@ -183,13 +190,11 @@ an independent verifier, an original-instruction replay and recorded results.
 The aggregate verifier checks the complete file set and 17 unique earlier-file
 pins, then can reproduce all six source/replay receipts into temporary output.
 
-The next transport question is the normal drain after `0x36b7c`: which carrier
-and destination receive channel6, and what framing is visible to a paired host?
-Until that is closed, implementing a dongle parser or enable command for these
-bytes would be premature. The completion trace should separately identify what
-produces the status and whether it depends on peer delivery.
-
-The next recovery question is the ordinary `pmgr` transition at `0x12d304` and
-its effect on completion of the already-selected resource graph. The concrete
-PLL arithmetic is already covered; further detail there is useful only if it
-answers a measured recovery or clock hypothesis.
+The [next continuation](audio-utp-carrier-and-completion.md) resolves the normal
+drain and selected carrier envelope, identifies local completion producers and
+executes the ordinary pmgr transition. Its remaining transport question is
+normal UTP service16 peer/session selection before any host subscription or
+feedback interpretation. Its next recovery boundary is LRS configuration
+removal after the committed `pwrd` stage. The concrete PLL arithmetic is already
+covered; further detail there is useful when it answers a measured recovery or
+clock hypothesis.

@@ -17,6 +17,9 @@ The later [channel, credit and PLL-disable continuation](audio-channel-credit-an
 resolves that audio-port service to the installed PLL, executes ordinary disable
 and reaches `pmgr` operation0x6a. LP completion and complete graph teardown remain
 open; the ordinary PLL disable preserves saved correction fields.
+The subsequent [UTP carrier and graph-stage pass](audio-utp-carrier-and-completion.md)
+executes pmgr0x6a, commits component `pwrd`, starts `pw1 ` and reaches LRS
+configuration removal. It adds no physical power-off or LP-completion claim.
 
 The new tracker experiment also shows why event order matters: a retained
 completion can affect a newer request under separately ordered local calls,

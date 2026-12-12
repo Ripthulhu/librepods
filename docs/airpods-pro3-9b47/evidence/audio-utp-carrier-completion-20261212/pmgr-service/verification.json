@@ -1,0 +1,52 @@
+{
+  "result": "PASS",
+  "source_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "bounded_regions": 42,
+  "bounded_region_bytes": 746,
+  "words": 21,
+  "instruction_anchors": 60,
+  "direct_branches": 51,
+  "pinned_baseline_files": 16,
+  "proof_sha256": "50aec70d7d269c35b56ae5af33157221e8ee54af9a1afaa5f3b681c1c3277daa",
+  "pmgr_object": "0x2007e5a4",
+  "installed_pmgr_vtable": "0x23daac",
+  "native_slot_88": "0x12d304",
+  "generic_resource_slot_84": "0x15bf18",
+  "ordinary_operation_6a": {
+    "lower_enable_loop_taken": false,
+    "lower_disable_loop_taken": false,
+    "native_result_is_supplied": false,
+    "generic_effect": "clear caller change byte; copy aggregate target65 into current64"
+  },
+  "separate_loop_operations": {
+    "enable": "0x1",
+    "disable": "0x6d"
+  },
+  "source_lower_list": {
+    "count_field": "0x28",
+    "count": 4,
+    "pointer_field": "0x2c",
+    "list_RAM": "0x20115f60",
+    "objects": [
+      "0x2000e7d4",
+      "0x2000e818",
+      "0x2000e85c",
+      "0x2000e8a0"
+    ],
+    "objects_executed_in_this_continuation": false
+  },
+  "next_boundary": {
+    "resource": "lrs0",
+    "wrapper": "0x1629a8",
+    "caller": "0x128d04",
+    "requested_configuration": 0,
+    "body_executed": false,
+    "return_supplied": false
+  },
+  "static_next_delegate_only": {
+    "configuration_adapter": "0x162b50",
+    "installed_slot_5c": "0x164f44",
+    "lower_service_field": "LRS+0x94",
+    "lower_service_resolved_or_executed": false
+  }
+}

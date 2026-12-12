@@ -18,6 +18,9 @@ advances the original boundaries recorded here: `audp` binds the actual PLL and
 completes its selected disable before `pmgr`; the outgoing wrapper reaches an
 internal channel6 queue; and the installed lower completion restores boolean
 credit regardless of its supplied status. The receipts below remain unchanged.
+The subsequent [UTP carrier and local-completion pass](audio-utp-carrier-and-completion.md)
+adds the type4/service16 lower input, actual local capacity/error completion
+producers, and the committed `pwrd` graph stage before LRS configuration removal.
 
 ## 1. LRS reset finishes its child transition, then reaches the audio port
 

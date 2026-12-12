@@ -1,0 +1,1505 @@
+{
+  "result": "PASS",
+  "source_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "source_bytes": 2546848,
+  "fixture_count": 3,
+  "unicorn_version": "2.1.4",
+  "dependencies": [
+    {
+      "path": "audio-channel-credit-disable-20261212/notification-transport/replay_notification_transport.py",
+      "sha256": "9f5bd106995e31a694063ad42908abb70c9e68b1c26c0c8a354742ff930cc8ec"
+    },
+    {
+      "path": "audio-channel-credit-disable-20261212/notification-transport/replay-results.json",
+      "sha256": "f6b35c97a605b7476536d28972b2251010d27278fb23ba66222fc1c266c8b0ec"
+    },
+    {
+      "path": "audio-reset-pll-notifications-20261212/notification-queue/replay_notification_queue.py",
+      "sha256": "754899f76398e67f65e06bcbe3966b1d5182a1d0d6005044b3143ef3b1042c5f"
+    },
+    {
+      "path": "audio-reset-pll-notifications-20261212/notification-queue/replay-results.json",
+      "sha256": "4817d48b92bd54d63a358ec79741b5e909921ba7c8bd8aaa7d821425a06cfb1b"
+    },
+    {
+      "path": "audio-service-periodic-20261212/periodic-update/replay-results.json",
+      "sha256": "226d52e0510ecd9d21091e35c8b518ab6bd890ac86090ddf59f8d9719c744f50"
+    }
+  ],
+  "executed_firmware_address_count": 1288,
+  "executed_firmware_address_sha256": "239d366caf04f5b3df52d4ace04362abaf93815784c68d1120f22473738ae358",
+  "controlled_entries": [
+    "0x3c188",
+    "0x3c614",
+    "0x418ac",
+    "0x41990",
+    "0x41cec",
+    "0x4d2f0",
+    "0x12643c",
+    "0x142dbe",
+    "0x142e30",
+    "0x159340",
+    "0x1a10dc",
+    "0x1a1334",
+    "0x1bca20",
+    "0x1bcaf8"
+  ],
+  "cases": [
+    {
+      "case": "connected_single_frame_reaches_carrier_interface",
+      "inputs": {
+        "client": "0x6d",
+        "channel": 6,
+        "selector": 5,
+        "payload": "d8470300000000003000000000000000",
+        "carrier_route_word": 0,
+        "carrier_mtu": 1024,
+        "connection_handle": "0x100040",
+        "clock_milliseconds": 1234,
+        "empty_channel_queue": false
+      },
+      "channel_queue_initialization": {
+        "entry": "0x6e540",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x201a0000",
+        "calls": [
+          {
+            "operation": "controlled_allocator",
+            "bytes": 20,
+            "address": "0x201a0000"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 0,
+          "write_index": 0,
+          "selector5_credit": 1,
+          "first_slot_flag": 0,
+          "first_slot_record": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "message": null,
+        "continuation": {
+          "critical_depth": 0,
+          "scheduler_mutex_depths": {},
+          "source_timer": "0x0",
+          "source_deadline": "0x0",
+          "carrier_timer": "0x0",
+          "carrier_deadline": "0x0",
+          "channel_queue_count": null,
+          "channel_queued_body_bytes": 0,
+          "carrier_queue_count": null,
+          "freed_list_nodes": []
+        },
+        "frame": null
+      },
+      "producer_enqueue": {
+        "entry": "0x13b46c",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x10",
+        "calls": [
+          {
+            "operation": "controlled_event_signal",
+            "event": "0x200766e8"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 0,
+          "write_index": 1,
+          "selector5_credit": 1,
+          "first_slot_flag": 1,
+          "first_slot_record": "03000000050000001000d8470300000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "message": null,
+        "continuation": {
+          "critical_depth": 0,
+          "scheduler_mutex_depths": {},
+          "source_timer": "0x0",
+          "source_deadline": "0x0",
+          "carrier_timer": "0x0",
+          "carrier_deadline": "0x0",
+          "channel_queue_count": 0,
+          "channel_queued_body_bytes": 0,
+          "carrier_queue_count": null,
+          "freed_list_nodes": []
+        },
+        "frame": null
+      },
+      "upper_consumer": {
+        "entry": "0x142b60",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x0",
+        "calls": [
+          {
+            "operation": "controlled_guard",
+            "mutex": "0x200767d0"
+          },
+          {
+            "operation": "controlled_guard",
+            "mutex": "0x200767d0"
+          },
+          {
+            "operation": "original_outgoing_wrapper",
+            "entry": "0xddb18",
+            "channel": 6,
+            "selector": 5,
+            "header": "371d03",
+            "length": 16
+          },
+          {
+            "operation": "original_installed_service",
+            "entry": "0xeff50",
+            "service": "0x200cbfb0"
+          },
+          {
+            "operation": "original_channel_submission",
+            "entry": "0x37300",
+            "channel": 6,
+            "selector": 5,
+            "descriptor": "031322",
+            "length": 16,
+            "payload": "d8470300000000003000000000000000"
+          },
+          {
+            "operation": "controlled_critical_section_enter",
+            "depth": 1
+          },
+          {
+            "operation": "controlled_allocator",
+            "bytes": 80,
+            "address": "0x201a0100"
+          },
+          {
+            "operation": "controlled_allocator",
+            "bytes": 16,
+            "address": "0x201a0200"
+          },
+          {
+            "operation": "original_channel_queue_append",
+            "queue": "0x201a0000",
+            "message": "0x201a0100",
+            "node_argument": 4
+          },
+          {
+            "operation": "controlled_allocator",
+            "bytes": 8,
+            "address": "0x201a0300"
+          },
+          {
+            "operation": "original_flush_scheduler",
+            "entry": "0x36b7c",
+            "delay": 0
+          },
+          {
+            "operation": "controlled_mutex_enter",
+            "mutex": "0x20114310",
+            "depth": 1
+          },
+          {
+            "operation": "controlled_clock",
+            "seconds": 1,
+            "subsecond": 234,
+            "computed_milliseconds": 1234
+          },
+          {
+            "operation": "controlled_timer_registration",
+            "callback": "0x36c6d",
+            "context": 0,
+            "delay": 0,
+            "handle_word": "0x20114314",
+            "handle": "0x201b1000"
+          },
+          {
+            "operation": "controlled_mutex_release",
+            "mutex": "0x20114310",
+            "depth": 0
+          },
+          {
+            "operation": "controlled_critical_section_release",
+            "depth": 0
+          },
+          {
+            "operation": "original_channel_return",
+            "status": "0x0"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 1,
+          "write_index": 1,
+          "selector5_credit": 0,
+          "first_slot_flag": 0,
+          "first_slot_record": "03000000050000001000d8470300000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "message": {
+          "message": "0x201a0100",
+          "channel": 6,
+          "selector": 5,
+          "descriptor": "031322",
+          "segment_count": 2,
+          "segments": [
+            {
+              "kind": 3,
+              "length": 2,
+              "payload": "0605"
+            },
+            {
+              "kind": 0,
+              "length": 16,
+              "payload": "d8470300000000003000000000000000"
+            }
+          ],
+          "channel_queue_count": 1,
+          "queue_head_message": "0x201a0100",
+          "remaining_logical_length": 18,
+          "stored_segment_bytes": "0605d8470300000000003000000000000000",
+          "cursor_segment_index": 0,
+          "cursor_byte_offset": 0
+        },
+        "continuation": {
+          "critical_depth": 0,
+          "scheduler_mutex_depths": {
+            "0x20114310": 0
+          },
+          "source_timer": "0x201b1000",
+          "source_deadline": "0x4d2",
+          "carrier_timer": "0x0",
+          "carrier_deadline": "0x0",
+          "channel_queue_count": 1,
+          "channel_queued_body_bytes": 18,
+          "carrier_queue_count": null,
+          "freed_list_nodes": []
+        },
+        "frame": null
+      },
+      "input_storage_reused_before_frame": true,
+      "carrier_queue_initialization": {
+        "entry": "0x1cb32c",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x201a0400",
+        "calls": [
+          {
+            "operation": "controlled_allocator",
+            "bytes": 20,
+            "address": "0x201a0400"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 1,
+          "write_index": 1,
+          "selector5_credit": 0,
+          "first_slot_flag": 0,
+          "first_slot_record": "03000000050000001000d8470300000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "message": {
+          "message": "0x201a0100",
+          "channel": 6,
+          "selector": 5,
+          "descriptor": "031322",
+          "segment_count": 2,
+          "segments": [
+            {
+              "kind": 3,
+              "length": 2,
+              "payload": "0605"
+            },
+            {
+              "kind": 0,
+              "length": 16,
+              "payload": "d8470300000000003000000000000000"
+            }
+          ],
+          "channel_queue_count": 1,
+          "queue_head_message": "0x201a0100",
+          "remaining_logical_length": 18,
+          "stored_segment_bytes": "0605d8470300000000003000000000000000",
+          "cursor_segment_index": 0,
+          "cursor_byte_offset": 0
+        },
+        "continuation": {
+          "critical_depth": 0,
+          "scheduler_mutex_depths": {
+            "0x20114310": 0
+          },
+          "source_timer": "0x201b1000",
+          "source_deadline": "0x4d2",
+          "carrier_timer": "0x0",
+          "carrier_deadline": "0x0",
+          "channel_queue_count": 1,
+          "channel_queued_body_bytes": 18,
+          "carrier_queue_count": null,
+          "freed_list_nodes": []
+        },
+        "frame": null
+      },
+      "source_timer_delivery": {
+        "entry": "0x36c6c",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x0",
+        "calls": [
+          {
+            "operation": "original_callback_or_scheduler",
+            "entry": "0x36c6c"
+          },
+          {
+            "operation": "controlled_mutex_enter",
+            "mutex": "0x20114310",
+            "depth": 1
+          },
+          {
+            "operation": "controlled_mutex_release",
+            "mutex": "0x20114310",
+            "depth": 0
+          },
+          {
+            "operation": "original_frame_builder",
+            "entry": "0x48efc",
+            "mode": 3,
+            "body_bytes": 18,
+            "message": "0x201a0100",
+            "descriptor": "1322"
+          },
+          {
+            "operation": "controlled_allocator",
+            "bytes": 20,
+            "address": "0x201a0500"
+          },
+          {
+            "operation": "controlled_allocator",
+            "bytes": 20,
+            "address": "0x201a0600"
+          },
+          {
+            "operation": "original_carrier_queue_append",
+            "queue": "0x201a0400",
+            "fragment_record": "0x201a0500",
+            "node_argument": 4
+          },
+          {
+            "operation": "controlled_allocator",
+            "bytes": 8,
+            "address": "0x201a0700"
+          },
+          {
+            "operation": "original_callback_or_scheduler",
+            "entry": "0x4903c"
+          },
+          {
+            "operation": "controlled_mutex_enter",
+            "mutex": "0x201143c4",
+            "depth": 1
+          },
+          {
+            "operation": "controlled_clock",
+            "seconds": 1,
+            "subsecond": 234,
+            "computed_milliseconds": 1234
+          },
+          {
+            "operation": "controlled_timer_registration",
+            "callback": "0x490fd",
+            "context": 0,
+            "delay": 0,
+            "handle_word": "0x201143c8",
+            "handle": "0x201b1010"
+          },
+          {
+            "operation": "controlled_mutex_release",
+            "mutex": "0x201143c4",
+            "depth": 0
+          },
+          {
+            "operation": "controlled_allocator_free",
+            "address": "0x201a0300",
+            "bytes": 8
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 1,
+          "write_index": 1,
+          "selector5_credit": 0,
+          "first_slot_flag": 0,
+          "first_slot_record": "03000000050000001000d8470300000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "message": {
+          "message": "0x201a0100",
+          "channel": 6,
+          "selector": 5,
+          "descriptor": "031322",
+          "segment_count": 2,
+          "segments": [
+            {
+              "kind": 3,
+              "length": 2,
+              "payload": "0605"
+            },
+            {
+              "kind": 0,
+              "length": 16,
+              "payload": "d8470300000000003000000000000000"
+            }
+          ],
+          "channel_queue_count": 0,
+          "queue_head_message": "0x0",
+          "remaining_logical_length": 0,
+          "stored_segment_bytes": "0605d8470300000000003000000000000000",
+          "cursor_segment_index": 1,
+          "cursor_byte_offset": 16
+        },
+        "continuation": {
+          "critical_depth": 0,
+          "scheduler_mutex_depths": {
+            "0x20114310": 0,
+            "0x201143c4": 0
+          },
+          "source_timer": "0x0",
+          "source_deadline": "0xffffffff",
+          "carrier_timer": "0x201b1010",
+          "carrier_deadline": "0x4d2",
+          "channel_queue_count": 0,
+          "channel_queued_body_bytes": 0,
+          "carrier_queue_count": 1,
+          "freed_list_nodes": [
+            "0x201a0300"
+          ]
+        },
+        "frame": {
+          "fragment_record": "0x201a0500",
+          "mode": 3,
+          "frame_buffer": "0x201a0600",
+          "length": 20,
+          "frame": "03000605d8470300000000003000000000000000",
+          "original_channel_message": "0x201a0100",
+          "descriptor": "1322"
+        },
+        "explicit_timer_delivery": {
+          "callback": "0x36c6d",
+          "context": 0,
+          "delay": 0,
+          "handle_word": "0x20114314",
+          "handle": "0x201b1000"
+        }
+      },
+      "frame_copy_survives_message_payload_reuse": true,
+      "carrier_timer_delivery": {
+        "entry": "0x490fc",
+        "terminal_pc": "0x4d2f0",
+        "returned": null,
+        "calls": [
+          {
+            "operation": "original_callback_or_scheduler",
+            "entry": "0x490fc"
+          },
+          {
+            "operation": "controlled_mutex_enter",
+            "mutex": "0x201143c4",
+            "depth": 1
+          },
+          {
+            "operation": "controlled_mutex_release",
+            "mutex": "0x201143c4",
+            "depth": 0
+          },
+          {
+            "operation": "controlled_allocator_free",
+            "address": "0x201a0700",
+            "bytes": 8
+          },
+          {
+            "operation": "carrier_submission_boundary",
+            "entry": "0x4d2f0",
+            "connection_handle": "0x100040",
+            "frame_buffer": "0x201a0600",
+            "length": 20,
+            "argument3": 1,
+            "descriptor": "1322",
+            "fragment_record": "0x201a0500",
+            "original_channel_message": "0x201a0100",
+            "frame": "03000605d8470300000000003000000000000000"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 1,
+          "write_index": 1,
+          "selector5_credit": 0,
+          "first_slot_flag": 0,
+          "first_slot_record": "03000000050000001000d8470300000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "message": {
+          "message": "0x201a0100",
+          "channel": 6,
+          "selector": 5,
+          "descriptor": "031322",
+          "segment_count": 2,
+          "segments": [
+            {
+              "kind": 3,
+              "length": 2,
+              "payload": "0605"
+            },
+            {
+              "kind": 0,
+              "length": 16,
+              "payload": "c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7"
+            }
+          ],
+          "channel_queue_count": 0,
+          "queue_head_message": "0x0",
+          "remaining_logical_length": 0,
+          "stored_segment_bytes": "0605c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7",
+          "cursor_segment_index": 1,
+          "cursor_byte_offset": 16
+        },
+        "continuation": {
+          "critical_depth": 0,
+          "scheduler_mutex_depths": {
+            "0x20114310": 0,
+            "0x201143c4": 0
+          },
+          "source_timer": "0x0",
+          "source_deadline": "0xffffffff",
+          "carrier_timer": "0x0",
+          "carrier_deadline": "0xffffffff",
+          "channel_queue_count": 0,
+          "channel_queued_body_bytes": 0,
+          "carrier_queue_count": 0,
+          "freed_list_nodes": [
+            "0x201a0300",
+            "0x201a0700"
+          ]
+        },
+        "frame": {
+          "fragment_record": "0x201a0500",
+          "mode": 3,
+          "frame_buffer": "0x201a0600",
+          "length": 20,
+          "frame": "03000605d8470300000000003000000000000000",
+          "original_channel_message": "0x201a0100",
+          "descriptor": "1322"
+        },
+        "explicit_timer_delivery": {
+          "callback": "0x490fd",
+          "context": 0,
+          "delay": 0,
+          "handle_word": "0x201143c8",
+          "handle": "0x201b1010"
+        }
+      },
+      "final": {
+        "critical_depth": 0,
+        "scheduler_mutex_depths": {
+          "0x20114310": 0,
+          "0x201143c4": 0
+        },
+        "source_timer": "0x0",
+        "source_deadline": "0xffffffff",
+        "carrier_timer": "0x0",
+        "carrier_deadline": "0xffffffff",
+        "channel_queue_count": 0,
+        "channel_queued_body_bytes": 0,
+        "carrier_queue_count": 0,
+        "freed_list_nodes": [
+          "0x201a0300",
+          "0x201a0700"
+        ]
+      }
+    },
+    {
+      "case": "same_deadline_reuses_original_timer",
+      "inputs": {
+        "client": "0x6d",
+        "channel": 6,
+        "selector": 5,
+        "payload": "d8470300000000003000000000000000",
+        "carrier_route_word": 0,
+        "carrier_mtu": 1024,
+        "connection_handle": "0x100040",
+        "clock_milliseconds": 1234,
+        "empty_channel_queue": false
+      },
+      "channel_queue_initialization": {
+        "entry": "0x6e540",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x201a0000",
+        "calls": [
+          {
+            "operation": "controlled_allocator",
+            "bytes": 20,
+            "address": "0x201a0000"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 0,
+          "write_index": 0,
+          "selector5_credit": 1,
+          "first_slot_flag": 0,
+          "first_slot_record": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "message": null,
+        "continuation": {
+          "critical_depth": 0,
+          "scheduler_mutex_depths": {},
+          "source_timer": "0x0",
+          "source_deadline": "0x0",
+          "carrier_timer": "0x0",
+          "carrier_deadline": "0x0",
+          "channel_queue_count": null,
+          "channel_queued_body_bytes": 0,
+          "carrier_queue_count": null,
+          "freed_list_nodes": []
+        },
+        "frame": null
+      },
+      "producer_enqueue": {
+        "entry": "0x13b46c",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x10",
+        "calls": [
+          {
+            "operation": "controlled_event_signal",
+            "event": "0x200766e8"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 0,
+          "write_index": 1,
+          "selector5_credit": 1,
+          "first_slot_flag": 1,
+          "first_slot_record": "03000000050000001000d8470300000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "message": null,
+        "continuation": {
+          "critical_depth": 0,
+          "scheduler_mutex_depths": {},
+          "source_timer": "0x0",
+          "source_deadline": "0x0",
+          "carrier_timer": "0x0",
+          "carrier_deadline": "0x0",
+          "channel_queue_count": 0,
+          "channel_queued_body_bytes": 0,
+          "carrier_queue_count": null,
+          "freed_list_nodes": []
+        },
+        "frame": null
+      },
+      "upper_consumer": {
+        "entry": "0x142b60",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x0",
+        "calls": [
+          {
+            "operation": "controlled_guard",
+            "mutex": "0x200767d0"
+          },
+          {
+            "operation": "controlled_guard",
+            "mutex": "0x200767d0"
+          },
+          {
+            "operation": "original_outgoing_wrapper",
+            "entry": "0xddb18",
+            "channel": 6,
+            "selector": 5,
+            "header": "371d03",
+            "length": 16
+          },
+          {
+            "operation": "original_installed_service",
+            "entry": "0xeff50",
+            "service": "0x200cbfb0"
+          },
+          {
+            "operation": "original_channel_submission",
+            "entry": "0x37300",
+            "channel": 6,
+            "selector": 5,
+            "descriptor": "031322",
+            "length": 16,
+            "payload": "d8470300000000003000000000000000"
+          },
+          {
+            "operation": "controlled_critical_section_enter",
+            "depth": 1
+          },
+          {
+            "operation": "controlled_allocator",
+            "bytes": 80,
+            "address": "0x201a0100"
+          },
+          {
+            "operation": "controlled_allocator",
+            "bytes": 16,
+            "address": "0x201a0200"
+          },
+          {
+            "operation": "original_channel_queue_append",
+            "queue": "0x201a0000",
+            "message": "0x201a0100",
+            "node_argument": 4
+          },
+          {
+            "operation": "controlled_allocator",
+            "bytes": 8,
+            "address": "0x201a0300"
+          },
+          {
+            "operation": "original_flush_scheduler",
+            "entry": "0x36b7c",
+            "delay": 0
+          },
+          {
+            "operation": "controlled_mutex_enter",
+            "mutex": "0x20114310",
+            "depth": 1
+          },
+          {
+            "operation": "controlled_clock",
+            "seconds": 1,
+            "subsecond": 234,
+            "computed_milliseconds": 1234
+          },
+          {
+            "operation": "controlled_timer_registration",
+            "callback": "0x36c6d",
+            "context": 0,
+            "delay": 0,
+            "handle_word": "0x20114314",
+            "handle": "0x201b1000"
+          },
+          {
+            "operation": "controlled_mutex_release",
+            "mutex": "0x20114310",
+            "depth": 0
+          },
+          {
+            "operation": "controlled_critical_section_release",
+            "depth": 0
+          },
+          {
+            "operation": "original_channel_return",
+            "status": "0x0"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 1,
+          "write_index": 1,
+          "selector5_credit": 0,
+          "first_slot_flag": 0,
+          "first_slot_record": "03000000050000001000d8470300000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "message": {
+          "message": "0x201a0100",
+          "channel": 6,
+          "selector": 5,
+          "descriptor": "031322",
+          "segment_count": 2,
+          "segments": [
+            {
+              "kind": 3,
+              "length": 2,
+              "payload": "0605"
+            },
+            {
+              "kind": 0,
+              "length": 16,
+              "payload": "d8470300000000003000000000000000"
+            }
+          ],
+          "channel_queue_count": 1,
+          "queue_head_message": "0x201a0100",
+          "remaining_logical_length": 18,
+          "stored_segment_bytes": "0605d8470300000000003000000000000000",
+          "cursor_segment_index": 0,
+          "cursor_byte_offset": 0
+        },
+        "continuation": {
+          "critical_depth": 0,
+          "scheduler_mutex_depths": {
+            "0x20114310": 0
+          },
+          "source_timer": "0x201b1000",
+          "source_deadline": "0x4d2",
+          "carrier_timer": "0x0",
+          "carrier_deadline": "0x0",
+          "channel_queue_count": 1,
+          "channel_queued_body_bytes": 18,
+          "carrier_queue_count": null,
+          "freed_list_nodes": []
+        },
+        "frame": null
+      },
+      "input_storage_reused_before_frame": true,
+      "second_schedule": {
+        "entry": "0x36b7c",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x0",
+        "calls": [
+          {
+            "operation": "original_flush_scheduler",
+            "entry": "0x36b7c",
+            "delay": 0
+          },
+          {
+            "operation": "controlled_mutex_enter",
+            "mutex": "0x20114310",
+            "depth": 1
+          },
+          {
+            "operation": "controlled_clock",
+            "seconds": 1,
+            "subsecond": 234,
+            "computed_milliseconds": 1234
+          },
+          {
+            "operation": "controlled_mutex_release",
+            "mutex": "0x20114310",
+            "depth": 0
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 1,
+          "write_index": 1,
+          "selector5_credit": 0,
+          "first_slot_flag": 0,
+          "first_slot_record": "03000000050000001000d8470300000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "message": {
+          "message": "0x201a0100",
+          "channel": 6,
+          "selector": 5,
+          "descriptor": "031322",
+          "segment_count": 2,
+          "segments": [
+            {
+              "kind": 3,
+              "length": 2,
+              "payload": "0605"
+            },
+            {
+              "kind": 0,
+              "length": 16,
+              "payload": "d8470300000000003000000000000000"
+            }
+          ],
+          "channel_queue_count": 1,
+          "queue_head_message": "0x201a0100",
+          "remaining_logical_length": 18,
+          "stored_segment_bytes": "0605d8470300000000003000000000000000",
+          "cursor_segment_index": 0,
+          "cursor_byte_offset": 0
+        },
+        "continuation": {
+          "critical_depth": 0,
+          "scheduler_mutex_depths": {
+            "0x20114310": 0
+          },
+          "source_timer": "0x201b1000",
+          "source_deadline": "0x4d2",
+          "carrier_timer": "0x0",
+          "carrier_deadline": "0x0",
+          "channel_queue_count": 1,
+          "channel_queued_body_bytes": 18,
+          "carrier_queue_count": null,
+          "freed_list_nodes": []
+        },
+        "frame": null
+      },
+      "carrier_queue_initialization": {
+        "entry": "0x1cb32c",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x201a0400",
+        "calls": [
+          {
+            "operation": "controlled_allocator",
+            "bytes": 20,
+            "address": "0x201a0400"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 1,
+          "write_index": 1,
+          "selector5_credit": 0,
+          "first_slot_flag": 0,
+          "first_slot_record": "03000000050000001000d8470300000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "message": {
+          "message": "0x201a0100",
+          "channel": 6,
+          "selector": 5,
+          "descriptor": "031322",
+          "segment_count": 2,
+          "segments": [
+            {
+              "kind": 3,
+              "length": 2,
+              "payload": "0605"
+            },
+            {
+              "kind": 0,
+              "length": 16,
+              "payload": "d8470300000000003000000000000000"
+            }
+          ],
+          "channel_queue_count": 1,
+          "queue_head_message": "0x201a0100",
+          "remaining_logical_length": 18,
+          "stored_segment_bytes": "0605d8470300000000003000000000000000",
+          "cursor_segment_index": 0,
+          "cursor_byte_offset": 0
+        },
+        "continuation": {
+          "critical_depth": 0,
+          "scheduler_mutex_depths": {
+            "0x20114310": 0
+          },
+          "source_timer": "0x201b1000",
+          "source_deadline": "0x4d2",
+          "carrier_timer": "0x0",
+          "carrier_deadline": "0x0",
+          "channel_queue_count": 1,
+          "channel_queued_body_bytes": 18,
+          "carrier_queue_count": null,
+          "freed_list_nodes": []
+        },
+        "frame": null
+      },
+      "source_timer_delivery": {
+        "entry": "0x36c6c",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x0",
+        "calls": [
+          {
+            "operation": "original_callback_or_scheduler",
+            "entry": "0x36c6c"
+          },
+          {
+            "operation": "controlled_mutex_enter",
+            "mutex": "0x20114310",
+            "depth": 1
+          },
+          {
+            "operation": "controlled_mutex_release",
+            "mutex": "0x20114310",
+            "depth": 0
+          },
+          {
+            "operation": "original_frame_builder",
+            "entry": "0x48efc",
+            "mode": 3,
+            "body_bytes": 18,
+            "message": "0x201a0100",
+            "descriptor": "1322"
+          },
+          {
+            "operation": "controlled_allocator",
+            "bytes": 20,
+            "address": "0x201a0500"
+          },
+          {
+            "operation": "controlled_allocator",
+            "bytes": 20,
+            "address": "0x201a0600"
+          },
+          {
+            "operation": "original_carrier_queue_append",
+            "queue": "0x201a0400",
+            "fragment_record": "0x201a0500",
+            "node_argument": 4
+          },
+          {
+            "operation": "controlled_allocator",
+            "bytes": 8,
+            "address": "0x201a0700"
+          },
+          {
+            "operation": "original_callback_or_scheduler",
+            "entry": "0x4903c"
+          },
+          {
+            "operation": "controlled_mutex_enter",
+            "mutex": "0x201143c4",
+            "depth": 1
+          },
+          {
+            "operation": "controlled_clock",
+            "seconds": 1,
+            "subsecond": 234,
+            "computed_milliseconds": 1234
+          },
+          {
+            "operation": "controlled_timer_registration",
+            "callback": "0x490fd",
+            "context": 0,
+            "delay": 0,
+            "handle_word": "0x201143c8",
+            "handle": "0x201b1010"
+          },
+          {
+            "operation": "controlled_mutex_release",
+            "mutex": "0x201143c4",
+            "depth": 0
+          },
+          {
+            "operation": "controlled_allocator_free",
+            "address": "0x201a0300",
+            "bytes": 8
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 1,
+          "write_index": 1,
+          "selector5_credit": 0,
+          "first_slot_flag": 0,
+          "first_slot_record": "03000000050000001000d8470300000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "message": {
+          "message": "0x201a0100",
+          "channel": 6,
+          "selector": 5,
+          "descriptor": "031322",
+          "segment_count": 2,
+          "segments": [
+            {
+              "kind": 3,
+              "length": 2,
+              "payload": "0605"
+            },
+            {
+              "kind": 0,
+              "length": 16,
+              "payload": "d8470300000000003000000000000000"
+            }
+          ],
+          "channel_queue_count": 0,
+          "queue_head_message": "0x0",
+          "remaining_logical_length": 0,
+          "stored_segment_bytes": "0605d8470300000000003000000000000000",
+          "cursor_segment_index": 1,
+          "cursor_byte_offset": 16
+        },
+        "continuation": {
+          "critical_depth": 0,
+          "scheduler_mutex_depths": {
+            "0x20114310": 0,
+            "0x201143c4": 0
+          },
+          "source_timer": "0x0",
+          "source_deadline": "0xffffffff",
+          "carrier_timer": "0x201b1010",
+          "carrier_deadline": "0x4d2",
+          "channel_queue_count": 0,
+          "channel_queued_body_bytes": 0,
+          "carrier_queue_count": 1,
+          "freed_list_nodes": [
+            "0x201a0300"
+          ]
+        },
+        "frame": {
+          "fragment_record": "0x201a0500",
+          "mode": 3,
+          "frame_buffer": "0x201a0600",
+          "length": 20,
+          "frame": "03000605d8470300000000003000000000000000",
+          "original_channel_message": "0x201a0100",
+          "descriptor": "1322"
+        },
+        "explicit_timer_delivery": {
+          "callback": "0x36c6d",
+          "context": 0,
+          "delay": 0,
+          "handle_word": "0x20114314",
+          "handle": "0x201b1000"
+        }
+      },
+      "frame_copy_survives_message_payload_reuse": true,
+      "carrier_timer_delivery": {
+        "entry": "0x490fc",
+        "terminal_pc": "0x4d2f0",
+        "returned": null,
+        "calls": [
+          {
+            "operation": "original_callback_or_scheduler",
+            "entry": "0x490fc"
+          },
+          {
+            "operation": "controlled_mutex_enter",
+            "mutex": "0x201143c4",
+            "depth": 1
+          },
+          {
+            "operation": "controlled_mutex_release",
+            "mutex": "0x201143c4",
+            "depth": 0
+          },
+          {
+            "operation": "controlled_allocator_free",
+            "address": "0x201a0700",
+            "bytes": 8
+          },
+          {
+            "operation": "carrier_submission_boundary",
+            "entry": "0x4d2f0",
+            "connection_handle": "0x100040",
+            "frame_buffer": "0x201a0600",
+            "length": 20,
+            "argument3": 1,
+            "descriptor": "1322",
+            "fragment_record": "0x201a0500",
+            "original_channel_message": "0x201a0100",
+            "frame": "03000605d8470300000000003000000000000000"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 1,
+          "write_index": 1,
+          "selector5_credit": 0,
+          "first_slot_flag": 0,
+          "first_slot_record": "03000000050000001000d8470300000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "message": {
+          "message": "0x201a0100",
+          "channel": 6,
+          "selector": 5,
+          "descriptor": "031322",
+          "segment_count": 2,
+          "segments": [
+            {
+              "kind": 3,
+              "length": 2,
+              "payload": "0605"
+            },
+            {
+              "kind": 0,
+              "length": 16,
+              "payload": "c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7"
+            }
+          ],
+          "channel_queue_count": 0,
+          "queue_head_message": "0x0",
+          "remaining_logical_length": 0,
+          "stored_segment_bytes": "0605c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7",
+          "cursor_segment_index": 1,
+          "cursor_byte_offset": 16
+        },
+        "continuation": {
+          "critical_depth": 0,
+          "scheduler_mutex_depths": {
+            "0x20114310": 0,
+            "0x201143c4": 0
+          },
+          "source_timer": "0x0",
+          "source_deadline": "0xffffffff",
+          "carrier_timer": "0x0",
+          "carrier_deadline": "0xffffffff",
+          "channel_queue_count": 0,
+          "channel_queued_body_bytes": 0,
+          "carrier_queue_count": 0,
+          "freed_list_nodes": [
+            "0x201a0300",
+            "0x201a0700"
+          ]
+        },
+        "frame": {
+          "fragment_record": "0x201a0500",
+          "mode": 3,
+          "frame_buffer": "0x201a0600",
+          "length": 20,
+          "frame": "03000605d8470300000000003000000000000000",
+          "original_channel_message": "0x201a0100",
+          "descriptor": "1322"
+        },
+        "explicit_timer_delivery": {
+          "callback": "0x490fd",
+          "context": 0,
+          "delay": 0,
+          "handle_word": "0x201143c8",
+          "handle": "0x201b1010"
+        }
+      },
+      "final": {
+        "critical_depth": 0,
+        "scheduler_mutex_depths": {
+          "0x20114310": 0,
+          "0x201143c4": 0
+        },
+        "source_timer": "0x0",
+        "source_deadline": "0xffffffff",
+        "carrier_timer": "0x0",
+        "carrier_deadline": "0xffffffff",
+        "channel_queue_count": 0,
+        "channel_queued_body_bytes": 0,
+        "carrier_queue_count": 0,
+        "freed_list_nodes": [
+          "0x201a0300",
+          "0x201a0700"
+        ]
+      }
+    },
+    {
+      "case": "empty_channel_drain_does_not_frame",
+      "inputs": {
+        "client": "0x6d",
+        "channel": 6,
+        "selector": 5,
+        "payload": "d8470300000000003000000000000000",
+        "carrier_route_word": 0,
+        "carrier_mtu": 1024,
+        "connection_handle": "0x100040",
+        "clock_milliseconds": 1234,
+        "empty_channel_queue": true
+      },
+      "channel_queue_initialization": {
+        "entry": "0x6e540",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x201a0000",
+        "calls": [
+          {
+            "operation": "controlled_allocator",
+            "bytes": 20,
+            "address": "0x201a0000"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 0,
+          "write_index": 0,
+          "selector5_credit": 1,
+          "first_slot_flag": 0,
+          "first_slot_record": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "message": null,
+        "continuation": {
+          "critical_depth": 0,
+          "scheduler_mutex_depths": {},
+          "source_timer": "0x0",
+          "source_deadline": "0x0",
+          "carrier_timer": "0x0",
+          "carrier_deadline": "0x0",
+          "channel_queue_count": null,
+          "channel_queued_body_bytes": 0,
+          "carrier_queue_count": null,
+          "freed_list_nodes": []
+        },
+        "frame": null
+      },
+      "schedule": {
+        "entry": "0x36b7c",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x0",
+        "calls": [
+          {
+            "operation": "original_flush_scheduler",
+            "entry": "0x36b7c",
+            "delay": 0
+          },
+          {
+            "operation": "controlled_mutex_enter",
+            "mutex": "0x20114310",
+            "depth": 1
+          },
+          {
+            "operation": "controlled_clock",
+            "seconds": 1,
+            "subsecond": 234,
+            "computed_milliseconds": 1234
+          },
+          {
+            "operation": "controlled_timer_registration",
+            "callback": "0x36c6d",
+            "context": 0,
+            "delay": 0,
+            "handle_word": "0x20114314",
+            "handle": "0x201b1000"
+          },
+          {
+            "operation": "controlled_mutex_release",
+            "mutex": "0x20114310",
+            "depth": 0
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 0,
+          "write_index": 0,
+          "selector5_credit": 1,
+          "first_slot_flag": 0,
+          "first_slot_record": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "message": null,
+        "continuation": {
+          "critical_depth": 0,
+          "scheduler_mutex_depths": {
+            "0x20114310": 0
+          },
+          "source_timer": "0x201b1000",
+          "source_deadline": "0x4d2",
+          "carrier_timer": "0x0",
+          "carrier_deadline": "0x0",
+          "channel_queue_count": 0,
+          "channel_queued_body_bytes": 0,
+          "carrier_queue_count": null,
+          "freed_list_nodes": []
+        },
+        "frame": null
+      },
+      "carrier_queue_initialization": {
+        "entry": "0x1cb32c",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x201a0100",
+        "calls": [
+          {
+            "operation": "controlled_allocator",
+            "bytes": 20,
+            "address": "0x201a0100"
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 0,
+          "write_index": 0,
+          "selector5_credit": 1,
+          "first_slot_flag": 0,
+          "first_slot_record": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "message": null,
+        "continuation": {
+          "critical_depth": 0,
+          "scheduler_mutex_depths": {
+            "0x20114310": 0
+          },
+          "source_timer": "0x201b1000",
+          "source_deadline": "0x4d2",
+          "carrier_timer": "0x0",
+          "carrier_deadline": "0x0",
+          "channel_queue_count": 0,
+          "channel_queued_body_bytes": 0,
+          "carrier_queue_count": null,
+          "freed_list_nodes": []
+        },
+        "frame": null
+      },
+      "source_timer_delivery": {
+        "entry": "0x36c6c",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x0",
+        "calls": [
+          {
+            "operation": "original_callback_or_scheduler",
+            "entry": "0x36c6c"
+          },
+          {
+            "operation": "controlled_mutex_enter",
+            "mutex": "0x20114310",
+            "depth": 1
+          },
+          {
+            "operation": "controlled_mutex_release",
+            "mutex": "0x20114310",
+            "depth": 0
+          }
+        ],
+        "after": {
+          "active": 1,
+          "first_gate": 1,
+          "second_gate": 1,
+          "read_index": 0,
+          "write_index": 0,
+          "selector5_credit": 1,
+          "first_slot_flag": 0,
+          "first_slot_record": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "message": null,
+        "continuation": {
+          "critical_depth": 0,
+          "scheduler_mutex_depths": {
+            "0x20114310": 0
+          },
+          "source_timer": "0x0",
+          "source_deadline": "0xffffffff",
+          "carrier_timer": "0x0",
+          "carrier_deadline": "0x0",
+          "channel_queue_count": 0,
+          "channel_queued_body_bytes": 0,
+          "carrier_queue_count": 0,
+          "freed_list_nodes": []
+        },
+        "frame": null,
+        "explicit_timer_delivery": {
+          "callback": "0x36c6d",
+          "context": 0,
+          "delay": 0,
+          "handle_word": "0x20114314",
+          "handle": "0x201b1000"
+        }
+      },
+      "final": {
+        "critical_depth": 0,
+        "scheduler_mutex_depths": {
+          "0x20114310": 0
+        },
+        "source_timer": "0x0",
+        "source_deadline": "0xffffffff",
+        "carrier_timer": "0x0",
+        "carrier_deadline": "0x0",
+        "channel_queue_count": 0,
+        "channel_queued_body_bytes": 0,
+        "carrier_queue_count": 0,
+        "freed_list_nodes": []
+      }
+    }
+  ],
+  "limits": [
+    "Only the pinned normal client0x6d/channel6/selector5 sixteen-byte periodic input and an empty-queue control are used.",
+    "The earlier service/channel replay is imported with exact module and receipt hashes; its own queue/payload dependencies are verified recursively.",
+    "Source-installed service and callback identities, provider/admission inputs, carrier route0, MTU1024 and composite connection handle0x00100040 are supplied compatible fixture state; full boot and connection establishment are not replayed.",
+    "Original source scheduler, timer-reset callbacks, queue peeks/pops, segment copy, single-frame builder, carrier scheduler and unaggregated carrier drain execute.",
+    "Timer registration, a fixed compatible clock, scheduler mutexes, heap allocation/free and inherited guard/event/critical-section interfaces are controlled explicitly. The matching critical-section release is observed and balanced.",
+    "Both registered timer callbacks are delivered explicitly in source order. No scheduler timing, concurrency or real asynchronous execution claim is made.",
+    "The inherited diagnostic-skip hooks are retained but are not reached by these three fixtures; no diagnostic block is skipped in this continuation.",
+    "The positive cases stop immediately before0x4d2f0, after the fragment has been removed from the carrier queue. No return, transport delivery, completion callback or selector-credit restoration is fabricated.",
+    "The 20-byte result is the ordinary inner frame passed to the next service interface. This package alone does not establish a final L2CAP packet, host/inter-bud destination, AACP opcode or enable command.",
+    "Fragmentation, aggregation, other channel families and malformed inputs are outside this finite continuation."
+  ]
+}

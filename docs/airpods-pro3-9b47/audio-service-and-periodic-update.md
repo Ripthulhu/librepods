@@ -18,6 +18,9 @@ outgoing entry. This chapter's original receipts remain unchanged.
 The subsequent [channel, credit and PLL-disable pass](audio-channel-credit-and-pll-disable.md)
 executes the outgoing service into channel6, traces status-independent credit
 rearm and binds `audp` to the actual PLL before the next `pmgr` transition.
+The later [UTP carrier and completion-source pass](audio-utp-carrier-and-completion.md)
+identifies type4/service16 framing and local capacity/error credit producers,
+then advances the resource graph through pmgr to LRS configuration removal.
 
 ## 1. The LP resource uses the same LRS object as the tracker
 

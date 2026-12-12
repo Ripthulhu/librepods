@@ -1,0 +1,25 @@
+{
+  "result": "PASS",
+  "source_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "bounded_regions": 181,
+  "bounded_region_bytes": 4188,
+  "words": 55,
+  "instruction_anchors": 55,
+  "direct_branches": 359,
+  "executed_firmware_addresses_covered": 1288,
+  "baseline_pins_verified": 5,
+  "selected_routes": {
+    "source_scheduler": "0x36b7c",
+    "source_callback": "0x36c6c",
+    "frame_builder": "0x48efc",
+    "carrier_scheduler": "0x4903c",
+    "carrier_callback": "0x490fc",
+    "next_interface": "0x4d2f0"
+  },
+  "proof_sha256": "cc363718c719084dec013908d11342ceece5f3f2deb4fee3ef5d0a5c5a5eaeb4",
+  "limits": [
+    "Three finite ordinary fixtures cover a single selected frame, timer reuse and an empty source queue. Full boot and connection establishment are supplied compatible state, not replayed.",
+    "Timer/clock/mutex/heap and inherited guard/event/critical-section interfaces are explicit controls. Both timer callbacks are explicitly delivered; no timing or concurrency claim.",
+    "Positive cases stop before0x4d2f0 executes. No carrier result, completion, credit restoration, final L2CAP packet or peer identity is asserted by this package."
+  ]
+}

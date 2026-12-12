@@ -1,0 +1,24 @@
+{
+  "result": "PASS",
+  "source_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "bounded_regions": 120,
+  "bounded_region_bytes": 3528,
+  "words": 76,
+  "instruction_anchors": 53,
+  "direct_branches": 280,
+  "executed_firmware_addresses_covered": 739,
+  "selected_routes": {
+    "module": "0x2005df88",
+    "service": "0x10",
+    "psm": "0x1001",
+    "source_name": "UTP",
+    "registration": "0x4d15c",
+    "send_wrapper": "0x4d2f0",
+    "normal_outer_header": "04001000",
+    "next_boundary": "0x668c0"
+  },
+  "proof_sha256": "2d0cf87bf2ecaf01ff13cc42e92dad2d779f251dc7698559d190ee1bda0232a9",
+  "limits": [
+    "Two finite ordinary service16 carrier controls. Original registration, connection lookup, outer header, vector, queue, priority and ACL lookup execute. Existing connection state is explicit, lower L2CAP body and delivery are unexecuted, and the peer is not identified as host or inter-bud."
+  ]
+}

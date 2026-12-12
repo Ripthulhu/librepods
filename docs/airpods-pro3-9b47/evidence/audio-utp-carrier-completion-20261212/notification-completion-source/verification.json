@@ -1,0 +1,25 @@
+{
+  "result": "PASS",
+  "source_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "bounded_regions": 120,
+  "bounded_region_bytes": 3412,
+  "words": 93,
+  "instruction_anchors": 132,
+  "direct_branches": 271,
+  "executed_firmware_addresses_covered": 584,
+  "proof_sha256": "2ccf5d03da870578f294106ffcf37734e0b7999542fcc9d74236dddd1d99317c",
+  "selected_routes": {
+    "zero_status_producer": "0x66854",
+    "zero_event_wrapper": "0x66b2c",
+    "local_error_event_wrapper": "0x4c0ce",
+    "lower_callback": "0x4c094",
+    "service_callback": "0x4cd48",
+    "registered_callback": "0x489e8",
+    "channel_completion": "0x36a94",
+    "credit_rearm": "0x1429ac",
+    "next_boundary": "0x36b7c"
+  },
+  "limits": [
+    "Two finite ordinary compatible scheduled events execute original callback dispatch through credit rearm. Source ranges additionally identify local capacity/error event producers; complete submission, scheduling, radio delivery, peer ACK and outer cleanup are not replayed."
+  ]
+}

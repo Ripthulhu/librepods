@@ -1,0 +1,273 @@
+{
+  "result": "PASS",
+  "source_sha256": "576004812545fab41dfe354e5fa24f9196e2bd751102c84ccb2b0d8e595d77dd",
+  "source_bytes": 2546848,
+  "fixture_count": 2,
+  "unicorn_version": "2.1.4",
+  "dependencies": [
+    {
+      "path": "audio-service-periodic-20261212/periodic-update/replay-results.json",
+      "sha256": "226d52e0510ecd9d21091e35c8b518ab6bd890ac86090ddf59f8d9719c744f50"
+    }
+  ],
+  "executed_firmware_address_count": 739,
+  "executed_firmware_address_sha256": "f7486fce3861876ae971f1f2049de28c5a177401be7d149730216462217474fa",
+  "controlled_entries": [
+    "0x418ac",
+    "0x41990",
+    "0x4bdac",
+    "0x668c0",
+    "0x1a10dc",
+    "0x1a1334",
+    "0x1bd2c0"
+  ],
+  "cases": [
+    {
+      "case": "service16_frame_reaches_l2cap",
+      "inputs": {
+        "service": 16,
+        "composite_handle": "0x100040",
+        "lower_channel": 64,
+        "carrier_ready": true,
+        "frame": "03000605d8470300000000003000000000000000",
+        "descriptor": "1322",
+        "compatible_link_mtu": 1024,
+        "peer_address_is_synthetic": true
+      },
+      "registration": {
+        "entry": "0x4d15c",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x0",
+        "calls": [],
+        "transmit_record": null
+      },
+      "queue_initializations": [
+        {
+          "entry": "0x6e540",
+          "terminal_pc": "0x2ff000",
+          "returned": "0x201a4000",
+          "calls": [
+            {
+              "operation": "controlled_allocator",
+              "address": "0x201a4000",
+              "bytes": 20
+            }
+          ],
+          "transmit_record": null
+        },
+        {
+          "entry": "0x6e540",
+          "terminal_pc": "0x2ff000",
+          "returned": "0x201a4100",
+          "calls": [
+            {
+              "operation": "controlled_allocator",
+              "address": "0x201a4100",
+              "bytes": 20
+            }
+          ],
+          "transmit_record": null
+        },
+        {
+          "entry": "0x6e540",
+          "terminal_pc": "0x2ff000",
+          "returned": "0x201a4200",
+          "calls": [
+            {
+              "operation": "controlled_allocator",
+              "address": "0x201a4200",
+              "bytes": 20
+            }
+          ],
+          "transmit_record": null
+        },
+        {
+          "entry": "0x6e540",
+          "terminal_pc": "0x2ff000",
+          "returned": "0x201a4300",
+          "calls": [
+            {
+              "operation": "controlled_allocator",
+              "address": "0x201a4300",
+              "bytes": 20
+            }
+          ],
+          "transmit_record": null
+        }
+      ],
+      "send": {
+        "entry": "0x4d2f0",
+        "terminal_pc": "0x668c0",
+        "returned": null,
+        "calls": [
+          {
+            "operation": "controlled_allocator",
+            "address": "0x201a4400",
+            "bytes": 112
+          },
+          {
+            "operation": "controlled_timestamp",
+            "low": 1000000,
+            "high": 0
+          },
+          {
+            "operation": "controlled_allocator",
+            "address": "0x201a4500",
+            "bytes": 8
+          },
+          {
+            "operation": "controlled_queue_node_free",
+            "address": "0x201a4500"
+          },
+          {
+            "operation": "controlled_critical_enter",
+            "depth": 1
+          },
+          {
+            "operation": "controlled_critical_exit",
+            "depth": 0
+          },
+          {
+            "operation": "controlled_timestamp",
+            "low": 1000000,
+            "high": 0
+          },
+          {
+            "operation": "diagnostic_skip",
+            "from": "0x4bdac",
+            "resume": "0x4be92"
+          },
+          {
+            "operation": "l2cap_send_boundary",
+            "entry": "0x668c0",
+            "callback": "0x4c095",
+            "channel_identifier": 64,
+            "acl_context": "0x201b1000",
+            "vector": "0x201a440c",
+            "stack_flag0": 0,
+            "stack_flag1": 1
+          }
+        ],
+        "transmit_record": {
+          "record": "0x201a4400",
+          "lower_channel": 64,
+          "service": 16,
+          "outer_type": 4,
+          "original_length": 20,
+          "original_frame_pointer": "0x20187100",
+          "completion_cookie": "0x20187200",
+          "completion_callback": "0x4cd49",
+          "descriptor": "1322",
+          "vector_length": 24,
+          "segments": [
+            {
+              "kind": 3,
+              "length": 4,
+              "pointer": "0x201a441c",
+              "bytes": "04001000"
+            },
+            {
+              "kind": 2,
+              "length": 20,
+              "pointer": "0x20187100",
+              "bytes": "03000605d8470300000000003000000000000000"
+            }
+          ],
+          "logical_bytes": "0400100003000605d8470300000000003000000000000000",
+          "critical_depth": 0
+        }
+      }
+    },
+    {
+      "case": "inactive_carrier_returns_original_error",
+      "inputs": {
+        "service": 16,
+        "composite_handle": "0x100040",
+        "lower_channel": 64,
+        "carrier_ready": false,
+        "frame": "03000605d8470300000000003000000000000000",
+        "descriptor": "1322",
+        "compatible_link_mtu": 1024,
+        "peer_address_is_synthetic": true
+      },
+      "registration": {
+        "entry": "0x4d15c",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x0",
+        "calls": [],
+        "transmit_record": null
+      },
+      "queue_initializations": [
+        {
+          "entry": "0x6e540",
+          "terminal_pc": "0x2ff000",
+          "returned": "0x201a4000",
+          "calls": [
+            {
+              "operation": "controlled_allocator",
+              "address": "0x201a4000",
+              "bytes": 20
+            }
+          ],
+          "transmit_record": null
+        },
+        {
+          "entry": "0x6e540",
+          "terminal_pc": "0x2ff000",
+          "returned": "0x201a4100",
+          "calls": [
+            {
+              "operation": "controlled_allocator",
+              "address": "0x201a4100",
+              "bytes": 20
+            }
+          ],
+          "transmit_record": null
+        },
+        {
+          "entry": "0x6e540",
+          "terminal_pc": "0x2ff000",
+          "returned": "0x201a4200",
+          "calls": [
+            {
+              "operation": "controlled_allocator",
+              "address": "0x201a4200",
+              "bytes": 20
+            }
+          ],
+          "transmit_record": null
+        },
+        {
+          "entry": "0x6e540",
+          "terminal_pc": "0x2ff000",
+          "returned": "0x201a4300",
+          "calls": [
+            {
+              "operation": "controlled_allocator",
+              "address": "0x201a4300",
+              "bytes": 20
+            }
+          ],
+          "transmit_record": null
+        }
+      ],
+      "send": {
+        "entry": "0x4d2f0",
+        "terminal_pc": "0x2ff000",
+        "returned": "0x79",
+        "calls": [],
+        "transmit_record": null
+      }
+    }
+  ],
+  "limits": [
+    "Only selected ordinary UTP service16 with twenty-byte frame, valid descriptor1322 and compatible existing connection state is exercised.",
+    "Original application service registration executes in an already-initialized, already-active lower module. Cold initialization and PSM registration are source-verified separately, not replayed here.",
+    "Initialized callback DATA is copied using the pinned image segment descriptor. Existing link fields, synthetic peer address, ACL list and lower channel0x40 are explicit compatible fixtures.",
+    "Original connection lookups, transmit object/header/vector construction, linked queues, priority selection and ACL lookup execute.",
+    "Heap allocation, queue-node release, timestamp and critical entry/exit remain controlled. One diagnostics-only service16 statistics block is skipped with live send inputs preserved.",
+    "Positive fixture stops before L2CAP send0x668c0 with no substitute return, lower acceptance, radio transmission or completion.",
+    "Type4/service16 is separate from ordinary type4/service4 AACP opcodes. Shared PSM0x1001 and the UTP source name do not establish that the chosen peer is the phone.",
+    "The frame payload is an explicit input matching the companion ordinary drain evidence, with original periodic payload provenance pinned. Full scheduling-to-radio continuity is not claimed."
+  ]
+}

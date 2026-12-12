@@ -11,13 +11,16 @@ and policy message `0x10c` also have separate internal namespaces. The reviewed
 firmware paths establish no direct AACP encoding for them. See the
 [firmware-to-Android namespace contract](airpods-pro3-9b47/evidence/audio-service-periodic-20261212/implementation-contract/FINDINGS.md).
 
-The later [correction-notification transport](airpods-pro3-9b47/audio-channel-credit-and-pll-disable.md)
+The later [correction-notification transport](airpods-pro3-9b47/audio-utp-carrier-and-completion.md)
 uses internal kind3/selector5 and maps client0x6d to channel6. Its installed
-adapter translates local header `37 1d 03` into descriptor `03 13 22` and queues
-logical bytes `06 05` plus a copied 16-byte payload. Final wire framing and
-destination remain unresolved. Neither selector5, channel6 nor `0x1d37` is an
-established AACP opcode; no entry is added to the opcode table. The status-independent
-completion-credit callback also establishes no host application ACK command.
+carrier is named **UTP**, with outer type4/logical service16 and cold source
+registration on PSM0x1001. The selected lower L2CAP input begins
+`04 00 10 00 03 00 06 05`, followed by the copied 16-byte payload; descriptor
+`13 22` remains metadata. Logical service `0x10` is distinct from service4
+smart-routing opcode `0x0010`. Neither selector5, channel6 nor `0x1d37` is an
+established service4 opcode, and no table entry is added. Peer identity and
+delivery remain unresolved. Local availability or local error can restore
+credit; the callback establishes no host application ACK command.
 
 ## Outer packet types
 

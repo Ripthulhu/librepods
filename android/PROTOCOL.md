@@ -72,14 +72,17 @@ internal notification namespaces. They are not aliases for AACP ear-detection
 opcode `0x0005`, control opcode `0x0009` or smart-routing opcode `0x0010`.
 See the [implementation contract pinned to `f47e29a`](../docs/airpods-pro3-9b47/evidence/audio-service-periodic-20261212/implementation-contract/FINDINGS.md)
 for the current receive path and its distinction from the older missing-close audit.
-A separate [firmware correction notification](../docs/airpods-pro3-9b47/audio-channel-credit-and-pll-disable.md)
+A separate [firmware correction notification](../docs/airpods-pro3-9b47/audio-utp-carrier-and-completion.md)
 uses internal kind3/selector5 and an installed service that maps client0x6d to
-channel6. Local header `37 1d 03` becomes descriptor `03 13 22`; the lower queue
-owns logical body `06 05` plus a copied 16-byte payload. Final wire framing and
-host destination remain unresolved. Its completion callback restores credit1
-regardless of supplied status; that is not proof of receipt or a host application
-ACK requirement. These findings do not assign an AACP opcode or change Android
-dispatch.
+channel6. Original drain and carrier code produce lower input
+`04 00 10 00 03 00 06 05` plus the sixteen-byte payload: outer type4/logical
+service16, named UTP. Cold source registration selects PSM0x1001; final lower
+headers, host versus inter-bud destination and live receipt remain unresolved.
+Logical service `0x10` is distinct from service4 smart-routing opcode `0x0010`.
+Local availability and local send error can both reach its credit callback,
+which restores credit1 without testing status. That is no receipt measurement
+or host application ACK requirement. These findings add no service4 opcode or
+Android dispatch behavior.
 
 The capability request is `04 00 04 00 01 00 08`. A response starts
 `04 00 04 00 02 00`, followed by a count and fixed-width ID/value entries. IDs

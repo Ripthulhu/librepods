@@ -6,7 +6,13 @@ through **12 December 2026**. It describes the evidence needed to implement and 
 protocols. Probe behavior is separate from LibrePods runtime support: adding this
 documentation does not add a raw-stem feature to the LibrePods application.
 
-Start with the [correction channel, completion credit and PLL-disable follow-up](audio-channel-credit-and-pll-disable.md)
+Start with the [UTP carrier, local completion and graph-stage follow-up](audio-utp-carrier-and-completion.md)
+for the selected type4/service16 correction envelope, actual local capacity/error
+completion producers, and the committed `pwrd` graph stage. Its
+[10-fixture bundle](evidence/audio-utp-carrier-completion-20261212/README.md)
+reaches the lower L2CAP input and the next LRS configuration-removal boundary;
+peer identity, live delivery and complete LP closure remain unresolved.
+The preceding [correction channel, completion credit and PLL-disable follow-up](audio-channel-credit-and-pll-disable.md)
 for the installed channel6 transport queue, status-independent boolean credit
 rearm and the actual PLL behind `audp`. Its
 [10-fixture bundle](evidence/audio-channel-credit-disable-20261212/README.md)
@@ -57,7 +63,8 @@ camera actions, custom stem controls and charging behavior.
 
 | Reference | Contents |
 | --- | --- |
-| [Correction channel, completion credit and PLL disable](audio-channel-credit-and-pll-disable.md) | Three original service/channel controls, three registration/completion-credit controls and four actual PLL-disable/graph controls; carrier destination and next `pmgr` transition remain open |
+| [UTP carrier, local completion and graph stage](audio-utp-carrier-and-completion.md) | Three ordinary drain controls, two type4/service16 carrier controls, two local completion-event controls and three pmgr/graph controls; peer/session selection and LRS configuration removal remain open |
+| [Correction channel, completion credit and PLL disable](audio-channel-credit-and-pll-disable.md) | Three original service/channel controls, three registration/completion-credit controls and four actual PLL-disable/graph controls; its carrier and pmgr boundaries are advanced by the later pass |
 | [LRS reset, PLL preparation and notifications](audio-reset-pll-notifications.md) | Twelve reset controls through `lrs0` to the next `audp` disable, five actual PLL encoding controls and five copied-notification/credit controls stopping at outgoing transport |
 | [LRS service and periodic update](audio-service-and-periodic-update.md) | Six shared-LRS disable controls, nine ordinary PI/history/notification/step controls, and Android closure/MTIC contract corrections; its generic-reset boundary is advanced by the later pass |
 | [Audio teardown and completion ordering](audio-teardown-and-ordering.md) | Seven retained-completion ordering fixtures, eight ST5 context/notification fixtures, and four last-LP graph/vote fixtures; production ordering, policy delivery and exclusive lower-service effects remain bounded |
@@ -109,8 +116,8 @@ must not be silently replaced with the separate stem layouts documented here.
 | A2DP target changes feed a stateful source-clock controller | The traced PI calculation retains its integral across target changes; this is firmware behaviour, not a new stability defect or measured convergence time |
 | Ordinary periodic dispatch preserves distinct correction stages | Nine fixtures connect original PI calculation, history, notification, limits and arm. Raw zero remains zero in history but becomes request one under selected nominal inputs; raw/notification 486 can produce first step 122. The counter hint retains the integral |
 | Ordinary correction reaches the concrete PLL encoder | Five nominal-input fixtures execute actual initialization/readback/preparation and carry the real address/word into original submission; register programming and physical correction are not inferred |
-| Correction notifications use an outgoing branch and per-selector credit | Five upper-queue fixtures establish copied lifetime and gates; three later controls execute the installed adapter into channel6, translate local header `37 1d 03` to descriptor `03 13 22`, and queue a copied body before flush scheduling. Final wire and host delivery remain open |
-| Notification credit follows lower completion without testing its status | Three controls execute registration and the callback chain: supplied status0 and status1 both restore credit1, while an already-set callback remains1. This is eligibility for another attempt, not a host application ACK or immediate retransmission |
+| Correction notifications use UTP over AAP logical service16 | Earlier copied queues and channel6 registration now continue through ordinary drains and type4/service16 framing: `04 00 10 00 03 00 06 05` plus the sixteen-byte payload at the lower L2CAP input. Cold source selects PSM0x1001; peer identity and delivery remain open |
+| Notification credit can follow local capacity or local send error | Two event continuations execute the actual zero-status producer or posted error wrapper through registered callbacks to credit1. Earlier controls establish status-independent rearm. This is eligibility for another attempt, not a host application ACK or receipt measurement |
 | The installed source tracker has downstream total and step limits | Closed PLL/ASRC setup profiles select different native frequency caps; this does not map them to Game Mode or prove closed-loop stability |
 | Tracker lifecycle has state-dependent reset scopes | Ordinary pause/resume retains the PI integral; a start cancelling a pending stop skips initialization. Internal sync pause is not yet mapped to a host Pause action |
 | Cancellation and outer disable have separate failure boundaries | Scheduling words are cleared before cancellation; an error can leave the tracker updating while the outer handler clears its active path. The 11 December fixture omits installed callbacks; the 12 December follow-up checks their continuation separately |
@@ -124,6 +131,7 @@ must not be silently replaced with the separate stem layouts documented here.
 | The LP resource and tracker share the lower LRS object | Later six-fixture service work binds `lrs0+0x28` and tracker `+0x218` to RAM `0x20011008`. A later disable can clear trigger/enable state while the checked tracker remains `updt`; connected cases then stop before generic reset `0x1670f6` |
 | Ordinary LRS reset preserves the checked software fields and advances its resource child | Twelve controls execute reset and selected error prefixes. Connected cases commit `lrs0` to `pwrd`, retain the tracker snapshot and stop before the next audio-port disable; whole-graph completion remains open |
 | The audio-port resource uses the same PLL as periodic correction | Four later controls bind `audp+0x28` to RAM `0x2001126c`, execute its ordinary no-op service slot and generic enabled-byte clearing, retain saved arithmetic/changed state, and advance the graph to `pmgr` before its native operation0x6a |
+| The ordinary pmgr stage commits pwrd without running lower power loops | Three controls execute operation0x6a and the generic resource commit; connected cases commit component `pwrd`, begin `pw1 `, and stop before LRS configuration removal. Four source-installed lower references remain untouched; LP closure and physical power effects remain open |
 | DSP client requests are aggregated before lifecycle notifications | The guarded effective target is the maximum requested rank with an idle floor. Downward `runn` steps to `pwrd`; a client's request change alone does not establish a decoder reset |
 | PLL offsets use an initialized baseline | Repeating the same offset does not accumulate in the translator. The accepted `+1` fraction encodes to a word the shared getter decodes as zero; runtime reachability and audible effects are unproved |
 | Local PLL reset status does not guarantee restoration | Its setter-failure path returns zero and leaves the changed flag unchanged; a host pause/resume route to that callback remains unproved |
@@ -214,14 +222,14 @@ code namespaces or count duplicate service routes as extra physical actions.
   precedes retained completion. When both installed sources are already pending,
   the real scanner drains completion before entering periodic update; the selected local
   experiment does not establish a production race or the reported glitch's cause.
-- The ordinary `pmgr` native operation0x6a at `0x12d304`, after the now-executed
-  LRS reset and actual PLL-backed `audp` disable; whole-graph and LP completion
-  remain open. Ordinary PLL disable clears its enabled byte without restoring
-  saved arithmetic or its prepared/changed flag.
-- The correction-notification channel6 drain after flush scheduling, its carrier
-  destination, final framing and host receipt, plus production provider/flag setup.
-  The installed adapter, copied lower message and status-independent credit
-  callback are established; what produces the lower completion is still open.
+- LRS configuration removal at `0x1629a8` and the backend reached through
+  `LRS+0x94`, after the now-committed `pwrd` stage starts `pw1 `; whole-graph
+  and LP completion remain open. Ordinary PLL disable preserves saved
+  arithmetic and its prepared/changed flag, and pmgr0x6a bypasses its power loops.
+- Normal UTP service16 peer selection, session lifecycle and provider activation.
+  The selected channel6 frame and type4/service16 lower input are established,
+  but host versus inter-bud destination and host receipt remain open. Local
+  capacity/error completion sources establish no peer-delivery metric.
 - Delivery of ST5 policy `0x10c`,
   the actual analytics interface and other observers beyond the checked contexts;
   ReceiveBuffer configuration/secondary notifications, E2 and later property effects;

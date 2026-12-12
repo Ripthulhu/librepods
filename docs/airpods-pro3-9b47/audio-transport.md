@@ -22,14 +22,15 @@ contains pinned inputs, bounded code, sanitized transfer receipts and offline
 verifiers. Original binaries, full telemetry payloads and private captures are
 not published.
 
-The later [source-clock correction notification follow-up](audio-channel-credit-and-pll-disable.md)
-traces a separate selector5/16-byte message through its copied queue and credit
-gate, then executes `0xddb18` and its installed adapter into an internal channel6
-queue. Local header `37 1d 03` becomes descriptor `03 13 22`; logical body
-`06 05` plus the copied payload is still not a final wire packet. A separate
-registered completion callback restores credit regardless of the supplied
-status. Final framing, destination and host delivery remain open. This is not
-an additional captured MTIC audio-quality asset or an AACP opcode assignment.
+The later [source-clock correction carrier follow-up](audio-utp-carrier-and-completion.md)
+traces a separate selector5/16-byte message through copied queues and the normal
+channel6 drain into **UTP over AAP logical service16**. Original serialization
+produces `04 00 10 00 03 00 06 05` plus the payload at the lower L2CAP input;
+descriptor `13 22` remains metadata. Cold registration source selects PSM0x1001,
+but peer identity, final lower headers and host delivery remain unresolved.
+Local queue availability or a local send error can reach the installed
+status-independent credit callback, so credit is not a delivery measurement.
+This route is separate from the captured MTIC assets and service4 opcode table.
 
 The subsequent [enablement follow-up](audio-enablement.md) resolves the remote
 SDP input and ordinary stream-teardown trigger, distinguishes solicitation from

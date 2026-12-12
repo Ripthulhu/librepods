@@ -20,12 +20,14 @@ does not establish that the shared fields came from the `dwn0` histogram path.
 The **12 December 2026** [Android implementation audit](evidence/audio-service-periodic-20261212/implementation-contract/FINDINGS.md)
 pins the current source to `f47e29a`: bounded MTIC capture/export is implemented,
 while the existing audio parser still lacks that collection-provenance gate.
-The later [correction-notification evidence](audio-channel-credit-and-pll-disable.md)
+The later [correction-notification evidence](audio-utp-carrier-and-completion.md)
 follows a separate 16-byte notification through ready-state, connection/enable
-and per-selector-credit gates into an internal channel6 queue. Its installed
-completion callback restores credit1 regardless of the supplied status. These
-local conditions do not establish an MTIC collection command, final host
-transport, successful delivery or a new audio-quality capture.
+and per-selector-credit gates through internal channel6 into UTP over AAP
+service16. The selected lower input has header `04 00 10 00 03 00 06 05`, and
+cold registration source selects PSM0x1001. Its local capacity/error completion
+routes restore credit1 regardless of status. Peer/session selection and normal
+provider activation remain unresolved, so this is not yet a host subscription
+recipe, an MTIC collection command or successful audio-quality delivery.
 
 ## 1. What must happen before the phone can use a report
 
