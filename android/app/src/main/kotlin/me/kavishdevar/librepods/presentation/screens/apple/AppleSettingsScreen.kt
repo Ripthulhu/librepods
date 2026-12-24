@@ -53,6 +53,7 @@ import me.kavishdevar.librepods.audio.NativeHeadTrackingState
 import me.kavishdevar.librepods.audio.nativeSpatialVersion
 import me.kavishdevar.librepods.core.devices.AppleDevice
 import me.kavishdevar.librepods.core.devices.AirPodsModel
+import me.kavishdevar.librepods.core.devices.supportsSavedDiagnostics
 import me.kavishdevar.librepods.core.devices.ConnectionState
 import me.kavishdevar.librepods.core.devices.effectiveControl
 import me.kavishdevar.librepods.core.devices.listeningMode
@@ -76,6 +77,7 @@ import me.kavishdevar.librepods.presentation.components.apple.CallControlSetting
 import me.kavishdevar.librepods.presentation.components.apple.connectionSettingsSection
 import me.kavishdevar.librepods.presentation.components.apple.conversationPlaybackSection
 import me.kavishdevar.librepods.presentation.components.apple.HearingHealthSettings
+import me.kavishdevar.librepods.presentation.components.apple.supportsEarTipFit
 import me.kavishdevar.librepods.presentation.components.apple.NoiseControlSettings
 import me.kavishdevar.librepods.presentation.components.apple.PressAndHoldSettings
 import me.kavishdevar.librepods.presentation.components.primitives.StyledButton
@@ -123,6 +125,7 @@ fun AppleSettingsRoute(
     navigateToSpatialCalibration: () -> Unit = {},
     navigateToStemControls: () -> Unit = {},
     navigateToSeal: (() -> Unit)? = null,
+    navigateToDiagnostics: (() -> Unit)? = null,
 ) {
     val uiState by viewModel.settingsUiState.collectAsState()
     val gameModeController = viewModel.gameModeController
@@ -157,7 +160,8 @@ fun AppleSettingsRoute(
         navigateToRename = navigateToRename,
         navigateToHearingProtection = navigateToHearingProtection,
         navigateToHearingAid = navigateToHearingAid,
-        navigateToSeal = navigateToSeal.takeIf { uiState.metadata.model == AirPodsModel.AIRPODS_PRO_3 },
+        navigateToSeal = navigateToSeal.takeIf { supportsEarTipFit(uiState.metadata.model) },
+        navigateToDiagnostics = navigateToDiagnostics,
         navigateToLeftLongPress = navigateToLeftLongPress,
         navigateToRightLongPress = navigateToRightLongPress,
         navigateToEqualizer = navigateToEqualizer,
@@ -242,6 +246,7 @@ fun AppleSettingsScreen(
     navigateToBatteryHealth: (() -> Unit)? = null,
     navigateToStemControls: (() -> Unit)? = null,
     navigateToSeal: (() -> Unit)? = null,
+    navigateToDiagnostics: (() -> Unit)? = null,
 ) {
     val state = uiState.state
     val settings = uiState.settings
@@ -449,7 +454,9 @@ fun AppleSettingsScreen(
             val hasHearingAidCapability = baseCapabilities.contains(BaseCapability.HEARING_AID)
             val hasPPECapability = baseCapabilities.contains(BaseCapability.PPE)
 
-            if (hasHearingAidCapability || hasPPECapability) {
+            val diagnostics = navigateToDiagnostics.takeIf { metadata.supportsSavedDiagnostics }
+            val hasChecks = navigateToSeal != null || diagnostics != null
+            if (hasChecks || hasHearingAidCapability || hasPPECapability) {
                 item(key = "spacer_hearing_health") {
                     Spacer(modifier = Modifier.height(16.dp))
                 }
@@ -459,7 +466,9 @@ fun AppleSettingsScreen(
                         hasHearingAidCapability = hasHearingAidCapability,
                         navigateToHearingProtection = navigateToHearingProtection,
                         navigateToHearingAid = navigateToHearingAid,
-                        navigateToSeal = navigateToSeal
+                        navigateToSeal = navigateToSeal,
+                        navigateToDiagnostics = diagnostics,
+                        hasSpeakerCheck = metadata.model == AirPodsModel.AIRPODS_PRO_3
                     )
                 }
             }

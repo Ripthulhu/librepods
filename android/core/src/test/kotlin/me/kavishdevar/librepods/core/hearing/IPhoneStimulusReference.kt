@@ -9,7 +9,8 @@ import kotlin.math.sin
 /**
  * Numerical reference for the iOS 27.0.1 (24A446) source node, before EQ or route gain.
  * The level is synthetic digital peak dBFS. This model has no acoustic calibration.
- * The selected channel models the intended ear in the offline stereo fixture.
+ * The 24A446 mixer sends the mono signal to the one selected output at unity
+ * (0x280a40d18). Require an explicit ear because an empty list selects both.
  */
 internal class IPhoneStimulusReference(
     sampleRateHz: Int,

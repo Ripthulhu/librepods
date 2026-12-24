@@ -40,6 +40,7 @@ import java.time.Duration
 @LooperMode(LooperMode.Mode.PAUSED)
 class NearbyScanLifecycleTest {
     private val service = Robolectric.buildService(LibrePodsService::class.java).get()
+    private val adapter = mock(BluetoothAdapter::class.java)
     private val scanner = mock(BluetoothLeScanner::class.java)
     private val settings = MutableStateFlow(AppSettingsEntity())
     private val callbacks = mutableListOf<ScanCallback>()
@@ -51,7 +52,6 @@ class NearbyScanLifecycleTest {
         shadowOf(RuntimeEnvironment.getApplication()).grantPermissions(
             Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN)
         val manager = mock(BluetoothManager::class.java)
-        val adapter = mock(BluetoothAdapter::class.java)
         `when`(manager.adapter).thenReturn(adapter)
         `when`(adapter.isEnabled).thenReturn(true)
         `when`(adapter.bluetoothLeScanner).thenReturn(scanner)
@@ -158,6 +158,7 @@ class NearbyScanLifecycleTest {
             start()
         }
         assertEquals(5, callbacks.size)
+        assertEquals(NearbyScanStatus.ACTIVE, service.nearbyScanStatus.value)
         verify(scanner, times(4)).stopScan(any(ScanCallback::class.java))
         looper.idleFor(Duration.ofSeconds(30).plusMillis(1))
         assertEquals(6, callbacks.size)
@@ -169,11 +170,34 @@ class NearbyScanLifecycleTest {
         start()
         callbacks.single().onScanFailed(ScanCallback.SCAN_FAILED_APPLICATION_REGISTRATION_FAILED)
         looper.idle()
+        assertEquals(NearbyScanStatus.RETRYING, service.nearbyScanStatus.value)
         start()
+        assertEquals(NearbyScanStatus.ACTIVE, service.nearbyScanStatus.value)
         assertEquals(2, callbacks.size)
         looper.idleFor(Duration.ofSeconds(31))
         assertEquals(2, callbacks.size)
         verify(scanner).stopScan(any(ScanCallback::class.java))
+    }
+
+    @Test fun finderFollowsRegistrationAcrossMicrophoneUseBluetoothChangesAndPermanentFailure() {
+        val status = service.nearbyScanStatus
+        assertEquals(NearbyScanStatus.UNAVAILABLE, status.value)
+        start()
+        assertEquals(NearbyScanStatus.ACTIVE, status.value)
+        service.setExperimentalAudioBlocked(true)
+        assertEquals(NearbyScanStatus.MICROPHONE, status.value)
+        service.setExperimentalAudioBlocked(false)
+        assertEquals(NearbyScanStatus.ACTIVE, status.value)
+        `when`(adapter.isEnabled).thenReturn(false)
+        bleScan().stopActive()
+        start()
+        assertEquals(NearbyScanStatus.BLUETOOTH_OFF, status.value)
+        `when`(adapter.isEnabled).thenReturn(true)
+        start()
+        assertEquals(NearbyScanStatus.ACTIVE, status.value)
+        callbacks.last().onScanFailed(ScanCallback.SCAN_FAILED_FEATURE_UNSUPPORTED)
+        looper.idle()
+        assertEquals(NearbyScanStatus.UNAVAILABLE, status.value)
     }
 
     @Test fun stoppingTheScannerCancelsItsPendingFailureRetry() {

@@ -44,6 +44,7 @@ import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -87,6 +88,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
@@ -107,10 +109,8 @@ import me.kavishdevar.librepods.data.app.resolve
 import me.kavishdevar.librepods.presentation.components.apple.NoiseControlSettings
 import me.kavishdevar.librepods.presentation.icons.LocalIcons
 import me.kavishdevar.librepods.presentation.utils.chargingStateLabel
-import java.util.concurrent.TimeUnit
 
-private val islandBatteryLabelLineHeight = 16.sp
-private val islandBatteryAgeLineHeight = 14.sp
+private val islandBatteryLabelLineHeight = 20.sp
 private val islandBatteryPercentageLineHeight = 24.sp
 
 internal fun islandInitialSize(settings: IslandSettings, state: IslandState, motionEnabled: Boolean,
@@ -184,6 +184,7 @@ fun IslandContent(
     batteries: Set<Battery> = emptySet(),
     batteryOwner: String? = null,
     batteryNow: Long = System.currentTimeMillis(),
+    batteryConnected: Boolean = false,
     paired: Boolean = false,
     nearby: Boolean = false,
     cameraPaddingPx: Int = 0,
@@ -201,11 +202,11 @@ fun IslandContent(
 ) {
     val density = LocalDensity.current
     val haptics = LocalHapticFeedback.current
-    val cells = islandBatteryCells(model, batteries, batteryNow)
-    val compactCell = cells.filter { it.component != BatteryComponent.CASE }.filter { it.live && it.level != null }
-        .minByOrNull { it.level!! } ?: cells.firstOrNull { it.component != BatteryComponent.CASE && it.level != null }
-    val displayBatteryLevel = if (paired) compactCell?.level else batteryLevel
-    val batteryLive = !paired || compactCell?.live == true
+    val cells = islandBatteryCells(model, batteries, batteryNow, batteryConnected)
+    val buds = cells.filter { it.component != BatteryComponent.CASE }
+    val compactCell = if (paired) buds.minByOrNull { it.displayLevel ?: Int.MAX_VALUE } else
+        IslandBatteryCell(BatteryComponent.HEADSET, batteryLevel.takeIf { it in 0..100 }, true, false, null)
+    val displayBatteryLevel = compactCell?.displayLevel
     val spec = AirPodsSpecs.getSpec(model)
     val showControls = islandSettings.showListeningModeControl &&
         (!paired || BaseCapability.LISTENING_MODE in spec.baseCapabilities)
@@ -216,14 +217,18 @@ fun IslandContent(
     val headerMinimum = with(density) { maxOf(64.dp.toPx(), titleLineHeight.toPx() +
         if (islandSettings.fontSize > 15) captionLineHeight.toPx() else 0f).toDp() }
     val separateBatteries = paired && islandSettings.expandedBatteryStyle != IslandBatteryStyle.NONE
+    // Reserve room for "100%" at the chosen font scale, even while the charge changes.
+    val stackValues = islandSettings.expandedBatteryStyle == IslandBatteryStyle.CIRCLE_TEXT && with(density) {
+        (islandSettings.expandedWidth.toDp() - 32.dp) / cells.size < 34.dp + 17.sp.toDp() * 2.7f
+    }
+    val batteryValueHeight = with(density) {
+        if (stackValues) 32.dp + islandBatteryPercentageLineHeight.toDp()
+        else maxOf(28.dp, islandBatteryPercentageLineHeight.toDp())
+    }
+    val batteryRowHeight = with(density) { batteryValueHeight + 4.dp + islandBatteryLabelLineHeight.toDp() }
     // The endpoint fits the largest supported payload, independent of reading freshness or connection status.
     val minimumExpandedHeight = with(density) {
-        val batteryStyle = islandSettings.expandedBatteryStyle
-        val ringHeight = if (batteryStyle == IslandBatteryStyle.CIRCLE || batteryStyle == IslandBatteryStyle.CIRCLE_TEXT) 28.dp.toPx() else 0f
-        val percentageHeight = if (batteryStyle == IslandBatteryStyle.TEXT || batteryStyle == IslandBatteryStyle.CIRCLE_TEXT)
-            islandBatteryPercentageLineHeight.toPx() else 0f
-        val batteriesHeight = if (separateBatteries) maxOf(ringHeight, percentageHeight) + 4.dp.toPx() +
-            islandBatteryLabelLineHeight.toPx() + 6.dp.toPx() + islandBatteryAgeLineHeight.toPx() else 0f
+        val batteriesHeight = if (separateBatteries) batteryRowHeight.toPx() else 0f
         val controlsHeight = if (showControls) 64.dp.toPx() else 0f
         val gaps = (if (separateBatteries) 12.dp.toPx() else 0f) +
             if (showControls) 12.dp.toPx() else 0f
@@ -585,20 +590,24 @@ fun IslandContent(
                             val batteryBounds = if (!expandedContent) Modifier.size(compactBatterySize).testTag("island-compact-battery")
                                 else Modifier.heightIn(max = 64.dp).fillMaxHeight(0.8f).aspectRatio(1f)
                             if (!paired || !expandedContent) BoxWithConstraints(
-                                modifier = if (showRing || showText) batteryBounds.islandBatterySemantics(
-                                    compactCell?.takeIf { paired } ?: IslandBatteryCell(BatteryComponent.HEADSET,
-                                        displayBatteryLevel?.takeIf { it in 0..100 }, batteryLive, charging = false, ageSeconds = null)
-                                ) else batteryBounds,
+                                modifier = when {
+                                    !showRing && !showText -> batteryBounds
+                                    compactCell != null && displayBatteryLevel != null -> batteryBounds.islandBatterySemantics(compactCell)
+                                    else -> {
+                                        val missing = islandMissingBatteryText(buds)
+                                        batteryBounds.clearAndSetSemantics { contentDescription = "$name, $missing" }
+                                    }
+                                },
                                 contentAlignment = Alignment.Center
                             ) {
                                 val isDarkTheme = backgroundColor.luminance() < 0.5f
                                 val batteryColor =
-                                    if (!batteryLive || displayBatteryLevel == null) textColor.copy(alpha = 0.5f)
+                                    if (displayBatteryLevel == null) textColor
                                     else if (displayBatteryLevel > 25) if (isDarkTheme) Color(0xFF2ED158) else Color(0xFF35C759)
                                     else if (isDarkTheme) Color(0xFFFC4244) else Color(0xFFfe373C)
 
                                 this@Row.AnimatedVisibility(
-                                    visible = showRing,
+                                    visible = showRing && displayBatteryLevel != null,
                                     enter = fadeIn(animationSpec = tween(180, delayMillis = 80)),
                                     exit = fadeOut(animationSpec = tween(100)),
                                 ) {
@@ -630,7 +639,7 @@ fun IslandContent(
                                     }
                                 }
                                 this@Row.AnimatedVisibility(
-                                    visible = showText,
+                                    visible = showText || showRing && displayBatteryLevel == null,
                                     enter = fadeIn(animationSpec = tween(180, delayMillis = 80)),
                                     exit = fadeOut(animationSpec = tween(100)),
                                 ) {
@@ -671,30 +680,17 @@ fun IslandContent(
                             }
                         }
 
-                        if (paired && expandedContent && islandSettings.expandedBatteryStyle != IslandBatteryStyle.NONE) {
-                            val commonAge = islandCommonAge(cells)
-                            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                                    cells.forEach { cell ->
-                                        IslandBatteryIndicator(cell, islandSettings.expandedBatteryStyle, textColor,
-                                            owner = batteryOwner,
-                                            motionEnabled = motionEnabled, frozen = islandState == IslandState.CLOSE,
-                                            modifier = Modifier.weight(1f).testTag("island-battery-${cell.component.name.lowercase()}"))
-                                    }
-                                }
-                                // One age line keeps the header and artwork still when readings become cached.
-                                Box(Modifier.fillMaxWidth().clearAndSetSemantics { }) {
-                                    Text(commonAge?.let { stringResource(R.string.island_battery_last_seen, islandAgeText(it)) } ?: "",
-                                        modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center,
-                                        color = textColor.copy(alpha = 0.6f), fontSize = 11.sp, lineHeight = islandBatteryAgeLineHeight, maxLines = 1)
-                                    if (commonAge == null) Row(Modifier.fillMaxWidth()) {
-                                        cells.forEach { cell ->
-                                            val age = cell.ageSeconds?.takeIf { !cell.live && cell.level != null }
-                                            Text(age?.let { islandAgeText(islandAgeBucket(it)) } ?: "",
-                                                modifier = Modifier.weight(1f), textAlign = TextAlign.Center,
-                                                color = textColor.copy(alpha = 0.5f), fontSize = 11.sp, lineHeight = islandBatteryAgeLineHeight, maxLines = 1)
-                                        }
-                                    }
+                        if (separateBatteries && expandedContent) {
+                            Row(Modifier.fillMaxWidth().height(batteryRowHeight).testTag("island-batteries"),
+                                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
+                                if (cells.none { it.displayLevel != null }) {
+                                    Text(islandMissingBatteryText(cells), textAlign = TextAlign.Center,
+                                        color = textColor.copy(alpha = 0.78f), fontSize = 14.sp, lineHeight = 20.sp, maxLines = 2)
+                                } else cells.forEach { cell ->
+                                    IslandBatteryIndicator(cell, islandSettings.expandedBatteryStyle, textColor,
+                                        owner = batteryOwner, valueHeight = batteryValueHeight, stacked = stackValues,
+                                        motionEnabled = motionEnabled, frozen = islandState == IslandState.CLOSE,
+                                        modifier = Modifier.weight(1f).testTag("island-battery-${cell.component.name.lowercase()}"))
                                 }
                             }
                         }
@@ -779,12 +775,8 @@ private fun IslandConnectButton(name: String, state: IslandConnectState, textCol
 }
 
 @Composable
-private fun islandAgeText(age: Pair<Long, TimeUnit>): String = when (age.second) {
-    TimeUnit.MINUTES -> stringResource(R.string.island_battery_age_minutes, age.first)
-    TimeUnit.HOURS -> stringResource(R.string.island_battery_age_hours, age.first)
-    TimeUnit.DAYS -> stringResource(R.string.island_battery_age_days, age.first)
-    else -> stringResource(R.string.island_battery_age_recent)
-}
+private fun islandMissingBatteryText(cells: List<IslandBatteryCell>): String =
+    stringResource(if (cells.any { it.level != null }) R.string.island_battery_cached else R.string.island_battery_missing)
 
 @Composable
 internal fun rememberIslandBatteryGauge(component: BatteryComponent, level: Int?, motionEnabled: Boolean,
@@ -820,47 +812,48 @@ private fun islandBatteryLabel(component: BatteryComponent): String =
     })
 @Composable
 private fun Modifier.islandBatterySemantics(cell: IslandBatteryCell, label: String = islandBatteryLabel(cell.component)): Modifier {
-    val age = if (!cell.live && cell.ageSeconds != null)
-        islandAgeText(islandAgeBucket(cell.ageSeconds)) else null
-    val freshness = stringResource(when {
-        cell.level == null -> R.string.island_battery_unavailable
-        cell.live -> R.string.island_battery_current
-        else -> R.string.island_battery_cached
-    })
-    val percentage = cell.level?.let { "$it%" } ?: "\u2014"
+    val level = cell.displayLevel
     val chargingLabel = cell.chargingStatus?.chargingStateLabel() ?: R.string.island_battery_charging
-    val description = "$label, $percentage, $freshness" + (age?.let { ", ${stringResource(R.string.island_battery_last_seen, it)}" } ?: "") +
-        if (cell.charging) ", ${stringResource(chargingLabel)}" else ""
+    val description = if (level == null) "$label, ${islandMissingBatteryText(listOf(cell))}"
+        else "$label, $level%, ${stringResource(R.string.island_battery_current)}" +
+            if (cell.charging) ", ${stringResource(chargingLabel)}" else ""
     return clearAndSetSemantics { contentDescription = description }
 }
 
 @Composable
 private fun IslandBatteryIndicator(cell: IslandBatteryCell, style: IslandBatteryStyle, textColor: Color,
-    owner: String?, motionEnabled: Boolean, frozen: Boolean, modifier: Modifier) {
+    owner: String?, valueHeight: Dp, stacked: Boolean, motionEnabled: Boolean, frozen: Boolean, modifier: Modifier) {
+    val level = cell.displayLevel
     val gaugeLevel = if (style == IslandBatteryStyle.CIRCLE || style == IslandBatteryStyle.CIRCLE_TEXT)
-        rememberIslandBatteryGauge(cell.component, cell.level, motionEnabled, frozen, owner) else cell.level?.toFloat() ?: 0f
+        rememberIslandBatteryGauge(cell.component, level, motionEnabled, frozen, owner) else 0f
     val label = islandBatteryLabel(cell.component)
-    val percentage = cell.level?.let { "$it%" } ?: "\u2014"
-    val color = if (!cell.live || cell.level == null) textColor.copy(alpha = 0.5f)
-        else if (cell.level <= 25) Color(0xFFFF453A) else Color(0xFF00D352)
     Column(modifier.islandBatterySemantics(cell, label), horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            if (style == IslandBatteryStyle.CIRCLE || style == IslandBatteryStyle.CIRCLE_TEXT) {
+        val value: @Composable () -> Unit = {
+            if (level != null && (style == IslandBatteryStyle.CIRCLE || style == IslandBatteryStyle.CIRCLE_TEXT)) {
+                val color = if (level <= 25) Color(0xFFFF453A) else Color(0xFF00D352)
                 Box(Modifier.size(28.dp), contentAlignment = Alignment.Center) {
                     Canvas(Modifier.fillMaxSize().padding(2.dp)) {
                         val stroke = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round)
                         drawArc(color.copy(alpha = 0.2f), 0f, 360f, false, style = stroke)
-                        if (cell.level != null) drawArc(color, -90f, 3.6f * gaugeLevel, false, style = stroke)
+                        drawArc(color, -90f, 3.6f * gaugeLevel, false, style = stroke)
                     }
                     if (cell.charging) Icon(LocalIcons.current.Bolt, null, tint = color, modifier = Modifier.size(16.dp))
                 }
             }
-            if (style == IslandBatteryStyle.TEXT || style == IslandBatteryStyle.CIRCLE_TEXT)
-                Text(percentage, color = if (cell.live) textColor else color, fontSize = 17.sp,
-                    lineHeight = islandBatteryPercentageLineHeight, maxLines = 1)
+            if (level == null || style == IslandBatteryStyle.TEXT || style == IslandBatteryStyle.CIRCLE_TEXT)
+                Text(level?.let { "$it%" } ?: "\u2014", color = textColor, fontWeight = FontWeight.Medium,
+                    autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = 17.sp, stepSize = 0.5.sp),
+                    lineHeight = 1.25.em, maxLines = 1)
         }
-        Text(label, color = textColor.copy(alpha = 0.65f), fontSize = 12.sp,
+        if (stacked) {
+            Column(Modifier.height(valueHeight), horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)) { value() }
+        } else {
+            Row(Modifier.height(valueHeight), verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)) { value() }
+        }
+        Text(label, color = textColor.copy(alpha = 0.76f), fontSize = 13.sp,
             lineHeight = islandBatteryLabelLineHeight, maxLines = 1)
     }
 }

@@ -267,9 +267,19 @@ class NativeHeadTrackingControllerTest {
         }
     }
 
+    private suspend fun Target.awaitSpatialPublication() {
+        // The fake records acceptance before the reply reaches the controller. Availability alone
+        // describes the route and can be true while the selected setting is still unknown.
+        waitUntil {
+            val accepted = synchronized(atmosphere) { atmosphere.getLong("accepted_generation") > 0 }
+            val snapshot = controller.state.value
+            accepted && snapshot.spatialAvailable && snapshot.spatialEnabled != null
+        }
+    }
+
     @Test fun knownAtmosMasterIsVisibleWhilePausedWithoutClaimingRenderedAudio() = runBlocking {
         Target(nativeAtmos = true, atmosSupported = true, spatialInitiallyOn = false).use { f ->
-            waitUntil { f.controller.state.value.spatialAvailable && f.atmosphere.getLong("accepted_generation") > 0 }
+            f.awaitSpatialPublication()
             assertTrue(f.controller.state.value.spatialSupported)
             assertEquals(false, f.controller.state.value.spatialEnabled)
             assertFalse(f.controller.state.value.actualAudio)
@@ -293,7 +303,7 @@ class NativeHeadTrackingControllerTest {
 
     @Test fun unownedOptionalBackendCanAdoptObservedOffWithoutInventingAnOn() = runBlocking {
         Target(nativeAtmos = true, atmosSupported = true, spatialInitiallyOn = false, atmosKnown = false).use { f ->
-            waitUntil { f.atmosphere.getLong("accepted_generation") > 0 && f.controller.state.value.spatialAvailable }
+            f.awaitSpatialPublication()
             assertTrue(f.controller.state.value.spatialSupported)
             assertEquals(false, f.controller.state.value.spatialEnabled)
             assertFalse(f.atmosphere.getBoolean("desired_spatial")); assertFalse(f.atmosphere.getBoolean("desired_tracking"))

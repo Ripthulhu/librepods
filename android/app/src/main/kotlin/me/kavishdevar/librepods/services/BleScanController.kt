@@ -13,6 +13,8 @@ import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
 import android.util.Log
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import me.kavishdevar.librepods.bluetooth.hasNearbyDevicesPermissions
 import me.kavishdevar.librepods.bluetooth.nearbyScanSettings
 
@@ -20,8 +22,10 @@ private const val TAG = "LibrePodsService"
 private const val NEARBY_SCAN_TAG = "NearbyScan"
 private const val FAST_DISCOVERY_MS = 10_000L
 
+internal enum class NearbyScanStatus { UNAVAILABLE, BLUETOOTH_OFF, MICROPHONE, RETRYING, ACTIVE }
+
 /**
- * Monitors Apple advertisements with one scan. The default balanced mode gets a brief discovery
+ * Monitors Apple manufacturer data and Pro 3 case service data with one scan. Balanced mode gets a brief discovery
  * window on wake or disconnect. A local AirPods audio connection only needs low-power monitoring.
  */
 @SuppressLint("MissingPermission")
@@ -37,6 +41,9 @@ internal class BleScanController(
     private val onResult: (ScanResult) -> Unit,
 ) {
     private var scanGeneration = 0L
+    // A requested scan can be paused or waiting for Android to accept a new registration.
+    private val scanStatus = MutableStateFlow(NearbyScanStatus.UNAVAILABLE)
+    val status = scanStatus.asStateFlow()
     /** Whether the service wants a scan; it survives temporary blocks and failures. */
     var requested = false
         private set
@@ -78,6 +85,7 @@ internal class BleScanController(
     }
 
     private fun scheduleRetry(delayMs: Long) {
+        if (activeCallback == null) scanStatus.value = NearbyScanStatus.RETRYING
         retry?.let(handler::removeCallbacks)
         retry = Runnable {
             retry = null
@@ -93,7 +101,8 @@ internal class BleScanController(
         if (destroying()) return
         if (!requested) beginFastDiscovery()
         requested = true
-        if (captureBlocked() || !ready) return
+        if (captureBlocked()) return stopActive(NearbyScanStatus.MICROPHONE)
+        if (!ready) return
         if (!hasNearbyDevicesPermissions(context)) { stopActive(); onPermissionLost(); return }
         val now = SystemClock.elapsedRealtime()
         while (scanStarts.firstOrNull()?.let { now - it >= 30_000 } == true) scanStarts.removeFirst()
@@ -119,22 +128,27 @@ internal class BleScanController(
             return
         }
         val scanner = try {
-            val adapter = context.getSystemService(BluetoothManager::class.java).adapter ?: return
-            if (!adapter.isEnabled) return
-            adapter.bluetoothLeScanner ?: return
+            val adapter = context.getSystemService(BluetoothManager::class.java).adapter ?: return stopActive()
+            if (!adapter.isEnabled) return stopActive(NearbyScanStatus.BLUETOOTH_OFF)
+            adapter.bluetoothLeScanner ?: return stopActive()
         } catch (_: SecurityException) { stopActive(); onPermissionLost(); return }
         stopActive()
         val generation = ++scanGeneration
-        val filter = ScanFilter.Builder().setManufacturerData(0x004c, byteArrayOf()).build()
+        val apple = ScanFilter.Builder().setManufacturerData(0x004c, byteArrayOf()).build()
         val callback = object : ScanCallback() {
+            private fun deliver(result: ScanResult) {
+                // The preceding lid report may have rearmed a timer. Evaluate demand only
+                // inside handleScanResult, in observation order on the service dispatcher.
+                if (!destroying() && generation == scanGeneration) try { onResult(result) }
+                catch (_: SecurityException) { stopActive(); onPermissionLost() }
+            }
             override fun onScanResult(callbackType: Int, result: ScanResult) {
-                handler.post {
-                    if (!destroying() && generation == scanGeneration) try { onResult(result) }
-                    catch (_: SecurityException) { stopActive(); onPermissionLost() }
-                }
+                if (Looper.myLooper() == handler.looper) deliver(result) else handler.post { deliver(result) }
             }
             override fun onBatchScanResults(results: MutableList<ScanResult>) {
-                results.sortedBy { it.timestampNanos }.forEach { onScanResult(ScanSettings.CALLBACK_TYPE_ALL_MATCHES, it) }
+                val batch = results.sortedBy { it.timestampNanos }
+                if (Looper.myLooper() == handler.looper) batch.forEach(::deliver)
+                else handler.post { batch.forEach(::deliver) }
             }
             override fun onScanFailed(errorCode: Int) {
                 handler.post {
@@ -150,7 +164,9 @@ internal class BleScanController(
         activeMode = mode
         scanStarts.addLast(now)
         try {
-            scanner.startScan(listOf(filter), nearbyScanSettings(mode), callback)
+            // Separate filters are alternatives. Setup cases have no manufacturer-data field.
+            scanner.startScan(listOf(apple, Pro3SetupAdvertisement.filter()), nearbyScanSettings(mode), callback)
+            scanStatus.value = NearbyScanStatus.ACTIVE
             if (fast) handler.postDelayed(endFastDiscovery, fastUntil - now)
             if (Log.isLoggable(NEARBY_SCAN_TAG, Log.DEBUG)) Log.d(NEARBY_SCAN_TAG, "BLE lid monitoring started: mode=$mode, reportDelay=0")
         } catch (_: SecurityException) {
@@ -163,7 +179,8 @@ internal class BleScanController(
         }
     }
 
-    fun stopActive() {
+    fun stopActive(reason: NearbyScanStatus = NearbyScanStatus.UNAVAILABLE) {
+        scanStatus.value = reason
         retry?.let(handler::removeCallbacks)
         retry = null
         handler.removeCallbacks(endFastDiscovery)

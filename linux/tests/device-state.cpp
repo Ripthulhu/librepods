@@ -10,12 +10,9 @@ int main()
     QTemporaryDir tmp;
     if (!tmp.isValid()) qFatal("Missing test settings directory");
     QSettings settings(tmp.filePath("devices.ini"), QSettings::IniFormat);
-    if (!info.reconnectTarget().isEmpty()) qFatal("New installation has no reconnect target");
-    const auto address = QStringLiteral("AA:BB:CC:DD:EE:FF");
-    info.setBluetoothAddress(address);
-    if (!info.reconnectTarget().isEmpty()) qFatal("Unconfirmed connection armed a handoff");
-    info.confirmPair(settings);
     info.setBluetoothAddress("00:11:22:33:44:55");
+    info.setDeviceName("My AirPods");
+    info.saveToSettings(settings);
     const auto prop = info.metaObject()->property(info.metaObject()->indexOfProperty("hearingAidEnabled"));
     if (!prop.isValid() || prop.isWritable() || info.hearingAidReported()) qFatal("Hearing Aid must be read-only and initially unknown");
     if (AirPodsPackets::HearingAid::parseState(AirPodsPackets::HearingAid::HEADER + char(1)).has_value() ||
@@ -41,12 +38,12 @@ int main()
     info.reset();
     if (info.oneBudANCMode() || info.conversationalAwareness() || info.adaptiveNoiseLevel() != 50)
         qFatal("Listening settings leaked across connections");
-    if (info.hearingAidReported() || !info.bluetoothAddress().isEmpty() || info.reconnectTarget() != address)
-        qFatal("Disconnect must clear live data and preserve only the confirmed target");
+    if (info.hearingAidReported() || !info.bluetoothAddress().isEmpty())
+        qFatal("Disconnect must clear the live route and hearing status");
     DeviceInfo reopened;
     reopened.loadFromSettings(settings);
-    if (reopened.reconnectTarget() != address || !reopened.bluetoothAddress().isEmpty() || reopened.hearingAidReported())
-        qFatal("Saved target must not become an active route or a hearing setting");
+    if (reopened.deviceName() != "My AirPods" || !reopened.bluetoothAddress().isEmpty() || reopened.hearingAidReported())
+        qFatal("Saved name must not restore a live route or hearing status");
     namespace Pairing = AirPodsPackets::MagicPairing;
     auto packet = Pairing::MAGIC_CLOUD_KEYS_HEADER + QByteArray::fromHex("01001000") + QByteArray(16, 0)
         + QByteArray::fromHex("04001000") + QByteArray(16, 0);

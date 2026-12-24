@@ -12,7 +12,9 @@ internal class SealTestVolume(
 ) {
     // Match the verified 12/25 Pixel run. Never round up on an odd-length scale.
     private val target = maximum / 2
-    private var restorePending = false
+    // A lost route ends permission to write, but does not confirm the original level.
+    private enum class Restore { NONE, PENDING, UNCONFIRMED }
+    private var restoreState = Restore.NONE
     private var requestedAt: Long? = null
     private var confirmedAt: Long? = null
     private val setupTimeoutMs = 500L
@@ -23,7 +25,7 @@ internal class SealTestVolume(
 
     enum class State { WAIT, READY, CHANGED, UNAVAILABLE }
 
-    // Called while the player keeps sending silence. Write once and wait for a stable readback.
+    // Keep checking the media route after setup. A pinned track can outlive a volume-route change.
     fun prepare(now: Long): State {
         val index = read()
         val sent = requestedAt
@@ -31,7 +33,7 @@ internal class SealTestVolume(
             if (index == null) return State.UNAVAILABLE
             if (index != original) return State.CHANGED
             if (original == target) return State.READY
-            restorePending = true
+            restoreState = Restore.PENDING
             requestedAt = now
             write(target)
             return State.WAIT
@@ -41,14 +43,9 @@ internal class SealTestVolume(
             return if (now - since >= 200) State.READY else State.WAIT
         }
         if (confirmedAt == null && index == original && now - sent < setupTimeoutMs) return State.WAIT
-        restorePending = false
-        return if (index == null || confirmedAt == null && index == original) State.UNAVAILABLE else State.CHANGED
-    }
-
-    fun unchanged(index: Int? = read()): Boolean {
-        if (index == target) return true
-        restorePending = false
-        return false
+        val unavailable = index == null || confirmedAt == null && index == original
+        restoreState = if (unavailable) Restore.UNCONFIRMED else Restore.NONE
+        return if (unavailable) State.UNAVAILABLE else State.CHANGED
     }
 
     // Stop can beat the first asynchronous volume change. The old level
@@ -67,8 +64,12 @@ internal class SealTestVolume(
 
     /** Called with audio muted and flushed, before the app gives up focus. */
     suspend fun restore(now: Long = requestedAt ?: 0L): Boolean {
-        if (!restorePending) return true
-        restorePending = false
+        if (restoreState != Restore.PENDING) return restoreState == Restore.NONE
+        restoreState = Restore.UNCONFIRMED
+        return restoreOnce(now).also { if (it) restoreState = Restore.NONE }
+    }
+
+    private suspend fun restoreOnce(now: Long): Boolean {
         if (confirmedAt == null) {
             val level = awaitSetup(now) ?: return false
             if (level != target) return true // Preserve an explicit volume change.
@@ -76,7 +77,11 @@ internal class SealTestVolume(
         // Allow already submitted Bluetooth audio to drain before changing the level again.
         repeat(12) {
             delay(25)
-            if (read() != target) return true
+            when (read()) {
+                null -> return false
+                target -> Unit
+                else -> return true // Preserve an explicit volume change.
+            }
         }
         write(original)
         repeat(20) {

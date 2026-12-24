@@ -45,6 +45,7 @@ class AppleRepository(
                 magicKeys = state.magicKeys,
                 controlStates = state.controlStates,
                 batteryHealth = state.batteryHealth,
+                caseSignal = state.caseSignal,
             )
         } catch (e: Exception) {
 //            Log.e(TAG, "Failed to create AppleCache from AppleState for ${macAddress.toRedactedString()}", e)

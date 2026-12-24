@@ -30,4 +30,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: librepods-linux
-          path: linux/build/librepods
+          path: |
+            linux/build/librepods
+            linux/build/librepods-ctl

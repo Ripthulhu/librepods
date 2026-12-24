@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
@@ -166,10 +167,10 @@ private fun AudiogramEntry(
 private fun AudiogramReview(draft: AudiogramDraft, fitted: ByteArray?, example: Boolean) {
     Text(stringResource(if (example) R.string.audiogram_sample_title else R.string.audiogram_review),
         style = MaterialTheme.typography.titleLarge)
-    val current = remember(fitted) {
+    val current = remember(fitted?.toList()) {
         fitted?.takeIf { it.getOrNull(1) == 2.toByte() }?.let(::parseHearingAidSettingsResponse)
     }
-    var compare by remember { mutableStateOf(false) }
+    var compare by remember(current) { mutableStateOf(false) }
     val existing = current?.takeIf { compare }
     val dark = MaterialTheme.colorScheme.surface.luminance() < .4f
     val blue = if (dark) Color(0xff84c3ff) else Color(0xff0055ad)
@@ -195,8 +196,16 @@ private fun AudiogramReview(draft: AudiogramDraft, fitted: ByteArray?, example: 
                         val x = size.width * i / 5f
                         drawLine(grid, Offset(x, 0f), Offset(x, size.height))
                     }
-                    fun curve(ear: AudiogramEar, color: Color, circle: Boolean) {
-                        val points = audiogramHz.map { Offset(x(it), (ear[it] + 10) / 100f * size.height) }
+                    fun curve(ear: AudiogramEar, color: Color, circle: Boolean, fittedValues: FloatArray?) {
+                        fun point(hz: Int, db: Float) = Offset(x(hz), (db + 10) / 100f * size.height)
+                        if (fittedValues != null) {
+                            val dash = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 3.dp.toPx()))
+                            val previous = audiogramHz.mapIndexed { i, hz -> point(hz, fittedValues[i]) }
+                            previous.zipWithNext { a, b ->
+                                drawLine(color.copy(alpha = .65f), a, b, 1.5.dp.toPx(), pathEffect = dash)
+                            }
+                        }
+                        val points = audiogramHz.map { point(it, ear[it]) }
                         val line = 2.dp.toPx()
                         points.zipWithNext { a, b -> drawLine(color, a, b, line) }
                         for (point in points) {
@@ -207,8 +216,8 @@ private fun AudiogramReview(draft: AudiogramDraft, fitted: ByteArray?, example: 
                             }
                         }
                     }
-                    curve(draft.right, red, true)
-                    curve(draft.left, blue, false)
+                    curve(draft.right, red, true, existing?.rightEQ)
+                    curve(draft.left, blue, false, existing?.leftEQ)
                 }
             }
             Row(Modifier.fillMaxWidth().padding(start = 30.dp), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -220,7 +229,11 @@ private fun AudiogramReview(draft: AudiogramDraft, fitted: ByteArray?, example: 
     if (current != null) TextButton(onClick = { compare = !compare }) {
         Text(stringResource(if (compare) R.string.audiogram_hide else R.string.audiogram_compare))
     }
-    if (existing != null) Text(stringResource(R.string.audiogram_original), style = MaterialTheme.typography.bodySmall)
+    if (existing != null) {
+        Text(stringResource(R.string.audiogram_difference_count, draft.left.differences(existing.leftEQ),
+            draft.right.differences(existing.rightEQ)), style = MaterialTheme.typography.titleSmall)
+        Text(stringResource(R.string.audiogram_original), style = MaterialTheme.typography.bodySmall)
+    }
     Row(Modifier.fillMaxWidth()) {
         Text("Hz", Modifier.weight(1f))
         Text(stringResource(R.string.left), Modifier.weight(1f), color = blue)
@@ -230,11 +243,15 @@ private fun AudiogramReview(draft: AudiogramDraft, fitted: ByteArray?, example: 
         HorizontalDivider()
         Row(Modifier.fillMaxWidth()) {
             Text(hz.toString(), Modifier.weight(1f))
-            for (ear in listOf(draft.left, draft.right)) {
-                val previous = if (ear === draft.left) existing?.leftEQ else existing?.rightEQ
+            for ((ear, baseline) in listOf(draft.left to existing?.leftEQ, draft.right to existing?.rightEQ)) {
+                val previous = baseline?.get(index)
                 val value = ear[hz].toString().removeSuffix(".0") + if (ear.estimated(hz)) "*" else ""
-                Text(if (previous == null) value else value + " (" + previous[index].toString().removeSuffix(".0") + ")",
-                    Modifier.weight(1f))
+                Column(Modifier.weight(1f)) {
+                    Text(if (previous == null) value else value + " (" + previous.toString().removeSuffix(".0") + ")")
+                    if (previous != null) thresholdDifference(ear[hz], previous)?.let {
+                        Text(it, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                    }
+                }
             }
         }
     }

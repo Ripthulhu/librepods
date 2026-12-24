@@ -132,6 +132,7 @@ class IslandWindow(
     private val pairingOpenings = mutableMapOf<String, Long>()
     private var model by mutableStateOf(AirPodsModel.UNKNOWN)
     private var batteries by mutableStateOf(emptySet<Battery>())
+    private var batteryConnected by mutableStateOf(false)
     private var nearby by mutableStateOf(false)
     private var batteryNow by mutableStateOf(System.currentTimeMillis())
     private var effectiveSettings by mutableStateOf(appSettings.islandSettings)
@@ -145,7 +146,7 @@ class IslandWindow(
         override fun run() {
             if (!isVisible || ownerAddress == null) return
             refreshConnectionState()
-            batteryNow = System.currentTimeMillis()
+            refreshBattery()
             ageHandler.postDelayed(this, 1000)
         }
     }
@@ -261,12 +262,21 @@ class IslandWindow(
             return
         }
         if (!isVisible || ownerDevice !== device) return
-        this.batteries = device.state.value.battery
+        refreshBattery()
         this.name = device.metadata.value.name
         if (model != AirPodsModel.UNKNOWN) this.model = model
         refreshConnectionState(device.connectionState.value != ConnectionState.CONNECTED)
-        batteryNow = System.currentTimeMillis()
         listeningControlsEnabled = canControlListening(device)
+    }
+
+    // Audio routing and the direct control session can come and go independently.
+    private fun refreshBattery() {
+        val device = ownerDevice
+        val state = device?.state?.value
+        batteries = state?.battery.orEmpty()
+        batteryConnected = device?.connectionState?.value == ConnectionState.CONNECTED &&
+            (state?.controlSession ?: 0L) > 0L && device.aacp.captureAudioSocket() != null
+        batteryNow = System.currentTimeMillis()
     }
 
     private fun refreshConnectionState(fallbackNearby: Boolean = nearby, restartDismissal: Boolean = true) {
@@ -426,8 +436,7 @@ class IslandWindow(
             type == IslandType.CONNECTED && this.type == IslandType.CONNECTED && statusText != null) {
             this.name = name
             this.batteryLevel = batteryLevel
-            this.batteries = owner.state.value.battery
-            this.batteryNow = System.currentTimeMillis()
+            refreshBattery()
             this.model = ownerModel
             this.showOffListeningMode = showOffListeningMode
             this.noiseControlModeValue = noiseControlModeValue
@@ -454,8 +463,7 @@ class IslandWindow(
         this.ownerDevice = owner
         this.ownerAnnouncementAtNanos = observedAtNanos
         this.model = ownerModel
-        this.batteries = owner?.state?.value?.battery.orEmpty()
-        this.batteryNow = System.currentTimeMillis()
+        refreshBattery()
 
         this.name = name
         this.type = type
@@ -635,6 +643,7 @@ class IslandWindow(
                         onAdaptiveStrengthChanged = this@IslandWindow.onAdaptiveStrengthChanged,
                         listeningControlsEnabled = listeningControlsEnabled,
                         model = model, batteries = batteries, batteryNow = batteryNow,
+                        batteryConnected = batteryConnected,
                         batteryOwner = ownerAddress,
                         paired = ownerAddress != null, nearby = nearby, cameraPaddingPx = cameraPadding,
                         cameraCapsuleWidthPx = cameraCapsuleWidth, maximumHeightPx = maximumHeight,

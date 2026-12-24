@@ -24,6 +24,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -35,6 +36,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import java.util.Date
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import me.kavishdevar.librepods.R
@@ -44,12 +48,41 @@ import me.kavishdevar.librepods.core.bluetooth.aacp.MticValues
 import me.kavishdevar.librepods.core.bluetooth.aacp.MticDiagnosticsArchive
 import me.kavishdevar.librepods.core.bluetooth.aacp.MticDiagnosticsExport
 import me.kavishdevar.librepods.core.bluetooth.aacp.MticDiagnosticsState
+import me.kavishdevar.librepods.core.devices.AirPodsModel
+import me.kavishdevar.librepods.core.devices.AppleDevice
+import me.kavishdevar.librepods.core.devices.AppleMetadata
+import me.kavishdevar.librepods.core.devices.AppleState
+import me.kavishdevar.librepods.core.devices.ConnectionState
+import me.kavishdevar.librepods.core.devices.FirmwareCatalog
+import me.kavishdevar.librepods.core.devices.FindMyServiceTarget
+import me.kavishdevar.librepods.core.devices.findMyServiceTarget
 import me.kavishdevar.librepods.presentation.components.primitives.StyledButton
 import me.kavishdevar.librepods.presentation.components.primitives.StyledScaffold
 
-/** Observes the existing UARP session; opening this screen never sends a request. */
+/** Opening this screen observes the current connection without requesting any new data. */
 @Composable
-fun AudioDiagnosticsScreen(archive: MticDiagnosticsArchive, navigateBack: (() -> Unit)? = null) {
+fun AudioDiagnosticsScreen(device: AppleDevice, navigateBack: (() -> Unit)? = null) {
+    key(device) {
+        AudioDiagnosticsScreen(device.audioDiagnostics, device.state, navigateBack) { target ->
+            val connection by device.connectionState.collectAsState()
+            FindMyServiceCheck(target, connection == ConnectionState.CONNECTED, device::checkFindMyService)
+            FindMyRegistrationCheck(target, connection == ConnectionState.CONNECTED)
+        }
+    }
+}
+
+@Composable
+internal fun AudioDiagnosticsScreen(
+    archive: MticDiagnosticsArchive,
+    deviceState: StateFlow<AppleState>,
+    navigateBack: (() -> Unit)? = null,
+    serviceCheck: @Composable (FindMyServiceTarget) -> Unit = {},
+) {
+    // Only the current control connection can identify a pair for a live check.
+    val target = remember(deviceState) {
+        deviceState.map { it.findMyServiceTarget }.distinctUntilChanged()
+    }.collectAsState(null).value
+    val originalPro = target?.info?.model == AirPodsModel.AIRPODS_PRO_1
     val state by archive.state.collectAsState()
     var filter by remember(archive, state.enabled) { mutableStateOf(ReportFilter.ALL) }
     val context = LocalContext.current
@@ -89,7 +122,8 @@ fun AudioDiagnosticsScreen(archive: MticDiagnosticsArchive, navigateBack: (() ->
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(stringResource(R.string.audio_diagnostics_summary, state.assets.size, state.rowCount,
                             state.retainedBytes / 1024), style = MaterialTheme.typography.titleMedium)
-                        Text(stringResource(if (state.audioRecordCount == 0) R.string.audio_diagnostics_no_audio
+                        if (!originalPro || state.audioRecordCount > 0) Text(
+                            stringResource(if (state.audioRecordCount == 0) R.string.audio_diagnostics_no_audio
                             else R.string.audio_diagnostics_audio_count, state.audioRecordCount),
                             style = MaterialTheme.typography.bodyMedium)
                         Text(stringResource(R.string.audio_diagnostics_interpretation), style = MaterialTheme.typography.bodySmall)
@@ -121,7 +155,7 @@ fun AudioDiagnosticsScreen(archive: MticDiagnosticsArchive, navigateBack: (() ->
                     }
                     if (showMarks) items(state.marks.asReversed()) { ListeningMarkRow(it) }
                 }
-                if (state.assets.isNotEmpty()) {
+                if (state.enabled) {
                     item {
                         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             items(ReportFilter.entries) { tab ->
@@ -129,6 +163,19 @@ fun AudioDiagnosticsScreen(archive: MticDiagnosticsArchive, navigateBack: (() ->
                                     label = { Text(stringResource(tab.label)) })
                             }
                         }
+                    }
+                }
+                if (target != null && (!state.enabled || filter == ReportFilter.FIND_MY)) {
+                    item(key = "find-my:${target.session}") {
+                        FindMyEarbudsCard(target.info) { serviceCheck(target) }
+                    }
+                }
+                if (state.enabled) {
+                    if (filter == ReportFilter.FIND_MY && !originalPro) item {
+                        // Android 13 devices can report the feature before the API 34 constant exists.
+                        val hasUwb = remember(context) { context.packageManager.hasSystemFeature("android.hardware.uwb") }
+                        Text(stringResource(if (hasUwb) R.string.reports_find_my_uwb
+                            else R.string.reports_find_my_no_uwb), style = MaterialTheme.typography.bodyMedium)
                     }
                     if (filter == ReportFilter.RAW) {
                         items(state.assets.asReversed(), key = { "${it.asset.sessionId}:${it.asset.sequence}" }) {
@@ -138,13 +185,41 @@ fun AudioDiagnosticsScreen(archive: MticDiagnosticsArchive, navigateBack: (() ->
                         val reports = state.reports.asReversed().filter {
                             filter == ReportFilter.ALL || it.report.values.category() == filter
                         }
-                        if (reports.isEmpty()) item {
-                            Text(stringResource(R.string.reports_unavailable), style = MaterialTheme.typography.bodyMedium)
+                        if (reports.isEmpty() && (filter != ReportFilter.FIND_MY || !originalPro)) item {
+                            Text(stringResource(if (filter == ReportFilter.FIND_MY) R.string.reports_find_my_empty
+                                else R.string.reports_unavailable), style = MaterialTheme.typography.bodyMedium)
                         }
-                        items(reports, key = { "${it.sessionId}:${it.sequence}:${it.row}" }) { ReportCard(it) }
+                        items(reports, key = { "${it.sessionId}:${it.sequence}:${it.row}" }) { MticReportCard(it) }
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun FindMyEarbudsCard(info: AppleMetadata, serviceCheck: @Composable () -> Unit) {
+    val firmware = info.publicFirmware
+    val originalPro = info.model == AirPodsModel.AIRPODS_PRO_1
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(if (originalPro) R.string.reports_find_my_pro1_title
+                else R.string.reports_find_my_pro3_title), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.reports_find_my_model, info.modelNumber,
+                firmware ?: stringResource(R.string.audio_diagnostics_unknown)), style = MaterialTheme.typography.labelLarge)
+            if (originalPro) {
+                val comparison = firmware?.let { FirmwareCatalog.compareBuilds(info.modelNumber, it, "4A400") }
+                Text(stringResource(when {
+                    comparison == null -> R.string.reports_find_my_pro1_version_unknown
+                    comparison < 0 -> R.string.reports_find_my_pro1_older
+                    else -> R.string.reports_find_my_pro1_supported
+                }))
+                Text(stringResource(R.string.reports_find_my_pro1_case), style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.reports_find_my_pro1_reports), style = MaterialTheme.typography.bodySmall)
+            } else {
+                Text(stringResource(R.string.reports_find_my_pro3_case), style = MaterialTheme.typography.bodyMedium)
+            }
+            serviceCheck()
         }
     }
 }
@@ -187,7 +262,7 @@ private fun DiagnosticAssetCard(archived: ArchivedMticAsset) {
 
 private enum class ReportFilter(val label: Int) {
     ALL(R.string.reports_all), AUDIO(R.string.reports_audio), CHARGE(R.string.reports_charge),
-    CONNECTION(R.string.reports_connection), CONVERSATION(R.string.reports_conversation),
+    CONNECTION(R.string.reports_connection), FIND_MY(R.string.reports_find_my), CONVERSATION(R.string.reports_conversation),
     SOUND(R.string.reports_sound), GESTURE(R.string.reports_gesture), RAW(R.string.reports_raw),
 }
 
@@ -195,13 +270,15 @@ private fun MticValues.category() = when (this) {
     is MticValues.Audio -> ReportFilter.AUDIO
     is MticValues.Charge, is MticValues.DynamicCharge -> ReportFilter.CHARGE
     is MticValues.Connection -> ReportFilter.CONNECTION
+    is MticValues.FindMyPairing, is MticValues.FindMyLidOpen,
+    is MticValues.FindMyCasePairingDaily, is MticValues.FindMyCaseDaily -> ReportFilter.FIND_MY
     is MticValues.Conversation, is MticValues.ConversationDaily -> ReportFilter.CONVERSATION
-    is MticValues.Volume, is MticValues.Dsp -> ReportFilter.SOUND
+    is MticValues.Volume, is MticValues.Dsp, is MticValues.InCaseCalibration -> ReportFilter.SOUND
     is MticValues.Stem, is MticValues.Swipe -> ReportFilter.GESTURE
 }
 
 @Composable
-private fun ReportCard(entry: MticHistoryEntry) {
+internal fun MticReportCard(entry: MticHistoryEntry) {
     val r = entry.report
     val value = r.values
     val title = when (value) {
@@ -209,10 +286,15 @@ private fun ReportCard(entry: MticHistoryEntry) {
         is MticValues.Charge -> R.string.reports_charge
         is MticValues.DynamicCharge -> R.string.reports_dynamic_title
         is MticValues.Connection -> R.string.reports_connection
+        is MticValues.FindMyPairing -> R.string.reports_find_my_pairing
+        is MticValues.FindMyLidOpen -> R.string.reports_find_my_lid
+        is MticValues.FindMyCasePairingDaily -> R.string.reports_find_my_case_pairing
+        is MticValues.FindMyCaseDaily -> R.string.reports_find_my_case
         is MticValues.Conversation -> R.string.reports_conversation
         is MticValues.ConversationDaily -> R.string.reports_daily_title
         is MticValues.Volume -> R.string.reports_volume_title
         is MticValues.Dsp -> R.string.reports_dsp_title
+        is MticValues.InCaseCalibration -> R.string.reports_in_case_title
         is MticValues.Stem -> R.string.reports_stem_title
         is MticValues.Swipe -> R.string.reports_swipe_title
     }
@@ -223,8 +305,16 @@ private fun ReportCard(entry: MticHistoryEntry) {
                 entry.connectionGeneration), style = MaterialTheme.typography.labelMedium)
             val side = r.side
             val role = r.role
-            if (side != null && role != null) Text(stringResource(R.string.reports_role, side, role),
-                style = MaterialTheme.typography.bodySmall)
+            if (value is MticValues.FindMyPairing || value is MticValues.FindMyLidOpen) {
+                val source = when (side) {
+                    1 -> R.string.reports_find_my_right_source
+                    2 -> R.string.reports_find_my_left_source
+                    else -> R.string.reports_find_my_unknown_source
+                }
+                Text(stringResource(source), style = MaterialTheme.typography.bodySmall)
+            } else if (side != null && role != null) {
+                Text(stringResource(R.string.reports_role, side, role), style = MaterialTheme.typography.bodySmall)
+            }
             if (entry.retired || entry.previousRoute) {
                 val status = if (entry.retired) R.string.audio_diagnostics_previous_session else R.string.watch_previous_route
                 Text(stringResource(status), style = MaterialTheme.typography.bodySmall)
@@ -245,6 +335,66 @@ private fun ReportCard(entry: MticHistoryEntry) {
                 is MticValues.Connection -> Text(stringResource(R.string.reports_connection_details, value.devices,
                     value.connectionsSinceBoot, value.timeouts, value.event, value.status, value.trigger,
                     value.state, value.audioState, value.sinceSwapRaw))
+                is MticValues.InCaseCalibration -> {
+                    Text(stringResource(R.string.reports_in_case_codes, value.stateRaw, value.toneCodeRaw))
+                    Text(stringResource(R.string.reports_in_case_note), style = MaterialTheme.typography.bodySmall)
+                    SelfCheckRow(stringResource(R.string.reports_in_case_hz),
+                        stringResource(R.string.reports_in_case_ratio), stringResource(R.string.reports_in_case_distortion))
+                    value.tones.forEach { tone ->
+                        SelfCheckRow(tone.hz.toString(), tone.frequencyRatioRaw.toString(), tone.distortionRaw.toString())
+                    }
+                }
+                is MticValues.FindMyPairing -> {
+                    FindMyBud(R.string.reports_left, value.leftRaw)
+                    FindMyBud(R.string.reports_right, value.rightRaw)
+                    FindMyCase(value.caseRaw)
+                    val local = when (side) {
+                        1 -> value.rightRaw
+                        2 -> value.leftRaw
+                        else -> null
+                    }
+                    val sourceCheck = when {
+                        value.sourceRoleRaw == 0 && local in listOf(2, 0x12, 0x22) -> R.string.reports_find_my_source_unpaired
+                        value.sourceRoleRaw == 1 && local == 1 -> R.string.reports_find_my_source_matched
+                        value.sourceRoleRaw == 2 && local == 1 -> R.string.reports_find_my_source_unconfirmed
+                        else -> R.string.reports_find_my_unknown
+                    }
+                    Text(stringResource(R.string.reports_find_my_updates,
+                        findMyFlag(value.otherBudSyncRaw), findMyFlag(value.caseSyncRaw),
+                        stringResource(sourceCheck), value.sourceRoleRaw, findMyFlag(value.utpRaw)),
+                        style = MaterialTheme.typography.bodySmall)
+                }
+                is MticValues.FindMyLidOpen -> {
+                    // This row is relative to the sender. PairingV2 above already uses physical order.
+                    when (side) {
+                        1 -> {
+                            FindMyBud(R.string.reports_left, value.otherBudRaw)
+                            FindMyBud(R.string.reports_right, value.reportingBudRaw)
+                        }
+                        2 -> {
+                            FindMyBud(R.string.reports_left, value.reportingBudRaw)
+                            FindMyBud(R.string.reports_right, value.otherBudRaw)
+                        }
+                        else -> {
+                            FindMyBud(R.string.reports_find_my_reporting, value.reportingBudRaw)
+                            FindMyBud(R.string.reports_find_my_other, value.otherBudRaw)
+                        }
+                    }
+                    FindMyCase(value.caseRaw)
+                }
+                is MticValues.FindMyCasePairingDaily -> {
+                    Text(stringResource(R.string.reports_find_my_case_counts, value.successCount, value.failureCount))
+                    val reason = if (value.savedUnpairReasonRaw == 0) stringResource(R.string.reports_find_my_no_reason)
+                        else stringResource(R.string.reports_find_my_saved_reason, value.savedUnpairReasonRaw)
+                    Text(reason, style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.reports_find_my_case_note), style = MaterialTheme.typography.bodySmall)
+                }
+                is MticValues.FindMyCaseDaily -> {
+                    Text(stringResource(R.string.reports_find_my_activity, value.findingCount, value.findingSeconds,
+                        value.rangingCount, value.rangingSeconds))
+                    Text(stringResource(R.string.reports_find_my_sounds, value.findingSoundCount,
+                        value.rangingSoundCount, value.ownerSoundCount), style = MaterialTheme.typography.bodySmall)
+                }
                 is MticValues.Conversation -> Text(stringResource(R.string.reports_conversation_details, value.seconds,
                     value.falseTransitions, value.modeChangeMs, value.quiesceMs, value.endReason))
                 is MticValues.ConversationDaily -> Text(stringResource(R.string.reports_daily, value.triggers,
@@ -260,8 +410,58 @@ private fun ReportCard(entry: MticHistoryEntry) {
                     value.event, value.action, value.error, value.consecutive, value.predictionRaw,
                     value.startRaw, value.endRaw, value.peakRaw))
             }
+            if (value.category() == ReportFilter.FIND_MY) {
+                Text(stringResource(R.string.reports_find_my_history), style = MaterialTheme.typography.bodySmall)
+            }
         }
     }
+}
+
+@Composable
+private fun SelfCheckRow(tone: String, ratio: String, distortion: String) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(tone, Modifier.weight(0.8f), style = MaterialTheme.typography.bodySmall)
+        Text(ratio, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+        Text(distortion, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+@Composable
+private fun findMyFlag(raw: Int) = when (raw) {
+    0 -> stringResource(R.string.reports_find_my_no)
+    1 -> stringResource(R.string.reports_find_my_yes)
+    else -> stringResource(R.string.reports_find_my_unknown_flag, raw)
+}
+
+@Composable
+private fun FindMyBud(label: Int, code: Int) {
+    val state = when (code) {
+        0x01 -> R.string.reports_find_my_paired
+        0x02 -> R.string.reports_find_my_unpaired
+        0x12 -> R.string.reports_find_my_reset
+        0x22 -> R.string.reports_find_my_reason_two
+        else -> R.string.reports_find_my_unknown
+    }
+    Text(stringResource(R.string.reports_find_my_component, stringResource(label), stringResource(state), code))
+}
+
+@Composable
+private fun FindMyCase(code: Int) {
+    // The case has its own saved reason table. A reason can outlive a change of state.
+    val state = when (code and 0x0f) {
+        1 -> R.string.reports_find_my_paired
+        9 -> R.string.reports_find_my_disabled
+        2 -> when (code) {
+            0x22 -> R.string.reports_find_my_unpair_command
+            0x32 -> R.string.reports_find_my_reset
+            0x42 -> R.string.reports_find_my_no_record
+            0x52 -> R.string.reports_find_my_newer_bud
+            else -> R.string.reports_find_my_unpaired
+        }
+        else -> R.string.reports_find_my_unknown
+    }
+    Text(stringResource(R.string.reports_find_my_component, stringResource(R.string.reports_case),
+        stringResource(state), code))
 }
 
 @Composable

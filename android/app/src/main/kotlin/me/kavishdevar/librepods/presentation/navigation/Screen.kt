@@ -64,6 +64,9 @@ sealed interface Screen: NavKey {
     data class AcousticSeal(override val macAddress: MacAddress): DeviceScreen
 
     @Serializable
+    data class AirPodsDiagnostics(override val macAddress: MacAddress): DeviceScreen
+
+    @Serializable
     data class HearingAidAdjustments(
         override val macAddress: MacAddress
     ): DeviceScreen

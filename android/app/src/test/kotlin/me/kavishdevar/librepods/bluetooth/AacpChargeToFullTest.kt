@@ -17,6 +17,7 @@ import me.kavishdevar.librepods.core.devices.ChargeToFullResult
 import me.kavishdevar.librepods.core.devices.BatteryComponent
 import me.kavishdevar.librepods.core.devices.Battery
 import me.kavishdevar.librepods.core.devices.BatteryStatus
+import me.kavishdevar.librepods.core.devices.effectiveControl
 import me.kavishdevar.librepods.core.devices.recentReadings
 import me.kavishdevar.librepods.core.devices.ConnectionState
 import org.junit.Assert.*
@@ -188,6 +189,22 @@ class AacpChargeToFullTest {
                 manager.requestChargeToFull(fixture.device.state.value.controlSession).outcome)
             assertEquals(3, output.frames.size)
         } finally { manager.disconnect(replacement); replacement.close() }
+    }
+
+    @Test fun unsupportedCaseTonesCannotBeQueuedSentOrRestored() = withTransport { fixture ->
+        val device = fixture.device
+        enableUiQueue(device.aacp)
+        val old = device.settings.value.copy(savedUnconfirmedChoices = mapOf(
+            "desired_case_sounds" to "off", "desired_case_volume" to "55"))
+        for ((control, value) in listOf(ControlCommandIdentifier.IN_CASE_TONE_CONFIG to 2,
+            ControlCommandIdentifier.IN_CASE_TONE_VOLUME to 55)) {
+            val payload = byteArrayOf(value.toByte())
+            assertNull(AppleState().effectiveControl(control, old))
+            assertFalse(device.aacp.queueUiControl(control, payload))
+            assertFalse(device.aacp.sendControlCommand(control.value, payload))
+        }
+        assertTrue(fixture.writer.frames.isEmpty())
+        assertTrue(device.state.value.requestedControls.isEmpty())
     }
 
     @Test fun queuedAndWritingChargeLimitBlockFullChargeUntilThePreferenceIsConfirmed() = withTransport { fixture ->

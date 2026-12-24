@@ -250,33 +250,39 @@ internal object MeterPlan {
 
 /** Pixel media indexes and the corresponding absolute volume. Only allow the
  * scheduled progression and restore. A user change invalidates ownership. */
-internal class MeterVolume(private val original: VolumeProof) {
+internal class MeterVolume(
+    val original: VolumeProof,
+    val startIndex: Int = BASE,
+    private val blind: Boolean = false,
+) {
     companion object {
         const val BASE = 16
-        fun absolute(index: Int) = when (index) {
-            9 -> 46
-            12 -> 61
-            BASE -> 81
-            else -> error("Unsupported test level")
+        fun supportedStart(index: Int, blind: Boolean) = index == BASE || blind && index in 10 until BASE
+
+        fun absolute(index: Int): Int {
+            require(index in 9..BASE)
+            // Pixel media steps are rounded to the closest AVRCP unit. Always verify on the link.
+            return (index * 127 + 12) / 25
         }
     }
 
     private var confirmed = original
     private var changedAt = 0L
     private var pending = false
-    var index = BASE
+    var index = startIndex
         private set
 
     init {
-        require(original.generation > 0 && original.serial > 0 && original.confirmedMs > 0 &&
-            original.level == absolute(BASE) && !original.pending)
+        require(supportedStart(startIndex, blind) &&
+            original.generation > 0 && original.serial > 0 && original.confirmedMs > 0 &&
+            original.level == absolute(startIndex) && !original.pending)
     }
 
     fun matches(p: VolumeProof?) = !pending && p == confirmed
 
     fun issue(next: Int, proof: VolumeProof, now: Long) {
         check(matches(proof) && now >= proof.confirmedMs)
-        check(index == BASE && next == 9 || index == 9 && next == 12)
+        check(index == startIndex && next == 9 || !blind && index == 9 && next == 12)
         pending = true
         index = next
         changedAt = now
@@ -293,7 +299,7 @@ internal class MeterVolume(private val original: VolumeProof) {
 
     // An ambiguous reply can still leave Android at our lower setting. Release
     // only our own last request on this link, never an intervening gesture.
-    fun canRestore(p: VolumeProof?, current: Int?) = index != BASE && current == index && p != null &&
+    fun canRestore(p: VolumeProof?, current: Int?) = index != startIndex && current == index && p != null &&
         (matches(p) || pending && p.generation == original.generation &&
             (p == confirmed || p.serial == confirmed.serial + 1 && p.request == absolute(index)))
 }

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_my_owner_check">「探す」と照合</string>
+    <string name="find_my_owner_cancel">照合をキャンセル</string>
+    <string name="find_my_owner_reading">両方のイヤホンとケースを「探す」の記録と照合しています…</string>
+    <string name="find_my_owner_failed">「探す」の確認を完了できませんでした。登録は確認できていません。</string>
+    <string name="find_my_owner_missing">両方のイヤホンとケースが「探す」の同じグループに属するか確認できませんでした。AirPodsは登録済みの可能性があります。</string>
+    <string name="find_my_registration_browser">iCloud.comにサインインし、「デバイスを探す」でAirPodsを選択してください。サインインしても「探す」の登録情報はLibrePodsと共有されません。</string>
+    <string name="find_my_registration_compare">保存済みレポートと照合</string>
+    <string name="find_my_registration_reading">レポートを照合しています…</string>
+    <string name="find_my_registration_help">両方のイヤホンとケースを、スマートフォンに保存したLibrePodsの登録レポート（.json）と照合します。</string>
+    <string name="find_my_registration_native_help">両方のイヤホンとケースを、保存済みのLibrePodsレポートまたはデコード済みの登録情報のスナップショットと照合します。このバージョンはJSONとProtobufを読み込めます。</string>
+    <string name="find_my_registration_native_failed">ファイルを読み込めません。LibrePodsのJSONレポートか、デコード済みの完全なProtobufスナップショットを選択してください。</string>
+    <string name="find_my_registration_failed">ファイルを読み込めません。有効なLibrePodsの登録レポート（.json）を選択してください。</string>
+    <string name="find_my_registration_consistent">3件の記録すべてが報告されたシリアル番号と一致しました</string>
+    <string name="find_my_registration_unconfirmed">レポートでは3点すべてを確認できませんでした</string>
+    <string name="find_my_registration_part">%1$s · %2$s</string>
+    <string name="find_my_registration_match">一致</string>
+    <string name="find_my_registration_missing">情報不足</string>
+    <string name="find_my_registration_locked">ロック中</string>
+    <string name="find_my_registration_conflict">不一致</string>
+    <string name="find_my_registration_network_on">レポートの「“探す”ネットワーク」· オン</string>
+    <string name="find_my_registration_network_off">レポートの「“探す”ネットワーク」· オフ</string>
+    <string name="find_my_registration_network_unknown">レポートの「“探す”ネットワーク」· 不明</string>
+    <string name="find_my_registration_limits">ケースの照合にはメインのシリアル番号を使います。一致しても、ケースが近くにあることやApple Accountの所有者であることは証明できません。</string>
+</resources>

@@ -9,6 +9,7 @@
 #if LIBREPODS_HEARING_BENCH
 #include "owned_fdk_encoder.h"
 #include "seal_observer.h"
+#include <cstdio>
 #include <atomic>
 #include <chrono>
 #include <memory>

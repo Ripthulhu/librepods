@@ -4,6 +4,7 @@ import kotlinx.serialization.Serializable
 import me.kavishdevar.librepods.core.bluetooth.aacp.types.CapabilityEntry
 import me.kavishdevar.librepods.core.bluetooth.aacp.types.ControlCommandIdentifier
 import me.kavishdevar.librepods.core.bluetooth.aacp.types.MagicKeyType
+import me.kavishdevar.librepods.core.bluetooth.findmy.CaseSignalMatch
 
 @Serializable
 data class AppleCache(
@@ -11,4 +12,5 @@ data class AppleCache(
     val magicKeys: Map<MagicKeyType, ByteArray> = emptyMap(),
     val controlStates: Map<ControlCommandIdentifier, ByteArray> = emptyMap(),
     val batteryHealth: BatteryHealth = BatteryHealth(),
+    val caseSignal: CaseSignalMatch? = null,
 )

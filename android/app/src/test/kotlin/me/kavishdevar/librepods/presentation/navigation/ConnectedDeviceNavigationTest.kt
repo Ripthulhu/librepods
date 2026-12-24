@@ -19,6 +19,25 @@ import org.robolectric.annotation.LooperMode
 class ConnectedDeviceNavigationTest {
     @get:Rule val compose = createComposeRule()
 
+    @Test fun reconnectWhileFindingStaysOnTheListAndIsNotReplayedOnDismissal() {
+        val address = MacAddress("00:11:22:33:44:55")
+        val device = mutableStateOf<MacAddress?>(null)
+        val finding = mutableStateOf(true)
+        val stack = NavBackStack<Screen>(Screen.DeviceList)
+        compose.setContent { AutoOpenConnectedDevice(stack, device.value, false, null, finding.value) }
+        compose.runOnIdle { device.value = address }
+        compose.runOnIdle {
+            assertEquals(Screen.DeviceList, stack.last())
+            finding.value = false
+        }
+        compose.runOnIdle {
+            assertEquals(Screen.DeviceList, stack.last())
+            device.value = null
+        }
+        compose.runOnIdle { device.value = address }
+        compose.runOnIdle { assertEquals(Screen.AppleScreen(address), stack.last()) }
+    }
+
     @Test fun freshConnectionsOpenOnlyFromTheListAndNeverOverrideBackOrFirmwareLinks() {
         val address = MacAddress("00:11:22:33:44:55")
         val device = mutableStateOf<MacAddress?>(address)

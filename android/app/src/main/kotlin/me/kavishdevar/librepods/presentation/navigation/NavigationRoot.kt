@@ -5,6 +5,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSerializable
 import androidx.navigation3.runtime.NavBackStack
 import kotlinx.serialization.serializer
@@ -40,7 +42,9 @@ fun NavigationRoot(
 
     val connectedDevice = devices.values.firstOrNull { it.connectionState.collectAsState().value == ConnectionState.CONNECTED }
 
-    AutoOpenConnectedDevice(backStack, connectedDevice?.macAddress, showOnboarding, firmwareDevice)
+    val findSelection = remember(backStack.lastOrNull()) { mutableStateOf<AppleDevice?>(null) }
+    AutoOpenConnectedDevice(backStack, connectedDevice?.macAddress, showOnboarding, firmwareDevice,
+        finding = findSelection.value?.let { devices[it.macAddress] === it } == true)
 
     val firmwareTarget = firmwareDevice?.let { devices[it] as? AppleDevice }
     LaunchedEffect(showOnboarding, firmwareTarget) {
@@ -63,15 +67,17 @@ fun NavigationRoot(
         onboardingComplete = onboardingComplete,
         refreshDeviceSettings = refreshDeviceSettings,
         refreshStemDiscovery = refreshStemDiscovery,
+        findSelection = findSelection,
     )
 }
 
 @Composable
 internal fun AutoOpenConnectedDevice(backStack: NavBackStack<Screen>, address: MacAddress?,
-                                    showOnboarding: Boolean, firmwareDevice: MacAddress?) {
-    // React to a connection, never to Back or to a release note that isn't on screen.
+                                    showOnboarding: Boolean, firmwareDevice: MacAddress?, finding: Boolean = false) {
+    // Find consumes a connection edge. Dismissing its sheet must not replay that connection.
     LaunchedEffect(address, showOnboarding) {
-        if (address == null || showOnboarding || firmwareDevice != null) return@LaunchedEffect
+        if (address == null) return@LaunchedEffect
+        if (showOnboarding || firmwareDevice != null || finding) return@LaunchedEffect
         val target = Screen.AppleScreen(address)
         if (backStack.lastOrNull() == Screen.DeviceList && target !in backStack) backStack.add(target)
     }

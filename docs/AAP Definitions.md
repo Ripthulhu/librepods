@@ -114,8 +114,9 @@ Confirm the name with a new report as described under
 
 A case-sound write in this capture began with `12 3A 00 01 00 08` followed
 by `00` for On or `01` for Off. The first three bytes belong to ATT and include
-a connection-specific handle. [Discover the handle](../android/PROTOCOL.md#android-att-access)
-before use. The [hearing records](protocol/hearing.md) guide covers the
+a connection-specific handle. On Pro 3, discover the
+[case sound control point](protocol/case.md#direct-charging-chime-control)
+on the case itself. The [hearing records](protocol/hearing.md) guide covers the
 separate accommodations and transparency formats.
 
 ## Head tracking

@@ -65,6 +65,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
@@ -88,6 +89,7 @@ import me.kavishdevar.librepods.core.bluetooth.aacp.types.MagicKeyType
 import me.kavishdevar.librepods.core.bluetooth.verifyRPA
 import me.kavishdevar.librepods.core.bluetooth.ble.NearbyAirPods
 import me.kavishdevar.librepods.core.bluetooth.ble.CaseBatteryReport
+import me.kavishdevar.librepods.core.bluetooth.ble.ProximityReport
 import me.kavishdevar.librepods.bluetooth.NearbyPairingController
 import me.kavishdevar.librepods.bluetooth.DeviceSettingsRefreshResult
 import me.kavishdevar.librepods.bluetooth.hasNearbyDevicesPermissions
@@ -219,6 +221,40 @@ class LibrePodsService: Service() {
         attachControl = { onDeviceConnected(it) },
     )
     private val batteryTracker: PairedBatteryTracker = PairedBatteryTracker({ destroying }, { bleCaptureBlocked }, devices, { islandWindow })
+    private fun caseSearchIdle(device: AppleDevice): Boolean =
+        !destroying && devices.value[device.macAddress] === device &&
+            nearbyScanStatus.value == NearbyScanStatus.ACTIVE && !bleCaptureBlocked && pairingModel == null &&
+            microphoneOwners.isEmpty() && microphoneStarts.isEmpty() && !device.aacp.firmwareOperation.value.busy &&
+            hasNearbyDevicesPermissions(this) && !callBlocksSettingsRefresh()
+
+    internal fun nearbySignals(device: AppleDevice): Flow<NearbySignal?> =
+        batteryTracker.nearbySignals(device, idle = { caseSearchIdle(device) }) { source ->
+            renewCase(device, source) { true }
+        }
+
+    private fun observeCaseSearch(device: AppleDevice): Job = serviceScope.launch {
+        batteryTracker.monitorCase(device, idle = { caseSearchIdle(device) }) { source, active ->
+            renewCase(device, source, active)
+        }
+    }
+
+    private val caseLink = Mutex()
+
+    private suspend fun renewCase(device: AppleDevice, source: BluetoothDevice, active: () -> Boolean): Boolean {
+        if (!caseLink.tryLock()) return false
+        return try { renewIdleCase(device, source, active) } finally { caseLink.unlock() }
+    }
+
+    private suspend fun renewIdleCase(device: AppleDevice, source: BluetoothDevice, active: () -> Boolean): Boolean {
+        val match = device.state.value.caseSignal ?: return false
+        return extendCaseSearch(this, source) {
+            active() && caseSearchIdle(device) && device.state.value.caseSignal === match &&
+                match.belongsTo(device.metadata.value) && match.matches(source.address) &&
+                !devices.value.containsKey(MacAddress(source.address)) &&
+                source.bondState == BluetoothDevice.BOND_NONE &&
+                device.bluetoothDevice.bondState == BluetoothDevice.BOND_BONDED
+        }
+    }
     private val backgroundAudioAccess by lazy { BackgroundAudioAccess(this) }
     private val bluetoothVolumeSync by lazy { BluetoothVolumeSync(this) }
     private var bluetoothVolumeSyncJob: Job? = null
@@ -237,6 +273,7 @@ class LibrePodsService: Service() {
     private val bleHandler = Handler(Looper.getMainLooper())
     private val bleScan: BleScanController = BleScanController(this, bleHandler, { destroying }, { bleCaptureBlocked },
         { appDataRepository.settings.value.bleScanMode }, ::stopSelf, ::handleScanResult)
+    internal val nearbyScanStatus get() = bleScan.status
     private val nearbyVisits = NearbyAirPods.Visits()
     private var pairingModel: Int? = null
     private var nearbyPairing: NearbyPairingController? = null
@@ -528,6 +565,7 @@ class LibrePodsService: Service() {
 
     override fun onDestroy() {
         destroying = true
+        batteryTracker.clearNearbySignals()
         unregisterCallListener()
         BatteryWidget.publish(this, emptySet())
         audioBridge.close()
@@ -854,7 +892,8 @@ class LibrePodsService: Service() {
             { synchronized(lock) { !closed && if (callPermit == null) controller.startLive(consumer)
                 else controller.startLiveForCall(consumer, callPermit) } },
             { consumer.close() }, { pending = it }, callPermit)
-        if (!accepted) return null
+        // A queued job owns the consumer even if it failed and closed it inline.
+        if (!accepted && pending == null) return null
         return AutoCloseable {
             synchronized(lock) {
                 if (!closed) {
@@ -915,7 +954,8 @@ class LibrePodsService: Service() {
         }
         onQueued(request)
         request.start()
-        return true
+        // Main.immediate can finish a refused start before AppleDevice sets isRecording.
+        return !request.isCompleted || started.get()
     }
 
     private fun detachExperimentalAudio(address: MacAddress) {
@@ -1076,27 +1116,7 @@ class LibrePodsService: Service() {
                         return
                     }
                     BluetoothAdapter.ACTION_STATE_CHANGED -> {
-                        if (intent.getIntExtra(BluetoothAdapter.EXTRA_STATE, BluetoothAdapter.ERROR) == BluetoothAdapter.STATE_ON) {
-                            if (bleScan.requested) serviceScope.launch {
-                                loadDevices()
-                                updateConnectedAudioOutputs()
-                                bleScan.start()
-                            }
-                        } else {
-                            devices.value.values.filterIsInstance<AppleDevice>().forEach {
-                                it.aacp.disallowFirmwareResume()
-                                bluetoothVolumeSync.forget(it)
-                                audioBridge.forgetVolumeSync(it)
-                            }
-                            bleScan.stopActive()
-                            nearbyPairing?.cancelPending()
-                            nearbyVisits.clear()
-                            batteryTracker.clearProximity()
-                            nearbyDeferral.clear()
-                            connectionHaptics.clear()
-                            islandWindow.clearPairingOpening()
-                            islandWindow.close()
-                        }
+                        onAdapterStateChanged(intent.getIntExtra(BluetoothAdapter.EXTRA_STATE, BluetoothAdapter.ERROR))
                         return
                     }
                     BluetoothDevice.ACTION_BOND_STATE_CHANGED -> {
@@ -1110,6 +1130,7 @@ class LibrePodsService: Service() {
                             audioBridge.forgetVolumeSync(address.value)
                             onDeviceDisconnected(address)
                             deviceJobs.remove(address)?.forEach { it.cancel() }
+                            (devices.value[address] as? AppleDevice)?.let(batteryTracker::clearNearbySignals)
                             _devices.update { it - address }
                             wearMedia.retireIfIneligible(address)
                             updateWidgets()
@@ -1148,6 +1169,10 @@ class LibrePodsService: Service() {
                             }
                         }
                         BluetoothDevice.ACTION_ACL_CONNECTED -> {
+                            // A temporary LE link to an unbonded case must not initiate discovery.
+                            if (bluetoothDevice.bondState == BluetoothDevice.BOND_NONE &&
+                                intent.getIntExtra(BluetoothDevice.EXTRA_TRANSPORT, BluetoothDevice.TRANSPORT_AUTO) !=
+                                    BluetoothDevice.TRANSPORT_BREDR) return
                             if (bluetoothDevice.uuids == null) {
                                 bluetoothDevice.fetchUuidsWithSdp()
                             } else {
@@ -1158,10 +1183,7 @@ class LibrePodsService: Service() {
                         BluetoothDevice.ACTION_ACL_DISCONNECTED -> {
                             val address = MacAddress(bluetoothDevice.address)
                             val transport = intent.getIntExtra(BluetoothDevice.EXTRA_TRANSPORT, BluetoothDevice.TRANSPORT_AUTO)
-                            val apple = devices.value[address] as? AppleDevice
-                            if (apple != null) observeStemDisconnect(apple, transport)
-                            if (transport != BluetoothDevice.TRANSPORT_LE || apple?.aacp?.hasClassicControl() != true)
-                                onDeviceDisconnected(address, temporaryFirmwareLoss = true)
+                            onAclDisconnected(address, transport)
                         }
 
                         BluetoothDevice.ACTION_UUID -> serviceScope.launch(Dispatchers.IO) { onDeviceConnected(bluetoothDevice) }
@@ -1171,16 +1193,61 @@ class LibrePodsService: Service() {
         }
     }
 
-    private fun observeStemDisconnect(apple: AppleDevice, transport: Int) {
-        if (apple.aacp.stemLinkDeadline.value == 0L && !apple.settings.value.automaticStemDiscovery) return
-        val classic = when (transport) {
-            BluetoothDevice.TRANSPORT_BREDR -> true
-            BluetoothDevice.TRANSPORT_AUTO -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN &&
-                apple.bluetoothAdapter.isEnabled && !apple.bluetoothDevice.isConnected(BluetoothDevice.TRANSPORT_BREDR)
-            else -> false
+    private fun onAdapterStateChanged(state: Int) {
+        if (state == BluetoothAdapter.STATE_ON) {
+            if (bleScan.requested) serviceScope.launch {
+                loadDevices()
+                updateConnectedAudioOutputs()
+                bleScan.start()
+            }
+            return
         }
-        Log.i(TAG, "Stem discovery ACL transport=$transport classicEnded=$classic")
-        apple.aacp.observeStemLinkLoss(classic)
+        devices.value.values.filterIsInstance<AppleDevice>().forEach {
+            it.aacp.disallowFirmwareResume()
+            bluetoothVolumeSync.forget(it)
+            audioBridge.forgetVolumeSync(it)
+        }
+        bleScan.stopActive(NearbyScanStatus.BLUETOOTH_OFF)
+        nearbyPairing?.cancelPending()
+        nearbyVisits.clear()
+        batteryTracker.clearProximity()
+        batteryTracker.clearNearbySignals()
+        nearbyDeferral.clear()
+        connectionHaptics.clear()
+        islandWindow.clearPairingOpening()
+        islandWindow.close()
+    }
+
+    private fun onAclDisconnected(address: MacAddress, transport: Int) {
+        val apple = devices.value[address] as? AppleDevice
+        val loss = apple?.let { classifyDisconnect(it, transport) } ?: AclLoss.CLEANUP
+        if (apple != null && (apple.settings.value.automaticStemDiscovery || apple.aacp.stemLinkDeadline.value != 0L)) {
+            Log.i(TAG, "Stem discovery ACL transport=$transport classicEnded=${loss == AclLoss.CLASSIC}")
+            if (loss == AclLoss.CLASSIC) apple.aacp.observeStemLinkLoss(classic = true)
+        }
+        if (loss != AclLoss.IGNORE) onDeviceDisconnected(address, temporaryFirmwareLoss = true)
+    }
+
+    private enum class AclLoss { IGNORE, CLEANUP, CLASSIC }
+
+    private fun classifyDisconnect(apple: AppleDevice, transport: Int): AclLoss {
+        if (!apple.bluetoothAdapter.isEnabled) return AclLoss.CLEANUP
+        // CONNECTING also covers the idle check before AACP registers a pending socket.
+        if (transport == BluetoothDevice.TRANSPORT_LE &&
+            (apple.connectionState.value == ConnectionState.CONNECTING || apple.aacp.hasClassicControl()))
+            return AclLoss.IGNORE
+
+        // A delayed disconnect can arrive after Android has established the next Classic link.
+        val classicUp = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN)
+            apple.bluetoothDevice.isConnected(BluetoothDevice.TRANSPORT_BREDR) else null
+        return when {
+            classicUp == true -> AclLoss.IGNORE
+            transport == BluetoothDevice.TRANSPORT_BREDR -> AclLoss.CLASSIC
+            // A missing transport and no Classic link now can also mean a BLE-only visit.
+            transport == BluetoothDevice.TRANSPORT_AUTO && classicUp == false &&
+                apple.state.value.controlSession > 0L -> AclLoss.CLASSIC
+            else -> AclLoss.CLEANUP // LE-only case, or an unspecified loss on older Android
+        }
     }
 
     private fun a2dpPlayingEdge(intent: Intent): Boolean? {
@@ -1218,10 +1285,18 @@ class LibrePodsService: Service() {
     private fun handleScanResult(result: ScanResult) {
         val nowNanos = SystemClock.elapsedRealtimeNanos()
         val observed = result.timestampNanos
-        if (observed < 0 || observed > nowNanos || nowNanos - observed >= 15_000_000_000L) return
-        val manufacturer = result.scanRecord?.getManufacturerSpecificData(0x004c) ?: return
+        if (observed < 0 || observed > nowNanos || nowNanos - observed >= SIGNAL_LIFETIME_NANOS) return
+        val record = result.scanRecord ?: return
+        val manufacturer = record.getManufacturerSpecificData(0x004c)
+        if (manufacturer == null) {
+            if (batteryTracker.wantsSetupSignals && Pro3SetupAdvertisement.matches(record)) {
+                batteryTracker.observeSetupCase(result.device, result.rssi, observed, result.isConnectable)
+            }
+            return
+        }
         if (CaseBatteryReport.encryptedBlock(manufacturer) != null) {
-            batteryTracker.handleCaseBattery(manufacturer, observed, System.currentTimeMillis() - (nowNanos - observed) / 1_000_000)
+            batteryTracker.handleCaseBattery(manufacturer, observed,
+                System.currentTimeMillis() - (nowNanos - observed) / 1_000_000, result.rssi)
             return
         }
         val proximity = NearbyAirPods.proximityRecord(manufacturer) ?: return
@@ -1251,9 +1326,13 @@ class LibrePodsService: Service() {
             }
         }
         val device = owned ?: return
-        val report = batteryTracker.acceptOwnedReport(device, address, manufacturer, observed, observedAt) {
+        val report = batteryTracker.acceptOwnedReport(device, address, manufacturer, observed, observedAt, result.rssi) {
             nearbyDeferral.forgetLid(device.macAddress)
         } ?: return
+        handlePairedProximity(device, report, observed, observedAt)
+    }
+
+    private fun handlePairedProximity(device: AppleDevice, report: ProximityReport, observed: Long, observedAt: Long) {
         val opening = report.lidOpen?.let { open ->
             islandWindow.observePairedCaseLid(device.macAddress.value, open, observed)
             nearbyDeferral.observeCase(device, open)
@@ -1277,8 +1356,9 @@ class LibrePodsService: Service() {
         }
         if (destroying || bleCaptureBlocked == active) return
         bleCaptureBlocked = active
+        if (active) batteryTracker.clearNearbySignals()
         nearbyPairing?.setBlocked(active)
-        if (active) bleScan.stopActive() else if (bleScan.requested) bleScan.start()
+        if (active) bleScan.stopActive(NearbyScanStatus.MICROPHONE) else if (bleScan.requested) bleScan.start()
     }
 
     private fun stopBleScanner() {
@@ -1315,7 +1395,8 @@ class LibrePodsService: Service() {
                 device.onExplicitDisconnect = nearbyConnector::retireIntent
                 entity?.let {
                     device.loadInitialState(AppleState(capabilities = it.cache.capabilities, magicKeys = it.cache.magicKeys,
-                        controlStates = it.cache.controlStates, batteryHealth = it.cache.batteryHealth), it.settings, it.metadata)
+                        controlStates = it.cache.controlStates, batteryHealth = it.cache.batteryHealth,
+                        caseSignal = it.cache.caseSignal), it.settings, it.metadata)
                 }
                 if (destroying || bluetoothDevice.bondState != BluetoothDevice.BOND_BONDED) return@withLock null
                 nearbyDeferral.resetDevice(address)
@@ -1328,6 +1409,7 @@ class LibrePodsService: Service() {
                     else {
                         attachExperimentalAudio(device)
                         deviceJobs[address] = listOf(observeConversationAwareness(device), observeStemActions(device), observeStemContext(device), observeRoutingEvents(device), observeAppleState(device), observeAppleSettings(device), observeAppleMetadata(device),
+                            observeCaseSearch(device),
                             serviceScope.launch {
                                 firmwareNotifications.observe(device) { !destroying && devices.value[address] === device }
                             },
@@ -1633,7 +1715,7 @@ class LibrePodsService: Service() {
             saveChangedControlCache(previousState, state) {
                 appleRepository.saveCacheFromState(device.macAddress, it)
             }
-            if (state.batteryHealth != previousState.batteryHealth) {
+            if (state.batteryHealth != previousState.batteryHealth || state.caseSignal !== previousState.caseSignal) {
                 appleRepository.saveCacheFromState(device.macAddress, state)
             }
             val modeId = ControlCommandIdentifier.LISTENING_MODE

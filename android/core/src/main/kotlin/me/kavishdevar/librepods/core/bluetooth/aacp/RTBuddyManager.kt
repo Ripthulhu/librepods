@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.launch
+import me.kavishdevar.librepods.core.bluetooth.aacp.MeterReadiness.Status as MeterStatus
 import me.kavishdevar.librepods.core.bluetooth.aacp.packet.AACPPacket
 import me.kavishdevar.librepods.core.bluetooth.aacp.packet.RTBuddyPacket
 import me.kavishdevar.librepods.core.bluetooth.aacp.rtbuddy.proto.RequestAllDescriptors
@@ -94,7 +95,17 @@ internal class RTBuddyManager(
         stemWrite(StemProbe.envelope(nextSequence(), body), permit)
     }
 
-    fun setStemRole(role: Int?) = route.setRole(role)
+    fun setStemRole(role: Int?) {
+        val known = role?.takeIf { it in 1..2 }
+        val previous = primary.role
+        if (previous == known) return
+        // A placeholder followed by the first real hint labels the existing catalog.
+        if (known == null) route.retireStemProvider()
+        else {
+            route.stemPrimarySettled(changed = previous != null)
+            route.setRole(known)
+        }
+    }
 
     fun noteWearPacket(packet: ByteArray) {
         stems.window?.events?.note(packet, primary, now())
@@ -167,8 +178,10 @@ internal class RTBuddyManager(
         if (closed || !isCurrent()) null else {
             val live = currentSplNoise() ?: SplNoise(primaryGeneration = primary.generation)
             // The one-use timer is consumed at submission, even when the player gets no feed.
-            if (timerUncertain || (MeterSource.BANDS to MeterTask.MODE_PLAYBACK) in attemptedMeters)
-                live.copy(playbackCheckSpent = true) else live
+            live.copy(
+                playbackCheckSpent = timerUncertain || (MeterSource.BANDS to MeterTask.MODE_PLAYBACK) in attemptedMeters,
+                bandCheckSpent = timerUncertain || (MeterSource.BANDS to MeterTask.NORMAL) in attemptedMeters,
+            )
         }
     }
 
@@ -181,14 +194,22 @@ internal class RTBuddyManager(
     private enum class MeterTask { NORMAL, ROOM, SILENT_MODE, EIGHT_KHZ, MODE_PLAYBACK }
     private val attemptedMeters = mutableSetOf<Pair<MeterSource, MeterTask>>()
     private var timerUncertain = false
+
+    internal suspend fun checkMeterReadiness(allowed: () -> Boolean): MeterReadiness {
+        var status = MeterStatus.BLOCKED
+        val details = checkHostMeter(onReadiness = { status = it }, allowed = allowed)
+        return MeterReadiness(status, details)
+    }
+
     internal suspend fun checkHostMeter(
         compare: (suspend (MeterFeed) -> Unit)? = null, source: MeterSource = MeterSource.BANDS,
         room: Boolean = false, silentMode: Boolean = false,
         eightKhz: Boolean = false, modePlayback: Boolean = false,
-        onConfirmedStop: (() -> Unit)? = null, allowed: () -> Boolean,
+        onConfirmedStop: (() -> Unit)? = null, onReadiness: ((MeterStatus) -> Unit)? = null, allowed: () -> Boolean,
     ): String {
         val meter = stems.host
         val owner = primary
+        require(onReadiness == null || compare == null && source == MeterSource.BANDS && !room)
         require(!silentMode || room && source == MeterSource.BANDS && compare != null)
         require(!(eightKhz || modePlayback) ||
             (!room && eightKhz != modePlayback && source == MeterSource.BANDS && compare != null))
@@ -204,17 +225,29 @@ internal class RTBuddyManager(
             stemProbe.state.value.canReadWear && allowed()
         val window = synchronized(this) {
             syncStemPrimary()
-            val provider = meter.provider ?: return "No verified HostLibHID on this connection."
-            if (timerUncertain || trial in attemptedMeters || meter.run != null || !ready())
+            val provider = meter.provider ?: run {
+                onReadiness?.invoke(MeterStatus.UNAVAILABLE)
+                return "No verified HostLibHID on this connection."
+            }
+            if (timerUncertain || trial in attemptedMeters || meter.run != null || !ready()) {
+                if (timerUncertain) onReadiness?.invoke(MeterStatus.UNCONFIRMED)
+                else if (trial in attemptedMeters) onReadiness?.invoke(MeterStatus.SPENT)
                 return "Busy or already checked on this connection."
+            }
             HostLibMeter.Window(provider, collect = compare != null, source = source).also { meter.run = it }
         }
         try {
             delay(1_200)
             if (!stemIdle()) return "Audio busy. No timer sent."
             synchronized(this) {
-                if (window.passive > 0) return "Reports already running. No timer sent.\n${window.summary()}"
-                if (!ready() || meter.provider !== window.owner) return "Route changed. No timer sent."
+                if (window.passive > 0) {
+                    onReadiness?.invoke(MeterStatus.PASSIVE)
+                    return "Reports already running. No timer sent.\n${window.summary()}"
+                }
+                if (!ready() || meter.provider !== window.owner) {
+                    onReadiness?.invoke(MeterStatus.CHANGED)
+                    return "Route changed. No timer sent."
+                }
                 val start = StemProbe.envelope(nextSequence(), window.owner.timer(true, source))
                 window.started = stemWrite(start) {
                     if (!ready() || window.passive > 0 || meter.provider !== window.owner) false
@@ -226,11 +259,16 @@ internal class RTBuddyManager(
                     }
                 }
             }
+            var sameRoute = true
+            var healthyBeforeStop = false
             try {
                 var remaining = 16
                 while (window.started && remaining-- > 0) {
                     delay(250)
-                    if (!synchronized(this) { ready() && meter.provider === window.owner } || !stemIdle()) break
+                    if (!synchronized(this) { ready() && meter.provider === window.owner } || !stemIdle()) {
+                        sameRoute = false
+                        break
+                    }
                     if (compare != null && synchronized(this) { window.healthy(now()) }) {
                         // The room task keeps the idle requirement throughout the check.
                         val feed = MeterFeed {
@@ -246,12 +284,19 @@ internal class RTBuddyManager(
                     }
                 }
             } finally {
-                synchronized(this) { stopHostMeter() }
+                synchronized(this) {
+                    // Closing the window intentionally makes healthy() false. Late reports cannot rescue it.
+                    if (onReadiness != null) healthyBeforeStop = window.healthy(now())
+                    stopHostMeter()
+                }
             }
             if (window.attempted) delay(1_200)
+            if (onReadiness != null && !stemIdle()) sameRoute = false
             val (summary, confirmed) = synchronized(this) {
-                val stopped = window.confirmedStop() && meter.provider === window.owner && owner === primary
+                val sameOwner = meter.provider === window.owner && owner === primary
+                val stopped = window.confirmedStop() && sameOwner
                 if (stopped) timerUncertain = false
+                onReadiness?.invoke(window.readiness(sameRoute && sameOwner && ready(), healthyBeforeStop))
                 window.summary() to stopped
             }
             if (confirmed) onConfirmedStop?.invoke()
@@ -386,6 +431,7 @@ internal class RTBuddyManager(
         SensorDataWX.newBuilder().setRequestAllDescriptors(RequestAllDescriptors.getDefaultInstance()).build())
 
     fun feed(chunk: ByteArray, readAtNanos: Long = 0) {
+        val generation = primary.catalogGeneration
         val timing = sourceTiming?.takeIf { readAtNanos > 0 }
         val attemptedAt = if (timing != null) sourceClockNanos.asLong else 0
         timing?.dispatch(readAtNanos, attemptedAt)
@@ -394,7 +440,7 @@ internal class RTBuddyManager(
             timing?.feedEntered(attemptedAt, enteredAt)
             var completed = false
             try {
-                feedLocked(chunk, readAtNanos)
+                feedLocked(chunk, readAtNanos, generation)
                 completed = true
             } finally {
                 onReadFinished(completed)
@@ -403,15 +449,16 @@ internal class RTBuddyManager(
         }
     }
 
-    private fun feedLocked(chunk: ByteArray, readAtNanos: Long) {
-        if (closed || !isCurrent()) return
+    private fun feedLocked(chunk: ByteArray, readAtNanos: Long, generation: Long) {
+        if (closed || !isCurrent() || primary.catalogGeneration != generation) return
         timed(MotionSourceTiming.Stage.RECONCILE) { reconcileHeadTracking(updateInterval = false) }
-        for (frame in timed(MotionSourceTiming.Stage.PARSE) { frames.feed(chunk) }) {
+        for (frame in timed(MotionSourceTiming.Stage.PARSE) { frames.feed(chunk, generation) }) {
+            if (primary.catalogGeneration != generation) return
             val packet = try { timed(MotionSourceTiming.Stage.PARSE) { RTBuddyPacket.parse(frame) } }
                 catch (_: Exception) {
                     if (stems.host.run != null && !remoteAllowed()) {
                         syncStemPrimary()
-                        if (!catalogPrimary.switching && frame[8].toInt() == 16) {
+                        if (catalogPrimary.catalogGeneration == generation && !catalogPrimary.switching && frame[8].toInt() == 16) {
                             stems.host.run?.noteFrame(frame.size, failed = true)
                             stems.host.inspectRejectedFrame(frame, now())
                         }
@@ -425,6 +472,9 @@ internal class RTBuddyManager(
             }
             if (remoteAllowed()) continue
             val data = (packet.rtBuddyPayload as? SensorDataWxBuddyPayload)?.data ?: continue
+            // Catalog changes must invalidate old requests even after the viewer closes.
+            syncStemPrimary()
+            if (catalogPrimary.catalogGeneration != generation) return
             stems.host.run?.noteFrame(frame.size, failed = false)
             receiveStemPacket(data, packet.payload)
             val batch = timed(MotionSourceTiming.Stage.PARSE) { reports.receive(data, legacyMotion()) }
@@ -474,13 +524,9 @@ internal class RTBuddyManager(
     }
 
     private fun receiveStemPacket(data: SensorDataWX, payload: ByteArray) {
-        // Catalog changes must invalidate old requests even after the viewer closes.
         // Avoid resolving the device's firmware on every ordinary motion sample.
-        syncStemPrimary()
         val inputOrReply = data.hasCommand() || data.unknownFields.hasField(11)
         val watching = stems.observed && !suspended && !catalogPrimary.inCase && inputOrReply
-        if (data.sensorDescriptorCount > 0 && (data.logType == 1 || data.logType == 3))
-            onDescriptors(data.logType, data.seq, data.sensorDescriptorCount)
         if (!catalogPrimary.switching) {
             val noise = stems.spl.observed && !suspended && !catalogPrimary.inCase
             stems.receive(
@@ -489,6 +535,10 @@ internal class RTBuddyManager(
                 splAllowed = noise,
             )
             if (stems.binding != null) route.refreshAfter = 0L
+            // A catalog may span several envelopes. Discarded packets cannot satisfy startup.
+            val hasDescriptors = data.sensorDescriptorCount > 0 && stems.serviceCount > 0
+            if (hasDescriptors && catalogPrimary === primary && isCurrent())
+                onDescriptors(data.logType, data.seq, stems.serviceCount)
         }
         stemProbe.receive(payload)
     }
@@ -656,7 +706,7 @@ internal class RTBuddyManager(
             motionSince = now()
             return
         }
-        val service = reports.motionService ?: legacyMotion()?.takeUnless { it == reports.heartRateService } ?: return
+        val service = reports.effectiveMotionService(legacyMotion()) ?: return
         val native = reports.motionService != null
         motionLive = service
         motionNative = native
@@ -710,7 +760,7 @@ internal class RTBuddyManager(
         val service = motionLive ?: return
         val sent = if (motionRemote) {
             !remoteAllowed() || service != remoteService || sendRaw(RemoteHid.feature(nextSequence(), service, 1, 0))
-        } else if (service == (reports.motionService ?: legacyMotion())) {
+        } else if (service == reports.effectiveMotionService(legacyMotion())) {
             val fifo = !motionNative || motionCommand(service, 10, report = 4)
             motionCommand(service, 0) && fifo
         } else true

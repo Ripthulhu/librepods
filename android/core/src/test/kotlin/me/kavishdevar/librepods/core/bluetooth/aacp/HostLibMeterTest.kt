@@ -6,6 +6,7 @@ import me.kavishdevar.librepods.core.bluetooth.aacp.packet.RTBuddyPacket
 import me.kavishdevar.librepods.core.bluetooth.aacp.types.SensorDataWxBuddyPayload
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
+import me.kavishdevar.librepods.core.bluetooth.aacp.MeterReadiness.Status as MeterStatus
 import me.kavishdevar.librepods.core.bluetooth.aacp.rtbuddy.proto.SensorCommand
 import me.kavishdevar.librepods.core.bluetooth.aacp.rtbuddy.proto.SensorDataWX
 import me.kavishdevar.librepods.core.bluetooth.aacp.rtbuddy.proto.SensorDescriptor
@@ -270,6 +271,75 @@ class HostLibMeterTest {
         receive(SensorDataWX.parseFrom(body), packet(body).drop(6).toByteArray(), 0)
     }
 
+    @Test fun rejectedTimerOnFreshPixelLinkExplainsReconnectWithoutConfirmingStop() {
+        val window = collecting().apply { attempted = true }
+        // WX SET reply for service 31, status 0xe00002c2, followed by the band status input.
+        val body = byteArrayOf(16, 3, 74, 8, 8, 31, 16, -62, -123, -128, -128, 14)
+        fun refused() = window.receive(SensorDataWX.parseFrom(body), packet(body).drop(6).toByteArray(), 0)
+        refused()
+        assertFalse("rejected the sensor timer" in window.summary())
+        window.input(byteArrayOf(2, 5), 0, 2, 100)
+        window.stopping = true
+        window.stopped = true
+        refused()
+        assertTrue("SET status 3758097090/3758097090" in window.summary())
+        assertTrue("rejected the sensor timer" in window.summary())
+        assertFalse(window.healthy(200))
+        assertFalse(window.confirmedStop())
+        assertEquals(MeterStatus.REJECTED, window.readiness(true, false))
+    }
+
+    @Test fun preAckReportsCannotPassAndARefusalCannotBeReplacedByALateSuccess() {
+        val window = collecting().apply { attempted = true }
+        window.input(sample(), 0, 70, 100)
+        window.input(sample(), 0, 70, 300)
+        window.ack()
+        assertFalse(window.healthy(310))
+        window.input(sample(), 0, 70, 500)
+        window.input(sample(), 0, 70, 500)
+        assertFalse(window.healthy(530))
+        window.input(sample(), 0, 70, 700)
+        assertTrue(window.healthy(710))
+        window.ack(status = 1)
+        window.ack()
+        assertFalse(window.healthy(720))
+        window.stopping = true
+        window.stopped = true
+        window.ack()
+        assertFalse(window.confirmedStop())
+        assertEquals(MeterStatus.REJECTED, window.readiness(true, false))
+    }
+
+    @Test fun silentReadinessRequiresGoodDataAndAnUnambiguousStop() {
+        fun window() = collecting().apply {
+            attempted = true
+            ack()
+            input(sample(), 0, 70, 100)
+            input(sample(), 0, 70, 300)
+        }
+        val noStop = window()
+        assertTrue(noStop.healthy(500))
+        noStop.stopping = true
+        noStop.stopped = true
+        noStop.ack(id = 30)
+        assertEquals(MeterStatus.UNCONFIRMED, noStop.readiness(true, true))
+        noStop.ack(status = 1)
+        noStop.ack()
+        assertEquals(MeterStatus.UNCONFIRMED, noStop.readiness(true, true))
+        val stale = sample().apply { this[66] = -1; this[67] = -1 }
+        for (invalid in listOf(stale, byteArrayOf(2, 2), sample().copyOf(69), null)) {
+            val active = window()
+            if (invalid != null) active.input(invalid, 0, invalid.size, 400)
+            val healthy = active.healthy(if (invalid == null) 1_501 else 500)
+            active.stopping = true
+            active.stopped = true
+            active.ack()
+            assertTrue(active.confirmedStop())
+            val expected = if (invalid?.size == 2) MeterStatus.WEAR else MeterStatus.NO_DATA
+            assertEquals(expected, active.readiness(true, healthy))
+        }
+    }
+
     @Test fun comparisonRequiresTheMatchingSetReplyAndTwoDistinctFreshArrivalTimes() {
         val window = collecting()
         window.input(sample(), 0, 70, 100)
@@ -292,8 +362,12 @@ class HostLibMeterTest {
         assertTrue(live.healthy(300))
         assertTrue(live.healthy(1_500))
         assertFalse(live.healthy(1_501))
+        live.input(sample(), 0, 70, 1_600)
+        assertFalse(live.healthy(1_600))
+        live.input(sample(), 0, 70, 1_800)
+        assertTrue(live.healthy(1_800))
         live.stopping = true
-        assertFalse(live.healthy(300))
+        assertFalse(live.healthy(1_800))
     }
 
     @Test fun staleMarkerOrStatusEndsCollectionEligibilityEvenAfterFreshInputResumes() {
@@ -343,6 +417,57 @@ class HostLibMeterTest {
         stemProbeAllowed = idle, meterPlaybackAllowed = playback,
         stemWrite = { bytes, permit -> permit() && send(bytes.copyOfRange(14, bytes.size)) })
         .also { it.feed(packet(catalog().toByteArray())) }
+
+    @Test fun silentCheckLeavesAnExistingTimerAloneAndDoesNotSpendTheTrial() = runBlocking {
+        manager { error("Unexpected timer write") }.use { link ->
+            assertEquals(MeterStatus.BLOCKED, link.checkMeterReadiness { false }.status)
+            val check = async(start = CoroutineStart.UNDISPATCHED) { link.checkMeterReadiness { true } }
+            link.feed(packet(byteArrayOf(16, 3) + command(31, sample())))
+            val result = check.await()
+            assertFalse(result.ready)
+            assertEquals(MeterStatus.PASSIVE, result.status)
+            assertFalse(link.observeSplNoise().first().bandCheckSpent)
+            assertFalse(link.observeSplNoise().first().playbackCheckSpent)
+        }
+    }
+
+    @Test fun silentCheckRequiresSameOwnerThroughStopAndDoesNotSpendPlaybackOnSuccess() = runBlocking {
+        val ack = packet(byteArrayOf(16, 3, 74, 2, 8, 31))
+        val input = packet(byteArrayOf(16, 5) + command(31, sample()))
+        listOf(MeterStatus.READY, MeterStatus.CHANGED, MeterStatus.UNCONFIRMED).map { expected -> async {
+            val start = CompletableDeferred<Unit>()
+            val stop = CompletableDeferred<Unit>()
+            val writes = mutableListOf<String>()
+            manager {
+                writes += it.toHexString()
+                if (start.isCompleted) stop.complete(Unit) else start.complete(Unit)
+            }.use { link ->
+                val job = async { link.checkMeterReadiness { true } }
+                withTimeout(3_000) { start.await() }
+                link.feed(ack)
+                val reports = launch {
+                    while (!stop.isCompleted) {
+                        link.feed(input)
+                        delay(200)
+                    }
+                }
+                withTimeout(6_000) { stop.await() }
+                reports.cancelAndJoin()
+                if (expected != MeterStatus.UNCONFIRMED) link.feed(ack)
+                if (expected == MeterStatus.CHANGED) link.retireStemProvider()
+                val result = job.await()
+                assertEquals(result.details, expected, result.status)
+                assertEquals(expected == MeterStatus.READY, result.ready)
+                assertTrue(link.observeSplNoise().first().bandCheckSpent)
+                if (result.ready) {
+                    assertEquals(MeterStatus.SPENT, link.checkMeterReadiness { true }.status)
+                    assertFalse(link.observeSplNoise().first().playbackCheckSpent)
+                } else assertTrue(link.observeSplNoise().first().playbackCheckSpent)
+                assertEquals(listOf("420b081f10021a0501c8000000", "420b081f10021a050100000000"), writes)
+            }
+        } }.awaitAll()
+        Unit
+    }
 
     @Test fun rejectedMeasurementsReachOnlyTheActiveMeterAndExcludeLateInput() = runBlocking {
         // The Pixel saved counts, not the failed envelopes. Three distinct synthetic

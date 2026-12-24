@@ -6,6 +6,7 @@ import me.kavishdevar.librepods.core.bluetooth.aacp.MeterFeed
 import me.kavishdevar.librepods.core.bluetooth.aacp.SplNoise
 import me.kavishdevar.librepods.core.bluetooth.att.ATTHandle
 import me.kavishdevar.librepods.core.bluetooth.att.SilentModeResult
+import me.kavishdevar.librepods.core.bluetooth.att.types.hearingAidSettingsCompatibleWithEdits
 import java.util.concurrent.atomic.AtomicBoolean
 
 /** Single private comparison. Only the player that owns this run can enter mode.
@@ -127,7 +128,8 @@ suspend fun AppleDevice.checkPlaybackMeter(
         fun idle() = route() && idleForStemTest()
         if (!idle() || state.value.hearingBackupPair(macAddress.value) != pair || !sensors.noiseReady(expected))
             return@withHearingBackup blocked
-        val before = att.readCharacteristic(ATTHandle.HEARING_AID, ::idle) ?: return@withHearingBackup blocked
+        val before = att.readCharacteristic(ATTHandle.HEARING_AID, ::idle)
+            ?.takeIf(::hearingAidSettingsCompatibleWithEdits) ?: return@withHearingBackup blocked
         val owner = att.sessionToken() ?: return@withHearingBackup blocked
         fun canCompare() = att.ownsSession(owner) && idle()
         if (!att.modeIsOff(::canCompare)) return@withHearingBackup PlaybackMeterReport("Couldn’t verify that test mode is off.")

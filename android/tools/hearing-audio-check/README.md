@@ -99,6 +99,23 @@ A codec error or a failed −40 dBFS positive control exits with code 1. Invalid
 input exits with code 2. Discard partial output on either error. Loss at very
 low levels is a measured result and does not itself fail the tool.
 
+## Check continuous pulses
+
+`hearing_audio_check --precision --continuous` keeps one encoder and decoder
+open for 480 alternating left and right trains at all eight frequencies and
+−60, −105 and −110 dBFS. Each train takes exactly 102,481 frames. Carrying
+the quiet tail into the next 480-frame block visits every possible start
+offset over the run. Padding each train separately would add 239 frames.
+
+The CSV has one row per pulse. `onset_frame` is the scheduled source position.
+After aligning by the 240-frame codec delay, each 100 ms center must stay
+within 0.5 dB of the input and within half a sample of its carrier phase.
+The energy centroid must stay within 1 ms of the envelope midpoint. Including
+both ramps, signal-to-error must exceed 15 dB and opposite-channel energy
+must stay below −40 dB relative to the input. The following 100 ms quiet
+window must stay below −25 dB relative to the center. These are digital
+regression checks. They do not measure real-time delivery or acoustic delay.
+
 ## Check stereo allocation
 
 Run `hearing_audio_check --stereo` and `hearing_audio_check --precision --stereo`.
@@ -191,7 +208,7 @@ effective per-stream attenuation or actual sample values.
 The Android app has a separate, opt-in measurement path. Build with
 `-PpixelHearingBench=true` on a private ARM64 PCM32 build with the seal
 screen available. Both app and Bluetooth process must load the same build.
-With both buds on the table, open Acoustic Seal Test and select Run encoder
+With both buds on the table, open Ear Tip Fit Test and select Run encoder
 comparison. Do not wear the buds during this check. Ordinary builds omit
 the measurement command handler and native observer.
 
@@ -211,6 +228,38 @@ decoded result. A missing record, a clipped window or missing encoder
 input cannot establish encoder loss. The observer decodes a copy of each
 accepted AAC unit locally. It cannot verify delivery to the buds, a remote
 volume acknowledgement or acoustic output.
+
+### Check both channels
+
+The private **Check both channels** action uses the same out-of-ear and
+route checks as the encoder comparison. It does not enter hearing-test mode.
+It sends a separate three-pulse train to the left and right channels at
+250, 500, 1,000, 2,000, 3,000, 4,000, 6,000 and 8,000 Hz. Every train
+uses the precision encoder at the same −66 dBFS digital peak. The test
+does not select an acoustic correction or vary the Bluetooth gain.
+
+The active signal and initial silence match the archived 24A446 source
+model at this digital input after rounding to Q31. The 1.8 s bench window
+omits 16,081 trailing zero frames from the longer 48 kHz reference.
+Service calls add silence between windows. The unit test fingerprints
+the 86,400 frames per active channel and checks the other channel for
+zero. This comparison ends before Android mixing.
+
+For one uninterrupted sweep, supply only its raw `LibrePodsMeter` lines,
+from the ready line through completion. Runs 7–22 alternate left and
+right at each frequency. The earlier six encoder controls are unchanged.
+
+```sh
+python3 -B -m unittest -v test_verify_sweep
+python3 -B verify_sweep.py sweep.txt
+```
+
+The report separates source-to-encoder error, local codec error and total
+digital error for each of the 48 pulse centers. It checks metadata, block
+counts, completeness, channel assignment and digital isolation. Its
+40 dB separation criterion rejects contaminated measurements. A valid
+report can still contain a large level error. No value describes measured
+sound pressure, receiver volume, or a hearing threshold.
 
 ## Silent Bluetooth volume check
 
@@ -259,6 +308,20 @@ share a limit of one timer start per control connection. The app observes
 for 1.2 seconds first. An existing stream blocks Start. The old timer
 interval has no verified readback. The app sends Stop on the same live
 provider in cleanup and watches for late arrivals for 1.2 seconds.
+
+The optional silent sensor check is also available before each eligible
+blind trial. It uses the 5 Hz timer without starting playback, entering
+hearing-test mode or changing volume. The identity shown is the saved
+preference. A saved choice and a count of sensor services do not establish
+permission to start the timer.
+
+A passing check requires an accepted Start, two valid post-acknowledgement
+readings at distinct times, an unchanged provider and route, and a confirmed
+Stop. After a gap longer than six reporting periods, two new readings are
+required. An existing stream is left alone. An ambiguous timer exchange
+blocks further starts on that control connection. Each blind trial checks
+its own feed again. The ordinary 1 and 4 kHz band comparison shares its
+attempt with the silent check. The blind trial has a separate attempt.
 
 After a timer acknowledgement and live baseline, the comparison holds
 one 48 kHz stereo float stream. Each block lasts four seconds. The
@@ -327,6 +390,13 @@ The listener described the second tone as louder. The order was fixed.
 Byte 6 verifies activity at an internal signal point. Equal values
 cannot establish equal acoustic output or any hearing-test calibration.
 
+An offline 9B47 meter model also produced both 11 and 12 for the same
+−60 dBFS, 8 kHz input and fixed gain at 46/127. Moving the tone relative
+to the codec frame changes the decoded waveform enough to cross the
+integer boundary. One count of difference alone cannot establish a gain
+change. Compare the decoded signal for each pass before interpreting the
+sensor codes.
+
 ### Blind comparison in the private preview
 
 The original fixed-order comparison keeps one playback stream open.
@@ -337,8 +407,17 @@ The ordinary half requires a fresh Off readback even if the previous
 half already verified mode exit. Each half then has four seconds of quiet,
 the same four-second 8 kHz tone at −60 dBFS nominal peak, then four
 seconds of quiet. Both halves use 9/25 with a 46/127 confirmation.
-There is a single volume restore at the end of each trial. The order
-is randomized once and reversed for the second trial.
+The blind trial accepts an initial Pixel volume from 10 through 16 of 25.
+Before starting the timer, the app checks that the current Bluetooth
+level matches the selected step, for example 71/127 at 14/25. A stale
+or mismatched reply at this point leaves the attempt and any prior
+answer available. The route, server and volume proof must still match
+after sensor setup. The only playback step is 9. The original step
+is restored once at the end of each trial, subject to ownership,
+mode exit and a fresh acknowledgement. The other comparisons still
+require 16/25.
+
+The order is randomized once and reversed for the second trial.
 
 The first tone frame in each track is 336,000 at 48 kHz. A missed setup
 deadline, less than one 10 ms write of headroom or an underrun makes
@@ -396,7 +475,9 @@ remain visible. An audible change in the noise control or the delay
 between tones could give away the order. The two choices are a check
 for an order effect and cannot establish a level in dB SPL.
 
-Run `IPhoneStimulusReferenceTest`, `HostLibMeterTest`, `MeterPlanTest`, `PlaybackMeterModeTest`,
+Run `IPhoneStimulusReferenceTest`, `IPhoneInterferenceReferenceTest`,
+`IPhoneResultReferenceTest`, `SilentSensorCheckTest`, `HostLibMeterTest`,
+`MeterPlanTest`, `PlaybackMeterModeTest`,
 `ATTManagerTest` and the transport tests above with
 the preview enabled. Recheck the transport with it disabled.
 

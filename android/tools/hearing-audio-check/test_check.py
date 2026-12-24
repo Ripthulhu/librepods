@@ -67,10 +67,27 @@ class DigitalCheck(unittest.TestCase):
                 result = subprocess.run([HOST, *flags, "--levels"], input=text, capture_output=True, text=True)
                 self.assertEqual(result.returncode, 2)
         for invalid in (["--unknown"], ["--precision", "--precision"], ["--levels", "--precision"],
-                        ["--precision", "--levels", "--extra"]):
+                        ["--precision", "--levels", "--extra"], ["--continuous"],
+                        ["--precision", "--continuous", "--levels"]):
             result = subprocess.run([HOST, *invalid], input="", capture_output=True, text=True)
             self.assertEqual(result.returncode, 2)
             self.assertEqual(result.stdout, "")
+
+    def test_continuous_train_boundaries_do_not_round_up_to_blocks(self):
+        result = subprocess.run([HOST, "--precision", "--continuous"], text=True, capture_output=True, check=True)
+        rows = list(csv.DictReader(result.stdout.splitlines()))
+        self.assertEqual(len(rows), 480 * 3)
+        phases = set()
+        for index, row in enumerate(rows):
+            train, pulse = divmod(index, 3)
+            self.assertEqual((int(row["train"]), int(row["pulse"])), (train, pulse))
+            self.assertEqual(row["ear"], "LR"[train % 2])
+            self.assertEqual(int(row["hz"]), (250, 500, 1000, 2000, 3000, 4000, 6000, 8000)[train // 6 % 8])
+            self.assertEqual(int(row["peak_dbfs"]), (-60, -105, -110)[train // 2 % 3])
+            onset = int(row["onset_frame"])
+            self.assertEqual(onset, train * 102481 + 4800 + pulse * 19200)
+            phases.add(onset % 480)
+        self.assertEqual(phases, set(range(480)))
 
     def test_precision_is_explicit_and_preserves_the_csv_contract(self):
         def measure(*flags):

@@ -4,6 +4,7 @@ package me.kavishdevar.librepods.core.devices
 import me.kavishdevar.librepods.core.bluetooth.aacp.types.ControlCommandIdentifier
 import me.kavishdevar.librepods.core.bluetooth.aacp.types.ControlCommandIdentifier.HEARING_AID_GENERIC
 import me.kavishdevar.librepods.core.bluetooth.aacp.types.ControlCommandIdentifier.HPS_GAIN_SWIPE
+import me.kavishdevar.librepods.core.bluetooth.att.types.hearingAidSettingsWritable
 import me.kavishdevar.librepods.core.bluetooth.att.types.parseHearingAidSettingsResponse
 import me.kavishdevar.librepods.core.bluetooth.att.types.parseTransparencySettingsResponse
 import java.nio.ByteBuffer
@@ -40,16 +41,17 @@ class HearingBackup private constructor(
 ) {
     val hasGainSwipe get() = gain != null
     val hasSupport get() = support != null
+    val fittingWritable get() = hearingAidSettingsWritable(fitting)
 
     // Private on-device storage check. Recreate this from the immutable original on each
     // connection. Only the sixteen float fields differ, never the fine adjustments.
     fun temporaryAudiogram(): HearingBackup? {
+        if (!fittingWritable) return null
         val copy = fitting.copyOf()
         val bytes = ByteBuffer.wrap(copy).order(ByteOrder.LITTLE_ENDIAN)
         for (start in intArrayOf(4, 52)) for (i in 0 until 8) {
             val offset = start + i * 4
             val original = bytes.getFloat(offset)
-            if (original !in 0f..90f) return null
             bytes.putFloat(offset, if (original >= 1f) original - 1f else original + 1f)
         }
         val trial = checked(pair, copy, transparency, modes, gain, support) ?: return null
@@ -94,6 +96,8 @@ class HearingBackup private constructor(
 
     /** Do not provision enrollment or region, or guess what an unavailable control used to be. */
     fun restorableFrom(live: HearingBackup): Boolean {
+        // A restore can start with an unrelated control. Reject the entire plan before the first write.
+        if (!fittingWritable || !live.fittingWritable) return false
         val changes = changesFrom(live)
         if (changes.isEmpty() || HearingChange.SUPPORT in changes || hasGainSwipe != live.hasGainSwipe) return false
         if (custom && shared || live.custom && live.shared) return false

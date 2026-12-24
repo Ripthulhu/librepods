@@ -130,6 +130,16 @@ class SensorTransportTest {
         assertArrayEquals(record, parser.feed(record).single())
     }
 
+    @Test fun wxPayloadLimitExcludesTheHeaderAndIsIndependentOfReadBoundaries() {
+        val maximum = frame().copyOf(12 + 16_384).apply { this[10] = 0; this[11] = 0x40 }
+        val parser = SensorFrames()
+        assertArrayEquals(maximum, parser.feed(maximum).single())
+        assertTrue(parser.feed(maximum.copyOf(12)).isEmpty())
+        val both = parser.feed(maximum.copyOfRange(12, maximum.size) + maximum)
+        assertEquals(2, both.size)
+        both.forEach { assertArrayEquals(maximum, it) }
+    }
+
     @Test fun logFiveUsesTheCapturedTrailerIncludedInTheDeclaredLength() {
         val record = frame(5)
         assertEquals(0xff.toByte(), record.last())

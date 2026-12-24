@@ -14,6 +14,9 @@ import me.kavishdevar.librepods.core.bluetooth.aacp.ListeningMark
 import me.kavishdevar.librepods.core.bluetooth.aacp.ListeningSenderEvidence
 import me.kavishdevar.librepods.core.bluetooth.aacp.ListeningSession
 import me.kavishdevar.librepods.core.bluetooth.aacp.MticDiagnosticsArchive
+import me.kavishdevar.librepods.core.bluetooth.aacp.MticHistoryEntry
+import me.kavishdevar.librepods.core.bluetooth.aacp.MticReport
+import me.kavishdevar.librepods.core.bluetooth.aacp.MticValues
 import me.kavishdevar.librepods.presentation.design.DesignSystem
 import me.kavishdevar.librepods.presentation.design.LibrePodsTheme
 import org.junit.Assert.*
@@ -34,6 +37,24 @@ class PlaybackPanelTest {
     @get:Rule val compose = createComposeRule()
     private fun label(id: Int, vararg args: Any) =
         compose.onNodeWithText(RuntimeEnvironment.getApplication().getString(id, *args))
+
+    @Test fun inCaseDiagnosticsShowRawToneResultsWithTheirLimitations() {
+        val tones = listOf(250, 500, 1000, 2000, 3000, 4000, 6000, 8000).mapIndexed { i, hz ->
+            MticValues.InCaseTone(hz, 990 + i, 35 + i)
+        }
+        val report = MticReport("A3064", 0xa0000, 2, 1, MticValues.InCaseCalibration(1, 10, tones))
+        compose.setContent {
+            LibrePodsTheme(designSystem = DesignSystem.Apple) {
+                MticReportCard(MticHistoryEntry(1, 2, "test", 0, 0, 1000, report, null))
+            }
+        }
+        label(R.string.reports_in_case_note).assertIsDisplayed()
+        label(R.string.reports_in_case_codes, 1, 10).assertIsDisplayed()
+        compose.onNodeWithText("250").assertIsDisplayed()
+        compose.onNodeWithText("8000").assertIsDisplayed()
+        compose.onNodeWithText("997").assertIsDisplayed()
+        compose.onNodeWithText("42").assertIsDisplayed()
+    }
 
     @Test fun openingPlaybackNeverEnablesCaptureAndReportsAreAvailableWhenOff() {
         val archive = MticDiagnosticsArchive()

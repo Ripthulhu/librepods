@@ -18,6 +18,7 @@ import androidx.compose.ui.test.performTextReplacement
 import me.kavishdevar.librepods.R
 import me.kavishdevar.librepods.core.bluetooth.aacp.types.AudioSourceType
 import me.kavishdevar.librepods.core.devices.AppleState
+import me.kavishdevar.librepods.core.devices.SettingsReadStatus
 import me.kavishdevar.librepods.presentation.design.DesignSystem
 import me.kavishdevar.librepods.presentation.design.LibrePodsTheme
 import me.kavishdevar.librepods.presentation.viewmodel.hearingEditorIdle
@@ -117,6 +118,16 @@ class HearingThresholdEntryTest {
         assertFalse(idle.copy(microphoneState = idle.microphoneState.copy(isActive = true)).hearingEditorIdle())
     }
 
+    @Test fun aPartialRestoreOrMissingReadCannotSupplyTheCurrentCurveForImport() {
+        val state = AppleState(controlSession = 4, hearingAidData = record(),
+            hearingAidReadStatus = SettingsReadStatus.AVAILABLE)
+        assertArrayEquals(state.hearingAidData, state.currentFitting())
+        assertNull(state.copy(controlSession = 0).currentFitting())
+        assertNull(state.copy(hearingRestoreUnconfirmed = true).currentFitting())
+        for (status in SettingsReadStatus.entries - SettingsReadStatus.AVAILABLE)
+            assertNull(state.copy(hearingAidReadStatus = status).currentFitting())
+    }
+
     @Test fun partialRestoreHidesStaleThresholdsAndExplainsHowToRecover() {
         val partial = mutableStateOf(true)
         val application = RuntimeEnvironment.getApplication()
@@ -136,6 +147,22 @@ class HearingThresholdEntryTest {
         compose.onNodeWithText(warning).assertDoesNotExist()
         compose.onNodeWithText(instruction).assertExists()
         field().assertExists()
+    }
+
+    @Test fun aNegativeReadingIsVisibleButCannotAuthorizeAnEditToEitherEar() {
+        val signed = record().also { ByteBuffer.wrap(it).order(ByteOrder.LITTLE_ENDIAN).putFloat(4, -7.5f) }
+        compose.setContent {
+            LibrePodsTheme(designSystem = DesignSystem.Material) {
+                UpdateHearingTestScreen(data = signed, session = 1, enabled = true, navigateBack = null,
+                    onEdit = { fail("A read-only profile cannot start an edit") })
+            }
+        }
+        field().assertTextEquals("-7.5")
+        val application = RuntimeEnvironment.getApplication()
+        compose.onNodeWithText(application.getString(R.string.hearing_settings_read_only)).assertExists()
+        compose.onNodeWithText(application.getString(R.string.hearing_test_value_instruction)).assertDoesNotExist()
+        assertNull(updateHearingThreshold(signed, 0, true, 0f))
+        assertNull(updateHearingThreshold(signed, 7, false, 10f))
     }
 
     @Test fun aBandEditPreservesEveryOtherBandAndAdjustmentByte() {

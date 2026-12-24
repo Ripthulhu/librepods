@@ -2,13 +2,14 @@
 #include "airpods_packets.h"
 #include "logger.h"
 #include "eardetection.hpp"
-#include "playerstatuswatcher.h"
 #include "pulseaudiocontroller.h"
 
 #include <QDebug>
 #include <utility>
 #include <QDBusConnection>
 #include <QDBusConnectionInterface>
+#include <QDBusInterface>
+#include <QDBusReply>
 
 MediaController::MediaController(QObject *parent) : QObject(parent) {
   m_profileRetry.setSingleShot(true);
@@ -77,17 +78,6 @@ void MediaController::setEarDetectionBehavior(EarDetectionBehavior behavior)
   if (behavior == Disabled) pausedByAppServices.clear();
   earDetectionBehavior = behavior;
   LOG_INFO("Set ear detection behavior to: " << behavior);
-}
-
-void MediaController::followMediaChanges() {
-  playerStatusWatcher = new PlayerStatusWatcher("", this);
-  connect(playerStatusWatcher, &PlayerStatusWatcher::playbackStatusChanged,
-          this, [this](const QString &status)
-          {
-            LOG_DEBUG("Playback status changed: " << status);
-            MediaState state = mediaStateFromPlayerctlOutput(status);
-            emit mediaStateChanged(state);
-          });
 }
 
 bool MediaController::isActiveOutputDeviceAirPods() {
@@ -185,17 +175,6 @@ void MediaController::setConnectedDeviceMacAddress(const QString &macAddress) {
   m_deviceOutputName = getAudioDeviceName();
   m_cachedA2dpProfile.clear();
   LOG_INFO("Device output name set to: " << m_deviceOutputName);
-}
-
-MediaController::MediaState MediaController::mediaStateFromPlayerctlOutput(
-    const QString &output) const {
-  if (output == "Playing") {
-    return MediaState::Playing;
-  } else if (output == "Paused") {
-    return MediaState::Paused;
-  } else {
-    return MediaState::Stopped;
-  }
 }
 
 void MediaController::play()

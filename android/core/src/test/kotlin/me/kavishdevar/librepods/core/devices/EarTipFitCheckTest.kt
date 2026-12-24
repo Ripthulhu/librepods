@@ -7,6 +7,9 @@ import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
+import me.kavishdevar.librepods.core.bluetooth.aacp.packet.AACPPacket
+import me.kavishdevar.librepods.core.bluetooth.aacp.types.MessageOpcode
+import me.kavishdevar.librepods.core.bluetooth.aacp.withBudRole
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -30,6 +33,25 @@ class EarTipFitCheckTest {
         owned = true
         assertEquals(1, guardedSealCheck({ owned }) { 1 })
         assertNull(guardedSealCheck({ owned }) { owned = false; 2 })
+    }
+
+    @Test fun fitNeedsASettledPrimaryAndRejectsAnEntireSwapBetweenChecks() = runBlocking {
+        fun role(value: Byte) = AACPPacket.createUnknownPacket(MessageOpcode.BUD_ROLE, byteArrayOf(value, 0, 0, 0))
+        assertNull(AppleState().fitPrimaryGeneration)
+        assertNull(AppleState().withBudRole(role(0)).fitPrimaryGeneration)
+        val left = AppleState().withBudRole(role(1))
+        val generation = requireNotNull(left.fitPrimaryGeneration)
+        assertNull(left.copy(stemPrimarySwitching = true).fitPrimaryGeneration)
+        assertNull(left.withBudRole(null).fitPrimaryGeneration)
+        assertNotEquals(generation, left.withBudRole(null).withBudRole(role(1)).fitPrimaryGeneration)
+        var state = left
+        val result = guardedSealCheck({ state.fitPrimaryGeneration == generation }) {
+            state = state.withBudRole(role(2)).withBudRole(role(1))
+            1
+        }
+        assertEquals(left.budRoleRaw, state.budRoleRaw)
+        assertNull(result)
+        assertEquals(generation, left.withBudRole(role(1)).fitPrimaryGeneration)
     }
 
     @Test fun interruptionCancelsPlaybackAndWaitsForCleanup() = runBlocking {

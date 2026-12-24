@@ -22,6 +22,8 @@ internal class SensorReports {
     var motionDescriptorSeen = false
         private set
     private var heartDescriptorSeen = false
+    // An address explicitly claimed or withdrawn cannot be guessed again on this socket.
+    private val retiredFallbacks = mutableSetOf<Int>()
     private var lastDescriptorSequence: Int? = null
     private var atSequenceWrap = false
 
@@ -29,7 +31,7 @@ internal class SensorReports {
         val previousMotion = effectiveMotionService(legacyMotionService)
         val changed = discover(data, atSequenceWrap)
         atSequenceWrap = data.seq == MAX_ENVELOPE_SEQUENCE || (data.seq == 0 && atSequenceWrap)
-        // A heart descriptor can also retire a legacy fallback address it now owns.
+        // A different sensor can also take over a legacy motion address.
         val motionChanged = (changed and MOTION_MAPPING_CHANGED) != 0 ||
             previousMotion != effectiveMotionService(legacyMotionService)
         return Batch(motionChanged, (changed and HEART_MAPPING_CHANGED) != 0,
@@ -37,13 +39,32 @@ internal class SensorReports {
     }
 
     private fun discover(data: SensorDataWX, atSequenceWrap: Boolean): Int {
-        if (data.logType !in setOf(1, 3) || data.sensorDescriptorCount !in 1..96) return 0
+        if (data.logType != 1 && data.logType != 3 || data.sensorDescriptorCount > 96) return 0
+        val removal = data.unknownFields.hasField(6)
+        if (!removal && data.sensorDescriptorCount == 0) return 0
+        val touched = mutableSetOf<Int>()
+        if (removal) {
+            // Conservatively stop using IDs named by the observed (08 id) shape.
+            // The general meaning of field 6 is unknown. Ignore mixed wire types.
+            val field = data.unknownFields.getField(6)
+            if (field.varintList.isNotEmpty() || field.fixed32List.isNotEmpty() || field.fixed64List.isNotEmpty()) return 0
+            if (field.groupList.isNotEmpty()) return 0
+            val entries = field.lengthDelimitedList
+            if (entries.size !in 1..96) return 0
+            for (entry in entries) {
+                if (entry.size() != 2 || entry.byteAt(0).toInt() != 8) return 0
+                val service = entry.byteAt(1).toInt()
+                if (service !in 1..127) return 0
+                touched += service
+            }
+        }
         val announced = data.sensorDescriptorList.mapNotNull { descriptor ->
             val service = descriptor.serviceValue.takeIf { it in 1..127 } ?: return 0
-            SensorDescriptorLayout.parse(descriptor.sensorDescriptor.toByteArray())?.let { service to it }
+            val layout = SensorDescriptorLayout.service(descriptor.sensorDescriptor.toByteArray()) ?: return@mapNotNull null
+            if (!touched.add(service)) return 0
+            SensorDescriptorLayout.kind(layout)?.let { service to it }
         }
-        if (announced.any { item -> announced.any {
-                (item.first == it.first) != (item.second == it.second) } }) return 0
+        if (touched.isEmpty() || announced.distinctBy { it.second }.size != announced.size) return 0
         // A descriptor at one can follow normal rollover even when the most recent descriptors are older.
         val continued = atSequenceWrap && announced.isNotEmpty() && announced.all { (service, kind) ->
             service == when (kind) {
@@ -51,12 +72,13 @@ internal class SensorReports {
                 SensorDescriptorLayout.Kind.HEART_RATE -> heartRateService
             }
         }
-        val restart = data.seq == 1 && (lastDescriptorSequence ?: 0) > 1 && !continued
-        var motion = if (restart) null else motionService
-        var heart = if (restart) null else heartRateService
+        val restart = data.sensorDescriptorCount > 0 && data.seq == 1 && (lastDescriptorSequence ?: 0) > 1 && !continued
+        // A valid unrelated layout at a previously bound address replaces its old identity.
+        var motion = motionService?.takeUnless { restart || it in touched }
+        var heart = heartRateService?.takeUnless { restart || it in touched }
         for ((service, kind) in announced) when (kind) {
-            SensorDescriptorLayout.Kind.MOTION -> { if (heart == service) return 0; motion = service }
-            SensorDescriptorLayout.Kind.HEART_RATE -> { if (motion == service) return 0; heart = service }
+            SensorDescriptorLayout.Kind.MOTION -> motion = service
+            SensorDescriptorLayout.Kind.HEART_RATE -> heart = service
         }
         val changed = (if (restart || motion != motionService) MOTION_MAPPING_CHANGED else 0) or
             (if (restart || heart != heartRateService) HEART_MAPPING_CHANGED else 0)
@@ -64,12 +86,13 @@ internal class SensorReports {
         heartRateService = heart
         motionDescriptorSeen = motionDescriptorSeen || motion != null
         heartDescriptorSeen = heartDescriptorSeen || heart != null
-        lastDescriptorSequence = data.seq
+        retiredFallbacks += touched
+        if (data.sensorDescriptorCount > 0) lastDescriptorSequence = data.seq
         return changed
     }
 
-    private fun effectiveMotionService(fallback: Int?): Int? = motionService ?:
-        fallback?.takeUnless { motionDescriptorSeen || it == heartRateService }
+    fun effectiveMotionService(fallback: Int?): Int? = motionService ?:
+        fallback?.takeUnless { motionDescriptorSeen || it in retiredFallbacks }
 
     private fun motions(data: SensorDataWX, fallback: Int?): List<Motion> {
         if (data.logType !in setOf(1, 3, 5, 7)) return emptyList()
@@ -101,7 +124,7 @@ internal class SensorReports {
         val service = data.command.serviceValue
         if (heartRateService != null) {
             if (service != heartRateService) return null
-        } else if (heartDescriptorSeen || service !in setOf(19, 20, 84) || service == motionService) return null
+        } else if (heartDescriptorSeen || service !in setOf(19, 20, 84) || service in retiredFallbacks) return null
         val bytes = data.command.payload.toByteArray()
         if (bytes.size != 18 || bytes[1].toInt() and 255 !in 30..220 || bytes[2].toInt() and 255 < 0x80 ||
             HEART_TAILS.none { it.indices.all { index -> it[index] == bytes[15 + index] } }) return null

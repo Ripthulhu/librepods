@@ -273,8 +273,11 @@ remains the historical baseline.
 
 ## Features excluded from the new-feature shortlist
 
-The current fork already has case-sound controls and volume, optimized-charging
-settings, battery-health statistics, and high-quality microphone capture.
+The current fork has [charging-case preferences](../protocol/case.md#charging-case-preferences),
+optimized charging, battery health and high-quality microphone capture.
+On 9B47 the earbud preference left the charging chime audible. The
+[direct case control](../protocol/case.md#direct-charging-chime-control)
+depends on case pairing. The earbud volume command did not update storage.
 The old upstream-difference notes are not a reliable inventory of this fork's
 current runtime. The case/source audit and existing
 [HQ communication documentation](../../android/HQ-COMMUNICATION.md) establish

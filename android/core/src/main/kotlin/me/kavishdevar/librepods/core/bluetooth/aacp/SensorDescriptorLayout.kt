@@ -11,15 +11,14 @@ internal object SensorDescriptorLayout {
     class Service(val name: String, val hid: ByteArray?, val maxReportSize: Long?, val location: Long?,
         val accessory: Boolean)
 
-    fun parse(data: ByteArray): Kind? {
-        val service = service(data) ?: return null
-        return when {
-            service.name == "devmotion6" && service.maxReportSize == 191L &&
-                service.hid.contentEquals(MOTION_DESCRIPTOR) -> Kind.MOTION
-            service.name == "HeartRate" && service.maxReportSize == 601L &&
-                service.hid.contentEquals(HEART_DESCRIPTOR) -> Kind.HEART_RATE
-            else -> null
-        }
+    fun parse(data: ByteArray): Kind? = service(data)?.let(::kind)
+
+    fun kind(service: Service): Kind? = when {
+        service.name == "devmotion6" && service.maxReportSize == 191L &&
+            service.hid.contentEquals(MOTION_DESCRIPTOR) -> Kind.MOTION
+        service.name == "HeartRate" && service.maxReportSize == 601L &&
+            service.hid.contentEquals(HEART_DESCRIPTOR) -> Kind.HEART_RATE
+        else -> null
     }
 
     fun service(data: ByteArray): Service? = try {

@@ -1,9 +1,14 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 package me.kavishdevar.librepods.presentation.screens.apple
 
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.SoundEffectOnInteraction
 import androidx.compose.ui.res.stringResource
@@ -18,18 +23,21 @@ import kotlinx.coroutines.withContext
 import me.kavishdevar.librepods.R
 import me.kavishdevar.librepods.core.bluetooth.att.types.HearingDiagnosticHistory
 import me.kavishdevar.librepods.core.bluetooth.att.types.SavedEarMeasurement
+import me.kavishdevar.librepods.core.bluetooth.att.types.SavedHearingDiagnostics
 import me.kavishdevar.librepods.core.bluetooth.att.types.VentSelection
 import me.kavishdevar.librepods.core.devices.AppleDevice
-import me.kavishdevar.librepods.core.devices.AppleState
+import me.kavishdevar.librepods.core.devices.ConnectionState
 import me.kavishdevar.librepods.core.devices.SavedDiagnosticsTarget
 import me.kavishdevar.librepods.core.devices.readSavedHearingDiagnostics
 import me.kavishdevar.librepods.core.devices.savedDiagnosticsTarget
 import me.kavishdevar.librepods.presentation.components.primitives.StyledList
+import me.kavishdevar.librepods.presentation.components.primitives.StyledScaffold
 import me.kavishdevar.librepods.presentation.components.primitives.StyledListItemOrientation
 import me.kavishdevar.librepods.presentation.components.primitives.styledListItem
 import me.kavishdevar.librepods.presentation.viewmodel.AppleViewModel
 import me.kavishdevar.librepods.utils.HearingDiagnosticStore
 import java.time.Instant
+import java.time.ZoneOffset
 
 internal sealed interface DiagnosticView {
     object Idle : DiagnosticView
@@ -37,8 +45,7 @@ internal sealed interface DiagnosticView {
     object Unavailable : DiagnosticView
     object StorageError : DiagnosticView
     data class Invalid(val left: Int, val right: Int) : DiagnosticView
-    data class Result(val history: HearingDiagnosticHistory) : DiagnosticView
-    data class Stored(val left: SavedEarMeasurement, val right: SavedEarMeasurement) : DiagnosticView
+    data class Result(val record: SavedHearingDiagnostics, val history: HearingDiagnosticHistory? = null) : DiagnosticView
 }
 
 private suspend fun AppleDevice.loadDiagnostics(target: SavedDiagnosticsTarget): DiagnosticView =
@@ -50,7 +57,7 @@ private suspend fun AppleDevice.loadDiagnostics(target: SavedDiagnosticsTarget):
         } catch (_: Exception) {
             null
         } ?: return@withContext DiagnosticView.Unavailable
-        if (!target.supportsVentEstimate) return@withContext DiagnosticView.Stored(record.left, record.right)
+        if (!target.supportsVentEstimate) return@withContext DiagnosticView.Result(record)
         val history = try {
             HearingDiagnosticStore(context.noBackupFilesDir).observe(target.pair, record, Instant.now())
         } catch (e: CancellationException) {
@@ -58,30 +65,52 @@ private suspend fun AppleDevice.loadDiagnostics(target: SavedDiagnosticsTarget):
         } catch (_: Exception) {
             return@withContext DiagnosticView.StorageError
         }
-        if (history != null) DiagnosticView.Result(history)
+        if (history != null) DiagnosticView.Result(record, history)
         else DiagnosticView.Invalid(record.left.measurementStatus, record.right.measurementStatus)
     }
 
 @Composable
-internal fun HearingDiagnosticsSection(viewModel: AppleViewModel, state: AppleState, showEstimate: Boolean = true) {
+internal fun AirPodsDiagnosticsScreen(viewModel: AppleViewModel, navigateBack: (() -> Unit)?) {
+    val ui by viewModel.uiState.collectAsState()
+    val connection by viewModel.connectionState.collectAsState()
     val device = viewModel.hearingBackupDevice
+    val state = ui.state
     val address = device.macAddress.value
     val target = remember(address, state.liveFirmwareMetadata, state.controlSession,
         state.stemActionGeneration, state.stemPrimarySwitching, state.budRoleRaw.firstOrNull()) {
         state.savedDiagnosticsTarget(address)
-    } ?: return
-    if (showEstimate != target.supportsVentEstimate) return
-    if (!showEstimate) Spacer(Modifier.height(16.dp))
-    key(device, target) {
-        val scope = rememberCoroutineScope()
-        var view by remember { mutableStateOf<DiagnosticView>(DiagnosticView.Idle) }
-        HearingDiagnosticsPanel(view, savedOnly = !showEstimate) {
-            if (view != DiagnosticView.Busy) {
-                if (viewModel.hearingEditorsIdle()) {
-                    view = DiagnosticView.Busy
-                    scope.launch { view = device.loadDiagnostics(target) }
-                } else view = DiagnosticView.Unavailable
+    }
+    StyledScaffold(title = stringResource(R.string.vent_title), navigateBack = navigateBack) { top, bottom ->
+        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainer),
+            contentAlignment = Alignment.TopCenter) {
+            Column(Modifier.widthIn(max = 572.dp).fillMaxWidth().verticalScroll(rememberScrollState())
+                .padding(start = 16.dp, end = 16.dp, top = top + 8.dp, bottom = bottom + 16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                val connected = connection == ConnectionState.CONNECTED &&
+                    ui.metadata.model == state.liveFirmwareMetadata?.model
+                if (!connected || target == null || state.hearingRestoreUnconfirmed) {
+                    Text(stringResource(if (state.hearingRestoreUnconfirmed) R.string.diagnostics_restore
+                        else R.string.diagnostics_connect), Modifier.padding(16.dp),
+                        style = MaterialTheme.typography.bodyMedium)
+                } else key(device, target) {
+                    if (target.supportsSpeakerCheck) SpeakerCheckSection(viewModel, device, target, state)
+                    SavedDiagnostics(viewModel, device, target)
+                }
             }
+        }
+    }
+}
+
+@Composable
+private fun SavedDiagnostics(viewModel: AppleViewModel, device: AppleDevice, target: SavedDiagnosticsTarget) {
+    val scope = rememberCoroutineScope()
+    var view by remember { mutableStateOf<DiagnosticView>(DiagnosticView.Idle) }
+    HearingDiagnosticsPanel(view, savedOnly = !target.supportsVentEstimate) {
+        if (view != DiagnosticView.Busy) {
+            if (viewModel.hearingEditorsIdle()) {
+                view = DiagnosticView.Busy
+                scope.launch { view = device.loadDiagnostics(target) }
+            } else view = DiagnosticView.Unavailable
         }
     }
 }
@@ -89,12 +118,13 @@ internal fun HearingDiagnosticsSection(viewModel: AppleViewModel, state: AppleSt
 @Composable
 internal fun HearingDiagnosticsPanel(view: DiagnosticView, savedOnly: Boolean = false, onRead: () -> Unit) {
     val message = when (view) {
-        DiagnosticView.Idle, is DiagnosticView.Stored -> null
+        DiagnosticView.Idle -> null
         DiagnosticView.Busy -> R.string.vent_busy
         DiagnosticView.Unavailable -> if (savedOnly) R.string.saved_diagnostics_unavailable else R.string.vent_unavailable
         DiagnosticView.StorageError -> R.string.vent_storage
         is DiagnosticView.Invalid -> R.string.vent_invalid
-        is DiagnosticView.Result -> when (view.history.estimate) {
+        is DiagnosticView.Result -> when (view.history?.estimate) {
+            null -> null
             VentSelection.NORMAL -> R.string.vent_normal
             VentSelection.LEFT -> R.string.vent_left
             VentSelection.RIGHT -> R.string.vent_right
@@ -105,19 +135,24 @@ internal fun HearingDiagnosticsPanel(view: DiagnosticView, savedOnly: Boolean = 
     }
     val details = when (view) {
         is DiagnosticView.Invalid -> stringResource(R.string.vent_flags, view.left, view.right)
-        is DiagnosticView.Result -> with(view.history) {
+        is DiagnosticView.Result -> view.history?.run {
             val counts = stringResource(R.string.vent_counts, updates, left.rearVent, right.rearVent)
             if (needsRetest) counts + "\n" + stringResource(R.string.vent_retest) else counts
         }
         else -> null
     }
     SoundEffectOnInteraction(enabled = false) {
-        StyledList(title = stringResource(R.string.vent_title),
+        StyledList(title = stringResource(R.string.diagnostics_saved),
             description = stringResource(if (savedOnly) R.string.saved_diagnostics_detail else R.string.vent_detail),
             key = view) {
-            if (view is DiagnosticView.Stored) {
-                for ((side, ear) in listOf(R.string.left to view.left, R.string.right to view.right)) {
-                    styledListItem(contentText = stringResource(side), supportingText = savedEarSummary(ear),
+            if (view is DiagnosticView.Result) {
+                for ((side, ear) in listOf(R.string.left to view.record.left, R.string.right to view.record.right)) {
+                    // Only the Pro 3 history reader validates timestamps as epoch seconds.
+                    val label = if (view.history == null) stringResource(side) else {
+                        val date = Instant.ofEpochSecond(ear.timestamp.toLong()).atOffset(ZoneOffset.UTC).toLocalDate()
+                        stringResource(R.string.saved_diagnostics_ear_date, stringResource(side), date.toString())
+                    }
+                    styledListItem(contentText = label, supportingText = savedEarSummary(ear),
                         orientation = StyledListItemOrientation.Vertical)
                 }
             }

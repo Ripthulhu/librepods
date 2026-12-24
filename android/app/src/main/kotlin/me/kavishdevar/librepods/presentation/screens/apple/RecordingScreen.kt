@@ -56,14 +56,14 @@ fun RecordingScreenRoute(viewModel: AppleViewModel, navigateBack: (() -> Unit)?)
     val controller = viewModel.audioController
     val recordings by produceState<List<Recording>?>(null, viewModel, controller) {
         val finished = controller?.microphone?.state?.map {
-            // STOPPING and the later phases are published after the WAV writer closes.
+            // STOPPING still drains accepted audio and finalizes the WAV header.
             when (it.phase) {
-                MicrophonePhase.STARTING, MicrophonePhase.CAPTURING -> null
-                else -> it.generation
+                MicrophonePhase.STARTING, MicrophonePhase.CAPTURING, MicrophonePhase.STOPPING -> null
+                MicrophonePhase.RECOVERING, MicrophonePhase.IDLE, MicrophonePhase.ERROR -> it.generation
             }
         } ?: flowOf(0L)
         finished.distinctUntilChanged().collect { generation ->
-            if (value == null || generation != null)
+            if (generation != null)
                 value = withContext(Dispatchers.IO) { viewModel.recordings() }
         }
     }

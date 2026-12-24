@@ -3,6 +3,7 @@ cmake_minimum_required(VERSION 3.22.1)
 project("l2c_fcr_hook")
 set(CMAKE_CXX_STANDARD 23)
 option(LIBREPODS_HEARING_BENCH "Private, out-of-ear Pixel signal comparison" OFF)
+option(LIBREPODS_FINDMY_RUST "Private build with the rustpush registration reader" OFF)
 option(LIBREPODS_PRIVATE_OWNED_FDK "Build the bundled AAC-ELD encoder; see AAC-ELD-XPOSED.md licensing notes" ON)
 option(LIBREPODS_PRIVATE_WIDE_PCM "Use PCM32/Q31 input for the Pixel AAC-ELD encoder" ON)
 if(LIBREPODS_PRIVATE_WIDE_PCM AND NOT LIBREPODS_PRIVATE_OWNED_FDK)
@@ -26,6 +27,9 @@ endif()
 
 if(ANDROID_ABI STREQUAL "arm64-v8a")
     add_subdirectory(spatial)
+endif()
+if(LIBREPODS_FINDMY_RUST)
+    add_subdirectory(findmy)
 endif()
 
 add_library(hiddenapi SHARED

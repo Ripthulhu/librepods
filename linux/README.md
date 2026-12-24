@@ -42,8 +42,7 @@ Choose **Open** or **Settings** from the tray menu.
 | Settings | Pause when you remove one AirPod, wait until you remove both or choose **Never**. Rename the pair while connected. |
 | Desktop integration | Enable startup at login and system notifications. |
 
-The optional phone address belongs to the older cross-device integration.
-Leave it empty for a direct connection between your AirPods and Linux.
+LibrePods connects directly to the AirPods paired with your Linux desktop.
 On compatible AirPods, **One Bud ANC Mode** requests noise cancellation
 when wearing a single AirPod.
 
@@ -59,8 +58,13 @@ shortcut, give the full path to the executable.
 ./linux/build/librepods-ctl noise:off
 ```
 
-The command sends a request to the desktop app. Check the tray menu for the
-reported mode. Availability depends on your AirPods model and settings.
+The command exits with status 0 once the desktop app queues the full request
+on the AirPods connection. Check the tray menu for the mode the AirPods
+report. Availability depends on your model and settings.
+
+An invalid command or extra argument returns status 2. A missing desktop app,
+disconnected AirPods, a failed write or a missing reply returns status 1.
+Use the desktop app and command from the same build.
 
 ## If stem presses do not reach the media player
 
@@ -82,7 +86,7 @@ monitor.bluez.properties = {
 
 ## Run the tests
 
-The device state and single-instance tests use Qt. The conversation volume
+The device state, command and single-instance tests use Qt. The conversation volume
 test needs `pulseaudio`, `pactl` and `dbus-run-session` (`pulseaudio`,
 `pulseaudio-utils` and `dbus-daemon` on Debian or Ubuntu). It runs a test
 player on a private session bus and uses a temporary virtual audio output.

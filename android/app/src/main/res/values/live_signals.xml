@@ -131,13 +131,13 @@
     <string name="stem_test_touch">Touch</string>
     <string name="stem_test_scale">Each line shows up to 120 readings in sensor units. Gaps mean a reading was unavailable. The sensor number doesn\'t identify the left or right ear.</string>
     <string name="stem_auto_title">Automatic stem discovery</string>
-    <string name="stem_auto_summary">Check this pair for stem sensors on idle Bluetooth reconnects.</string>
+    <string name="stem_auto_summary">Check for sensors when this pair reconnects and audio is idle. Controls stay connected during the check.</string>
     <string name="stem_auto_question">Enable automatic stem discovery?</string>
     <string name="stem_auto_warning">Nothing is sent now. Each time LibrePods sees this pair disconnect from Bluetooth Classic, it can send one experimental Fast Connect request when the controls first reconnect. It skips busy connections and never starts the raw sensor test.\n\nFast Connect may change how your AirPods connect. Turning this off stops future requests. There is no verified way to undo a change already made.</string>
     <string name="stem_auto_enable">Enable for this pair</string>
     <string name="stem_next_action">Check on next Bluetooth connection…</string>
     <string name="stem_next_title">Try Fast Connect on the next connection?</string>
-    <string name="stem_next_description">Within two minutes, disconnect this pair in LibrePods first, then disconnect and reconnect it in Bluetooth settings. Keep playback, calls, microphone use and sensors off. LibrePods will try one experimental Fast Connect request before normal setup. This may change how your AirPods connect. There is no verified undo. No raw sensor test will start.</string>
+    <string name="stem_next_description">Within two minutes, disconnect this pair in LibrePods first, then disconnect and reconnect it in Bluetooth settings. Keep playback, calls, microphone use and sensors off. LibrePods will try one experimental Fast Connect request during normal setup. This may change how your AirPods connect. There is no verified undo. No raw sensor test will start.</string>
     <string name="stem_next_confirm">Try on next connection</string>
     <string name="stem_next_waiting">Ready for one Bluetooth reconnect. Keep audio paused. This request expires after two minutes.</string>
 </resources>

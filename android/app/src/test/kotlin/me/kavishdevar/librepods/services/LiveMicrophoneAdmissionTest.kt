@@ -8,6 +8,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -125,6 +126,28 @@ class LiveMicrophoneAdmissionTest {
                 verify(f.game).resumeAfterMicrophone()
             }
         } finally { Dispatchers.resetMain() }
+    }
+
+    @Test fun anInlineFailureCannotBeReportedAsAQueuedRecordingOrReturnAnAlreadyClosedSink() = runTest {
+        Dispatchers.setMain(UnconfinedTestDispatcher(testScheduler))
+        try { Fixture().use { f ->
+            f.app.nativeGameModeControllers[f.address] = f.game
+            `when`(f.game.suspendForMicrophone()).thenReturn(true)
+            `when`(f.controller.startRecording(null)).thenReturn(false)
+            val request = LibrePodsService::class.java.declaredMethods.single { it.name == "requestMicrophoneStart" }
+            request.isAccessible = true
+            val accepted = request.invoke(f.service, f.device, f.controller,
+                { f.controller.startRecording(null) }, {}, { _: kotlinx.coroutines.Job -> }, null)
+            assertEquals(false, accepted)
+            verify(f.controller).startRecording(null)
+            verify(f.game).resumeAfterMicrophone()
+
+            `when`(f.controller.startLive(f.sink)).thenReturn(false)
+            val handle = checkNotNull(f.service.startLiveMicrophone(f.device, f.sink))
+            assertEquals(1, f.sink.closes.get())
+            handle.close()
+            assertEquals(1, f.sink.closes.get())
+        } } finally { Dispatchers.resetMain() }
     }
 
     @Test fun offWithoutReceiverDebtStillRequiresTheLocalClockCheck() = runTest {

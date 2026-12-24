@@ -2,7 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>ComplexCondition:AcousticSealScreen.kt:page != HearingCheckPage.FIT || checks.busy || pair == null || unavailable != null</ID>
     <ID>ComplexCondition:BlindTrialPanel.kt:BlindComparisons$running || previous !== existing || (existing != null &amp;&amp; existing.trials !== trials)</ID>
     <ID>ComplexCondition:BluetoothVolumeSync.kt:BluetoothVolumeSync$(currentBehavior != behavior &amp;&amp; !(allowAbsolute &amp;&amp; currentBehavior == 3)) || current.maximum != initial.maximum</ID>
     <ID>ComplexCondition:CalibratedHeadMotion.kt:metadata.model != AirPodsModel.AIRPODS_PRO_3 || role.firstOrNull() !in listOf(1, 2) || metadata.modelNumber.isBlank() || metadata.version1.isBlank()</ID>
@@ -13,7 +12,6 @@
     <ID>ComplexCondition:ConversationVolume.kt:ConversationVolume$maximum &lt; 0 || current !in 0..maximum || first !in 0.0..100.0 || (second != null &amp;&amp; second !in 0.0..100.0)</ID>
     <ID>ComplexCondition:EarTipFitPlayer.kt:EarTipFitPlayer$audible &amp;&amp; (now - startedAt &gt;= LIMIT_MS || offset == clip.size &amp;&amp; track.playbackHeadPosition &gt;= queued)</ID>
     <ID>ComplexCondition:EarTipFitPlayer.kt:EarTipFitPlayer$data.int != 0x20746d66 || data.int != 16 || data.short.toInt() != 1 || data.short.toInt() != 2 || data.int != RATE || data.int != RATE * 4 || data.short.toInt() != 4 || data.short.toInt() != 16</ID>
-    <ID>ComplexCondition:EarTipFitPlayer.kt:EarTipFitPlayer$routeLost.get() || manager.mode != AudioManager.MODE_NORMAL || manager.isVolumeFixed || manager.getStreamMaxVolume(music) != maximum || manager.isStreamMute(music)</ID>
     <ID>ComplexCondition:EldCodecOverrideGuard.kt:EldCodecOverrideGuard.Companion$Character.isISOControl(it) || Character.getType(it) == Character.FORMAT.toInt() || it == '\u2028' || it == '\u2029'</ID>
     <ID>ComplexCondition:EldCodecOverrideGuard.kt:EldCodecOverrideGuard.Companion$context == null || attribution == null || device == null || codec == null</ID>
     <ID>ComplexCondition:ExactVolumeCheck.kt:ExactVolumeCheck$!owns() || level &lt;= 0 || audio.isVolumeFixed || audio.isStreamMute(media) || audio.getStreamVolume(media) != level || audio.mode != AudioManager.MODE_NORMAL || audio.isMusicActive || audio.activePlaybackConfigurations.isNotEmpty() || audio.activeRecordingConfigurations.isNotEmpty()</ID>

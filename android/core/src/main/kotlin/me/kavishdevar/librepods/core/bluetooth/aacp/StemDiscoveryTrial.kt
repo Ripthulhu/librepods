@@ -26,15 +26,19 @@ enum class StemDiscoveryMode { CONTROL, FAST_CONNECT, REOPEN }
 internal fun AppleMetadata.supportsStemDiscovery() =
     model == AirPodsModel.AIRPODS_PRO_3 && publicFirmware == "9B47"
 
+internal fun fastConnectFrame() = byteArrayOf(4, 0, 4, 0, MessageOpcode.FAST_CONNECT_COMPLETE.value, 0)
+
 /** Only the first socket uses this reader. No settings or sensor state escapes to the live session. */
 internal class StemDiscoveryTrial(
     val mode: StemDiscoveryMode,
     val media: AudioSource? = null,
+    initialRole: Int? = null,
     private val diagnostic: (String) -> Unit = {},
 ) {
     init { require(mode != StemDiscoveryMode.REOPEN) }
 
     private val used = AtomicBoolean()
+    private val guard = StemSetupGuard(media, initialRole, diagnostic)
     private val accepted = CountDownLatch(1)
     private val stopped = CountDownLatch(1)
     private val finished = CountDownLatch(1)
@@ -62,13 +66,13 @@ internal class StemDiscoveryTrial(
                 return reject("handshake timeout")
             // The first scheduled slot landed about 250 ms after acceptance in N013 and P013.
             if (stopped.await(250, TimeUnit.MILLISECONDS)) return false
-            if (!current() || stopped.count == 0L) return reject("control session changed before slot")
+            if (!current() || stopped.count == 0L || !guard.allowed) return reject("control session changed before slot")
             if (mode == StemDiscoveryMode.FAST_CONNECT) {
-                output.write(byteArrayOf(4, 0, 4, 0, MessageOpcode.FAST_CONNECT_COMPLETE.value, 0))
+                output.write(fastConnectFrame())
                 output.flush()
             }
             diagnostic("slot completed")
-            return !stopped.await(1, TimeUnit.SECONDS) && current()
+            return !stopped.await(1, TimeUnit.SECONDS) && current() && stopped.count != 0L && guard.allowed
         } finally {
             reader.cancel()
         }
@@ -97,23 +101,63 @@ internal class StemDiscoveryTrial(
 
     private fun observe(packet: ByteArray): Boolean {
         if (settingsDisconnectRequest(packet)) return reject("peer service close")
-        if (packet.size >= 4 && packet[0] == 1.toByte() && packet[2] == 4.toByte()) {
+        if (packet.isSettingsResponse()) {
             if (!successfulSettingsConnectResponse(packet)) return reject("handshake rejected length=${packet.size}")
             diagnostic("handshake accepted")
             accepted.countDown()
         }
+        return guard.observe(packet)
+    }
+}
+
+private fun ByteArray.isSettingsResponse() = size >= 4 && this[0] == 1.toByte() && this[2] == 4.toByte()
+
+/** Once a route becomes unsafe, a later idle report cannot revive this setup. */
+internal class StemSetupGuard(
+    private val media: AudioSource?,
+    initialRole: Int? = null,
+    private val diagnostic: (String) -> Unit,
+) {
+    private var primary = initialRole?.takeIf { it in 1..2 }
+    @Volatile var allowed = true
+        private set
+
+    private fun reject(reason: String): Boolean {
+        allowed = false
+        diagnostic(reason)
+        return false
+    }
+
+    fun observe(packet: ByteArray): Boolean {
+        if (!allowed) return false
+        if (packet.isSettingsResponse() && !successfulSettingsConnectResponse(packet)) return reject("handshake rejected")
+        if (packet.size < 5 || packet[0] != 4.toByte() || packet[2] != 4.toByte()) return true
+        val opcode = MessageOpcode.fromByte(packet[4])
         // A malformed source report must not disappear behind the generic message guard.
-        if (packet.getOrNull(4) == MessageOpcode.AUDIO_SOURCE.value && packet[0] == 4.toByte() && packet[2] == 4.toByte())
-            return allowedSource(packet)
-        if (!validAacpMessage(packet)) return true
+        if (opcode == MessageOpcode.AUDIO_SOURCE) return allowedSource(packet)
+        if (!validAacpMessage(packet)) return when (opcode) {
+            MessageOpcode.INFORMATION, MessageOpcode.CONTROL_COMMAND, MessageOpcode.BUD_ROLE -> reject("malformed setup report")
+            else -> true
+        }
         // Do not prime through an intervening bud change, audio takeover or call.
-        return when (MessageOpcode.fromByte(packet[4])) {
+        return when (opcode) {
             MessageOpcode.BUD_SWAP_PROCEDURE, MessageOpcode.SWAP_IMMINENT_CONFIRM,
             MessageOpcode.BUD_SWAP_COMPLETE, MessageOpcode.SWAP_COMPLETE_CONFIRM -> reject("bud swap")
+            MessageOpcode.BUD_ROLE -> samePrimary(packet)
             MessageOpcode.CONTROL_COMMAND -> allowedControl(packet)
             MessageOpcode.INFORMATION -> supportedInfo(packet)
             else -> true
         }
+    }
+
+    // The private reader has no live role tracker. A changed role can be the only swap signal.
+    private fun samePrimary(packet: ByteArray): Boolean {
+        if (packet.size != 10) return reject("invalid bud role length=${packet.size}")
+        val role = packet[6].toInt() and 255
+        if (role !in 0..2) return reject("unknown bud role")
+        if (primary != null && primary != role) return reject("primary changed")
+        if (role != 0) primary = role
+        return true
     }
 
     private fun allowedSource(packet: ByteArray): Boolean {

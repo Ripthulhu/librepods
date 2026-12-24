@@ -20,6 +20,7 @@ class SavedDiagnosticsTargetTest {
             for (number in AirPodsSpecs.getSpec(model).modelNumbers) {
                 val state = live.copy(liveFirmwareMetadata = pro2.copy(model = model, modelNumber = number))
                 val target = state.savedDiagnosticsTarget(address)
+                assertEquals(model == AirPodsModel.AIRPODS_PRO_3, target?.supportsSpeakerCheck == true)
                 if (model == AirPodsModel.AIRPODS_PRO_3) {
                     assertTrue(requireNotNull(target).supportsVentEstimate)
                     assertEquals(state.hearingBackupPair(address), target.pair)

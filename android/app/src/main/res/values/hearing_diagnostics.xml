@@ -2,9 +2,15 @@
 <!-- Use English until translations are available for this screen. -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="vent_title">AirPods diagnostics</string>
+    <string name="diagnostics_menu_detail">In-case speaker test and saved results</string>
+    <string name="diagnostics_menu_saved">View saved hardware checks for each AirPod</string>
+    <string name="diagnostics_saved">Saved hardware checks</string>
+    <string name="diagnostics_connect">Connect both AirPods and wait for LibrePods to identify the pair. If you just ran a speaker check, take both AirPods out of the case and leave them on the table.</string>
+    <string name="diagnostics_restore">Reconnect and verify the restored profile in Hearing Aid before running diagnostics.</string>
     <string name="saved_diagnostics_detail">Read the last hardware checks stored on your AirPods. These may be old. This does not start a new check, play sound or change settings.</string>
     <string name="saved_diagnostics_unavailable">No compatible record was available. Keep both AirPods connected and out of the case, pause audio and microphone use, then retry.</string>
     <string name="saved_diagnostics_incomplete">No completed result</string>
+    <string name="saved_diagnostics_ear_date">%1$s · %2$s UTC</string>
     <string name="saved_diagnostics_anc">Saved ANC values · %1$s</string>
     <string name="saved_diagnostics_no_flags">No component flags in the saved result</string>
     <string name="saved_diagnostics_flags">Saved flags · %1$s</string>
@@ -17,7 +23,7 @@
     <string name="saved_diagnostics_top_mic">Top microphone</string>
     <string name="saved_diagnostics_inner_mic">Inner microphone</string>
     <string name="vent_read">Read saved diagnostics</string>
-    <string name="vent_detail">Uses past AirPods checks to estimate which hearing test calibration each ear would use. History stays on this phone. Reading it does not start a check or change your hearing profile.</string>
+    <string name="vent_detail">Read the last checks on each AirPod without playing sound. LibrePods uses this history to estimate calibration. Saved warnings may be old and don’t confirm a blockage.</string>
     <string name="vent_busy">Reading saved diagnostics…</string>
     <string name="vent_unavailable">Could not read the AirPods. Pause audio and microphone use, then try again.</string>
     <string name="vent_storage">Could not verify local history. No estimate is available.</string>

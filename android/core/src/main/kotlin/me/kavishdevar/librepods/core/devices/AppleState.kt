@@ -2,6 +2,7 @@ package me.kavishdevar.librepods.core.devices
 
 import kotlinx.coroutines.Deferred
 import me.kavishdevar.librepods.core.bluetooth.MacAddress
+import me.kavishdevar.librepods.core.bluetooth.findmy.CaseSignalMatch
 import me.kavishdevar.librepods.core.bluetooth.aacp.CaseInfoReport
 import me.kavishdevar.librepods.core.bluetooth.aacp.packet.AACPPacket
 import me.kavishdevar.librepods.core.bluetooth.aacp.packet.RoutingRequest
@@ -39,6 +40,7 @@ data class AppleState(
 
     val battery: Set<Battery> = emptySet(),
     val batteryHealth: BatteryHealth = BatteryHealth(),
+    val caseSignal: CaseSignalMatch? = null,
     val controlStates: Map<ControlCommandIdentifier, ByteArray> = emptyMap(),
     val requestedControls: Map<ControlCommandIdentifier, ByteArray> = emptyMap(),
     val liveControlReports: Set<ControlCommandIdentifier> = emptySet(),
@@ -105,6 +107,23 @@ data class AppleState(
         if (previous.controlSession == controlSession && previous.localControlPermitted && !localControlPermitted)
             previous.stemOwnerGeneration + 1 else stemOwnerGeneration
 }
+
+// An earbud can take over without replacing the control connection. Never join
+// declaration pages or display results across that boundary.
+data class FindMyServiceTarget internal constructor(
+    val session: Long,
+    val primaryGeneration: Long,
+    val info: AppleMetadata,
+)
+
+val AppleState.findMyServiceTarget: FindMyServiceTarget?
+    get() {
+        val info = liveFirmwareMetadata ?: return null
+        if (controlSession <= 0 || stemPrimarySwitching) return null
+        if (info.model != AirPodsModel.AIRPODS_PRO_1 && info.model != AirPodsModel.AIRPODS_PRO_3) return null
+        if (info.modelNumber !in AirPodsSpecs.getSpec(info.model).modelNumbers) return null
+        return FindMyServiceTarget(controlSession, stemPrimaryGeneration, info)
+    }
 
 internal fun AppleState.scopeAudioRoute(previousSession: Long?) =
     if (controlSession == previousSession) this

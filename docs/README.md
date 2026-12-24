@@ -34,6 +34,7 @@ service. Check the enclosing protocol before looking up a number.
 | Hearing | [Fitting records and restore checks](protocol/hearing.md#backup-and-restore) · [Room noise](protocol/hearing.md#spl0-ambient-noise) · [Seal scores](protocol/hearing.md#acoustic-seal-check) |
 | Sensors | [Discovery and forwarding](protocol/sensors.md) · [Motion and heart rate](protocol/sensors.md#motion-and-heart-rate) · [Shared sensor formats](../android/SENSOR-PROTOCOL.md) |
 | Audio | [Encoder and packets](../android/AAC-ELD-XPOSED.md#codec-and-packet-reference) · [Buffer recovery](../android/GAME-MODE.md#returning-to-game-mode) · [Receiver reports](protocol/telemetry.md) |
+| Find My | [Pro 1 and Pro 3 service check](protocol/find-my.md#check-the-earbud-service) · [iPhone setup](protocol/find-my.md#what-the-iphone-checks) · [Response formats](protocol/find-my.md#decode-saved-responses) · [Diagnostic reports](protocol/telemetry.md#find-my-diagnostic-rows) |
 
 ## Checking a claim
 

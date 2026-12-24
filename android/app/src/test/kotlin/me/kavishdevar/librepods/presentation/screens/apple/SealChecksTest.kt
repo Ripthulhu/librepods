@@ -90,4 +90,18 @@ class SealChecksTest {
         panel.discard(question)
         assertSame(answered, panel.forPair("buds"))
     }
+
+    @Test fun silentReadinessIsAvailableBeforeEachBlindRoundOnlyOnAnEligibleSession() {
+        val first = MeterPlan.BlindTrials("buds", first = 0)
+        assertTrue(BlindDisplay(first, "").canPrepare(21))
+        assertFalse(BlindDisplay(first, "", running = true).canPrepare(21))
+        assertFalse(BlindDisplay(first, "", failedSession = 21).canPrepare(21))
+        val listening = first.finish(21, "first")
+        assertFalse(BlindDisplay(listening, "").canPrepare(22))
+        val second = listening.answer(MeterPlan.Answer.SAME)
+        assertFalse(BlindDisplay(second, "").canPrepare(21))
+        assertTrue(BlindDisplay(second, "").canPrepare(22))
+        val completed = second.finish(22, "second").answer(MeterPlan.Answer.SECOND)
+        assertFalse(BlindDisplay(completed, "").canPrepare(23))
+    }
 }

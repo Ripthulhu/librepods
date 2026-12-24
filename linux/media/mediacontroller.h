@@ -7,20 +7,11 @@
 #include "pulseaudiocontroller.h"
 
 class EarDetection;
-class PlayerStatusWatcher;
-class QDBusInterface;
 
 class MediaController : public QObject
 {
   Q_OBJECT
 public:
-  enum MediaState
-  {
-    Playing,
-    Paused,
-    Stopped
-  };
-  Q_ENUM(MediaState)
   enum EarDetectionBehavior
   {
     PauseWhenOneRemoved,
@@ -33,7 +24,6 @@ public:
   ~MediaController();
 
   void handleEarDetection(EarDetection*);
-  void followMediaChanges();
   bool isActiveOutputDeviceAirPods();
   void handleConversationalAwareness(const QByteArray &data);
   void endConversation() { m_pulseAudio->restoreAfterConversation(); }
@@ -47,11 +37,7 @@ public:
   void play();
   void pause();
 
-Q_SIGNALS:
-  void mediaStateChanged(MediaState state);
-
 private:
-  MediaState mediaStateFromPlayerctlOutput(const QString &output) const;
   void tryActivateA2dpProfile(bool allowRetry);
   QString getPreferredA2dpProfile();
   QString getAudioDeviceName();
@@ -61,7 +47,6 @@ private:
   QString connectedDeviceMacAddress;
   EarDetectionBehavior earDetectionBehavior = PauseWhenOneRemoved;
   QString m_deviceOutputName;
-  PlayerStatusWatcher *playerStatusWatcher = nullptr;
   PulseAudioController *m_pulseAudio = nullptr;
   QString m_cachedA2dpProfile;
 };

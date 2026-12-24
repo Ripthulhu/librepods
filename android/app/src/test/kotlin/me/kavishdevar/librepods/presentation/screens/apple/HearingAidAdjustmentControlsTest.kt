@@ -47,6 +47,8 @@ class HearingAidAdjustmentControlsTest {
     private val session = mutableStateOf(7L)
     private val revision = mutableStateOf(0L)
     private val enabled = mutableStateOf(true)
+    private val swipe = mutableStateOf<Boolean?>(false)
+    private val waiting = mutableStateOf(false)
     // UI intents update the displayed overlay. LiveRecordEditorTest covers actual ATT writes.
     private data class Edit(val value: ByteArray, val expected: ByteArray)
     private val edits = mutableListOf<Edit>()
@@ -60,7 +62,8 @@ class HearingAidAdjustmentControlsTest {
             LibrePodsTheme(designSystem = design) {
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
                     HearingAidAdjustmentControls(source.value, session.value, revision = revision.value,
-                        enabled = enabled.value, gainSwipe = false, onGainSwipe = {},
+                        enabled = enabled.value, gainSwipe = swipe.value, gainSwipeUnconfirmed = waiting.value,
+                        onGainSwipe = { fail("A readback must never issue a swipe command") },
                         onEdit = { transform ->
                             val expected = source.value.copyOf()
                             transform(expected)?.let { value ->
@@ -74,6 +77,19 @@ class HearingAidAdjustmentControlsTest {
                 }
             }
         }
+    }
+
+    @Test fun anUnconfirmedOrUnavailableSwipeSettingDoesNotLookLikeOff() {
+        swipe.value = null
+        show()
+        val toggle = compose.onNodeWithText("Swipe to control amplification")
+        toggle.assertDoesNotExist()
+        compose.onNodeWithText("Your AirPods haven’t reported the swipe setting on this connection.").assertExists()
+        compose.runOnIdle { waiting.value = true; swipe.value = true }
+        toggle.assertDoesNotExist()
+        compose.onNodeWithText("Waiting for your AirPods to confirm the swipe setting.", substring = true).assertExists()
+        compose.runOnIdle { waiting.value = false; swipe.value = false }
+        toggle.assertExists()
     }
 
     private fun beginDrag() {

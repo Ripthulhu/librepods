@@ -97,9 +97,10 @@ struct HearingTrial {
         // ever leave this short in-memory FIFO. Only numeric summaries are logged.
         // __android_log_print truncates formatted messages at 1023 bytes on
         // the Pixel. Write a single bounded record, below logd's entry limit.
-        char report[3900] = "run=0 ";
-        report[4] = char('0' + t->trial);
-        if(valid && t->end.load()>0 && ho_finish(t->meter,report+6,sizeof(report)-6))
+        char report[3900];
+        const int offset = std::snprintf(report, sizeof(report), "run=%d ", t->trial);
+        if(valid && t->end.load()>0 && offset>0 && size_t(offset)<sizeof(report) &&
+           ho_finish(t->meter,report+offset,sizeof(report)-offset))
             __android_log_write(ANDROID_LOG_INFO,"LibrePodsMeter",report);
         else __android_log_print(ANDROID_LOG_INFO,"LibrePodsMeter","run=%d invalid=%d",t->trial,
                                  t->end.load()>0 ? -9 : t->end.load());
@@ -108,7 +109,9 @@ struct HearingTrial {
     std::chrono::steady_clock::time_point expiry;
 
     static int request(uint64_t owner, const uint8_t* peer, int trial) {
-        if (!owner || trial<0 || trial>6) return -1;
+        // HearingBench.sweepPulses uses one fixed L/R pair per frequency after the six controls.
+        static constexpr std::array<int, 8> bands{250,500,1000,2000,3000,4000,6000,8000};
+        if (!owner || trial<0 || trial>6+2*int(bands.size())) return -1;
         if (!trial) {
             std::lock_guard<std::mutex> hold(mutex);
             if (!current || owner!=current->owner) return 0;
@@ -121,10 +124,13 @@ struct HearingTrial {
         if(!t) return -2;
         t->owner=owner;
         t->trial=trial;
-        const bool right = trial>=5;
-        t->meter=ho_create(right?6000:2000, right?1:0, trial<=2?-66.0:right?-109.75:-104.668527);
+        const bool sweep = trial>=7;
+        const bool right = sweep ? (trial-7)%2==1 : trial>=5;
+        const int hz = sweep ? bands[(trial-7)/2] : (right ? 6000 : 2000);
+        const double peak = sweep || trial<=2 ? -66.0 : (right ? -109.75 : -104.668527);
+        t->meter=ho_create(hz, right?1:0, peak);
         if(!t->meter || !ho_set_onset(t->meter,9600)) return -2;
-        if(trial%2==0) {
+        if(sweep || trial%2==0) {
             auto api=eld_owned_hearing_fdk_api();
             EldFdkConfig cfg{};
             if(eld_fdk_open(&api,Rate,&t->precision,&cfg)!=ELD_FDK_OK ||

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_my_owner_check">与“查找”记录核对</string>
+    <string name="find_my_owner_cancel">取消核对</string>
+    <string name="find_my_owner_reading">正在将两只耳机和充电盒与你的“查找”记录核对…</string>
+    <string name="find_my_owner_failed">无法完成“查找”检查。未能确认注册状态。</string>
+    <string name="find_my_owner_missing">无法确认两只耳机和充电盒在“查找”中是否属于同一组。你的 AirPods 仍有可能已注册。</string>
+    <string name="find_my_registration_browser">登录 iCloud.com，在“查找设备”中选择你的 AirPods。在网站上登录不会将“查找”注册信息共享给 LibrePods。</string>
+    <string name="find_my_registration_compare">核对已存储的报告</string>
+    <string name="find_my_registration_reading">正在核对报告…</string>
+    <string name="find_my_registration_help">将两只耳机和充电盒与手机上已存储的 LibrePods 注册报告 (.json) 核对。</string>
+    <string name="find_my_registration_native_help">将两只耳机和充电盒与已存储的 LibrePods 报告或已解码的注册信息快照核对。此版本可读取 JSON 和 Protobuf。</string>
+    <string name="find_my_registration_native_failed">无法读取此文件。请选择 LibrePods JSON 报告或已解码的完整 Protobuf 快照。</string>
+    <string name="find_my_registration_failed">无法读取此文件。请选择有效的 LibrePods 注册报告 (.json)。</string>
+    <string name="find_my_registration_consistent">三条记录均与上报的序列号匹配</string>
+    <string name="find_my_registration_unconfirmed">报告未能确认全部三个部件</string>
+    <string name="find_my_registration_part">%1$s · %2$s</string>
+    <string name="find_my_registration_match">匹配</string>
+    <string name="find_my_registration_missing">信息不足</string>
+    <string name="find_my_registration_locked">已锁定</string>
+    <string name="find_my_registration_conflict">不匹配</string>
+    <string name="find_my_registration_network_on">报告中的“查找”网络 · 已打开</string>
+    <string name="find_my_registration_network_off">报告中的“查找”网络 · 已关闭</string>
+    <string name="find_my_registration_network_unknown">报告中的“查找”网络 · 未知</string>
+    <string name="find_my_registration_limits">核对充电盒时使用主序列号。即使匹配，也无法确认充电盒就在附近，或证明你拥有该 Apple 账户。</string>
+</resources>

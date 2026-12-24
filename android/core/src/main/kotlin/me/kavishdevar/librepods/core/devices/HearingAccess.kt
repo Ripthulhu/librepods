@@ -2,10 +2,17 @@
 package me.kavishdevar.librepods.core.devices
 
 import android.bluetooth.BluetoothSocket
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import me.kavishdevar.librepods.core.bluetooth.aacp.types.ControlCommandIdentifier.HPS_GAIN_SWIPE
 import me.kavishdevar.librepods.core.bluetooth.att.ATTHandle
+import me.kavishdevar.librepods.core.bluetooth.att.ATTManager
+import me.kavishdevar.librepods.core.bluetooth.att.SpeakerCheckOutcome
+import me.kavishdevar.librepods.core.bluetooth.att.types.HearingSelfCheckBaseline
 import me.kavishdevar.librepods.core.bluetooth.att.types.SavedHearingDiagnostics
 import me.kavishdevar.librepods.core.data.apple.BuddyState
 
@@ -27,19 +34,24 @@ data class SavedDiagnosticsTarget internal constructor(
 ) {
     // Only the 9B47 Pro 3 path has a verified local history and calibration model.
     val supportsVentEstimate get() = product == 0x2027
+    val supportsSpeakerCheck get() = product == 0x2027
 }
+
+private fun AppleMetadata.diagnosticProduct(): Int? = when (model) {
+    AirPodsModel.AIRPODS_PRO_2_LIGHTNING -> 0x2014
+    AirPodsModel.AIRPODS_PRO_2_USBC -> 0x2024
+    AirPodsModel.AIRPODS_4_ANC -> 0x201b
+    AirPodsModel.AIRPODS_PRO_3 -> if (publicFirmware == "9B47") 0x2027 else null
+    else -> null
+}
+
+val AppleMetadata.supportsSavedDiagnostics get() = diagnosticProduct() != null
 
 fun AppleState.savedDiagnosticsTarget(address: String): SavedDiagnosticsTarget? {
     val info = liveFirmwareMetadata ?: return null
     if (controlSession <= 0 || stemPrimarySwitching) return null
     if (AirPodsModel.fromModelNumber(info.modelNumber) != info.model) return null
-    val product = when (info.model) {
-        AirPodsModel.AIRPODS_PRO_2_LIGHTNING -> 0x2014
-        AirPodsModel.AIRPODS_PRO_2_USBC -> 0x2024
-        AirPodsModel.AIRPODS_4_ANC -> 0x201b
-        AirPodsModel.AIRPODS_PRO_3 -> if (info.publicFirmware == "9B47") 0x2027 else return null
-        else -> return null
-    }
+    val product = info.diagnosticProduct() ?: return null
     val primary = budRoleRaw.firstOrNull()?.takeIf { it in 1..2 } ?: return null
     val pair = info.hearingPairKey(address) ?: return null
     return SavedDiagnosticsTarget(pair, product, controlSession, stemActionGeneration, primary)
@@ -50,6 +62,45 @@ suspend fun AppleDevice.readSavedHearingDiagnostics(target: SavedDiagnosticsTarg
         fun permitted() = access.current() && state.value.savedDiagnosticsTarget(macAddress.value) == target
         att.readSavedDiagnostics(target.product, ::permitted)?.takeIf { permitted() }
     }
+
+/** Only this explicit action may queue work. A lost reply can still leave both buds scheduled. */
+suspend fun AppleDevice.requestSpeakerCheck(
+    target: SavedDiagnosticsTarget,
+    resolve: (SpeakerCheckOutcome) -> Unit,
+    saveBaseline: (HearingSelfCheckBaseline) -> Boolean,
+): SpeakerCheckOutcome {
+    if (!target.supportsSpeakerCheck) return SpeakerCheckOutcome.NOT_SENT
+    return withHearingBackup(target.session, target.pair, writing = false, caseCheck = true) { access ->
+        fun current() = state.value.savedDiagnosticsTarget(macAddress.value) == target && access.current()
+        val before = att.readSavedDiagnostics(target.product, ::current) ?: return@withHearingBackup SpeakerCheckOutcome.NOT_SENT
+        val owner = att.sessionToken() ?: return@withHearingBackup SpeakerCheckOutcome.NOT_SENT
+        if (!att.canRequestSpeakerCheck(owner) || !current()) return@withHearingBackup SpeakerCheckOutcome.NOT_SENT
+        if (!saveBaseline(HearingSelfCheckBaseline(before.left.timestamp, before.right.timestamp))) {
+            return@withHearingBackup SpeakerCheckOutcome.NOT_SENT
+        }
+        att.submitSavedSpeakerCheck(owner, ::current, resolve)
+    } ?: SpeakerCheckOutcome.NOT_SENT
+}
+
+internal suspend fun ATTManager.submitSavedSpeakerCheck(
+    owner: Any, current: () -> Boolean, resolve: (SpeakerCheckOutcome) -> Unit,
+): SpeakerCheckOutcome {
+    val caller = currentCoroutineContext()
+    // Keep cancellation in the final socket admission check. Once the baseline is durable,
+    // finish recording the bounded request's outcome even if the screen has gone away.
+    return withContext(NonCancellable) {
+        requestSpeakerCheck(owner) { current() && caller.isActive }.also(resolve)
+    }
+}
+
+/** Reconnects get a new target. Reading the result never queues another check. */
+suspend fun AppleDevice.readSpeakerCheck(target: SavedDiagnosticsTarget): SavedHearingDiagnostics? {
+    if (!target.supportsSpeakerCheck) return null
+    return withHearingBackup(target.session, target.pair, writing = false, caseCheck = true) { access ->
+        fun current() = state.value.savedDiagnosticsTarget(macAddress.value) == target && access.current()
+        att.readSavedDiagnostics(target.product, ::current)?.takeIf { current() }
+    }
+}
 
 suspend fun AppleDevice.restoreHearingBackup(saved: HearingBackup, reviewed: HearingReading): HearingRestoreResult =
     withHearingBackup(reviewed.session, saved.pair, true) { access ->
@@ -70,7 +121,7 @@ suspend fun AppleDevice.restoreHearingBackup(saved: HearingBackup, reviewed: Hea
         }
     } ?: HearingRestoreResult.RECHECK
 
-internal fun AppleState.backupReady(writing: Boolean): Boolean {
+internal fun AppleState.backupReady(writing: Boolean, caseCheck: Boolean = false): Boolean {
     if (!liveWearReport || hearingRestoreUnconfirmed || gainSwipeUnconfirmed || !localControlPermitted ||
         hearingModes.pending != null || hearingModes.uncertain != null ||
         accommodationsRequest.pending || accommodationsRequest.requested != null ||
@@ -78,8 +129,14 @@ internal fun AppleState.backupReady(writing: Boolean): Boolean {
         hrmState != BuddyState.INACTIVE || headTrackingState != BuddyState.INACTIVE) return false
     return listOf(DeviceComponent.LEFT, DeviceComponent.RIGHT).all { side ->
         val status = componentState.singleOrNull { it.component == side }?.status
-        status == ComponentStatus.OUT_OF_EAR || !writing && status == ComponentStatus.IN_EAR
+        status.permitsHearingAccess(writing, caseCheck)
     }
+}
+
+private fun ComponentStatus?.permitsHearingAccess(writing: Boolean, caseCheck: Boolean): Boolean = when {
+    caseCheck -> !writing && (this == ComponentStatus.OUT_OF_EAR || this == ComponentStatus.IN_CASE)
+    writing -> this == ComponentStatus.OUT_OF_EAR
+    else -> this == ComponentStatus.OUT_OF_EAR || this == ComponentStatus.IN_EAR
 }
 
 internal class HearingAccess(
@@ -89,6 +146,7 @@ internal class HearingAccess(
     private val pair: String,
     private val writing: Boolean,
     private val publish: (ATTHandle, ByteArray?) -> Unit,
+    private val caseCheck: Boolean = false,
 ) {
     private val att get() = device.att
     private val link get() = device.aacp
@@ -107,14 +165,14 @@ internal class HearingAccess(
             generation == live.stemOwnerGeneration && live.budRoleRaw.firstOrNull() == primary &&
             device.connectionState.value == ConnectionState.CONNECTED &&
             link.captureSettingsSocket() === socket && (attOwner == null || att.ownsSession(attOwner)) &&
-            !link.firmwareOperation.value.busy && live.backupReady(writing)
+            !link.firmwareOperation.value.busy && live.backupReady(writing, caseCheck)
     }
 
     suspend fun reading(): HearingReading? = read()?.let { HearingReading(it, session, socket) }
 
     suspend fun read(): HearingBackup? {
         val start = state
-        if (!current() || start.hearingBackupPair(device.macAddress.value) != pair) return null
+        if (caseCheck || !current() || start.hearingBackupPair(device.macAddress.value) != pair) return null
         val fitting = att.readCharacteristic(ATTHandle.HEARING_AID, ::current) ?: return null
         if (attOwner == null) attOwner = att.sessionToken() ?: return null
         val transparency = att.readCharacteristic(ATTHandle.TRANSPARENCY, ::current) ?: return null

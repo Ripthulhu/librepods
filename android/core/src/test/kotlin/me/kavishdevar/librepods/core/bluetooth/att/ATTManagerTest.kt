@@ -1,11 +1,17 @@
 package me.kavishdevar.librepods.core.bluetooth.att
 
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import me.kavishdevar.librepods.core.devices.AirPodsModel
+import me.kavishdevar.librepods.core.devices.AppleMetadata
+import me.kavishdevar.librepods.core.devices.AppleState
+import me.kavishdevar.librepods.core.devices.findMyServiceTarget
+import me.kavishdevar.librepods.core.devices.submitSavedSpeakerCheck
 import org.junit.Assert.*
 import org.junit.Test
 import java.nio.ByteBuffer
@@ -93,7 +99,272 @@ class ATTManagerTest {
         } finally { manager.disconnect() }
     }
 
+    @Test fun findMyUsesOnlyTheExistingBearerAndDiscardsAnOldOwnersResponse() = runBlocking {
+        val socket = Transport()
+        val owner = AtomicReference(ATTOwner(Any(), 1))
+        val manager = ATTManager({ owner.get() }, { socket })
+        var replace = false
+        socket.reply = { request ->
+            if (request.size == 23) byteArrayOf(1, 6, 1, 0, 10)
+            else {
+                assertArrayEquals(byteArrayOf(6, 1, 0, -1, -1, 0, 0x28, 0x44, -3), request)
+                if (replace) owner.set(ATTOwner(Any(), 2))
+                byteArrayOf(1, 6, 1, 0, 10)
+            }
+        }
+        try {
+            assertEquals(FindMyService.UNAVAILABLE, manager.findMyService { true })
+            assertFalse(socket.connected)
+            assertNull(manager.readCharacteristic(ATTHandle.TRANSPARENCY))
+            assertEquals(FindMyService.BUSY, manager.findMyService { false })
+            assertEquals(1, socket.requests.size)
+            assertEquals(FindMyService.NOT_VISIBLE, manager.findMyService { true })
+            replace = true
+            assertEquals(FindMyService.UNAVAILABLE, manager.findMyService { true })
+            assertEquals(3, socket.requests.size)
+        } finally { manager.disconnect() }
+    }
+
+    @Test fun leavingFindMyDrainsOneOutstandingReplyAndKeepsSettingsConnected() = runBlocking {
+        val socket = Transport()
+        val owner = ATTOwner(Any(), 1)
+        val manager = ATTManager({ owner }, { socket })
+        val sent = CompletableDeferred<Unit>()
+        socket.reply = { request ->
+            if (request.size == 23) byteArrayOf(1, 6, 1, 0, 10)
+            else { sent.complete(Unit); null }
+        }
+        try {
+            assertNull(manager.readCharacteristic(ATTHandle.TRANSPARENCY))
+            val original = requireNotNull(manager.sessionToken())
+            val check = launch { manager.findMyService { true }; fail("Cancelled read published a result") }
+            withTimeout(2000) { sent.await() }
+            check.cancel()
+            socket.replies.put(byteArrayOf(7, 0x2c, 0, 0x3b, 0))
+            withTimeout(2000) { check.join() }
+            assertEquals(2, socket.requests.size)
+            assertSame(original, manager.sessionToken())
+            socket.reply = { byteArrayOf(1, 6, 1, 0, 10) }
+            assertEquals(FindMyService.NOT_VISIBLE, manager.findMyService { true })
+        } finally { manager.disconnect() }
+    }
+
+    @Test fun findMyDropsTheLastPageIfTheOtherEarbudTakesOverOnTheSameConnection() = runBlocking {
+        val socket = Transport()
+        val owner = ATTOwner(Any(), 1)
+        val manager = ATTManager({ owner }, { socket })
+        val state = AtomicReference(AppleState(controlSession = 1, liveFirmwareMetadata =
+            AppleMetadata(model = AirPodsModel.AIRPODS_PRO_3, modelNumber = "A3064")))
+        val original = requireNotNull(state.get().findMyServiceTarget)
+        socket.reply = { request -> when {
+            request.size == 23 -> byteArrayOf(1, 6, 1, 0, 10)
+            request[0].toInt() == 6 -> byteArrayOf(7, 0x2c, 0, 0x3b, 0)
+            request[0].toInt() == 8 -> {
+                state.set(state.get().copy(stemPrimaryGeneration = 1))
+                byteArrayOf(1, 8, 0x3b, 0, 10)
+            }
+            else -> error("Unexpected request")
+        } }
+        try {
+            assertNull(manager.readCharacteristic(ATTHandle.TRANSPARENCY))
+            assertEquals(FindMyService.UNAVAILABLE, manager.findMyService { state.get().findMyServiceTarget == original })
+            assertEquals(3, socket.requests.size)
+        } finally { manager.disconnect() }
+    }
+
+    // FD44 at synthetic handles. Split the declaration page after the first characteristic
+    // so identification has to verify the rest before it can send a command.
+    private class CasePeer(mtu: Int) {
+        val socket = Transport(receiveMtu = mtu)
+        val owner = AtomicReference(ATTOwner(socket, 1))
+        val manager = ATTManager({ owner.get() }, { socket })
+        val members = byteArrayOf(0x12, 0x42, 1, 1, 0x0b, 1)
+        val confirm = byteArrayOf(0x1e)
+        val ack = byteArrayOf(0x13)
+        // The transport removes the framing byte. Serial and address validation runs separately.
+        val group = byteArrayOf(12, 1, 3) + ByteArray(112) { it.toByte() }
+        val indication = byteArrayOf(0x1d, 0x42, 1, 1) + group
+        var slots = 5
+
+        private fun entry(slot: Int): ByteArray {
+            val decl = 0x41 + (slot - 1) * 3
+            val uuid = UUID.fromString("4f86000$slot-943b-49ef-bed4-2f730304427a")
+            return byteArrayOf(decl.toByte(), 1, 0x28, (decl + 1).toByte(), 1) + uuid.attBytes()
+        }
+
+        fun reply(request: ByteArray): ByteArray? = when {
+            request.size == 23 -> byteArrayOf(1, 6, 1, 0, 10) // No settings data needed.
+            request.isFindMyServiceLookup() -> byteArrayOf(7, 0x40, 1, 0x4f, 1)
+            request[0].toInt() == 8 -> when (request.u16(1)) {
+                0x140 -> byteArrayOf(9, 21) + entry(1)
+                0x142 -> (2..slots).fold(byteArrayOf(9, 21)) { page, n -> page + entry(n) }
+                else -> byteArrayOf(1, 8, 0x4f, 1, 10)
+            }
+            request.contentEquals(members) -> { socket.replies.put(ack); indication }
+            request.contentEquals(confirm) -> null
+            else -> error("Unexpected ATT operation")
+        }
+
+        fun assertExchange(vararg expected: ByteArray) {
+            val actual = synchronized(socket.requests) { socket.requests.filter { it[0].toInt() !in listOf(6, 8) } }
+            assertEquals(expected.map { it.toList() }, actual.map { it.toList() })
+        }
+    }
+
+    private suspend fun caseFixture(mtu: Int = 128, test: suspend CasePeer.() -> Unit) {
+        val peer = CasePeer(mtu)
+        peer.socket.reply = peer::reply
+        try {
+            assertNull(peer.manager.readCaseGroup { true })
+            assertFalse(peer.socket.connected)
+            assertNull(peer.manager.readCharacteristic(ATTHandle.TRANSPARENCY))
+            assertNotNull(peer.manager.sessionToken())
+            peer.test()
+        } finally { peer.manager.disconnect() }
+    }
+
+    @Test fun caseGroupUsesDiscoveredHandleWithoutSubscriptionOrSettingWrites() = runBlocking {
+        caseFixture {
+            val token = manager.sessionToken()
+            assertArrayEquals(group, manager.readCaseGroup { true })
+            assertExchange(members, confirm)
+            assertSame(token, manager.sessionToken())
+            assertEquals(FindMyService.EXPECTED, manager.findMyService { true })
+        }
+    }
+
+    @Test fun caseGroupRequiresRoomForOneFrameAndAllFiveDeclarations() = runBlocking {
+        caseFixture(127) {
+            assertNull(manager.readCaseGroup { true })
+            assertExchange()
+        }
+        caseFixture {
+            slots = 4
+            assertNull(manager.readCaseGroup { true })
+            assertExchange()
+        }
+    }
+
+    @Test fun caseGroupConfirmsUnrelatedIndicationsButOnlyUsesTheRequestedFrameAfterWriteAck() = runBlocking {
+        caseFixture {
+            val unrelated = indication.clone().apply { this[1] = 0x45; this[7] = 88 }
+            val early = indication.clone().apply { this[7] = 99 }
+            socket.reply = {
+                if (it.contentEquals(members)) {
+                    socket.replies.put(early)
+                    socket.replies.put(ack)
+                    socket.replies.put(unrelated)
+                    socket.replies.put(early.clone().apply { this[0] = 0x1b }) // Notification
+                    indication
+                } else reply(it)
+            }
+            val result = manager.readCaseGroup { true }
+            assertArrayEquals(group, result)
+            assertExchange(members, confirm, confirm, confirm)
+        }
+    }
+
+    @Test fun failedGroupWriteAndMalformedIndicationsCannotPublish() = runBlocking {
+        for (defect in listOf("denied", "short", "fragment", "otherOpcode", "wrongCount")) caseFixture {
+            socket.reply = {
+                if (!it.contentEquals(members)) reply(it)
+                else if (defect == "denied") byteArrayOf(1, 0x12, 0x42, 1, 3)
+                else {
+                    socket.replies.put(ack)
+                    when (defect) {
+                        "short" -> indication.copyOf(118)
+                        "fragment" -> indication.clone().apply { this[3] = 0 }
+                        "otherOpcode" -> indication.clone().apply { this[4] = 0x0b }
+                        else -> indication.clone().apply { this[6] = 2 }
+                    }
+                }
+            }
+            val result = manager.readCaseGroup { true }
+            assertNull(defect, result)
+            if (defect == "denied") assertExchange(members)
+            else assertExchange(members, confirm)
+        }
+    }
+
+    @Test fun leavingFindWhileRequestIsInFlightDrainsButNeverPublishes() = runBlocking {
+        caseFixture {
+            val sent = CompletableDeferred<Unit>()
+            socket.reply = {
+                if (it.contentEquals(members)) { sent.complete(Unit); null } else reply(it)
+            }
+            val token = manager.sessionToken()
+            val check = launch { manager.readCaseGroup { true }; fail("Cancelled read published a result") }
+            withTimeout(3000) { sent.await() }
+            check.cancel()
+            socket.replies.put(ack)
+            socket.replies.put(indication)
+            withTimeout(3000) { check.join() }
+            assertExchange(members, confirm)
+            assertSame(token, manager.sessionToken())
+        }
+    }
+
+    @Test fun caseGroupRejectsStaleTargetOrReplacementDuringQuery() = runBlocking {
+        for (replacement in listOf(false, true)) caseFixture {
+            val current = AtomicBoolean(true)
+            socket.reply = {
+                if (it.contentEquals(members)) {
+                    if (replacement) owner.set(ATTOwner(socket, 2)) else current.set(false)
+                }
+                reply(it)
+            }
+            assertNull(manager.readCaseGroup { current.get() })
+            assertEquals(1, socket.requests.count { it.contentEquals(members) })
+        }
+    }
+
+    @Test fun caseGroupTimeoutIgnoresALateIndicationAndLeavesOtherReadsUsable() = runBlocking {
+        caseFixture {
+            val token = manager.sessionToken()
+            val confirmed = CountDownLatch(1)
+            socket.reply = {
+                if (it.contentEquals(confirm)) confirmed.countDown()
+                if (it.contentEquals(members)) ack else reply(it)
+            }
+            val result = manager.readCaseGroup { true }
+            assertNull(result)
+            assertExchange(members)
+            socket.replies.put(indication)
+            assertTrue(confirmed.await(2, TimeUnit.SECONDS))
+            assertSame(token, manager.sessionToken())
+            assertEquals(FindMyService.EXPECTED, manager.findMyService { true })
+            assertNull(manager.readCaseGroup { true })
+            assertEquals(1, socket.requests.count { it.contentEquals(members) })
+        }
+    }
+
     private fun Transport.commands() = requests.filter { it.first().toInt() == 0x52 }.map { it[3].toInt() }
+
+    @Test fun signedReadDoesNotAuthorizeChangingEitherFittingOnTheAttBearer() = runBlocking {
+        val signed = ByteBuffer.allocate(104).order(ByteOrder.LITTLE_ENDIAN)
+            .put(byteArrayOf(2, 2, 0x60, 0)).putFloat(4, -10f).putFloat(80, -.5f).array()
+        val ordinary = byteArrayOf(2, 2, 0x60, 0) + ByteArray(100)
+        val handle = ATTHandle.HEARING_AID
+        val page = byteArrayOf(9, 21, 0x21, 1, 0x0a, 0x22, 1) + handle.uuid!!.attBytes()
+        for ((baseline, target) in listOf(signed to ordinary, ordinary to signed)) {
+            val socket = Transport()
+            val owner = ATTOwner(Any(), 1)
+            val manager = ATTManager({ owner }, { socket })
+            socket.reply = { request -> when (request[0].toInt()) {
+                6 -> byteArrayOf(7, 0x20, 1, 0x40, 1)
+                8 -> if (request.u16(1) <= 0x121) page else byteArrayOf(1, 8, 0x40, 1, 10)
+                10 -> byteArrayOf(11) + baseline
+                else -> error("A signed profile must stay read-only")
+            } }
+            try {
+                assertArrayEquals(baseline, manager.readCharacteristic(handle))
+                val count = socket.requests.size
+                val requested = target.copyOf().apply { this[2] = 0x64 }
+                assertFalse(manager.writeCharacteristic(handle, requested, baseline) { true })
+                assertEquals(count, socket.requests.size)
+            } finally { manager.disconnect() }
+        }
+    }
 
     @Test fun diagnosticsAreOptionalReadOnlyAndNeverRequestASelfCheck() = runBlocking {
         val uuid = UUID.fromString("a4120002-95c5-4d6f-9098-0f0b41457e0a").attBytes()
@@ -144,6 +415,187 @@ class ATTManagerTest {
         }
     }
 
+    private fun speakerTransport(
+        savedProperties: List<Int> = listOf(2),
+        checkProperties: List<Int> = listOf(8),
+        mtu: Int = 256,
+        respond: () -> ByteArray? = { byteArrayOf(0x13) },
+    ): Transport {
+        fun declarations(uuid: String, start: Int, properties: List<Int>): ByteArray {
+            val id = UUID.fromString(uuid).attBytes()
+            return properties.foldIndexed(byteArrayOf()) { i, page, props ->
+                val handle = start + i * 2
+                page + byteArrayOf((handle - 1).toByte(), 2, props.toByte(), handle.toByte(), 2) + id
+            }
+        }
+        val saved = declarations("a4120002-95c5-4d6f-9098-0f0b41457e0a", 0x31, savedProperties)
+        val check = declarations("a4120004-95c5-4d6f-9098-0f0b41457e0a", 0x3a, checkProperties)
+        val page = byteArrayOf(9, 21, 0x21, 2, 2, 0x22, 2) + ATTHandle.TRANSPARENCY.uuid!!.attBytes()
+        return Transport(receiveMtu = mtu).apply {
+            reply = { pdu -> when (pdu[0].toInt()) {
+                6 -> byteArrayOf(7, 0x20, 2, 0x40, 2)
+                8 -> if (pdu.u16(1) <= 0x221) page + saved + check else byteArrayOf(1, 8, 0x40, 2, 10)
+                10 -> when (pdu.u16(1)) {
+                    0x222 -> byteArrayOf(11) + transparency()
+                    0x231 -> byteArrayOf(11, 8) + ByteArray(70)
+                    else -> error("Unexpected diagnostic read")
+                }
+                0x12 -> respond()
+                else -> error("Unexpected diagnostic command")
+            } }
+        }
+    }
+
+    @Test fun speakerCheckIsExplicitAndUsesOnlyTheDiscoveredWriteRequest() = runBlocking {
+        for (properties in listOf(0x08, 0x0c)) {
+            val socket = speakerTransport(checkProperties = listOf(properties))
+            val manager = ATTManager({ ATTOwner(socket, 1) }, { socket })
+            try {
+                assertFalse(manager.canRequestSpeakerCheck(Any()))
+                assertEquals(SpeakerCheckOutcome.NOT_SENT, manager.requestSpeakerCheck(Any()) { true })
+                assertFalse(socket.connected)
+                assertArrayEquals(transparency(), manager.readCharacteristic(ATTHandle.TRANSPARENCY))
+                assertNotNull(manager.readSavedDiagnostics(0x2027) { true })
+                val token = requireNotNull(manager.sessionToken())
+                assertTrue(manager.canRequestSpeakerCheck(token))
+                assertEquals(SpeakerCheckOutcome.NOT_SENT, manager.requestSpeakerCheck(token) { false })
+                assertEquals(listOf(6, 8, 8, 10, 10), socket.requests.map { it[0].toInt() })
+                assertEquals(SpeakerCheckOutcome.ACCEPTED, manager.requestSpeakerCheck(token) { true })
+                assertEquals(6, socket.requests.size)
+                assertArrayEquals(byteArrayOf(0x12, 0x3a, 2, 0x31), socket.requests.last())
+            } finally { manager.disconnect() }
+        }
+    }
+
+    @Test fun speakerCheckRequiresUniqueReadableResultsAndAcknowledgedWriteSupport() = runBlocking {
+        val transports = listOf(
+            speakerTransport(savedProperties = emptyList()),
+            speakerTransport(savedProperties = listOf(2, 2)),
+            speakerTransport(savedProperties = listOf(0x10)),
+            speakerTransport(checkProperties = emptyList()),
+            speakerTransport(checkProperties = listOf(8, 8)),
+            speakerTransport(checkProperties = listOf(4, 8)),
+            speakerTransport(checkProperties = listOf(8, 4)),
+            speakerTransport(checkProperties = listOf(4)),
+            speakerTransport(checkProperties = listOf(2)),
+            speakerTransport(mtu = 72),
+        )
+        for (socket in transports) {
+            val manager = ATTManager({ ATTOwner(socket, 1) }, { socket })
+            try {
+                manager.readSavedDiagnostics(0x2027) { true }
+                val token = requireNotNull(manager.sessionToken())
+                assertFalse(manager.canRequestSpeakerCheck(token))
+                assertEquals(SpeakerCheckOutcome.NOT_SENT, manager.requestSpeakerCheck(token) { true })
+                assertTrue(socket.requests.all { it[0].toInt() in listOf(6, 8, 10) })
+            } finally { manager.disconnect() }
+        }
+    }
+
+    @Test fun speakerCheckRejectsAnOldAttTokenEvenOnTheSameControlLink() = runBlocking {
+        val old = speakerTransport()
+        val next = speakerTransport()
+        val control = ATTOwner(Any(), 1)
+        val starts = AtomicInteger()
+        val manager = ATTManager({ control }, { if (starts.getAndIncrement() == 0) old else next })
+        try {
+            assertNotNull(manager.readSavedDiagnostics(0x2027) { true })
+            val token = requireNotNull(manager.sessionToken())
+            old.close()
+            assertEquals(SpeakerCheckOutcome.NOT_SENT, manager.requestSpeakerCheck(token) { true })
+            assertEquals(1, starts.get())
+            assertNotNull(manager.readSavedDiagnostics(0x2027) { true })
+            assertTrue(manager.canRequestSpeakerCheck(requireNotNull(manager.sessionToken())))
+            assertFalse(manager.canRequestSpeakerCheck(token))
+            assertEquals(SpeakerCheckOutcome.NOT_SENT, manager.requestSpeakerCheck(token) { true })
+            assertEquals(2, starts.get())
+            assertTrue((old.requests + next.requests).all { it[0].toInt() in listOf(6, 8, 10) })
+        } finally { manager.disconnect() }
+    }
+
+    @Test fun speakerCheckRechecksAdmissionAndOwnerUnderTransmit() = runBlocking {
+        for (replaceOwner in listOf(false, true)) {
+            val socket = speakerTransport()
+            val revision = AtomicInteger(1)
+            val manager = ATTManager({ ATTOwner(socket, revision.get().toLong()) }, { socket })
+            try {
+                assertNotNull(manager.readSavedDiagnostics(0x2027) { true })
+                val token = requireNotNull(manager.sessionToken())
+                val admissions = AtomicInteger()
+                assertEquals(SpeakerCheckOutcome.NOT_SENT, manager.requestSpeakerCheck(token) {
+                    // Manager, bearer, pending request, then the final check under the write lock.
+                    if (admissions.incrementAndGet() != 4) true else {
+                        if (replaceOwner) revision.incrementAndGet()
+                        replaceOwner
+                    }
+                })
+                assertEquals(4, admissions.get())
+                assertTrue(socket.requests.all { it[0].toInt() in listOf(6, 8, 10) })
+            } finally { manager.disconnect() }
+        }
+    }
+
+    @Test fun cancelledSpeakerCheckReleasesOnlyAnUnsentRequest() = runBlocking {
+        for (stage in listOf("saved", "admission", "sent")) {
+            val sent = CompletableDeferred<Unit>()
+            val socket = speakerTransport { sent.complete(Unit); byteArrayOf(0x13) }
+            val manager = ATTManager({ ATTOwner(socket, 1) }, { socket })
+            try {
+                assertNotNull(manager.readSavedDiagnostics(0x2027) { true })
+                val token = requireNotNull(manager.sessionToken())
+                val outcomes = mutableListOf<SpeakerCheckOutcome>()
+                val admissions = AtomicInteger()
+                val job = launch {
+                    val caller = coroutineContext
+                    if (stage == "saved") caller.cancel()
+                    manager.submitSavedSpeakerCheck(token, {
+                        if (stage == "admission" && admissions.incrementAndGet() == 4) caller.cancel()
+                        if (stage == "sent" && sent.isCompleted) caller.cancel()
+                        true
+                    }) { outcomes += it }
+                }
+                job.join()
+                assertTrue(stage, job.isCancelled)
+                val dispatched = stage == "sent"
+                assertEquals(stage, if (dispatched) 1 else 0, socket.requests.count { it[0] == 0x12.toByte() })
+                assertEquals(stage, listOf(if (dispatched) SpeakerCheckOutcome.UNCONFIRMED
+                    else SpeakerCheckOutcome.NOT_SENT), outcomes)
+            } finally { manager.disconnect() }
+        }
+    }
+
+    @Test fun speakerCheckRequiresTheExactAckOnTheOriginalSessionAndNeverRetries() = runBlocking {
+        for (failure in listOf("denied", "otherHandle", "zeroError", "padded", "socket", "permission",
+            "retired", "admission", "timeout")) {
+            val allowed = AtomicBoolean(true)
+            val owner = AtomicReference(ATTOwner(Any(), 1))
+            val socket = speakerTransport {
+                when (failure) {
+                    "denied" -> byteArrayOf(1, 0x12, 0x3a, 2, 3)
+                    "otherHandle" -> byteArrayOf(1, 0x12, 0x3b, 2, 3)
+                    "zeroError" -> byteArrayOf(1, 0x12, 0x3a, 2, 0)
+                    "padded" -> byteArrayOf(0x13, 0)
+                    "socket" -> throw IOException()
+                    "permission" -> throw SecurityException()
+                    "retired" -> { owner.set(ATTOwner(Any(), 2)); byteArrayOf(0x13) }
+                    "timeout" -> null
+                    else -> { allowed.set(false); byteArrayOf(0x13) }
+                }
+            }
+            val starts = AtomicInteger()
+            val manager = ATTManager({ owner.get() }, { starts.incrementAndGet(); socket })
+            try {
+                assertNotNull(manager.readSavedDiagnostics(0x2027) { true })
+                val token = requireNotNull(manager.sessionToken())
+                val expected = if (failure == "denied") SpeakerCheckOutcome.REJECTED else SpeakerCheckOutcome.UNCONFIRMED
+                assertEquals(failure, expected, manager.requestSpeakerCheck(token) { allowed.get() })
+                assertEquals(1, starts.get())
+                assertEquals(listOf(6, 8, 8, 10, 0x12), socket.requests.map { it[0].toInt() })
+                assertArrayEquals(byteArrayOf(0x12, 0x3a, 2, 0x31), socket.requests.last())
+            } finally { manager.disconnect() }
+        }
+    }
+
     @Test fun ordinaryReferenceRequiresFreshOffAndNeverWrites() = runBlocking {
         silentFixture(listOf(1, 3, 0), discover = false) { manager, socket, _ ->
             assertFalse(manager.modeIsOff { false })
@@ -152,6 +604,33 @@ class ATTManagerTest {
             assertNotNull(manager.sessionToken())
             assertFalse(manager.modeIsOff { true })
             assertTrue(manager.modeIsOff { true })
+            assertTrue(socket.commands().isEmpty())
+        }
+    }
+
+    @Test fun normalSealNeedsNoAttButAnUnconfirmedStopRequiresFreshOff() = runBlocking {
+        silentFixture(emptyList(), discover = false) { manager, socket, _ ->
+            assertFalse(manager.sealModeReady { false })
+            assertTrue(manager.sealModeReady { true })
+            assertTrue(socket.requests.isEmpty())
+        }
+        silentFixture(listOf(0, 1, 4, 1, 3, 0)) { manager, socket, _ ->
+            assertEquals(SilentModeResult.UNCONFIRMED, manager.withSilentMode({ true }) {})
+            assertFalse(manager.sealModeReady { false })
+            assertFalse(manager.sealModeReady { true })
+            assertFalse(manager.sealModeReady { true })
+            assertTrue(manager.sealModeReady { true })
+            assertTrue(manager.sealModeReady { true }) // no second read after verified recovery
+            assertEquals(listOf(1, 0), socket.commands())
+        }
+    }
+
+    @Test fun observedTestModeAlsoBlocksFitUntilFreshOff() = runBlocking {
+        silentFixture(listOf(1, 3, 0)) { manager, socket, _ ->
+            assertEquals(SilentModeResult.BUSY, manager.withSilentMode({ true }) { fail() })
+            assertFalse(manager.sealModeReady { true })
+            assertTrue(manager.modeIsOff { true })
+            assertTrue(manager.sealModeReady { true })
             assertTrue(socket.commands().isEmpty())
         }
     }
@@ -199,6 +678,7 @@ class ATTManagerTest {
             admitted = false
             job.cancelAndJoin()
             assertEquals(listOf(1, 0), socket.commands())
+            assertTrue(manager.sealModeReady { true })
         }
     }
 

@@ -47,7 +47,6 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.LooperMode
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
-import java.util.concurrent.TimeUnit
 import java.time.Duration
 
 @RunWith(RobolectricTestRunner::class)
@@ -174,20 +173,18 @@ class IslandStateTest {
         assertEquals(firstGeneration, generation.invoke(window))
     }
 
-    @Test fun cachedAgesUseStableCoarseUnitsAndShareOnlyWhenEveryComponentMatches() {
-        assertEquals(0L to TimeUnit.SECONDS, islandAgeBucket(59))
-        assertEquals(1L to TimeUnit.MINUTES, islandAgeBucket(60))
-        assertEquals(59L to TimeUnit.MINUTES, islandAgeBucket(3599))
-        assertEquals(1L to TimeUnit.HOURS, islandAgeBucket(3600))
-        assertEquals(1L to TimeUnit.DAYS, islandAgeBucket(86400))
-        val cells = listOf(BatteryComponent.LEFT, BatteryComponent.RIGHT, BatteryComponent.CASE).map {
-            IslandBatteryCell(it, 80, live = false, charging = false, ageSeconds = 120)
-        }
-        assertEquals(2L to TimeUnit.MINUTES, islandCommonAge(cells))
-        assertEquals(2L to TimeUnit.MINUTES, islandCommonAge(cells.dropLast(1) + cells.last().copy(ageSeconds = 179)))
-        assertNull(islandCommonAge(cells.dropLast(1) + cells.last().copy(ageSeconds = 180)))
-        assertNull(islandCommonAge(cells.dropLast(1) + cells.last().copy(live = true)))
-        assertNull(islandCommonAge(cells.dropLast(1) + cells.last().copy(level = null, ageSeconds = null)))
+    @Test fun quietConnectedReadingsStayVisibleWithoutRevivingExpiredAdvertisementsOrCharging() {
+        val now = 200_000L
+        val readings = setOf(
+            Battery(BatteryComponent.LEFT, 80, BatteryStatus.CHARGING, now - 180_000, rawAacpStatus = 1),
+            Battery(BatteryComponent.RIGHT, 74, BatteryStatus.CHARGING, now - 90_000),
+            Battery(BatteryComponent.CASE, 40, BatteryStatus.DISCONNECTED, now - 1_000, present = false, rawAacpStatus = 1))
+        fun cells(connected: Boolean) = islandBatteryCells(AirPodsModel.AIRPODS_PRO_3, readings, now, connected)
+        val connected = cells(true)
+        assertEquals(listOf(80, null, null), connected.map { it.displayLevel })
+        assertTrue(connected.none { it.charging || it.chargingStatus != null })
+        assertEquals(listOf(80, 74, 40), connected.map { it.level })
+        assertTrue(cells(false).all { it.displayLevel == null })
     }
 
     @Test fun openingStartsWithAnAlreadyVisibleCameraCapsuleForBothDisplayModes() {

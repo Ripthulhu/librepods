@@ -72,10 +72,15 @@ internal class EarTipFitTransport<T : Any>(
         val value = withTimeoutOrNull(resultTimeoutMs) {
             synchronized(this@EarTipFitTransport) {
                 if (!owns(test) || test.result.isCompleted) return@withTimeoutOrNull null
-                test.playingAt = nowNanos()
             }
             currentCoroutineContext().ensureActive()
+            // The player waits for the first rendered clip frame. Compare against the socket
+            // read time so a delayed dispatch cannot turn a reply from silence into a result.
             onStarted()
+            synchronized(this@EarTipFitTransport) {
+                if (!owns(test) || test.result.isCompleted) return@withTimeoutOrNull null
+                test.playingAt = nowNanos()
+            }
             test.result.await()
         }
         if (!test.result.isCompleted) log("result-timeout")

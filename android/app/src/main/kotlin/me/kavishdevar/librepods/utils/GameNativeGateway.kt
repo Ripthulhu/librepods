@@ -33,6 +33,7 @@ internal object NativeGameTransportRules {
     const val CANCEL_CLOCK = 9
     const val BEGIN_PACED_DRAIN = 10
     const val HEARING_BENCH = 11
+    const val LAST_HEARING_TRIAL = 22
     const val EXACT_VOLUME = 12
     const val VOLUME_SNAPSHOT = 3 // Action within EXACT_VOLUME. No transaction or target.
     const val OK = 0
@@ -65,7 +66,7 @@ internal object NativeGameTransportRules {
         when (operation) {
             HEARING_BENCH, EXACT_VOLUME -> validPeer(peer) && generation == 0L && nativeSerial == 0L &&
                 encoderGeneration == 0L && aclHandle == 0 && holdSerial == 0L &&
-                interval in 0..(if (operation == HEARING_BENCH) 6 else VOLUME_SNAPSHOT) && drift == 0
+                interval in 0..(if (operation == HEARING_BENCH) LAST_HEARING_TRIAL else VOLUME_SNAPSHOT) && drift == 0
             QUERY, CANCEL, RELEASE -> peer == null && generation == 0L && nativeSerial == 0L &&
                 encoderGeneration == 0L && aclHandle == 0 && holdSerial == 0L && interval == 0 && drift == 0
             PROBE_FLUSH, READ_FLUSH, PREPARE -> validPeer(peer) && generation > 0 && nativeSerial == 0L &&

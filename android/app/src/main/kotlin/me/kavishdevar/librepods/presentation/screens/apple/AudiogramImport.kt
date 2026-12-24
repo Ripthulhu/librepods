@@ -22,6 +22,19 @@ internal class AudiogramEar(private val supplied: Map<Int, Float>) {
 
 internal class AudiogramDraft(val left: AudiogramEar, val right: AudiogramEar)
 
+// Keep the received and interpolated values separate from the fitted record. Never build a write here.
+internal fun AudiogramEar.differences(current: FloatArray): Int {
+    require(current.size == audiogramHz.size)
+    return audiogramHz.indices.count { this[audiogramHz[it]] != current[it] }
+}
+
+internal fun thresholdDifference(value: Float, current: Float): String? {
+    if (value == current) return null
+    // Subtract the same decimal representations that appear in the table.
+    val delta = value.toBigDecimal() - current.toBigDecimal()
+    return (if (value > current) "+" else "") + delta.stripTrailingZeros().toPlainString() + " dB"
+}
+
 private val manualNumber = Regex("""-?(?:\d+(?:[.,]\d+)?|[.,]\d+)""")
 
 private fun parseThreshold(token: String): Float? {

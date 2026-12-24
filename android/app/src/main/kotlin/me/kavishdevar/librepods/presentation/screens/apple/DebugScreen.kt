@@ -40,19 +40,21 @@ import me.kavishdevar.librepods.core.bluetooth.aacp.rtbuddy.proto.SensorServiceT
 import me.kavishdevar.librepods.core.bluetooth.aacp.types.MessageOpcode
 import me.kavishdevar.librepods.core.bluetooth.aacp.types.RTBuddyDescriptor
 import me.kavishdevar.librepods.core.bluetooth.aacp.types.SensorDataWxBuddyPayload
+import me.kavishdevar.librepods.core.devices.AppleSettings
 import me.kavishdevar.librepods.core.devices.DeviceComponent
 import me.kavishdevar.librepods.core.devices.PacketDestination
+import me.kavishdevar.librepods.core.devices.SourceIdentity
+import me.kavishdevar.librepods.presentation.components.primitives.StyledBottomSheet
 import me.kavishdevar.librepods.presentation.components.primitives.StyledButton
 import me.kavishdevar.librepods.presentation.components.primitives.StyledInputField
 import me.kavishdevar.librepods.presentation.components.primitives.StyledList
 import me.kavishdevar.librepods.presentation.components.primitives.styledListItem
 import me.kavishdevar.librepods.presentation.components.primitives.StyledListItemOrientation
 import me.kavishdevar.librepods.presentation.components.primitives.StyledScaffold
+import me.kavishdevar.librepods.presentation.components.primitives.styledToggle
 import me.kavishdevar.librepods.presentation.icons.richText
 import me.kavishdevar.librepods.presentation.viewmodel.AppleUiState
 import me.kavishdevar.librepods.presentation.viewmodel.AppleViewModel
-import me.kavishdevar.librepods.core.devices.AppleSettings
-import me.kavishdevar.librepods.presentation.components.primitives.styledToggle
 import me.kavishdevar.librepods.utils.NativeGameModeController.AudioRecoveryResult
 import me.kavishdevar.librepods.utils.nonScaledSp
 
@@ -143,13 +145,7 @@ fun DebugScreen(
                 }
             }
 
-            StyledList(title = "Host identity experiments",
-                description = "Applied on the next AirPods connection. Test one change at a time.") {
-                styledToggle(label = "Advertise hearing support", checked = uiState.settings.experimentalHearingCapability,
-                    onCheckedChange = { value -> updateSettings { it.copy(experimentalHearingCapability = value) } })
-                styledToggle(label = "Announce Mac source", checked = uiState.settings.experimentalMacSourceAnnouncement,
-                    onCheckedChange = { value -> updateSettings { it.copy(experimentalMacSourceAnnouncement = value) } })
-            }
+            HostIdentitySettings(uiState.settings, updateSettings)
 
             val inputState = remember { TextFieldState() }
             val focusRequester = remember { FocusRequester() }
@@ -388,4 +384,52 @@ fun DebugScreen(
             Spacer(modifier = Modifier.padding(top = bottomPadding))
         }
     }
+}
+
+@Composable
+private fun HostIdentitySettings(settings: AppleSettings, updateSettings: ((AppleSettings) -> AppleSettings) -> Unit) {
+    var choosing by remember { mutableStateOf(false) }
+    val selected = settings.sourceIdentity
+    StyledList(
+        title = stringResource(R.string.host_identity_title),
+        description = stringResource(R.string.host_identity_summary),
+    ) {
+        styledListItem(
+            contentText = stringResource(R.string.host_identity_source),
+            supportingText = selected.label(),
+            onClick = { choosing = true },
+        )
+        styledToggle(
+            label = stringResource(R.string.host_identity_hearing),
+            checked = settings.experimentalHearingCapability,
+            onCheckedChange = { value -> updateSettings { it.copy(experimentalHearingCapability = value) } },
+        )
+    }
+
+    StyledBottomSheet(visible = choosing, onDismiss = { choosing = false }) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 24.dp)) {
+            StyledList(title = stringResource(R.string.host_identity_picker), key = selected) {
+                for (choice in SourceIdentity.entries) {
+                    styledListItem(
+                        contentText = choice.label(),
+                        selected = choice == selected,
+                        onClick = {
+                            choosing = false
+                            if (choice != selected) updateSettings { it.copy(sourceIdentity = choice) }
+                        },
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun SourceIdentity.label() = when (this) {
+    SourceIdentity.IPHONE -> "iPhone"
+    SourceIdentity.IPAD -> "iPad"
+    SourceIdentity.IPOD -> "iPod"
+    SourceIdentity.MAC -> "Mac"
+    SourceIdentity.APPLE_WATCH -> "Apple Watch"
+    SourceIdentity.OFF -> stringResource(R.string.off)
 }

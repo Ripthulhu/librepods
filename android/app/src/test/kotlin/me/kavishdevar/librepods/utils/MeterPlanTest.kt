@@ -323,6 +323,31 @@ class MeterPlanTest {
         assertThrows(IllegalStateException::class.java) { MeterPlan.Readings().addRoom(3000,r) }
     }
 
+    @Test fun blindTrialOnlyLowersFromVerifiedPixelStepsAndKeepsTheOriginal() {
+        for ((i, level) in listOf(51, 56, 61, 66, 71, 76, 81).withIndex()) {
+            val step = i + 10
+            val proof = base.copy(level = level)
+            val v = MeterVolume(proof, step, blind = true)
+            assertEquals(step, v.index)
+            assertEquals(level, MeterVolume.absolute(v.startIndex))
+            assertFalse(v.canRestore(proof, step))
+            v.issue(9, proof, 2000)
+            assertTrue(v.confirm(low, 2100))
+            assertThrows(IllegalStateException::class.java) { v.issue(12, low, 3000) }
+            assertTrue(v.canRestore(low, 9))
+            assertEquals(step, v.startIndex)
+            assertFalse(v.canRestore(low, 8))
+            assertFalse(v.canRestore(low.copy(generation = 10), 9))
+            assertThrows(IllegalArgumentException::class.java) {
+                MeterVolume(proof.copy(level = level - 1), step, blind = true)
+            }
+            if (step < 16) assertThrows(IllegalArgumentException::class.java) { MeterVolume(proof, step) }
+        }
+        for (index in listOf(0, 8, 9, 17, 25)) {
+            assertFalse(MeterVolume.supportedStart(index, blind = true))
+        }
+    }
+
     @Test fun onlyTwoReducedChecksAndTheOriginalRestorationArePossible() {
         val v = MeterVolume(base)
         assertThrows(IllegalStateException::class.java) { v.issue(12, base, 2000) }

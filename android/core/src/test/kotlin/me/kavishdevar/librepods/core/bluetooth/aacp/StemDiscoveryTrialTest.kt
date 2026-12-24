@@ -19,6 +19,47 @@ class StemDiscoveryTrialTest {
     private val media = AudioSource(MacAddress("06:05:04:03:02:01"), AudioSourceType.MEDIA)
     private val playing = "040004000e0001020304050602".hexToByteArray()
     private val output = ByteArrayOutputStream()
+    private fun role(value: Int) = byteArrayOf(4, 0, 4, 0, 8, 0, value.toByte(), 0, 0, 0)
+
+    @Test fun firstRoleLabelsTheLinkButLossOrChangeCancelsSetup() {
+        for (frame in listOf(role(0), role(2), role(3), role(1).copyOf(5), role(1).copyOf(9))) {
+            val guard = StemSetupGuard(null) {}
+            assertTrue(guard.observe(role(0)))
+            assertTrue(guard.observe(role(1)))
+            assertTrue(guard.observe(role(1)))
+            assertFalse(guard.observe(frame))
+            assertFalse(guard.observe(role(1)))
+        }
+    }
+
+    @Test fun privateSocketCannotPrimeAfterARoleOnlySwap() {
+        for (initial in listOf(null, 2)) {
+            output.reset()
+            val trial = StemDiscoveryTrial(StemDiscoveryMode.FAST_CONNECT, initialRole = initial)
+            val frames = if (initial == null) arrayOf(accepted, role(2), role(1)) else arrayOf(accepted, role(1))
+            SocketInput(*frames).use { assertFalse(trial.first(it, output) { true }) }
+            assertArrayEquals(request, output.toByteArray())
+        }
+    }
+
+    @Test fun liveSetupRemembersTransientVetoesEvenAfterAValidPacket() {
+        val idle = "040004000e0001020304050600".hexToByteArray()
+        val declined = byteArrayOf(4, 0, 4, 0, 9, 0,
+            me.kavishdevar.librepods.core.bluetooth.aacp.types.ControlCommandIdentifier.OWNS_CONNECTION.value,
+            0, 0, 0, 0)
+        for (frame in listOf(playing, idle.copyOf(6), info("9A348"), info("9B47").copyOf(7),
+            declined, declined.copyOf(5), "040004004700".hexToByteArray(), accepted.copyOf(14))) {
+            val reasons = mutableListOf<String>()
+            val guard = StemSetupGuard(null) { reasons += it }
+            assertTrue(guard.observe(accepted))
+            assertTrue(guard.observe(info("9B47")))
+            assertTrue(guard.observe(idle))
+            assertFalse(frame.toHexString(), guard.observe(frame))
+            assertFalse(guard.observe(idle))
+            assertFalse(guard.allowed)
+            assertEquals(1, reasons.size)
+        }
+    }
 
     private class SocketInput(vararg responses: ByteArray) : InputStream() {
         private val frames = responses.iterator()
@@ -71,7 +112,7 @@ class StemDiscoveryTrialTest {
 
     @Test fun duplicateAcceptanceAndSecondAttemptCannotDuplicateFastConnect() {
         val trial = StemDiscoveryTrial(StemDiscoveryMode.FAST_CONNECT)
-        SocketInput(accepted, info("9B47"), accepted).use {
+        SocketInput(accepted, info("9B47"), role(0), role(2), role(2), accepted).use {
             assertTrue(trial.first(it, output) { true })
             assertFalse(trial.first(it, output) { true })
         }

@@ -30,7 +30,7 @@ class IPhoneStimulusReferenceTest {
     @Test fun allEightFrequenciesMatchTheReplayed24A446SourceBeforeRouting() {
         // Archived iOS 24A446 generator and render code, synthetic −60 dBFS.
         // Host sin and pow. Same CRC with 257-frame and 10 ms render chunks.
-        // The extra channel is an offline isolation control. Actual routing is unknown.
+        // The inactive channel checks the one-ear mixer matrix before downstream processing.
         val frequencies = listOf(250, 500, 1000, 2000, 3000, 4000, 6000, 8000)
         val expected = mapOf(
             44_100 to listOf(0x58c845f7L, 0x62dc87d2L, 0x16440837L, 0xb2f74c50L,

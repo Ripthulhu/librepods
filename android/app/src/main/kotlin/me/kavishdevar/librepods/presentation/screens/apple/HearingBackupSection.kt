@@ -113,7 +113,7 @@ internal fun HearingBackupSection(viewModel: AppleViewModel, state: AppleState, 
                 view = BackupView(STORED, visible.saved)
             }
         }
-        val coverage = visible.saved?.let {
+        val extras = visible.saved?.let {
             stringResource(when {
                 it.hasGainSwipe && it.hasSupport -> R.string.hearing_backup_extra
                 it.hasGainSwipe -> R.string.hearing_backup_no_region
@@ -121,6 +121,9 @@ internal fun HearingBackupSection(viewModel: AppleViewModel, state: AppleState, 
                 else -> R.string.hearing_backup_neither
             })
         }
+        val coverage = if (visible.saved?.fittingWritable == false || visible.reading?.profile?.fittingWritable == false) {
+            listOfNotNull(stringResource(R.string.hearing_backup_read_only), extras).joinToString("\n")
+        } else extras
         val changes = visible.changes.map { change ->
             stringResource(when (change) {
                 HearingChange.FITTING -> if (BuildConfig.PRIVATE_AUDIOGRAM_TRIAL && visible.status == DIFFERENT)

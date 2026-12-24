@@ -21,13 +21,26 @@ internal object HearingBench {
     private const val TAG = "LibrePodsMeter"
     private const val RATE = 48000
     private const val BLOCK = 480 * 2
+    // Trial 0 stops the observer. Preserve the original regular/precision pairs as 1..6.
+    private val bands = intArrayOf(250, 500, 1000, 2000, 3000, 4000, 6000, 8000)
+    val sweepTrials = 7..NativeGameTransportRules.LAST_HEARING_TRIAL
 
     internal fun pulses(index: Int): FloatArray {
         require(index in 0..2)
-        val peak = 10.0.pow(listOf(-66.0, -104.668527, -109.75)[index] / 20)
         val right = index == 2
-        val hz = if (right) 6000 else 2000
-        val offset = if (right) 0 else 239
+        return train(if (right) 6000 else 2000, right, listOf(-66.0, -104.668527, -109.75)[index],
+            if (right) 0 else 239)
+    }
+
+    // Identical per-ear reference at every band. No table lookup, dB HL conversion or EQ.
+    internal fun sweepPulses(trial: Int): FloatArray {
+        require(trial in sweepTrials)
+        val index = trial - sweepTrials.first
+        return train(bands[index / 2], index % 2 == 1, -66.0, 0)
+    }
+
+    private fun train(hz: Int, right: Boolean, peakDbfs: Double, offset: Int): FloatArray {
+        val peak = 10.0.pow(peakDbfs / 20)
         val samples = FloatArray(180 * BLOCK)
         repeat(3) { burst ->
             for (p in 1 until 9600 + 1681) {
@@ -41,17 +54,17 @@ internal object HearingBench {
     }
 
     @RequiresApi(36)
-    suspend fun run(context: Context, address: String, owns: () -> Boolean): Boolean {
+    suspend fun run(context: Context, address: String, owns: () -> Boolean, sweep: Boolean = false): Boolean {
         if (!BuildConfig.HEARING_BENCH) return false
         return withContext(Dispatchers.IO) {
-            withTimeoutOrNull(26000) {
-                MediaController.withFitVolume { measure(context.applicationContext, address, owns) }
+            withTimeoutOrNull(if (sweep) 55_000L else 26_000L) {
+                MediaController.withFitVolume { measure(context.applicationContext, address, owns, sweep) }
             } == true
         }
     }
 
     @RequiresApi(36)
-    private suspend fun measure(context: Context, address: String, owns: () -> Boolean): Boolean {
+    private suspend fun measure(context: Context, address: String, owns: () -> Boolean, sweep: Boolean): Boolean {
         val audio = context.getSystemService(AudioManager::class.java) ?: return false
         val target = audio.getDevices(AudioManager.GET_DEVICES_OUTPUTS).singleOrNull {
             EarTipFitPlayer.expectedRoute(it.type, it.address, address)
@@ -71,7 +84,8 @@ internal object HearingBench {
         val client = NativeGameTransportClient.get(context)
         val query = client.query()
         val server = query.server?.takeIf { query.successful } ?: return false
-        val signals = List(3, ::pulses)
+        val trials = if (sweep) sweepTrials else 1..6
+        val signals = if (sweep) trials.map(::sweepPulses) else List(3, ::pulses)
         val silence = FloatArray(BLOCK)
         val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
             .setAudioAttributes(attributes).setWillPauseWhenDucked(true)
@@ -108,10 +122,11 @@ internal object HearingBench {
             repeat(100) { write() }
             val initial = track.underrunCount
             Log.i(TAG, "ready frames=" + track.bufferSizeInFrames + " underruns=$initial")
-            for (trial in 1..6) {
+            for (trial in trials) {
+                check(ready() && track.routedDevices.singleOrNull()?.id == target.id)
                 armed = true
                 check(command(trial) == 1L)
-                val data = signals[(trial - 1) / 2]
+                val data = signals[if (sweep) trial - trials.first else (trial - 1) / 2]
                 for (offset in data.indices step BLOCK) write(data, offset)
                 check(command(0) in 150L..340L)
                 armed = false

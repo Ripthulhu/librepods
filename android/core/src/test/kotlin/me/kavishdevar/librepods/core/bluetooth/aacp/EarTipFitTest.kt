@@ -32,6 +32,25 @@ class EarTipFitTest {
         assertEquals(fit.right, reversed.left)
     }
 
+    @Test fun retainsBothFilterSnapshotsWithoutChangingTheSealRules() {
+        val source = packet()
+        val fit = requireNotNull(EarTipFit.decode(source.array()))
+        source.array().fill(0)
+        assertEquals(List(20) { 103f + it }, fit.right.filterPower)
+        assertEquals(List(20) { 203f + it }, fit.left.filterPower)
+        for (base in listOf(12, 100)) for (i in 0 until 20) {
+            val data = packet().putFloat(base + 8 + 4 * i, Float.NaN)
+            val changed = EarTipFit.decode(data.array())
+            if (i in 2..4) assertNull(changed) else {
+                requireNotNull(changed)
+                assertEquals(fit.left.seal, changed.left.seal, 0f)
+                assertEquals(fit.right.seal, changed.right.seal, 0f)
+                assertEquals(EarTipFit.standalone(fit), EarTipFit.standalone(changed))
+                assertEquals(EarTipFit.hearingCode(fit), EarTipFit.hearingCode(changed))
+            }
+        }
+    }
+
     @Test fun onlyACompleteSuccessfulResultCanBeScored() {
         val full = packet().array()
         for (size in 0 until full.size) assertNull(EarTipFit.decode(full.copyOf(size)))

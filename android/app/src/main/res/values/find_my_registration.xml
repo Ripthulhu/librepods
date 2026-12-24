@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_my_owner_check">Compare with Find My</string>
+    <string name="find_my_owner_cancel">Cancel comparison</string>
+    <string name="find_my_owner_reading">Checking both earbuds and the case against your Find My records…</string>
+    <string name="find_my_owner_failed">Couldn’t complete the Find My check. No registration was confirmed.</string>
+    <string name="find_my_owner_missing">Couldn’t verify one Find My group for both earbuds and the case. Your AirPods may still be registered.</string>
+    <string name="find_my_registration_browser">Sign in on iCloud.com and select your AirPods in Find Devices. Signing in there doesn’t share Find My registrations with LibrePods.</string>
+    <string name="find_my_registration_compare">Compare saved report</string>
+    <string name="find_my_registration_reading">Comparing report…</string>
+    <string name="find_my_registration_help">Compare both earbuds and the case with a saved LibrePods registration report (.json) on your phone.</string>
+    <string name="find_my_registration_native_help">Compare both earbuds and the case with a saved LibrePods report or a decoded registration snapshot. This build reads JSON and Protobuf.</string>
+    <string name="find_my_registration_native_failed">Couldn’t read this file. Choose a LibrePods JSON report or a complete, decoded Protobuf snapshot.</string>
+    <string name="find_my_registration_failed">Couldn’t read this file. Choose a valid LibrePods registration report (.json).</string>
+    <string name="find_my_registration_consistent">All three records match the reported serials</string>
+    <string name="find_my_registration_unconfirmed">The report couldn’t confirm all three parts</string>
+    <string name="find_my_registration_part">%1$s · %2$s</string>
+    <string name="find_my_registration_match">Match</string>
+    <string name="find_my_registration_missing">Missing information</string>
+    <string name="find_my_registration_locked">Locked</string>
+    <string name="find_my_registration_conflict">Mismatch</string>
+    <string name="find_my_registration_network_on">Find My network in report · On</string>
+    <string name="find_my_registration_network_off">Find My network in report · Off</string>
+    <string name="find_my_registration_network_unknown">Find My network in report · Unknown</string>
+    <string name="find_my_registration_limits">The case comparison uses the main serial number. A match can’t confirm the case is nearby or prove Apple Account ownership.</string>
+</resources>

@@ -209,6 +209,26 @@ class AppleSettingsRefreshTest {
     }
 
     @GraphicsMode(GraphicsMode.Mode.LEGACY)
+    @Test fun fitAndDiagnosticsOpenDirectlyFromTheDeviceSettingsWithoutWritingControls() {
+        var opened = 0
+        var diagnostics = 0
+        var writes = 0
+        compose.setContent {
+            LibrePodsTheme(designSystem = DesignSystem.Apple) {
+                SettingsScreen(navigateToSeal = { opened++ }, navigateToDiagnostics = { diagnostics++ },
+                    firmware = "9B47", setBoolean = { _, _ -> writes++ })
+            }
+        }
+        val label = text(R.string.acoustic_seal_test)
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(label))
+        compose.onNodeWithText(label).assertIsDisplayed().assertIsEnabled().performTouchInput { click() }
+        val checks = text(R.string.vent_title)
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(checks))
+        compose.onNodeWithText(checks).assertIsDisplayed().assertIsEnabled().performTouchInput { click() }
+        compose.runOnIdle { assertEquals(1, opened); assertEquals(1, diagnostics); assertEquals(0, writes) }
+    }
+
+    @GraphicsMode(GraphicsMode.Mode.LEGACY)
     @Test fun hearingAidRemainsReachableWithoutAnAvailableSettingsTransport() {
         var opened = 0
         var writes = 0
@@ -368,10 +388,13 @@ class AppleSettingsRefreshTest {
     @Composable
     private fun SettingsScreen(
         disconnect: () -> Unit = {},
+        setInt: (ControlCommandIdentifier, Int) -> Unit = { _, _ -> },
         setBoolean: (ControlCommandIdentifier, Boolean) -> Unit = { _, _ -> },
         state: AppleState = AppleState(),
         settings: AppleSettings = AppleSettings(),
         navigateToHearingAid: () -> Unit = {},
+        navigateToSeal: (() -> Unit)? = null,
+        navigateToDiagnostics: (() -> Unit)? = null,
         firmware: String = "9A348",
         navigateToRecording: () -> Unit = {},
         navigateToVersion: () -> Unit = {},
@@ -386,7 +409,7 @@ class AppleSettingsRefreshTest {
                 model = model, modelName = "AirPods Pro 3", modelNumber = "A3063",
                 version1 = firmware),
                 appState = AppStateEntity(isPremium = false, timeUntilFOSSPremiumExpiry = 1)),
-            setControlCommandInt = { _, _ -> },
+            setControlCommandInt = setInt,
             setControlCommandBoolean = setBoolean,
             writeATTCharacteristic = { _, _ -> },
             updateSettings = updateSettings,
@@ -395,6 +418,8 @@ class AppleSettingsRefreshTest {
             navigateToRename = {},
             navigateToHearingProtection = {},
             navigateToHearingAid = navigateToHearingAid,
+            navigateToSeal = navigateToSeal,
+            navigateToDiagnostics = navigateToDiagnostics,
             navigateToLeftLongPress = navigateToLeftLongPress,
             navigateToRightLongPress = {},
             navigateToEqualizer = {},

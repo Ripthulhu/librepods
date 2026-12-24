@@ -89,10 +89,11 @@ fun Set<Battery>.hasSameDisplayValues(other: Set<Battery>): Boolean = size == ot
 
 // AACP sends changes, so a connected bud can be quiet for longer than the BLE expiry.
 // Charge progress still uses isLive() and requires a report after the request.
-internal fun Battery.currentForDisplay(connected: Boolean, now: Long): Boolean =
-    present && status != BatteryStatus.DISCONNECTED && (isLive(now) ||
-        (connected && rawAacpStatus != null && status != BatteryStatus.UNKNOWN &&
-            level in 0..100 && observedAt != null && observedAt in 0..now))
+fun Battery.currentForDisplay(connected: Boolean, now: Long): Boolean {
+    if (!present || status == BatteryStatus.DISCONNECTED || status == BatteryStatus.UNKNOWN) return false
+    if (level !in 0..100 || observedAt == null || observedAt !in 0..now) return false
+    return if (rawAacpStatus != null) connected else isLive(now)
+}
 
 /** Omitted components keep their age; unavailable or unknown reports retain only their last known percentage. */
 fun mergeBatteryReports(previous: Set<Battery>, reported: Set<Battery>, retainUnavailable: Boolean = true,

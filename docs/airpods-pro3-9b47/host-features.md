@@ -191,8 +191,22 @@ and **2576** for source values **0, 1 or 2578–65535**. The queued path
 `0xe34fc` → `0xe3960` → `0xa7e64` stores it. The sensor-session entry at
 `0xf5b30`–`0xf5b7c` takes a fresh snapshot and uses threshold **1010** to
 choose category mask 3 or 7. Other session branches can still choose mask 3.
-Android-reported RX/TX socket limits have not been proven equivalent to that
-internal connection-size field.
+
+For an ordinary incoming service-4 connection, the channel's peer receive
+MTU at `+0x4c` feeds the connection record. The success path subtracts four
+bytes at `0x4caf4–0x4caf8`, passes the result as argument five at
+`0x4cbb6–0x4cbd0`, and stores it in the matching slot at `0x78e48`.
+The lookup at `0x7a31c` reads that slot. For a populated slot and a valid
+MTU, **2582 bytes** is the first host receive MTU that yields 2576.
+Android's reported transmit limit is a different quantity.
+
+There is a second route during [Profile Fast Connect](../protocol/sensors.md#how-apple-signals-fast-connect).
+In a v5 AACP descriptor, tag `01` supplies the MTU. Empty tag `19` takes
+a snapshot of MTU minus four (`0x3e9c0–0x3e9c2`, `0x3ea0e`, `0x3e8ea`).
+Given a registered callback and successful local submission, the branch at
+`0x3ed62` selects 2576 for snapshots at least 2576, so the first qualifying
+MTU is **2580 bytes**. The callback at `0xe587c` queues the result through
+`0xe5978` to the same setter. A missing tag does not imply a write of 1009.
 
 The setter itself does not refresh the active sensor snapshot. Re-requesting
 all descriptors also does not install a category mask: WX field-4 translation
@@ -204,6 +218,52 @@ The successful captures establish availability under Prime/reconnect. They do
 not prove that every AACP-only close refreshes the session, that `0x45` is always
 necessary, or that its absence means a small/zero live budget. The raw experiment's
 readbacks and restoration rules are documented in [stem-input.md](stem-input.md).
+
+### How the iPhone announces its source type
+
+The iOS 27.0.1 Bluetooth daemon (**I-D**, build 24A446) constructs the
+following AACP message for an iPhone. The last byte identifies a class
+of device. The message carries no model number, name or OS version.
+
+```text
+04 00 04 00 24 00 02 00 01 00 01
+```
+
+After the AACP header, the three little-endian 16-bit fields are opcode
+`24`, selector `02` and length `01`. The final byte is the value. The
+same routine selects `02` for iPad, `03` for iPod, `10` for Mac and `20`
+for Watch. All values here are hexadecimal. These are offline results
+from replaying the sender with supplied device-class answers. The Mac
+value also appears in Tahoe captures. A live iPhone trace is still missing.
+
+| Setup step | Evidence in I-D, offsets from `0x100000000` |
+| --- | --- |
+| Select the source | `410cf0` checks platform predicates. The first uses slot `+190` at `baf648`, which reaches `507a4`. Its initializer `54dc98` calls `54dcc0` to compare the MobileGestalt `DeviceClass` string with `iPhone`. A match selects `01` at `410d40`. |
+| Place it in setup | Ordinary setup calls `4D`, conditional `45` and `0F` at `410fe0`, `411018` and `411048`. The PFC v5 completion path skips those standalone sends and rejoins at `41134c`. Both paths reach the capability request `01 00 08` at `411870`, then `sendSourceType` at `41187c`. |
+| Encode it | `410f10–410f18` supplies selector 2 and length 1. `408a24` dispatches through slot `+90` to `42bb0c`. The constructor `262fd0` writes the opcode, selector, length and byte, then calls the common sender `189870`. |
+
+The phone advertises capabilities separately. Ordinary `4D` and PFC tag
+`1A` read the same eight-byte field at `410fd4` and `42c010`. Replaying
+the iPhone initialization at `40742c–4075c4` produced `0x2F0FF`, with
+`0x0200` added when both AllowListeningModeOff and HearingProtection
+are enabled and `0x0800` added when personal translation is enabled and
+supported. The actual feature settings of a particular phone remain
+unknown. For ordinary notifications, `411028–411048` and `262030` give
+`FF FF FE FF` with in-ear detection enabled or `FF FF FC FF` when disabled.
+
+On the buds, **RKOF** `79d86 → 7a11c → e32f4` accepts selector 2 with
+length 1. Worker `e4398` passes the byte to the per-peer record store
+at offset 15 of record 2. Two-peer policy reads this field. For example,
+`e48e6–e48f4` tests the combination `01` and `20` in either order. The
+audible effect and persistence across power loss remain unverified.
+Omitting the announcement later gives no assurance that the stored value
+was restored.
+
+The [Fast Connect budget](#opcode-0x45-minimal-frame-and-measured-boundaries)
+has separate writers. Neither traced writer required the Mac class.
+The [two-socket Probe result](../protocol/sensors.md#optional-connection-sequence)
+reached 20 services without sending `24` on either socket. That comparison
+does not rule out retained peer state.
 
 ### Logical service disconnect is terminal
 

@@ -154,6 +154,7 @@ class IslandMotionRenderingTest {
         val state = mutableStateOf(IslandState.EXPANDED)
         val status = mutableStateOf("Nearby")
         val compactBatteryStyle = mutableStateOf(IslandBatteryStyle.TEXT)
+        val now = mutableStateOf(1_000L)
         val title = "Studio AirPods Pro 3"
         val settings = IslandSettings(expandedWidth = fullWidth.toFloat(), expandedHeight = 630f,
             compactWidth = 300f, compactHeight = 132f, compactBatteryStyle = IslandBatteryStyle.TEXT,
@@ -171,7 +172,7 @@ class IslandMotionRenderingTest {
                             batteries = setOf(Battery(BatteryComponent.LEFT, 100, BatteryStatus.CHARGING, 1_000),
                                 Battery(BatteryComponent.RIGHT, 100, BatteryStatus.CHARGING, 1_000),
                                 Battery(BatteryComponent.CASE, 100, BatteryStatus.NOT_CHARGING, 1_000)),
-                            batteryNow = 1_000, paired = true, nearby = true, cameraPaddingPx = cameraTop.toInt(),
+                            batteryNow = now.value, paired = true, nearby = true, cameraPaddingPx = cameraTop.toInt(),
                             cameraCapsuleWidthPx = 132f, statusText = status.value)
                     }
                 }
@@ -220,6 +221,15 @@ class IslandMotionRenderingTest {
         compose.runOnIdle { compactBatteryStyle.value = IslandBatteryStyle.CIRCLE }
         compose.waitForIdle()
         compose.onNodeWithText("100", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithContentDescription("Left, 100%, Current, Charging", useUnmergedTree = true).assertIsDisplayed()
+        compose.runOnIdle { now.value += 180_000L }
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription("Left, 100%, Current, Charging", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithContentDescription("$title, No current battery reading", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithText("—", useUnmergedTree = true).assertIsDisplayed()
+        savePreview("compact-expired")
+        compose.runOnIdle { now.value = 1_000L }
+        compose.waitForIdle()
         compose.onNodeWithContentDescription("Left, 100%, Current, Charging", useUnmergedTree = true).assertIsDisplayed()
         compose.runOnIdle { compactBatteryStyle.value = IslandBatteryStyle.NONE }
         compose.onNodeWithContentDescription("Left, 100%, Current, Charging", useUnmergedTree = true).assertDoesNotExist()

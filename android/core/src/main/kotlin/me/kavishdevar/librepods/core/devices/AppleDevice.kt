@@ -44,9 +44,14 @@ import me.kavishdevar.librepods.core.bluetooth.aacp.types.AppleEvent
 import me.kavishdevar.librepods.core.bluetooth.aacp.types.ControlCommand
 import me.kavishdevar.librepods.core.bluetooth.aacp.types.ControlCommandIdentifier
 import me.kavishdevar.librepods.core.bluetooth.aacp.types.AudioSourceType
+import me.kavishdevar.librepods.core.bluetooth.aacp.types.MagicKeyType
 import me.kavishdevar.librepods.core.bluetooth.att.ATTHandle
 import me.kavishdevar.librepods.core.bluetooth.att.ATTManager
+import me.kavishdevar.librepods.core.bluetooth.att.FindMyService
+import me.kavishdevar.librepods.core.bluetooth.findmy.CaseSignalMatch
+import me.kavishdevar.librepods.core.bluetooth.findmy.FindMyCaseGroup
 import me.kavishdevar.librepods.core.bluetooth.att.types.accommodationsTransparencyPreset
+import me.kavishdevar.librepods.core.bluetooth.att.types.hearingAidSettingsCompatibleWithEdits
 import me.kavishdevar.librepods.core.bluetooth.att.types.hearingAidSettingsWritable
 import me.kavishdevar.librepods.core.bluetooth.att.types.parseHearingAidSettingsResponse
 import me.kavishdevar.librepods.core.bluetooth.att.types.parseTransparencySettingsResponse
@@ -114,6 +119,7 @@ class AppleDevice(
 
     fun loadInitialState(state: AppleState, settings: AppleSettings, metadata: AppleMetadata) {
         _state.value = state.scopeAudioRoute(null).copy(aacpPackets = retainedPacketHistory(state.aacpPackets),
+            caseSignal = state.caseSignal?.takeIf { it.belongsTo(metadata) },
             controlSession = 0, accommodationsRequest = AccommodationsRequestState(), accommodationsAudiogramSource = null,
             transparencyReadStatus = SettingsReadStatus.WAITING, hearingAidReadStatus = SettingsReadStatus.WAITING,
             loudSoundReductionReadStatus = SettingsReadStatus.WAITING,
@@ -158,11 +164,8 @@ class AppleDevice(
                     ((incoming.isLive(now) && incoming.status != BatteryStatus.UNKNOWN && incoming.level in 0..100) ||
                         (!allowNewerCase && !incoming.present && incoming.status == BatteryStatus.DISCONNECTED)) &&
                         state.battery.none { old ->
-                            old.component == incoming.component && old.level in 0..100 &&
-                                old.status != BatteryStatus.UNKNOWN && old.currentForDisplay(keepLive, now) &&
-                                (allowNewerCase || nearbyBatteryComponents[old.component] !== old) &&
-                                // The case reports independently of the connected earbuds over BLE.
-                                (!allowNewerCase || incoming.component != BatteryComponent.CASE || incoming.observedAt!! <= old.observedAt!!)
+                            old.component == incoming.component && old.currentForDisplay(keepLive, now) &&
+                                protectsBatteryReading(old, incoming, allowNewerCase)
                         }
                 }.toSet()
                 val merged = mergeBatteryReports(state.battery, reported, settings.value.cacheDisconnectedComponentBattery, keepLive)
@@ -182,9 +185,19 @@ class AppleDevice(
         }
     }
 
+    private fun protectsBatteryReading(old: Battery, incoming: Battery, allowNewerCase: Boolean): Boolean {
+        if (allowNewerCase) {
+            // An owned proximity update must be strictly newer, even for an unchanged level.
+            if (requireNotNull(incoming.observedAt) <= requireNotNull(old.observedAt)) return true
+            if (incoming.component == BatteryComponent.CASE) return false
+        }
+        // A connected bud's own control report wins. BLE fallback can refresh BLE fallback.
+        return nearbyBatteryComponents[old.component] !== old
+    }
+
     fun expireNearbyBattery(now: Long) {
         synchronized(aacp) {
-            val connected = connectionState.value == ConnectionState.CONNECTED
+            val connected = connectionState.value == ConnectionState.CONNECTED && aacp.captureAudioSocket() != null
             val retain = settings.value.cacheDisconnectedComponentBattery
             _state.update { state -> state.copy(battery = state.battery.mapNotNull {
                 if (!it.present || it.currentForDisplay(connected, now)) it
@@ -476,7 +489,7 @@ class AppleDevice(
                 fun currentPair(): Boolean = current() && att.ownsSession(attSession)
                 stage = "read-clinical-guard"
                 val clinical = att.readCharacteristic(ATTHandle.HEARING_AID, ::currentPair)
-                    ?.copyOf()?.takeIf { it.size == 104 && parseHearingAidSettingsResponse(it) != null }
+                    ?.copyOf()?.takeIf(::hearingAidSettingsCompatibleWithEdits)
                     ?: return@operation result
                 if (previous != null && !previous.clinical.contentEquals(clinical)) {
                     result = AccommodationsResult.UNCONFIRMED
@@ -606,6 +619,20 @@ class AppleDevice(
     /** Read Android audio state on the diagnostic worker, outside the sensor and AACP locks. */
     internal fun idleForStemTest(): Boolean = readyForStemDiscovery(playing = false)
 
+    internal fun idleForFreshStemLink(): Boolean {
+        if (!localAudioIdle() || !settingsAudioIdle.afterRouteChange { age ->
+                Log.i(TAG, "Stem discovery refreshing expired idle read ageMs=${age / 1_000_000}")
+            }) {
+            Log.i(TAG, "Stem discovery skipped, call or microphone idle unconfirmed")
+            return false
+        }
+        if (!matchesStemPlayback(playing = false)) {
+            Log.i(TAG, "Stem discovery skipped, playback or recording idle unconfirmed")
+            return false
+        }
+        return true
+    }
+
     /** A foreground-only SPL0 check. Never edit a fitting, mode preference, listening mode or volume. */
     suspend fun checkNoise(session: Long, expected: SplNoise, stop: () -> Boolean,
                            progress: (NoiseCheck) -> Unit): NoiseCheck = withContext(Dispatchers.IO) {
@@ -632,6 +659,7 @@ class AppleDevice(
             try {
                 // Compare in memory only. Do not retain, log or return the fitting itself.
                 val before = att.readCharacteristic(ATTHandle.HEARING_AID, ::idle)
+                    ?.takeIf(::hearingAidSettingsCompatibleWithEdits)
                 if (!ready()) return@withContext busy
                 var result = busy
                 if (before == null) return@withContext busy.copy(mode = SilentModeResult.UNAVAILABLE)
@@ -644,9 +672,96 @@ class AppleDevice(
         } finally { hearingLock.unlock() }
     }
 
+    private var caseQuerySession = 0L // guarded by aacp
+    private var lidKeysSession = 0L // guarded by aacp
+
+    /** Startup already requests both keys. Give an opted-in case one extra chance per connection. */
+    suspend fun refreshCaseLidKeys(target: FindMyServiceTarget): Boolean = withContext(Dispatchers.IO) {
+        val socket = synchronized(aacp) {
+            val live = state.value
+            if (live.findMyServiceTarget != target || live.caseSignal?.belongsTo(target.info) != true) return@withContext true
+            if (!settings.value.caseSearchEnabled || lidKeysSession == target.session) return@withContext true
+            if (MagicKeyType.IRK in live.magicKeys && MagicKeyType.ENC_KEY in live.magicKeys) return@withContext true
+            if (aacp.firmwareOperation.value.busy || !localAudioIdle()) return@withContext false
+            val transport = aacp.captureSettingsSocket() ?: return@withContext false
+            lidKeysSession = target.session
+            transport
+        }
+        aacp.sendRequestMagicKeys((MagicKeyType.IRK.value + MagicKeyType.ENC_KEY.value).toByte(), socket)
+        true
+    }
+
+    /** False means deferred before admission. Only a visible Find sheet waits for idle. */
+    suspend fun learnCaseSignal(target: FindMyServiceTarget): Boolean = withContext(Dispatchers.IO) {
+        if (state.value.caseSignal != null || !FindMyCaseGroup.supports(target.info)) return@withContext true
+        if (state.value.findMyServiceTarget != target || synchronized(aacp) { caseQuerySession == target.session }) return@withContext true
+        val transport = aacp.captureSettingsSocket() ?: return@withContext false
+        val channel = att.sessionToken() ?: return@withContext false
+        val owner = state.value.stemOwnerGeneration
+        fun current() = caseQueryCurrent(target, owner, transport, channel)
+        if (!current() || !idleForStemTest() || !hearingLock.tryLock()) return@withContext false
+        try {
+            synchronized(aacp) {
+                if (caseQuerySession == target.session || attOperationPending || !current()) return@withContext false
+                caseQuerySession = target.session
+                attOperationPending = true
+            }
+            try { readCaseSignal(target, owner, ::current) } finally { attOperationPending = false }
+        } finally { hearingLock.unlock() }
+        true
+    }
+
+    private fun caseQueryCurrent(target: FindMyServiceTarget, owner: Long, transport: BluetoothSocket, channel: Any): Boolean {
+        val live = state.value
+        return live.caseSignal == null && live.findMyServiceTarget == target && live.stemOwnerGeneration == owner &&
+            !live.remoteMediaActive && !aacp.firmwareOperation.value.busy && live.hearingModes.pending == null &&
+            !live.accommodationsRequest.pending && connectionState.value == ConnectionState.CONNECTED &&
+            aacp.captureSettingsSocket() === transport && localAudioIdle() && att.ownsSession(channel)
+    }
+
+    private suspend fun readCaseSignal(target: FindMyServiceTarget, owner: Long, current: () -> Boolean) {
+        val group = att.readCaseGroup(current) ?: return
+        val match = try { CaseSignalMatch.fromGroup(group, target.info) } finally { group.fill(0) }
+        if (match == null) {
+            Log.d(TAG, "Case component list did not match the live pair")
+            return
+        }
+        synchronized(aacp) {
+            if (current()) updateState { live ->
+                if (live.findMyServiceTarget == target && live.stemOwnerGeneration == owner)
+                    live.copy(caseSignal = match) else live
+            }
+        }
+    }
+
+    /** Inspect the earbuds on this connection only. The case uses a separate transport. */
+    suspend fun checkFindMyService(target: FindMyServiceTarget): FindMyService = withContext(Dispatchers.IO) {
+        val unavailable = FindMyService.UNAVAILABLE
+        val transport = aacp.captureSettingsSocket() ?: return@withContext unavailable
+        fun current(): Boolean {
+            val live = state.value
+            return live.findMyServiceTarget == target &&
+                connectionState.value == ConnectionState.CONNECTED && aacp.captureSettingsSocket() === transport &&
+                live.hearingModes.pending == null && !live.accommodationsRequest.pending
+        }
+        if (!current()) return@withContext unavailable
+        if (!idleForStemTest() || !hearingLock.tryLock()) return@withContext FindMyService.BUSY
+        try {
+            val reserved = synchronized(aacp) {
+                if (attOperationPending || !current()) false else { attOperationPending = true; true }
+            }
+            if (!reserved) return@withContext FindMyService.BUSY
+            try {
+                // Session checks also run under the ATT receive lock. Keep Android audio
+                // queries outside it. A declaration lookup does not depend on media state.
+                att.findMyService { current() && localAudioIdle() }
+            } finally { attOperationPending = false }
+        } finally { hearingLock.unlock() }
+    }
+
     /** Exclusive with fitting edits, mode changes, microphone admission and the silent noise check. */
     internal suspend fun <T> withHearingBackup(
-        session: Long, pair: String, writing: Boolean, run: suspend (HearingAccess) -> T,
+        session: Long, pair: String, writing: Boolean, caseCheck: Boolean = false, run: suspend (HearingAccess) -> T,
     ): T? = withContext(Dispatchers.IO) {
         val transport = aacp.captureSettingsSocket() ?: return@withContext null
         if (!hearingLock.tryLock()) return@withContext null
@@ -658,7 +773,7 @@ class AppleDevice(
             }
             if (!reserved) return@withContext null
             try {
-                val access = HearingAccess(this@AppleDevice, transport, session, pair, writing, ::publishATTValue)
+                val access = HearingAccess(this@AppleDevice, transport, session, pair, writing, ::publishATTValue, caseCheck)
                 if (access.current()) run(access) else null
             } finally { attOperationPending = false }
         } finally { hearingLock.unlock() }
@@ -683,9 +798,11 @@ class AppleDevice(
         route.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP && route.address.equals(macAddress.value, true)
     }.getOrDefault(false)
 
-    private fun confirmationAudioIdle(): Boolean = !state.value.microphoneState.isActive &&
+    internal fun confirmationAudioIdle(): Boolean = localAudioIdle() && settingsAudioIdle.isIdle()
+
+    private fun localAudioIdle(): Boolean = !state.value.microphoneState.isActive &&
         !aacp.isMicrophoneRequested() && !state.value.recordingState.isRecording &&
-        state.value.audioSource.type != AudioSourceType.CALL && settingsAudioIdle.isIdle()
+        state.value.audioSource.type != AudioSourceType.CALL
 
     private suspend fun reopenForConfirmation(request: AACPManager.ControlSessionRefresh, current: () -> Boolean): Boolean =
         withContext(Dispatchers.IO) {
@@ -946,10 +1063,7 @@ class AppleDevice(
                 }
                 val capabilities = AirPodsSpecs.getSpec(metadata.value.model).baseCapabilities
                 synchronized(aacp) {
-                    if (current()) updateState { it.copy(
-                        hearingAidReadStatus = if (BaseCapability.HEARING_AID !in capabilities) SettingsReadStatus.UNAVAILABLE else it.hearingAidReadStatus,
-                        transparencyReadStatus = if (BaseCapability.LISTENING_MODE !in capabilities) SettingsReadStatus.UNAVAILABLE else it.transparencyReadStatus,
-                        loudSoundReductionReadStatus = if (BaseCapability.LOUD_SOUND_REDUCTION !in capabilities) SettingsReadStatus.UNAVAILABLE else it.loudSoundReductionReadStatus) }
+                    if (current()) markUnavailableATTSettings(capabilities)
                 }
                 val handle = listOf(ATTHandle.HEARING_AID, ATTHandle.TRANSPARENCY, ATTHandle.LOUD_SOUND_REDUCTION).firstOrNull { handle ->
                     handle !in initial.attempted && when (handle) {
@@ -957,31 +1071,46 @@ class AppleDevice(
                         ATTHandle.TRANSPARENCY -> BaseCapability.LISTENING_MODE in capabilities
                         ATTHandle.LOUD_SOUND_REDUCTION -> BaseCapability.LOUD_SOUND_REDUCTION in capabilities
                     }
-                } ?: return
+                }
+                if (handle == null) {
+                    if (!current()) return
+                    val target = state.value.findMyServiceTarget ?: return
+                    learnCaseSignal(target)
+                    return
+                }
                 if (System.nanoTime() / 1_000_000 < initial.retryAfter) { delay(250.milliseconds); continue }
                 if (hearingLock.isLocked || attOperationPending || state.value.hearingModes.pending != null ||
                     state.value.accommodationsRequest.pending || !confirmationAudioIdle()) {
                     delay(250.milliseconds)
                     continue
                 }
-                try {
-                    val value = readATTCharacteristic(handle, transport, session) { initial.attempted += handle }
-                    if (value == null && current() && att.canRetryRead()) {
-                        initial.attempted -= handle
-                        initial.retryAfter = System.nanoTime() / 1_000_000 + 5_000
-                    }
-                } catch (cancelled: CancellationException) {
-                    if (current() && att.canRetryRead()) {
-                        initial.attempted -= handle
-                        initial.retryAfter = System.nanoTime() / 1_000_000 + 5_000
-                    }
-                    throw cancelled
-                }
+                readInitialATTHandle(initial, handle, ::current)
                 // A busy read which never entered ATT must remain available after the call or recording ends.
                 if (handle !in initial.attempted) delay(250.milliseconds)
             }
         } finally {
             synchronized(aacp) { if (initialATTRead === initial) initial.running = false }
+        }
+    }
+
+    private fun markUnavailableATTSettings(capabilities: Set<BaseCapability>) {
+        updateState { it.copy(
+            hearingAidReadStatus = if (BaseCapability.HEARING_AID !in capabilities) SettingsReadStatus.UNAVAILABLE else it.hearingAidReadStatus,
+            transparencyReadStatus = if (BaseCapability.LISTENING_MODE !in capabilities) SettingsReadStatus.UNAVAILABLE else it.transparencyReadStatus,
+            loudSoundReductionReadStatus = if (BaseCapability.LOUD_SOUND_REDUCTION !in capabilities) SettingsReadStatus.UNAVAILABLE else it.loudSoundReductionReadStatus) }
+    }
+
+    private suspend fun readInitialATTHandle(initial: InitialATTRead, handle: ATTHandle, current: () -> Boolean) {
+        var completed = false
+        try {
+            completed = readATTCharacteristic(handle, initial.transport, initial.session) {
+                initial.attempted += handle
+            } != null
+        } finally {
+            if (!completed && current() && att.canRetryRead()) {
+                initial.attempted -= handle
+                initial.retryAfter = System.nanoTime() / 1_000_000 + 5_000
+            }
         }
     }
 

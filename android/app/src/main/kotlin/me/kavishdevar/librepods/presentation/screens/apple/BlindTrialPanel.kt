@@ -17,7 +17,9 @@ import me.kavishdevar.librepods.utils.MeterPlan
 internal class BlindDisplay(
     val trials: MeterPlan.BlindTrials, val note: String, val failedSession: Long? = null,
     val running: Boolean = false,
-)
+) {
+    fun canPrepare(session: Long) = !running && session != failedSession && trials.ready(session)
+}
 
 internal class BlindComparisons {
     private var current by mutableStateOf<BlindDisplay?>(null)
@@ -98,13 +100,13 @@ internal fun BlindTrialPanel(display: BlindDisplay, session: Long, spl: SplNoise
         }
         else -> {
             val available = spl.service != null && spl.primaryRole != null
-            val ready = trials.ready(session) && session != display.failedSession && !spl.playbackCheckSpent
+            val ready = display.canPrepare(session) && !spl.playbackCheckSpent
             Text(when {
                 session == display.failedSession -> "The incomplete comparison was discarded. Reconnect these AirPods before starting a new one."
                 spl.playbackCheckSpent && trials.ready(session) -> "Reconnect these AirPods before retrying trial ${trials.number}."
                 !ready -> "Answer saved in memory. Reconnect these AirPods and return here for trial 2. Keep LibrePods running."
                 !available -> "Waiting for SPL0."
-                else -> "Pause playback and start at 16/25. Both tones use 9/25. The app checks mode off before restoring the volume."
+                else -> "Pause playback. Start between 10 and 16 of 25. Both tones use 9/25. The app checks that test mode is off before restoring your volume."
             }, textAlign = TextAlign.Center)
             StyledButton(enabled = ready && available, onClick = start,
                 modifier = Modifier.widthIn(max = 360.dp).fillMaxWidth()) {

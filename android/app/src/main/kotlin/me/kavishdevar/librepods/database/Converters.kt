@@ -30,7 +30,7 @@ object Converters {
 
     @ColumnTypeConverter
     fun bytesToAppleSettings(bytes: ByteArray): AppleSettings =
-        cbor.decodeFromByteArray(bytes)
+        cbor.decodeFromByteArray<AppleSettings>(bytes).withoutLegacySourceFlag()
 
     @ColumnTypeConverter
     fun appleMetadataToBytes(metadata: AppleMetadata): ByteArray =

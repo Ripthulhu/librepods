@@ -168,6 +168,16 @@ class A2dpPlaybackRecoveryTest {
         assertEquals(1, connects)
     }
 
+    @Test fun microphoneRecoveryJoinsADuplicateReconnectAfterItsOwnDisconnect() {
+        state = BluetoothProfile.STATE_CONNECTED
+        stub("connect") { connects++; state = BluetoothProfile.STATE_CONNECTING; false }
+        tick = { if (elapsed >= 120) state = BluetoothProfile.STATE_CONNECTED }
+        assertTrue(run(connectOnly = false))
+        assertEquals(120L, elapsed)
+        assertEquals(1, disconnects)
+        assertEquals(1, connects)
+    }
+
     @Test fun aDisconnectAlreadyInProgressFinishesBeforeASingleNewConnection() {
         state = BluetoothProfile.STATE_DISCONNECTING
         tick = {

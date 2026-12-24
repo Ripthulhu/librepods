@@ -127,10 +127,31 @@ class RecordingScreenTest {
         compose.waitForIdle()
         assertEquals(1, scans.get())
         capture.value = capture.value.copy(phase = MicrophonePhase.STOPPING)
+        compose.waitForIdle()
+        assertEquals(1, scans.get())
+        capture.value = capture.value.copy(phase = MicrophonePhase.RECOVERING)
         compose.waitUntil(5_000) { scans.get() == 2 }
         capture.value = capture.value.copy(phase = MicrophonePhase.IDLE)
         compose.waitForIdle()
         assertEquals(2, scans.get())
+    }
+
+    @Test fun openingHistoryDuringDrainWaitsForTheClosedFileEvenWhenRecoveryIsSkipped() {
+        val viewModel = mock(AppleViewModel::class.java)
+        val controller = controller()
+        val capture = microphone(controller)
+        capture.value = MicrophoneState(MicrophonePhase.STOPPING, generation = 1)
+        val scans = AtomicInteger()
+        `when`(viewModel.uiState).thenReturn(MutableStateFlow(AppleUiState()))
+        `when`(viewModel.audioController).thenReturn(controller)
+        `when`(viewModel.recordings()).thenAnswer { scans.incrementAndGet(); emptyList<Recording>() }
+        compose.setContent {
+            LibrePodsTheme(designSystem = DesignSystem.Material) { RecordingScreenRoute(viewModel, null) }
+        }
+        compose.waitForIdle()
+        assertEquals(0, scans.get())
+        capture.value = capture.value.copy(phase = MicrophonePhase.ERROR)
+        compose.waitUntil(5_000) { scans.get() == 1 }
     }
 
     @Test fun startRequestsPermissionAndReportsDenialBeforeItCanRecord() {

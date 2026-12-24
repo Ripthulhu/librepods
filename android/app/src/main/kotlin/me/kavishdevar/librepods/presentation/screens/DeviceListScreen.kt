@@ -31,11 +31,14 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.contentColorFor
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.toPath
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.key
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -94,6 +97,7 @@ import me.kavishdevar.librepods.presentation.icons.LocalIcons
 import me.kavishdevar.librepods.presentation.utils.createAirPodsBatteryRichText
 import me.kavishdevar.librepods.presentation.viewmodel.sameDisplayedAppleState
 import me.kavishdevar.librepods.presentation.screens.settings.rememberLibrePodsService
+import me.kavishdevar.librepods.presentation.screens.apple.FindAirPodsSheet
 import kotlin.math.min
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -104,12 +108,21 @@ fun DeviceListScreen(
     navigateToDevice: (MacAddress) -> Unit,
     navigateToHeartRateScreen: (MacAddress) -> Unit,
     onConnectDevice: ((AppleDevice) -> Unit)? = null,
+    findSelection: MutableState<AppleDevice?>? = null,
 ) {
     val scrollState = rememberScrollState()
     val service = rememberLibrePodsService()
     val connectionScope = rememberCoroutineScope()
     val context = LocalContext.current
-
+    var finding by (findSelection ?: remember { mutableStateOf<AppleDevice?>(null) })
+    val selected = finding?.takeIf { devices[it.macAddress] === it }
+    if (selected != null) key(selected) {
+        val signals = remember(selected, service) { service?.nearbySignals(selected) }
+        val scanStatus = service?.nearbyScanStatus?.collectAsState()?.value
+        FindAirPodsSheet(selected, signals, scanStatus, onDismiss = { finding = null })
+    } else if (finding != null) {
+        LaunchedEffect(finding) { finding = null }
+    }
 
     StyledScaffold(
         title = stringResource(R.string.app_name),
@@ -498,6 +511,15 @@ fun DeviceListScreen(
                                 )
                             }
                         },
+                        trailingContent = if (device is AppleDevice) {
+                            {
+                                val label = stringResource(R.string.find_airpods_action_label, deviceMetadata.name)
+                                TextButton(onClick = { finding = device },
+                                    modifier = Modifier.semantics { contentDescription = label }) {
+                                    Text(stringResource(R.string.find_airpods_action))
+                                }
+                            }
+                        } else null,
                         orientation = StyledListItemOrientation.Vertical
                     )
 

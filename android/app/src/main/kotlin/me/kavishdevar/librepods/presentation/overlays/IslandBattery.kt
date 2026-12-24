@@ -5,36 +5,27 @@ import me.kavishdevar.librepods.core.devices.AirPodsModel
 import me.kavishdevar.librepods.core.devices.Battery
 import me.kavishdevar.librepods.core.devices.BatteryComponent
 import me.kavishdevar.librepods.core.devices.BatteryStatus
-import java.util.concurrent.TimeUnit
+import me.kavishdevar.librepods.core.devices.currentForDisplay
 
 internal data class IslandBatteryCell(val component: BatteryComponent, val level: Int?, val live: Boolean,
-    val charging: Boolean, val ageSeconds: Long?, val chargingStatus: BatteryStatus? = null)
-
-internal fun islandAgeBucket(seconds: Long): Pair<Long, TimeUnit> = when {
-    seconds < 60 -> 0L to TimeUnit.SECONDS
-    seconds < 3600 -> seconds / 60 to TimeUnit.MINUTES
-    seconds < 86400 -> seconds / 3600 to TimeUnit.HOURS
-    else -> seconds / 86400 to TimeUnit.DAYS
+    val charging: Boolean, val ageSeconds: Long?, val chargingStatus: BatteryStatus? = null) {
+    val displayLevel: Int? get() = level?.takeIf { live }
 }
 
-internal fun islandCommonAge(cells: List<IslandBatteryCell>): Pair<Long, TimeUnit>? =
-    cells.takeIf { it.size > 1 && it.all { cell -> !cell.live && cell.level != null && cell.ageSeconds != null } }
-        ?.map { islandAgeBucket(requireNotNull(it.ageSeconds)) }?.distinct()?.singleOrNull()
-
-internal fun islandBatteryCells(model: AirPodsModel, batteries: Set<Battery>, now: Long): List<IslandBatteryCell> {
+internal fun islandBatteryCells(model: AirPodsModel, batteries: Set<Battery>, now: Long,
+    connected: Boolean = false): List<IslandBatteryCell> {
     val components = if (model in setOf(AirPodsModel.AIRPODS_MAX_LIGHTNING, AirPodsModel.AIRPODS_MAX_USBC, AirPodsModel.AIRPODS_MAX_2))
         listOf(BatteryComponent.HEADSET) else listOf(BatteryComponent.LEFT, BatteryComponent.RIGHT, BatteryComponent.CASE)
     return components.map { component ->
         val battery = batteries.singleOrNull { it.component == component }?.takeIf {
-            it.status != BatteryStatus.UNKNOWN && (component != BatteryComponent.CASE ||
-                (it.level in 0..100 && it.observedAt?.let { timestamp -> timestamp >= 0 && now >= timestamp } == true))
+            it.status != BatteryStatus.UNKNOWN && it.level in 0..100 && it.observedAt?.let { time -> time in 0..now } == true
         }
-        val present = battery?.isLive(now) == true
-        // A recently silent case keeps its percentage current, but cannot claim charging.
-        val live = present || (component == BatteryComponent.CASE && battery?.copy(present = true)?.isLive(now) == true)
-        IslandBatteryCell(component, battery?.level?.takeIf { it in 0..100 && battery.observedAt != null }, live,
-            present && battery.status.isChargingOrManaged,
-            battery?.observedAt?.takeIf { now >= it }?.let { (now - it) / 1000 },
-            battery?.status?.takeIf { present && it.isChargingOrManaged })
+        val current = battery?.currentForDisplay(connected, now) == true
+        // A recently silent case keeps its percentage, never the charging bolt or an old session.
+        val caseGrace = component == BatteryComponent.CASE && battery?.rawAacpStatus == null &&
+            battery?.copy(present = true)?.isLive(now) == true
+        val charging = battery?.takeIf { current && it.isLive(now) }?.status?.takeIf { it.isChargingOrManaged }
+        IslandBatteryCell(component, battery?.level, current || caseGrace, charging != null,
+            battery?.observedAt?.let { (now - it) / 1000 }, charging)
     }
 }

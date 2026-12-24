@@ -56,12 +56,13 @@ internal object EarTipFitPlayer {
     suspend fun play(
         context: Context,
         address: String,
+        onRestoreFailed: () -> Unit,
         run: suspend (start: suspend () -> Unit) -> Unit,
     ): Outcome {
         if (Build.VERSION.SDK_INT < 36 || !busy.compareAndSet(false, true)) return Outcome.BLOCKED
         return try {
             withTimeoutOrNull(12_000) {
-                coordinate(run) {
+                coordinate(run, onRestoreFailed) {
                     try {
                         MediaController.withFitVolume {
                             prepare(context.applicationContext, address, it)
@@ -81,21 +82,32 @@ internal object EarTipFitPlayer {
     internal class Signals {
         val ready = CompletableDeferred<Unit>()
         val start = CompletableDeferred<Unit>()
+        val rendered = CompletableDeferred<Unit>()
         val finish = CompletableDeferred<Unit>()
         var restoreFailed = false
     }
 
     internal suspend fun coordinate(
         run: suspend (start: suspend () -> Unit) -> Unit,
+        onRestoreFailed: () -> Unit = {},
         pump: suspend (Signals) -> Outcome,
     ): Outcome = coroutineScope {
         val signals = Signals()
-        val audio = async(Dispatchers.IO) { pump(signals) }
+        val audio = async(Dispatchers.IO) {
+            try {
+                pump(signals)
+            } finally {
+                // Stop cancels the caller, so its return value cannot carry a cleanup warning.
+                if (signals.restoreFailed) onRestoreFailed()
+            }
+        }
         val protocol = async {
             signals.ready.await()
             run {
                 currentCoroutineContext().ensureActive()
                 check(signals.start.complete(Unit))
+                // Arm the transport only once the track has played past the silent lead-in.
+                signals.rendered.await()
             }
             signals.finish.complete(Unit)
         }
@@ -166,10 +178,11 @@ internal object EarTipFitPlayer {
         } == true
         // A preferred AudioTrack device does not by itself identify the system volume control.
         fun selectedLevel(): Int? {
-            if (routeLost.get() || manager.mode != AudioManager.MODE_NORMAL || manager.isVolumeFixed ||
-                manager.getStreamMaxVolume(music) != maximum || manager.isStreamMute(music)) return null
+            if (routeLost.get() || manager.mode != AudioManager.MODE_NORMAL) return null
+            if (manager.isVolumeFixed || manager.getStreamMaxVolume(music) != maximum) return null
             val selected = manager.getAudioDevicesForAttributes(attributes).singleOrNull() ?: return null
-            return if (matchesTarget(selected)) manager.getStreamVolume(music) else null
+            if (!matchesTarget(selected)) return null
+            return if (manager.isStreamMute(music)) 0 else manager.getStreamVolume(music)
         }
         val level = SealTestVolume(original, maximum, ::selectedLevel) {
             manager.setStreamVolume(music, it, 0)
@@ -217,23 +230,26 @@ internal object EarTipFitPlayer {
                     return fail(Outcome.INTERRUPTED, "Route or focus lost")
                 }
                 val routed = exactRoute()
-                if (!signals.ready.isCompleted) {
+                val ready = signals.ready.isCompleted
+                if (!ready) {
                     if (now >= deadline) return fail(Outcome.BLOCKED, "A2DP route unconfirmed")
                 } else if (!routed) {
                     routeLost.set(true)
                     return fail(Outcome.INTERRUPTED, "A2DP route changed")
                 }
                 if (manager.interference()) return fail(Outcome.INTERRUPTED, "Call, speech or microphone active")
-                if (signals.ready.isCompleted) {
-                    val index = if (manager.isStreamMute(music)) null else manager.getStreamVolume(music)
-                    if (!level.unchanged(index)) return fail(Outcome.CHANGED, "Media volume changed")
-                } else if (routed && track.playbackHeadPosition > 0 && !lost.get()) {
+                val playing = ready || routed && track.playbackHeadPosition > 0
+                if (playing && !lost.get()) {
                     when (level.prepare(now)) {
-                        SealTestVolume.State.READY -> signals.ready.complete(Unit)
+                        SealTestVolume.State.READY -> if (!ready) signals.ready.complete(Unit)
                         SealTestVolume.State.CHANGED -> return fail(Outcome.CHANGED, "Media volume changed")
-                        SealTestVolume.State.UNAVAILABLE -> return fail(Outcome.VOLUME, "Test level unavailable")
+                        SealTestVolume.State.UNAVAILABLE -> return fail(
+                            if (ready) Outcome.INTERRUPTED else Outcome.VOLUME, "Test level unavailable")
                         SealTestVolume.State.WAIT -> Unit
                     }
+                }
+                if (offset > 0 && !signals.rendered.isCompleted && renderedClip(queued, offset, track.playbackHeadPosition)) {
+                    signals.rendered.complete(Unit)
                 }
                 if (signals.finish.isCompleted) {
                     if (offset > 0) {
@@ -276,6 +292,11 @@ internal object EarTipFitPlayer {
             }
         }
     }
+
+    // AudioTrack counts stereo frames, while the clip offset counts individual samples.
+    // A reply during the initial silent buffer cannot describe the current fit stimulus.
+    internal fun renderedClip(queuedFrames: Int, clipSamples: Int, head: Int) =
+        clipSamples >= 2 && head > queuedFrames - clipSamples / 2
 
     internal fun validatedClip(bytes: ByteArray): ShortArray? {
         if (bytes.size != SIZE || MessageDigest.getInstance("SHA-256").digest(bytes)

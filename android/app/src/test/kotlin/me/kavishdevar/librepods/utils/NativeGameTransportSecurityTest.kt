@@ -16,11 +16,11 @@ class NativeGameTransportSecurityTest {
         val op = rules.HEARING_BENCH
         assertEquals(11, op)
         // Trial 0 stops the current check. It requires the same well-formed peer as the starts.
-        for (trial in 0..6) assertTrue(rules.validPayload(op, peer, 0, 0, interval = trial))
-        for (trial in listOf(Int.MIN_VALUE, -1, 7, 9, 11, Int.MAX_VALUE))
+        for (trial in 0..22) assertTrue(rules.validPayload(op, peer, 0, 0, interval = trial))
+        for (trial in listOf(Int.MIN_VALUE, -1, 23, 24, Int.MAX_VALUE))
             assertFalse(rules.validPayload(op, peer, 0, 0, interval = trial))
         for (bad in listOf(null, ByteArray(6), ByteArray(6) { -1 }, peer.copyOf(5), peer.copyOf(7)))
-            for (trial in listOf(0, 1)) assertFalse(rules.validPayload(op, bad, 0, 0, interval = trial))
+            for (trial in listOf(0, 1, 7, 22)) assertFalse(rules.validPayload(op, bad, 0, 0, interval = trial))
     }
 
     @Test fun exactVolumeAcceptsOnlyKnownActionsAndOnlyStartTakesATarget() {
@@ -59,7 +59,7 @@ class NativeGameTransportSecurityTest {
     }
 
     @Test fun privateChecksRejectGameModeFieldsAndCannotRestoreAnUnrelatedHold() {
-        for ((op, last) in listOf(rules.HEARING_BENCH to 6, rules.EXACT_VOLUME to rules.VOLUME_SNAPSHOT)) {
+        for ((op, last) in listOf(rules.HEARING_BENCH to 22, rules.EXACT_VOLUME to rules.VOLUME_SNAPSHOT)) {
             for (trial in 0..last) rejectGameModeFields(op, trial)
             assertEquals(0L, rules.timeoutRestoreSerial(op, 17, 18))
         }

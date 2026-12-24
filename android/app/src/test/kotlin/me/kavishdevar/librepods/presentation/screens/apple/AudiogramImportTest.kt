@@ -16,6 +16,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.annotation.LooperMode
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], application = Application::class)
@@ -83,6 +85,35 @@ class AudiogramImportTest {
         fields.remove(3000)
         fields.remove(4000)
         assertNull(manualEar(fields))
+    }
+
+    @Test fun previewReportsSignedChangesAgainstEachEarWithoutChangingTheProfile() {
+        val fitted = ByteArray(104)
+        byteArrayOf(2, 2, 0x60, 0).copyInto(fitted)
+        ByteBuffer.wrap(fitted).order(ByteOrder.LITTLE_ENDIAN)
+            .putFloat(4, -10f).putFloat(52, 10f).putFloat(56, 15f).putFloat(100, .25f)
+        val original = fitted.copyOf()
+        compose.setContent {
+            LibrePodsTheme(designSystem = DesignSystem.Material) {
+                AudiogramImportScreen(fitted) {}
+            }
+        }
+        compose.onNodeWithText("Try an example").performScrollTo().performClick()
+        compose.onNodeWithText("Compare with AirPods").performScrollTo().performClick()
+        compose.onNodeWithText("Differences out of 8 · Left 8 · Right 6").assertExists()
+        compose.onNodeWithText("-5 (-10)").assertExists()
+        compose.onNodeWithText("+22.5 dB").assertExists()
+        compose.onNodeWithText("Hide AirPods values").performScrollTo().performClick()
+        compose.onNodeWithText("+22.5 dB").assertDoesNotExist()
+        compose.onNodeWithText("-5").assertExists()
+        compose.runOnIdle { assertArrayEquals(original, fitted) }
+    }
+
+    @Test fun decimalDeltasRespectTheDisplayedSignAndDoNotRoundTinyChangesToZero() {
+        assertNull(thresholdDifference(-0f, 0f))
+        assertEquals("+0.1 dB", thresholdDifference(30.2f, 30.1f))
+        assertEquals("-0.1 dB", thresholdDifference(-5.1f, -5f))
+        assertEquals("+0.000001 dB", thresholdDifference(-5f, -5.000001f))
     }
 
     @Test fun reviewingAndClosingTheExamplePreservesTheExistingProfile() {

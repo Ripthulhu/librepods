@@ -1,5 +1,6 @@
 #include <QSettings>
 #include "instance.hpp"
+#include "commands.hpp"
 #include <QApplication>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
@@ -7,8 +8,6 @@
 #include <QQuickWindow>
 #include <QLoggingCategory>
 #include <QTimer>
-#include <QProcess>
-#include <QRegularExpression>
 #include <QTranslator>
 #include <QDir>
 #include <QStandardPaths>
@@ -35,13 +34,11 @@ class AirPodsTrayApp : public QObject {
     Q_OBJECT
     Q_PROPERTY(bool airpodsConnected READ areAirpodsConnected NOTIFY airPodsStatusChanged)
     Q_PROPERTY(int earDetectionBehavior READ earDetectionBehavior WRITE setEarDetectionBehavior NOTIFY earDetectionBehaviorChanged)
-    Q_PROPERTY(bool crossDeviceEnabled READ crossDeviceEnabled WRITE setCrossDeviceEnabled NOTIFY crossDeviceEnabledChanged)
     Q_PROPERTY(AutoStartManager *autoStartManager READ autoStartManager CONSTANT)
     Q_PROPERTY(bool notificationsEnabled READ notificationsEnabled WRITE setNotificationsEnabled NOTIFY notificationsEnabledChanged)
     Q_PROPERTY(int retryAttempts READ retryAttempts WRITE setRetryAttempts NOTIFY retryAttemptsChanged)
     Q_PROPERTY(bool hideOnStart READ hideOnStart CONSTANT)
     Q_PROPERTY(DeviceInfo *deviceInfo READ deviceInfo CONSTANT)
-    Q_PROPERTY(QString phoneMacStatus READ phoneMacStatus NOTIFY phoneMacStatusChanged)
 
 public:
     AirPodsTrayApp(bool debugMode, bool hideOnStart, QQmlApplicationEngine *parent = nullptr)
@@ -80,8 +77,6 @@ public:
         connect(m_deviceInfo, &DeviceInfo::conversationalAwarenessChanged, mediaController, [this](bool enabled) {
             if (!enabled) mediaController->endConversation();
         });
-        connect(mediaController, &MediaController::mediaStateChanged, this, &AirPodsTrayApp::handleMediaStateChange);
-        mediaController->followMediaChanges();
 
         monitor = new BluetoothMonitor(this);
         connect(monitor, &BluetoothMonitor::deviceConnected, this, &AirPodsTrayApp::bluezDeviceConnected);
@@ -93,7 +88,6 @@ public:
         connect(m_systemSleepMonitor, &SystemSleepMonitor::systemWakingUp, this, &AirPodsTrayApp::onSystemWakingUp);
 
         // Load settings
-        CrossDevice.isEnabled = loadCrossDeviceEnabled();
         setEarDetectionBehavior(loadEarDetectionSettings());
         setRetryAttempts(loadRetryAttempts());
 
@@ -104,51 +98,27 @@ public:
     }
 
     ~AirPodsTrayApp() {
-        saveCrossDeviceEnabled();
         saveEarDetectionSettings();
 
         delete socket;
-        delete phoneSocket;
     }
 
-    bool areAirpodsConnected() const { return socket && socket->isOpen() && socket->state() == QBluetoothSocket::SocketState::ConnectedState; }
+    QBluetoothSocket *connectedSocket() const {
+        return socket && socket->isOpen() && socket->state() == QBluetoothSocket::SocketState::ConnectedState ? socket : nullptr;
+    }
+    bool areAirpodsConnected() const { return connectedSocket() != nullptr; }
     int earDetectionBehavior() const { return mediaController->getEarDetectionBehavior(); }
-    bool crossDeviceEnabled() const { return CrossDevice.isEnabled; }
     AutoStartManager *autoStartManager() const { return m_autoStartManager; }
     bool notificationsEnabled() const { return trayManager->notificationsEnabled(); }
     void setNotificationsEnabled(bool enabled) { trayManager->setNotificationsEnabled(enabled); }
     int retryAttempts() const { return m_retryAttempts; }
     bool hideOnStart() const { return m_hideOnStart; }
     DeviceInfo *deviceInfo() const { return m_deviceInfo; }
-    QString phoneMacStatus() const { return m_phoneMacStatus; }
 
 private:
     bool debugMode;
-    bool isConnectedLocally = false;
 
     QQmlApplicationEngine *parent = nullptr;
-
-    struct {
-        bool isAvailable = true;
-        bool isEnabled = true; // Ability to disable the feature
-    } CrossDevice;
-
-    void notifyAndroidDevice()
-    {
-        if (!CrossDevice.isEnabled) {
-            return;
-        }
-
-        if (phoneSocket && phoneSocket->isOpen())
-        {
-            phoneSocket->write(AirPodsPackets::Phone::NOTIFICATION);
-            LOG_DEBUG("Sent notification packet to Android: " << AirPodsPackets::Phone::NOTIFICATION.toHex());
-        }
-        else
-        {
-            LOG_WARN("Phone socket is not open, cannot send notification packet");
-        }
-    }
 
 public slots:
     void connectToDevice(const QString &address) {
@@ -287,64 +257,9 @@ public slots:
         emit earDetectionBehaviorChanged(behavior);
     }
 
-    void setCrossDeviceEnabled(bool enabled)
-    {
-        if (CrossDevice.isEnabled == enabled)
-        {
-            LOG_INFO("Cross-device feature is already " << (enabled ? "enabled" : "disabled"));
-            return;
-        }
-
-        CrossDevice.isEnabled = enabled;
-        saveCrossDeviceEnabled();
-        if (enabled) connectToPhone();
-        else closePhone();
-        emit crossDeviceEnabledChanged(enabled);
-    }
-
-    void setPhoneMac(const QString &mac)
-    {
-        if (mac.isEmpty()) {
-            LOG_WARN("Empty MAC provided, ignoring");
-            m_phoneMacStatus = QStringLiteral("No MAC provided (ignoring)");
-            emit phoneMacStatusChanged();
-            return;
-        }
-
-        // Basic MAC address validation (accepts formats like AA:BB:CC:DD:EE:FF, AABBCCDDEEFF, AA-BB-CC-DD-EE-FF)
-        QRegularExpression re("^([0-9A-Fa-f]{2}([-:]?)){5}[0-9A-Fa-f]{2}$");
-        if (!re.match(mac).hasMatch()) {
-            LOG_ERROR("Invalid MAC address format: " << mac);
-            m_phoneMacStatus = QStringLiteral("Invalid MAC: ") + mac;
-            emit phoneMacStatusChanged();
-            return;
-        }
-
-        // Set environment variable for the running process
-        qputenv("PHONE_MAC_ADDRESS", mac.toUtf8());
-        LOG_INFO("PHONE_MAC_ADDRESS environment variable set to: " << mac);
-
-        m_phoneMacStatus = QStringLiteral("Updated MAC: ") + mac;
-        emit phoneMacStatusChanged();
-
-        // Update QML context property so UI placeholders reflect the new value
-        if (parent) {
-            parent->rootContext()->setContextProperty("PHONE_MAC_ADDRESS", mac);
-        }
-
-        closePhone();
-        connectToPhone();
-    }
-
-    void updatePhoneMacStatus(const QString &status)
-    {
-        m_phoneMacStatus = status;
-        emit phoneMacStatusChanged();
-    }
-
     bool writePacketToSocket(const QByteArray &packet, const QString &logMessage)
     {
-        if (areAirpodsConnected() && !packet.isEmpty() && socket->write(packet) == packet.size())
+        if (LocalCommands::queuePacket(connectedSocket(), packet))
         {
             LOG_DEBUG(logMessage << packet.toHex());
             return true;
@@ -355,9 +270,6 @@ public slots:
             return false;
         }
     }
-
-    bool loadCrossDeviceEnabled() { return m_settings->value("crossdevice/enabled", false).toBool(); }
-    void saveCrossDeviceEnabled() { m_settings->setValue("crossdevice/enabled", CrossDevice.isEnabled); }
 
     int loadEarDetectionSettings() { return m_settings->value("earDetection/setting", MediaController::EarDetectionBehavior::PauseWhenOneRemoved).toInt(); }
     void saveEarDetectionSettings() { m_settings->setValue("earDetection/setting", mediaController->getEarDetectionBehavior()); }
@@ -431,12 +343,6 @@ private slots:
             previous->close();
             previous->deleteLater();
         }
-        if (phoneSocket && phoneSocket->isOpen())
-        {
-            phoneSocket->write(AirPodsPackets::Connection::AIRPODS_DISCONNECTED);
-            LOG_DEBUG("AIRPODS_DISCONNECTED packet written: " << AirPodsPackets::Connection::AIRPODS_DISCONNECTED.toHex());
-        }
-
         // Clear the device name and model
         m_deviceInfo->reset();
         m_bleManager->startScan();
@@ -556,7 +462,6 @@ private slots:
                 QMetaObject::invokeMethod(this, [this, data, attempt]() {
                     if (attempt != m_connectionAttempt) return;
                     parseData(data);
-                    if (attempt == m_connectionAttempt) relayPacketToPhone(data);
                 }, Qt::QueuedConnection);
             });
             sendHandshake();
@@ -590,7 +495,6 @@ private slots:
 
         localSocket->connectToService(device.address(), QBluetoothUuid("74ec2172-0bad-4d01-8f77-997b2be0722a"));
         m_deviceInfo->setBluetoothAddress(device.address().toString());
-        notifyAndroidDevice();
     }
 
     void parseData(const QByteArray &data)
@@ -599,7 +503,6 @@ private slots:
 
         if (data.startsWith(AirPodsPackets::Parse::HANDSHAKE_ACK))
         {
-            m_deviceInfo->confirmPair(*m_settings);
             writePacketToSocket(AirPodsPackets::Connection::SET_SPECIFIC_FEATURES, "Set specific features packet written: ");
         }
         else if (data.startsWith(AirPodsPackets::Parse::FEATURES_ACK))
@@ -688,106 +591,6 @@ private slots:
         }
     }
 
-    void closePhone() {
-        if (!phoneSocket) return;
-        phoneSocket->disconnect(this);
-        phoneSocket->close();
-        phoneSocket->deleteLater();
-        phoneSocket = nullptr;
-    }
-
-    void connectToPhone() {
-        if (!CrossDevice.isEnabled) return;
-        const QBluetoothAddress address(qEnvironmentVariable("PHONE_MAC_ADDRESS").replace('-', ':'));
-        if (address.isNull()) return;
-        if (phoneSocket && phoneSocket->state() != QBluetoothSocket::SocketState::UnconnectedState) return;
-        closePhone();
-        phoneSocket = new QBluetoothSocket(QBluetoothServiceInfo::L2capProtocol, this);
-        connect(phoneSocket, &QBluetoothSocket::errorOccurred, this, [this](QBluetoothSocket::SocketError error) {
-            LOG_ERROR("Phone socket error: " << error);
-        });
-        phoneSocket->connectToService(address, QBluetoothUuid("1abbb9a4-10e4-4000-a75c-8953c5471342"));
-    }
-
-    void relayPacketToPhone(const QByteArray &packet)
-    {
-        if (!CrossDevice.isEnabled) {
-            return;
-        }
-        if (phoneSocket && phoneSocket->isOpen())
-        {
-            phoneSocket->write(AirPodsPackets::Phone::NOTIFICATION + packet);
-        }
-        else
-        {
-            connectToPhone();
-            LOG_WARN("Phone socket is not open, cannot relay packet");
-        }
-    }
-
-    void handlePhonePacket(const QByteArray &packet) {
-        if (packet.startsWith(AirPodsPackets::Phone::NOTIFICATION))
-        {
-            QByteArray airpodsPacket = packet.mid(4);
-            if (socket && socket->isOpen()) {
-                socket->write(airpodsPacket);
-                LOG_DEBUG("Relayed packet to AirPods: " << airpodsPacket.toHex());
-            } else {
-                LOG_ERROR("Socket is not open, cannot relay packet to AirPods");
-            }
-        }
-        else if (packet.startsWith(AirPodsPackets::Phone::CONNECTED))
-        {
-            LOG_INFO("AirPods connected");
-            isConnectedLocally = true;
-            CrossDevice.isAvailable = false;
-        }
-        else if (packet.startsWith(AirPodsPackets::Phone::DISCONNECTED))
-        {
-            LOG_INFO("AirPods disconnected");
-            isConnectedLocally = false;
-            CrossDevice.isAvailable = true;
-        }
-        else if (packet.startsWith(AirPodsPackets::Phone::STATUS_REQUEST))
-        {
-            LOG_INFO("Connection status request received");
-            QByteArray response = (socket && socket->isOpen()) ? AirPodsPackets::Phone::CONNECTED
-                                                               : AirPodsPackets::Phone::DISCONNECTED;
-            phoneSocket->write(response);
-            LOG_DEBUG("Sent connection status response: " << response.toHex());
-        }
-        else if (packet.startsWith(AirPodsPackets::Phone::DISCONNECT_REQUEST))
-        {
-            LOG_INFO("Disconnect request received");
-            ++m_connectionAttempt;
-            m_profileActivation.stop();
-            if (socket && socket->isOpen()) {
-                socket->close();
-                LOG_INFO("Disconnected from AirPods");
-                mediaController->setConnectedDeviceMacAddress({});
-                if (!m_socketAddress.isNull())
-                    QProcess::startDetached("bluetoothctl", {"disconnect", m_socketAddress.toString()});
-                isConnectedLocally = false;
-                CrossDevice.isAvailable = true;
-            }
-        }
-        else
-        {
-            if (socket && socket->isOpen()) {
-                socket->write(packet);
-                LOG_DEBUG("Relayed packet to AirPods: " << packet.toHex());
-            } else {
-                LOG_ERROR("Socket is not open, cannot relay packet to AirPods");
-            }
-        }
-    }
-
-    void onPhoneDataReceived() {
-        QByteArray data = phoneSocket->readAll();
-        LOG_DEBUG("Data received from phone: " << data.toHex());
-        QMetaObject::invokeMethod(this, "handlePhonePacket", Qt::QueuedConnection, Q_ARG(QByteArray, data));
-    }
-
     void bleDeviceFound(const BleInfo &device)
     {
         if (BLEUtils::isValidIrkRpa(m_deviceInfo->magicAccIRK(), device.address)) {
@@ -799,39 +602,7 @@ private slots:
     }
 
 public:
-    void handleMediaStateChange(MediaController::MediaState state) {
-        if (!CrossDevice.isEnabled || state != MediaController::MediaState::Playing || areAirpodsConnected()) return;
-        const auto address = m_deviceInfo->reconnectTarget();
-        const auto client = QStandardPaths::findExecutable("bluetoothctl");
-        if (client.isEmpty() || QBluetoothAddress(address).isNull()) return;
-        bool paired = false;
-        if (monitor->checkAlreadyConnectedDevices(address, &paired) || !paired) return;
-        sendDisconnectRequestToAndroid();
-        QProcess::startDetached(client, {"connect", address});
-    }
-
-    void sendDisconnectRequestToAndroid()
-    {
-        if (!CrossDevice.isEnabled) return;
-
-        if (phoneSocket && phoneSocket->isOpen())
-        {
-            phoneSocket->write(AirPodsPackets::Phone::DISCONNECT_REQUEST);
-            LOG_DEBUG("Sent disconnect request to Android: " << AirPodsPackets::Phone::DISCONNECT_REQUEST.toHex());
-        }
-        else
-        {
-            LOG_WARN("Phone socket is not open, cannot send disconnect request");
-        }
-    }
-
-    bool isPhoneConnected() {
-        return phoneSocket && phoneSocket->isOpen();
-    }
-
     void initializeBluetooth() {
-        connectToPhone();
-
         m_deviceInfo->loadFromSettings(*m_settings);
         if (!areAirpodsConnected()) {
             m_bleManager->startScan();
@@ -860,11 +631,9 @@ signals:
     void primaryChanged();
     void airPodsStatusChanged();
     void earDetectionBehaviorChanged(int behavior);
-    void crossDeviceEnabledChanged(bool enabled);
     void notificationsEnabledChanged(bool enabled);
     void retryAttemptsChanged(int attempts);
     void oneBudANCModeChanged(bool enabled);
-    void phoneMacStatusChanged();
 
 private:
     QBluetoothSocket *socket = nullptr;
@@ -873,7 +642,6 @@ private:
     quint64 m_connectionAttempt = 0;
     int m_connectionRetries = 0;
     bool m_receivedBattery = false;
-    QBluetoothSocket *phoneSocket = nullptr;
     MediaController* mediaController;
     TrayIconManager *trayManager;
     BluetoothMonitor *monitor;
@@ -884,7 +652,6 @@ private:
     DeviceInfo *m_deviceInfo;
     BleManager *m_bleManager;
     SystemSleepMonitor *m_systemSleepMonitor = nullptr;
-    QString m_phoneMacStatus;
 };
 
 int main(int argc, char *argv[]) {
@@ -935,52 +702,11 @@ int main(int argc, char *argv[]) {
     AirPodsTrayApp *trayApp = new AirPodsTrayApp(debugMode, hideOnStart, &engine);
     engine.rootContext()->setContextProperty("airPodsTrayApp", trayApp);
 
-    // Expose PHONE_MAC_ADDRESS environment variable to QML for placeholder in settings
-    {
-        QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
-        QString phoneMacEnv = env.value("PHONE_MAC_ADDRESS", "");
-        engine.rootContext()->setContextProperty("PHONE_MAC_ADDRESS", phoneMacEnv);
-        // Initialize the visible status in the GUI
-        trayApp->updatePhoneMacStatus(phoneMacEnv.isEmpty() ? QStringLiteral("No phone MAC set") : phoneMacEnv);
-    }
-
     engine.addImageProvider("qrcode", new QRCodeImageProvider());
     if (!trayApp->loadMainModule()) return 1;
 
-    QObject::connect(&server, &QLocalServer::newConnection, trayApp, [&server, trayApp]() {
-        QLocalSocket *socket = server.nextPendingConnection();
-        if (!socket) return;
-        QObject::connect(socket, &QLocalSocket::disconnected, socket, &QObject::deleteLater);
-        QObject::connect(socket, &QLocalSocket::readyRead, trayApp, [socket, trayApp]() {
-            const QByteArray msg = socket->readAll();
-            if (msg == "reopen") {
-                trayApp->reopen("app");
-            }
-            else if (msg == "noise:off") {
-                trayApp->setNoiseControlModeInt(0);
-            }
-            else if (msg == "noise:anc") {
-                trayApp->setNoiseControlModeInt(1);
-            }
-            else if (msg == "noise:transparency") {
-                trayApp->setNoiseControlModeInt(2);
-            }
-            else if (msg == "noise:adaptive") {
-                trayApp->setNoiseControlModeInt(3);
-            }
-            else
-            {
-                LOG_ERROR("Unknown message received: " << msg);
-            }
-            socket->disconnectFromServer();
-        });
-        // Handles connection errors
-        QObject::connect(socket, &QLocalSocket::errorOccurred, [socket]() {
-            LOG_ERROR("Failed to connect to the duplicate app instance");
-            LOG_DEBUG("Connection error: " << socket->errorString());
-        });
-
-    });
+    LocalCommands::serve(server, trayApp, [trayApp] { trayApp->reopen("app"); },
+                         [trayApp] { return trayApp->connectedSocket(); });
     return app.exec();
 }
 

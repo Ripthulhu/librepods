@@ -44,6 +44,43 @@ class SettingsAudioIdleTest {
         synchronized(monitor) { assertFalse(idle.isIdle()) }
     }
 
+    @Test fun freshLinkRechecksExpiredIdleOnceAndStillRequiresAFreshResult() {
+        for (duration in listOf(288L, 353L)) {
+            for (second in listOf("idle", "busy", "late", "failed")) {
+                val monitor = Any()
+                var now = 0L
+                var reads = 0
+                val idle = SettingsAudioIdle(monitor, { now }) {
+                    if (++reads == 1) now += duration * 1_000_000L
+                    else when (second) {
+                        "late" -> now += 251_000_000L
+                        "failed" -> error("unavailable")
+                    }
+                    reads == 1 || second != "busy"
+                }
+                val ages = mutableListOf<Long>()
+                assertEquals(second == "idle", idle.afterRouteChange { ages += it })
+                assertEquals(listOf(duration * 1_000_000L), ages)
+                synchronized(monitor) { assertEquals(second == "idle", idle.isIdle()) }
+                assertEquals(2, reads)
+            }
+        }
+    }
+
+    @Test fun routeRefreshCannotRetryBusyOrOverrideANewerBusyRead() {
+        val monitor = Any()
+        var now = 0L
+        var reads = 0
+        val idle = SettingsAudioIdle(monitor, { now }) { now += 353_000_000L; ++reads == 1 }
+        assertFalse(idle.afterRouteChange {
+            assertFalse(idle.isIdle()) // Concurrent busy observation before the retry.
+        })
+        assertEquals(2, reads)
+        assertFalse(idle.afterRouteChange { fail("busy results must not retry") })
+        synchronized(monitor) { assertFalse(idle.afterRouteChange { fail("no system query under lock") }) }
+        assertEquals(3, reads)
+    }
+
     @Test fun failureAndBusyReadReplacePreviousIdle() {
         val monitor = Any()
         var failure = false

@@ -959,6 +959,92 @@ class NearbyDeviceConnectionTest {
         assertFalse("A consumed four-second grace cannot return after the connection is lost", service.shouldDeferNearbyConnect(device))
     }
 
+    private fun enableAutomaticDiscovery(adapterEnabled: Boolean = true) {
+        val adapter = mock(BluetoothAdapter::class.java)
+        `when`(adapter.isEnabled).thenReturn(adapterEnabled)
+        `when`(device.bluetoothAdapter).thenReturn(adapter)
+        `when`(device.settings).thenReturn(MutableStateFlow(AppleSettings(automaticStemDiscovery = true)))
+    }
+
+    private fun aclLost(transport: Int? = null) {
+        val intent = Intent(BluetoothDevice.ACTION_ACL_DISCONNECTED).putExtra(BluetoothDevice.EXTRA_DEVICE, bluetooth)
+        if (transport != null) intent.putExtra(BluetoothDevice.EXTRA_TRANSPORT, transport)
+        receive(intent)
+    }
+
+    @Test fun leLossCannotCancelClassicPreflightOrAnExistingControlSocket() {
+        enableAutomaticDiscovery()
+        connectionState.value = ConnectionState.CONNECTING
+        aclLost(BluetoothDevice.TRANSPORT_LE) // before AACP has registered a pending socket
+        connectionState.value = ConnectionState.CONNECTED
+        `when`(aacp.hasClassicControl()).thenReturn(true)
+        aclLost(BluetoothDevice.TRANSPORT_LE)
+        verify(device, never()).disconnectControl(true)
+        verify(aacp, never()).observeStemLinkLoss(true)
+    }
+
+    @Test fun delayedDisconnectsCannotRetireOrRearmTheReplacementClassicLink() {
+        enableAutomaticDiscovery()
+        `when`(bluetooth.isConnected(BluetoothDevice.TRANSPORT_BREDR)).thenReturn(true)
+        aclLost()
+        aclLost(BluetoothDevice.TRANSPORT_BREDR)
+        verify(device, never()).disconnectControl(true)
+        verify(aacp, never()).observeStemLinkLoss(true)
+    }
+
+    @Test fun confirmedClassicLossArmsDiscoveryBeforeRetiringControls() {
+        enableAutomaticDiscovery()
+        connectionState.value = ConnectionState.CONNECTED
+        `when`(device.state).thenReturn(MutableStateFlow(AppleState(controlSession = 12)))
+        `when`(bluetooth.isConnected(BluetoothDevice.TRANSPORT_BREDR)).thenReturn(false)
+        aclLost()
+        val order = inOrder(aacp, device)
+        order.verify(aacp).observeStemLinkLoss(true)
+        order.verify(device).disconnectControl(true)
+    }
+
+    @Test fun unspecifiedDisconnectWithNoPreviousClassicSessionCannotArmDiscovery() {
+        enableAutomaticDiscovery()
+        connectionState.value = ConnectionState.DISCONNECTED
+        `when`(bluetooth.isConnected(BluetoothDevice.TRANSPORT_BREDR)).thenReturn(false)
+        aclLost()
+        verify(device).disconnectControl(true)
+        verify(aacp, never()).observeStemLinkLoss(true)
+        aclLost(BluetoothDevice.TRANSPORT_BREDR)
+        verify(aacp).observeStemLinkLoss(true)
+    }
+
+    @Test fun leOnlyCaseLossStillCleansUpNearbyStateWithoutArmingDiscovery() {
+        enableAutomaticDiscovery()
+        connectionState.value = ConnectionState.AVAILABLE
+        mediaState(BluetoothProfile.STATE_CONNECTING)
+        assertTrue(service.shouldDeferNearbyConnect(device))
+        connectionState.value = ConnectionState.DISCONNECTED
+        aclLost(BluetoothDevice.TRANSPORT_LE)
+        assertFalse(service.shouldDeferNearbyConnect(device))
+        verify(device).disconnectControl(true)
+        verify(aacp, never()).observeStemLinkLoss(true)
+    }
+
+    @Test fun adapterShutdownDoesNotProveAClassicLoss() {
+        enableAutomaticDiscovery(adapterEnabled = false)
+        connectionState.value = ConnectionState.DISCONNECTED
+        aclLost()
+        verify(device).disconnectControl(true)
+        verify(aacp, never()).observeStemLinkLoss(true)
+    }
+
+    @Test @Config(sdk = [35]) fun olderAndroidCleansUpUnspecifiedLossButOnlyArmsForClassic() {
+        enableAutomaticDiscovery()
+        connectionState.value = ConnectionState.DISCONNECTED
+        aclLost()
+        verify(device).disconnectControl(true)
+        verify(aacp, never()).observeStemLinkLoss(true)
+        aclLost(BluetoothDevice.TRANSPORT_BREDR)
+        verify(device, times(2)).disconnectControl(true)
+        verify(aacp).observeStemLinkLoss(true)
+    }
+
     @Test fun bluetoothOffAndUnpairingClearPendingHistory() {
         mediaState(BluetoothProfile.STATE_CONNECTING)
         assertTrue(service.shouldDeferNearbyConnect(device))

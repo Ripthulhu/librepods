@@ -7,13 +7,18 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ensureActive
+import me.kavishdevar.librepods.core.bluetooth.aacp.MeterReadiness
 import me.kavishdevar.librepods.core.bluetooth.aacp.MeterSource
 import me.kavishdevar.librepods.core.bluetooth.aacp.SplNoise
 import me.kavishdevar.librepods.core.devices.checkHostMeter
+import me.kavishdevar.librepods.core.devices.checkMeterReadiness
 import me.kavishdevar.librepods.core.devices.checkPlaybackMeter
 import me.kavishdevar.librepods.core.devices.checkSilentMeter
 import me.kavishdevar.librepods.presentation.components.primitives.MaterialButtonStyle
@@ -41,11 +46,42 @@ internal fun SensorPanel(
         host.keepScreenOn = true
         onDispose { host.keepScreenOn = before }
     }
-    var meter by remember { mutableStateOf("Wear both buds and pause all audio. Requests five updates a second for four seconds, then sends Stop. The previous interval cannot be read.") }
+    // The parent also keys this screen on the active bud and its generation.
+    // A previous result is diagnostic only. Every playback still verifies its own sensor feed.
+    val checking = checks.running == SealCheck.TIMER
+    val spl by remember(device, session) { device.aacp.observeSplNoise(session) }
+        .collectAsState(SplNoise())
+    var status by remember(device, session, pair) { mutableStateOf<MeterReadiness.Status?>(null) }
+    var details by remember(device, session, pair) { mutableStateOf("") }
+    if (!comparing && (blind == null || blind.canPrepare(session))) {
+        val settings by device.settings.collectAsState()
+        val verdict = if (spl.bandCheckSpent && status.canCheckTimer()) MeterReadiness.Status.SPENT else status
+        SilentSensorCheck(settings.sourceIdentity.label(), checking, checks.busy, verdict, details) {
+            if (!viewModel.hearingEditorsIdle()) {
+                status = MeterReadiness.Status.BLOCKED
+                details = ""
+                return@SilentSensorCheck
+            }
+            checks.start(SealCheck.TIMER) {
+                details = ""
+                status = null
+                try {
+                    val result = device.checkMeterReadiness(session, pair)
+                    ensureActive()
+                    details = result.details
+                    status = result.status
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (_: Exception) {
+                    details = ""
+                } finally {
+                    if (status == null) status = MeterReadiness.Status.UNCONFIRMED
+                }
+            }
+        }
+    }
 
-    if (checks.running != SealCheck.TIMER) {
-        val spl by remember(device, session) { device.aacp.observeSplNoise(session) }
-            .collectAsState(SplNoise())
+    if (!checking) {
         Spacer(Modifier.height(20.dp))
         Text("Compare sensor response", style = MaterialTheme.typography.titleLarge)
         Spacer(Modifier.height(12.dp))
@@ -104,6 +140,15 @@ internal fun SensorPanel(
                     } else {
                         val player = MeterPlayer(device.context, address, source, pattern,
                             trials?.modeHalf(session)) { comparison = it }
+                        if (trials != null) {
+                            summary = "Sensor timer not started."
+                            val issue = player.blindSetupIssue()
+                            if (issue != null) {
+                                result = issue
+                                return@start
+                            }
+                            summary = "Mode and timer shutdown unverified. Keep playback paused."
+                        }
                         try {
                             summary = if (pattern == MeterPlan.Pattern.MODE) {
                                 val report = device.checkPlaybackMeter(session, pair, expected) { feed, mode ->
@@ -193,7 +238,7 @@ internal fun SensorPanel(
                         textAlign = TextAlign.Center)
                 }
                 Text("Each trial plays two matching 8 kHz tones at 9/25, one in hearing-test mode. " +
-                    "Start at 16/25. The app checks mode off before restoring the volume. " +
+                    "Start between 10 and 16 of 25. The app checks that test mode is off before restoring your volume. " +
                     "Reconnect between trials. The order stays hidden until both answers are in.",
                     textAlign = TextAlign.Center)
                 CheckButton("Start blind trial 1", modeReady) {
@@ -221,7 +266,9 @@ internal fun SensorPanel(
             Spacer(Modifier.height(10.dp))
             Text("Four quiet tones over 40 seconds. Starts at 16/25, uses 9 and 12, then restores 16.",
                 style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
-            CheckButton("Compare levels", !checks.busy) { startComparison(false) }
+            val used = source == MeterSource.BANDS && spl.bandCheckSpent
+            CheckButton(if (used) "Reconnect to compare band levels" else "Compare levels",
+                !checks.busy && !used) { startComparison(false) }
             rows?.let { data ->
                 StyledButton(onClick = { expanded = !expanded },
                     materialButtonStyle = MaterialButtonStyle.Tonal) {
@@ -231,24 +278,43 @@ internal fun SensorPanel(
             }
         }
     }
-    if (!comparing) {
-        Spacer(Modifier.height(24.dp))
-        Text("Silent sensor check", style = MaterialTheme.typography.titleMedium)
-        Text(meter, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+}
+
+private fun MeterReadiness.Status?.canCheckTimer() = when (this) {
+    null, MeterReadiness.Status.BLOCKED, MeterReadiness.Status.UNAVAILABLE, MeterReadiness.Status.PASSIVE -> true
+    else -> false
+}
+
+@Composable
+internal fun SilentSensorCheck(
+    identity: String, checking: Boolean, busy: Boolean, status: MeterReadiness.Status?,
+    details: String, onCheck: () -> Unit,
+) {
+    var expanded by remember(checking, status) { mutableStateOf(false) }
+    Text("Silent sensor check", style = MaterialTheme.typography.titleMedium)
+    Text("Saved identity · $identity", style = MaterialTheme.typography.bodySmall)
+    Spacer(Modifier.height(8.dp))
+    Text(
+        when {
+            checking -> "Checking the sensor and waiting for it to stop…"
+            status != null -> status.message
+            else -> "Wear both AirPods and pause playback. No tones or volume changes."
+        },
+        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center,
+    )
+    if (!checking && status.canCheckTimer()) {
+        Text("Requests five readings per second for four seconds, then sends Stop. The previous interval is unknown. " +
+            "This uses the band level check for this connection. The blind trial stays separate.",
+            style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
         Spacer(Modifier.height(8.dp))
-        CheckButton("Check sensor timer", !checks.busy) {
-            if (viewModel.hearingEditorsIdle()) checks.start(SealCheck.TIMER) {
-                meter = "Listening for existing reports, then checking the timer…"
-                try {
-                    meter = device.checkHostMeter(session, pair)
-                } catch (cancelled: CancellationException) {
-                    meter = "Check interrupted. Timer state unverified."
-                    throw cancelled
-                } catch (_: Exception) {
-                    meter = "Check stopped. Timer state unverified."
-                }
-            }
+        CheckButton("Check sensor timer", !busy, onCheck)
+    }
+    if (!checking && details.isNotBlank()) {
+        StyledButton(onClick = { expanded = !expanded }, materialButtonStyle = MaterialButtonStyle.Tonal) {
+            Text(if (expanded) "Hide sensor details" else "Show sensor details")
         }
+        if (expanded) Text(details, style = MaterialTheme.typography.bodySmall)
     }
 }
 

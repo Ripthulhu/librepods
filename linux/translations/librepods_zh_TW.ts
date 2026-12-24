@@ -60,10 +60,6 @@
         <translation>永不</translation>
     </message>
     <message>
-        <source>Cross-Device Connectivity with Android</source>
-        <translation>與 Android 的跨裝置連線</translation>
-    </message>
-    <message>
         <source>Auto-Start on Login</source>
         <translation>登入時自動啟動</translation>
     </message>
@@ -88,10 +84,6 @@
     <message>
         <source>Rename</source>
         <translation>重新命名</translation>
-    </message>
-    <message>
-        <source>Change Phone MAC</source>
-        <translation>變更手機 MAC 位址</translation>
     </message>
     <message>
         <source>Show Magic Cloud Keys QR</source>

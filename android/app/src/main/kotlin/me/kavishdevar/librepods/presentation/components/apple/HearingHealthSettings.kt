@@ -21,26 +21,15 @@ package me.kavishdevar.librepods.presentation.components.apple
 import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
-import me.kavishdevar.librepods.BuildConfig
 import me.kavishdevar.librepods.R
+import me.kavishdevar.librepods.core.devices.AirPodsModel
 import me.kavishdevar.librepods.presentation.components.primitives.StyledList
-import me.kavishdevar.librepods.presentation.components.primitives.StyledListItem
+import me.kavishdevar.librepods.presentation.components.primitives.StyledListItemOrientation
 import me.kavishdevar.librepods.presentation.components.primitives.styledListItem
 
-internal enum class HearingCheckPage(val title: Int) {
-    FIT(R.string.acoustic_seal_test), SENSORS(R.string.hearing_sensor_checks)
-}
-
-internal fun hearingCheckPage(
-    sdk: Int = Build.VERSION.SDK_INT,
-    fitSound: Boolean = BuildConfig.HAS_EAR_TIP_FIT_SOUND,
-    privateBench: Boolean = BuildConfig.HEARING_BENCH,
-): HearingCheckPage? = when {
-    sdk < 36 -> null
-    fitSound -> HearingCheckPage.FIT
-    privateBench -> HearingCheckPage.SENSORS
-    else -> null
-}
+// Only this model's scoring has been verified. Android 16 provides the full list of routed outputs.
+internal fun supportsEarTipFit(model: AirPodsModel, sdk: Int = Build.VERSION.SDK_INT) =
+    model == AirPodsModel.AIRPODS_PRO_3 && sdk >= 36
 
 @Composable
 fun HearingHealthSettings(
@@ -49,13 +38,24 @@ fun HearingHealthSettings(
     navigateToHearingProtection: () -> Unit,
     navigateToHearingAid: () -> Unit,
     navigateToSeal: (() -> Unit)? = null,
+    navigateToDiagnostics: (() -> Unit)? = null,
+    hasSpeakerCheck: Boolean = false,
 ) {
-    val page = navigateToSeal?.let { hearingCheckPage() }
-    if (hasPPECapability && hasHearingAidCapability || page != null) {
-        StyledList(title = stringResource(R.string.hearing_health), key = Triple(hasPPECapability, hasHearingAidCapability, page)) {
-            if (page != null) styledListItem(
-                contentText = stringResource(page.title),
+    val rows = listOf(hasPPECapability, hasHearingAidCapability, navigateToSeal != null, navigateToDiagnostics != null)
+    if (rows.any { it }) {
+        StyledList(title = stringResource(R.string.hearing_health), key = rows) {
+            if (navigateToSeal != null) styledListItem(
+                contentText = stringResource(R.string.acoustic_seal_test),
+                supportingText = stringResource(R.string.seal_menu_detail),
+                orientation = StyledListItemOrientation.Vertical,
                 onClick = navigateToSeal
+            )
+            if (navigateToDiagnostics != null) styledListItem(
+                contentText = stringResource(R.string.vent_title),
+                supportingText = stringResource(if (hasSpeakerCheck) R.string.diagnostics_menu_detail
+                    else R.string.diagnostics_menu_saved),
+                orientation = StyledListItemOrientation.Vertical,
+                onClick = navigateToDiagnostics
             )
             if (hasPPECapability) styledListItem(
                 contentText = stringResource(R.string.hearing_protection),
@@ -67,16 +67,5 @@ fun HearingHealthSettings(
                 onClick = navigateToHearingAid
             )
         }
-    } else if (hasHearingAidCapability) {
-        StyledListItem(
-            contentText =  stringResource(R.string.hearing_aid),
-            onClick = navigateToHearingAid
-        )
-    } else if (hasPPECapability) {
-        StyledListItem(
-            title = stringResource(R.string.hearing_health),
-            contentText =  stringResource(R.string.hearing_protection),
-            onClick = navigateToHearingProtection
-        )
     }
 }

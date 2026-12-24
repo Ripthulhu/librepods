@@ -480,6 +480,101 @@ class StemReportsTest {
         assertNotEquals(former, requireNotNull(reader.binding))
     }
 
+    @Test fun onlyAcceptedDescriptorsReportTheDistinctServiceCountWithoutAViewer() {
+        val updates = mutableListOf<Triple<Int, Int, Int>>()
+        val manager = RTBuddyManager({ error("unexpected query") }, { error("unexpected raw send") },
+            { true }, { 9 }, { _, _ -> }, {}, {}, {},
+            onDescriptors = { type, seq, count -> updates += Triple(type, seq, count) })
+        manager.use {
+            val first = descriptor(22, "drvcomm", driver)
+            val second = descriptor(27, "neorelay", relay)
+            it.retireStemProvider()
+            it.feed(wx(5, first))
+            it.stemPrimarySettled()
+            it.feed(wx(6, first, first)) // duplicate service in one envelope invalidates the catalog
+            assertTrue(updates.isEmpty())
+            it.feed(wx(7, first))
+            it.feed(wx(8, first))
+            it.feed(wx(9, second))
+            it.feed(wxFrame(SensorDataWX.newBuilder().setSeq(1).setLogType(1)
+                .addSensorDescriptor(second).build().toByteArray()))
+            assertEquals(listOf(Triple(3, 7, 1), Triple(3, 8, 1), Triple(3, 9, 2), Triple(1, 1, 1)), updates)
+        }
+    }
+
+    @Test fun placeholderBeforeFirstRoleKeepsEarlyDescriptorsButRealRoleChangesRetireThem() = runBlocking {
+        val manager = RTBuddyManager({ error("unexpected query") }, { error("unexpected raw send") },
+            { true }, { 9 }, { _, _ -> }, {}, {}, {}, stemAllowed = { true })
+        manager.use {
+            suspend fun read() = manager.observeStemTelemetry().first()
+            it.setStemRole(0)
+            it.feed(wx(7, descriptor(22, "drvcomm", driver)))
+            val original = read()
+            assertNull(original.primaryRole)
+            it.setStemRole(1)
+            it.feed(wx(8, descriptor(27, "neorelay", relay)))
+            val bound = read()
+            assertEquals(1, bound.primaryRole)
+            assertEquals(original.primaryGeneration, bound.primaryGeneration)
+            assertEquals(StemDiscovery.READY, bound.discovery)
+            it.setStemRole(2)
+            val changed = read()
+            assertTrue(changed.primaryGeneration > bound.primaryGeneration)
+            assertEquals(0, changed.serviceCount)
+            it.setStemRole(0)
+            assertEquals(StemDiscovery.RETIRED, read().discovery)
+            it.setStemRole(1)
+            assertEquals(StemDiscovery.WAITING, read().discovery)
+        }
+    }
+
+    @Test fun partialWxFramesBelongToTheirOriginalPrimaryEvenWhenTheSocketSurvives() {
+        val updates = mutableListOf<Int>()
+        val manager = RTBuddyManager({ error("unexpected query") }, { error("unexpected raw send") },
+            { true }, { 9 }, { _, _ -> }, {}, {}, {}, onDescriptors = { _, seq, _ -> updates += seq })
+        manager.use {
+            val first = wx(7, descriptor(22, "drvcomm", driver))
+            val fresh = wx(8, descriptor(27, "neorelay", relay))
+            it.feed(first.copyOf(12))
+            it.setStemRole(1) // First hint just labels the existing stream.
+            it.feed(first.copyOfRange(12, first.size))
+            assertEquals(listOf(7), updates)
+
+            it.feed(first.copyOf(12))
+            it.setStemRole(2)
+            it.feed(first.copyOfRange(12, first.size))
+            assertEquals(listOf(7), updates)
+
+            it.feed(first.copyOf(12))
+            it.retireStemProvider()
+            it.stemPrimarySettled()
+            it.feed(fresh) // A missing old suffix cannot eat the next header.
+            assertEquals(listOf(7, 8), updates)
+        }
+    }
+
+    @Test fun repeatedRoleMidwayThroughMacCatalogKeepsFirstProvider() = runBlocking {
+        // Tahoe reports the same primary again between the first and second packets.
+        // The sequence need not restart at one. Use synthetic HID data for the groupings.
+        val manager = RTBuddyManager({ error("unexpected query") }, { error("unexpected raw send") },
+            { true }, { 9 }, { _, _ -> }, {}, {}, {}, stemAllowed = { true }, stemIdle = { true })
+        manager.use {
+            it.setStemRole(2)
+            it.feed(wx(11, descriptor(22, "drvcomm", driver), descriptor(27, "neorelay", relay)))
+            assertEquals(StemDiscovery.READY, it.observeStemTelemetry().first().discovery)
+            it.stemPrimarySettled(changed = true)
+            it.setStemRole(1)
+            it.feed(wx(43, descriptor(16, "devmotion6", driver)))
+            it.setStemRole(1)
+            it.feed(wx(44, descriptor(14, "activity", driver), descriptor(18, "SPL0", driver)))
+            it.feed(wx(45, descriptor(19, "HostLibHID", driver), descriptor(20, "HeartRate", driver)))
+            val fresh = it.observeStemTelemetry().first()
+            assertEquals(1, fresh.primaryRole)
+            assertEquals(listOf(14, 16, 18, 19, 20), fresh.services.map { service -> service.id })
+            assertEquals(StemDiscovery.UNAVAILABLE, fresh.discovery)
+        }
+    }
+
     @Test fun settledSwapAcceptsFreshProvidersOnlyAndNeverEnablesRawReports() = runBlocking {
         val sent = CopyOnWriteArrayList<String>()
         val manager = RTBuddyManager({ sent.add(it.rawPacket.toHexString()) }, { error("unexpected raw send") },

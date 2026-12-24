@@ -72,10 +72,7 @@ fun VersionScreen(
         VersionContent(uiState.metadata, navigateBack,
             if (connected && LocalDebugMode.current) viewModel::testFirmwareOffer else null, viewModel.firmwareEndpoints, operation,
             if (connected) viewModel::startFirmwareUpdate else null,
-            if (connected) viewModel::readFirmwareVersions else null, progress) {
-            if (connected && uiState.metadata.model == uiState.state.liveFirmwareMetadata?.model)
-                HearingDiagnosticsSection(viewModel, uiState.state, showEstimate = false)
-        }
+            if (connected) viewModel::readFirmwareVersions else null, progress)
     }
 }
 
@@ -85,7 +82,7 @@ private fun VersionContent(metadata: AppleMetadata, navigateBack: (() -> Unit)?,
     endpointReads: StateFlow<Map<String, FirmwareEndpointRecord>>,
     operation: FirmwareOperation,
     install: ((FirmwareAsset, Boolean, Boolean) -> Boolean)?, readVersions: (() -> Boolean)?,
-    progress: FirmwareUpdateProgress?, savedDiagnostics: @Composable () -> Unit) {
+    progress: FirmwareUpdateProgress?) {
     val backdrop = rememberLayerBackdrop()
     val endpoints = endpointReads.collectAsState().value
     val busy = operation.busy || progress?.reconnecting == true
@@ -125,7 +122,6 @@ private fun VersionContent(metadata: AppleMetadata, navigateBack: (() -> Unit)?,
                             pending = request
                         })
                 }
-                if (!busy && pending == null) savedDiagnostics()
                 Spacer(modifier = Modifier.height(bottomPadding))
             }
         }

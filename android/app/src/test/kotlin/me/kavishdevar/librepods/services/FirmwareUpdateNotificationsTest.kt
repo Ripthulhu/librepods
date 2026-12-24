@@ -14,6 +14,7 @@ import kotlinx.coroutines.test.runTest
 import me.kavishdevar.librepods.core.bluetooth.MacAddress
 import me.kavishdevar.librepods.core.bluetooth.aacp.AACPManager
 import me.kavishdevar.librepods.core.bluetooth.aacp.FirmwareEndpointRecord
+import me.kavishdevar.librepods.core.bluetooth.aacp.FirmwareEndpointUpdate
 import me.kavishdevar.librepods.core.bluetooth.aacp.FirmwareUpdateHistory
 import me.kavishdevar.librepods.core.bluetooth.aacp.FirmwareUpdatePhase
 import me.kavishdevar.librepods.core.devices.AirPodsModel
@@ -67,6 +68,25 @@ class FirmwareUpdateNotificationsTest {
         assertTrue(FirmwareCheck.Available("8B34", asset).shouldAnnounce("A3063", emptyMap()))
         assertFalse(FirmwareCheck.Available("8B34", asset).shouldAnnounce("A3063", mapOf("A3063" to
             older.copy(active = "9B47"))))
+    }
+
+    @Test fun interruptedCaseTransferCanAnnounceAgainAfterFreshUnstagedReadback() {
+        val app = RuntimeEnvironment.getApplication()
+        val result = FirmwareCheck.NoNewer("9B47", asset)
+        val reading = FirmwareEndpointUpdate(1, "A3122", "8B41", null, FirmwareUpdatePhase.DISCOVERED)
+        for (phase in listOf(FirmwareUpdatePhase.OFFERED, FirmwareUpdatePhase.TRANSFERRING,
+            FirmwareUpdatePhase.PERSONALIZING)) {
+            val history = FirmwareUpdateHistory(app, address.value)
+            history.observe(reading)
+            history.observe(reading.copy(phase = phase), result.build)
+            assertFalse(result.shouldAnnounce("A3063", history.endpoints.value))
+            val restored = FirmwareUpdateHistory(app, address.value)
+            assertFalse(result.shouldAnnounce("A3063", restored.endpoints.value))
+            restored.observe(reading)
+            assertTrue(result.shouldAnnounce("A3063", restored.endpoints.value))
+            restored.observe(reading.copy(staged = result.build))
+            assertFalse(result.shouldAnnounce("A3063", restored.endpoints.value))
+        }
     }
 
     @Test fun checksAfterLiveInformationThenThrottlesRetriesAndAnnouncesEachBuildOnce() = runTest {

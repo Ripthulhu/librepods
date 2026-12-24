@@ -15,7 +15,11 @@ object EarTipFit {
     // The host stop and short status replies must never be treated as measurements.
     private val header = byteArrayOf(4, 0, 4, 0, 0x21, 0, 1, 3, 0xb2.toByte(), 0, 0, 0)
 
-    data class Ear(val confidence: Float, val coherence: Float, val seal: Float) {
+    data class Ear(
+        val confidence: Float, val coherence: Float, val seal: Float,
+        // 9B47 stage 6, vector 16. A filter snapshot can persist across changes in playback.
+        val filterPower: List<Float> = emptyList(),
+    ) {
         init {
             require(confidence.isFinite() && coherence.isFinite() && seal.isFinite())
         }
@@ -27,7 +31,7 @@ object EarTipFit {
 
     data class Standalone(val leftGoodSeal: Boolean, val rightGoodSeal: Boolean)
 
-    /** Incoming complete AACP packet only. Ignore unassigned fields in each ear block. */
+    /** Incoming complete AACP packet only. Only bins 2 through 4 affect scoring. */
     fun decode(frame: ByteArray): Result? {
         if (frame.size != LEFT + EAR_SIZE || header.indices.any { frame[it] != header[it] }) return null
         val data = ByteBuffer.wrap(frame).order(ByteOrder.LITTLE_ENDIAN)
@@ -39,14 +43,15 @@ object EarTipFit {
     private fun ByteBuffer.ear(base: Int): Ear? {
         val confidence = getFloat(base)
         val coherence = getFloat(base + 4)
-        val a = getFloat(base + 16)
-        val b = getFloat(base + 20)
-        val c = getFloat(base + 24)
+        val power = List((EAR_SIZE - 8) / 4) { getFloat(base + 8 + it * 4) }
+        val a = power[2]
+        val b = power[3]
+        val c = power[4]
         if (!confidence.isFinite() || !coherence.isFinite()) return null
         if (!a.isFinite() || !b.isFinite() || !c.isFinite() || a <= 0f || b <= 0f || c <= 0f) return null
         // Preserve the Float32 multiplier and fused operation order. No range is known for coherence.
         val firstTwo = Math.fma(log10(a), 10f, log10(b) * 10f)
-        return Ear(confidence, coherence, Math.fma(log10(c), 10f, firstTwo) * 0.3333f)
+        return Ear(confidence, coherence, Math.fma(log10(c), 10f, firstTwo) * 0.3333f, power)
     }
 
     /** Settings suppresses both verdicts when either confidence check fails. */

@@ -222,6 +222,26 @@ class AirPodsMicrophoneLiveTest {
         }
     }
 
+    @Test fun savedRecordingOnlyAppearsAfterTheWavHeaderHasBeenFinalized() {
+        Fixture().use { f ->
+            val saved = f.directory.resolve("recording.wav")
+            assertTrue(f.microphone.start(saved))
+            assertTrue(f.starts.await(1, TimeUnit.SECONDS))
+            f.packet()
+            await { f.microphone.state.value.decodedFrames == 480L }
+            assertFalse(saved.exists())
+            assertNull(f.microphone.state.value.file)
+            f.packet()
+            f.microphone.stop()
+            f.awaitFinished()
+            assertEquals(saved, f.microphone.state.value.file)
+            val wav = ByteBuffer.wrap(saved.readBytes()).order(ByteOrder.LITTLE_ENDIAN)
+            assertEquals(1920, wav.getInt(40))
+            assertEquals(44 + 1920, wav.capacity())
+            assertEquals(listOf(saved), f.directory.listFiles()!!.filter { it.isFile })
+        }
+    }
+
     @Test fun delayedRecorderDrainsOnlyTheSevenPacketsAcceptedBeforeStop() {
         Fixture().use { f ->
             f.decoderGate = CountDownLatch(1)

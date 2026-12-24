@@ -4,7 +4,7 @@ project(linux VERSION 0.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Quick Widgets Bluetooth DBus LinguistTools)
+find_package(Qt6 REQUIRED COMPONENTS Quick Widgets Bluetooth DBus Network LinguistTools)
 find_package(OpenSSL REQUIRED)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(PULSEAUDIO REQUIRED libpulse)
@@ -41,8 +41,6 @@ qt_add_executable(librepods
     thirdparty/QR-Code-generator/qrcodegen.hpp
     QRCodeImageProvider.hpp
     eardetection.hpp
-    media/playerstatuswatcher.cpp
-    media/playerstatuswatcher.h
     systemsleepmonitor.hpp
 )
 
@@ -75,7 +73,7 @@ qt_add_resources(librepods "resources"
 )
 
 target_link_libraries(librepods
-    PRIVATE Qt6::Quick Qt6::Widgets Qt6::Bluetooth Qt6::DBus OpenSSL::SSL OpenSSL::Crypto ${PULSEAUDIO_LIBRARIES}
+    PRIVATE Qt6::Quick Qt6::Widgets Qt6::Bluetooth Qt6::DBus Qt6::Network OpenSSL::SSL OpenSSL::Crypto ${PULSEAUDIO_LIBRARIES}
 )
 
 qt_add_executable(librepods-ctl
@@ -100,9 +98,15 @@ if(BUILD_TESTING)
     target_include_directories(instance-test PRIVATE .)
     target_link_libraries(instance-test PRIVATE Qt6::Network)
     add_test(NAME instance COMMAND instance-test)
+    qt_add_executable(commands-test tests/commands.cpp)
+    target_include_directories(commands-test PRIVATE .)
+    target_link_libraries(commands-test PRIVATE Qt6::Network)
+    add_dependencies(commands-test librepods-ctl)
+    add_test(NAME commands COMMAND commands-test $<TARGET_FILE:librepods-ctl>)
+    set_tests_properties(commands PROPERTIES TIMEOUT 15)
     qt_add_executable(conversation-volume-test
         tests/conversation-volume.cpp media/mediacontroller.cpp
-        media/pulseaudiocontroller.cpp media/playerstatuswatcher.cpp)
+        media/pulseaudiocontroller.cpp)
     target_include_directories(conversation-volume-test PRIVATE . ${PULSEAUDIO_INCLUDE_DIRS})
     target_link_libraries(conversation-volume-test PRIVATE Qt6::DBus Qt6::Widgets ${PULSEAUDIO_LIBRARIES})
     add_test(NAME conversation-volume COMMAND bash

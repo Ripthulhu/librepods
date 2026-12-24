@@ -8,7 +8,6 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import me.kavishdevar.librepods.R
-import me.kavishdevar.librepods.core.bluetooth.att.types.EarFaultHistory
 import me.kavishdevar.librepods.core.bluetooth.att.types.HearingDiagnosticHistory
 import me.kavishdevar.librepods.core.bluetooth.att.types.parseSavedHearingDiagnostics
 import me.kavishdevar.librepods.presentation.design.DesignSystem
@@ -22,6 +21,9 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.annotation.LooperMode
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import java.time.Instant
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], application = Application::class, qualifiers = "w360dp-h800dp-mdpi")
@@ -42,7 +44,7 @@ class HearingDiagnosticsPanelTest {
             this[27] = 44
         }
         fun saved(product: Int) = requireNotNull(parseSavedHearingDiagnostics(data, product)).let {
-            DiagnosticView.Stored(it.left, it.right)
+            DiagnosticView.Result(it)
         }
         val context = RuntimeEnvironment.getApplication()
         fun label(id: Int) = compose.onNodeWithText(context.getString(id), substring = true)
@@ -54,11 +56,37 @@ class HearingDiagnosticsPanelTest {
         label(R.string.vent_detail).assertDoesNotExist()
         label(R.string.vent_read).performClick()
         label(R.string.saved_diagnostics_speaker).assertIsDisplayed()
+        compose.onNodeWithText("UTC", substring = true).assertDoesNotExist()
         label(R.string.saved_diagnostics_incomplete).assertIsDisplayed()
         state.value = saved(0x201b)
         label(R.string.saved_diagnostics_speaker).assertDoesNotExist()
         compose.onNodeWithText(context.getString(R.string.saved_diagnostics_anc, "44 · 0 · 0")).assertIsDisplayed()
         label(R.string.vent_normal).assertDoesNotExist()
+    }
+
+    private fun pro3(leftFlags: Int, rightFlags: Int): DiagnosticView.Result {
+        val left = Instant.parse("2026-09-10T23:59:59Z")
+        val right = left.plusSeconds(1)
+        val bytes = ByteBuffer.allocate(71).order(ByteOrder.LITTLE_ENDIAN).put(8)
+            .putLong(left.epochSecond).putLong(right.epochSecond).putInt(leftFlags).putInt(rightFlags).array()
+        val record = requireNotNull(parseSavedHearingDiagnostics(bytes, 0x2027))
+        return DiagnosticView.Result(record, requireNotNull(HearingDiagnosticHistory.observe(null, record, right)))
+    }
+
+    @Test fun savedComponentFlagsRemainVisibleWhenCalibrationIsInconclusive() {
+        val view = pro3((1 shl 8) or (1 shl 14), 1 shl 9)
+        compose.setContent {
+            LibrePodsTheme(designSystem = DesignSystem.Material) {
+                HearingDiagnosticsPanel(view) { error("Unexpected read") }
+            }
+        }
+        val context = RuntimeEnvironment.getApplication()
+        fun flags(vararg ids: Int) = context.getString(R.string.saved_diagnostics_flags,
+            ids.joinToString(", ") { context.getString(it) })
+        compose.onNodeWithText(flags(R.string.saved_diagnostics_frequency, R.string.saved_diagnostics_inner_mic))
+            .assertIsDisplayed()
+        compose.onNodeWithText(flags(R.string.saved_diagnostics_speaker)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.vent_incomplete)).assertIsDisplayed()
     }
 
     private fun exercise(design: DesignSystem) {
@@ -78,13 +106,24 @@ class HearingDiagnosticsPanelTest {
         label(R.string.vent_read).performClick()
         label(R.string.vent_busy).assertIsDisplayed()
         label(R.string.vent_read).assertDoesNotExist()
-        val ear = EarFaultHistory(1, List(8) { 0 })
-        state.value = DiagnosticView.Result(HearingDiagnosticHistory(1, ear, EarFaultHistory(1, List(8) { if (it == 3) 1 else 0 })))
+        state.value = pro3(0, 1 shl 10)
+        val context = RuntimeEnvironment.getApplication()
+        fun dated(side: Int, date: String) = compose.onNodeWithText(
+            context.getString(R.string.saved_diagnostics_ear_date, context.getString(side), date))
+        dated(R.string.left, "2026-09-10").assertIsDisplayed()
+        dated(R.string.right, "2026-09-11").assertIsDisplayed()
+        label(R.string.saved_diagnostics_no_flags).assertIsDisplayed()
+        val savedRearVent = context.getString(R.string.saved_diagnostics_flags,
+            context.getString(R.string.saved_diagnostics_rear_vent))
+        compose.onNodeWithText(savedRearVent).assertIsDisplayed()
         label(R.string.vent_right).assertIsDisplayed()
         label(R.string.vent_retest).assertIsDisplayed()
         state.value = DiagnosticView.Invalid(0, 1)
         label(R.string.vent_invalid).assertIsDisplayed()
         label(R.string.vent_right).assertDoesNotExist()
+        label(R.string.saved_diagnostics_no_flags).assertDoesNotExist()
+        compose.onNodeWithText(savedRearVent).assertDoesNotExist()
+        dated(R.string.right, "2026-09-11").assertDoesNotExist()
         assertEquals(1, requests)
     }
 }

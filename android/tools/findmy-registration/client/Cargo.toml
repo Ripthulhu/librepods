@@ -1,0 +1,12 @@
+[package]
+name = "librepods-findmy-client"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+librepods-findmy-report = { path = ".." }
+# Non-macOS upstream builds require a provider type. This library never
+# constructs a provider or sends identity material to a third party.
+rustpush = { path = "../rustpush", default-features = false, features = ["remote-anisette-v3"] }
+tokio = { version = "1", features = ["time"] }

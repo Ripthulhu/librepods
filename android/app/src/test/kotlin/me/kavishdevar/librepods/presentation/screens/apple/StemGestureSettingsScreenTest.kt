@@ -108,26 +108,8 @@ class StemGestureSettingsScreenTest {
         compose.onNodeWithText(context.getString(R.string.noise_cancellation_single_airpod)).assertExists()
         compose.onNodeWithText(context.getString(R.string.headphone_accommodations)).assertExists()
         compose.onNodeWithText(context.getString(R.string.tone_volume)).assertExists()
-        compose.onNodeWithText(context.getString(R.string.charging_case_sounds)).assertExists()
+        compose.onNodeWithText("Charging case sounds").assertDoesNotExist()
         assertTrue(writes.isEmpty())
-    }
-
-    @Test fun chargingCaseSoundsAppearWhenKnownAndUseTheAirPodsControl() {
-        val sounds = ControlCommandIdentifier.IN_CASE_TONE_CONFIG
-        val shown = mutableStateOf(ui)
-        val writes = mutableListOf<Pair<ControlCommandIdentifier, Boolean>>()
-        compose.setContent { LibrePodsTheme(designSystem = DesignSystem.Apple) {
-            AccessibilitySettingsContent(shown.value, null, {}, { _, _ -> error("Unexpected integer write") },
-                { id, enabled -> writes += id to enabled }, navigateToStemGestureSettings = {})
-        } }
-        val label = context.getString(R.string.charging_case_sounds)
-        compose.onNodeWithText(label).assertDoesNotExist()
-        compose.runOnIdle {
-            shown.value = ui.copy(state = ui.state.copy(controlStates = mapOf(sounds to byteArrayOf(1)),
-                liveControlReports = setOf(sounds)))
-        }
-        compose.onNode(hasText(label) and hasClickAction()).performScrollTo().performClick()
-        assertEquals(listOf(sounds to false), writes)
     }
 
     @Test fun accessibilityKeepsLegacyTimingForModelsWithoutStemConfiguration() {

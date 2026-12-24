@@ -18,7 +18,7 @@ class IslandBatteryChargingStateTest {
             Battery(BatteryComponent.LEFT, 84, BatteryStatus.OPTIMIZED_CHARGING, now - 1_000, rawAacpStatus = 5),
             Battery(BatteryComponent.RIGHT, 79, BatteryStatus.OPTIMIZED_BATTERY_CHARGING, now - 1_000, rawAacpStatus = 6),
             ordinary,
-        ), now)
+        ), now, connected = true)
         assertTrue(cells.all { it.live && it.charging })
         assertEquals(R.string.battery_charging_dynamic_active, cells[0].chargingStatus?.chargingStateLabel())
         assertEquals(R.string.battery_charging_optimized_active, cells[1].chargingStatus?.chargingStateLabel())

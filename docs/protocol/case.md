@@ -9,6 +9,57 @@
 | Which build is installed? | Read the matching case endpoint's active UARP version after reconnect. On Pro 3 a fresh CaseInfo reply also works. |
 | Did the case receive the update? | Distinguish an offer, a range request, bytes served, signing, Apply and the later active build. |
 
+## Case setup broadcast
+
+The Pro 3 case on 9B47 can advertise on the Find My setup path before
+enrollment. Opening the lid starts a ten-minute timer, even if the
+earbuds are outside the case. Opening again resets the timer. Closing
+the lid leaves the current deadline in place. In two archived recordings,
+the last matching beacon arrived about 595 and 599 seconds after a
+Pro 3 lid-open indication. These indications are approximate.
+
+| Setup state | Event | Result on 9B47 |
+| --- | --- | --- |
+| `PAIR_ADV_HALTED` | Lid opens | Enter `PAIR` and start advertising. |
+| `PAIR` | Lid opens again | Rearm the 600-second timer. |
+| `PAIR` | LE connection accepted | Stop setup advertising and arm a separate 60-second connection timer. |
+| `PAIR` | Disconnect while still unbonded | Request advertising again with a fresh 600-second timer. |
+| `PAIR` | Advertising timer expires | Stop advertising and enter `PAIR_ADV_HALTED`. |
+
+In a Pixel 10 Pro XL test with [Find open](find-my.md#keeping-a-case-visible-during-a-longer-search),
+the first matched signal triggered a short LE connection. The second
+connection ended 482.7 seconds after the first reading. Find received
+146 more matched case readings after minute ten, including 64 after
+minute twelve. The signal was still present when observation stopped at
+13 minutes 19 seconds. An earlier run without either connection ended
+at 9 minutes 59.8 seconds. These times measure reception on the phone.
+They do not establish an exact expiry after renewal.
+
+Only the lid-open event left the halted state in a replay of all 38
+named events. The radio firmware uses [Nordic S113](https://www.nordicsemi.com/Products/Development-software/S113),
+which supports peripheral and broadcaster roles. An active scan can
+get a reply while the case is advertising. We found no listener for a
+phone broadcast once setup advertising stops. A controller wake from
+a timer or charger has no demonstrated path to a lid-open event.
+Provisioned cases can use different states such as `NEAR_OWNER` and
+`WILD`. Silence alone cannot establish Apple Account status.
+
+Look for Bluetooth LE Service Data (AD type `16`, UUID `FD44`), with
+exactly 21 bytes after the UUID beginning `4C 00 00 00 29 20`. The last
+two bytes in this prefix are the little-endian product ID. Android needs
+a separate service-data filter because a matching advertisement can omit
+manufacturer data entirely. The payload identifies a model. A separate
+[match to the component list](find-my.md#how-the-case-is-identified)
+can associate its advertiser with a saved pair. Neither supplies a
+verified battery percentage or proof of ownership.
+
+Firmware references in 9B47 case `NERF.bin` (file offsets) include the
+boot choice at `3930C`, state table at `5C430`, lid handlers at `3811C`
+and `38152`, connection handlers at `3815C` and `38324`, timer at
+`3809C`, and service data at `3A94C` and `3CDB0`.
+The separate short battery record builder at `3BFD0` checks the availability
+of a payload before emitting the report below.
+
 ## Battery advertisements
 
 The separate case advertisement is accepted only for a saved, bonded AirPods
@@ -34,7 +85,14 @@ caching off, expired readings disappear. Compare the scan time separately
 for each component. A late observation may fill a missing slot without
 overwriting a newer reading for another component.
 
-An identical encrypted block never renews freshness for that pair/key,
+The Dynamic Island keeps the last direct percentage while the same
+control connection is active. The AirPods can go several minutes without
+a change. Closing or replacing that connection retires those readings.
+Newer paired proximity reports can refresh earlier proximity readings.
+Each expired component loses its own percentage. The charging symbol
+requires a fresh reading even when the percentage is still valid.
+
+An identical encrypted block never renews battery freshness for that pair/key,
 even after address rotation, scanner restart or battery expiry. A changed
 block with a newer current scan timestamp can be fresh even if the counter
 decreases. Duplicate suppression gives no replay protection. Key changes,
@@ -201,6 +259,110 @@ component fields. Physical ear comes from the record independently of relay
 endpoint or primary. Zero capacity contributes no value. Historical
 temperatures are maximum, average and minimum in whole °C as LE 16-bit
 integers starting at `0x5F` for case and `0x87` for earbuds.
+
+## Charging-case preferences
+
+The connected earbuds receive these AACP controls. Both use a one-byte
+value followed by three zero bytes. The case speaker and the earbud chime
+have separate settings.
+
+| Preference | AACP frame | Behavior in 9B47 replay |
+| --- | --- | --- |
+| Charging case sounds | `04 00 04 00 09 00 31 vv 00 00 00` | `01` for On and `02` for Off each reached a `caseTone` storage write. |
+| Case volume | `04 00 04 00 09 00 40 vv 00 00 00` | The local handler returned without writing `caseVol` for 0, 15, 50 and 100. |
+
+These are offline results for Pro 2 Lightning and USB-C, Pro 3, AirPods 4
+ANC and AirPods 5 with wireless charging. In the Pro 3 image, the control
+parser at `0x79228` dispatched both identifiers to the callback at
+`0x9640c`. The volume branch reached the return at `0x97050`.
+The separate reader at `0x1755c8` passes the stored byte to `0x9bfb8`,
+which uses values from 15 through 100 and takes a fallback path otherwise.
+LibrePods omits the charging sound switch and case volume slider. Neither
+command reliably changed the audible result. The peer event that writes
+`caseVol` has no verified host equivalent. See the [control table](../control_commands.md#model-and-firmware-scope).
+
+### Direct charging chime control
+
+[Apple's settings guide](https://support.apple.com/en-ie/guide/airpods/dev57e5b7e58/27/web/27)
+describes the charging sound switch on iPhone, iPad and Mac. It doesn't
+specify the Bluetooth transport or guarantee Android access.
+
+On a Pro 3 running 9B47, requesting Off through the earbuds left the
+plug-in chime audible with the case empty and with one earbud docked.
+The earbud's `caseTone` record cannot confirm the case's mute state.
+
+On the same pair, a Pixel 10 Pro XL connected directly to the matched
+case with the lid open. Discovery returned a nonempty service list
+without a usable sound control point. The app closed the link before
+subscribing or sending any command. This distinguishes unavailable controls
+from an unreachable case. Discovery alone doesn't identify the account
+state or show whether another phone would have access.
+
+On iOS 27.0.1 (24A446), Settings checks product support, then
+`HeadphoneManager` gives the headphone record's serial number to
+`BTAirPodsControlServiceClient`. The client enables Find My support in
+Core Bluetooth and looks up a peripheral with
+`retrievePeripheralsWithFindMySerialNumbers:completion:`. The sound
+command itself travels over Bluetooth LE. A successful read of the silent
+flag gives Settings the inverse value for the sounds switch. This trace
+doesn't establish whether the lookup needs an internet connection.
+
+The case has its own Bluetooth LE control point. In the 9B47 case radio
+image (`NERF`), both registration paths at file offsets `0x3d49e` and
+`0x3b51e` check the accessory pairing flag at `0x40388`. The Find My
+network setting has a separate check at `0x403a4`. In an offline replay,
+both registration paths reached the sound service with a pairing record
+and either network setting. Both skipped it when the record was missing.
+
+A Bluetooth bond alone takes the case to `PAIR_BONDED`. Completing the
+accessory session is a separate step. An FD44 setup beacon or an encrypted
+Bluetooth connection can therefore exist without the sound service.
+[Standalone case pairing](find-my.md#standalone-case-pairing) can avoid
+the ordinary Find My group lookup. The case still sends the finalization
+data to its coprocessor and checks the result. An error can also
+produce a reply. Whether a Pixel can complete setup and establish the
+required encrypted link afterward is unverified.
+
+* Service `2EE26CD4-C04E-41CE-905A-B4054F5D1770`
+* Characteristic `71060001-413A-41EA-AF86-8CECFA21D057` with Write and Indicate
+
+The Pixel experiment matched the address supplied by the connected
+earbuds to a fresh, connectable [setup broadcast](#case-setup-broadcast).
+It read Device Information (`180A`) → PnP ID (`2A50`). The Pro 3 fixture is
+`01 4C 00 29 20 01 00` in wire order. The last field is PnP revision 1,
+independent of the firmware build. A failed read leaves the check inconclusive.
+
+The experiment checked the discovered attributes for the sound control above
+and for the setup control (`FD44` / `4F860001-943B-49EF-BED4-2F730304427A`).
+Each usable control requires a unique primary service, a single matching
+characteristic with Write and Indicate, and one `2902` descriptor. No
+control is invoked during this check. Connecting may extend advertising.
+The result says nothing about account ownership or Apple's validation decision.
+
+On a Pixel 10 Pro XL with the empty case open and both earbuds connected,
+this check matched the Pro 3 PnP ID and the setup control. The discovered
+attributes did not include a usable sound control. This result can also
+occur with an incomplete or ambiguous sound service. The check did not
+try to register or provision the case.
+
+The sound characteristic and its indication descriptor require encryption.
+The table below gives the expected responses from firmware replay.
+
+| Action | Write with response | Expected indication |
+| --- | --- | --- |
+| Read | `01 02 08` | `01 03 08 00` sounds on or `01 03 08 01` sounds off |
+| Turn sounds on | `01 00 08 00` | `01 01 08 00 00` |
+| Turn sounds off | `01 00 08 01` | `01 01 08 00 00` |
+
+The last two bytes of a Set reply are a little-endian status. A successful
+write would still need a separate readback and an audible check.
+This channel exposes a mute flag. No independent volume command was found.
+
+In `NERF`, the dispatcher at `0x3d950` sends mute writes and reads to the
+case processor via B2P `0x4B6` and `0x4B8`. In `STFW`, the power-source
+change at `0x2ff7c` leads to tone 6 at `0x406ba`. The playback check at
+`0xec20` uses the mute bit saved by `0xdeb4`. Tones 1, 2 and 10 bypass
+that check, so a locator sound is a poor test of the charging preference.
 
 ## Charging-case sound research
 

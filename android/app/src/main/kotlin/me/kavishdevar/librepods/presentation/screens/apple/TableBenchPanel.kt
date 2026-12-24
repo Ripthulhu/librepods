@@ -10,6 +10,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -35,6 +36,12 @@ internal fun TableBenchPanel(
     val blind = blindComparisons.forPair(pair)
     val volumeRunning = checks.running == SealCheck.VOLUME
     val encoderRunning = checks.running == SealCheck.ENCODER
+    val host = LocalView.current
+    if (encoderRunning) DisposableEffect(host) {
+        val before = host.keepScreenOn
+        host.keepScreenOn = true
+        onDispose { host.keepScreenOn = before }
+    }
     var message by remember { mutableStateOf("Place both AirPods on the table and pause other audio.") }
     var volumeResult by remember { mutableStateOf<ExactVolumeCheck.Result?>(null) }
     var targetText by remember { mutableStateOf("") }
@@ -46,29 +53,36 @@ internal fun TableBenchPanel(
             Text(blind.note, style = MaterialTheme.typography.bodyMedium)
         }
         Text("Encoder comparison", style = MaterialTheme.typography.titleLarge)
-        Text("This private check plays six quiet signals. Keep both AirPods out of your ears.")
+        Text("Keep both AirPods on the table. These checks measure the digital signal before it reaches the AirPods. They leave volume and your profile unchanged.")
         Text(message)
-        StyledButton(enabled = encoderRunning || (!checks.busy && ready),
-            materialButtonStyle = MaterialButtonStyle.Filled,
-            modifier = Modifier.fillMaxWidth(), onClick = {
-                if (encoderRunning) checks.stop()
-                else if (viewModel.hearingEditorsIdle()) checks.start(SealCheck.ENCODER) {
-                    message = "Checking the Bluetooth audio path…"
-                    var done = false
-                    try {
-                        done = device.withHearingBench(session, pair) { owns ->
-                            HearingBench.run(device.context, address, owns)
-                        }
-                    } catch (cancelled: CancellationException) {
-                        throw cancelled
-                    } catch (e: Exception) {
-                        android.util.Log.i("LibrePodsMeter", "Stopped " + e.javaClass.simpleName)
-                    } finally {
-                        message = if (done) "Signals sent. Check the measurement report."
-                            else "Stopped. Check the connection and keep both AirPods on the table."
+        fun start(sweep: Boolean) {
+            if (viewModel.hearingEditorsIdle()) checks.start(SealCheck.ENCODER) {
+                message = if (sweep) "Checking eight frequencies on each side…" else "Checking the Bluetooth audio path…"
+                var done = false
+                try {
+                    done = device.withHearingBench(session, pair) { owns ->
+                        HearingBench.run(device.context, address, owns, sweep)
                     }
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (e: Exception) {
+                    android.util.Log.i("LibrePodsMeter", "Stopped " + e.javaClass.simpleName)
+                } finally {
+                    message = if (done) "Signals sent. Check the measurement report."
+                        else "Stopped. Check the connection and keep both AirPods on the table."
                 }
-            }) { Text(if (encoderRunning) "Stop comparison" else "Run encoder comparison") }
+            }
+        }
+        if (encoderRunning) {
+            StyledButton(onClick = checks::stop, modifier = Modifier.fillMaxWidth()) { Text("Stop comparison") }
+        } else {
+            Text("Compare encoders with six short signals, or check the precision encoder at eight frequencies per side in about 35 seconds.")
+            StyledButton(enabled = !checks.busy && ready, modifier = Modifier.fillMaxWidth(),
+                onClick = { start(false) }) { Text("Run encoder comparison") }
+            StyledButton(enabled = !checks.busy && ready, modifier = Modifier.fillMaxWidth(),
+                materialButtonStyle = MaterialButtonStyle.Tonal,
+                onClick = { start(true) }) { Text("Check both channels") }
+        }
         Text("Bluetooth volume", style = MaterialTheme.typography.titleLarge)
         Text("Choose a level below the current volume, or leave it blank for one step down. The check is silent and restores the original level automatically.")
         OutlinedTextField(

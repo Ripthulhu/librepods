@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.ViewModelProvider
@@ -54,6 +55,7 @@ import me.kavishdevar.librepods.presentation.screens.apple.SpatialCalibrationRou
 import me.kavishdevar.librepods.presentation.screens.apple.HearingAidAdjustmentsScreen
 import me.kavishdevar.librepods.presentation.screens.apple.HearingAidScreen
 import me.kavishdevar.librepods.presentation.screens.apple.AcousticSealScreen
+import me.kavishdevar.librepods.presentation.screens.apple.AirPodsDiagnosticsScreen
 import me.kavishdevar.librepods.presentation.screens.apple.HearingProtectionScreen
 import me.kavishdevar.librepods.presentation.screens.apple.HeartRateRoute
 import me.kavishdevar.librepods.presentation.screens.apple.LongPress
@@ -117,6 +119,7 @@ fun RenderScreenContent(
     onboardingComplete: () -> Unit,
     refreshDeviceSettings: suspend (AppleDevice) -> DeviceSettingsRefreshResult,
     refreshStemDiscovery: RefreshStemDiscovery? = null,
+    findSelection: MutableState<AppleDevice?>? = null,
 ) {
     val navigate: (Screen) -> Unit = { target ->
         if (backStack.lastOrNull() == screen && target !in backStack) backStack.add(target)
@@ -154,6 +157,7 @@ fun RenderScreenContent(
         Screen.DeviceList -> {
             DeviceListScreen(
                 devices = devices,
+                findSelection = findSelection,
                 navigateToAppSettings = { navigate(Screen.AppSettings) },
                 navigateToDevice = { macAddress ->
                     when (devices[macAddress]) {
@@ -186,6 +190,7 @@ fun RenderScreenContent(
                 navigateToHearingProtection = { navigate(Screen.HearingProtection(screen.macAddress)) },
                 navigateToHearingAid = { navigate(Screen.HearingAid(screen.macAddress)) },
                 navigateToSeal = { navigate(Screen.AcousticSeal(screen.macAddress)) },
+                navigateToDiagnostics = { navigate(Screen.AirPodsDiagnostics(screen.macAddress)) },
                 navigateToLeftLongPress = { navigate(Screen.LongPress(screen.macAddress, "left")) },
                 navigateToRightLongPress = { navigate(Screen.LongPress(screen.macAddress, "right")) },
                 navigateToEqualizer = { navigate(Screen.Equalizer(screen.macAddress)) },
@@ -309,13 +314,14 @@ fun RenderScreenContent(
             )
         }
 
-        is Screen.AcousticSeal -> {
+        is Screen.AcousticSeal, is Screen.AirPodsDiagnostics -> {
             val device = devices[screen.macAddress] as? AppleDevice ?: return
             val factory = createAppleViewModelFactory(device, appDataRepository, recordingRepository, heartRateRepository)
             val appleViewModel: AppleViewModel = viewModel(
                 key = "${screen.macAddress.value}:${device.connectionNumber}", factory = factory
             )
-            AcousticSealScreen(appleViewModel, navigateBack)
+            if (screen is Screen.AcousticSeal) AcousticSealScreen(appleViewModel, navigateBack)
+            else AirPodsDiagnosticsScreen(appleViewModel, navigateBack)
         }
 
         is Screen.HearingAid -> {
@@ -482,7 +488,7 @@ fun RenderScreenContent(
 
         is Screen.AudioDiagnostics -> {
             val device = devices[screen.macAddress] as? AppleDevice ?: return
-            AudioDiagnosticsScreen(archive = device.audioDiagnostics, navigateBack = navigateBack)
+            AudioDiagnosticsScreen(device, navigateBack)
         }
 
         is Screen.LongPress -> {

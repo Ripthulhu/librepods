@@ -279,7 +279,9 @@ class AirPodsMicrophone internal constructor(
                     Log.i("AirPodsMicrophone", "Session ${active.generation}: PCM16 format ${format.sampleRate} Hz, ${format.channels} channel")
                     if (!live) {
                         check(outputDirectory.exists() || outputDirectory.mkdirs()) { "Cannot create recording directory" }
-                        outputFile = destination ?: File.createTempFile("airpods-mic-", ".wav", outputDirectory)
+                        // History is shared by every pair. Keep an unfinished file out of all WAV scans.
+                        outputFile = destination?.let { File(it.parentFile, "${it.name}.part") }
+                            ?: File.createTempFile("airpods-mic-", ".wav", outputDirectory)
                         if (destination == null) pruneMicrophoneRecordings(outputDirectory, checkNotNull(outputFile))
                         writer = PcmWaveWriter(checkNotNull(outputFile), format)
                     }
@@ -295,7 +297,7 @@ class AirPodsMicrophone internal constructor(
                 val format = checkNotNull(outputFormat)
                 val phase = if (active.stop.get()) MicrophonePhase.STOPPING else MicrophonePhase.CAPTURING
                 mutableState.value = MicrophoneState(phase, active.generation,
-                    format = format, file = outputFile, pcmDurationMs = format.durationMs(bytesDecoded),
+                    format = format, pcmDurationMs = format.durationMs(bytesDecoded),
                     wallDurationMs = lastPcm - started, level = calculateLevel(bytes),
                     receivedPackets = active.receivedPackets.get(), decodedFrames = bytesDecoded / format.frameSize)
             })
@@ -352,7 +354,14 @@ class AirPodsMicrophone internal constructor(
             if (decoder != null && !live && active.failure == null) finishRecording(active, decoder, timing)
             active.packets.clear()
             try { decoder?.close() } catch (_: Exception) { active.failure = "Microphone decoder did not close cleanly" }
-            try { writer?.close() } catch (_: Exception) { active.failure = "Could not finish the microphone recording" }
+            try {
+                writer?.let {
+                    it.close()
+                    val file = checkNotNull(outputFile)
+                    if (destination != null) check(file.renameTo(destination))
+                    mutableState.value = mutableState.value.copy(file = destination ?: file)
+                }
+            } catch (_: Exception) { active.failure = "Could not finish the microphone recording" }
             if (stopUplink && active.connected.get()) {
                 try { finishUplink(active) } catch (_: Exception) {
                     active.failure = "Microphone cleanup failed. Reconnect your AirPods."

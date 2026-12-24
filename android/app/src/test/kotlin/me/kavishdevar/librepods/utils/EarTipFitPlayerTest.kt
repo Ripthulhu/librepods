@@ -61,15 +61,20 @@ class EarTipFitPlayerTest {
             val denied = EarTipFitPlayer.coordinate({ error("must stay closed") }) { Outcome.BLOCKED }
             assertEquals(Outcome.BLOCKED, denied)
             val gate = CompletableDeferred<Unit>()
+            val rendered = CompletableDeferred<Unit>()
             val outcome = EarTipFitPlayer.coordinate({ start ->
                 gate.await()
                 start()
+                assertTrue(rendered.isCompleted)
             }) {
                 assertFalse(it.start.isCompleted)
                 it.ready.complete(Unit)
                 assertFalse(it.start.isCompleted)
                 gate.complete(Unit)
                 it.start.await()
+                assertFalse(it.finish.isCompleted)
+                rendered.complete(Unit)
+                it.rendered.complete(Unit)
                 it.finish.await()
                 Outcome.COMPLETE
             }
@@ -83,7 +88,7 @@ class EarTipFitPlayerTest {
             val result = EarTipFitPlayer.coordinate({ start ->
                 try {
                     start()
-                    awaitCancellation()
+                    fail("Lost the route before the first rendered frame")
                 } finally {
                     cleaned = true
                 }
@@ -109,6 +114,10 @@ class EarTipFitPlayerTest {
                 }) {
                     try {
                         it.ready.complete(Unit)
+                        if (afterStart) {
+                            it.start.await()
+                            it.rendered.complete(Unit)
+                        }
                         awaitCancellation()
                     } finally {
                         released.complete(Unit)
@@ -121,9 +130,51 @@ class EarTipFitPlayerTest {
         }
     }
 
-    @Test fun optionalLocalFileDecodesExactlySixSecondsWithoutPlayback() {
-        val path = System.getProperty("librepods.fit.wav") ?: return
-        val bytes = File(path).readBytes()
+    @Test fun stopStillReportsUnconfirmedVolumeAndPreservesCancellation() = runBlocking {
+        for (failed in listOf(false, true)) withTimeout(3_000) {
+            val playing = CompletableDeferred<Unit>()
+            var warnings = 0
+            val job = launch {
+                EarTipFitPlayer.coordinate({ start ->
+                    start()
+                    playing.complete(Unit)
+                    awaitCancellation()
+                }, onRestoreFailed = { warnings++ }) {
+                    try {
+                        it.ready.complete(Unit)
+                        it.start.await()
+                        it.rendered.complete(Unit)
+                        awaitCancellation()
+                    } finally {
+                        it.restoreFailed = failed
+                    }
+                }
+            }
+            playing.await()
+            job.cancelAndJoin()
+            assertTrue(job.isCancelled)
+            assertEquals(if (failed) 1 else 0, warnings)
+        }
+    }
+
+    @Test fun unconfirmedVolumeOverridesACompletedResult() = runBlocking {
+        var warnings = 0
+        val outcome = EarTipFitPlayer.coordinate({}, onRestoreFailed = { warnings++ }) {
+            it.restoreFailed = true
+            Outcome.COMPLETE
+        }
+        assertEquals(Outcome.RESTORE_FAILED, outcome)
+        assertEquals(1, warnings)
+    }
+
+    @Test fun resultRequiresPlaybackPastTheSilentLeadIn() {
+        assertFalse(EarTipFitPlayer.renderedClip(4410, 0, 4410))
+        assertFalse(EarTipFitPlayer.renderedClip(4851, 882, 4410))
+        assertTrue(EarTipFitPlayer.renderedClip(4851, 882, 4411))
+    }
+
+    @Test fun standardAssetDecodesExactlySixSecondsWithoutPlayback() {
+        val bytes = File("src/main/assets/E+D-US_ML.wav").readBytes()
         val clip = requireNotNull(EarTipFitPlayer.validatedClip(bytes))
         assertEquals(44_100 * 2 * 6, clip.size)
         assertTrue(clip.all { it.toInt() in -4096..4095 } && clip.any { it.toInt() != 0 })

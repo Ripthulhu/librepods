@@ -51,6 +51,9 @@ enum class ATTHandle(internal val uuid: UUID?) {
 
 enum class SilentModeResult { BUSY, UNAVAILABLE, ENABLE_FAILED, RESTORED, UNCONFIRMED }
 
+/** Only NOT_SENT or REJECTED can release the saved request for another explicit attempt. */
+enum class SpeakerCheckOutcome { NOT_SENT, REJECTED, UNCONFIRMED, ACCEPTED }
+
 internal class ATTOwner(val transport: Any, val revision: Long) {
     fun same(other: ATTOwner?) = other != null && transport === other.transport && revision == other.revision
 }
@@ -98,11 +101,17 @@ class ATTManager internal constructor(
         var reader: Thread? = null
         var mtu = 0
         var silentMode: Int? = null
-        var savedDiagnostics: Int? = null
+        @Volatile var savedDiagnostics: Int? = null
+        @Volatile var speakerCheck: Int? = null
         var characteristics: Map<ATTHandle, ATTCharacteristic> = emptyMap()
         val reads = mutableMapOf<ATTHandle, ByteArray>()
+
+        fun speakerCheckHandle(token: Any): Int? =
+            if (this === token && savedDiagnostics != null && mtu > 72) speakerCheck else null
     }
     private val operation = Mutex()
+    // Per device, under operation. A new ATT bearer alone cannot confirm a previous Stop.
+    private var silentModeUnconfirmed = false
     @Volatile private var session: Session? = null
     @Volatile private var failedOwner: ATTOwner? = null
     @Volatile private var attemptOwner: ATTOwner? = null
@@ -191,6 +200,7 @@ class ATTManager internal constructor(
                 discoverATTSettings(
                     onSilentMode = { active.silentMode = it },
                     onSavedDiagnostics = { active.savedDiagnostics = it },
+                    onSpeakerCheck = { active.speakerCheck = it },
                 ) { request, opcode ->
                     active.bearer!!.request(request, opcode)
                 }
@@ -223,6 +233,69 @@ class ATTManager internal constructor(
         }
     }
 
+    /** Reuse the current settings bearer. Never reopen or retry solely for this check. */
+    internal suspend fun findMyService(canQuery: () -> Boolean): FindMyService = operation.withLock {
+        val active = currentSession() ?: return@withLock FindMyService.UNAVAILABLE
+        val caller = currentCoroutineContext()
+        fun current() = caller.isActive && currentSession() === active && canQuery()
+        if (!current()) return@withLock FindMyService.BUSY
+        val result = try {
+            // A scrolled-away row must drain its pending reply without closing the shared
+            // settings connection. Cancellation still blocks every subsequent page.
+            withContext(NonCancellable) {
+                blocking(active, 6000) {
+                    discoverFindMyService { request, opcode ->
+                        active.bearer!!.request(request, opcode, canSend = ::current)
+                    }
+                }
+            }
+        } catch (_: ATTFailure) {
+            null // A rejected or malformed reply is inconclusive, never evidence of absence.
+        } catch (error: Exception) {
+            if (error is kotlinx.coroutines.CancellationException) throw error
+            retire(active)
+            null
+        }
+        caller.ensureActive()
+        result?.takeIf { current() } ?: FindMyService.UNAVAILABLE
+    }
+
+    /** Local Pro 3 membership only. Use the existing bearer and leave all subscriptions alone. */
+    internal suspend fun readCaseGroup(current: () -> Boolean): ByteArray? = operation.withLock {
+        val active = currentSession() ?: return@withLock null
+        val bearer = active.bearer?.takeIf { it.canReadGroup } ?: return@withLock null
+        val caller = currentCoroutineContext()
+        fun allowed() = caller.isActive && currentSession() === active && current()
+        if (!allowed()) return@withLock null
+        var group: ByteArray? = null
+        var discovered = false
+        try {
+            // Drain pending requests even if the UI leaves. An unanswered indication is
+            // optional, not a reason to retire an otherwise healthy settings connection.
+            withContext(NonCancellable) {
+                blocking(active, 8_000) {
+                    val handle = discoverCaseChannel { request, opcode ->
+                        bearer.request(request, opcode, canSend = ::allowed)
+                    }
+                    if (handle != null) {
+                        discovered = true
+                        // 9B47 sends the list directly. No CCCD write, enrollment or retries.
+                        group = bearer.requestCaseGroup(handle, ::allowed)
+                    }
+                    Unit
+                }
+            }
+        } catch (_: ATTFailure) {
+            // Preserve a healthy channel after a rejected request or admission change.
+        } catch (error: Exception) {
+            if (error is kotlinx.coroutines.CancellationException) throw error
+            retire(active)
+        }
+        caller.ensureActive()
+        if (group == null) Log.d("ATTManager", if (discovered) "Case list unavailable" else "Case service unavailable")
+        group?.takeIf { allowed() }
+    }
+
     /** A4120002 only. Never enter test mode or enqueue a case self-check. No writable handle. */
     internal suspend fun readSavedDiagnostics(product: Int, canRead: () -> Boolean): SavedHearingDiagnostics? = operation.withLock {
         if (!canRead()) return@withLock null
@@ -242,6 +315,40 @@ class ATTManager internal constructor(
             if (error is kotlinx.coroutines.CancellationException) throw error
             null
         }
+    }
+
+    internal fun canRequestSpeakerCheck(owner: Any): Boolean =
+        currentSession()?.speakerCheckHandle(owner) != null
+
+    /** A4120004 acknowledges submission only. Never reconnect, repeat or fall back to a command. */
+    internal suspend fun requestSpeakerCheck(owner: Any, canSend: () -> Boolean): SpeakerCheckOutcome = operation.withLock {
+        val active = currentSession() ?: return@withLock SpeakerCheckOutcome.NOT_SENT
+        val handle = active.speakerCheckHandle(owner) ?: return@withLock SpeakerCheckOutcome.NOT_SENT
+        val bearer = active.bearer ?: return@withLock SpeakerCheckOutcome.NOT_SENT
+        val context = currentCoroutineContext()
+        fun permitted() = context.isActive && canSend() && ownsSession(owner)
+        if (!permitted()) return@withLock SpeakerCheckOutcome.NOT_SENT
+        val request = byteArrayOf(0x12, handle.toByte(), (handle ushr 8).toByte(), 0x31)
+        try {
+            val reply = blocking(active, 2500) {
+                bearer.request(request, 0x13, canSend = ::permitted)
+            }
+            if (reply == null || !permitted()) SpeakerCheckOutcome.UNCONFIRMED else speakerCheckReply(reply)
+        } catch (failure: ATTFailure) {
+            if (failure.notSent) SpeakerCheckOutcome.NOT_SENT else SpeakerCheckOutcome.UNCONFIRMED
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (expected: Exception) {
+            retire(active, retryable = false)
+            SpeakerCheckOutcome.UNCONFIRMED
+        }
+    }
+
+    // ATTBearer already matched the error to this write opcode and handle.
+    private fun speakerCheckReply(reply: ByteArray) = when {
+        reply.contentEquals(byteArrayOf(0x13)) -> SpeakerCheckOutcome.ACCEPTED
+        reply.size == 5 && reply[0] == 1.toByte() && reply[4] != 0.toByte() -> SpeakerCheckOutcome.REJECTED
+        else -> SpeakerCheckOutcome.UNCONFIRMED
     }
 
     private fun read(active: Session, handle: ATTHandle, canRead: () -> Boolean): ByteArray? {
@@ -305,8 +412,14 @@ class ATTManager internal constructor(
     }
 
     /** Discover the settings bearer lazily, then read the mode without writing anything. */
-    internal suspend fun modeIsOff(allowed: () -> Boolean): Boolean = operation.withLock {
+    internal suspend fun modeIsOff(allowed: () -> Boolean): Boolean = verifyModeOff(false, allowed)
+
+    /** A normal fit check uses only AACP. If we may have left test mode active, require a fresh zero. */
+    internal suspend fun sealModeReady(allowed: () -> Boolean): Boolean = verifyModeOff(true, allowed)
+
+    private suspend fun verifyModeOff(onlyIfUnconfirmed: Boolean, allowed: () -> Boolean): Boolean = operation.withLock {
         if (!allowed()) return@withLock false
+        if (onlyIfUnconfirmed && !silentModeUnconfirmed) return@withLock true
         val active = connect() ?: return@withLock false
         val handle = active.silentMode ?: return@withLock false
         val bearer = active.bearer ?: return@withLock false
@@ -315,7 +428,9 @@ class ATTManager internal constructor(
         try {
             val reply = bearer.request(byteArrayOf(10, handle.toByte(), (handle ushr 8).toByte()),
                 11, 700, canSend = ::current)
-            current() && reply.contentEquals(byteArrayOf(11, 0))
+            if (!current()) return@withLock false
+            silentModeUnconfirmed = !reply.contentEquals(byteArrayOf(11, 0))
+            !silentModeUnconfirmed
         } catch (_: ATTFailure) { false }
           catch (_: IOException) { false }
     }
@@ -360,8 +475,11 @@ class ATTManager internal constructor(
 
             if (!permitted()) return SilentModeResult.BUSY
             when (readMode(afterEnable = false)) {
-                0 -> Unit
-                1, 3 -> return SilentModeResult.BUSY
+                0 -> silentModeUnconfirmed = false
+                1, 3 -> {
+                    silentModeUnconfirmed = true
+                    return SilentModeResult.BUSY
+                }
                 else -> return SilentModeResult.UNAVAILABLE
             }
             context.ensureActive()
@@ -371,6 +489,7 @@ class ATTManager internal constructor(
             var enabled = false
             val restored: Boolean
             try {
+                silentModeUnconfirmed = true
                 if (bearer.command(byteArrayOf(0x52, lo, hi, 1), ::permitted) && verify(1) && permitted()) {
                     enabled = true
                     synchronized(gate) { monitoring = true }
@@ -387,6 +506,7 @@ class ATTManager internal constructor(
                 synchronized(gate) { monitoring = false }
                 // Cleanup ignores playback admission but never targets a replacement session.
                 restored = withContext(NonCancellable) { current() && disable() && verify(0) }
+                if (restored) silentModeUnconfirmed = false
             }
             return when {
                 !restored -> SilentModeResult.UNCONFIRMED

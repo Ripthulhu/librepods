@@ -302,6 +302,38 @@ class FirmwareUpdateConnectionTest {
         assertTrue(controller.progress.value!!.caseOnly)
     }
 
+    @Test fun installReopensFailedDiscoveryOnTheSameConnection() {
+        val socket = socket()
+        val image = mock(VerifiedFirmwareImage::class.java)
+        val offer = offerFor(FirmwareFamily.PRO_3)
+        Mockito.`when`(image.offer).thenReturn(offer)
+        var downloads = 0
+        var failWrite = false
+        val tested = FirmwareUpdateController(history, { _, packet, guard ->
+            guard()
+            writes.add(packet)
+            !failWrite
+        }, resumeDevice = pair, download = { _, _ -> downloads++; image }, preflightSigning = { null })
+        try {
+            assertTrue(tested.begin(socket, null, scope))
+            drain()
+            val discoveryWrites = writes.map { it.toList() }
+            assertTrue(discoveryWrites.isNotEmpty())
+            writes.clear()
+            failWrite = true
+            tested.feed(socket, byteArrayOf(4, 0, 4, 0, 0x4f, 0, 8, 0, 0, 0x17, 0, 2, 0, 1, 0, 1))
+            assertEquals(1, writes.size)
+            writes.clear()
+            failWrite = false
+            assertTrue(tested.begin(socket, asset, scope, caseOnly = true))
+            drain()
+            assertEquals(discoveryWrites, writes.take(discoveryWrites.size).map { it.toList() })
+            assertEquals(1, downloads)
+            assertEquals(FirmwareOperation.SERVING, tested.operation.value)
+            assertFalse(requireNotNull(tested.progress.value).reconnecting)
+        } finally { tested.disconnected() }
+    }
+
     @Test fun queuedRoleChangeCannotResetReplacementDiscoveryEvenOnTheSameSocket() {
         val socket = socket()
         val reachable = byteArrayOf(4, 0, 4, 0, 0x4f, 0, 8, 0, 0, 0x17, 0, 2, 0, 1, 0, 1)

@@ -2,6 +2,7 @@ package me.kavishdevar.librepods.presentation.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -29,6 +30,7 @@ fun AppNavGraph(
     onboardingComplete: () -> Unit = {},
     refreshDeviceSettings: suspend (AppleDevice) -> DeviceSettingsRefreshResult,
     refreshStemDiscovery: RefreshStemDiscovery? = null,
+    findSelection: MutableState<AppleDevice?>? = null,
 ) {
     val devices by devicesState
     val latestDevices by rememberUpdatedState(devices)
@@ -93,6 +95,7 @@ fun AppNavGraph(
                     onboardingComplete = onboardingComplete,
                     refreshDeviceSettings = refreshDeviceSettings,
                     refreshStemDiscovery = refreshStemDiscovery,
+                    findSelection = findSelection,
                 )
             }
         },

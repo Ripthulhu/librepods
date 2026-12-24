@@ -186,6 +186,7 @@ internal class StemReports {
     private val catalog = StemCatalog()
     val spl get() = catalog.spl
     val host get() = catalog.host
+    val serviceCount get() = catalog.services.size
     val binding get() = catalog.binding
     val wear get() = catalog.wear
     private val force = ArrayDeque<Int>()
@@ -223,7 +224,7 @@ internal class StemReports {
 
     fun snapshot(nowMs: Long) = StemTelemetry(binding?.location, force.toList(), touch.toList(),
         trajectory.toList(), count, count > 0 && nowMs - lastAt in 0 until 1_000L,
-        catalog.services.size, catalog.discovery, catalog.catalogType, services = catalog.services,
+        serviceCount, catalog.discovery, catalog.catalogType, services = catalog.services,
         wear = wear?.snapshot(nowMs), gestures = gestures.history, providerGeneration = binding?.generation)
 
     fun receive(data: SensorDataWX, payload: ByteArray, nowMs: Long, allowed: Boolean,

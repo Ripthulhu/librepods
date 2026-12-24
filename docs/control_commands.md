@@ -286,6 +286,10 @@ Format: Single value (1 byte)
 Format: Single value (1 byte)
 Values: `0x01` = enabled, `0x02` = disabled
 
+The earbud stored this preference in replay. The charging chime still
+played on Pro 3 after an Off request. See the separate
+[case mute control](protocol/case.md#direct-charging-chime-control).
+
 ### 0x32 - Siri Multitone config
 Format: Single value (1 byte)
 
@@ -377,9 +381,10 @@ Format: Single value (1 byte)
 
 ### 0x40 - In Case Tone Volume
 
-Host catalog: single-byte value, 0 to 100. The inspected 9B47 local callback
-takes a return path; these values are not a verified setter contract for that
-callback. See [model and firmware scope](#model-and-firmware-scope).
+The host catalog allows a single byte from 0 to 100. The 9B47 playback
+path consumes stored levels from 15 to 100. Replaying the host command
+did not write that setting. See [charging-case preferences](protocol/case.md#charging-case-preferences)
+for the receiver behavior and the separate on/off command.
 
 ### 0x41 - Disable Button Input config
 

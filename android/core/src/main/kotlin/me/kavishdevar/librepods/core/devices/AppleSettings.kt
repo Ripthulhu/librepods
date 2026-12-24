@@ -1,6 +1,7 @@
 package me.kavishdevar.librepods.core.devices
 
 import androidx.annotation.IntRange
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import me.kavishdevar.librepods.core.data.StemAction
 import me.kavishdevar.librepods.core.data.StemCameraAction
@@ -21,7 +22,12 @@ data class AppleSettings(
     val nativeGameReceiverTargetMs: Int? = null,
     val nativeGameAdaptiveBuffer: Boolean = false,
     val experimentalHearingCapability: Boolean = false,
-    val experimentalMacSourceAnnouncement: Boolean = false,
+    @SerialName("experimentalMacSourceAnnouncement") private val legacyMacSource: Boolean? = null,
+    val sourceIdentity: SourceIdentity = when (legacyMacSource) {
+        true -> SourceIdentity.MAC
+        false -> SourceIdentity.OFF
+        null -> SourceIdentity.IPHONE
+    },
     val automaticStemDiscovery: Boolean = false,
     val savedUnconfirmedChoices: Map<String, String> = emptyMap(),
 
@@ -70,4 +76,15 @@ data class AppleSettings(
 
     val stemAppRules: Map<String, StemAppRule> = emptyMap(),
     val stemSwipeAction: StemSwipeAction = StemSwipeAction.VOLUME,
-): DeviceSettings
+    // Local Find preference. A zero deadline is armed for the first matched setup advertisement.
+    val caseSearchEnabled: Boolean = false,
+    val caseSearchUntilMs: Long = 0L,
+    // Elapsed time survives service restarts on the same boot. Older rows use the wall deadline once.
+    val caseSearchBoot: Long? = null,
+    val caseSearchElapsedUntilMs: Long = 0L,
+    val caseSearchLidOpen: Boolean? = null,
+): DeviceSettings {
+    // Old CBOR rows usually omitted false. Once decoded, retain just the resolved choice.
+    fun withoutLegacySourceFlag(): AppleSettings =
+        if (legacyMacSource == null) this else copy(legacyMacSource = null)
+}

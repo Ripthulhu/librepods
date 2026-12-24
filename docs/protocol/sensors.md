@@ -16,7 +16,9 @@ Require matching `drvcomm` and `neorelay` identities, the same location
 and the reviewed HID descriptors. A location does not identify an ear.
 
 A primary change invalidates both bindings and readings even when addresses
-repeat. Swap start (`47`/`48`) blocks stem requests until completion
+repeat. Discard any partial WX frame from the previous primary. A first
+valid role after an unknown role labels the current catalog and preserves
+its partial frame. Swap start (`47`/`48`) blocks stem requests until completion
 (`49`/`4A`) or a valid changed role (`08`). With the viewer open and audio
 idle, request a fresh catalog once after 500 ms if the providers have not
 already arrived. **Reconnect controls** repeats ordinary setup without
@@ -47,18 +49,60 @@ The sequence leaves raw forwarding off.
 ### Fresh Classic connections
 
 **Automatic stem discovery** defaults off per pair. Enabling it sends
-nothing immediately. Following an observed Classic disconnect, LibrePods
-uses the last known supported identity and consumes the opportunity at
-the first control attachment. Conflicting metadata cancels it. Busy audio,
-calls, microphone, active sensors, incompatible setup or failure can consume
-the opportunity without sending. Neither a BLE disconnect nor a control
-reopen qualifies. A missed disconnect or process restart falls back to
-ordinary setup. Turning the option off prevents future automatic sends.
+nothing immediately. After an observed Classic disconnect, LibrePods
+gets one opportunity when it first tries to open the controls. A saved
+Pro 3 / 9B47 identity suffices while live metadata is pending. Conflicting
+reports, busy audio, calls, microphone use, active sensors or setup failure
+can consume that opportunity without a write. Neither a BLE disconnect nor a control
+reopen qualifies. If Android omits the transport, LibrePods requires a
+previous control session and confirmation that Classic is down. A missed
+disconnect or process restart falls back to ordinary setup. Turning the
+option off prevents future automatic sends.
 
 **Check on next Bluetooth connection** arms a one-shot diagnostic on that
 pair for two minutes. It has the same idle requirement, consumes failed
 attempts and cannot survive process death. Closing audio profiles alone
 can leave Classic connected.
+
+Both options use the ordinary control socket. After requesting service 4,
+LibrePods waits 200 ms, then allows up to one more second for explicit
+acceptance. A capabilities report alone cannot authorize `45`. The app
+sends source features (`4D`), optional Fast Connect (`45`), the notification
+filter (`0F`) and a capability request (`01 00 08`). It then announces the
+[selected source device](../../android/PROTOCOL.md#host-identity-experiments)
+(`24`, iPhone by default) unless the user chose Off.
+A primary change or expired request blocks `45`. Ordinary setup can repeat
+after a later write fails, but the app attempts `45` only on the first pass.
+The manual comparison also checks the previous primary on its temporary
+socket. A changed or lost `08` role cancels the attempt even if neither
+bud sent a swap notification.
+
+Android can take longer than 250 ms to report audio state during a route
+change. For each fresh-link check, if the app's own idle result arrives
+after that deadline, it takes one new reading. A busy result, a failed
+query or a second stale result still blocks Fast Connect. The app checks
+Android playback and recordings before taking the socket writer lock.
+Under the lock it rechecks local state and the age of the call-state
+reading. A change visible only to Android during that wait can go undetected.
+
+Settings load independently of the sensor list. Count distinct services
+across successive WX reports and check the stem pair separately. If only
+five services appear, the manual **Try Fast Connect** action still offers
+the [two-socket comparison](#optional-connection-sequence) with separate confirmation.
+LibrePods never runs that fallback automatically.
+
+On one Pixel 10 Pro XL reconnect with Pro 3 / 9B47, the existing controls
+showed five services before the full Classic disconnect. On reconnect
+the first idle read took 269 ms. A fresh read passed. LibrePods recorded
+one inline write 210 ms after opening the control session, requested WX at
+827 ms and received nine descriptor batches at 2,740–2,797 ms. The same
+session reached 20 distinct services without a primary change. The viewer
+verified `drvcomm` and `neorelay` at location 2. That build announced Mac
+before notifications. No matched run isolated the effect of `45` or
+`24`. The hearing meter and raw input were not tested on that connection.
+
+The following hardware observations used the earlier two-socket sequence.
+They establish a baseline for comparing the single-socket path.
 
 | Pixel / 9B47 observation | Result |
 | --- | --- |
@@ -80,6 +124,62 @@ reveal the live budget, category mask or exact snapshot time.
 LibrePods leaves the persistent `stdymode` feature untouched. Its read
 handler returns an error, input 9 can predate a queued change and a change
 can propagate to the other bud.
+
+### How Apple signals Fast Connect
+
+The iOS 27.0.1 (24A446) `bluetoothd` has two paths. The same
+`Device/EnableHDR` and controller check selects a larger local receive MTU
+and controls the optional indication on each path. This is static evidence
+for one iOS build. The available live Apple captures are from a Mac.
+
+| Setup path | Order when the check passes |
+| --- | --- |
+| Ordinary AACP | After service 4 connects, send source features (`4D`), then `04 00 04 00 45 00`, then the notification filter (`0F`) on the same socket. |
+| Profile Fast Connect (PFC) v5 at both ends | In the type 3 AACP descriptor, send channel parameters (`01`), an empty tag (`19 00`), then source features (`1A 08` and eight bytes). On success, process queued events without repeating the standalone setup. |
+
+With an older PFC version on either end, the completion handler selects
+standalone setup again. The empty tag belongs inside the PFC descriptor.
+It is **not** a standalone AACP command. Neither iOS path requires the
+temporary control socket used in LibrePods’ discovery experiment.
+
+On Pro 3 / 9B47, both indications can update the [same per-peer value](../airpods-pro3-9b47/host-features.md#opcode-0x45-minimal-frame-and-measured-boundaries).
+The host's receive MTU matters because it limits what the buds can send
+back. Four archived Pixel service-4 connections advertised 8,087 bytes
+from the phone and 2,582 from the buds. This establishes capacity on those
+connections. It does not confirm that the update ran or the timer started.
+
+The [source-type announcement](../airpods-pro3-9b47/host-features.md#how-the-iphone-announces-its-source-type)
+is a separate step. Both iOS setup paths reach it after requesting
+capabilities. Keep the source type fixed when comparing Fast Connect
+behavior across runs.
+
+### Mac profile setup and the hearing meter
+
+The name **Fast Connect** covers two different messages here. On the Intel
+Mac running Tahoe 25G342 with Pro 3 firmware 9B47, the AirPods initiated
+Profile Fast Connect (PFC) in an L2CAP Echo request. The Mac negotiated
+the profile channels together. PFC type 6 came **from the AirPods**.
+LibrePods’ optional six-byte `04 00 04 00 45 00` travels **to the AirPods**
+on an already accepted AACP control channel.
+
+| Same Mac capture, 5 December 2026 | Ordinary control setup | Profile Fast Connect |
+| --- | --- | --- |
+| Control initialization | Service 4 handshake, then `4D` | Capabilities in the profile descriptor, then configuration and completion |
+| WX discovery | Two empty field-4 requests | Same two requests |
+| Published services | 16, 14, 18, 19, 20 | Same five, including HostLibHID at 19 |
+| After the primary changed | Five again, without a new query | Five again, without a new query |
+
+Neither path showed a standalone `45` or a HostLibHID timer request.
+The Mac capture demonstrates one-pass profile setup. It does not show
+how to get 20 providers or start the hearing meter. The `45 00` in the
+Mac’s profile configuration is a **69-byte length**.
+
+On 9B47 the meter checks a live per-peer value at `0xc0e68`. An offline
+replay of feature 1 with a 200 ms interval returned SET `0xe00002c2` and
+HID `02 05` at 1009, matching a Pixel rejection. At 1010 the same
+request reached the scheduler. The [publication path](../airpods-pro3-9b47/host-features.md#opcode-0x45-minimal-frame-and-measured-boundaries)
+uses a snapshot of this value. A catalog count cannot establish timer
+access. Verify the SET reply and fresh readings separately.
 
 ## Forwarding and input
 
@@ -142,9 +242,16 @@ can reuse the mounting basis. Live motion still checks the entire role
 and session. Conflicting prior profiles require recalibration.
 
 For heart rate, discovered RTBuddy bindings take precedence over legacy
-IDs 19, 20 and 84. A new descriptor generation retires old bindings.
-After withdrawal, suppress legacy fallback until a new sensor/control
-session. Activation service IDs are distinct from report IDs.
+IDs 19, 20 and 84. Activation service IDs are distinct from report IDs.
+If another sensor takes a motion or heart-rate address, stop using that
+address immediately. A delayed Stop could reach the new sensor. A fresh
+matching descriptor can restore the binding. Suppress guesses at a retired
+address for the rest of the session.
+
+WX field 6 remains partly understood. For motion and heart rate, LibrePods
+only retires addresses explicitly named by length-delimited `08 <id>`
+entries in type 1 or 3 reports. The stem test takes the more conservative
+step of retiring its whole provider pair on any field 6 change.
 
 ## Multimodal Context
 

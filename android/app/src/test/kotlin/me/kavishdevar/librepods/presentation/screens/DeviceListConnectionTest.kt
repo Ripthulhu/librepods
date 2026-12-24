@@ -21,6 +21,8 @@ import me.kavishdevar.librepods.core.devices.ConnectionState
 import me.kavishdevar.librepods.presentation.design.DesignSystem
 import me.kavishdevar.librepods.presentation.design.LibrePodsTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -39,14 +41,19 @@ import org.robolectric.annotation.LooperMode
 class DeviceListConnectionTest {
     @get:Rule val compose = createComposeRule()
 
-    @Test fun emptyHomeOffersBluetoothSettings() {
+    @Test fun appleEmptyHomeOffersBluetoothSettings() = checkEmptyHome(DesignSystem.Apple)
+    @Test fun materialEmptyHomeOffersBluetoothSettings() = checkEmptyHome(DesignSystem.Material)
+
+    private fun checkEmptyHome(design: DesignSystem) {
         val context = ApplicationProvider.getApplicationContext<Application>()
         compose.setContent {
-            LibrePodsTheme(designSystem = DesignSystem.Apple) {
+            LibrePodsTheme(designSystem = design) {
                 DeviceListScreen(emptyMap(), {}, {}, {})
             }
         }
         compose.onNodeWithText(context.getString(R.string.device_list_empty_title)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.find_airpods_icloud)).assertDoesNotExist()
+        compose.onNodeWithText(context.getString(R.string.find_airpods_web_open)).assertDoesNotExist()
         compose.onNodeWithText(context.getString(R.string.open_bluetooth_settings)).performClick()
         assertEquals(Settings.ACTION_BLUETOOTH_SETTINGS, shadowOf(context).nextStartedActivity.action)
     }
@@ -74,6 +81,11 @@ class DeviceListConnectionTest {
         val context = ApplicationProvider.getApplicationContext<Application>()
         compose.onNodeWithText(context.getString(R.string.device_nearby)).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.device_not_connected)).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.find_airpods_icloud)).assertDoesNotExist()
+        compose.onNodeWithContentDescription("Find Nearby AirPods").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Find Saved AirPods").assertIsDisplayed()
+        assertNull(shadowOf(context).nextStartedActivity)
+        assertTrue(connections.isEmpty())
         compose.onNodeWithText("Nearby AirPods").performScrollTo().performClick()
         compose.onNodeWithContentDescription("Connect Nearby AirPods", useUnmergedTree = true).performClick()
         compose.onNodeWithText("Saved AirPods").performScrollTo().performClick()

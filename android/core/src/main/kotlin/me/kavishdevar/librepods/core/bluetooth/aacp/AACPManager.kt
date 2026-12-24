@@ -92,6 +92,7 @@ import me.kavishdevar.librepods.core.devices.currentBudLevels
 import me.kavishdevar.librepods.core.devices.cachedControlStates
 import me.kavishdevar.librepods.core.devices.withAudioRoute
 import me.kavishdevar.librepods.core.devices.withControlReport
+import me.kavishdevar.librepods.core.devices.confirmedGainSwipe
 import me.kavishdevar.librepods.core.devices.withControlRequest
 import me.kavishdevar.librepods.core.devices.mergeBatteryReports
 import me.kavishdevar.librepods.core.devices.bothBudsInCase
@@ -157,6 +158,8 @@ class AACPManager(private val device: AppleDevice,
         @Volatile var sent = false
         @Volatile var received = false
         @Volatile var stemAcceptance: CompletableDeferred<Boolean>? = null
+        @Volatile var stemGuard: StemSetupGuard? = null
+        @Volatile var inlineStartedMs: Long? = null
         val firstCatalog = CompletableDeferred<Unit>()
         var clockPending = false
         var scope: CoroutineScope? = null
@@ -523,8 +526,11 @@ class AACPManager(private val device: AppleDevice,
 
     private fun catalogArrived(expected: BluetoothSocket, type: Int, sequence: Int, count: Int) {
         val startup = settingsStartup ?: return
-        if (startup.socket !== expected || startup.stemAcceptance == null) return
-        Log.i(TAG, "Stem discovery WX type=$type seq=$sequence descriptors=$count")
+        if (startup.socket !== expected) return
+        val age = startup.inlineStartedMs?.let { SystemClock.elapsedRealtime() - it }
+        if (startup.stemAcceptance == null && (age == null || age !in 0L..45_000L)) return
+        Log.i(TAG, "Stem discovery WX session=${startup.session} type=$type seq=$sequence services=$count " +
+            "generation=${rtBuddyManager?.primaryGeneration} elapsedMs=$age")
         startup.firstCatalog.complete(Unit)
     }
 
@@ -593,34 +599,66 @@ class AACPManager(private val device: AppleDevice,
         )
     }
 
-    private suspend fun sendDelayedInitPackets(expected: BluetoothSocket, settings: me.kavishdevar.librepods.core.devices.AppleSettings): Boolean {
+    private suspend fun sendDelayedInitPackets(expected: BluetoothSocket, settings: me.kavishdevar.librepods.core.devices.AppleSettings,
+        fresh: NextStemLink.Attempt?): Boolean {
         if (ownsAudioSocket(expected)) {
             Log.i(TAG, "initializing connection hearingSupport=${settings.experimentalHearingCapability} " +
-                "macSource=${settings.experimentalMacSourceAnnouncement}")
+                "sourceIdentity=${settings.sourceIdentity}")
 
-            if (!connectService4(expected)) return false
-            delay(200.milliseconds)
-            if (!sendSourceFeatureCapabilities(expected, settings.experimentalHearingCapability)) return false
-            if (settings.experimentalMacSourceAnnouncement && !sendPacket(AACPPacket.createUnknownPacket(
-                    MessageOpcode.DEVICE_INFO, macSourceAnnouncementPayload()), expected)) return false
-            delay(200.milliseconds)
-            if (!sendNotificationRequest(expected)) return false
+            val startup = fresh?.let { settingsStartup(expected) ?: return false }
+            if (!openSettingsService(expected, settings.experimentalHearingCapability, startup, fresh)) return false
             if (!sendCapabilitiesRequest(expected)) return false
+            // iOS announces its source class after requesting capabilities. This optional
+            // hint must not prevent ordinary settings or sensor discovery on older buds.
+            sourceAnnouncement(settings.sourceIdentity)?.let { sendPacket(it, expected) }
             if (!device.configureHoldActions(expected)) return false
             delay(200.milliseconds)
             if (!sendCountryCode(expected)) return false
             delay(200.milliseconds)
             if (!sendRequestMagicKeys((MagicKeyType.IRK.value + MagicKeyType.ENC_KEY.value).toByte(), expected)) return false
-            if (ownsAudioSocket(expected)) rtBuddyManager?.requestDescriptors()
+            val sensors = synchronized(this) { rtBuddyManager?.takeIf { ownsAudioSocket(expected) } }
+            val requested = sensors?.requestDescriptors() == true
+            startup?.inlineStartedMs?.let { started ->
+                Log.i(TAG, "Stem discovery WX session=${startup.session} requested=$requested elapsedMs=${SystemClock.elapsedRealtime() - started}")
+            }
             return ownsAudioSocket(expected)
         }
         return false
+    }
+
+    private suspend fun openSettingsService(expected: BluetoothSocket, hearingCapability: Boolean,
+        startup: SettingsStartup?, fresh: NextStemLink.Attempt?): Boolean {
+        try {
+            if (!connectService4(expected)) return false
+            delay(200.milliseconds)
+            // A capabilities reply can release ordinary settings. Only an explicit
+            // service-4 acceptance permits the optional packet on this first pass.
+            val accepted = startup?.stemAcceptance?.let { withTimeoutOrNull(1.seconds) { it.await() } }
+            if (!sendSourceFeatureCapabilities(expected, hearingCapability)) return false
+            if (fresh != null && startup != null) {
+                if (accepted == true) sendInlineFastConnect(startup, fresh)
+                else Log.i(TAG, "Stem discovery skipped, no service acceptance")
+                startup.stemGuard = null
+            }
+            delay(200.milliseconds)
+            return sendNotificationRequest(expected)
+        } finally {
+            if (startup != null) {
+                val clock = synchronized(this) {
+                    startup.stemGuard = null
+                    startup.stemAcceptance = null
+                    settingsStartup === startup && startup.clockPending
+                }
+                if (clock && currentCoroutineContext().isActive) sendInfoClock(expected, device.metadata.value.model)
+            }
+        }
     }
 
     /** Reproduce the accepted Probe setup through WX discovery. User gesture choices remain authoritative. */
     private suspend fun initializeStemDiscovery(expected: BluetoothSocket, scope: CoroutineScope,
         startup: SettingsStartup, accepted: CompletableDeferred<Boolean>, trial: StemDiscoveryTrial) {
         val sensors = rtBuddyManager ?: return
+        val settings = device.settings.value
         if (!connectService4(expected) || withTimeoutOrNull(8.seconds) { accepted.await() } != true) return
         Log.i(TAG, "Stem discovery replacement accepted, playback=${trial.media != null}")
         if (!requestStemCatalog(expected, sensors)) return
@@ -643,10 +681,8 @@ class AACPManager(private val device: AppleDevice,
         }
         Log.i(TAG, "Stem discovery ordinary setup resumed, catalog=$seen")
         if (sendClock) sendInfoClock(expected, device.metadata.value.model)
-        val settings = device.settings.value
         if (settings.experimentalHearingCapability) sendSourceFeatureCapabilities(expected, true)
-        if (settings.experimentalMacSourceAnnouncement) sendPacket(AACPPacket.createUnknownPacket(
-            MessageOpcode.DEVICE_INFO, macSourceAnnouncementPayload()), expected)
+        sourceAnnouncement(settings.sourceIdentity)?.let { sendPacket(it, expected) }
         device.configureHoldActions(expected)
         delay(200.milliseconds)
         sendCountryCode(expected)
@@ -666,12 +702,13 @@ class AACPManager(private val device: AppleDevice,
         return slot() && sensors.requestDescriptors()
     }
 
-    private suspend fun initializeConnection(expected: BluetoothSocket, scope: CoroutineScope) {
+    private suspend fun initializeConnection(expected: BluetoothSocket, scope: CoroutineScope,
+        fresh: NextStemLink.Attempt?) {
         val settings = device.settings.value
         var initialAttStarted = false
         repeat(2) { pass ->
             if (pass != 0 && captureSettingsSocket() === expected) return
-            val initialized = sendDelayedInitPackets(expected, settings)
+            val initialized = sendDelayedInitPackets(expected, settings, fresh?.takeIf { pass == 0 })
             currentCoroutineContext().ensureActive()
             if (!ownsAudioSocket(expected)) return
             if (initialized && !initialAttStarted) {
@@ -715,9 +752,8 @@ class AACPManager(private val device: AppleDevice,
         connectLock.lock()
         return try {
             if (requestEpoch != connectionEpoch.get() || !current()) return false
-            val trial = if (captureAudioSocket() == null)
-                consumeStemCheck(requestEpoch, current, onPendingSocket) else null
-            connect(requestEpoch, preserveControlState = preserveNearbyBattery, stemDiscovery = trial,
+            val fresh = if (captureAudioSocket() == null) consumeStemCheck() else null
+            connect(requestEpoch, preserveControlState = preserveNearbyBattery, fresh = fresh,
                 stillCurrent = current, onPendingSocket = onPendingSocket, preserveNearbyBattery = preserveNearbyBattery)
         }
         finally { connectLock.unlock() }
@@ -762,9 +798,12 @@ class AACPManager(private val device: AppleDevice,
                 !refreshAllowed(null, null)) null
             else if (rtBuddyManager?.primaryGeneration != generation) null
             else if (reopen) ControlSessionRefresh(expected, reopenStems = true, stemGeneration = generation)
-            else ControlSessionRefresh(expected, stemGeneration = generation, discovery = StemDiscoveryTrial(mode, media) { reason ->
-                Log.i(TAG, "Stem discovery $mode: $reason")
-            })
+            else {
+                val role = device.state.value.budRoleRaw.firstOrNull()
+                ControlSessionRefresh(expected, stemGeneration = generation, discovery = StemDiscoveryTrial(mode, media, role) { reason ->
+                    Log.i(TAG, "Stem discovery $mode: $reason")
+                })
+            }
         }
     }
 
@@ -786,32 +825,46 @@ class AACPManager(private val device: AppleDevice,
         return runPrivateStemSocket(trial, checkNotNull(request.epoch), { !request.cancelled && current() }) {}
     }
 
-    private fun consumeStemCheck(epoch: Long, current: () -> Boolean,
-        onPending: (BluetoothSocket) -> Unit): StemDiscoveryTrial? {
+    private fun consumeStemCheck(): NextStemLink.Attempt? {
         val automatic = automaticStemAllowed()
-        val until = nextStemLink.take(automatic) ?: return null
+        val attempt = nextStemLink.take(automatic) ?: return null
         Log.i(TAG, "Stem discovery first link acquired, automatic=$automatic")
-        fun valid() = current() && SystemClock.elapsedRealtime() < until &&
-            automatic == automaticStemAllowed() && stemSetupAvailable()
-        if (!valid() || !device.idleForStemTest()) {
+        if (!stemSetupAvailable() || !device.idleForFreshStemLink()) {
             Log.i(TAG, "Stem discovery skipped, route changed or busy")
             return null
         }
-        val trial = StemDiscoveryTrial(StemDiscoveryMode.FAST_CONNECT) { reason ->
-            Log.i(TAG, "Stem discovery first link: $reason")
+        return attempt
+    }
+
+    // iOS ordinary service setup puts 45 between source features and notifications.
+    // Never open a second channel or repeat the write to compensate for a late catalog.
+    private fun sendInlineFastConnect(startup: SettingsStartup, attempt: NextStemLink.Attempt) {
+        val expected = startup.socket
+        val sensors = rtBuddyManager ?: return
+        val active = ownsAudioSocket(expected) && startup.stemGuard?.allowed == true
+        if (!active || !sensors.canDiscoverStemProviders(false) || !device.idleForFreshStemLink()) {
+            Log.i(TAG, "Stem discovery skipped, inactive or busy")
+            return
         }
-        val primed = try {
-            runPrivateStemSocket(trial, epoch, ::valid, onPending)
-        } catch (failure: java.io.IOException) {
-            Log.i(TAG, "Stem discovery first link unavailable: ${failure.javaClass.simpleName}")
-            false
-        } catch (failure: SecurityException) {
-            Log.i(TAG, "Stem discovery permission unavailable: ${failure.javaClass.simpleName}")
-            false
+        val written = synchronized(expected) {
+            if (!claimInlineFastConnect(startup, sensors, attempt)) {
+                Log.i(TAG, "Stem discovery skipped, setup changed")
+                return
+            }
+            sendAudioPacket(expected, fastConnectFrame())
         }
-        if (!primed) return null
-        if (current() && epoch == connectionEpoch.get()) Thread.sleep(1_000)
-        return trial
+        Log.i(TAG, "Stem discovery inline session=${startup.session} write=$written generation=${sensors.primaryGeneration}")
+    }
+
+    @Synchronized
+    private fun claimInlineFastConnect(startup: SettingsStartup, sensors: RTBuddyManager, attempt: NextStemLink.Attempt): Boolean {
+        val state = device.state.value
+        return settingsStartup === startup && ownsAudioSocket(startup.socket) && rtBuddyManager === sensors &&
+            state.controlSession == startup.session && sensors.primaryGeneration == 0L &&
+            startup.stemGuard?.allowed == true && state.stemControlPermitted &&
+            device.metadata.value.supportsStemDiscovery() && state.liveFirmwareMetadata?.supportsStemDiscovery() != false &&
+            allowStemTest() && stemSetupAvailable() && device.confirmationAudioIdle() &&
+            nextStemLink.claim(attempt, automaticStemAllowed())
     }
 
     @Synchronized
@@ -976,7 +1029,7 @@ class AACPManager(private val device: AppleDevice,
     private fun connect(requestEpoch: Long, preserveControlState: Boolean = false,
         stillCurrent: () -> Boolean = { true }, onPendingSocket: (BluetoothSocket) -> Unit = {},
         preserveNearbyBattery: Boolean = false, hearingRefresh: ControlSessionRefresh? = null,
-        stemDiscovery: StemDiscoveryTrial? = null): Boolean {
+        stemDiscovery: StemDiscoveryTrial? = null, fresh: NextStemLink.Attempt? = null): Boolean {
         if (requestEpoch != connectionEpoch.get() || !stillCurrent()) return false
         if (captureAudioSocket() != null) {
             Log.i(TAG, "Already connected")
@@ -1061,6 +1114,7 @@ class AACPManager(private val device: AppleDevice,
                     hostClockEpoch = null
                     settingsStartup = null
                     device.updateState { it.copy(capabilities = emptySet(), customEqReported = false, hearingModes = hearingStateAfterRefresh(hearingRefresh), controlSession = epoch + 1, accommodationsRequest = accommodationsStateAfterRefresh(hearingRefresh), budRoleRaw = emptyList(), caseInfo = null,
+                        battery = if (previous.first == null) it.battery else batteryAfterDisconnect(it.battery, preserveReports = true),
                         liveFirmwareMetadata = null, hearingAidData = byteArrayOf(), transparencyData = byteArrayOf(),
                         hearingAidReadStatus = SettingsReadStatus.WAITING, transparencyReadStatus = SettingsReadStatus.WAITING,
                         loudSoundReductionReadStatus = SettingsReadStatus.WAITING) }
@@ -1075,18 +1129,23 @@ class AACPManager(private val device: AppleDevice,
                 return false
             }
             if (stemDiscovery == null) {
-                scope.launch { initializeConnection(socket, scope) }
+                if (fresh != null) {
+                    val startup = settingsStartup(socket) ?: return false
+                    startup.inlineStartedMs = SystemClock.elapsedRealtime()
+                    startup.stemAcceptance = CompletableDeferred()
+                    startup.stemGuard = StemSetupGuard(null) { reason -> Log.i(TAG, "Stem discovery skipped: $reason") }
+                    // Android socket limits are diagnostic only. They do not prove the radio mode.
+                    val rx = runCatching { socket.maxReceivePacketSize }.getOrNull()
+                    val tx = runCatching { socket.maxTransmitPacketSize }.getOrNull()
+                    Log.i(TAG, "Stem discovery session=${startup.session} socketRx=$rx socketTx=$tx automatic=${fresh.automatic}")
+                }
+                scope.launch { initializeConnection(socket, scope, fresh) }
             } else {
                 val startup = settingsStartup(socket) ?: return false
                 val accepted = CompletableDeferred<Boolean>()
                 startup.stemAcceptance = accepted
                 scope.launch {
                     initializeStemDiscovery(socket, scope, startup, accepted, stemDiscovery)
-                    // Fresh links have no settings-refresh caller to recover a missing handshake.
-                    if (hearingRefresh == null && !startup.sent && ownsAudioSocket(socket)) {
-                        startup.stemAcceptance = null
-                        initializeConnection(socket, scope)
-                    }
                 }.invokeOnCompletion { stemDiscovery.finish(false) }
             }
 
@@ -1176,6 +1235,7 @@ class AACPManager(private val device: AppleDevice,
                 peerServiceClose = true)
             return
         }
+        settingsStartup?.takeIf { it.socket === sourceSocket }?.stemGuard?.observe(packet)
         // A protobuf record can span reads; feed continuation bytes before the AACP header guard.
         val sensors = synchronized(this) {
             if (ownsAudioSocket(sourceSocket)) rtBuddyManager else null
@@ -1250,8 +1310,7 @@ class AACPManager(private val device: AppleDevice,
                     if (oldRole != newRole) {
                         Log.i(TAG, "Stem primary role $oldRole -> $newRole")
                         firmwareRouteChanged()
-                        if (newRole in 1..2) rtBuddyManager?.stemPrimarySettled(changed = oldRole != null)
-                        else if (oldRole != null) rtBuddyManager?.retireStemProvider()
+                        rtBuddyManager?.setStemRole(newRole)
                         if (oldRole != null) {
                             earTipFit.primaryChanged(sourceSocket)
                             contextTimeline.roleChanged()
@@ -1259,7 +1318,6 @@ class AACPManager(private val device: AppleDevice,
                             beginFirmwareSession()
                         }
                     }
-                    rtBuddyManager?.setStemRole(newRole)
                     device.updateState { it.withBudRole(packet) }
                 }
                 resetFirmware?.invoke()
@@ -1503,7 +1561,8 @@ class AACPManager(private val device: AppleDevice,
                 val informationPacket = InformationPacket.parse(packet)
                 logStemStartup(sourceSocket) { "device information received" }
                 publishForTransport(this, sourceSocket, ::captureAudioSocket) {
-                    device.updateState { it.copy(liveFirmwareMetadata = informationPacket.metadata) }
+                    device.updateState { it.copy(liveFirmwareMetadata = informationPacket.metadata,
+                        caseSignal = it.caseSignal?.takeIf { match -> match.belongsTo(informationPacket.metadata) }) }
                     device.updateMetadata { informationPacket.metadata }
                     if (updateController.isInitialized()) updateController.value.identityReported()
                     beginFirmwareSession()
@@ -1568,6 +1627,10 @@ class AACPManager(private val device: AppleDevice,
         }
     }
 
+    // Keep decoding existing reports, but neither control reliably changes the case on paired earbuds.
+    private val ControlCommandIdentifier.isCaseTone: Boolean
+        get() = this == ControlCommandIdentifier.IN_CASE_TONE_CONFIG || this == ControlCommandIdentifier.IN_CASE_TONE_VOLUME
+
     /** One ordered writer for the list, device screens and island. Never lock the socket on Main. */
     private inner class UiWriter(val socket: BluetoothSocket, val scope: CoroutineScope, val session: Long) {
         private val pending = linkedMapOf<ControlCommandIdentifier, ByteArray>()
@@ -1631,7 +1694,7 @@ class AACPManager(private val device: AppleDevice,
 
     /** True means queued for this connection, not acknowledged by the accessory. */
     fun queueUiControl(id: ControlCommandIdentifier, bytes: ByteArray): Boolean {
-        if (bytes.size !in 1..4) return false
+        if (id.isCaseTone || bytes.size !in 1..4) return false
         if (id == ControlCommandIdentifier.LISTENING_MODE && bytes[0].toInt() !in 1..4) return false
         if (id == ControlCommandIdentifier.AUTO_ANC_STRENGTH && bytes[0].toInt() !in 0..100) return false
         val scope = connectionScope ?: return false
@@ -1652,6 +1715,7 @@ class AACPManager(private val device: AppleDevice,
                            beforeWrite: (() -> Unit)? = null, isValid: () -> Boolean = { true }): Boolean {
         if (value.isEmpty() || value.size > 4) return false
         val controlCommand = ControlCommand(ControlCommandIdentifier.fromByte(identifier) ?: return false, value)
+        if (controlCommand.identifier.isCaseTone) return false
         // Hearing modes share a gate and need a current report/fitting transaction.
         if (controlCommand.identifier in setOf(ControlCommandIdentifier.HEARING_AID,
                 ControlCommandIdentifier.HEARING_ASSIST_CONFIG)) return false
@@ -1659,7 +1723,9 @@ class AACPManager(private val device: AppleDevice,
         val packet = ControlCommandPacket.create(controlCommand)
 
         fun allowed() = isValid() && (controlCommand.identifier != ControlCommandIdentifier.HPS_GAIN_SWIPE ||
-            !device.attOperationPending && !device.state.value.hearingRestoreUnconfirmed)
+            !device.attOperationPending && device.state.value.let { state ->
+                !state.hearingRestoreUnconfirmed && state.confirmedGainSwipe != null
+            })
         val originalSocket = expectedSocket ?: return false
         var previousReport: ByteArray? = null
         val modeWrite = if (controlCommand.identifier == ControlCommandIdentifier.LISTENING_MODE)
@@ -2158,13 +2224,15 @@ class AACPManager(private val device: AppleDevice,
         val known = battery.filter {
             it.level in 0..100 && it.observedAt != null && it.observedAt >= 0 && it.status != BatteryStatus.UNKNOWN
         }
-        return when {
-            preserveReports -> known.toSet()
-            device.settings.value.cacheDisconnectedComponentBattery -> known.map {
-                it.copy(status = BatteryStatus.DISCONNECTED, present = false)
-            }.toSet()
-            else -> emptySet()
-        }
+        val retain = device.settings.value.cacheDisconnectedComponentBattery
+        // Nearby observations have their own clock. Direct reports belong to this socket only.
+        return known.mapNotNull {
+            when {
+                preserveReports && it.rawAacpStatus == null -> it
+                retain -> it.copy(status = BatteryStatus.DISCONNECTED, present = false)
+                else -> null
+            }
+        }.toSet()
     }
 
     /** Called under retirement's publication guard, before readiness is cleared. */

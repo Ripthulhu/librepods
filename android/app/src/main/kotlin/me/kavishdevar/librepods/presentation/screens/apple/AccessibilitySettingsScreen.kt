@@ -99,11 +99,6 @@ internal fun AccessibilitySettingsContent(ui: AppleUiState, navigateBack: (() ->
                 startImageVector = LocalIcons.current.SpeakerMin, endImageVector = LocalIcons.current.SpeakerMax,
                 onValueChange = { setInt(id, it.roundToInt()) })
             if (!useGestureShortcut) StemVolumeSwipeControls(ui, setInt, setBoolean)
-            val sounds = ControlCommandIdentifier.IN_CASE_TONE_CONFIG
-            if (state.effectiveControl(sounds, ui.settings) != null) {
-                StyledToggle(label = stringResource(R.string.charging_case_sounds), checked = value(sounds) == 1,
-                    onCheckedChange = { setBoolean(sounds, it) })
-            }
             Spacer(Modifier.height(bottom))
         }
     }

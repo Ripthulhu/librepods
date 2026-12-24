@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Use English until translations are available for this screen. -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="acoustic_seal_test">Acoustic Seal Test</string>
-    <string name="hearing_sensor_checks">Hearing sensor checks</string>
+    <string name="acoustic_seal_test">Ear Tip Fit Test</string>
+    <string name="seal_menu_detail">Check the acoustic seal in each ear</string>
     <string name="seal_check_title">Check your ear tips</string>
     <string name="seal_intro">In a quiet place, adjust both AirPods for a comfortable fit. A short music clip will play for up to six seconds.</string>
-    <string name="seal_connect">Connect both AirPods Pro 3 directly to this phone. This preview supports firmware 9B47.</string>
+    <string name="seal_connect">Connect both AirPods Pro 3 directly to this phone and wait for their details to load.</string>
+    <string name="seal_firmware">This test supports AirPods Pro 3 with firmware 9B47.</string>
+    <string name="seal_wait_primary">Waiting for the active AirPod. Keep both earbuds in your ears.</string>
     <string name="seal_wear">Put both AirPods in your ears to check the seal.</string>
     <string name="seal_start">Play test sound</string>
     <string name="seal_retry">Test again</string>
@@ -17,7 +19,15 @@
     <string name="seal_good">Good seal</string>
     <string name="seal_adjust">Adjust fit</string>
     <string name="seal_both_good">Both ear tips have a good seal.</string>
-    <string name="seal_adjust_tips">Try repositioning the side marked for adjustment or try a different tip size. Each ear may need a different size.</string>
+    <string name="seal_adjust_left">Adjust your left AirPod and test again. If the seal is still loose, try a different left ear tip size.</string>
+    <string name="seal_adjust_right">Adjust your right AirPod and test again. If the seal is still loose, try a different right ear tip size.</string>
+    <string name="seal_adjust_tips">Reposition both AirPods and test again. Each ear may need a different tip size.</string>
+    <string name="seal_details">Show seal scores</string>
+    <string name="seal_compare">Compare with previous fit</string>
+    <string name="seal_hide_details">Hide seal scores</string>
+    <string name="seal_score_help">A score of zero or higher means a good seal. The score reflects how the tip fits at low frequencies. It does not measure your hearing.</string>
+    <string name="seal_score">%1$+.2f</string>
+    <string name="seal_previous">Previous %1$s</string>
     <string name="seal_inconclusive">The reading was inconclusive. Check the fit and try again in a quieter place.</string>
     <string name="seal_no_result">No usable result. Keep both AirPods connected, wait a few seconds and try again.</string>
     <string name="seal_busy">Select these AirPods for media. Pause other playback, calls, microphone use, head tracking and heart rate, then try again.</string>
@@ -27,5 +37,5 @@
     <string name="seal_changed">You changed the volume, so the test stopped. Your new level has been kept.</string>
     <string name="seal_restore_failed">Could not confirm your previous volume. Check the media level before playing music.</string>
     <string name="seal_missing">The verified test sound is unavailable in this build.</string>
-    <string name="seal_note">The test temporarily sets media volume to about halfway, then restores it. Adjusting the volume stops the test and keeps your new level.</string>
+    <string name="seal_note">The test sets volume to about halfway, then restores it. Changing volume stops the test and keeps your new level. Results stay on this phone.</string>
 </resources>

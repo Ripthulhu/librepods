@@ -35,6 +35,7 @@ fun parseSavedHearingDiagnostics(bytes: ByteArray, product: Int): SavedHearingDi
         bytes.sliceArray(41..70).map { it.toInt() and 255 })
 }
 
+@kotlinx.serialization.Serializable
 data class HearingSelfCheckBaseline(val left: ULong, val right: ULong) {
     fun hasTwoFreshCompletedResults(record: SavedHearingDiagnostics): Boolean =
         record.left.completed && record.right.completed && record.left.timestamp != left && record.right.timestamp != right

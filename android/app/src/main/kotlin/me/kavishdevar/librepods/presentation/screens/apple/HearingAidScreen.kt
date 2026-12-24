@@ -37,11 +37,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import me.kavishdevar.librepods.R
 import me.kavishdevar.librepods.core.bluetooth.att.types.parseHearingAidSettingsResponse
+import me.kavishdevar.librepods.core.bluetooth.att.types.hearingAidSettingsWritable
 import me.kavishdevar.librepods.core.bluetooth.att.types.parseTransparencySettingsResponse
 import me.kavishdevar.librepods.core.devices.HearingMode
 import me.kavishdevar.librepods.core.devices.HearingModes
 import me.kavishdevar.librepods.core.devices.hearingModeRequestAllowed
 import me.kavishdevar.librepods.core.devices.AirPodsModel
+import me.kavishdevar.librepods.core.devices.AppleState
 import me.kavishdevar.librepods.core.devices.ConnectionState
 import me.kavishdevar.librepods.core.devices.SettingsReadStatus
 import me.kavishdevar.librepods.presentation.components.primitives.StyledList
@@ -51,6 +53,11 @@ import me.kavishdevar.librepods.presentation.components.primitives.StyledScaffol
 import me.kavishdevar.librepods.presentation.components.primitives.styledListItem
 import me.kavishdevar.librepods.presentation.components.primitives.styledToggle
 import me.kavishdevar.librepods.presentation.viewmodel.AppleViewModel
+
+// A partially restored record can still have a valid header and a cached AVAILABLE status.
+internal fun AppleState.currentFitting(): ByteArray? = hearingAidData.takeIf {
+    controlSession > 0 && !hearingRestoreUnconfirmed && hearingAidReadStatus == SettingsReadStatus.AVAILABLE
+}
 
 @Composable
 fun HearingAidScreen(
@@ -65,8 +72,10 @@ fun HearingAidScreen(
     val transportAvailable = viewModel.transparencyTransportAvailable
     val state = uiState.state
     val modes = state.hearingModes
-    val canReadProfile = transportAvailable && uiState.metadata.model != AirPodsModel.UNKNOWN &&
-        connected && parseHearingAidSettingsResponse(state.hearingAidData) != null &&
+    val fitting = state.currentFitting()?.takeIf { connected }
+    val canReadProfile = transportAvailable && fitting != null && uiState.metadata.model != AirPodsModel.UNKNOWN &&
+        parseHearingAidSettingsResponse(fitting) != null &&
+        state.transparencyReadStatus == SettingsReadStatus.AVAILABLE &&
         parseTransparencySettingsResponse(state.transparencyData)?.enabled == false
     StyledScaffold(title = stringResource(R.string.hearing_aid), navigateBack = navigateBack) { top, bottom ->
         Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainer)
@@ -86,7 +95,11 @@ fun HearingAidScreen(
             }
             status?.let { Text(stringResource(it), style = MaterialTheme.typography.bodySmall) }
             val canChange = connected && !state.hearingRestoreUnconfirmed && state.hearingModeRequestAllowed(false)
-            val canEnable = canReadProfile && state.hearingModeRequestAllowed(true)
+            val writable = canReadProfile && hearingAidSettingsWritable(state.hearingAidData)
+            val canEnable = writable && state.hearingModeRequestAllowed(true)
+            if (canReadProfile && !writable) {
+                Text(stringResource(R.string.hearing_settings_read_only), style = MaterialTheme.typography.bodySmall)
+            }
             StyledList(title = stringResource(R.string.hearing_aid), key = Triple(modes, canChange, canEnable)) {
                 HearingModeRows(modes, canChange, canEnable,
                     onEnable = { mode -> viewModel.setHearingMode(mode, true) },
@@ -95,11 +108,8 @@ fun HearingAidScreen(
             }
             if (uiState.metadata.model == AirPodsModel.AIRPODS_PRO_3) {
                 HearingBackupSection(viewModel, state, connected)
-                if (connected && !state.hearingRestoreUnconfirmed) HearingDiagnosticsSection(viewModel, state)
             }
-            AudiogramImportRow(state.controlSession, state.hearingAidData.takeIf {
-                connected && transportAvailable && state.hearingAidReadStatus == SettingsReadStatus.AVAILABLE
-            })
+            AudiogramImportRow(state.controlSession, fitting)
             StyledListItem(contentText = stringResource(R.string.update_hearing_test), onClick = navigateToHearingTest)
             Spacer(Modifier.height(bottom))
         }

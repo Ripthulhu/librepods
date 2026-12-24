@@ -33,7 +33,7 @@ class SealTestVolumeTest {
             val test = volume(original)
             start(test)
             assertEquals(12, level)
-            assertTrue(test.unchanged())
+            assertEquals(READY, test.prepare(221))
             assertTrue(test.restore())
             assertTrue(test.restore())
             assertEquals(original, level)
@@ -58,26 +58,84 @@ class SealTestVolumeTest {
         assertEquals(WAIT, delayed.prepare(0))
         assertEquals(WAIT, delayed.prepare(499))
         assertEquals(UNAVAILABLE, delayed.prepare(500))
-        assertTrue(delayed.restore())
+        assertFalse(delayed.restore())
         assertEquals(listOf(12), writes)
     }
 
-    @Test fun preserveManualChangesAndSwitchedRoutes() = runBlocking {
+    @Test fun manualChangesAreRespectedAndLostRoutesStayUnconfirmed() = runTest {
         for (change in listOf(9, null, 0)) {
             level = 16
             val test = volume()
             start(test)
             level = change
-            assertFalse(test.unchanged())
+            assertEquals(if (change == null) UNAVAILABLE else CHANGED, test.prepare(221))
             level = 12
-            assertTrue(test.restore())
+            assertEquals(change != null, test.restore())
         }
         level = 16
         val test = volume()
         start(test)
         level = null
-        assertTrue(test.restore())
+        assertFalse(test.restore())
         assertEquals(listOf(12, 12, 12, 12), writes)
+    }
+
+    @Test fun aPinnedTrackDoesNotAuthorizeTheReplacementMediaRoute() = runTest {
+        for (replacement in listOf(12, 9)) {
+            var selected = true
+            level = 16
+            val test = SealTestVolume(16, 25, { if (selected) level else null }) {
+                writes += it
+                level = it
+            }
+            start(test)
+            selected = false
+            level = replacement
+            assertEquals(UNAVAILABLE, test.prepare(225))
+            selected = true
+            level = 12
+            assertFalse(test.restore())
+        }
+        assertEquals(listOf(12, 12), writes)
+    }
+
+    @Test fun routeLostDuringSetupCannotRestoreToAReplacement() = runTest {
+        for (confirmed in listOf(false, true)) {
+            level = 16
+            val test = volume()
+            assertEquals(WAIT, test.prepare(0))
+            if (confirmed) assertEquals(WAIT, test.prepare(10))
+            level = null
+            assertEquals(UNAVAILABLE, test.prepare(20))
+            level = 12
+            assertFalse(test.restore(25))
+        }
+        assertEquals(listOf(12, 12), writes)
+    }
+
+    @Test fun drainDistinguishesUserAdjustmentFromLostRouteAndNeverRetriesOnReplacement() = runTest {
+        for (change in listOf(9, 0, null)) {
+            level = 16
+            val test = volume()
+            start(test)
+            launch { delay(190); level = change }
+            assertEquals(change != null, test.restore())
+            assertEquals(change, level)
+            level = 12
+            assertEquals(change != null, test.restore())
+        }
+        assertEquals(listOf(12, 12, 12), writes)
+    }
+
+    @Test fun unacknowledgedRestoreCannotReportSuccessOnASecondCleanup() = runTest {
+        val test = SealTestVolume(16, 25, { level }) { value ->
+            writes += value
+            if (value == 12) level = value
+        }
+        start(test)
+        assertFalse(test.restore())
+        assertFalse(test.restore())
+        assertEquals(listOf(12, 16), writes)
     }
 
     @Test fun aChangeDuringSetupDoesNotGetReversed() = runBlocking {

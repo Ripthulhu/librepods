@@ -72,19 +72,51 @@ internal class MeterPlayer(
         return if (matches(route)) audio.getStreamVolume(media) else null
     }
 
-    private suspend fun compare(feed: MeterFeed, mode: PlaybackMeterMode?) {
+    private val client by lazy { NativeGameTransportClient.get(app) }
+    private val peer by lazy { address.split(':').map { it.toInt(16).toByte() }.toByteArray() }
+    private data class Start(val target: AudioDeviceInfo, val server: String, val volume: MeterVolume)
+    private var prepared: Start? = null
+
+    // A missing or stale volume reply must not consume the one timer attempt or a saved answer.
+    suspend fun blindSetupIssue(): String? {
+        check(BuildConfig.HEARING_BENCH && blindHalf != null)
+        return try {
+            prepared = startState()
+            null
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            stage
+        }
+    }
+
+    private suspend fun startState(): Start {
+        stage = "Check that both buds are connected and all other audio is paused."
         val target = audio.getAudioDevicesForAttributes(attr).single()
         targetId = target.id
         check(matches(target) && !audio.isMusicActive && audio.activePlaybackConfigurations.isEmpty() &&
-            audio.activeRecordingConfigurations.isEmpty() && selected() == MeterVolume.BASE)
-        val client = NativeGameTransportClient.get(app)
-        val peer = address.split(':').map { it.toInt(16).toByte() }.toByteArray()
-        stage = "Could not verify the starting Bluetooth volume of 81/127."
+            audio.activeRecordingConfigurations.isEmpty())
+        val blind = blindHalf != null
+        val startIndex = checkNotNull(selected())
+        stage = if (blind) "Start between 10 and 16 of 25." else "Start at 16/25."
+        check(MeterVolume.supportedStart(startIndex, blind))
+        stage = "Could not verify the starting Bluetooth volume of ${MeterVolume.absolute(startIndex)}/127."
         val server = checkNotNull(client.query().takeIf { it.successful }?.server)
-        suspend fun snapshot() = client.volumeSnapshot(peer, server)
-        val base = checkNotNull(snapshot())
+        val base = checkNotNull(client.volumeSnapshot(peer, server))
         check(SystemClock.elapsedRealtime() - base.confirmedMs in 250L..300_000L)
-        val volume = MeterVolume(base)
+        check(selected() == startIndex)
+        return Start(target, server, MeterVolume(base, startIndex, blind))
+    }
+
+    private suspend fun compare(feed: MeterFeed, mode: PlaybackMeterMode?) {
+        val (target, server, volume) = startState()
+        val startIndex = volume.startIndex
+        val base = volume.original
+        if (blindHalf != null) {
+            val before = checkNotNull(prepared)
+            check(before.target.id == target.id && before.server == server && before.volume.matches(base))
+        }
+        suspend fun snapshot() = client.volumeSnapshot(peer, server)
         val readings = MeterPlan.Readings(source, pattern)
         val silence = FloatArray(CHUNK * 2)
         val blocks = 2 * pattern.blocksPerHalf
@@ -96,7 +128,7 @@ internal class MeterPlayer(
         }
         stage = "No stable stereo route."
         val minBytes = AudioTrack.getMinBufferSize(RATE, AudioFormat.CHANNEL_OUT_STEREO, AudioFormat.ENCODING_PCM_FLOAT)
-        check(minBytes > 0 && feed.drain() != null && !audio.isMusicActive && selected() == MeterVolume.BASE)
+        check(minBytes > 0 && feed.drain() != null && !audio.isMusicActive && selected() == startIndex)
         val handler = Handler(Looper.getMainLooper())
         val stopCurrent = AtomicReference<(() -> Unit)?>(null)
         val modeHalf = blindHalf ?: 1
@@ -109,7 +141,7 @@ internal class MeterPlayer(
 
         suspend fun restore() {
             if (mode?.canRestoreVolume == false) return
-            if (volume.index == MeterVolume.BASE) return
+            if (volume.index == startIndex) return
             delay(350)
             val prior = snapshot() ?: return
             if (!volume.canRestore(prior, selected()) || !client.ownsServer(server)) return
@@ -117,18 +149,17 @@ internal class MeterPlayer(
                     audio.isMusicActive || audio.activeRecordingConfigurations.isNotEmpty() ||
                     audio.activePlaybackConfigurations.isNotEmpty())) return
             val issued = SystemClock.elapsedRealtime()
-            audio.setStreamVolume(media, MeterVolume.BASE, 0)
+            audio.setStreamVolume(media, startIndex, 0)
             repeat(10) {
                 delay(100)
                 val p = snapshot() ?: return
                 if (p.generation != base.generation) return
-                if (selected() == MeterVolume.BASE && p.level == base.level && !p.pending &&
-                    p.request == base.level && p.accepted == base.level && p.label in 0..15 &&
-                    p.serial == prior.serial + 1 && p.confirmedMs >= issued) {
-                    restored = true
-                    restoration = "Restored 16/25 · AirPods confirmed 81/127."
-                    return
-                }
+                if (selected() != startIndex || p.level != base.level || p.pending) return@repeat
+                if (p.request != base.level || p.accepted != base.level || p.label !in 0..15) return@repeat
+                if (p.serial != prior.serial + 1 || p.confirmedMs < issued) return@repeat
+                restored = true
+                restoration = "Restored $startIndex/25 · AirPods confirmed ${base.level}/127."
+                return
             }
         }
 

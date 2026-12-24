@@ -17,6 +17,25 @@ enum class MeterSource(val feature: Int, val intervalMs: Int) {
     BANDS(1, 200), FAST(2, 50)
 }
 
+/** A completed silent check on one control connection. Never authorizes a later playback run. */
+class MeterReadiness internal constructor(val status: Status, val details: String = "") {
+    val ready get() = status == Status.READY
+    val summary get() = status.message
+
+    enum class Status(val message: String) {
+        BLOCKED("Wear both AirPods, pause audio and microphone use, then check the connection."),
+        UNAVAILABLE("The AirPods haven’t advertised a compatible sensor on this connection."),
+        SPENT("This timer has already been checked. Reconnect before repeating the check."),
+        PASSIVE("The sensor is already sending reports. Its timer was left alone."),
+        CHANGED("The connection, active AirPod or audio route changed. Reconnect before testing again."),
+        REJECTED("The AirPods rejected the timer. Its shutdown is unverified. Disconnect and reconnect in Bluetooth settings."),
+        UNCONFIRMED("The timer exchange couldn’t be confirmed. Disconnect and reconnect in Bluetooth settings."),
+        WEAR("The timer stopped, but the sensor didn’t detect an AirPod in your ear. Check the fit and reconnect."),
+        NO_DATA("The timer stopped without enough valid, recent readings. Reconnect before repeating the check."),
+        READY("The sensor sent fresh readings and confirmed that its timer stopped."),
+    }
+}
+
 /** Only valid for the duration of a private comparison. Null means stop immediately. */
 fun interface MeterFeed { fun drain(): List<MeterReading>? }
 
@@ -113,11 +132,22 @@ internal class HostLibMeter {
             if (endsFF) endsInFFFF++
         }
 
+        private val staleAfter = source.intervalMs * 6L
         fun healthy(now: Long) = started && !stopping && startStatus == 0L && reports >= 2 &&
-            lastAt > firstAt && now - lastAt in 0..(source.intervalMs * 6L) &&
+            firstConfirmedAt?.let { lastAt > it } == true && now - lastAt in 0..staleAfter &&
             !overflow && cached == 0 && rejected == 0
 
         fun confirmedStop() = started && startStatus == 0L && stopped && stopStatus == 0L
+
+        fun readiness(sameRoute: Boolean, healthyBeforeStop: Boolean): MeterReadiness.Status = when {
+            !attempted -> MeterReadiness.Status.BLOCKED
+            !sameRoute -> MeterReadiness.Status.CHANGED
+            startStatus != null && startStatus != 0L -> MeterReadiness.Status.REJECTED
+            !confirmedStop() -> MeterReadiness.Status.UNCONFIRMED
+            deviceStatus == 2 -> MeterReadiness.Status.WEAR
+            !healthyBeforeStop -> MeterReadiness.Status.NO_DATA
+            else -> MeterReadiness.Status.READY
+        }
 
         fun drain() = readings?.let { queue -> queue.toList().also { queue.clear() } }
         private var envelopes = 0
@@ -134,6 +164,7 @@ internal class HostLibMeter {
         private val highest = IntArray(16) { Int.MIN_VALUE }
         private var firstAt = 0L
         private var lastAt = 0L
+        private var firstConfirmedAt: Long? = null
         private var startStatus: Long? = null
         private var stopStatus: Long? = null
         private var deviceStatus: Int? = null
@@ -148,18 +179,32 @@ internal class HostLibMeter {
             if (failed) parseFailures++
         }
 
+        private fun noteSetReply(payload: ByteArray) {
+            val reply = StemReply.parse(payload) ?: return
+            if (reply.service != owner.id || reply.report != null) return
+            // A second success must never erase a refusal within the same phase.
+            if (stopping) {
+                if (stopStatus == null || stopStatus == 0L) stopStatus = reply.status
+            } else if (started && (startStatus == null || startStatus == 0L)) startStatus = reply.status
+        }
+
         fun receive(data: SensorDataWX, payload: ByteArray, now: Long) {
             if (started && !stopping) types = types or (1 shl data.logType)
-            if (data.hasStartAck()) { // field 9 is also the WX SET reply
-                val reply = StemReply.parse(payload)
-                if (reply?.service == owner.id && reply.report == null) {
-                    if (stopping) stopStatus = reply.status else if (started) startStatus = reply.status
-                }
-            }
+            if (data.hasStartAck()) noteSetReply(payload) // field 9 is also the WX SET reply
             for (record in data.anotherSensorStreamList) {
                 if (record.size() >= 2 && record.byteAt(0).toInt() == owner.id && record.byteAt(1).toInt() == 0)
                     input(record.toByteArray(), 2, record.size() - 2, now)
             }
+        }
+
+        private fun noteReport(at: Long) {
+            // Count all arrivals for diagnostics. A stale gap or a new Start reply requires
+            // two distinct arrivals again before a live feed can be trusted.
+            if (startStatus == 0L && (firstConfirmedAt == null || at - lastAt !in 0..staleAfter)) {
+                firstConfirmedAt = at
+            }
+            if (reports++ == 0) firstAt = at
+            lastAt = at
         }
 
         fun input(b: ByteArray, offset: Int, size: Int, at: Long) {
@@ -175,8 +220,7 @@ internal class HostLibMeter {
                 if (lastFast != -1 && lastFast != u(1)) changesFast++
                 lastFast = u(1)
                 if (readings != null) enqueue(MeterReading(at, intArrayOf(), intArrayOf(lastFast, u(2))))
-                if (reports++ == 0) firstAt = at
-                lastAt = at
+                noteReport(at)
                 return
             }
             if (size != 70 || u(0) != 1 || (u(1) != 0x1b && u(1) != 0xfe)) {
@@ -196,12 +240,12 @@ internal class HostLibMeter {
                 // nor its pressure reference has been established on live hardware.
                 enqueue(MeterReading(at, codes, intArrayOf(u(5), u(6), u(2), u(65), u(8), u(9)), u(60), u(61)))
             }
-            if (reports++ == 0) firstAt = at else {
+            if (reports > 0) {
                 if ((0..15).any { last[it] != b[offset + 21 + it] }) changesA++
                 if ((16..31).any { last[it] != b[offset + 21 + it] }) changesB++
             }
             b.copyInto(last, 0, offset + 21, offset + 53)
-            lastAt = at
+            noteReport(at)
         }
 
         private fun enqueue(reading: MeterReading) {
@@ -219,6 +263,8 @@ internal class HostLibMeter {
             "\nInput 3 seen $seenFast · changes $changesFast" +
             if (reports > 0 && source == MeterSource.BANDS) "\nCode ranges A ${spread(0..7)}\nCode ranges B ${spread(8..15)}"
             else if (deviceStatus == 2) "\nThe reporting AirPod did not detect in-ear wear."
+            else if (reports == 0 && deviceStatus == 5 && startStatus == 0xe00002c2L)
+                "\nThe AirPods rejected the sensor timer on this connection. With playback paused and LibrePods open, disconnect and reconnect the AirPods in Bluetooth settings."
             else ""
     }
 

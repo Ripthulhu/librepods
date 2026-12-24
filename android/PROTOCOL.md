@@ -48,10 +48,15 @@ Typed hearing records can lose edit eligibility after a malformed report.
 ### Connection lifetime
 
 1. Bind the control socket to the device and a new session. Ordinary startup
-   opens service 4, announces source features and any optional Mac profile,
-   requests notifications and capabilities, configures holds, sends the
-   country code, then requests pairing data and sensor descriptors.
-   A second pass is allowed if the connection remains unaccepted.
+   opens service 4 and sends source features (`4D`), optional Fast Connect
+   (`45`) and notifications (`0F`). It requests capabilities (`01 00 08`),
+   announces the selected source (`24`) unless Off, configures holds, sends the country code,
+   then requests pairing data and sensor descriptors. Only an eligible
+   [fresh Classic connection](../docs/protocol/sensors.md#fresh-classic-connections)
+   with explicit service-4 acceptance permits `45` on the first pass.
+   Three seconds after the first pass, the app can repeat the handshake
+   on the same socket if setup is incomplete. This includes an accepted
+   handshake followed by a failed setup write. The second pass skips `45`.
    [Protected reads](#android-att-access) need peer readiness too.
 2. Accept reports only from that current socket. A replacement retires
    capability and hearing snapshots, pending work and live activity. Never
@@ -88,17 +93,34 @@ have no effect on routing.
 
 ### Host identity experiments
 
-Two independent Debug options default to Off. Both startup passes use the
-same snapshot from the start of the connection.
+**Debug → Host identity → Source device** selects the device class for
+this pair. The default is **iPhone**. Both startup passes use the choice
+from the start of the control connection. Edits take effect on reconnect.
+On upgrade, a saved Mac choice stays Mac. An explicit false value becomes
+Off. Older versions usually omitted false, so those pairs get the default.
 
-| Next-connection option | AACP change |
+On ordinary startup LibrePods follows the
+[iPhone sender](../docs/airpods-pro3-9b47/host-features.md#how-the-iphone-announces-its-source-type)
+by sending `04 00 04 00 24 00 02 00 01 00 XX` after requesting capabilities.
+
+| Source device | Final byte (hex) |
 | --- | --- |
-| Advertise hearing support | Add bit `0x0200` to source features `0x004D`. The usual `00D7` becomes `02D7`, sent little-endian. |
-| Announce Mac source | Send opcode `0x0024` with payload `02 00 01 00 10`. |
+| iPhone | `01` |
+| iPad | `02` |
+| iPod | `03` |
+| Mac | `10` |
+| Apple Watch | `20` |
+| Off | Omit the entire message |
 
-Neither changes SDP identity, restarts Bluetooth or establishes audible
-processing. The Mac announcement and [call setting `09/24`](#native-call-controls)
-share a number in separate namespaces.
+Off leaves any class the buds saved for this peer untouched. The manual
+two-socket sensor comparison delays the announcement until ordinary setup
+resumes so its discovery sequence still matches the Probe.
+
+**Advertise hearing support** remains off by default. It adds bit `0x0200`
+to source features `0x004D`, changing `00D7` to `02D7` (little-endian).
+Choosing a source leaves this mask, Fast Connect eligibility and Android's
+Bluetooth SDP identity unchanged. The [call setting `09/24`](#native-call-controls)
+uses a separate namespace.
 
 ### Primary bud and coordinated handover
 
@@ -373,11 +395,16 @@ ANC values. Tests used simulated ATT replies for those models. Availability
 on the devices remains unverified. Reading these records starts no
 self-check and leaves the fitting unchanged.
 
+Pro 3 on 9B47 also supports a separate [in-case speaker comparison](../docs/protocol/hearing.md#compare-in-case-speaker-checks).
+The explicit request queues one check. Compare fresh per-ear results after
+the case cycle. The classifier score cannot measure mesh coverage.
+
 ## Acoustic seal check on Pro 3
 
 [Setup opcode `0x21`](../docs/protocol/hearing.md#acoustic-seal-check)
-returns independent per-ear fit scores. The private playback check needs
-an external verified stimulus. Standard builds include no audio asset.
+returns per-ear filter responses. LibrePods uses three low-frequency
+values per ear for the seal verdict. Standard builds include the verified
+clip used by the [Ear Tip Fit Test](README.md#ear-tip-fit-test).
 
 ## Host clock and sensors
 

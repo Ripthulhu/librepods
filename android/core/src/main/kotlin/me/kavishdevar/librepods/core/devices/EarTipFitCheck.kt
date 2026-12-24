@@ -10,6 +10,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import me.kavishdevar.librepods.core.bluetooth.aacp.EarTipFit
 import me.kavishdevar.librepods.core.bluetooth.aacp.MeterFeed
+import me.kavishdevar.librepods.core.bluetooth.aacp.MeterReadiness
 import me.kavishdevar.librepods.core.bluetooth.aacp.MeterSource
 import kotlin.coroutines.coroutineContext
 
@@ -28,6 +29,23 @@ suspend fun AppleDevice.withHearingBench(
 fun AppleState.wearingBothForFit(): Boolean = liveWearReport &&
     componentState.singleOrNull { it.component == DeviceComponent.LEFT }?.status == ComponentStatus.IN_EAR &&
     componentState.singleOrNull { it.component == DeviceComponent.RIGHT }?.status == ComponentStatus.IN_EAR
+
+// An intervening role change invalidates a measurement even if the same bud takes over again.
+val AppleState.fitPrimaryGeneration: Long?
+    get() = stemActionGeneration.takeIf { !stemPrimarySwitching && (budRoleRaw.firstOrNull() ?: 0) in 1..2 }
+
+/** Check only the band timer. No playback, volume adjustment, fitting access or test-mode command. */
+suspend fun AppleDevice.checkMeterReadiness(session: Long, pair: String): MeterReadiness =
+    withHearingBackup(session, pair, false) { access ->
+        val sensors = aacp.noiseSession(session) ?: return@withHearingBackup null
+        if (state.value.hearingBackupPair(macAddress.value) != pair) return@withHearingBackup null
+        sensors.checkMeterReadiness {
+            val live = state.value
+            access.ownsRoute() && live.wearingBothForFit() && !live.microphoneState.isActive &&
+                !live.recordingState.isRecording && !aacp.isMicrophoneRequested() &&
+                aacp.noiseSession(session) === sensors
+        }
+    } ?: MeterReadiness(MeterReadiness.Status.BLOCKED)
 
 // An ordinary check has no player. Only the private comparison supplies one.
 // Neither path reads or writes a fitting or switches hearing-test mode.
@@ -55,15 +73,17 @@ suspend fun AppleDevice.checkHostMeter(
 suspend fun AppleDevice.checkEarTipFit(
     session: Long,
     pair: String,
+    primaryGeneration: Long? = state.value.fitPrimaryGeneration,
     player: suspend (exchange: suspend (start: suspend () -> Unit) -> Unit) -> Unit,
 ): EarTipFit.Result? = withHearingBackup(session, pair, false) { access ->
     val address = macAddress.value
-    if (state.value.hearingBackupPair(address) != pair) return@withHearingBackup null
+    if (primaryGeneration == null || state.value.hearingBackupPair(address) != pair) return@withHearingBackup null
     fun current(): Boolean {
         val live = state.value
-        return access.ownsRoute() && live.wearingBothForFit() &&
+        return access.ownsRoute() && live.fitPrimaryGeneration == primaryGeneration && live.wearingBothForFit() &&
             !live.microphoneState.isActive && !live.recordingState.isRecording && !aacp.isMicrophoneRequested()
     }
+    if (!att.sealModeReady(::current)) return@withHearingBackup null
     guardedSealCheck(::current) {
         var result: EarTipFit.Result? = null
         var attempted = false

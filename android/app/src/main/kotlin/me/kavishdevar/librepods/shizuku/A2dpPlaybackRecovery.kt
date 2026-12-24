@@ -133,6 +133,20 @@ internal class A2dpPlaybackRecovery(
             }
             return false
         }
+        fun connectOrJoin(): Boolean {
+            if (!eligible()) return false
+            connectIssued = invokeProfile(profile, "connect", device)
+            if (connectIssued) return awaitConnection(false)
+            // Either side can win the reconnect race, including after our own disconnect.
+            if (!eligible()) return false
+            val after = profile.getConnectionState(device)
+            if (!eligible()) return false
+            return when (after) {
+                BluetoothProfile.STATE_CONNECTED -> true
+                BluetoothProfile.STATE_CONNECTING -> awaitConnection(true)
+                else -> false
+            }
+        }
         if (!eligible()) return false
         var initial = profile.getConnectionState(device)
         if (!eligible()) return false
@@ -150,28 +164,11 @@ internal class A2dpPlaybackRecovery(
                 if (!guard.mayDisconnect(profile.connectedDevices.any { it.address != guard.address }) || !eligible() ||
                     !invokeProfile(profile, "disconnect", device)) false else {
                     guard.disconnectedByUs()
-                    if (!awaitState(BluetoothProfile.STATE_DISCONNECTED, minOf(deadline, now() + 1500)) || !eligible()) false
-                    else {
-                        connectIssued = invokeProfile(profile, "connect", device)
-                        connectIssued && awaitConnection(false)
-                    }
+                    awaitState(BluetoothProfile.STATE_DISCONNECTED, minOf(deadline, now() + 1500)) && connectOrJoin()
                 }
             }
             BluetoothProfile.STATE_CONNECTING -> awaitConnection(true)
-            BluetoothProfile.STATE_DISCONNECTED -> {
-                if (!eligible()) false else {
-                    connectIssued = invokeProfile(profile, "connect", device)
-                    if (!eligible()) false else if (connectIssued) awaitConnection(false)
-                    else {
-                        val after = profile.getConnectionState(device)
-                        if (!eligible()) false else when (after) {
-                            BluetoothProfile.STATE_CONNECTED -> true
-                            BluetoothProfile.STATE_CONNECTING -> awaitConnection(true)
-                            else -> false
-                        }
-                    }
-                }
-            }
+            BluetoothProfile.STATE_DISCONNECTED -> connectOrJoin()
             else -> false
         }
         val connected = result && eligible()

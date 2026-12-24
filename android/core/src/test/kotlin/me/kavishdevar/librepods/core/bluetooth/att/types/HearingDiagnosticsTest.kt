@@ -24,6 +24,21 @@ class HearingDiagnosticsTest {
         assertNull(parsed.left.ancScores)
     }
 
+    @Test fun pro3SpeakerBytesVaryIndependentlyOfDatedFaultsAndAncLossScores() {
+        val bytes = record().apply { this[22] = 2 } // right speaker flag only
+        val original = requireNotNull(parseSavedHearingDiagnostics(bytes, 0x2027))
+        bytes[25] = 87
+        bytes[26] = 0xff.toByte()
+        val changed = requireNotNull(parseSavedHearingDiagnostics(bytes, 0x2027))
+        assertEquals(listOf(87, 255), changed.rawAnc.take(2))
+        assertEquals(original.left, changed.left)
+        assertEquals(original.right, changed.right)
+        assertEquals(false, changed.left.componentFlags?.get("speaker"))
+        assertEquals(true, changed.right.componentFlags?.get("speaker"))
+        assertNull(changed.left.ancScores)
+        assertNull(changed.right.ancScores)
+    }
+
     @Test fun zeroAbortedAndUnsupportedMeasurementsDoNotExposeComponentPasses() {
         assertNull(parseSavedHearingDiagnostics(record(0uL), 0x2027)!!.left.componentFlags)
         assertNull(parseSavedHearingDiagnostics(record(status = 2 shl 3), 0x2027)!!.left.componentFlags)

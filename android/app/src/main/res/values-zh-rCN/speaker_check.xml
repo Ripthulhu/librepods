@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="speaker_title">充电盒内扬声器检查</string>
+    <string name="speaker_detail">分数较高可能表示扬声器有故障。AirPods 会单独上报故障标记。分数不能反映网罩堵塞的程度。</string>
+    <string name="speaker_intro">将两只 AirPods 放在桌上，黑色传感器朝上。请暂停音频播放、通话、麦克风使用、头部跟踪和心率测量。</string>
+    <string name="speaker_first">开始第一次检查</string>
+    <string name="speaker_second">开始第二次检查</string>
+    <string name="speaker_send">请求检查扬声器</string>
+    <string name="speaker_confirm">准备好放入充电盒了吗？</string>
+    <string name="speaker_worn">至少有一只 AirPod 仍检测到入耳接触。请将两只耳机都放在桌上，黑色传感器朝上。</string>
+    <string name="speaker_instructions">请先摘下两只 AirPods，暂时不要戴上。发出请求后，将两只耳机放入充电盒，合上盒盖并静置 60 秒。充电盒可能发出短促的声音。中断的检查可能会在稍后执行。</string>
+    <string name="speaker_wait">将两只 AirPods 放入充电盒并合上盒盖。60 秒后，取出两只耳机放回桌上，重新连接以读取结果。</string>
+    <string name="speaker_uncertain">未收到确认，检查可能仍在排队。将两只 AirPods 放入充电盒，合上盒盖并等待 60 秒，然后重新连接并读取结果。</string>
+    <string name="speaker_read">读取新结果</string>
+    <string name="speaker_unchanged">尚无新的完整读数。请保持两只 AirPods 均未佩戴，再次尝试读取。</string>
+    <string name="speaker_expired">10 分钟的比较时限已过。请清除本次比较后重新开始。</string>
+    <string name="speaker_partial">只有一只 AirPod 有新结果。可再次读取另一只耳机的结果，或只保留此读数。</string>
+    <string name="speaker_keep">仅保留一侧</string>
+    <string name="speaker_again">已保存第一次检查的结果。请进行第二次检查以便比较。</string>
+    <string name="speaker_complete">两次检查的结果均已保存在此手机上。</string>
+    <string name="speaker_unconfirmed_result">已收到新读数，但原请求未获确认。</string>
+    <string name="speaker_missing">无新结果</string>
+    <string name="speaker_no_score">无分数</string>
+    <string name="speaker_score">得分 %1$d/100</string>
+    <string name="speaker_rating">%1$s · %2$s</string>
+    <string name="speaker_pass">无故障标记</string>
+    <string name="speaker_fault">扬声器有故障标记</string>
+    <string name="speaker_compare">第一次 · %1$s\n第二次 · %2$s</string>
+    <string name="speaker_rejected">AirPods 拒绝了检查请求。请将两只耳机留在充电盒外，重新连接后再试。</string>
+    <string name="speaker_working">正在检查 AirPods…</string>
+    <string name="speaker_unavailable">请检查连接。将两只 AirPods 放在桌上，停止音频播放、通话、麦克风使用、头部跟踪和心率测量，然后再试。</string>
+    <string name="speaker_refresh">比较内容已更改。请查看当前结果。</string>
+    <string name="speaker_clear">清除比较</string>
+    <string name="speaker_clear_detail">只会从此手机中移除扬声器检查的比较记录。无法取消 AirPods 上排队等待执行的检查。</string>
+    <string name="speaker_reload">无法验证比较记录。请重新载入后再请求检查。</string>
+    <string name="speaker_load">重新载入比较</string>
+    <string name="speaker_damaged">无法读取已保存的比较记录。请重新载入或从此手机中清除。已请求的检查仍可能在充电盒内执行。</string>
+</resources>

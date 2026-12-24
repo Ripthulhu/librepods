@@ -81,7 +81,24 @@ data class HearingAidSettings(
     }
 }
 
-fun parseHearingAidSettingsResponse(data: ByteArray): HearingAidSettings? {
+// A signed dB HL threshold is a valid observation. Preserve it exactly on read,
+// while keeping the narrower range used for edits and device operations.
+private val readableThresholds = -10f..90f
+private val editableThresholds = 0f..90f
+
+fun parseHearingAidSettingsResponse(data: ByteArray): HearingAidSettings? =
+    parseFitting(data, readableThresholds)
+
+// Other operations also check the fitting, even on devices without enrollment.
+internal fun hearingAidSettingsCompatibleWithEdits(data: ByteArray): Boolean =
+    parseFitting(data, editableThresholds) != null
+
+private fun writableFitting(data: ByteArray): HearingAidSettings? =
+    parseFitting(data, editableThresholds)?.takeIf { data[1] == 2.toByte() }
+
+fun hearingAidSettingsWritable(data: ByteArray): Boolean = writableFitting(data) != null
+
+private fun parseFitting(data: ByteArray, thresholds: ClosedFloatingPointRange<Float>): HearingAidSettings? {
     if (data.size != 104 || data[0] != 2.toByte() || data[1] !in byteArrayOf(0, 2) ||
         data[2] !in byteArrayOf(0x60, 0x64) || data[3] != 0.toByte()) return null
     val buffer = ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN)
@@ -130,15 +147,12 @@ fun parseHearingAidSettingsResponse(data: ByteArray): HearingAidSettings? {
         netAmplification = avg,
         balance = diff,
         ownVoiceAmplification = ownVoiceAmplification
-    ).takeIf { it.isValid() }
+    ).takeIf { it.isValid(thresholds) }
 }
 
-fun hearingAidSettingsWritable(data: ByteArray): Boolean =
-    parseHearingAidSettingsResponse(data) != null && data[1] == 2.toByte()
-
-private fun HearingAidSettings.isValid(): Boolean =
+private fun HearingAidSettings.isValid(thresholds: ClosedFloatingPointRange<Float>): Boolean =
     leftEQ.size == 8 && rightEQ.size == 8 &&
-        leftEQ.all { it in 0f..90f } && rightEQ.all { it in 0f..90f } &&
+        leftEQ.all { it in thresholds } && rightEQ.all { it in thresholds } &&
         leftAmplification in -1.5f..1.5f && rightAmplification in -1.5f..1.5f &&
         leftTone in -1f..1f && rightTone in -1f..1f &&
         leftAmbientNoiseReduction in 0f..1f && rightAmbientNoiseReduction in 0f..1f &&
@@ -150,9 +164,8 @@ fun sendHearingAidSettings(
     sender: (ATTHandle, ByteArray, ByteArray) -> Unit
 ) {
     val baseline = currentData.copyOf()
-    if (!hearingAidSettingsWritable(baseline)) return
-    val original = parseHearingAidSettingsResponse(baseline) ?: return
-    if (!hearingAidSettings.isValid()) return
+    val original = writableFitting(baseline) ?: return
+    if (!hearingAidSettings.isValid(editableThresholds)) return
     val buffer = ByteBuffer.wrap(baseline.copyOf()).order(ByteOrder.LITTLE_ENDIAN)
     // Apple's writer uses 100 in the prefix; fitted reads may report 96.
     buffer.put(byteArrayOf(2, 2, 0x64, 0))
@@ -187,5 +200,5 @@ fun sendHearingAidSettings(
     buffer.putFloat(100, hearingAidSettings.ownVoiceAmplification)
 
     val data = buffer.array()
-    if (parseHearingAidSettingsResponse(data) != null) sender(ATTHandle.HEARING_AID, data, baseline)
+    if (hearingAidSettingsWritable(data)) sender(ATTHandle.HEARING_AID, data, baseline)
 }

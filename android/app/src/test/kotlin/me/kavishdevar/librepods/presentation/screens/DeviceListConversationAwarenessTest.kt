@@ -57,6 +57,9 @@ class DeviceListConversationAwarenessTest {
             }
         }
         val context = ApplicationProvider.getApplicationContext<Application>()
+        compose.onNodeWithText(context.getString(R.string.find_airpods_icloud)).assertDoesNotExist()
+        compose.onNodeWithContentDescription(context.getString(R.string.find_airpods_action_label, metadata.name))
+            .assertIsDisplayed()
         val waiting = context.getString(R.string.listening_mode_reading)
         compose.onNodeWithText(waiting).performScrollTo().assertIsDisplayed()
         compose.runOnIdle {

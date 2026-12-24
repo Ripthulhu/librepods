@@ -106,6 +106,73 @@ class SensorReportsTest {
         assertTrue(parser.receive(command(28, movement()), 16).motions.isEmpty())
     }
 
+    @Test fun aReassignedAddressRetiresOnlyItsFormerProvider() {
+        val parser = SensorReports()
+        parser.receive(announcement(3, 27, dictionary()), 16)
+        val heart = dictionary("HeartRate", descriptor = SensorDescriptorLayout.HEART_DESCRIPTOR, maximum = 601)
+        parser.receive(announcement(4, 30, heart), 16)
+        assertFalse(parser.receive(announcement(5, 27, dictionary(vendor = 1)), 16).mappingChanged)
+        assertEquals(27, parser.motionService)
+        val changed = parser.receive(announcement(6, 27, dictionary(name = "SPL0")), 16)
+        assertTrue(changed.motionMappingChanged)
+        assertFalse(changed.heartRateMappingChanged)
+        assertNull(parser.motionService)
+        assertEquals(30, parser.heartRateService)
+        for (service in listOf(16, 27)) assertTrue(parser.receive(command(service, movement()), 16).motions.isEmpty())
+
+        val takeover = parser.receive(announcement(7, 30, dictionary()), 16)
+        assertTrue(takeover.motionMappingChanged)
+        assertTrue(takeover.heartRateMappingChanged)
+        assertEquals(30, parser.motionService)
+        assertNull(parser.heartRateService)
+        assertEquals(1, parser.receive(command(30, movement()), 16).motions.size)
+    }
+
+    @Test fun onlyExplicitWithdrawalsRetireAProviderAndDoNotResetOtherAddresses() {
+        val parser = SensorReports()
+        parser.receive(announcement(3, 27, dictionary()), 16)
+        parser.receive(announcement(4, 30, dictionary("HeartRate",
+            descriptor = SensorDescriptorLayout.HEART_DESCRIPTOR, maximum = 601)), 16)
+        fun change(type: Byte, key: Byte, id: Byte) =
+            parser.receive(SensorDataWX.parseFrom(byteArrayOf(8, 1, 16, type, 50, 2, key, id)), 16)
+        assertFalse(change(7, 8, 27).mappingChanged)
+        assertFalse(change(1, 16, 27).mappingChanged)
+        val mixed = SensorDataWX.parseFrom(byteArrayOf(8, 1, 16, 3, 50, 2, 8, 27, 48, 1))
+        assertFalse(parser.receive(mixed, 16).mappingChanged)
+        assertFalse(change(3, 8, 12).mappingChanged)
+        val retired = change(1, 8, 27)
+        assertTrue(retired.motionMappingChanged)
+        assertFalse(retired.heartRateMappingChanged)
+        assertNull(parser.motionService)
+        assertEquals(30, parser.heartRateService)
+        assertFalse(change(1, 8, 27).mappingChanged)
+        assertTrue(change(3, 8, 30).heartRateMappingChanged)
+        assertNull(parser.heartRateService)
+        assertNull(parser.effectiveMotionService(16))
+        parser.receive(announcement(5, 27, dictionary()), 16)
+        assertEquals(27, parser.motionService)
+    }
+
+    @Test fun aLegacyMotionAddressCannotReceiveAnotherWriteAfterReassignment() {
+        val writes = mutableListOf<Int>()
+        val manager = RTBuddyManager({ packet ->
+            val payload = (packet as RTBuddyPacket).rtBuddyPayload as SensorDataWxBuddyPayload
+            writes += payload.data.serviceSettings.serviceValue
+            true
+        }, { true }, { true }, { 9 }, { _, _ -> }, {}, {}, {})
+        manager.use {
+            assertTrue(it.setHeadTrackingEnabled(true))
+            assertEquals(listOf(16), writes)
+            it.feed(RTBuddyPacket.create(SensorDataWxBuddyPayload(announcement(3, 16, dictionary("SPL0")))).rawPacket)
+            it.reconcileHeadTracking()
+            it.setHeadTrackingEnabled(false)
+            assertEquals(listOf(16), writes)
+            it.feed(RTBuddyPacket.create(SensorDataWxBuddyPayload(announcement(4, 27, dictionary()))).rawPacket)
+            assertTrue(it.setHeadTrackingEnabled(true))
+            assertEquals(listOf(16, 27, 27), writes)
+        }
+    }
+
     @Test fun exactDescriptorDictionariesRejectUnknownVendorsNamesLayoutsAndEveryTruncation() {
         val motion = dictionary()
         assertEquals(SensorDescriptorLayout.Kind.MOTION, SensorDescriptorLayout.parse(motion))

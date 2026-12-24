@@ -2,6 +2,20 @@ package me.kavishdevar.librepods.core.devices
 
 import me.kavishdevar.librepods.core.bluetooth.aacp.types.ControlCommandIdentifier
 
+private fun percentage(raw: ByteArray?): Int? {
+    if (raw == null || raw.size !in 1..4 || raw.drop(1).any { it != 0.toByte() }) return null
+    return (raw[0].toInt() and 255).takeIf { it in 0..100 }
+}
+
+// Neither the optimistic overlay nor the previous report after a timeout is a usable answer.
+val AppleState.confirmedGainSwipe: Boolean?
+    get() {
+        val id = ControlCommandIdentifier.HPS_GAIN_SWIPE
+        if (controlSession <= 0 || gainSwipeUnconfirmed) return null
+        if (id in requestedControls || id !in liveControlReports) return null
+        return id.decodeBoolean(controlStates[id])
+    }
+
 internal fun normalizedControl(value: ByteArray): ByteArray =
     value.dropLastWhile { it == 0.toByte() }.toByteArray().takeIf { it.isNotEmpty() } ?: byteArrayOf(0)
 
@@ -9,16 +23,12 @@ internal fun AppleState.withControlReport(id: ControlCommandIdentifier, rawValue
     val value = normalizedControl(rawValue)
     // Adaptive strength can apply silently and later report a rounded value.
     val confirmsRequest = when (id) {
-        ControlCommandIdentifier.HPS_GAIN_SWIPE -> {
+        ControlCommandIdentifier.HPS_GAIN_SWIPE, ControlCommandIdentifier.ALLOW_OFF_OPTION -> {
             if (id.decodeBoolean(rawValue) == null) return this
             true
         }
         ControlCommandIdentifier.AUTO_ANC_STRENGTH -> {
-            if (rawValue.size !in 1..4 || value.size != 1 || (value[0].toInt() and 255) !in 0..100) return this
-            true
-        }
-        ControlCommandIdentifier.ALLOW_OFF_OPTION -> {
-            if (allowOffValue(rawValue) == null) return this
+            if (percentage(rawValue) == null) return this
             true
         }
         // Some firmware applies Conversation Awareness silently; any fresh boolean report wins.

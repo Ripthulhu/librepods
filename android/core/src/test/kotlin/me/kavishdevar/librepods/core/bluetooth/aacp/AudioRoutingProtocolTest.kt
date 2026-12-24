@@ -5,6 +5,7 @@ import me.kavishdevar.librepods.core.bluetooth.aacp.packet.AudioSourcePacket
 import me.kavishdevar.librepods.core.bluetooth.aacp.packet.ConnectedDevicesPacket
 import me.kavishdevar.librepods.core.bluetooth.aacp.packet.parseRoutingRequest
 import me.kavishdevar.librepods.core.bluetooth.aacp.packet.routingRequestPacket
+import me.kavishdevar.librepods.core.devices.SourceIdentity
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -17,7 +18,17 @@ class AudioRoutingProtocolTest {
     @Test fun experimentsAreIndependentAndPreserveTheExistingCapabilityMask() {
         assertArrayEquals(byteArrayOf(0xd7.toByte(), 0, 0, 0, 0, 0, 0, 0), sourceFeatureCapabilitiesPayload(false))
         assertArrayEquals(byteArrayOf(0xd7.toByte(), 2, 0, 0, 0, 0, 0, 0), sourceFeatureCapabilitiesPayload(true))
-        assertArrayEquals(byteArrayOf(2, 0, 1, 0, 0x10), macSourceAnnouncementPayload())
+    }
+
+    @Test fun sourceClassUsesDeviceInfoTypeTwoAndOffSendsNothing() {
+        val fixtures = mapOf(
+            SourceIdentity.IPHONE to "01", SourceIdentity.IPAD to "02", SourceIdentity.IPOD to "03",
+            SourceIdentity.MAC to "10", SourceIdentity.APPLE_WATCH to "20",
+        )
+        for ((identity, code) in fixtures) {
+            assertEquals(identity.name, "04000400240002000100$code", sourceAnnouncement(identity)?.rawPacket?.toHexString())
+        }
+        assertNull(sourceAnnouncement(SourceIdentity.OFF))
         sourceFeatureCapabilitiesPayload(true).fill(0)
         assertEquals(0xd7.toByte(), sourceFeatureCapabilitiesPayload(true)[0])
     }

@@ -44,12 +44,23 @@ works on other supported phones.
   Update both earbuds or just the case, then read the installed versions
   after reconnecting. [Check your model](android/README.md#airpods-firmware-updates)
   before installing. No iPhone or Mac required.
+- **[Find your charging case](android/README.md#find-airpods-nearby).**
+  On AirPods Pro 3 with 9B47, follow separate signals for the earbuds and
+  their case, even with the lid closed. Keep a nearby case discoverable
+  for up to 24 hours without an Apple Account.
 - **[Battery Health](android/README.md#battery-health).** Check charge cycles,
   reported capacity in mAh, temperature history and charging time for the
   components that report them.
 - **[Hearing profile backup](android/README.md#back-up-hearing-settings).**
   Save the original fitting locally, compare all 16 thresholds and
   the other settings, then restore and verify them after reconnecting.
+- **[Ear Tip Fit Test](android/README.md#ear-tip-fit-test).** Compare tip
+  sizes for each ear, track the seal across days and see how the filter
+  response changes. The test clip and local history are included on
+  AirPods Pro 3 with firmware 9B47 and Android 16 or newer.
+- **[AirPods diagnostics](android/README.md#airpods-diagnostics).** Read
+  saved hardware results and compare two in-case speaker checks on Pro 3
+  with 9B47. Each check reports the two sides separately.
 - **[Per-app stem controls](docs/stem-controls.md).** Keep volume swipes in
   your music player and try scrolling with the same stem in a reading app.
   Assign single, double and triple presses separately for each ear.
@@ -60,7 +71,7 @@ works on other supported phones.
 
 ## Feature availability
 
-These tables cover [Android Pixel232](android/release-notes/2.0.0-alpha.1-pixel232.md)
+These tables cover [Android Pixel233](android/release-notes/2.0.0-alpha.1-pixel233.md)
 and the [Linux desktop app](linux/README.md). Check the [model guide](android/README.md#supported-airpods)
 for your AirPods. Firmware and permissions also affect which controls appear.
 
@@ -72,6 +83,7 @@ shown · **—** Unavailable
 | Feature | Android | Linux | What you can do |
 | --- | :---: | :---: | --- |
 | Charge levels and ear detection | ✅ | ✅ | Check battery and wear state. On Android, use Shizuku or root for automatic pause and resume. |
+| [Find nearby](android/README.md#find-airpods-nearby) | ✅ | — | Follow Bluetooth signal strength from a saved pair. Pro 3 on 9B47 can also identify the case and keep it discoverable while nearby. |
 | Listening modes | ✅ | ✅ | Switch between Noise Cancellation, Transparency, Adaptive and Off. Adjust Adaptive strength. |
 | [Conversation Awareness](android/README.md#conversation-awareness) | ✅ | ✅ | Lower music while speaking. Android also offers separate volume levels for the start and rest of a conversation, or a full pause. |
 | Rename AirPods | ✅ | ✅ | Change the name stored on the pair. |
@@ -121,8 +133,8 @@ shown · **—** Unavailable
   over longer listening sessions, and test [long calls and VoIP](android/HQ-COMMUNICATION.md).
 - **Hearing test calibration.** The room check works. Matching the sound
   pressure delivered to each ear remains [an open measurement problem](docs/protocol/hearing.md#what-the-checks-established).
-  Pixel230 has no calibrated hearing test. The separate [Acoustic Seal Test](docs/protocol/hearing.md#acoustic-seal-check)
-  requires a sound file excluded from the public APK.
+  The [Ear Tip Fit Test](docs/protocol/hearing.md#acoustic-seal-check)
+  checks the seal only.
 
 ## Development
 

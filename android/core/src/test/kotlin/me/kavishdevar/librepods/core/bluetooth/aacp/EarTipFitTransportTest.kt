@@ -58,14 +58,22 @@ class EarTipFitTransportTest {
             now++
             true
         }
-        val measured = fit.run(original) {
-            assertTrue("ack" in events)
-            fit.receive(original, full, now - 1)
-            fit.receive(Any(), full, now)
-            assertFalse("result" in events)
-            fit.receive(original, full, now)
+        val measured = async(start = CoroutineStart.UNDISPATCHED) {
+            fit.run(original) {
+                assertTrue("ack" in events)
+                // ACK has arrived, but the playback head is still in the lead-in.
+                fit.receive(original, full, now)
+                assertFalse("result" in events)
+                now++
+            }
         }
-        assertEquals(EarTipFit.decode(full), measured)
+        // The socket read also predates playback if dispatch was delayed.
+        fit.receive(original, full, now - 1)
+        fit.receive(Any(), full, now)
+        assertFalse("result" in events)
+        assertEquals(1, writes.size)
+        fit.receive(original, full, now)
+        assertEquals(EarTipFit.decode(full), measured.await())
         assertStartedAndStopped()
     }
 
@@ -85,10 +93,10 @@ class EarTipFitTransportTest {
         for (frame in listOf(rejected, full.copyOf(187), full.copyOf().apply { set(10, 1) })) {
             now += 10_000_000_000L
             writes.clear()
-            assertNull(fit.run(original) {
-                fit.receive(original, frame, now)
-                fit.receive(original, full, now)
-            })
+            val result = async(start = CoroutineStart.UNDISPATCHED) { fit.run(original) {} }
+            fit.receive(original, frame, now)
+            fit.receive(original, full, now)
+            assertNull(result.await())
             assertStartedAndStopped()
         }
     }
@@ -133,21 +141,21 @@ class EarTipFitTransportTest {
         assertEquals(1, writes.size)
         assertNull(fit.run(original) { fail("Stale socket") })
         onStart = { fit.receive(current, ack, now) }
-        val second = fit.run(current) {
-            fit.receive(original, full, now)
-            assertFalse("result" in events)
-            fit.receive(current, full, now)
-        }
-        assertEquals(EarTipFit.decode(full), second)
+        val second = async(start = CoroutineStart.UNDISPATCHED) { fit.run(current) {} }
+        fit.receive(original, full, now)
+        assertFalse("result" in events)
+        fit.receive(current, full, now)
+        assertEquals(EarTipFit.decode(full), second.await())
         assertTrue(writes.drop(1).all { it.first === current })
     }
 
     @Test fun primaryChangeCancelsEvenAnAlreadyQueuedResult() = runBlocking {
         onStart = { fit.receive(original, ack, now) }
-        assertNull(fit.run(original) {
-            fit.receive(original, full, now)
-            fit.primaryChanged(original)
-        })
+        val result = async(start = CoroutineStart.UNDISPATCHED) { fit.run(original) {} }
+        fit.receive(original, full, now)
+        assertTrue("result" in events)
+        fit.primaryChanged(original)
+        assertNull(result.await())
         assertStartedAndStopped()
     }
 

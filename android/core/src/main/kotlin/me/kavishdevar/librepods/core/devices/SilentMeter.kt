@@ -7,6 +7,7 @@ import me.kavishdevar.librepods.core.bluetooth.aacp.MeterReading
 import me.kavishdevar.librepods.core.bluetooth.aacp.SplNoise
 import me.kavishdevar.librepods.core.bluetooth.att.ATTHandle
 import me.kavishdevar.librepods.core.bluetooth.att.SilentModeResult
+import me.kavishdevar.librepods.core.bluetooth.att.types.hearingAidSettingsCompatibleWithEdits
 
 data class SilentMeterResult(val summary: String, val csv: String? = null)
 
@@ -24,7 +25,8 @@ suspend fun AppleDevice.checkSilentMeter(
         if (!idle() || state.value.hearingBackupPair(macAddress.value) != pair || !sensors.noiseReady(expected))
             return@withHearingBackup blocked
         // Compare in memory. Never log, export or publish the fitting.
-        val before = att.readCharacteristic(ATTHandle.HEARING_AID, ::idle) ?: return@withHearingBackup blocked
+        val before = att.readCharacteristic(ATTHandle.HEARING_AID, ::idle)
+            ?.takeIf(::hearingAidSettingsCompatibleWithEdits) ?: return@withHearingBackup blocked
         val owner = att.sessionToken() ?: return@withHearingBackup blocked
         fun current() = att.ownsSession(owner) && route() && sensors.noiseReady(expected)
         fun permitted() = current() && idleForStemTest()

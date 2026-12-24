@@ -17,9 +17,11 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withTimeout
 import me.kavishdevar.librepods.core.bluetooth.aacp.AACPManager
+import me.kavishdevar.librepods.core.bluetooth.aacp.types.MagicKeyType
 import me.kavishdevar.librepods.core.bluetooth.att.ATTHandle
 import me.kavishdevar.librepods.core.bluetooth.att.ATTManager
 import me.kavishdevar.librepods.core.devices.*
+import me.kavishdevar.librepods.services.CaseSignalFixture
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -39,6 +41,40 @@ import kotlin.coroutines.suspendCoroutine
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [37], application = Application::class, shadows = [HearingModeSocketShadow::class])
 class AacpInitialAttReadTest {
+    @Test fun caseLidRefreshWaitsForReadinessAndIdleThenRequestsBothKeysOncePerSession() = runTest {
+        fixture { device, _, socket ->
+            val packets = Shadow.extract<HearingModeSocketShadow>(socket).output.packets
+            val request = byteArrayOf(4, 0, 4, 0, 0x30, 0, 5, 0)
+            fun requests() = packets.count { it.contentEquals(request) }
+            val info = CaseSignalFixture.info
+            metadata(device).value = info
+            for (session in 1L..2L) {
+                state(device).value = device.state.value.copy(controlSession = session, liveFirmwareMetadata = info,
+                    caseSignal = CaseSignalFixture.match(), magicKeys = emptyMap())
+                val target = requireNotNull(device.state.value.findMyServiceTarget)
+                device.updateSettings { it.copy(caseSearchEnabled = true) }
+                assertFalse(device.refreshCaseLidKeys(target))
+                val scope = CoroutineScope(coroutineContext + Job())
+                try { startup(device.aacp, socket, scope) } finally { scope.cancel() }
+                assertSame(socket, settingsSocket(device.aacp))
+                val baseline = requests()
+                device.updateSettings { it.copy(caseSearchEnabled = false) }
+                assertTrue(device.refreshCaseLidKeys(target))
+                device.updateSettings { it.copy(caseSearchEnabled = true) }
+                device.updateMicrophoneState { it.copy(isActive = true) }
+                assertFalse(device.refreshCaseLidKeys(target))
+                device.updateMicrophoneState { it.copy(isActive = false) }
+                val keys = MagicKeyType.entries.associateWith { ByteArray(16) { 1 } }
+                state(device).value = device.state.value.copy(magicKeys = keys)
+                assertTrue(device.refreshCaseLidKeys(target))
+                assertEquals(baseline, requests())
+                state(device).value = device.state.value.copy(magicKeys = keys - MagicKeyType.IRK)
+                repeat(2) { assertTrue(device.refreshCaseLidKeys(target)) }
+                assertEquals(baseline + 1, requests())
+            }
+        }
+    }
+
     @Test fun settingsSystemQueriesStayOutsideTheMotionPublicationMonitor() = runBlocking<Unit> {
         val context = spy(RuntimeEnvironment.getApplication() as Application)
         val audio = mock(AudioManager::class.java)
@@ -58,11 +94,11 @@ class AacpInitialAttReadTest {
 
     @Test fun identityExperimentsUseOneSnapshotForBothStartupPasses() = runBlocking<Unit> {
         fixture { device, _, socket ->
-            device.updateSettings { it.copy(experimentalHearingCapability = true, experimentalMacSourceAnnouncement = true) }
+            device.updateSettings { it.copy(experimentalHearingCapability = true, sourceIdentity = SourceIdentity.MAC) }
             val output = Shadow.extract<HearingModeSocketShadow>(socket).output
             output.onPacket = { packet ->
                 if (packet[4] == 0x4d.toByte()) device.updateSettings {
-                    it.copy(experimentalHearingCapability = false, experimentalMacSourceAnnouncement = false)
+                    it.copy(experimentalHearingCapability = false, sourceIdentity = SourceIdentity.OFF)
                 }
             }
             val scope = CoroutineScope(coroutineContext + Job())
@@ -215,8 +251,9 @@ class AacpInitialAttReadTest {
                 assertEquals("Model discovery must not restart an already accepted service", 1,
                     output.packets.count { it[0] == 0.toByte() && it[4] == 1.toByte() })
                 assertTrue(script.reads.isEmpty())
-                val required = listOf(1, 0x4d, 0x0f, 1, 9, 0x29, 0x30)
+                val required = listOf(1, 0x4d, 0x0f, 1, 0x24, 9, 0x29, 0x30)
                 assertEquals(required, output.packets.take(required.size).map { it[4].toInt() and 255 })
+                assertEquals("0400040024000200010001", output.packets[4].toHexString())
                 metadata(device).value = device.metadata.value.copy(model = AirPodsModel.AIRPODS_PRO_3)
                 withTimeout(2_000) { while (script.reads.size != 3) delay(5) }
                 assertEquals(listOf(ATTHandle.HEARING_AID, ATTHandle.TRANSPARENCY, ATTHandle.LOUD_SOUND_REDUCTION), script.reads)
@@ -599,9 +636,10 @@ class AacpInitialAttReadTest {
         peerReady: Boolean = true): Unit = suspendCoroutine { continuation ->
         try {
             if (peerReady) manager.processPacket(readyResponse(), socket)
-            val method = AACPManager::class.java.declaredMethods.single { it.name == "initializeConnection" && it.parameterCount == 3 }
+            val method = AACPManager::class.java.declaredMethods.single { it.name == "initializeConnection" && it.parameterCount == 4 }
             method.isAccessible = true
-            if (method.invoke(manager, socket, scope, continuation) !== COROUTINE_SUSPENDED) continuation.resume(Unit)
+            // These ordinary settings sessions have no fresh-link discovery request.
+            if (method.invoke(manager, socket, scope, null, continuation) !== COROUTINE_SUSPENDED) continuation.resume(Unit)
         } catch (error: InvocationTargetException) { continuation.resumeWithException(error.targetException) }
     }
 

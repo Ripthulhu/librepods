@@ -286,28 +286,20 @@ class NativeGameModeController(
                 route.acl, route.server))
         }
         override suspend fun target(owner: GameControlOwner, route: GameNativeReceipt,
-            serial: Long, targetMs: Int, prefill: Boolean): GameTargetWrite = effectMutex.withLock {
+            serial: Long, targetMs: Int, prefill: Boolean): GameTargetWrite {
             fun rejected(reason: String): GameTargetWrite {
                 if (BuildConfig.DEBUG && Log.isLoggable("LibrePodsGameMode", Log.DEBUG))
                     Log.d("LibrePodsGameMode", "target=$targetMs rejected=$reason attempted=false")
                 return GameTargetWrite(false, nowMs(), mayHaveReachedRemote = false)
             }
             if (!request.value.allowsTarget(targetMs) && targetMs != NativeGameModePolicy.RESTORE_TARGET_MS)
-                return@withLock rejected("invalid-target")
-            if (!owns(owner)) return@withLock rejected("owner-changed")
+                return rejected("invalid-target")
+            if (!owns(owner)) return rejected("owner-changed")
             val epoch = cancellationEpoch.get()
-            val preflightStart = nowMs()
-            var proof: GameNativeReceipt? = null
-            var attempts = 0
-            while (proof == null && attempts++ < 4) {
-                client().query() // Request a current native-main observation, not a cached route.
-                delay(20)
-                val sample = decode(client().poll(serial, route.server))
-                if (sample != null && sample.observedMs >= preflightStart) proof = sample
-            }
-            val current = proof ?: return@withLock rejected("no-current-native-proof")
+            // Wait outside effectMutex so microphone clock cancellation can still proceed.
+            val current = client().targetObservation(serial, route.server) ?: return rejected("no-current-native-proof")
             if (targetMs != NativeGameModePolicy.RESTORE_TARGET_MS && !route.sameReceiverRoute(current))
-                return@withLock rejected("media-stream-changed")
+                return rejected("media-stream-changed")
             val checkedAt = nowMs()
             if (!NativeGameTargetGuard.preflight(owner, route, serial, current, targetMs, checkedAt,
                     keepFlushBaseline, targetMs, prefill)) {
@@ -327,22 +319,24 @@ class NativeGameModeController(
                         "clockAvailable=${current.host.clockReady} leaseRemainingMs=${current.leaseDeadlineMs - checkedAt} " +
                         "desired=${request.value.enabled} blocked=${blocked()}")
                 }
-                return@withLock rejected("native-preflight")
+                return rejected("native-preflight")
             }
             val provenAt = current.observedMs
-            val write = writeReceiverTarget(owner, targetMs, current) {
-                // A cross-process route proof cannot make this app-owned socket write atomic.
-                val wanted = request.value
-                NativeGameTargetGuard.finalWrite(owns(owner) && client().ownsServer(route.server), targetMs, nowMs(), provenAt,
-                    epoch, cancellationEpoch.get(), !closed.get() && wanted.enabled &&
-                        (prefill || wanted.allowsTarget(targetMs)) && !blocked() && eligible(),
-                    current.leaseDeadlineMs, targetMs, prefill)
+            val write = effectMutex.withLock {
+                writeReceiverTarget(owner, targetMs, current) {
+                    // A cross-process route proof cannot make this app-owned socket write atomic.
+                    val wanted = request.value
+                    NativeGameTargetGuard.finalWrite(owns(owner) && client().ownsServer(route.server), targetMs, nowMs(), provenAt,
+                        epoch, cancellationEpoch.get(), !closed.get() && wanted.enabled &&
+                            (prefill || wanted.allowsTarget(targetMs)) && !blocked() && eligible(),
+                        current.leaseDeadlineMs, targetMs, prefill)
+                }
             }
             if (!write.sent && BuildConfig.DEBUG && Log.isLoggable("LibrePodsGameMode", Log.DEBUG)) {
                 val reason = if (write.mayHaveReachedRemote) "transport-or-publication" else "final-write-fence"
                 Log.d("LibrePodsGameMode", "target=$targetMs rejected=$reason attempted=${write.mayHaveReachedRemote}")
             }
-            write
+            return write
         }
 
         override suspend fun restoreReplacedReceiver(owner: GameControlOwner,
@@ -401,6 +395,21 @@ class NativeGameModeController(
         override suspend fun restore(hold: GameNativeHold) =
             effectMutex.withLock { decode(client().restore(hold.serial, hold.server)) }
     }
+}
+
+// A POLL both renews this exact hold and queues a native-main observation. Its
+// reply can still contain the prior observation, so wait for the refreshed one.
+internal suspend fun NativeGameTransportClient.targetObservation(serial: Long, server: String?): GameNativeReceipt? {
+    val startedNs = SystemClock.elapsedRealtimeNanos()
+    repeat(5) { attempt ->
+        if (attempt > 0) delay(20)
+        val reply = heartbeat(serial, server)
+        if (!reply.successful) return null
+        val sample = NativeGameSnapshot.parse(reply.values) ?: return null
+        if (sample.observedNs >= startedNs && SystemClock.elapsedRealtimeNanos() - sample.observedNs in 0..100_000_000L)
+            return sample.receipt(reply.server)
+    }
+    return null
 }
 
 private fun NativeGameSnapshot.receipt(server: String?): GameNativeReceipt {

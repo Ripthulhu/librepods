@@ -72,7 +72,7 @@ internal fun HearingBackupPanel(
         StyledList(
             title = stringResource(R.string.hearing_backup_title),
             description = stringResource(R.string.hearing_backup_storage),
-            key = status to trial,
+            key = listOf(status, trial, differences, coverage),
         ) {
             styledListItem(
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },

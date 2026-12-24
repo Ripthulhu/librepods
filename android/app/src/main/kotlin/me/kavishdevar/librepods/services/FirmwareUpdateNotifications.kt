@@ -159,7 +159,7 @@ internal fun FirmwareCheck.Matched.shouldAnnounce(
         val older = record.compareActiveBuild(build)?.let { it < 0 }
             ?: (model == primaryModel && this is FirmwareCheck.Available)
         older && record?.staged != build && !record.awaitsCaseVerification(build) &&
-            !(record?.target == build && record.phase in setOf(FirmwareUpdatePhase.OFFERED,
+            !(record?.target == build && !record.interrupted && record.phase in setOf(FirmwareUpdatePhase.OFFERED,
                 FirmwareUpdatePhase.TRANSFERRING, FirmwareUpdatePhase.PERSONALIZING))
     }
 }

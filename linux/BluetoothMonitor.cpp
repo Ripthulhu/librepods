@@ -19,7 +19,6 @@ BluetoothMonitor::BluetoothMonitor(QObject *parent)
     }
 
     registerDBusService();
-    checkAlreadyConnectedDevices(); // Check for already connected devices on startup
 }
 
 BluetoothMonitor::~BluetoothMonitor()
@@ -63,24 +62,21 @@ QString BluetoothMonitor::getDeviceName(const QString &devicePath)
     return "Unknown";
 }
 
-bool BluetoothMonitor::checkAlreadyConnectedDevices(const QString &target, bool *targetPaired)
+void BluetoothMonitor::checkAlreadyConnectedDevices()
 {
-    if (targetPaired) *targetPaired = false;
     QDBusInterface objectManager("org.bluez", "/", "org.freedesktop.DBus.ObjectManager", m_dbus);
     QDBusMessage reply = objectManager.call("GetManagedObjects");
 
     if (reply.type() == QDBusMessage::ErrorMessage)
     {
         LOG_WARN("Failed to get managed objects: " << reply.errorMessage());
-        return false;
+        return;
     }
 
     QVariant firstArg = reply.arguments().constFirst();
     QDBusArgument arg = firstArg.value<QDBusArgument>();
     ManagedObjectList managedObjects;
     arg >> managedObjects;
-
-    bool deviceFound = false;
 
     for (auto it = managedObjects.constBegin(); it != managedObjects.constEnd(); ++it)
     {
@@ -103,9 +99,6 @@ bool BluetoothMonitor::checkAlreadyConnectedDevices(const QString &target, bool 
 
             if (isAirPods)
             {
-                if (targetPaired && !target.isEmpty() && deviceProps.value("Paired").toBool() &&
-                    target.compare(deviceProps.value("Address").toString(), Qt::CaseInsensitive) == 0)
-                    *targetPaired = true;
                 bool connected = deviceProps["Connected"].toBool();
                 if (connected)
                 {
@@ -113,12 +106,10 @@ bool BluetoothMonitor::checkAlreadyConnectedDevices(const QString &target, bool 
                     QString deviceName = deviceProps["Name"].toString();
                     emit deviceConnected(macAddress, deviceName);
                     LOG_DEBUG("Found already connected AirPods: " << macAddress << " Name: " << deviceName);
-                    deviceFound = true;
                 }
             }
         }
     }
-    return deviceFound;
 }
 
 void BluetoothMonitor::onPropertiesChanged(const QString &interface, const QVariantMap &changedProps, const QStringList &invalidatedProps)

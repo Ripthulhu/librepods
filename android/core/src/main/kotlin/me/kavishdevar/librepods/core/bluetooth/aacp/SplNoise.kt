@@ -31,6 +31,7 @@ data class SplNoise(
     val elevatedHz: List<Int> = emptyList(),
     val possibleHz: List<Int> = emptyList(),
     val playbackCheckSpent: Boolean = false,
+    val bandCheckSpent: Boolean = false,
 ) {
     internal fun sameProvider(other: SplNoise) = service != null && primaryRole != null &&
         service == other.service && primaryGeneration == other.primaryGeneration &&

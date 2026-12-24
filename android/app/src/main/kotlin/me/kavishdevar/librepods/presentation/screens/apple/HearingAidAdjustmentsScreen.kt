@@ -45,6 +45,7 @@ import me.kavishdevar.librepods.core.bluetooth.att.types.parseHearingAidSettings
 import me.kavishdevar.librepods.core.bluetooth.att.types.sendHearingAidSettings
 import me.kavishdevar.librepods.core.bluetooth.att.types.hearingAidSettingsWritable
 import me.kavishdevar.librepods.core.devices.ConnectionState
+import me.kavishdevar.librepods.core.devices.confirmedGainSwipe
 import me.kavishdevar.librepods.core.devices.SettingsReadStatus
 import me.kavishdevar.librepods.presentation.components.primitives.StyledScaffold
 import me.kavishdevar.librepods.presentation.components.primitives.StyledSlider
@@ -86,7 +87,8 @@ fun HearingAidAdjustmentsScreen(
                 HearingAidAdjustmentControls(live.displayed, state.controlSession, live.revision,
                     enabled = connection == ConnectionState.CONNECTED && state.hearingEditorIdle() &&
                         state.hearingModes.enrolled == true && state.hearingModes.clinicalReportsKnown,
-                    gainSwipe = state.controlStates[ControlCommandIdentifier.HPS_GAIN_SWIPE]?.getOrNull(0) == 0x01.toByte(),
+                    gainSwipe = state.confirmedGainSwipe.takeIf { connection == ConnectionState.CONNECTED },
+                    gainSwipeUnconfirmed = state.gainSwipeUnconfirmed,
                     onGainSwipe = { viewModel.setControlCommand(ControlCommandIdentifier.HPS_GAIN_SWIPE, it) },
                     onEdit = { editor.edit(live.revision, it) }, onFinished = { editor.flush() },
                     onCanceled = { editor.cancel(live.revision) }, readStatus = state.hearingAidReadStatus,
@@ -99,9 +101,10 @@ fun HearingAidAdjustmentsScreen(
 
 @Composable
 internal fun HearingAidAdjustmentControls(data: ByteArray, session: Long, revision: Long = 0,
-    enabled: Boolean, gainSwipe: Boolean, onGainSwipe: (Boolean) -> Unit,
+    enabled: Boolean, gainSwipe: Boolean?, onGainSwipe: (Boolean) -> Unit,
     onEdit: ((ByteArray) -> ByteArray?) -> Unit, onFinished: () -> Unit = {}, onCanceled: () -> Unit = {},
-    readStatus: SettingsReadStatus = SettingsReadStatus.WAITING, connected: Boolean = true) {
+    readStatus: SettingsReadStatus = SettingsReadStatus.WAITING, connected: Boolean = true,
+    gainSwipeUnconfirmed: Boolean = false) {
     val original = remember(data.toList()) { parseHearingAidSettingsResponse(data) }
     val writable = enabled && hearingAidSettingsWritable(data)
     fun edit(transform: (HearingAidSettings) -> HearingAidSettings) {
@@ -126,9 +129,14 @@ internal fun HearingAidAdjustmentControls(data: ByteArray, session: Long, revisi
             startImageVector = LocalIcons.current.SpeakerMin, endImageVector = LocalIcons.current.SpeakerMax,
             onValueChange = { value -> edit { it.withAmplification(amplification = value) } },
             onValueChangeFinished = onFinished, onValueChangeCanceled = onCanceled)
-        StyledToggle(enabled = writable, label = stringResource(R.string.swipe_to_control_amplification),
-            checked = gainSwipe, onCheckedChange = onGainSwipe,
-            description = stringResource(R.string.swipe_amplification_description))
+        if (gainSwipe == null || gainSwipeUnconfirmed) {
+            Text(stringResource(if (gainSwipeUnconfirmed) R.string.hearing_swipe_unconfirmed
+                else R.string.hearing_swipe_unavailable), style = MaterialTheme.typography.bodyMedium)
+        } else {
+            StyledToggle(enabled = writable, label = stringResource(R.string.swipe_to_control_amplification),
+                checked = gainSwipe, onCheckedChange = onGainSwipe,
+                description = stringResource(R.string.swipe_amplification_description))
+        }
         StyledSlider(enabled = writable, label = stringResource(R.string.balance), valueRange = -1f..1f,
             value = original.balance.coerceIn(-1f, 1f), independent = true, snapPoints = listOf(-1f, 0f, 1f),
             startLabel = stringResource(R.string.left), endLabel = stringResource(R.string.right),

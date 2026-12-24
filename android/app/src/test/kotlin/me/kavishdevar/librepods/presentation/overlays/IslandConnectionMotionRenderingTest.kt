@@ -70,6 +70,7 @@ class IslandConnectionMotionRenderingTest {
         compactWidth = 300f, compactHeight = 132f))
     private val fontScale = mutableStateOf(1f)
     private val batteryNow = mutableStateOf(1_000L)
+    private val batteryConnected = mutableStateOf(false)
     private val batteries = mutableStateOf(setOf(
         Battery(BatteryComponent.LEFT, 80, BatteryStatus.CHARGING, 1_000L),
         Battery(BatteryComponent.RIGHT, 75, BatteryStatus.CHARGING, 1_000L),
@@ -228,6 +229,29 @@ class IslandConnectionMotionRenderingTest {
         batteryFreshnessKeepsGeometry(1f)
     }
 
+    @Test fun threeQuietMinutesKeepOnlyConnectedReportsAndTheArtworkStaysBright() {
+        batteryNow.value = 181_000L
+        nearby.value = false
+        batteryConnected.value = true
+        batteries.value = batteries.value.map {
+            if (it.component == BatteryComponent.CASE) it else it.copy(rawAacpStatus = 1)
+        }.toSet()
+        render()
+        val artwork = compose.onNodeWithTag("island-artwork").captureToImage().asAndroidBitmap()
+        compose.onNodeWithContentDescription("Left, 80%, Current").assertExists()
+        compose.onNodeWithContentDescription("Right, 75%, Current").assertExists()
+        compose.onNodeWithContentDescription("Case, No current battery reading").assertExists()
+        compose.onNodeWithText("90%", useUnmergedTree = true).assertDoesNotExist()
+        capture("connected-three-minutes")
+        mutate { batteryConnected.value = false }
+        advance(320)
+        compose.onNodeWithText("No current battery reading").assertIsDisplayed()
+        compose.onNodeWithText("80%", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithText("75%", useUnmergedTree = true).assertDoesNotExist()
+        assertTrue(artwork.sameAs(compose.onNodeWithTag("island-artwork").captureToImage().asAndroidBitmap()))
+        capture("expired-three-minutes")
+    }
+
     @Test fun largerTextKeepsTheSameLayoutAcrossLiveMixedCachedAndMissingReadings() {
         batteryFreshnessKeepsGeometry(1.3f)
     }
@@ -300,9 +324,9 @@ class IslandConnectionMotionRenderingTest {
                 for ((tag, expected) in baseline) assertSameBounds(expected, actual.getValue(tag), "$scale/$style/$label: $tag")
                 val caption = taggedBounds("island-status")
                 val name = compose.onNodeWithText(title).assertIsDisplayed().fetchSemanticsNode().boundsInRoot
-                val cells = listOf("left", "right", "case").map { taggedBounds("island-battery-$it") }
+                val row = taggedBounds("island-batteries")
                 assertTrue("Freshness must not move the status into the name", caption.bottom <= name.top + 0.5f)
-                assertTrue("The header must remain separate from the batteries", name.bottom <= cells.minOf { it.top } + 0.5f)
+                assertTrue("The header must remain separate from the batteries", name.bottom <= row.top + 0.5f)
                 if (label == "live") {
                     compose.onNodeWithTag("island-connect").assertIsDisplayed()
                     val action = taggedBounds("island-connect")
@@ -310,15 +334,24 @@ class IslandConnectionMotionRenderingTest {
                 }
                 if (style == IslandBatteryStyle.CIRCLE_TEXT) capture("freshness-${scale}x-$label")
                 if (label == "case-grace") compose.onNodeWithContentDescription("Case, 90%, Current").assertExists()
-                if (label == "mixed") compose.onNodeWithContentDescription("Case, 90%, Cached, Last seen 9m ago").assertExists()
-                if (label == "missing-case") compose.onNodeWithContentDescription("Case, —, Unavailable").assertExists()
+                if (label == "mixed") {
+                    compose.onNodeWithContentDescription("Case, No current battery reading").assertExists()
+                    compose.onNodeWithContentDescription("Right, 75%, Current, Charging").assertExists()
+                    compose.onNodeWithText("90%", useUnmergedTree = true).assertDoesNotExist()
+                }
+                if (label == "missing-case") compose.onNodeWithContentDescription("Case, Battery level unavailable").assertExists()
+                if (label == "shared-age" || label == "different-ages") {
+                    compose.onNodeWithText("No current battery reading").assertIsDisplayed()
+                    compose.onAllNodesWithContentDescription("%", substring = true).assertCountEquals(0)
+                }
+                if (label == "missing") compose.onNodeWithText("Battery level unavailable").assertIsDisplayed()
             }
         }
     }
 
     private fun stableBatteryBounds(): Map<String, Rect> =
-        (listOf("island-shell", "island-header", "island-status", "island-artwork", "island-action-slot") +
-            listOf("left", "right", "case").map { "island-battery-$it" }).associateWith { taggedBounds(it) } +
+        listOf("island-shell", "island-header", "island-status", "island-artwork", "island-action-slot",
+            "island-batteries").associateWith { taggedBounds(it) } +
             ("title" to bounds(title))
 
     private fun render(maximumHeight: Int = Int.MAX_VALUE, hostHeight: Dp = 310.dp, cameraTop: Int = 150) {
@@ -333,6 +366,7 @@ class IslandConnectionMotionRenderingTest {
                             noiseControlModeValue = 3, onNoiseControlModeChanged = {}, onAdaptiveStrengthChanged = {},
                             model = AirPodsModel.AIRPODS_PRO_3,
                             batteries = batteries.value, batteryNow = batteryNow.value, paired = true, nearby = nearby.value,
+                            batteryConnected = batteryConnected.value,
                             cameraPaddingPx = cameraTop, cameraCapsuleWidthPx = 132f, maximumHeightPx = maximumHeight,
                             onConnect = { clicks++ }, connectState = state.value)
                     }

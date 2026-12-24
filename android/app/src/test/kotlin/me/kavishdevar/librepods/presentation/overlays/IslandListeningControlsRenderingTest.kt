@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.captureToImage
@@ -107,6 +108,19 @@ class IslandListeningControlsRenderingTest {
         }
         assertTrue("Reports and rendering must not emit mode commands", modeWrites.isEmpty())
         assertTrue("Reports and rendering must not emit strength commands", strengthWrites.isEmpty())
+    }
+
+    @Test fun fullChargeFitsWithLargeTextAtMinimumIslandWidth() {
+        render(leftLevel = 100)
+        for (scale in listOf(1.3f, 2f)) {
+            compose.runOnIdle { profile.value = Profile("full-charge", DesignSystem.Apple, 280, true, scale) }
+            settle()
+            capture("full-charge-$scale")
+            val layouts = mutableListOf<TextLayoutResult>()
+            compose.onNodeWithText("100%", useUnmergedTree = true)
+                .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+            assertTrue("The full percentage must fit with the ring at $scale", !layouts.single().hasVisualOverflow)
+        }
     }
 
     @Test fun nearbyControlsStayDisabledAndUnsupportedPairedModelsReserveNoControlSpace() {
@@ -213,7 +227,7 @@ class IslandListeningControlsRenderingTest {
         assertTrue(stateChanges.isEmpty())
     }
 
-    private fun render() {
+    private fun render(leftLevel: Int = 82) {
         compose.setContent {
             val current = profile.value
             CompositionLocalProvider(LocalDensity provides Density(3f, current.fontScale)) {
@@ -228,7 +242,7 @@ class IslandListeningControlsRenderingTest {
                                 showListeningModeControl = showControls.value),
                             islandState = IslandState.EXPANDED, model = model.value, paired = true, nearby = nearby.value,
                             cameraPaddingPx = 126, cameraCapsuleWidthPx = 132f,
-                            batteries = setOf(Battery(BatteryComponent.LEFT, 82, BatteryStatus.NOT_CHARGING, 1_000L),
+                            batteries = setOf(Battery(BatteryComponent.LEFT, leftLevel, BatteryStatus.NOT_CHARGING, 1_000L),
                                 Battery(BatteryComponent.RIGHT, 80, BatteryStatus.NOT_CHARGING, 1_000L),
                                 Battery(BatteryComponent.CASE, 75, BatteryStatus.CHARGING, 1_000L)),
                             batteryNow = 1_000L, onConnect = {},

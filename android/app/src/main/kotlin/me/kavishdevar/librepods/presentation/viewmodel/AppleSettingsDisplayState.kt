@@ -15,6 +15,7 @@ internal fun sameAppleSettingsDisplay(previous: AppleUiState, current: AppleUiSt
     val before = previous.state
     val after = current.state
     return before.battery.hasSameDisplayValues(after.battery) &&
+        before.controlSession == after.controlSession &&
         before.controlStates.sameControlDisplayValues(after.controlStates) &&
         before.requestedControls.sameControlDisplayValues(after.requestedControls) &&
         before.liveControlReports == after.liveControlReports &&

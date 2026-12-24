@@ -14,6 +14,40 @@ require a Pixel.
 your AirPods settings. You can [check your model and update options](#airpods-firmware-updates)
 before downloading a package. To update the LibrePods app itself, use the APK above.
 
+## Find AirPods nearby
+
+Tap **Find** beside a saved pair. Walk
+slowly and watch for more filled bars. The earbuds and case have separate
+signals. For Pro 3 on 9B47, LibrePods automatically learns which case goes
+with your earbuds while they’re connected and idle. **Your charging case**
+can then show its own signal even when the buds disconnect. Open the lid to
+wake a quiet case.
+
+Find briefly connects to a recognized, broadcasting case to keep it
+visible while you search. Turn on **Keep case discoverable** to continue
+for up to 24 hours with Find closed. The timer starts on the first
+matching signal. After it ends, the next opening starts another day if
+the phone saw the paired earbuds report the lid closed and then open.
+If Find asks you to reconnect both earbuds, it needs their Bluetooth
+information to recognize those openings. Your phone needs to stay nearby with
+Bluetooth and the LibrePods service running. This can use more case battery.
+Turn the switch off to stop background renewals.
+
+**Nearby Pro 3 case** means only the model matches. LibrePods hides this
+reading if several cases are advertising setup. **Charging case** can also
+use a battery broadcast matched to your saved pair. Nearby search works
+without an Apple Account. Each reading expires after 15 seconds.
+
+**Looking farther away?** Once you’ve [set up Find My with Apple](https://support.apple.com/en-us/102648),
+tap **Find** next to your AirPods, then **Open Find Devices**. You can also
+open [Find Devices](https://www.icloud.com/find) directly in a browser if
+the pair isn’t saved in LibrePods. Sign in and select the pair. LibrePods
+sends no device identifiers with the link.
+
+Apple [limits some web features](https://support.apple.com/guide/airpods/find-your-airpods-dev8e8b93d71/web),
+including playing a sound on the charging case. [Browser support varies
+on Android](https://support.apple.com/en-us/118308).
+
 ## Installation
 
 1. On Android 13 or later, download and open **LibrePods.apk**. If Android
@@ -111,7 +145,7 @@ opens with the Apple theme. You can switch to Material in **Settings**.
 | To change | Where to look |
 | --- | --- |
 | Listening modes | Open the AirPods tile. Choose its toggles in **Settings → Quick Settings**. If Off is missing, check **Off Listening Mode** in the AirPods settings. |
-| Battery display | The battery page marks saved readings **Last seen**. The notification and widget show live readings only. A reported 0% means empty. |
+| Battery display | The Dynamic Island keeps each connected earbud’s charge visible between updates. A dash means that part has no current reading. The battery page marks saved readings **Last seen**. The notification and widget show live readings only. A reported 0% means empty. |
 | Ear detection | Wear status works without a helper. Enable [Shizuku or root](#bluetooth-access-with-root-or-shizuku) to pause and resume the same player after reinsertion. Changing the audio route or disabling ear detection cancels the pending resume. |
 | Stem actions | Under **Stem controls**, choose a side and a press pattern. Grant Accessibility access to override actions per app with **App rules**. |
 | [Swipe scrolling](../docs/stem-controls.md#swipe-scrolling) | On Pro 3, set **Swipe action → Scroll screen** for a reading app and keep **Volume** as the default. Requires Accessibility access and an unlocked screen. |
@@ -258,17 +292,73 @@ the case identifiers, nonce hash and firmware measurements to Apple.
 See the [case update protocol](../docs/protocol/case.md#firmware-families)
 for the model checks and remaining hardware tests.
 
-AirPods Pro 2 and AirPods 4 with ANC also offer
-**About → Firmware update → Read saved diagnostics**. This requests
-[stored results](../docs/protocol/hearing.md#saved-diagnostics) and leaves
-hearing settings unchanged.
-
 ## Hearing settings
 
 Availability of Custom Transparency, Loud Sound Reduction, Hearing Aid,
 Media Assist and [Headphone Accommodations](PROTOCOL.md#headphone-accommodations)
 depends on the model and [Bluetooth access](PROTOCOL.md#android-att-access)
 for the current connection. Some settings may be read-only.
+
+### Ear Tip Fit Test
+
+On Android 16 or newer, open your **AirPods Pro 3 → Hearing Health →
+Ear Tip Fit Test**. The test supports firmware 9B47. The clip is included
+in standard builds. No debug setting or hearing profile is needed.
+
+1. Wear both AirPods, select them as the phone’s media output, and pause
+   music, calls, microphone use, head tracking and heart rate.
+2. Choose the tip size for each ear to compare sizes later. Leave a
+   size **Unset** if you’re unsure. Labels apply to the next test only
+   and start from the last saved selection.
+3. In a quiet place, tap **Play test sound**. You can tap **Stop test**
+   at any time. The music lasts up to six seconds. LibrePods temporarily
+   sets media volume to half and restores it afterward on the same route.
+   A manual volume change stops the test and keeps your new level.
+4. Check each ear. If one says **Adjust fit**, reposition that AirPod or
+   try another tip size, then tap **Test again**. **Compare with previous fit**
+   shows the last two successful scores during the same session.
+
+Open **Fit history** and choose **Left** or **Right**. Select a size to see
+its median score, how often it sealed well, and changes since the first
+good seal with that size. Tap a bar to see its relative change. **Both**
+compares the two sides against an earlier good seal with the same sizes,
+so equal changes on both sides cancel out. The app flags a repeated loose seal on one side
+and falling scores over three test days. Try reseating before changing tips.
+Repeated filters stay in the log but count only once per ear in comparisons.
+
+The app saves up to 64 completed, confident tests per pair on this phone.
+**Clear fit history** deletes these results and size labels. It leaves the
+hearing profile and backup alone. Listening to music never starts a test.
+
+The [seal score](../docs/protocol/hearing.md#acoustic-seal-check) measures
+fit at low frequencies. A good seal is possible even with muffled audio.
+After two consistent good fits with the same tip sizes, LibrePods can
+suggest **Check the left speaker mesh** or **Check the right speaker mesh**
+if one side changes across several higher frequencies. Reseat the tip
+and test again. **Fit history → Both** marks the unusual reading and
+any later return near baseline.
+
+This experimental comparison cannot identify the cause of the change or
+tell you how loud either ear sounds. Mesh hints are recalculated from the
+last 64 tests, so an older comparison may disappear along with its reference.
+
+### AirPods diagnostics
+
+Open **Hearing Health → AirPods diagnostics**. On Pro 2, AirPods 4 with ANC
+and Pro 3 with 9B47, **Read saved diagnostics** shows the
+[last hardware checks](../docs/protocol/hearing.md#saved-diagnostics)
+without playing sound or changing hearing settings.
+
+On Pro 3 with 9B47, **In-case speaker check** requests a new measurement.
+Take both AirPods out of your ears and pause audio, calls, microphone use,
+head tracking and heart rate. Start the check with the buds on the table.
+After confirmation, put both in the case, close the lid and leave it still
+for 60 seconds. Take them out, reconnect and choose **Read new results**.
+
+Each ear has a separate flag and score. A score of 0 is a valid reading.
+It doesn’t establish that the mesh is clear. You can compare two
+[in-case checks](../docs/protocol/hearing.md#compare-in-case-speaker-checks)
+on this phone. Clearing a comparison cannot stop a queued check.
 
 ### Back up hearing settings
 
@@ -358,6 +448,48 @@ LibrePods records no sound during this check. Turning off **Keep diagnostic
 records** clears the in-memory history. Review exported JSON before sharing
 it because raw records can include device identifiers.
 
+### Check the Find My service
+
+With AirPods Pro 1 or Pro 3 connected and audio idle, choose **Find →
+How to set up Find My → Check Find My service**. The same check is in
+**Debug → Audio diagnostics**. If recording is enabled there, select
+**Find My** first. The [read-only check](../docs/protocol/find-my.md#check-the-earbud-service)
+compares the earbuds’ Bluetooth entries with the expected list. It works
+with recording off. The case and Apple Account remain unverified.
+
+### Compare an existing Find My registration
+
+Connect AirPods Pro 3 and open **Debug → Audio diagnostics**. Select
+**Find My** if recording is on. **Find AirPods on iCloud.com** opens
+Apple’s Find Devices in your browser. LibrePods has no access to the
+account or devices you see there.
+
+**Compare saved report** [checks both buds and the case](../docs/protocol/find-my.md#compare-an-existing-registration)
+against a LibrePods registration report. A match confirms that the
+records agree with the reported serials. It cannot prove ownership or
+physical case presence. The [optional Rust reader](tools/findmy-registration/README.md)
+runs inside LibrePods. No Apple Developer account is needed. The Pixel
+still lacks the trusted sign-in needed to retrieve Find My registrations
+directly. Signing in on iCloud.com works separately.
+
+### Read Find My history
+
+Turn on **Keep diagnostic records** in **Playback**, then open
+**View reports and export → Find My**. If the AirPods send a matching
+[9B47 report](../docs/protocol/telemetry.md#find-my-diagnostic-rows),
+you can see the recorded pairing flags and the case's daily counts of
+successful and failed pairing attempts, searches, ranging sessions and
+sounds. The case can retain an earlier unpair reason even after successful
+pairing. The reporting earbud can include older readings
+from the other earbud and the case. An update flag means a message arrived,
+even if the value stayed the same. An unconfirmed source match can mean
+the lookup failed. None of these fields identify the account.
+
+The screen also checks whether Android reports
+ultra-wideband hardware. This cannot tell you whether the phone can range
+with the case. Opening this screen does not enroll the pair, play sounds
+or start location tracking.
+
 ### Monitor ambient noise
 
 The **Noise** tab starts by listening for [ambient noise reports](PROTOCOL.md#spl0-ambient-noise).
@@ -401,9 +533,9 @@ The signed APK comes with `SHA256SUMS`, `aac-eld-source.tar.gz` and
 `aac-eld-source.json`. Both build types compile the pinned encoder from
 source. See [encoder licensing and notices](tools/native-owned-fdk-tests/README.md#build-and-license-boundary).
 
-The public APK excludes the private hearing bench and the Acoustic Seal Test
-sound. The seal test appears only on Android 16 or later in builds supplied
-with the matching sound file.
+Standard builds include the [Ear Tip Fit Test](#ear-tip-fit-test) and its
+verified sound file. The experimental hearing sensors and playback bench
+remain separate.
 
 ### Focused checks
 

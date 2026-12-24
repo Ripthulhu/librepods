@@ -168,17 +168,6 @@ public:
 
     EarDetection *getEarDetection() const { return m_earDetection; }
 
-    // Keep a confirmed reconnect target separate from the live route. Merely
-    // attempting to open a socket must never replace a known pair.
-    void confirmPair(QSettings &settings)
-    {
-        if (m_bluetoothAddress.isEmpty()) return;
-        m_lastConfirmedAddress = m_bluetoothAddress;
-        settings.setValue("DeviceInfo/lastConfirmedAddress", m_lastConfirmedAddress);
-    }
-
-    QString reconnectTarget() const { return m_lastConfirmedAddress; }
-
     void reset()
     {
         setDeviceName("");
@@ -209,7 +198,6 @@ public:
         setModel(static_cast<AirPodsModel>(settings.value("DeviceInfo/model", (int)(AirPodsModel::Unknown)).toInt()));
         setMagicAccIRK(settings.value("DeviceInfo/magicAccIRK", QByteArray()).toByteArray());
         setMagicAccEncKey(settings.value("DeviceInfo/magicAccEncKey", QByteArray()).toByteArray());
-        m_lastConfirmedAddress = settings.value("DeviceInfo/lastConfirmedAddress").toString();
     }
 
     void updateBatteryStatus()
@@ -243,7 +231,6 @@ private:
     NoiseControlMode m_noiseControlMode = NoiseControlMode::Transparency;
     bool m_conversationalAwareness = false;
     std::optional<bool> m_hearingAidEnabled;
-    QString m_lastConfirmedAddress;
     int m_adaptiveNoiseLevel = 50;
     QString m_deviceName;
     Battery *m_battery;

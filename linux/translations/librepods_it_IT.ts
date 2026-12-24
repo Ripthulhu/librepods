@@ -60,10 +60,6 @@
         <translation>Mai</translation>
     </message>
     <message>
-        <source>Cross-Device Connectivity with Android</source>
-        <translation>Connettività multi-dispositivo con Android</translation>
-    </message>
-    <message>
         <source>Auto-Start on Login</source>
         <translation>Avvio automatico all'accesso</translation>
     </message>
@@ -88,10 +84,6 @@
     <message>
         <source>Rename</source>
         <translation>Rinomina</translation>
-    </message>
-    <message>
-        <source>Change Phone MAC</source>
-        <translation>Cambia MAC Telefono</translation>
     </message>
     <message>
         <source>Show Magic Cloud Keys QR</source>

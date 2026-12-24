@@ -91,6 +91,20 @@ class HearingBackupTest {
         }
     }
 
+    @Test fun caseChecksRequireBothBudsOutAndNeverGiveFittingAccessInCase() {
+        for (left in ComponentStatus.entries) for (right in ComponentStatus.entries) {
+            val live = state().copy(liveWearReport = true, componentState = worn(left, right))
+            val allowed = setOf(ComponentStatus.IN_CASE, ComponentStatus.OUT_OF_EAR)
+            assertEquals(left in allowed && right in allowed, live.backupReady(false, caseCheck = true))
+            assertFalse(live.backupReady(true, caseCheck = true))
+            assertFalse(live.copy(liveWearReport = false).backupReady(false, caseCheck = true))
+            if (ComponentStatus.IN_CASE in listOf(left, right)) {
+                assertFalse(live.backupReady(false))
+                assertFalse(live.backupReady(true))
+            }
+        }
+    }
+
     @Test fun oldWearAndIncompleteRestoreCannotAuthorizeAnotherWrite() {
         val original = state()
         val partial = original.copy(hearingRestoreUnconfirmed = true)
@@ -103,14 +117,22 @@ class HearingBackupTest {
 
     @Test fun swipeTimeoutCannotPromoteOldReportToCurrentSetting() {
         val original = state()
+        assertEquals(true, original.confirmedGainSwipe)
+        assertNull(original.copy(controlSession = 0).confirmedGainSwipe)
+        assertNull(original.copy(liveControlReports = emptySet()).confirmedGainSwipe)
+        assertNull(original.copy(controlStates = mapOf(HPS_GAIN_SWIPE to byteArrayOf(1, 2))).confirmedGainSwipe)
         val previous = original.controlStates[HPS_GAIN_SWIPE]
         val pending = original.withControlRequest(HPS_GAIN_SWIPE, byteArrayOf(2), previous)
+        assertNull(pending.confirmedGainSwipe)
+        assertNull(pending.copy(controlStates = pending.controlStates + pending.requestedControls).confirmedGainSwipe)
         val expired = pending.copy(requestedControls = emptyMap())
+        assertNull(expired.confirmedGainSwipe)
         assertTrue(expired.gainSwipeUnconfirmed)
         assertFalse(expired.backupReady(true))
         assertNull(HearingBackup.capture(pair, expired, fitting(), transparency()))
         assertTrue(expired.withControlReport(HPS_GAIN_SWIPE, byteArrayOf(4)).gainSwipeUnconfirmed)
         val confirmed = expired.withControlReport(HPS_GAIN_SWIPE, byteArrayOf(2, 0, 0, 0))
+        assertEquals(false, confirmed.confirmedGainSwipe)
         assertTrue(confirmed.backupReady(true))
         assertEquals(setOf(GAIN_SWIPE), capture(original).changesFrom(capture(confirmed)))
         assertFalse(confirmed.withControlRequest(HPS_GAIN_SWIPE, byteArrayOf(2), previous).gainSwipeUnconfirmed)
@@ -179,6 +201,38 @@ class HearingBackupTest {
         }
     }
 
+    @Test fun signedFittingsRoundTripAcrossReconnectWithoutAffectingOtherFieldsOrAuthorizingRestore() = runBlocking {
+        val signed = fitting().also {
+            ByteBuffer.wrap(it).order(ByteOrder.LITTLE_ENDIAN)
+                .putFloat(4, -10f).putFloat(32, -5f).putFloat(52, -.5f).putFloat(80, 90f)
+        }
+        val disk = capture(profile = signed).encode()
+        val saved = requireNotNull(HearingBackup.decode(pair, disk))
+        assertFalse(saved.fittingWritable)
+        assertArrayEquals(signed, saved.fitting)
+        assertArrayEquals(disk, saved.encode())
+        val reconnected = state().copy(controlSession = 10, leftIsPrimary = false,
+            hearingAidData = signed.copyOf().apply { this[2] = 0x64 }, transparencyData = transparency())
+        assertTrue(saved.stillMatches(reconnected))
+        val zeroed = signed.copyOf().also {
+            ByteBuffer.wrap(it).order(ByteOrder.LITTLE_ENDIAN).putFloat(4, 0f).putFloat(32, 0f).putFloat(52, 0f)
+        }
+        val normal = capture(profile = zeroed)
+        assertTrue(normal.fittingWritable)
+        assertEquals(setOf(FITTING), saved.changesFrom(normal))
+        assertFalse(saved.stillMatches(reconnected.copy(hearingAidData = zeroed)))
+        assertNull(saved.temporaryAudiogram())
+        assertNull(saved.trialTarget(saved, true))
+        val otherControl = capture(state(gain = 2), signed)
+        assertEquals(setOf(GAIN_SWIPE), saved.changesFrom(otherControl))
+        for ((target, live) in listOf(saved to normal, normal to saved, saved to otherControl, normal to otherControl)) {
+            assertFalse(target.restorableFrom(live))
+            assertEquals(RECHECK, HearingRestore(target, live).run({ live }) { _, _ ->
+                throw AssertionError("Read-only profile authorized a restore step")
+            })
+        }
+    }
+
     @Test fun malformedOrUnfittedRecordsAreNeverRestoreCandidates() {
         val wire = capture().encode()
         assertNull(HearingBackup.decode(pair, wire.copyOf(wire.size - 1)))
@@ -194,6 +248,11 @@ class HearingBackupTest {
         assertNull(HearingBackup.capture(pair, state(support = ByteArray(5)), fitting(), transparency()))
         val corrupt = wire.copyOf().also { it.fill(0, 33 + 44, 33 + 48) }
         assertNull(HearingBackup.decode(pair, corrupt))
+        for (value in listOf(Math.nextDown(-10f), Math.nextUp(90f), Float.NaN)) {
+            val invalid = wire.copyOf()
+            ByteBuffer.wrap(invalid).order(ByteOrder.LITTLE_ENDIAN).putFloat(33 + 52, value)
+            assertNull(HearingBackup.decode(pair, invalid))
+        }
     }
 
     private fun replay(saved: HearingBackup, vararg reads: HearingBackup?): List<HearingRestore.Step> {

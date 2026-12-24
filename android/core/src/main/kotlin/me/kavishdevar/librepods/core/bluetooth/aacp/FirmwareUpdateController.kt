@@ -84,16 +84,18 @@ class FirmwareUpdateController(
         caseOnly: Boolean = false, completedModels: Set<String> = emptySet(), explicitCaseRetry: Boolean = false): Boolean {
         if (!scope.isActive) return false
         val family = connectedFamily() ?: return false
-        val previous = current
-        if (previous?.canStartInstall(socket, asset, family) == false) return false
+        if (current?.canStartInstall(socket, asset, family) == false) return false
         expireIfDue()
-        val waiting = resume
-        if (asset == null && waiting?.canAttach(socket, resumeDevice) == false) return false
-        val run = previous ?: Run(socket, family)
+        val waiting = resume.takeIf { asset == null }
+        if (waiting?.canAttach(socket, resumeDevice) == false) return false
         val request = if (asset == null) waiting?.request else
             authorizeInstall(family, asset, caseOnly, completedModels, explicitCaseRetry) ?: return false
+        // A failed discovery write closes the session, even when the socket stays connected.
+        if (current?.session?.transportFailed == true && !releaseReadOnly()) return false
+        val previous = current
+        val run = previous ?: Run(socket, family)
         if (request != null) {
-            if (!attachRequest(run, request, if (asset == null) waiting else null)) return false
+            if (!attachRequest(run, request, waiting)) return false
         } else if (attempt.value == null) {
             state.value = FirmwareOperation.IDLE
         }

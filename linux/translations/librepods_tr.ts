@@ -60,10 +60,6 @@
         <translation>Asla</translation>
     </message>
     <message>
-        <source>Cross-Device Connectivity with Android</source>
-        <translation>Android ile Çapraz Cihaz Bağlantısı</translation>
-    </message>
-    <message>
         <source>Auto-Start on Login</source>
         <translation>Oturum Açıldığında Otomatik Başlat</translation>
     </message>
@@ -88,10 +84,6 @@
     <message>
         <source>Rename</source>
         <translation>Yeniden Adlandır</translation>
-    </message>
-    <message>
-        <source>Change Phone MAC</source>
-        <translation>Telefon MAC Adresini Değiştir</translation>
     </message>
     <message>
         <source>Show Magic Cloud Keys QR</source>
